@@ -6,6 +6,31 @@ A dependency-free browser-based text utility by PhotoZone Graphy. Convert text t
 
 From this directory run `python -m http.server 8000`, then visit http://localhost:8000. You can also open index.html directly; clipboard access may depend on browser security settings.
 
+## npm Installation
+
+The official PhotoZone Graphy Text Case Converter is available on npm.
+
+```bash
+npm install @photozonegraphy/text-case-converter
+```
+
+### Node.js Usage
+
+```javascript
+const converter = require('@photozonegraphy/text-case-converter');
+
+converter.upper("hello world");    // HELLO WORLD
+converter.lower("HELLO WORLD");    // hello world
+converter.title("hello world");    // Hello World
+converter.sentence("HELLO WORLD"); // Hello world
+```
+
+- [npm Package](https://www.npmjs.com/package/@photozonegraphy/text-case-converter)
+- [Live Demo](https://opensource.photozonegraphy.com/text-case-converter/)
+- [Source Code](https://github.com/photozonegraphy-org/open-source)
+
+Zero dependencies. MIT licensed.
+
 ## Integrate into a website
 
 Copy `src/text-case-converter.js` into your project and load it with a script tag:
