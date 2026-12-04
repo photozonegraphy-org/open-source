@@ -1,0 +1,42 @@
+{
+    "name": "@photozonegraphy/text-case-converter",
+    "version": "1.0.0",
+    "description": "Lightweight, dependency-free JavaScript library for text case conversion.",
+    "main": "src/text-case-converter.js",
+    "files": [
+        "src/",
+        "README.md",
+        "LICENSE"
+    ],
+    "scripts": {
+        "test": "node tests/test.cjs"
+    },
+    "keywords": [
+        "photozonegraphy",
+        "text",
+        "case-converter",
+        "uppercase",
+        "lowercase",
+        "title-case",
+        "sentence-case",
+        "javascript",
+        "text-processing",
+        "open-source",
+        "client-side",
+        "zero-dependencies"
+    ],
+    "author": "PhotoZone Graphy",
+    "license": "MIT",
+    "homepage": "https://opensource.photozonegraphy.com/text-case-converter/",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/photozonegraphy-org/open-source.git",
+        "directory": "text-case-converter"
+    },
+    "bugs": {
+        "url": "https://github.com/photozonegraphy-org/open-source/issues"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}
