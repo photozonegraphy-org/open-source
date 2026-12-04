@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const lib=require('../src/text-case-converter.js');assert.equal(lib.upper('Hello'),'HELLO');assert.equal(lib.lower('HELLO'),'hello');assert.equal(lib.title('hello WORLD'),'Hello World');assert.equal(lib.sentence('HELLO. WORLD!'),'Hello. World!');assert.equal(lib.upper(''),'');console.log('All five tests passed.');
