@@ -1,0 +1,206 @@
+/*!
+ * PhotoZone Graphy Open Source Signature
+ * Copyright (c) 2026 PhotoZone Graphy
+ * SPDX-License-Identifier: MIT
+ * https://opensource.photozonegraphy.com/
+ */
+
+.pzg-signature {
+    --pzg-text: #171717;
+    --pzg-muted: #737373;
+    --pzg-border: rgba(128, 128, 128, 0.2);
+    --pzg-hover: #2563eb;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 760px;
+    margin: 48px auto 0;
+    padding: 32px 20px 24px;
+
+    border-top: 1px solid var(--pzg-border);
+
+    color: var(--pzg-text);
+    background: transparent;
+
+    font-family: system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.pzg-signature *,
+.pzg-signature *::before,
+.pzg-signature *::after {
+    box-sizing: border-box;
+}
+
+.pzg-signature a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 160ms ease,
+                opacity 160ms ease;
+}
+
+.pzg-signature a:hover {
+    color: var(--pzg-hover);
+}
+
+.pzg-signature a:focus-visible {
+    outline: 2px solid var(--pzg-hover);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+/* Brand identity */
+
+.pzg-signature-brand {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pzg-signature-brand:hover {
+    opacity: 0.8;
+}
+
+.pzg-signature-logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 190px;
+    max-height: 46px;
+    object-fit: contain;
+}
+
+.pzg-signature-label {
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 4px;
+    padding-left: 4px;
+    line-height: 1.5;
+}
+
+/* Description */
+
+.pzg-signature-description {
+    margin-top: 18px;
+}
+
+.pzg-signature-tagline {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pzg-text);
+}
+
+.pzg-signature-credit {
+    margin: 0;
+    font-size: 12px;
+    color: var(--pzg-muted);
+}
+
+.pzg-signature-credit a {
+    font-weight: 500;
+}
+
+/* Resource links */
+
+.pzg-signature-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 20px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.pzg-signature-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.pzg-signature-links span {
+    color: var(--pzg-muted);
+    opacity: 0.6;
+}
+
+.pzg-signature-links svg {
+    flex-shrink: 0;
+}
+
+/* Copyright */
+
+.pzg-signature-copyright {
+    margin: 22px 0 0;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--pzg-muted);
+}
+
+/* Automatic dark mode */
+
+@media (prefers-color-scheme: dark) {
+    .pzg-signature {
+        --pzg-text: #f5f5f5;
+        --pzg-muted: #a3a3a3;
+        --pzg-border: rgba(255, 255, 255, 0.12);
+        --pzg-hover: #93c5fd;
+    }
+}
+
+/* Explicit application theme support */
+
+[data-theme="light"] .pzg-signature {
+    --pzg-text: #171717;
+    --pzg-muted: #737373;
+    --pzg-border: rgba(128, 128, 128, 0.2);
+    --pzg-hover: #2563eb;
+}
+
+[data-theme="dark"] .pzg-signature {
+    --pzg-text: #f5f5f5;
+    --pzg-muted: #a3a3a3;
+    --pzg-border: rgba(255, 255, 255, 0.12);
+    --pzg-hover: #93c5fd;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+    .pzg-signature {
+        margin-top: 32px;
+        padding: 26px 12px 20px;
+    }
+
+    .pzg-signature-logo {
+        max-width: 165px;
+        max-height: 40px;
+    }
+
+    .pzg-signature-links {
+        gap: 9px;
+        font-size: 11px;
+    }
+
+    .pzg-signature-tagline {
+        font-size: 13px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .pzg-signature a {
+        transition: none;
+    }
+}
