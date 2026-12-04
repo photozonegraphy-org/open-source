@@ -1,0 +1,34 @@
+/*!
+ * PhotoZone Graphy Open Source
+ * Built for everyone. Open by design.
+ *
+ * An initiative by PhotoZone Graphy.
+ *
+ * Copyright (c) 2026 PhotoZone Graphy
+ * SPDX-License-Identifier: MIT
+ *
+ * Website: https://photozonegraphy.com/
+ * Open Source: https://opensource.photozonegraphy.com/
+ * Repository: https://github.com/photozonegraphy-org/open-source
+ */
+:root{--accent:#25634f;--ink:#242b28;--muted:#565e58;--rule:#d1d5ce;--paper:#fff;--ground:#f3f4ef;color-scheme:light;font:16px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--ground)}
+*{box-sizing:border-box}body{margin:0}header,main{padding-inline:clamp(16px,4vw,64px)}header{min-height:64px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;background:white}main{max-width:1720px;margin:auto;padding-block:28px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:bold;font-size:19px}.brand img,#mark{width:32px;height:32px;object-fit:contain}#mark{display:grid;place-items:center;background:var(--ink);color:white;border-radius:4px;font-size:23px}
+.layout-switch,.heading,.bar,.actions,.export,.order{display:flex;align-items:center;gap:10px}.heading{justify-content:space-between;margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,40px);line-height:1.2;letter-spacing:-.035em}h2{font-size:16px}.heading p,.fields p,.caption,#status,dialog p{color:var(--muted);font-size:14px}.heading p{margin-top:5px}
+button,input,select{font:inherit}button,select,input:not([type=checkbox],[type=range]){border:1px solid #aab1aa;background:white;color:var(--ink);border-radius:4px;padding:7px 9px;min-height:36px}button{cursor:pointer}button:hover:enabled{background:#edf2ec}button:disabled{opacity:.48;cursor:default}.primary{color:white;background:var(--accent);border-color:var(--accent);padding-inline:17px;font-weight:600}.primary:hover:enabled{background:color-mix(in srgb,var(--accent),black 12%)}:focus-visible{outline:3px solid #ae7518;outline-offset:2px}input,select{max-width:100%;accent-color:var(--accent)}
+.desk{display:grid;grid-template-columns:minmax(165px,.72fr) minmax(280px,2fr) minmax(222px,.91fr);grid-template-areas:"q v s";gap:12px;align-items:start}.panel{min-width:0;border:1px solid var(--rule);background:var(--paper);border-radius:6px}.queue{grid-area:q}.viewer{grid-area:v}.settings{grid-area:s}.bar{padding:12px 14px;justify-content:space-between;border-bottom:1px solid var(--rule)}.bar span,.caption,.order button{font-size:12px}.queue #pages{max-height:55vh;overflow:auto;padding:6px;display:grid;gap:3px}.page{display:flex;align-items:baseline;text-align:left;gap:9px;width:100%;border:1px solid transparent;background:transparent}.page span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.page small{font-variant-numeric:tabular-nums;color:var(--muted)}.page[aria-pressed=true]{background:#e9efe7;border-color:var(--accent)}.order{padding:8px;border-top:1px solid var(--rule);flex-wrap:wrap;gap:4px}.order button{padding:4px 6px}.stage{height:clamp(300px,56vh,740px);display:grid;place-items:center;overflow:hidden;background:#e8eae5;padding:14px}.stage canvas{max-width:100%;max-height:100%;object-fit:contain;min-height:0;min-width:0;box-shadow:0 1px 5px #0003}.stage #empty{text-align:center}.stage #empty p{font-size:14px;margin-top:4px}.caption{padding:9px 14px;overflow-wrap:anywhere}.dragging .stage{outline:3px dashed var(--accent);outline-offset:-5px}
+fieldset{border:0;margin:0;padding:0;min-width:0}summary{cursor:pointer;font-weight:600;padding:11px 14px;font-size:14px}details{border-bottom:1px solid var(--rule)}.fields,dialog form{display:grid;gap:9px}.fields{padding:0 14px 14px}label{font-size:14px}label:has(select),label:has(input:not([type=checkbox])){display:grid;gap:4px}.layout-switch:has(select){display:flex}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair input{width:100%}.fields button,.reset{font-size:13px}.reset{margin:10px 14px}.export{margin-top:12px;padding:12px 14px;align-items:end;flex-wrap:wrap}.export h2{margin-right:auto;align-self:center}.export label{min-width:150px}.export #save{min-height:38px}#status{min-height:20px;margin-top:10px}.fields output{font-weight:bold}.fields label:has(output){grid-template-columns:1fr auto}.fields input[type=range]{grid-column:1/-1;width:100%}
+dialog{border:1px solid var(--rule);border-radius:6px;padding:22px;width:min(390px,95vw);color:var(--ink)}dialog::backdrop{background:#17231b66}.actions{justify-content:flex-end}.actions button{font-size:14px}#rangeError{color:#9a3528}
+/* Filmstrip dedicates the width below the preview to a horizontal page rail. */
+html[data-layout=filmstrip] .desk{grid-template-columns:minmax(0,1fr) 260px;grid-template-areas:"v s" "q s"}
+html[data-layout=filmstrip] .queue #pages{display:flex;overflow-x:auto}
+html[data-layout=filmstrip] .page{flex:0 0 145px;display:grid;gap:4px;border:1px solid var(--rule);padding:10px}
+html[data-layout=filmstrip] .stage{height:48vh}
+/* Compact desk aligns the queue and proof above a full-width settings row. */
+html[data-layout=compact] .desk{grid-template-columns:minmax(170px,1fr) minmax(0,3fr);grid-template-areas:"q v" "s s"}
+html[data-layout=compact] #editing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+html[data-layout=compact] #editing details{border-right:1px solid var(--rule)}
+html[data-layout=compact] .reset{justify-self:start}html[data-layout=compact] .stage{height:33vh;min-height:220px}
+[hidden]{display:none!important}
+@media(max-width:850px){html .desk,html[data-layout] .desk{grid-template-columns:minmax(0,1fr) minmax(185px,.55fr);grid-template-areas:"v s" "q s"}html[data-layout=compact] .desk{grid-template-areas:"q v" "s s"}}
+@media(max-width:620px){header,main{padding-inline:12px}main{padding-block:18px}.layout-switch{font-size:0}.layout-switch select{font-size:14px}.heading{align-items:flex-start}.heading p{max-width:26ch}.heading button{white-space:nowrap}html[data-layout] .desk{grid-template-columns:1fr;grid-template-areas:"v" "q" "s"}html[data-layout=compact] #editing{display:block}.queue #pages{max-height:150px}.stage,html[data-layout] .stage{height:34vh;min-height:210px}.export label{min-width:0;flex:1 1 135px}.export h2{width:100%}.export #save{width:100%}}
