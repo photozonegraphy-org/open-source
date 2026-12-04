@@ -1,0 +1,11 @@
+{
+  "files.autoSave": "off",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.formatOnSave": false,
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": false,
+  "liveServer.settings.root": "/",
+  "liveServer.settings.port": 5500
+}

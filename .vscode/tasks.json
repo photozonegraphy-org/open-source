@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Test: Text Case Converter",
+      "type": "shell",
+      "command": "node text-case-converter/tests/test.cjs",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Serve site locally (port 8080)",
+      "type": "shell",
+      "command": "npx --yes http-server . -p 8080 -c-1",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
