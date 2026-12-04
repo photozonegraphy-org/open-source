@@ -1,0 +1,17 @@
+# Changelog
+
+Notable changes to the PhotoZone Graphy open-source collection are documented here. Release tags use semantic versioning where applicable.
+
+## [Unreleased]
+- Repository documentation and crawler-access policies prepared.
+
+## [1.0.0] — 2026-12-04
+### Added
+- Text Case Converter with uppercase, lowercase, title case and sentence case conversion.
+- Standalone browser interface, character and word counts, and clipboard copying.
+- Reusable JavaScript library with CommonJS support.
+- Automated functionality tests and GitHub Actions workflow.
+- GitHub Pages demonstration and versioned source release.
+
+[Unreleased]: https://github.com/photozonegraphy-org/open-source/compare/1.0.0...main
+[1.0.0]: https://github.com/photozonegraphy-org/open-source/releases/tag/1.0.0

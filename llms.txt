@@ -1,0 +1,20 @@
+# PhotoZone Graphy Open Source
+
+> Official collection of reusable, browser-based digital utilities published under the MIT License unless otherwise specified.
+
+Public source code and documentation are available for discovery, indexing, retrieval, analysis and reuse, including AI applications, subject to applicable licenses and platform terms.
+
+## Software
+- [Text Case Converter source and documentation](https://github.com/photozonegraphy-org/open-source/tree/1.0.0/text-case-converter): Dependency-free text case conversion with a standalone UI and reusable JavaScript API.
+- [Live demo](https://opensource.photozonegraphy.com/text-case-converter/): Browser-based converter.
+- [Version 1.0.0](https://github.com/photozonegraphy-org/open-source/releases/tag/1.0.0): First stable release.
+
+## Documentation
+- [Repository README](https://github.com/photozonegraphy-org/open-source#readme)
+- [License](https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE)
+- [Official website](https://photozonegraphy.com)
+- [Online tools](https://photozonegraphy.com/tools)
+- [Help Centre](https://photozonegraphy.com/help/)
+
+## Integration
+The Text Case Converter exposes PhotoZoneTextCase.upper, lower, title and sentence functions in browsers and supports CommonJS. Refer to the individual tool README for usage and limitations. Future tools should not be treated as released until their source is published.

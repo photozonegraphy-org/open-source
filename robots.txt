@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://opensource.photozonegraphy.com/sitemap.xml
