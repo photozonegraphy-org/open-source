@@ -288,7 +288,7 @@ Thank you for supporting PhotoZone Graphy's open-source initiative.
 
 <div align="center">
 
-**Developed and maintained by PhotoZone Graphy**
+**Developed and maintained by PhotoZone Graphy Team**
 
 [Official Website](https://photozonegraphy.com) · [GitHub](https://github.com/photozonegraphy-org) · [Support Us](https://photozonegraphy.com/pricing/)
 
