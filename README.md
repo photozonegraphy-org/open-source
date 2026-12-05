@@ -14,6 +14,7 @@ PhotoZone Graphy is a digital platform focused on photography, creative technolo
 
 | Tool | Description | Source | Status |
 | --- | --- | --- | --- |
+| Image to PDF | Crop, resize, filter and watermark images before PDF or ZIP export. | [Documentation](./image-to-pdf/README.md) · [Open tool](./image-to-pdf/) | Browser tool |
 | PDF to Image | Turn PDF pages into JPG, PNG or WebP images. Pick a page range, adjust resolution and download individual images or a ZIP. | [Documentation](./pdf-to-image/README.md) · [Open tool](https://opensource.photozonegraphy.com/pdf-to-image/) · [npm](https://www.npmjs.com/package/@photozonegraphy/pdf-to-image) | Published |
 | PhotoZone Open Source Studio | Crop, rotate and resize images or PDF pages. Export the edited pages as images, a ZIP or a combined PDF. | [Documentation](./pdf-image-studio/README.md) · [Open tool](https://opensource.photozonegraphy.com/pdf-image-studio/) | Available |
 | Text Case Converter | Switch between uppercase, lowercase, title case and sentence case. Count words and characters or use the JavaScript library in your own project. | [Documentation](./text-case-converter/README.md) · [Open tool](https://opensource.photozonegraphy.com/text-case-converter/) · [npm](https://www.npmjs.com/package/@photozonegraphy/text-case-converter) | Published |

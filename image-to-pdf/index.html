@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Image to PDF | PhotoZone Graphy Open Source</title><link rel="stylesheet" href="img2pdf.css"><script defer src="img2pdf-source.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "PhotoZone Graphy Image to PDF", "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/image-to-pdf", "programmingLanguage": "JavaScript", "license": "https://opensource.org/license/mit", "url": "https://opensource.photozonegraphy.com/image-to-pdf/"}</script></head><body><main class="pdf-workspace"><div class="wrap">
+<header class="workspace-title"><nav><a href="https://photozonegraphy.com/" target="_blank" rel="noopener noreferrer">PhotoZone Graphy</a> / <a href="https://photozonegraphy.com/tools/" target="_blank" rel="noopener noreferrer">Tools</a> / Image to PDF</nav>
+<div class="title-row"><div><h1 class="ph-title">Image to PDF</h1><p class="ph-desc">Arrange photos, edit each page and download a PDF. Your images stay on this device.</p></div><a href="https://photozonegraphy.com/help/?q=image+to+pdf" target="_blank" rel="noopener noreferrer">Help</a></div></header>
+<div class="work"><aside class="controls"><h2>PDF settings</h2><div class="upload-zone" id="uploadZone">
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                    multiple />
+                <div class="uz-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <div>
+                    <div class="uz-title" id="uzTitle">Drop images here — single or multiple</div>
+                    <div class="uz-sub">or click to browse · drag to reorder later · nothing is uploaded</div>
+                    <div class="uz-formats"><span class="uz-fmt">JPG</span><span class="uz-fmt">PNG</span><span
+                            class="uz-fmt">WebP</span><span class="uz-fmt">GIF</span><span
+                            class="uz-fmt">BMP</span></div>
+                </div>
+                <button type="button" class="primary uz-add-btn" id="uzAddBtn"><i class="fa-solid fa-plus"></i> Choose images</button>
+            </div><div class="settings-panel">
+                    <div class="expand-panel open">
+                        <button type="button" class="expand-head" onclick="togglePanel(this)">
+                            <span class="expand-head-icon"><i class="fa-solid fa-sliders"></i></span>
+                            <span class="expand-head-text">
+                                <span class="expand-head-title">Page &amp; Quality Settings</span>
+                                <span class="expand-head-sub">Size, orientation, margin, background, compression</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down expand-chevron"></i>
+                        </button><div class="expand-body">
+                            <div class="expand-body-inner">
+                                <div class="settings-grid">
+                                    <div class="control-panel">
+                                        <div class="panel-label"><i class="fa-solid fa-expand"></i> Page Size</div>
+                                        <select class="pzg-select" id="pageSizeSelect" aria-label="Page size" onchange="updateEstimate()">
+                                            <option value="fit" selected>Fit to image (auto)</option>
+                                            <option value="a4">A4</option>
+                                            <option value="letter">Letter</option>
+                                            <option value="legal">Legal</option>
+                                            <option value="a3">A3</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-panel">
+                                        <div class="panel-label"><i class="fa-solid fa-rotate"></i> Orientation</div>
+                                        <div class="orient-toggle" id="orientToggle">
+                                            <button type="button" class="orient-btn active" data-orient="portrait"
+                                                onclick="setOrientation('portrait',this)">Portrait</button>
+                                            <button type="button" class="orient-btn" data-orient="landscape"
+                                                onclick="setOrientation('landscape',this)">Landscape</button>
+                                        </div>
+                                    </div>
+                                    <div class="control-panel">
+                                        <div class="panel-label"><i class="fa-solid fa-ruler"></i> Margin (mm)</div>
+                                        <input type="number" class="number-input" id="marginInput" aria-label="Margin in millimetres" min="0" max="30"
+                                            value="0" oninput="updateEstimate()">
+                                    </div>
+                                    <div class="control-panel">
+                                        <div class="panel-label"><i class="fa-solid fa-fill-drip"></i> Canvas
+                                            Background</div>
+                                        <input type="color" class="color-input" id="canvasColor" aria-label="Page background" value="#ffffff"
+                                            oninput="updateEstimate()">
+                                    </div>
+                                    <div class="control-panel" style="grid-column:1/-1">
+                                        <div class="panel-label"><i class="fa-solid fa-compress"></i> JPEG Quality
+                                        </div>
+                                        <div class="slider-row">
+                                            <input type="range" id="qualitySlider" aria-label="JPEG quality" min="20" max="100" value="90"
+                                                style="--pct:90%" oninput="onQualityInput()">
+                                            <span class="slider-val" id="qualityVal">90%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="expand-panel">
+                        <button type="button" class="expand-head" onclick="togglePanel(this)">
+                            <span class="expand-head-icon"><i class="fa-solid fa-tag"></i></span>
+                            <span class="expand-head-text">
+                                <span class="expand-head-title">Filename</span>
+                                <span class="expand-head-sub" id="fnPreviewLabel">— add images to see preview</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-down expand-chevron"></i>
+                        </button><div class="expand-body">
+                            <div class="expand-body-inner">
+                                <div class="fn-opts">
+                                    <button class="fn-opt-btn active" id="fnModeDefault"
+                                        onclick="setFnMode('default',this)"><i class="fa-solid fa-tag"></i> With
+                                        Branding</button>
+                                    <button class="fn-opt-btn" id="fnModeClean" onclick="setFnMode('clean',this)"><i
+                                            class="fa-solid fa-eraser"></i> No Branding</button>
+                                    <button class="fn-opt-btn" id="fnModeCustom" onclick="setFnMode('custom',this)"><i
+                                            class="fa-solid fa-pen"></i> Custom Name</button>
+                                </div>
+                                <div id="customNameRow" style="display:none">
+                                    <input type="text" class="fn-input" id="customNameInput" aria-label="Custom filename"
+                                        placeholder="Enter filename (no extension)" oninput="updateFnPreview()">
+                                </div>
+                                <div class="fn-preview" id="fnPreview">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="estimate-row">
+                        <span class="estimate-label"><i class="fa-solid fa-gauge-high"
+                                style="margin-right:6px;color:var(--accent)"></i>Estimated PDF size</span>
+                        <span class="estimate-val" id="estimateVal">—</span>
+                    </div>
+
+                    <div class="progress-wrap" id="progressWrap" style="display:none">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">Processing…</div>
+                    </div>
+                    <div class="error-msg" id="errorMsg"><i class="fa-solid fa-triangle-exclamation"></i><span
+                            id="errorText"></span></div>
+
+                    <div class="convert-row">
+                        <button class="primary convert-btn" id="convertBtn" onclick="createCombinedPDF()" disabled><i
+                                class="fa-solid fa-file-pdf"></i> Create Combined PDF</button>
+                        <button class="convert-btn secondary" id="batchBtn" onclick="createBatchZip()" disabled><i
+                                class="fa-solid fa-file-zipper"></i> Batch Export (ZIP)</button>
+                    </div>
+                </div></aside>
+<section class="results" id="workspace"><div class="resultHead"><h2>Pages</h2></div><div class="ws-toolbar">
+                    <span class="ws-toolbar-label">Pages</span>
+                    <span class="ws-count-badge" id="wsCount">0</span>
+                    <div class="ws-spacer"></div>
+                    <button class="tb-btn" onclick="sortAlpha()" title="Sort by filename"><i
+                            class="fa-solid fa-arrow-down-a-z"></i> Sort A–Z</button>
+                    <button class="tb-btn" onclick="reverseOrder()" title="Reverse page order"><i
+                            class="fa-solid fa-arrow-right-arrow-left"></i> Reverse</button>
+                    <button class="tb-btn danger" onclick="clearAllImages()" title="Remove all"><i
+                            class="fa-solid fa-trash-can"></i> Clear All</button>
+                </div>
+
+                
+<div id="empty">Add images to start arranging pages.</div><div class="resultsGrid" id="thumbGrid"></div>
+<div class="pager"><button id="prev">Previous</button><span id="pageCount"></span><button id="next">Next</button><button id="view">List view</button></div>
+<label><span><input type="checkbox" id="rememberOutput" disabled> Keep my latest PDF or ZIP on this device for six hours</span></label><p id="outputStatus" role="status"></p><div class="results-panel" id="resultsPanel">
+                    <div class="results-header">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <div class="results-header-text">Your files are ready</div>
+                            <div class="results-header-sub" id="resultsSub"></div>
+                        </div>
+                    </div>
+                    <div class="results-body" id="resultsBody"></div>
+                </div>
+            </section></div><section class="guide"><div><h2>How it works</h2><p>Add images, then use Edit on a page to crop, resize or watermark it. Drag pages into order. Choose one combined PDF or a ZIP containing one PDF per image.</p></div><div><h2>Files and privacy</h2><p>Conversion runs on this device. No account is required. Download your files before closing this tab, or enable temporary storage for your latest export. Larger images use more memory.</p></div></section><section class="reference"><h2>Open source</h2><p>PhotoZone Graphy publishes the converter and its reusable PDF engine under the MIT License. <a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-to-pdf" target="_blank" rel="noopener noreferrer">Browse source and licenses</a> · <a href="https://opensource.photozonegraphy.com/image-to-pdf/" target="_blank" rel="noopener noreferrer">Open standalone converter</a></p></section>
+<dialog id="editorOverlay" aria-labelledby="editorTitle">
+        <div class="editor-modal">
+            <div class="editor-head">
+                <div class="editor-title" id="editorTitle">Edit Image</div>
+                <button aria-label="Close editor" class="editor-close" onclick="closeEditor()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="editor-body">
+                <div class="editor-canvas-wrap" id="editorCanvasWrap">
+                    <canvas id="editorCanvas"></canvas>
+                    <canvas id="editorOverlayCanvas"></canvas>
+                </div>
+                <div class="editor-crop-info" id="editorCropInfo">Drag on the image to draw a crop selection
+                    (optional)</div>
+                <div class="editor-tools">
+                    <button class="editor-tool-btn" onclick="editorRotate(-90)"><i
+                            class="fa-solid fa-rotate-left"></i> Rotate Left</button>
+                    <button class="editor-tool-btn" onclick="editorRotate(90)"><i
+                            class="fa-solid fa-rotate-right"></i> Rotate Right</button>
+                    <button class="editor-tool-btn" onclick="editorRotate(180)"><i
+                            class="fa-solid fa-arrows-rotate"></i> Rotate 180°</button>
+                    <button class="editor-tool-btn" onclick="editorClearCrop()"><i class="fa-solid fa-xmark"></i>
+                        Clear Crop</button>
+                    <button class="editor-tool-btn" onclick="editorReset()"><i class="fa-solid fa-clock-rotate-left"></i>
+                        Reset to Original</button>
+                </div><form id="editOptions" onsubmit="return false">
+  <fieldset><legend>Size and colour</legend>
+    <label>Output width (px)<input id="editWidth" type="number" min="1" max="8192" placeholder="Keep cropped size"></label>
+    <small>Height follows the cropped aspect ratio. Resized images can contain up to 40 megapixels.</small>
+    <label>Filter<select id="editFilter"><option value="original">Original colour</option><option value="gray">Grayscale</option><option value="mono">Black and white</option><option value="sepia">Sepia</option></select></label>
+    <label><span><input type="checkbox" id="editInvert"> Invert colours</span></label>
+  </fieldset>
+  <fieldset><legend>Watermark</legend>
+    <label>Type<select id="markType"><option value="none">None</option><option value="text">Text</option><option value="logo">Logo</option></select></label>
+    <label id="markTextRow" hidden>Watermark text<input id="markText" maxlength="120"></label>
+    <label id="markLogoRow" hidden>Logo file<input type="file" id="markLogo" accept="image/png,image/jpeg,image/webp"></label>
+    <div id="markSettings" hidden>
+      <label>Position<select id="markPosition"><option value="bottom-right">Bottom right</option><option value="center">Centre</option><option value="top-left">Top left</option></select></label>
+      <label>Opacity (%)<input type="number" id="markOpacity" min="1" max="100" value="75" required></label>
+      <label id="markColorRow">Text colour<input id="markColor" type="color" value="#ffffff"></label>
+    </div>
+  </fieldset>
+  <canvas id="editPreview" aria-label="Preview of edited page" hidden></canvas><p role="alert" id="editError"></p>
+</form>
+</div><div class="editor-footer"><button type="button" id="previewEdit">Preview edits</button>
+                <button class="editor-btn ghost" onclick="closeEditor()">Cancel</button>
+                <button class="editor-btn primary" onclick="editorApply()"><i class="fa-solid fa-check"></i> Apply
+                    Changes</button>
+            </div>
+        </div>
+    </dialog><div id="toast" role="status"><i aria-hidden="true" id="toastIcon"></i><span id="toastMsg"></span></div></div><footer class="reference"><p><a href="https://opensource.photozonegraphy.com/" target="_blank" rel="noopener noreferrer">PhotoZone Graphy Open Source</a> · <a href="https://photozonegraphy.com/" target="_blank" rel="noopener noreferrer">Main website</a> · <a href="./LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></p></footer></main></body></html>
+

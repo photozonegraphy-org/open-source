@@ -1,0 +1,60 @@
+const {chromium} = require('playwright-core');
+const assert = require('node:assert/strict');
+const {pathToFileURL} = require('node:url');
+const path = require('node:path');
+(async () => {
+ const browser = await chromium.launch({executablePath:process.env.BROWSER_PATH, headless:true});
+ try {
+ const page = await browser.newPage();
+ const errors = [], external = [];
+ page.on('pageerror', e=>errors.push(e.message));
+ page.on('request', r=>{if(/^https?:/.test(r.url()))external.push(r.url())});
+ await page.context().setOffline(true);
+ await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
+ const png = await page.evaluate(()=>{const c=document.createElement('canvas');c.width=80;c.height=40;c.getContext('2d').fillRect(0,0,40,40);return c.toDataURL().split(',')[1]});
+ const file = {name:'photo.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')};
+ await page.locator('#fileInput').setInputFiles([file,file]);
+ await page.waitForFunction(()=>document.querySelectorAll('.thumb-card[draggable]').length===2);
+ await page.locator('button[title="Edit"]').first().click();
+ await page.getByText('Rotate Right',{exact:true}).click();
+ await page.getByText('Apply Changes',{exact:true}).click();
+ assert.equal(Number((await page.locator('.thumb-size').first().textContent()).split('×')[0]),40);
+ await page.locator('button[title="Reverse page order"]').click();
+ assert.equal(Number((await page.locator('.thumb-size').first().textContent()).split('×')[0]),80);
+ await page.locator('button[title="Edit"]').first().click();
+ const overlay = await page.locator('#editorOverlayCanvas').boundingBox();
+ const imageBox = await page.locator('#editorCanvas').boundingBox();
+ assert.ok(Math.abs(overlay.x-imageBox.x)<1 && Math.abs(overlay.y-imageBox.y)<1);
+ await page.mouse.move(overlay.x+55, overlay.y+30);
+ await page.mouse.down();
+ await page.mouse.move(overlay.x+15,overlay.y+10,{steps:5});
+ await page.mouse.up();
+ await page.getByText('Apply Changes',{exact:true}).click();
+ assert.deepEqual((await page.locator('.thumb-size').first().textContent()).split('×').map(Number),[40,20]);
+  await page.locator('button[title="Edit"]').first().click();
+ await page.locator('#editWidth').fill('20');
+ await page.locator('#editFilter').selectOption('gray');
+ await page.locator('#editInvert').check();
+ await page.locator('#markType').selectOption('text');
+ await page.locator('#markText').fill('Sample');
+ await page.getByText('Apply Changes',{exact:true}).click();
+ assert.equal(await page.locator('.thumb-size').first().textContent(),'20×10');
+ await page.locator('button[title="Edit"]').first().click();
+ await page.locator('#markType').selectOption('logo');
+ await page.locator('#markLogo').setInputFiles(file);
+ await page.getByText('Apply Changes',{exact:true}).click();
+ await page.waitForFunction(()=>!document.querySelector('dialog').open);
+ await page.locator('#convertBtn').click();
+ await page.waitForSelector('#resultsBody a[download]');
+ const pdf=await page.evaluate(async()=>await (await fetch(document.querySelector('#resultsBody a').href)).text());
+ assert.match(pdf,/^%PDF-/);assert.match(pdf,/\/Count 2\b/);
+ await page.locator('#batchBtn').click();
+ await page.waitForFunction(()=>document.querySelector('#resultsBody a')?.download.endsWith('.zip'));
+ const names = await page.evaluate(async()=>{const data=await(await fetch(document.querySelector('#resultsBody a').href)).arrayBuffer();const zip=await JSZip.loadAsync(data);return Object.keys(zip.files)});
+ assert.deepEqual(names,['photo.pdf','photo-2.pdf']);
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ console.log('Edge offline file test passed: two uploads, rotation, reverse order, two-page PDF, two distinct ZIP entries, zero HTTP requests.');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e.message);process.exitCode=1});
+
+

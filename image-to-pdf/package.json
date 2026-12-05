@@ -1,0 +1,24 @@
+{
+  "name": "@photozonegraphy/image-to-pdf",
+  "version": "1.0.0",
+  "description": "Browser image-to-PDF conversion and batch ZIP export",
+  "license": "MIT",
+  "main": "src/img2pdf-core.js",
+  "scripts": {
+    "test": "node --test tests/layout.cjs",
+    "start": "node bin/serve.mjs",
+    "build": "node build.cjs"
+  },
+  "bin": {
+    "photozone-image-to-pdf": "./bin/serve.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/photozonegraphy-org/open-source.git",
+    "directory": "image-to-pdf"
+  },
+  "homepage": "https://github.com/photozonegraphy-org/open-source/tree/main/image-to-pdf",
+  "publishConfig": {
+    "access": "public"
+  }
+}

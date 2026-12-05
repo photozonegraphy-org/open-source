@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Image to PDF
+
+Added the local image editor, combined PDF and batch ZIP export, optional six-hour export storage and single-script embed.
+
 Notable changes to the PhotoZone Graphy open-source collection are documented here. Release tags use semantic versioning where applicable.
 
 ## [Unreleased]
