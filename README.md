@@ -14,12 +14,26 @@ PhotoZone Graphy is a digital platform focused on photography, creative technolo
 
 | Tool | Description | Source | Status |
 | --- | --- | --- | --- |
-| Text Case Converter | Uppercase, lowercase, title case and sentence case conversion | [Source and documentation](./text-case-converter/) · [Live demo](https://opensource.photozonegraphy.com/text-case-converter/) | Released |
-| Image to PDF | Convert images into PDF documents with customizable page settings | — | Planned |
-| PDF to Image | Convert PDF pages into image files | — | Planned |
+| PDF to Image | Turn PDF pages into JPG, PNG or WebP images. Pick a page range, adjust resolution and download individual images or a ZIP. | [Documentation](./pdf-to-image/README.md) · [Open tool](https://opensource.photozonegraphy.com/pdf-to-image/) · [npm](https://www.npmjs.com/package/@photozonegraphy/pdf-to-image) | Published |
+| PhotoZone Open Source Studio | Crop, rotate and resize images or PDF pages. Export the edited pages as images, a ZIP or a combined PDF. | [Documentation](./pdf-image-studio/README.md) · [Open tool](https://opensource.photozonegraphy.com/pdf-image-studio/) | Available |
+| Text Case Converter | Switch between uppercase, lowercase, title case and sentence case. Count words and characters or use the JavaScript library in your own project. | [Documentation](./text-case-converter/README.md) · [Open tool](https://opensource.photozonegraphy.com/text-case-converter/) · [npm](https://www.npmjs.com/package/@photozonegraphy/text-case-converter) | Published |
 | Image Compressor | Reduce image file sizes | — | Planned |
 | Image Resizer | Resize images to custom dimensions | — | Planned |
 | Image Converter | Convert images between supported formats | — | Planned |
+
+### PDF to Image
+
+Run the published workspace locally with Node.js 22 or newer:
+
+```sh
+npx --yes --package=@photozonegraphy/pdf-to-image@1.0.0 photozone-pdf-to-image
+```
+
+Open the local address printed in the terminal. Press Ctrl+C to stop. The package includes its PDF renderer, worker, fonts and ZIP library. See the [browser API and self-hosting instructions](./pdf-to-image/README.md) or use the [converter on our main website](https://photozonegraphy.com/tools/converter/pdf2img).
+
+### PhotoZone Open Source Studio
+
+Use the [studio](./pdf-image-studio/) to edit and reorder pages, apply per-image settings or assemble a PDF. The [customization guide](./pdf-image-studio/readme/customization.md) covers layout, logo and branding.
 
 ### Text Case Converter
 
@@ -33,7 +47,7 @@ A dependency-free HTML, CSS and JavaScript utility with client-side text process
 
 ### Developer integration
 
-Use the version-specific library in a browser:
+Install the [Text Case Converter npm package](https://www.npmjs.com/package/@photozonegraphy/text-case-converter) with `npm install @photozonegraphy/text-case-converter`, or use the version-specific library in a browser:
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/photozonegraphy-org/open-source@1.0.0/text-case-converter/src/text-case-converter.js"></script>
@@ -59,12 +73,13 @@ cd open-source
 python -m http.server 8000
 ```
 
-Open http://localhost:8000/text-case-converter/ in a modern browser. Python is only needed for this example local server. Alternatively, use a static hosting platform or your own web server. Supported environments include GitHub Pages, Cloudflare Pages, Netlify, Vercel, Apache and Nginx.
+Open http://localhost:8000/ and choose a tool in a modern browser. Python is only needed for this example local server. Alternatively, use a static hosting platform or your own web server. Supported environments include GitHub Pages, Cloudflare Pages, Netlify, Vercel, Apache and Nginx.
 
 Run the existing automated tests with Node.js:
 
 ```bash
 node text-case-converter/tests/test.cjs
+npm --prefix pdf-to-image test
 ```
 
 ## Repository structure
@@ -72,13 +87,18 @@ node text-case-converter/tests/test.cjs
 ```text
 open-source/
 ├── .github/                 # Workflows and community configuration
+├── pdf-to-image/             # Installable PDF-to-image workspace and browser API
+├── pdf-image-studio/         # PDF and image editor
+├── shared/branding/          # Shared project signature
 ├── text-case-converter/
 │   ├── index.html
 │   ├── assets/
 │   ├── src/
 │   ├── tests/
 │   └── README.md
-├── index.html               # Open-source website
+├── index.html               # Searchable tool directory
+├── index.css                # Directory layout and typography
+├── index.js                 # Local search and category filtering
 ├── robots.txt
 ├── sitemap.xml
 ├── llms.txt
@@ -95,11 +115,11 @@ open-source/
 
 ## Technologies and principles
 
-Tools use HTML5, CSS3, JavaScript and native Web APIs where practical. Future applications may use Canvas API, File API and third-party libraries. Each tool documents its dependencies, limitations and processing methods. We prioritize transparency, accessibility, local processing, self-hosting and responsible development.
+Tools use HTML5, CSS3, JavaScript and native Web APIs where practical. The PDF utilities use browser file and canvas APIs, PDF.js and bundled export libraries. Each tool documents its dependencies, limitations and processing methods. We prioritize transparency, accessibility, local processing, self-hosting and responsible development.
 
 ## Privacy and data processing
 
-The Text Case Converter processes text locally in the browser without an external processing API. Hosting providers and external asset delivery services may receive ordinary network request information. Processing methods and network requirements may vary across future applications. Open-source tools may differ from their hosted production counterparts. See the official [Privacy Policy](https://photozonegraphy.com/legal/privacy-policy).
+The Text Case Converter processes text locally in the browser without an external processing API. Hosting providers and external asset delivery services may receive ordinary network request information. PDF to Image renders pages on the device; its optional six-hour cache stores output images in the browser. See the [package documentation](./pdf-to-image/README.md) for cache cleanup, file limits and local installation. Open-source tools may differ from their hosted production counterparts. See the official [Privacy Policy](https://photozonegraphy.com/legal/privacy-policy).
 
 ## Releases and documentation
 

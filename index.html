@@ -4,92 +4,230 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>PhotoZone Graphy Open Source</title>
+    <title>PhotoZone Graphy Open Source | PDF, image and text tools</title>
     <meta name="description"
-        content="Explore reusable open-source browser tools from PhotoZone Graphy, with source code, releases and developer documentation.">
-    <meta name="robots" content="index, follow">
+        content="Explore PhotoZone Graphy’s open-source browser tools. Convert PDFs, edit images and transform text. Find source code, npm packages and local setup instructions.">
+    <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://opensource.photozonegraphy.com/">
-    <style>
-        body {
-            font: 16px/1.65 system-ui, sans-serif;
-            color: #182333;
-            background: #f5f7fa;
-            margin: 0
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/">
+    <meta property="og:title" content="PhotoZone Graphy Open Source">
+    <meta property="og:description"
+        content="Browser tools for PDF, image and text work, with source code and local installation instructions.">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="./shared/branding/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./index.css">
+    <script defer src="./index.js"></script>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://photozonegraphy.com/#organization",
+      "name": "PhotoZone Graphy",
+      "url": "https://photozonegraphy.com/",
+      "sameAs": [
+        "https://github.com/photozonegraphy-org"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://opensource.photozonegraphy.com/#website",
+      "name": "PhotoZone Graphy Open Source",
+      "url": "https://opensource.photozonegraphy.com/",
+      "publisher": {
+        "@id": "https://photozonegraphy.com/#organization"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://opensource.photozonegraphy.com/#page",
+      "url": "https://opensource.photozonegraphy.com/",
+      "name": "PhotoZone Graphy Open Source — Tool directory",
+      "isPartOf": {
+        "@id": "https://opensource.photozonegraphy.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://opensource.photozonegraphy.com/#catalog"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://opensource.photozonegraphy.com/#catalog",
+      "name": "Open-source tools",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "PDF to Image",
+          "url": "https://opensource.photozonegraphy.com/pdf-to-image/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PhotoZone Open Source Studio",
+          "url": "https://opensource.photozonegraphy.com/pdf-image-studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Text Case Converter",
+          "url": "https://opensource.photozonegraphy.com/text-case-converter/"
         }
-
-        main,
-        footer {
-            max-width: 900px;
-            margin: auto;
-            padding: 32px
-        }
-
-        header {
-            padding: 40px 0
-        }
-
-        h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
-            line-height: 1.1
-        }
-
-        a {
-            color: #1554a1
-        }
-
-        article {
-            background: white;
-            border: 1px solid #dce2ea;
-            border-radius: 12px;
-            padding: 24px
-        }
-
-        nav a {
-            display: inline-block;
-            margin: 0 20px 8px 0
-        }
-
-        footer {
-            color: #536071
-        }
-    </style>
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://opensource.photozonegraphy.com/pdf-to-image/#source",
+      "name": "PDF to Image",
+      "description": "Turn PDF pages into JPG, PNG or WebP images. Pick a page range, adjust resolution and download individual images or a ZIP.",
+      "url": "https://github.com/photozonegraphy-org/open-source/tree/main/pdf-to-image",
+      "codeRepository": "https://github.com/photozonegraphy-org/open-source",
+      "programmingLanguage": "JavaScript",
+      "license": "https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE",
+      "author": {
+        "@id": "https://photozonegraphy.com/#organization"
+      },
+      "sameAs": [
+        "https://www.npmjs.com/package/@photozonegraphy/pdf-to-image"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://opensource.photozonegraphy.com/pdf-image-studio/#source",
+      "name": "PhotoZone Open Source Studio",
+      "description": "Crop, rotate and resize images or PDF pages. Export the edited pages as images, a ZIP or a combined PDF.",
+      "url": "https://github.com/photozonegraphy-org/open-source/tree/main/pdf-image-studio",
+      "codeRepository": "https://github.com/photozonegraphy-org/open-source",
+      "programmingLanguage": "JavaScript",
+      "license": "https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE",
+      "author": {
+        "@id": "https://photozonegraphy.com/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://opensource.photozonegraphy.com/text-case-converter/#source",
+      "name": "Text Case Converter",
+      "description": "Switch between uppercase, lowercase, title case and sentence case. Count words and characters or use the JavaScript library in your own project.",
+      "url": "https://github.com/photozonegraphy-org/open-source/tree/main/text-case-converter",
+      "codeRepository": "https://github.com/photozonegraphy-org/open-source",
+      "programmingLanguage": "JavaScript",
+      "license": "https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE",
+      "author": {
+        "@id": "https://photozonegraphy.com/#organization"
+      },
+      "sameAs": [
+        "https://www.npmjs.com/package/@photozonegraphy/text-case-converter"
+      ]
+    }
+  ]
+}</script>
 </head>
 
-<body>
-    <main>
-        <nav><a href="https://photozonegraphy.com/">PhotoZone Graphy</a><a
-                href="https://github.com/photozonegraphy-org/open-source">GitHub</a><a
-                href="https://github.com/photozonegraphy-org/open-source/releases">Releases</a></nav>
-        <header>
-            <h1>PhotoZone Graphy Open Source</h1>
-            <p>Reusable digital utilities for users and developers. Explore, integrate and self-host our MIT-licensed
-                software.</p>
-        </header>
-        <section>
-            <h2>Available tools</h2>
-            <article>
-                <h3>Text Case Converter</h3>
-                <p>Convert text to uppercase, lowercase, title case and sentence case using a dependency-free browser
-                    utility.</p>
-                <nav><a href="./text-case-converter/">Launch tool</a><a
-                        href="https://github.com/photozonegraphy-org/open-source/tree/main/text-case-converter">Source
-                        and documentation</a></nav>
-            </article>
-            <article>
-                <h3>PDF to Image Converted</h3>
-                <p>Convert PDF pages to individual Images.</p>
-                <nav><a href="./pdf-image-studio/">Launch Tool</a></nav>
-            </article>
+<body><a class="skip" href="#catalog">Skip to tools</a>
+    <header>
+        <div class="shell mast"><a class="brand" href="./"><img src="./shared/branding/logo.svg" width="36" height="32"
+                    alt="">PhotoZone Graphy <span>Open Source</span></a>
+            <nav aria-label="Site navigation"><a href="#developers">Developers</a><a
+                    href="https://github.com/photozonegraphy-org/open-source">GitHub</a><a
+                    href="https://photozonegraphy.com/">Main website ↗</a></nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section id="catalog" aria-labelledby="title">
+            <h1 id="title">Open-source tools</h1>
+            <p class="intro">Work with PDFs, images and text in your browser. Open a tool here, inspect its source or
+                run a copy on your own device.</p>
+            <form role="search" id="search" hidden><label for="query">Search tools</label>
+                <div class="fields"><input type="search" id="query" placeholder="Search by tool, format or task"
+                        autocomplete="off"><label class="category">Category<select id="category">
+                            <option value="">All tools</option>
+                            <option>PDF export</option>
+                            <option>Image editing</option>
+                            <option>Text editing</option>
+                        </select></label><button type="reset">Reset</button></div>
+                <p id="count" role="status"></p>
+            </form>
+            <div class="catalog">
+                <article data-keywords="jpeg bitmap dpi raster batch local install npm" data-kind="PDF export">
+                    <div class="type">PDF export</div>
+                    <div>
+                        <h2><a href="./pdf-to-image/">PDF to Image</a></h2>
+                        <p>Turn PDF pages into JPG, PNG or WebP images. Pick a page range, adjust resolution and
+                            download individual images or a ZIP.</p>
+                        <div class="links"><a
+                                href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-to-image">Source
+                                &amp; docs</a> <a href="https://www.npmjs.com/package/@photozonegraphy/pdf-to-image">npm
+                                package</a></div>
+                    </div><a class="launch" href="./pdf-to-image/" aria-label="Open PDF to Image">Open tool ↗</a>
+                </article>
+                <article data-keywords="image to pdf editor photos compress invert grayscale mirror"
+                    data-kind="Image editing">
+                    <div class="type">Image editing</div>
+                    <div>
+                        <h2><a href="./pdf-image-studio/">PhotoZone Open Source Studio</a></h2>
+                        <p>Crop, rotate and resize images or PDF pages. Export the edited pages as images, a ZIP or a
+                            combined PDF.</p>
+                        <div class="links"><a
+                                href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-image-studio">Source
+                                &amp; docs</a></div>
+                    </div><a class="launch" href="./pdf-image-studio/"
+                        aria-label="Open PhotoZone Open Source Studio">Open tool ↗</a>
+                </article>
+                <article data-keywords="string capitalise capitalize letters writing npm" data-kind="Text editing">
+                    <div class="type">Text editing</div>
+                    <div>
+                        <h2><a href="./text-case-converter/">Text Case Converter</a></h2>
+                        <p>Switch between uppercase, lowercase, title case and sentence case. Count words and characters
+                            or use the JavaScript library in your own project.</p>
+                        <div class="links"><a
+                                href="https://github.com/photozonegraphy-org/open-source/tree/main/text-case-converter">Source
+                                &amp; docs</a> <a
+                                href="https://www.npmjs.com/package/@photozonegraphy/text-case-converter">npm
+                                package</a></div>
+                    </div><a class="launch" href="./text-case-converter/" aria-label="Open Text Case Converter">Open
+                        tool ↗</a>
+                </article>
+            </div>
+            <p id="empty" hidden>No matching tools. Try another search or reset the filters.</p>
         </section>
-        <section>
-            <h2>Developers</h2>
-            <p><a href="https://github.com/photozonegraphy-org/open-source/releases/tag/1.0.0">Download release
-                    1.0.0</a> or explore the <a
-                    href="https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE">MIT license</a>. <a
-                    href="./llms.txt">AI-readable project information</a> is also available.</p>
+        <section id="developers">
+            <h2>Run it locally</h2>
+            <p>With Node.js 22 or newer, start PDF to Image from your terminal. Open the local address it prints.</p>
+            <pre><code>npx --yes --package=@photozonegraphy/pdf-to-image@1.0.0 photozone-pdf-to-image</code></pre>
+            <p>For all three tools, clone the <a
+                    href="https://github.com/photozonegraphy-org/open-source">repository</a> and serve its root with a
+                static web server. See the <a
+                    href="https://github.com/photozonegraphy-org/open-source#getting-started">setup instructions</a> and
+                <a href="https://github.com/photozonegraphy-org/open-source/releases">release history</a>.
+            </p>
+        </section>
+        <section class="notes">
+            <div>
+                <h2>About the project</h2>
+                <p>PhotoZone Graphy maintains these tools as part of its open-source project. Our original code uses the
+                    <a href="https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE">MIT license</a>.
+                    Bundled libraries retain their own notices.
+                </p><a href="https://photozonegraphy.com/tools">Explore
+                    tools on the main website ↗</a>
+            </div>
+            <div>
+                <h2>Project resources</h2>
+                <nav aria-label="Project resources"><a
+                        href="https://github.com/photozonegraphy-org/open-source/blob/main/CONTRIBUTING.md">Contributing</a><a
+                        href="https://github.com/photozonegraphy-org/open-source/issues">Issues</a><a
+                        href="https://github.com/photozonegraphy-org/open-source/blob/main/SECURITY.md">Security
+                        policy</a><a href="./llms.txt">AI-readable project guide</a><a href="./sitemap.xml">Sitemap</a>
+                </nav>
+            </div>
         </section>
     </main>
-    <footer>Copyright &copy; 2026 PhotoZone Graphy. <a href="https://photozonegraphy.com/help/">Help Centre</a></footer>
+    <footer>
+        <div class="shell"><span>© 2026 PhotoZone Graphy</span><a href="https://photozonegraphy.com/help/">Help
+                Centre</a><a href="https://photozonegraphy.com/legal/privacy-policy">Privacy</a></div>
+    </footer>
 </body>
 
 </html>
