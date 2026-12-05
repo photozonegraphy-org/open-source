@@ -45,7 +45,8 @@
             context.fillStyle = background;
             context.fillRect(0, 0, opaque.width, opaque.height);
             context.drawImage(canvas, 0, 0);
-            pdf.addImage(opaque.toDataURL('image/jpeg', quality), 'JPEG', box.x, box.y, box.width, box.height);
+            const lossless = options.encoding === 'png';
+            pdf.addImage(opaque.toDataURL(lossless ? 'image/png' : 'image/jpeg', quality), lossless ? 'PNG' : 'JPEG', box.x, box.y, box.width, box.height);
             opaque.width = opaque.height = 0;
             options.onProgress?.(Math.round((index + 1) / items.length * 100));
         }

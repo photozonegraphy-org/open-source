@@ -144,3 +144,45 @@ body { margin: 0; }
 
 @scope (.pdf-workspace){.expand-head-sub{display:block;font-weight:400}.thumb-actions label{width:100%}.thumb-actions input{width:100%}.editor-head button{font-size:20px}[role=status]{overflow-wrap:anywhere}.ws-toolbar+div:empty{display:none}.results-header-text{font-weight:650}}
 @scope (.pdf-workspace){#editPreview{grid-column:1/-1;max-width:100%;border:1px solid var(--line)}.reference a{font-weight:600}.editor-tools{margin:10px 0}.convert-row button{flex:1}.results-panel{margin-top:12px}.expand-head-text{display:block}.thumb-card .thumb-order-badge{font-size:13px}}
+
+
+/* Image editing workspace. Keep dialog labels legible over host-site styles. */
+.pdf-workspace #editorOverlay {
+  width:min(1080px,96vw); max-width:96vw; max-height:92dvh;
+  padding:0; margin:auto; overflow:auto; background:#fff; color:#182331;
+  border:1px solid #abb9c9; border-radius:10px; color-scheme:light;
+}
+.pdf-workspace #editorOverlay .editor-modal {max-width:none; max-height:none; background:#fff; color:#182331}
+.pdf-workspace #editorOverlay :is(label,legend,strong,.editor-title,.editor-tool-btn,.editor-btn.ghost,#previewEdit) {color:#182331; opacity:1}
+.pdf-workspace #editorOverlay :is(input,select) {color:#182331; background-color:white; opacity:1}
+.pdf-workspace #editorOverlay :is(small,.editor-crop-info,#proofSize) {color:#435568; font-size:13px}
+.pdf-workspace #editorOverlay .editor-body {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,1fr);align-items:start;gap:18px;padding:16px}
+.pdf-workspace .edit-fields {min-width:0}
+.pdf-workspace .live-output {position:sticky;top:0;min-width:0;padding:10px;border:1px solid #c7d2df;background:#fff;border-radius:7px}
+.pdf-workspace .proof-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pdf-workspace .proof-heading label {display:flex;align-items:center;gap:6px}
+.pdf-workspace .proof-scroll {display:grid;min-height:140px;max-height:65vh;overflow:auto;align-items:safe center;justify-items:safe center;background:#e6ebf0}
+.pdf-workspace #editorOverlay #editPreview {display:block;width:auto;height:auto;max-width:100%;max-height:62vh;border:0}
+.pdf-workspace #editorOverlay .actual-size #editPreview {max-width:none;max-height:none}
+.pdf-workspace #editorOverlay [hidden] {display:none!important}
+.pdf-workspace #editorOverlay #editOptions {display:grid;grid-template-columns:1fr;gap:12px}
+.pdf-workspace #editorOverlay fieldset {min-width:0;background:white;border:1px solid #c7d2df;border-radius:6px;padding:10px}
+.pdf-workspace #editorOverlay .editor-footer {position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding:12px;background:white;border-top:1px solid #c7d2df}
+.pdf-workspace #editorOverlay .editor-btn.primary {color:white;background:#1854ac}
+.pdf-workspace #editorOverlay #editError {color:#95252a}
+.pdf-workspace #editorOverlay #editorCanvasWrap {display:grid;place-items:center;position:relative;overflow:hidden}
+.pdf-workspace #editorOverlay #editorOverlayCanvas {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);touch-action:none}
+.pdf-workspace .device-draft {margin:12px 0;border:1px solid #c7d2df;border-radius:7px;padding:12px;color:#182331;background:white}
+.pdf-workspace .device-draft summary {cursor:pointer;font-weight:600}
+.pdf-workspace .device-draft > div {display:flex;flex-wrap:wrap;gap:8px;margin-block:8px}
+.pdf-workspace .device-draft p {color:#435568;font-size:14px}
+.pdf-workspace .pdf-encoding {display:grid;gap:5px;margin-bottom:10px}
+@media(max-width:720px){
+  .pdf-workspace #editorOverlay .editor-body {display:flex;flex-direction:column;padding:10px;gap:10px}
+  .pdf-workspace .live-output,.pdf-workspace .edit-fields {width:100%}
+  .pdf-workspace .live-output {z-index:1;padding:6px}
+  .pdf-workspace .proof-scroll {min-height:58px;max-height:20dvh}
+  .pdf-workspace #editorOverlay #editPreview {max-height:20dvh}
+  .pdf-workspace #editorOverlay .actual-size #editPreview {max-height:none}
+  .pdf-workspace #editorOverlay .editor-footer {position:static}
+}

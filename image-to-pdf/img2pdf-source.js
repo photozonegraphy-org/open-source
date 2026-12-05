@@ -441,7 +441,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
             context.fillStyle = background;
             context.fillRect(0, 0, opaque.width, opaque.height);
             context.drawImage(canvas, 0, 0);
-            pdf.addImage(opaque.toDataURL('image/jpeg', quality), 'JPEG', box.x, box.y, box.width, box.height);
+            const lossless = options.encoding === 'png';
+            pdf.addImage(opaque.toDataURL(lossless ? 'image/png' : 'image/jpeg', quality), lossless ? 'PNG' : 'JPEG', box.x, box.y, box.width, box.height);
             opaque.width = opaque.height = 0;
             options.onProgress?.(Math.round((index + 1) / items.length * 100));
         }
@@ -689,8 +690,8 @@ let editorCropRect = null, editorDrag = null, editorScale = 1;
 window.openEditor = (id) => {
     const item = images.find(i => i.id === id);
     if (!item) return;
-    editorImgId = id;
-    editorWorkCanvas = cloneCanvas(item.canvas);
+    editorImgId = id; geometrySteps = []; resetAllSources = false;
+    editorWorkCanvas = item.canvas;
     editorRotation = 0;
     editorCropRect = null;
     document.getElementById('editorTitle').textContent = 'Edit — ' + item.name;
@@ -708,19 +709,21 @@ function cloneCanvas(src) {
 function drawEditorCanvas() {
     const wrap = document.getElementById('editorCanvasWrap');
     const cv = document.getElementById('editorCanvas'), ov = document.getElementById('editorOverlayCanvas');
-    const maxW = wrap.clientWidth || 560, maxH = 380;
+    const maxW = wrap.clientWidth || 560, maxH = 300;
 
     let srcW = editorWorkCanvas.width, srcH = editorWorkCanvas.height;
     const rotated90 = (editorRotation % 180 !== 0);
     const dispW = rotated90 ? srcH : srcW, dispH = rotated90 ? srcW : srcH;
     editorScale = Math.min(maxW / dispW, maxH / dispH, 1);
-    const cw = Math.round(dispW * editorScale), ch = Math.round(dispH * editorScale);
+    const cw = Math.max(1, Math.round(dispW * editorScale)), ch = Math.max(1,Math.round(dispH * editorScale));
 
-    cv.width = cw; cv.height = ch; cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+    const density = Math.max(1, Math.min(3, devicePixelRatio || 1));
+    cv.width = Math.max(1,Math.round(cw*density)); cv.height = Math.max(1,Math.round(ch*density)); cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
     ov.width = cw; ov.height = ch; ov.style.width = cw + 'px'; ov.style.height = ch + 'px';
 
     const ctx = cv.getContext('2d');
     ctx.save();
+    ctx.scale(cv.width/cw,cv.height/ch); ctx.imageSmoothingQuality = "high";
     ctx.translate(cw / 2, ch / 2);
     ctx.rotate(editorRotation * Math.PI / 180);
     ctx.drawImage(editorWorkCanvas, -srcW * editorScale / 2, -srcH * editorScale / 2, srcW * editorScale, srcH * editorScale);
@@ -730,6 +733,7 @@ function drawEditorCanvas() {
 }
 
 function drawEditorOverlay() {
+    requestLivePreview();
     const ov = document.getElementById('editorOverlayCanvas');
     const ctx = ov.getContext('2d');
     ctx.clearRect(0, 0, ov.width, ov.height);
@@ -765,12 +769,12 @@ function setupEditorCropEvents() {
     ov.addEventListener('touchend', () => { drawing = false; }, { passive: true });
 }
 
-window.editorRotate = (deg) => { if (editorCropRect?.w > 3 && editorCropRect?.h > 3) { editorWorkCanvas = cropAndRotate(); editorRotation = 0; } editorRotation = (editorRotation + deg + 360) % 360; editorCropRect = null; drawEditorCanvas(); };
+window.editorRotate = (deg) => { if (editorCropRect?.w > 3 && editorCropRect?.h > 3) { geometrySteps.push(currentStep()); editorWorkCanvas = cropAndRotate(); editorRotation = 0; } editorRotation = (editorRotation + deg + 360) % 360; editorCropRect = null; drawEditorCanvas(); };
 window.editorClearCrop = () => { editorCropRect = null; drawEditorOverlay(); };
 window.editorReset = () => {
     const item = images.find(i => i.id === editorImgId);
     if (!item) return;
-    resetEditControls(); editorWorkCanvas = cloneCanvas(item.originalCanvas);
+    geometrySteps = []; resetAllSources = true; resetEditControls(); editorWorkCanvas = item.originalCanvas;
     editorRotation = 0; editorCropRect = null;
     drawEditorCanvas();
     toast('Reset to original image.', 'ok');
@@ -805,27 +809,6 @@ function cropAndRotate() {
 
     return finalCanvas;
 }
-window.editorApply = async () => {
-    const item = images.find(i => i.id === editorImgId);
-    if (!item || !document.querySelector('#editOptions').reportValidity()) return;
-    const button = document.querySelector('.editor-btn.primary');
-    button.disabled = true;
-    try {
-        const output = await applyEffects(cropAndRotate());
-        if (editorImgId !== item.id || !document.querySelector('#editorOverlay').open) return;
-        item.canvas = output;
-        delete item.thumb; delete item.estimatedQuality;
-    } catch (error) {
-        document.querySelector('#editError').textContent = error.message;
-        return;
-    } finally { button.disabled = false; }
-
-    closeEditor();
-    renderThumbs();
-    updateEstimate();
-    toast('Changes applied to image.', 'ok');
-};
-
 /* -----------------------------
    Settings
 ----------------------------- */
@@ -882,6 +865,7 @@ window.updateEstimate = () => {
 function computeEstimate() {
     const el = document.getElementById('estimateVal');
     if (!images.length) { el.textContent = '—'; return; }
+    if (control('pdfEncoding').value === 'png') { el.textContent = 'Calculated at export'; return; }
     const quality = parseInt(document.getElementById('qualitySlider').value) / 100;
     let total = 0;
     images.forEach(item => {
@@ -921,6 +905,7 @@ function exportOptions(onProgress) {
         size: document.getElementById('pageSizeSelect').value,
         margin: Number(document.getElementById('marginInput').value),
         background: document.getElementById('canvasColor').value,
+        encoding: control('pdfEncoding').value,
         quality: Number(document.getElementById('qualitySlider').value) / 100,
         orientation,
         onProgress
@@ -1011,59 +996,6 @@ function resetEditControls() {
     control('editError').textContent = '';
     watermarkFields();
 }
-async function applyEffects(input) {
-    const width = Number(control('editWidth').value) || input.width;
-    const height = Math.max(1, Math.round(input.height * width / input.width));
-    if (height * width > 40000000 || Math.max(width, height) > 32767)
-        throw Error('Choose a smaller output width for this image.');
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(input, 0, 0, width, height);
-    const filter = control('editFilter').value;
-    const invert = control('editInvert').checked;
-    if (filter !== 'original' || invert) {
-        // Process strips to bound temporary pixel-buffer memory on large pages.
-        for (let y = 0; y < height; y += 128) {
-            const strip = ctx.getImageData(0, y, width, Math.min(128, height - y));
-            const pixels = strip.data;
-            for (let i = 0; i < pixels.length; i += 4) {
-                let [r,g,b] = [pixels[i],pixels[i+1],pixels[i+2]];
-                if (filter === 'sepia') {
-                    [r,g,b] = [.393*r+.769*g+.189*b,.349*r+.686*g+.168*b,.272*r+.534*g+.131*b];
-                } else if (filter !== 'original') {
-                    const gray = .2126*r+.7152*g+.0722*b;
-                    r = g = b = filter === 'mono' ? (gray >= 128 ? 255 : 0) : gray;
-                }
-                pixels[i] = invert ? 255-r : r;
-                pixels[i+1] = invert ? 255-g : g;
-                pixels[i+2] = invert ? 255-b : b;
-            }
-            ctx.putImageData(strip, 0, y);
-        }
-    }
-    const type = control('markType').value;
-    if (type === 'none') return canvas;
-    const text = control('markText').value.trim();
-    if (type === 'text' && !text) throw Error('Enter text for the watermark.');
-    const position = control('markPosition').value;
-    const margin = Math.min(width, height) * .04;
-    const color = control('markColor').value;
-    ctx.globalAlpha = Number(control('markOpacity').value) / 100;
-    ctx.font = '600 ' + Math.max(1, Math.round(Math.min(width,height)*.07)) + 'px sans-serif';
-    ctx.textBaseline = 'top';
-    const logo = type === 'logo' ? await fileToCanvas(control('markLogo').files[0]) : null;
-    const scale = logo ? Math.min(width*.28/logo.width, height*.22/logo.height) : 1;
-    const w = logo ? logo.width*scale : Math.min(width*.85, ctx.measureText(text).width);
-    const h = logo ? logo.height*scale : Math.max(1, Math.round(Math.min(width,height)*.07));
-    const x = position === 'center' ? (width-w)/2 : position === 'top-left' ? margin : width-margin-w;
-    const y = position === 'center' ? (height-h)/2 : position === 'top-left' ? margin : height-margin-h;
-    if (logo) ctx.drawImage(logo,x,y,w,h);
-    else { ctx.fillStyle = color; ctx.fillText(text,x,y,w); }
-    return canvas;
-}
 renderThumbs();
 
 // Only the last explicitly remembered export is retained. Check expiry on
@@ -1131,7 +1063,7 @@ async function openStorage() {
             showResults([saved.item],true);
             outputStatus.textContent = 'Restored your last export from this device.';
         } else if (saved && saved.until <= Date.now()) await clearStored();
-        remember.disabled = false;
+        remember.disabled = false; refreshDraft();
     } catch { outputStatus.textContent = 'Temporary storage is unavailable in this browser.'; }
 }
 openStorage();
@@ -1155,20 +1087,273 @@ if (cloudButton) {
         finally { cloudButton.disabled = false; }
     };
 }
-control('previewEdit').onclick = async () => {
-    if (!control('editOptions').reportValidity()) return;
-    const preview = control('editPreview');
-    try {
-        const output = await applyEffects(cropAndRotate());
-        const ratio = Math.min(1, 320/output.width, 180/output.height);
-        preview.width = Math.max(1, Math.round(output.width * ratio));
-        preview.height = Math.max(1, Math.round(output.height * ratio));
-        preview.getContext('2d').drawImage(output,0,0,preview.width,preview.height);
-        preview.hidden = false;
-        control('editError').textContent = '';
-        preview.scrollIntoView({block:'nearest'});
-    } catch (error) { control('editError').textContent = error.message; }
+
+let geometrySteps = [], resetAllSources = false, editingBusy = false;
+let previewTimer, previewVersion = 0, logoFile, logoPromise, keyedLogo;
+const dialog = control('editorOverlay'), editForm = control('editOptions');
+const addMarkup = (node, html) => node.insertAdjacentHTML('beforeend', html);
+addMarkup(editForm.querySelector('fieldset'), `
+  <label>Brightness (%)<input id="brightness" type="number" min="20" max="200" value="100" required></label>
+  <label>Contrast (%)<input id="contrast" type="number" min="20" max="200" value="100" required></label>`);
+addMarkup(control('markSettings'), `
+  <label>Watermark size (%)<input id="markSize" type="number" min="1" max="80" value="20" required></label>
+  <label>Edge margin (%)<input id="markMargin" type="number" min="0" max="20" value="4" required></label>
+  <fieldset id="logoCleanup"><legend>Logo background</legend>
+    <label><input type="checkbox" id="keyLogo"> Remove an edge-connected colour</label>
+    <label>Background colour<input type="color" id="keyColor" value="#ffffff"></label>
+    <label>Colour tolerance (0–100)<input type="number" min="0" max="100" value="12" id="keyTolerance" required></label>
+  </fieldset>`);
+addMarkup(control('markPosition'), '<option value="top-right">Top right</option><option value="bottom-left">Bottom left</option>');
+control('markColor').defaultValue = '#171717';
+control('markColor').value = '#171717';
+const previewBox = document.createElement('section');
+previewBox.className = 'live-output';
+previewBox.innerHTML = '<div class="proof-heading"><strong>Live preview</strong><label>Zoom <select id="proofZoom"><option value="fit">Fit</option><option value="actual">100%</option></select></label></div><p id="proofSize"></p><div class="proof-scroll"></div>';
+dialog.querySelector('.editor-body').prepend(previewBox);
+previewBox.querySelector('.proof-scroll').append(control('editPreview'));
+const controlsPane = document.createElement('div');
+controlsPane.className = 'edit-fields';
+for (const child of [...previewBox.parentNode.children]) if (child !== previewBox) controlsPane.append(child);
+previewBox.after(controlsPane);
+control('previewEdit').textContent = 'Apply changes to all images';
+control('previewEdit').onclick = () => commitEdits(true);
+window.editorApply = () => commitEdits(false);
+control('proofZoom').onchange = requestLivePreview;
+editForm.oninput = editForm.onchange = requestLivePreview;
+dialog.addEventListener('cancel', event => { if (editingBusy) event.preventDefault(); });
+dialog.addEventListener('close', () => { if(dialog.open) return; ++previewVersion; editorWorkCanvas = null; editorImgId = null; logoFile = logoPromise = keyedLogo = null; control('editPreview').width = 1; });
+control('qualitySlider').closest('.control-panel').insertAdjacentHTML('afterbegin', `
+  <label class="pdf-encoding">PDF image encoding<select id="pdfEncoding"><option value="jpeg">JPEG · adjustable quality</option><option value="png">Lossless PNG · text and line art</option></select></label>`);
+control('pdfEncoding').onchange = () => {
+    const lossless = control('pdfEncoding').value === 'png';
+    control('qualitySlider').disabled = lossless;
+    control('qualityVal').textContent = lossless ? 'Lossless' : control('qualitySlider').value + '%';
+    updateEstimate();
 };
-control('editOptions').oninput = () => { control('editPreview').hidden = true; };
+function currentStep() {
+    const r = editorCropRect, overlay = control('editorOverlayCanvas');
+    return { angle: editorRotation, rect: r && r.w > 3 && r.h > 3 ?
+        [r.x/overlay.width, r.y/overlay.height, r.w/overlay.width, r.h/overlay.height] : null };
+}
+// Keep the crop in source coordinates to avoid rasterising a page at each step.
+function imageGeometry(source, steps) {
+    let x=0, y=0, w=source.width, h=source.height, angle=0;
+    for (const step of steps) {
+        angle = (angle + step.angle) % 360;
+        if (!step.rect) continue;
+        let [u,v,a,b] = step.rect;
+        if (angle===90) [u,v,a,b]=[v,1-u-a,b,a];
+        else if (angle===180) [u,v]=[1-u-a,1-v-b];
+        else if (angle===270) [u,v,a,b]=[1-v-b,u,b,a];
+        x+=u*w; y+=v*h; w*=a; h*=b;
+    }
+    return {x,y,w,h,angle};
+}
+function removeBackground(canvas, hex, tolerance) {
+    const count=canvas.width*canvas.height;
+    if (count>8000000) throw Error('Use a logo below 8 megapixels for background removal.');
+    const result=cloneCanvas(canvas), ctx=result.getContext('2d');
+    const image=ctx.getImageData(0,0,result.width,result.height), pixels=image.data;
+    const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+    const seen=new Uint8Array(count), queue=new Int32Array(count);
+    let front=0, end=0;
+    function visit(i) {
+        if (seen[i]) return;
+        seen[i]=1;
+        const p=i*4;
+        if (pixels[p+3] && Math.max(Math.abs(rgb[0]-pixels[p]),Math.abs(rgb[1]-pixels[p+1]),Math.abs(rgb[2]-pixels[p+2]))>tolerance*2.55) return;
+        pixels[p+3]=0; queue[end++]=i;
+    }
+    const w=result.width;
+    for(let x=0;x<w;x++){visit(x);visit(count-w+x);}
+    for(let i=0;i<count;i+=w){visit(i);visit(i+w-1);}
+    while(front<end){
+        const i=queue[front++], col=i%w;
+        if(col) visit(i-1);
+        if(col+1<w) visit(i+1);
+        if(i>=w) visit(i-w);
+        if(i+w<count) visit(i+w);
+    }
+    ctx.putImageData(image,0,0);
+    return result;
+}
+async function readSettings() {
+    const val=id=>control(id).value, num=id=>Number(val(id));
+    const settings={steps:[...geometrySteps,currentStep()], width:num('editWidth'), filter:val('editFilter'), invert:control('editInvert').checked,
+        brightness:num('brightness')/100, contrast:num('contrast')/100, type:val('markType'), text:val('markText').trim(),
+        size:num('markSize')/100, margin:num('markMargin')/100, opacity:num('markOpacity')/100, color:val('markColor'), position:val('markPosition')};
+    if(settings.type==='text' && !settings.text) throw Error('Enter the watermark text.');
+    if(settings.type==='logo') {
+        const file=control('markLogo').files[0];
+        if(!file) throw Error('Choose a logo image.');
+        if(file!==logoFile){logoFile=file;logoPromise=fileToCanvas(file);keyedLogo=null;}
+        const remove=control('keyLogo').checked, color=val('keyColor'), tolerance=num('keyTolerance');
+        const raw=await logoPromise;
+        if(remove){
+            const key=color+'/'+tolerance;
+            if(keyedLogo?.raw!==raw || keyedLogo.key!==key) keyedLogo={raw,key,canvas:removeBackground(raw,color,tolerance)};
+            settings.logo=keyedLogo.canvas;
+        } else settings.logo=raw;
+    }
+    return settings;
+}
+function drawPage(source,s,limit=Infinity) {
+    const g=imageGeometry(source,s.steps), sideways=g.angle%180!==0;
+    const naturalW=sideways?g.h:g.w, naturalH=sideways?g.w:g.h;
+    const fullW=s.width || Math.max(1,Math.round(naturalW)), fullH=Math.max(1,Math.round(naturalH*fullW/naturalW));
+    if(fullW*fullH>40000000 || Math.max(fullW,fullH)>32767) throw Error('Reduce the output width. This image exceeds the canvas limit.');
+    const scale=Math.min(1,limit/Math.max(fullW,fullH)), c=document.createElement('canvas');
+    const w=c.width=Math.max(1,Math.round(fullW*scale)), h=c.height=Math.max(1,Math.round(fullH*scale));
+    const ctx=c.getContext('2d');
+    ctx.imageSmoothingQuality='high'; ctx.save(); ctx.translate(w/2,h/2);ctx.rotate(g.angle*Math.PI/180);
+    const dw=sideways?h:w, dh=sideways?w:h;
+    ctx.drawImage(source,g.x,g.y,g.w,g.h,-dw/2,-dh/2,dw,dh);ctx.restore();
+    if(s.invert || s.filter!=='original' || s.brightness!==1 || s.contrast!==1) {
+        const adjust=v=>((s.invert?255-v:v)*s.brightness-128)*s.contrast+128;
+        for(let row=0;row<h;row+=128){
+            const strip=ctx.getImageData(0,row,w,Math.min(128,h-row)), p=strip.data;
+            for(let i=0;i<p.length;i+=4){
+                let r=p[i],g=p[i+1],b=p[i+2];
+                if(s.filter==='sepia') [r,g,b]=[.393*r+.769*g+.189*b,.349*r+.686*g+.168*b,.272*r+.534*g+.131*b];
+                else if(s.filter!=='original'){const gray=.2126*r+.7152*g+.0722*b;r=g=b=s.filter==='mono'?(gray>=128?255:0):gray;}
+                p[i]=adjust(r);p[i+1]=adjust(g);p[i+2]=adjust(b);
+            }
+            ctx.putImageData(strip,0,row);
+        }
+    }
+    if(s.type!=='none'){
+        const margin=Math.min(w,h)*s.margin;
+        ctx.globalAlpha=s.opacity;ctx.fillStyle=s.color;
+        const fontSize=Math.max(1,Math.min(w,h)*s.size*.45);
+        ctx.font='600 '+fontSize+'px system-ui';ctx.textBaseline='top';
+        const factor=s.logo?Math.min(w*s.size/s.logo.width,h*s.size/s.logo.height):1;
+        const mw=s.logo?s.logo.width*factor:Math.min(w-2*margin,ctx.measureText(s.text).width);
+        const mh=s.logo?s.logo.height*factor:fontSize;
+        const x=s.position==='center'?(w-mw)/2:s.position.endsWith('left')?margin:w-margin-mw;
+        const y=s.position==='center'?(h-mh)/2:s.position.startsWith('top')?margin:h-margin-mh;
+        if(s.logo) ctx.drawImage(s.logo,x,y,mw,mh); else ctx.fillText(s.text,x,y,mw);
+    }
+    return {canvas:c,fullW,fullH};
+}
+function editSource(item){return resetAllSources?item.originalCanvas:item.canvas;}
+function requestLivePreview(){
+    clearTimeout(previewTimer);
+    const version=++previewVersion;
+    if(!dialog.open || editingBusy) return;
+    const type=control('markType').value;
+    control('logoCleanup').hidden=control('logoCleanup').disabled=type!=='logo';
+    for(const id of ['markSize','markMargin']) control(id).disabled=type==='none';
+    const preview=control('editPreview');
+    previewTimer=setTimeout(async()=>{
+        try{
+            if(!editForm.checkValidity()) throw Error('Complete the highlighted settings to preview these edits.');
+            const settings=await readSettings();
+            if(version!==previewVersion) return;
+            const actual=control('proofZoom').value==='actual';
+            const limit=actual?Infinity:Math.min(2400,Math.max(640,previewBox.clientWidth*(devicePixelRatio||1),650*(devicePixelRatio||1)));
+            const result=drawPage(editSource(images.find(i=>i.id===editorImgId)),settings,limit);
+            preview.width=result.canvas.width;preview.height=result.canvas.height;
+            preview.getContext('2d').drawImage(result.canvas,0,0);result.canvas.width=1;
+            previewBox.classList.toggle('actual-size',actual);preview.hidden=false;
+            control('proofSize').textContent=result.fullW+' × '+result.fullH+' px at export';
+            control('editError').textContent='';
+        }catch(error){if(version===previewVersion){preview.hidden=true;control('proofSize').textContent=error.message;control('editError').textContent=error.message;}}
+    },65);
+}
+async function commitEdits(all){
+    if(editingBusy || !editForm.reportValidity()) return;
+    const targets=all?images.slice():images.filter(i=>i.id===editorImgId);
+    editingBusy=true;++previewVersion;
+    const modal=dialog.querySelector('.editor-modal');modal.inert=true;
+    const staged=[];
+    try{
+        const settings=await readSettings();
+        for(const [index,item] of targets.entries()){
+            control('proofSize').textContent='Applying edits to image '+(index+1)+' of '+targets.length+'…';
+            if(all) await new Promise(resolve=>setTimeout(resolve,0));
+            staged.push(drawPage(editSource(item),settings).canvas);
+        }
+        targets.forEach((item,i)=>{item.canvas=staged[i];delete item.thumb;delete item.estimatedQuality;});
+        closeEditor();renderThumbs();updateEstimate();toast('Updated '+targets.length+' image'+(targets.length===1?'':'s')+'.');
+    }catch(error){control('editError').textContent=control('proofSize').textContent=error.message;}
+    finally{modal.inert=false;editingBusy=false;}
+}
+
+
+const drafts=document.createElement('details');
+drafts.className='device-draft';
+drafts.innerHTML='<summary>Save an editing session on this device</summary><p>Keep the originals, applied edits, page order and PDF settings for six hours. Save again after making changes.</p><div><button type="button" id="saveDraft">Save session</button><button type="button" id="loadDraft" disabled>Restore session</button><button type="button" id="deleteDraft" disabled>Delete saved session</button></div><p id="draftStatus" role="status"></p>';
+remember.closest('label').after(drafts);
+const draftKey='image-session-v1', draftStatus=control('draftStatus');
+let draftTimer, draftBusy=false;
+function checkDraft(action){
+    if(!database) throw Error('Device storage is unavailable. Allow browser storage or use local downloads.');
+    return cacheTransaction(action==='read'?'readonly':'readwrite',store=>action==='read'?store.get(draftKey):store.delete(draftKey));
+}
+async function refreshDraft(){
+    if(!database || draftBusy) return;
+    try{
+        const saved=await checkDraft('read');
+        clearTimeout(draftTimer);
+        const valid=saved && saved.until>Date.now();
+        control('loadDraft').disabled=control('deleteDraft').disabled=!valid;
+        if(valid){
+            draftStatus.textContent='Saved '+saved.pages.length+' pages. Available until '+new Date(saved.until).toLocaleTimeString()+'.';
+            draftTimer=setTimeout(refreshDraft,Math.max(1,saved.until-Date.now()));
+        }else if(saved){await checkDraft('delete');draftStatus.textContent='The saved editing session expired.';}
+    }catch(error){draftStatus.textContent=error.message;}
+}
+function encodeDraft(canvas){
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('Could not store an edited image.')),'image/png'));
+}
+const exportFields=['pageSizeSelect','marginInput','canvasColor','qualitySlider','pdfEncoding','customNameInput'];
+async function draftAction(action){
+    if(draftBusy) return;
+    const panel=workspace.closest('.work');
+    draftBusy=true;
+    try{
+        if(!database) throw Error('Device storage is unavailable in this browser.');
+        panel.inert=true;
+        if(action==='save'){
+            if(!images.length) throw Error('Add an image before saving a session.');
+            const pages=[];
+            for(const item of images){
+                draftStatus.textContent='Saving page '+(pages.length+1)+' of '+images.length+'…';
+                pages.push({name:item.name,file:item.file,edited:item.canvas===item.originalCanvas?null:await encodeDraft(item.canvas)});
+            }
+            const fields=Object.fromEntries(exportFields.map(id=>[id,control(id).value]));
+            const saved={pages,fields,orientation,fnMode,until:Date.now()+21600000};
+            await cacheTransaction('readwrite',store=>store.put(saved,draftKey));
+        }else if(action==='delete'){
+            await checkDraft('delete');draftStatus.textContent='Saved editing session deleted.';
+        }else{
+            const saved=await checkDraft('read');
+            if(!saved || saved.until<=Date.now()) throw Error('This session has expired.');
+            if(images.length && !window.confirm('Replace the current pages with the saved editing session?')) return;
+            const restored=[];
+            for(const page of saved.pages){
+                const originalCanvas=await fileToCanvas(page.file);
+                const canvas=page.edited?await fileToCanvas(page.edited):originalCanvas;
+                restored.push({id:nextId++,name:page.name,file:page.file,originalCanvas,canvas});
+            }
+            images=restored;pageIndex=0;
+            for(const id of exportFields) control(id).value=saved.fields[id];
+            document.querySelector('.orient-btn[data-orient="'+saved.orientation+'"]')?.click();
+            const nameButtons={default:'fnModeDefault',clean:'fnModeClean',custom:'fnModeCustom'};
+            control(nameButtons[saved.fnMode])?.click();
+            workspace.classList.add('active');uploadZone.classList.add('has-file');
+            control('uzTitle').textContent=images.length+' images loaded';
+            control('convertBtn').disabled=control('batchBtn').disabled=false;
+            onQualityInput();control('pdfEncoding').onchange();renderThumbs();updateFnPreview();updateEstimate();
+            toast('Restored '+images.length+' pages.');
+        }
+    }catch(error){draftStatus.textContent=error.name==='QuotaExceededError'?'Browser storage is full. Your current pages are still open.':error.message;return;}
+    finally{draftBusy=false;panel.inert=false;}
+    await refreshDraft();
+}
+for(const [id,action] of [['saveDraft','save'],['loadDraft','restore'],['deleteDraft','delete']])
+    control(id).onclick=()=>draftAction(action);
+drafts.ontoggle=()=>{if(drafts.open)refreshDraft();};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDraft();});
 
 } if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start(); })();
