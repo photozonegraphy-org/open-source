@@ -94,6 +94,14 @@
         }
         $("cards").replaceChildren(frag);
         $("prev").disabled = current === 0; $("next").disabled = current >= pages - 1;
+        const jump = $("jump");
+        if (jump) {
+            $("jumpLabel").hidden = pages < 2;
+            if (jump.options.length !== pages) {
+                jump.replaceChildren(...Array.from({ length: pages }, (_, i) => new Option(String(i + 1), String(i))));
+            }
+            jump.value = String(current);
+        }
         $("pageNo").textContent = filtered.length ? "Page " + (current + 1) + " of " + pages + " · " + filtered.length + " images" : "No matching images";
         selection();
     }
@@ -111,6 +119,7 @@
     $("proof").onclose = () => { proofGeneration++; URL.revokeObjectURL(previewURL); previewURL = null; previewId = null; $("proofImage").removeAttribute("src"); };
     $("close").onclick = () => $("proof").close();
     for (const [id, step] of [["backProof", -1], ["forwardProof", 1]]) $(id).onclick = () => { const data = matching(), i = data.findIndex(r => r.id === previewId); if (data[i + step]) showProof(data[i + step]); };
+    if ($("jump")) $("jump").onchange = () => { current = Number($("jump").value); paint(); };
     $("prev").onclick = () => { current--; paint(); }; $("next").onclick = () => { current++; paint(); };
     $("search").oninput = $("sort").onchange = () => { current = 0; paint(); };
     $("select").onclick = () => { for (const r of matching()) selected.add(r.id); paint(); }; $("none").onclick = () => { selected.clear(); paint(); };
