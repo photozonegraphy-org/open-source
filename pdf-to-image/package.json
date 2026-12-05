@@ -1,0 +1,18 @@
+{
+  "name": "@photozonegraphy/pdf-to-image",
+  "version": "1.0.0",
+  "description": "Local PDF-to-image workspace and browser API with PNG, JPG, WebP and ZIP export.",
+  "type": "module",
+  "license": "MIT",
+  "author": "PhotoZone Graphy",
+  "keywords": ["pdf-to-image", "pdf", "png", "jpeg", "webp", "browser", "offline", "photozonegraphy"],
+  "engines": {"node": ">=22"},
+  "exports": {".": "./src/engine.js", "./package.json": "./package.json"},
+  "bin": {"photozone-pdf-to-image": "./bin/serve.js"},
+  "files": ["index.html", "config.js", "assets/", "src/", "bin/", "vendor/", "test/", "THIRD_PARTY_NOTICES.md"],
+  "scripts": {"start": "node bin/serve.js", "test": "node --test test/*.test.js"},
+  "homepage": "https://github.com/photozonegraphy-org/open-source/tree/main/pdf-to-image",
+  "repository": {"type": "git", "url": "git+https://github.com/photozonegraphy-org/open-source.git", "directory": "pdf-to-image"},
+  "bugs": {"url": "https://github.com/photozonegraphy-org/open-source/issues"},
+  "publishConfig": {"access": "public", "registry": "https://registry.npmjs.org/"}
+}
