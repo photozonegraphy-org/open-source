@@ -141,7 +141,7 @@
     function add(input) {
         if (locked) return;
         let skipped = 0;
-        for (const file of input) { if (files.length >= 5 || file.size > 50 * 1024 * 1024 || (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf")) { skipped++; continue; } files.push(file); }
+        for (const file of input) { if (files.length >= 5 || file.size > 100 * 1024 * 1024 || (!/\.pdf$/i.test(file.name) && file.type !== "application/pdf")) { skipped++; continue; } files.push(file); }
         renderQueue(); say(files.length + " PDF(s) ready." + (skipped ? " Skipped " + skipped + " file(s). Check type, size and queue limit." : ""));
     }
     $("pick").onclick = () => $("files").click(); $("files").onchange = () => { add($("files").files); $("files").value = ""; };
