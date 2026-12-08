@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhotoZone SVG Capture</title><link rel="stylesheet" href="ui.css"></head>
+<body class="popup">
+<div class="hd"><img src="icons/48.png" alt="">PhotoZone SVG Capture</div>
+<div class="list">
+ <button class="item" data-mode="element"><span><b>Pick an element</b><small>Hover and click any part of the page</small></span><kbd id="k-element"></kbd></button>
+ <button class="item" data-mode="region"><span><b>Select an area</b><small>Drag a rectangle</small></span><kbd id="k-region"></kbd></button>
+ <button class="item" data-mode="viewport"><span><b>Visible area</b><small>What you see right now</small></span><kbd id="k-viewport"></kbd></button>
+ <button class="item" data-mode="page"><span><b>Full page</b><small>Top to bottom, one image</small></span><kbd id="k-page"></kbd></button>
+ <button class="item" id="open"><span><b>Open an SVG file</b><small>Convert to PNG, JPG or WebP</small></span></button>
+</div>
+<div class="ft"><a href="guide.html" target="_blank">Guide</a><a href="options.html" target="_blank">Settings</a></div>
+<script src="lib/store.js"></script><script src="popup.js"></script>
+</body></html>

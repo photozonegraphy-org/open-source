@@ -1,0 +1,31 @@
+{
+  "name": "@photozonegraphy/svg-capture",
+  "version": "1.0.0",
+  "description": "Capture any web page, area or element as a faithful SVG, then export PNG, JPG or WebP at an exact scale, width or file size. Browser library and Chrome, Edge and Firefox extension.",
+  "keywords": ["svg", "screenshot", "capture", "dom-to-svg", "html-to-image", "png", "jpg", "webp", "browser-extension", "chrome-extension", "firefox", "photozone"],
+  "homepage": "https://github.com/photozonegraphy-org/open-source/tree/main/PhotoZone-SVG-Capture#readme",
+  "bugs": { "url": "https://github.com/photozonegraphy-org/open-source/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/photozonegraphy-org/open-source.git", "directory": "PhotoZone-SVG-Capture" },
+  "license": "MIT",
+  "author": "PhotoZone Graphy (https://photozonegraphy.com)",
+  "main": "./dist/svg-capture.js",
+  "module": "./dist/svg-capture.mjs",
+  "browser": "./dist/svg-capture.js",
+  "unpkg": "./dist/svg-capture.js",
+  "jsdelivr": "./dist/svg-capture.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": { "types": "./types/index.d.ts", "import": "./dist/svg-capture.mjs", "require": "./dist/svg-capture.js", "default": "./dist/svg-capture.js" },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": true,
+  "files": ["dist", "types", "README.md", "AI-SETUP.md", "AGENTS.md", "llms.txt", "CHANGELOG.md", "PRIVACY.md", "THIRD-PARTY-NOTICES.md", "LICENSE"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack:extension": "node scripts/build.mjs && node scripts/pack.mjs",
+    "test": "node scripts/build.mjs && node scripts/check.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "engines": { "node": ">=18" },
+  "publishConfig": { "access": "public" }
+}

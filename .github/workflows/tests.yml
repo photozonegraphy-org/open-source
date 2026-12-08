@@ -26,3 +26,22 @@ jobs:
 
       - name: Run automated tests
         run: node text-case-converter/tests/test.cjs
+
+  svg-capture:
+    name: Check SVG Capture
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PhotoZone-SVG-Capture
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Build and check
+        run: npm test

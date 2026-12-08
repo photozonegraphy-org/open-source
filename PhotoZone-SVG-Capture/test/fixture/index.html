@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Fixture</title>
+<style>
+@font-face{font-family:"Test Sans";src:url(dmsans.ttf) format("truetype");font-weight:100 1000}
+:root{--a:#2855a0}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.5 "Test Sans",sans-serif;color:#14181f;background:#f3f5f8}
+header.top{position:fixed;top:0;left:0;right:0;height:52px;background:#fff;border-bottom:1px solid #dde1e7;display:flex;align-items:center;padding:0 20px;gap:16px;z-index:5}
+header.top b{font-weight:800}
+header.top nav a{color:var(--a);text-decoration:none;margin-right:14px}
+main{padding:72px 20px 40px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(20,30,60,.12),0 1px 2px rgba(0,0,0,.08);border:1px solid #e3e7ee}
+.card h2{margin:0 0 8px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.grad{height:70px;border-radius:10px;background:linear-gradient(120deg,#ff7a59,#ffcc4d 50%,#44c2b3);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,.35)}
+.radial{height:70px;margin-top:10px;border-radius:50% 12px;background:radial-gradient(circle at 30% 30%,#fff,#6b4bff 60%,#1b1055)}
+.borders{margin-top:10px;height:60px;border-top:4px solid #e11;border-right:4px dashed #1a1;border-bottom:4px dotted #11e;border-left:8px double #888;border-radius:6px 20px 6px 20px;padding:8px}
+.tx{display:inline-block;transform:rotate(-6deg);background:#fde68a;padding:6px 12px;border-radius:6px;margin:12px 6px}
+.badge::before{content:"NEW";background:#e11d48;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:2px}
+.badge::after{content:" ✓";color:#16a34a}
+.scroll{height:80px;overflow:auto;border:1px solid #ccd;border-radius:8px;padding:6px;background:#fafbff}
+.scroll p{margin:0 0 6px}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #d9dee6;padding:6px 8px;text-align:left}th{background:#eef2f8}
+ul{margin:6px 0;padding-left:22px}ol li::marker{color:#c2570c;font-weight:700}
+.flex{display:flex;gap:8px;margin-top:8px}.flex span{flex:1;background:#e8f0ff;border-radius:8px;padding:8px;text-align:center}
+.clip{width:90px;height:60px;background:#0ea5e9;clip-path:polygon(0 0,100% 20%,80% 100%,0 80%);display:inline-block}
+.blur{display:inline-block;width:70px;height:50px;background:#f43f5e;filter:blur(3px);border-radius:8px;margin-left:10px}
+.blend{display:inline-block;width:60px;height:50px;background:#22d3ee;mix-blend-mode:multiply;margin-left:-20px;border-radius:50%}
+.op{opacity:.4;background:#111;color:#fff;padding:4px 8px;border-radius:4px;display:inline-block}
+input,select,textarea,button{font:inherit}
+.form{display:grid;gap:8px}
+.form input[type=text],.form select,.form textarea{padding:8px;border:1px solid #c7ccd6;border-radius:8px;width:100%}
+button.pri{background:var(--a);color:#fff;border:0;padding:9px 16px;border-radius:8px;font-weight:600}
+.sticky{position:sticky;top:60px;background:#fffbe6;border:1px solid #f1d98a;padding:8px;border-radius:8px}
+.cookie{position:fixed;right:16px;bottom:16px;background:#111827;color:#fff;padding:12px 16px;border-radius:12px;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+img.round{border-radius:50%;width:96px;height:96px;object-fit:cover}
+.bgimg{height:80px;border-radius:10px;background:url(photo.png) center/cover,#ccc;margin-top:8px}
+.pr{margin-top:8px}
+details{margin-top:8px;border:1px solid #d9dee6;border-radius:8px;padding:6px 10px}
+.wide{grid-column:1/-1}
+.fa{font-family:"DejaVu Sans";font-size:22px}
+.rtl{direction:rtl;text-align:right;background:#fff;padding:6px;border-radius:6px}
+</style></head>
+<body>
+<header class="top"><b>Fixture Co.</b><nav><a href="#">Home</a><a href="#">Docs</a><a href="#">Pricing</a></nav><span style="margin-left:auto;color:#667">v1.0</span></header>
+<main>
+ <section class="card"><h2>Gradients, shadows and borders</h2>
+  <div class="grad">Linear gradient text-shadow</div><div class="radial"></div><div class="borders">Mixed borders and corners</div>
+  <div><span class="tx">Rotated chip</span><span class="clip"></span><span class="blur"></span><span class="blend"></span><span class="op">Opacity .4</span></div>
+ </section>
+ <section class="card"><h2 class="badge">Pseudo elements</h2>
+  <p>Ordered list with a styled marker and <b>bold</b>, <i>italic</i>, <u>underline</u> and <code>code</code> text.</p>
+  <ol><li>First step</li><li>Second step</li><li>Third step</li></ol>
+  <ul><li>Alpha</li><li>Beta</li></ul>
+  <div class="scroll" id="sc"><p>Scrolled row 1</p><p>Scrolled row 2</p><p>Scrolled row 3</p><p>Scrolled row 4</p><p>Scrolled row 5</p><p>Scrolled row 6</p><p>Scrolled row 7</p></div>
+ </section>
+ <section class="card"><h2>Table and layout</h2>
+  <table><tr><th>Name</th><th>Role</th><th>Score</th></tr><tr><td>Ada</td><td>Engineer</td><td>98</td></tr><tr><td>Lin</td><td>Designer</td><td>91</td></tr></table>
+  <div class="flex"><span>One</span><span>Two</span><span>Three</span></div>
+  <div class="sticky">Sticky note</div>
+  <p class="rtl">مرحبا بالعالم — right to left</p>
+ </section>
+ <section class="card form"><h2>Form controls</h2>
+  <input type="text" value="Jane Doe" aria-label="Name"><input type="text" placeholder="Placeholder text" aria-label="p">
+  <select aria-label="s"><option>Alpha</option><option selected>Bravo</option></select>
+  <textarea rows="2" aria-label="t">Hello from a textarea</textarea>
+  <label><input type="checkbox" checked> Checked box</label> <label><input type="radio" checked> Radio</label>
+  <input type="range" value="60"><button class="pri" type="button">Primary button</button>
+  <details open><summary>Details open</summary>Hidden text now visible.</details>
+ </section>
+ <section class="card wide"><h2>Media</h2>
+  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+   <img class="round" src="photo.png" alt="">
+   <canvas id="cv" width="160" height="90" style="border-radius:8px"></canvas>
+   <svg id="sv" width="120" height="80" viewBox="0 0 120 80"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff7a59"/><stop offset="1" stop-color="#6b4bff"/></linearGradient></defs><rect width="120" height="80" rx="12" fill="url(#g1)"/><circle cx="60" cy="40" r="22" fill="none" stroke="#fff" stroke-width="5"/><use href="#ico" x="46" y="26"/></svg>
+   <svg width="0" height="0" style="position:absolute"><symbol id="ico" viewBox="0 0 24 24" width="28" height="28"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" fill="#fff"/></symbol></svg>
+   <iframe src="inner.html" width="220" height="90" style="border:1px solid #ccd;border-radius:8px"></iframe>
+   <x-card><span slot="title">Slotted title</span></x-card>
+   <span class="fa">★ ☆ ✓</span>
+  </div>
+  <div class="bgimg"></div>
+ </section>
+</main>
+<div class="cookie">We use cookies. <u>Accept</u></div>
+<script>
+const g=document.getElementById('cv').getContext('2d');g.fillStyle='#0f172a';g.fillRect(0,0,160,90);g.fillStyle='#38bdf8';g.beginPath();g.arc(80,45,28,0,7);g.fill();g.fillStyle='#fff';g.font='14px sans-serif';g.fillText('canvas',58,50);
+document.getElementById('sc').scrollTop=40;
+customElements.define('x-card',class extends HTMLElement{constructor(){super();const r=this.attachShadow({mode:'open'});r.innerHTML='<style>div{border:2px solid #7c3aed;border-radius:10px;padding:8px 12px;background:#f5f3ff;color:#4c1d95;font-weight:700}</style><div>Shadow: <slot name="title">none</slot></div>'}});
+</script>
+</body></html>

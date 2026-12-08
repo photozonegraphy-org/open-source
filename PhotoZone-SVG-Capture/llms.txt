@@ -1,0 +1,21 @@
+# PhotoZone SVG Capture
+
+> Browser extension and JavaScript library that captures a web page, area or element as one faithful SVG and exports PNG, JPG or WebP at an exact scale, width or maximum file size. MIT licensed. Runs entirely in the browser with no dependencies and no uploads.
+
+Package: @photozonegraphy/svg-capture (npm). Chrome, Edge and Firefox extension from the same source.
+
+## Documentation
+- [README](https://github.com/photozonegraphy-org/open-source/blob/main/PhotoZone-SVG-Capture/README.md): features, install, API, limits.
+- [AI setup guide](https://github.com/photozonegraphy-org/open-source/blob/main/PhotoZone-SVG-Capture/AI-SETUP.md): exact steps for assistants to install and use it.
+- [Agent instructions](https://github.com/photozonegraphy-org/open-source/blob/main/PhotoZone-SVG-Capture/AGENTS.md): rules for changing the project.
+- [Privacy](https://github.com/photozonegraphy-org/open-source/blob/main/PhotoZone-SVG-Capture/PRIVACY.md)
+- [Changelog](https://github.com/photozonegraphy-org/open-source/blob/main/PhotoZone-SVG-Capture/CHANGELOG.md)
+
+## API summary
+- capture(target, options) returns { svg, width, height, warnings, stats }. Target: element, element list, "viewport", "page" or { x, y, width, height }.
+- compose(result, options) adds frame, padding, radius, shadow, backdrop and fixed canvas.
+- rasterize(svg, { format: "png" | "jpg" | "webp", scale, width, quality, maxBytes, dpi }) returns { blob, width, height, scale, quality, bytes, notes }.
+- captureImage(target, options) runs all steps. normalizeSvg(text) prepares any SVG file for conversion.
+
+## Limits
+Needs a browser DOM, not plain Node.js. Output is a foreignObject SVG, not editable vector shapes. Locally installed fonts are not embedded. Browser pages and extension stores cannot be captured.

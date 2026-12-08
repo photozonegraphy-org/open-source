@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG Capture Studio</title><link rel="stylesheet" href="ui.css"></head>
+<body>
+<header class="top">
+ <a class="brand" href="studio.html"><img src="icons/48.png" alt="">SVG Capture Studio</a>
+ <span class="sp"></span>
+ <nav>
+  <button class="btn sm" id="openBtn">Open SVG file</button>
+  <a class="btn sm hide-sm" href="guide.html" target="_blank">Guide</a>
+  <a class="btn sm hide-sm" href="options.html" target="_blank">Settings</a>
+ </nav>
+ <input type="file" id="file" accept=".svg,image/svg+xml" class="hide">
+</header>
+<div class="studio" id="app">
+ <div class="stage">
+  <div class="view" id="view"><div class="empty" id="empty">
+    <h2>No capture yet</h2>
+    <p class="mut">Start a capture from the extension icon on any website, or drop an SVG file here to convert it to PNG, JPG or WebP.</p>
+    <button class="btn pri" id="openBtn2">Open SVG file</button>
+  </div><div class="holder checker hide" id="holder"><img id="img" alt="Capture preview"></div></div>
+  <div class="statusbar" id="status"></div>
+ </div>
+ <aside class="panel hide" id="panel">
+  <div class="sec"><h3>Export</h3>
+   <div class="row one"><div class="seg" id="format" role="group" aria-label="Format"><button data-v="svg">SVG</button><button data-v="png">PNG</button><button data-v="jpg">JPG</button><button data-v="webp">WebP</button></div></div>
+   <div class="row" data-for="raster"><label class="f"><span>Scale</span><select id="scale"><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="6">6×</option><option value="8">8×</option></select></label>
+    <label class="f"><span>Or exact width (px)</span><input type="number" id="width" min="16" max="16384" placeholder="Auto"></label></div>
+   <div class="row one" data-for="lossy"><label class="f"><span>Quality <em id="qv"></em></span><input type="range" id="quality" min="0.3" max="1" step="0.01"></label></div>
+   <div class="row" data-for="raster"><label class="f"><span>Maximum file size</span><div class="inline"><input type="number" id="maxSize" min="1" placeholder="Off"><select id="maxUnit" style="width:92px"><option>KB</option><option>MB</option></select></div></label>
+    <label class="f" data-for="dpi"><span>Resolution (DPI)</span><select id="dpi"><option value="0">Not set</option><option value="72">72</option><option value="96">96</option><option value="150">150</option><option value="300">300</option><option value="600">600</option></select></label></div>
+   <div class="row" data-for="raster"><label class="f"><span>Background</span><select id="background"><option value="auto">Automatic</option><option value="white">White</option><option value="custom">Custom colour</option></select></label>
+    <label class="f" id="bgColorWrap"><span>Colour</span><input type="color" id="bgColor"></label></div>
+  </div>
+  <div class="sec"><h3>Presentation</h3>
+   <div class="row"><label class="f"><span>Frame</span><select id="frame"><option value="none">None</option><option value="browser">Browser, light</option><option value="window">Browser, dark</option></select></label>
+    <label class="f"><span>Frame title</span><input type="text" id="title" placeholder="example.com"></label></div>
+   <div class="row"><label class="f"><span>Padding <em id="padv"></em></span><input type="range" id="padding" min="0" max="240" step="4"></label>
+    <label class="f"><span>Corner radius <em id="radv"></em></span><input type="range" id="radius" min="0" max="64" step="1"></label></div>
+   <div class="row one"><label class="chk"><input type="checkbox" id="shadow">Drop shadow</label></div>
+   <div class="row"><label class="f"><span>Backdrop</span><select id="bgStyle"><option value="transparent">None</option><option value="white">White</option><option value="solid">Solid colour</option><option value="linear">Linear gradient</option><option value="radial">Radial gradient</option></select></label>
+    <div class="f" id="colors"><span>Colours</span><div class="inline"><input type="color" id="colorA" aria-label="Colour one"><input type="color" id="colorB" aria-label="Colour two"></div></div></div>
+   <div class="row one" id="angleWrap"><label class="f"><span>Angle <em id="angv"></em></span><input type="range" id="angle" min="0" max="360" step="5"></label></div>
+   <div class="row one"><label class="f"><span>Canvas</span><select id="canvas"><option value="auto">Fit content</option><option value="1200x630">Social card, 1200×630</option><option value="1080x1080">Square, 1080×1080</option><option value="1080x1350">Portrait, 1080×1350</option><option value="1920x1080">Full HD, 1920×1080</option><option value="custom">Custom size</option></select></label></div>
+   <div class="row hide" id="customCanvas"><label class="f"><span>Width</span><input type="number" id="cw" min="16" max="8000"></label><label class="f"><span>Height</span><input type="number" id="ch" min="16" max="8000"></label></div>
+  </div>
+  <div class="sec"><h3>File</h3>
+   <div class="row one"><label class="f"><span>File name</span><input type="text" id="filename" spellcheck="false"></label></div>
+   <div class="row one"><span class="mut" style="font-size:12px">Tokens: {site} {title} {date} {time} {width} {height} {scale}</span></div>
+   <div class="row one" data-for="svg"><label class="chk"><input type="checkbox" id="minify">Smaller SVG file</label></div>
+   <div class="row one"><button class="btn sm" id="reset" type="button">Reset all options</button></div>
+  </div>
+  <div class="actions">
+   <button class="btn pri" id="download">Download</button>
+   <div class="two"><button class="btn" id="copy">Copy image</button><button class="btn" id="zip">Download all (ZIP)</button></div>
+  </div>
+ </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="lib/store.js"></script><script src="lib/svg-capture.js"></script><script src="studio.js"></script>
+</body></html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "PhotoZone SVG Capture",
+  "short_name": "SVG Capture",
+  "version": "1.0.0",
+  "description": "Capture any page, area or element as a faithful SVG, then export PNG, JPG or WebP at an exact size. Runs on your device.",
+  "author": "PhotoZone Graphy",
+  "homepage_url": "https://github.com/photozonegraphy-org/open-source/tree/main/PhotoZone-SVG-Capture",
+  "browser_specific_settings": { "gecko": { "id": "svg-capture@photozonegraphy.com", "strict_min_version": "128.0", "data_collection_permissions": { "required": ["none"] } } },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["<all_urls>"],
+  "action": { "default_title": "PhotoZone SVG Capture", "default_popup": "popup.html" },
+  "background": { "scripts": ["lib/store.js", "background.js"] },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "commands": {
+    "capture-viewport": { "suggested_key": { "default": "Alt+Shift+V" }, "description": "Capture the visible area" },
+    "capture-page": { "suggested_key": { "default": "Alt+Shift+P" }, "description": "Capture the full page" },
+    "capture-element": { "suggested_key": { "default": "Alt+Shift+E" }, "description": "Pick an element to capture" },
+    "capture-region": { "suggested_key": { "default": "Alt+Shift+R" }, "description": "Draw an area to capture" }
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG Capture guide</title><link rel="stylesheet" href="ui.css"></head>
+<body>
+<header class="top"><a class="brand" href="studio.html"><img src="icons/48.png" alt="">SVG Capture</a><span class="sp"></span><nav><a class="btn sm" href="options.html">Settings</a></nav></header>
+<main class="page">
+ <h1>Guide</h1>
+ <p class="lead">Capture a web page as one SVG, then turn it into PNG, JPG or WebP at the size you need. Everything happens on your device.</p>
+
+ <h2>Take a capture</h2>
+ <ol>
+  <li>Open the website you want to capture.</li>
+  <li>Click the extension icon. If you do not see it, open the puzzle-piece menu in your browser toolbar and pin PhotoZone SVG Capture.</li>
+  <li>Choose what to capture. The studio opens in a new tab when it is ready.</li>
+ </ol>
+ <table>
+  <tr><th>Option</th><th>Use it for</th></tr>
+  <tr><td>Pick an element</td><td>A card, chart, table, nav bar or any part of a page. Hover to preview, click to capture. Press the up arrow to select the parent, down to go back, Escape to cancel.</td></tr>
+  <tr><td>Select an area</td><td>Any rectangle you draw, even across several elements.</td></tr>
+  <tr><td>Visible area</td><td>Exactly what the window shows right now.</td></tr>
+  <tr><td>Full page</td><td>The whole page from top to bottom. Scroll once first so lazy images have loaded.</td></tr>
+ </table>
+ <p>Shortcuts: <kbd>Alt Shift E</kbd> element, <kbd>Alt Shift R</kbd> area, <kbd>Alt Shift V</kbd> visible area, <kbd>Alt Shift P</kbd> full page. You can change them in your browser.</p>
+
+ <h2>Export in the studio</h2>
+ <p>The right panel controls the file. The status bar under the preview always shows the real result: pixel size and file size.</p>
+ <ul>
+  <li><b>Format.</b> SVG keeps one scalable file. PNG is lossless and supports transparency. JPG is smallest for photos. WebP is usually smaller than both.</li>
+  <li><b>Scale.</b> 2× doubles the pixels for sharp screens. Use 3× or 4× for print or large posters. Or type an exact width and the height follows.</li>
+  <li><b>Maximum file size.</b> Enter a limit such as 200 KB. For JPG and WebP the studio lowers quality until the file fits, then reduces pixels only if it must. PNG has no quality setting, so it reduces pixels.</li>
+  <li><b>Resolution.</b> DPI is stored in PNG and JPG files so print software opens them at the right physical size.</li>
+  <li><b>Presentation.</b> Add padding, rounded corners, a shadow, a browser frame and a gradient backdrop. Pick a canvas such as 1200×630 for social cards. The content is scaled to fit.</li>
+  <li><b>File name.</b> Use tokens such as <code>{site}</code>, <code>{date}</code> and <code>{width}</code>.</li>
+  <li><b>Copy image</b> puts a PNG on your clipboard. <b>Download all</b> saves SVG, PNG, JPG and WebP in one ZIP.</li>
+ </ul>
+
+ <h2>Convert an SVG file</h2>
+ <p>Click Open SVG file or drop a file on the studio. It exports to PNG, JPG and WebP with the same size, quality and presentation controls. Images inside the SVG must be embedded as data. A browser cannot load linked files while converting.</p>
+
+ <h2>Get the best result</h2>
+ <ul>
+  <li>Let the page finish loading, and open menus or tabs before you capture.</li>
+  <li>Hide chat widgets or banners with Settings, or turn on Hide fixed and sticky elements.</li>
+  <li>If a picture from another domain is missing, allow all websites in Settings.</li>
+  <li>Fonts installed on your computer are not embedded, so another computer may show a similar font. Web fonts are embedded. A notice tells you when this applies.</li>
+  <li>Very large pages can exceed the browser canvas limit. The studio lowers the scale automatically and says so.</li>
+ </ul>
+
+ <h2>Privacy</h2>
+ <p>Nothing is uploaded. Typed form values show as dots, password fields are always hidden, and any element with <code>data-private</code> becomes a blank box. A capture shows whatever is on the page, so look at it before you share it.</p>
+
+ <h2>What this is, and is not</h2>
+ <p>The SVG contains the page as live HTML and CSS inside a single SVG, with images and fonts embedded. It looks like the page and scales without losing sharpness. It is not a set of editable vector shapes, so text and boxes are not separate objects in Illustrator or Figma.</p>
+ <p class="mut">Some pages cannot be captured: browser pages, extension stores and file URLs. Video shows its current frame.</p>
+</main>
+</body></html>

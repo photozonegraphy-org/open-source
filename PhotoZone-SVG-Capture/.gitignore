@@ -1,0 +1,12 @@
+node_modules/
+dist-extension/
+*.tgz
+.DS_Store
+test/out/
+out*.png
+studio_*.png
+ext_*.png
+side.png
+dl.jpg
+out.svg
+__pycache__/

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SVG Capture settings</title><link rel="stylesheet" href="ui.css"></head>
+<body>
+<header class="top"><a class="brand" href="studio.html"><img src="icons/48.png" alt="">SVG Capture</a><span class="sp"></span><nav><a class="btn sm" href="guide.html">Guide</a></nav></header>
+<main class="page">
+ <h1>Settings</h1>
+ <p class="lead">These options apply to every new capture. Export options such as format and size are saved from the studio.</p>
+ <div class="group"><h2 style="margin-top:0">Capture quality</h2>
+  <div class="row"><label class="f"><span>Images</span><select id="images"><option value="original">Keep original quality</option><option value="optimize">Optimize to reduce size</option><option value="none">Leave images out</option></select></label>
+   <label class="f"><span>Optimized image quality</span><input type="number" id="imageQuality" min="0.3" max="1" step="0.01"></label></div>
+  <div class="row"><label class="f"><span>Longest image edge when optimizing (px)</span><input type="number" id="imageMaxEdge" min="400" max="8000" step="100"></label>
+   <label class="f"><span>Web fonts</span><select id="fonts"><option value="embed">Embed in the SVG</option><option value="none">Do not embed</option></select></label></div>
+  <div class="row one"><label class="chk"><input type="checkbox" id="pseudo">Include generated content (::before and ::after)</label></div>
+ </div>
+ <div class="group"><h2 style="margin-top:0">Privacy</h2>
+  <div class="row one"><label class="f"><span>Typed form values</span><select id="mask"><option value="values">Hide with dots (recommended)</option><option value="none">Show as typed</option></select></label></div>
+  <div class="row one"><label class="f"><span>Always blank out (CSS selector)</span><input type="text" id="redact" spellcheck="false"></label></div>
+  <div class="row one"><label class="f"><span>Always leave out (CSS selector)</span><input type="text" id="exclude" placeholder=".ad, #cookie-banner" spellcheck="false"></label></div>
+  <div class="row one"><label class="chk"><input type="checkbox" id="hideFixed">Hide fixed and sticky elements such as headers and chat buttons</label></div>
+  <p class="mut" style="font-size:13px;margin:10px 0 0">Password fields are always hidden. A capture can contain anything visible on the page, so check it before sharing.</p>
+ </div>
+ <div class="group"><h2 style="margin-top:0">Images from other websites</h2>
+  <p class="mut" style="margin-top:0">Most pages work without extra access. If a picture or font on another domain is missing from the capture, allow the extension to download it on your behalf. Downloads send no cookies.</p>
+  <button class="btn" id="perm">Allow all websites</button> <span id="permState" class="mut" style="margin-left:10px"></span>
+ </div>
+ <div class="group"><h2 style="margin-top:0">Keyboard shortcuts</h2>
+  <p class="mut" style="margin-top:0" id="keys"></p>
+  <p class="mut" style="margin-bottom:0;font-size:13px">Change them on <code>chrome://extensions/shortcuts</code> in Chrome and Edge, or from the gear menu on the Add-ons page in Firefox.</p>
+ </div>
+ <p><button class="btn pri" id="save">Save settings</button> <button class="btn" id="reset">Reset everything</button> <span id="msg" class="mut" style="margin-left:10px"></span></p>
+</main>
+<script src="lib/store.js"></script><script src="options.js"></script>
+</body></html>

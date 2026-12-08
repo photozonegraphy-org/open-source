@@ -9,6 +9,7 @@ This MIT-licensed monorepo contains reusable digital utilities. AI coding agents
 - Never introduce credentials, private user data, undisclosed tracking or unnecessary network requests.
 - Preserve copyright notices and third-party license terms.
 - Test changes before submitting them. For the Text Case Converter, run `node text-case-converter/tests/test.cjs` from the repository root.
+- For SVG Capture, work in `PhotoZone-SVG-Capture`: read its AGENTS.md, edit `src/`, then run `npm test` there.
 - Update relevant documentation and CHANGELOG.md when behavior changes.
 - Do not deploy, publish releases or modify production infrastructure without maintainer authorization.
 
