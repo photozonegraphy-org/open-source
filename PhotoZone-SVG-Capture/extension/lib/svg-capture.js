@@ -4,7 +4,7 @@
  * Turns any part of a rendered web page into a faithful SVG, then into PNG, JPG or WebP.
  */
 const PZ = (globalThis.PhotoZoneSvgCapture = globalThis.PhotoZoneSvgCapture || {});
-PZ.version = "1.0.0";
+PZ.version = "1.0.1";
 PZ.NS = { svg: "http://www.w3.org/2000/svg", html: "http://www.w3.org/1999/xhtml", xlink: "http://www.w3.org/1999/xlink" };
 
 PZ.defaults = {
@@ -403,13 +403,15 @@ PZ.embedFonts = async function (doc, used, chars, res, warn) {
   const chosen = new Set(), generic = /^(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-serif|ui-sans-serif|ui-monospace|ui-rounded|emoji|math|fangsong|inherit|initial|unset)$/;
   const missing = new Set();
   for (const u of used.values()) {
+    let firstMissing = null, hit = false;
     for (const fam of u.families) {
-      if (generic.test(fam)) continue;
+      if (generic.test(fam)) break;
       const list = byFamily.get(fam);
       if (!list) {
-        missing.add(fam);
+        if (!firstMissing) firstMissing = fam;
         continue;
       }
+      hit = true;
       const wantItalic = /italic|oblique/.test(u.style);
       let pool = list.filter((f) => /italic|oblique/.test(f.style || "") === wantItalic);
       if (!pool.length) pool = list;
@@ -420,7 +422,9 @@ PZ.embedFonts = async function (doc, used, chars, res, warn) {
       };
       for (const f of pool) best = Math.min(best, dist(f));
       for (const f of pool) if (dist(f) === best && PZ.rangeHits(f.range, chars)) chosen.add(f);
+      break;
     }
+    if (!hit && firstMissing) missing.add(firstMissing);
   }
   const rules = [];
   let total = 0;
@@ -520,11 +524,12 @@ PZ.captureExact = async function (target, o, warn, signal) {
   }
 
   /* Where does an absolutely positioned clone find its containing block? Mirrors the browser rule on the source tree. */
+  const shifted = new WeakSet();
   function containingRect(src, rootEl) {
     let p = src.parentElement;
     while (p) {
       const c = gcs(p);
-      if (p === rootEl || c.position !== "static" || c.transform !== "none" || c.perspective !== "none" || (c.filter && c.filter !== "none") || /transform|filter|perspective/.test(c.willChange) || /paint|layout|strict|content/.test(c.contain)) {
+      if (p === rootEl || shifted.has(p) || c.position !== "static" || c.transform !== "none" || c.perspective !== "none" || (c.filter && c.filter !== "none") || /transform|filter|perspective/.test(c.willChange) || /paint|layout|strict|content/.test(c.contain)) {
         const r = p.getBoundingClientRect();
         return p === rootEl ? { left: r.left + p.clientLeft, top: r.top + p.clientTop, root: true } : { left: r.left + p.clientLeft, top: r.top + p.clientTop };
       }
@@ -673,6 +678,31 @@ PZ.captureExact = async function (target, o, warn, signal) {
     }
   }
 
+  /* Text that sits on one line in the page must stay on one line in the SVG, even when another machine measures a glyph a fraction wider. */
+  function singleLine(src, cs) {
+    if (cs.display === "none" || cs.display === "contents" || cs.whiteSpace !== "normal" || PZ.FORM_TAGS.test(src.localName) || src.namespaceURI !== X) return false;
+    let has = false;
+    for (const c of src.children) {
+      if (c.localName === "br" || gcs(c).display !== "inline") return false;
+    }
+    const w = src.ownerDocument.createTreeWalker(src, 4);
+    const range = src.ownerDocument.createRange();
+    let top = null, n = 0;
+    while (w.nextNode()) {
+      const t = w.currentNode;
+      if (!t.data.trim()) continue;
+      if ((n += t.data.length) > 240) return false;
+      has = true;
+      range.selectNodeContents(t);
+      for (const q of range.getClientRects()) {
+        if (!q.width) continue;
+        if (top === null) top = q.top;
+        else if (Math.abs(q.top - top) > 3) return false;
+      }
+    }
+    return has && top !== null;
+  }
+
   function* flat(nodes) {
     for (const n of nodes) {
       if (n.nodeType === 1 && n.localName === "slot" && n.assignedNodes) {
@@ -714,8 +744,21 @@ PZ.captureExact = async function (target, o, warn, signal) {
     } else if (pos === "fixed") {
       const cb = containingRect(src, rootInfo && rootInfo.rootEl);
       Object.assign(extra, { position: "absolute", left: PZ.fmt(r.left - cb.left - (parseFloat(cs.marginLeft) || 0)) + "px", top: PZ.fmt(r.top - cb.top - (parseFloat(cs.marginTop) || 0)) + "px", right: "auto", bottom: "auto" });
-    } else if (pos === "sticky") Object.assign(extra, { position: "relative", top: "auto", left: "auto", right: "auto", bottom: "auto" });
-    if (shift && !(rootInfo && rootInfo.root)) extra.transform = "translate(" + -shift.x + "px," + -shift.y + "px)" + (cs.transform && cs.transform !== "none" ? " " + cs.transform : "");
+    } else if (pos === "sticky") {
+      const keep = [src.style.getPropertyValue("position"), src.style.getPropertyPriority("position")];
+      const sides = ["top", "left", "right", "bottom"].map((k) => [k, src.style.getPropertyValue(k), src.style.getPropertyPriority(k)]);
+      src.style.setProperty("position", "relative", "important");
+      for (const [k] of sides) src.style.setProperty(k, "auto", "important");
+      const n = src.getBoundingClientRect();
+      for (const [k, v, pr] of sides) v ? src.style.setProperty(k, v, pr) : src.style.removeProperty(k);
+      if (keep[0]) src.style.setProperty("position", keep[0], keep[1]);
+      else src.style.removeProperty("position");
+      Object.assign(extra, { position: "relative", top: PZ.fmt(r.top - n.top) + "px", left: PZ.fmt(r.left - n.left) + "px", right: "auto", bottom: "auto" });
+    }
+    if (shift && pos !== "fixed" && !(rootInfo && rootInfo.root)) {
+      shifted.add(src);
+      extra.transform = "translate(" + -shift.x + "px," + -shift.y + "px)" + (cs.transform && cs.transform !== "none" ? " " + cs.transform : "");
+    }
 
     if (tag === "svg" && src.namespaceURI === S) {
       elements++;
@@ -723,13 +766,15 @@ PZ.captureExact = async function (target, o, warn, signal) {
       cloneSvgRoot(src, parent, parentCs, cs, extra);
       return;
     }
-    const outTag = tag === "html" || tag === "body" ? "div" : tag === "canvas" || tag === "video" ? "img" : tag;
+    const outTag = tag === "html" || tag === "body" || tag === "iframe" || tag === "frame" ? "div" : tag === "canvas" || tag === "video" ? "img" : tag;
     const el = mk(outTag);
     elements++;
     const styleTag = el.localName;
     let placeholderCs = null;
     if ((tag === "input" || tag === "textarea") && src.getAttribute("placeholder")) placeholderCs = gcs(src, "::placeholder");
-    if (/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) extra.overflow = "hidden";
+    if (/(auto|scroll)/.test(cs.overflowX)) extra["overflow-x"] = "hidden";
+    if (/(auto|scroll)/.test(cs.overflowY)) extra["overflow-y"] = "hidden";
+    if (!hidden && !redacted && singleLine(src, cs)) extra["text-wrap-mode"] = "nowrap";
     if (hidden) extra.visibility = "hidden";
     if (redacted) Object.assign(extra, { "background-color": "#e4e7ec", "background-image": "none", color: "transparent", "border-color": "#e4e7ec", "box-shadow": "none", "text-shadow": "none", display: cs.display === "inline" ? "inline-block" : cs.display, width: PZ.fmt(r.width) + "px", height: PZ.fmt(r.height) + "px" });
     const markerCs = cs.display === "list-item" && cs.listStyleType !== "none" ? gcs(src, "::marker") : null;
@@ -799,7 +844,7 @@ PZ.captureExact = async function (target, o, warn, signal) {
       }
       const w = inner.defaultView, bodyBg = gcs(inner.documentElement).backgroundColor;
       const holder = mk("div");
-      holder.setAttribute("style", "position:absolute;left:0;top:0;width:" + PZ.fmt(r.width) + "px;height:" + PZ.fmt(r.height) + "px;overflow:hidden;background:" + (PZ.safeColor(bodyBg) || "#fff"));
+      holder.setAttribute("style", "position:absolute;left:0;top:0;width:" + PZ.fmt(src.clientWidth) + "px;height:" + PZ.fmt(src.clientHeight) + "px;overflow:hidden;background:" + (PZ.safeColor(bodyBg) || "#fff"));
       el.setAttribute("style", "position:relative;overflow:hidden");
       el.append(holder);
       const ir = inner.documentElement.getBoundingClientRect();
@@ -875,7 +920,7 @@ PZ.captureExact = async function (target, o, warn, signal) {
 
     if (o.pseudo) addPseudo(src, cs, el, "::before");
     const sx = src.scrollLeft, sy = src.scrollTop, scrolled = (sx || sy) && /(auto|scroll|hidden|clip)/.test(cs.overflowX + cs.overflowY) ? { x: sx, y: sy } : null;
-    const kids = src.shadowRoot ? flat(src.shadowRoot.childNodes) : src.childNodes;
+    const kids = flat(src.shadowRoot ? src.shadowRoot.childNodes : src.childNodes);
     for (const ch of kids) await visit(ch, el, cs, scrolled, rootInfo && rootInfo.root ? { rootEl: rootInfo.rootEl } : rootInfo);
     if (o.pseudo) addPseudo(src, cs, el, "::after");
   }

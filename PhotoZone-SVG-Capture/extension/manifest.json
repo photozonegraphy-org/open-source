@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PhotoZone SVG Capture",
   "short_name": "SVG Capture",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Capture any page, area or element as a faithful SVG, then export PNG, JPG or WebP at an exact size. Runs on your device.",
   "author": "PhotoZone Graphy",
   "homepage_url": "https://github.com/photozonegraphy-org/open-source/tree/main/PhotoZone-SVG-Capture",

@@ -3,7 +3,7 @@
 This file is written for AI coding assistants and agents such as Claude, ChatGPT, Gemini, Cursor, Copilot and Codex. If a person asked you to "set up", "install", "add" or "use" PhotoZone SVG Capture, follow the matching section below. Do not invent options that are not listed here. If the task is unclear, ask one short question.
 
 Project: https://github.com/photozonegraphy-org/open-source/tree/main/PhotoZone-SVG-Capture
-Package: `@photozonegraphy/svg-capture` (MIT, version 1.0.0)
+Package: `@photozonegraphy/svg-capture` (MIT, version 1.0.1)
 Full reference: `README.md` in the same folder. Machine summary: `llms.txt`.
 
 ## What it is
@@ -25,13 +25,13 @@ A browser library and browser extension. It copies a rendered web page, area or 
 The extension is not in a store. Give the person these steps, adapting to their browser. You cannot click browser UI for them unless you have browser-control tools and they asked you to.
 
 Chrome and Edge:
-1. Get the folder. Either download `photozone-svg-capture-chrome-1.0.0.zip` from the GitHub Releases page and unzip it, or clone the repository, run `npm run pack:extension` inside `PhotoZone-SVG-Capture` (no install step is needed) and unzip `dist-extension/photozone-svg-capture-chrome-1.0.0.zip`.
+1. Get the folder. Either download `photozone-svg-capture-chrome-1.0.1.zip` from the GitHub Releases page and unzip it, or clone the repository, run `npm run pack:extension` inside `PhotoZone-SVG-Capture` (no install step is needed) and unzip `dist-extension/photozone-svg-capture-chrome-1.0.0.zip`.
 2. Open `chrome://extensions` (Edge: `edge://extensions`). Turn on Developer mode.
 3. Choose Load unpacked and select the folder that contains `manifest.json`.
 4. Pin the extension. Open any normal website and click the icon.
 
 Firefox:
-1. Use `photozone-svg-capture-firefox-1.0.0.zip`.
+1. Use `photozone-svg-capture-firefox-1.0.1.zip`.
 2. Open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on, select the zip.
 3. Temporary add-ons disappear when Firefox closes.
 

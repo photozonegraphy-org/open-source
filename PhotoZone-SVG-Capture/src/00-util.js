@@ -3,7 +3,7 @@
  * Turns any part of a rendered web page into a faithful SVG, then into PNG, JPG or WebP.
  */
 const PZ = (globalThis.PhotoZoneSvgCapture = globalThis.PhotoZoneSvgCapture || {});
-PZ.version = "1.0.0";
+PZ.version = "1.0.1";
 PZ.NS = { svg: "http://www.w3.org/2000/svg", html: "http://www.w3.org/1999/xhtml", xlink: "http://www.w3.org/1999/xlink" };
 
 PZ.defaults = {

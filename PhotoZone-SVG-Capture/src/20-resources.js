@@ -244,13 +244,15 @@ PZ.embedFonts = async function (doc, used, chars, res, warn) {
   const chosen = new Set(), generic = /^(serif|sans-serif|monospace|cursive|fantasy|system-ui|ui-serif|ui-sans-serif|ui-monospace|ui-rounded|emoji|math|fangsong|inherit|initial|unset)$/;
   const missing = new Set();
   for (const u of used.values()) {
+    let firstMissing = null, hit = false;
     for (const fam of u.families) {
-      if (generic.test(fam)) continue;
+      if (generic.test(fam)) break;
       const list = byFamily.get(fam);
       if (!list) {
-        missing.add(fam);
+        if (!firstMissing) firstMissing = fam;
         continue;
       }
+      hit = true;
       const wantItalic = /italic|oblique/.test(u.style);
       let pool = list.filter((f) => /italic|oblique/.test(f.style || "") === wantItalic);
       if (!pool.length) pool = list;
@@ -261,7 +263,9 @@ PZ.embedFonts = async function (doc, used, chars, res, warn) {
       };
       for (const f of pool) best = Math.min(best, dist(f));
       for (const f of pool) if (dist(f) === best && PZ.rangeHits(f.range, chars)) chosen.add(f);
+      break;
     }
+    if (!hit && firstMissing) missing.add(firstMissing);
   }
   const rules = [];
   let total = 0;

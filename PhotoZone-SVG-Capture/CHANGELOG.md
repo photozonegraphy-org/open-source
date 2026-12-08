@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed: fixed-position elements such as modals, headers and chat buttons were pushed out of view when the page was scrolled. They now appear exactly where they were on screen.
+- Fixed: sticky headers were captured at their un-stuck position.
+- Fixed: same-origin iframes were captured blank.
+- Fixed: shadow DOM slots showed their fallback text instead of the slotted content.
+- Fixed: scrolled boxes showed scrollbars in the capture.
+- Text that sits on one line in the page now stays on one line in the SVG, even if another machine measures a glyph slightly wider.
+- The font notice no longer warns about fallback fonts that come after an embedded web font.
+
 ## 1.0.0
 
 First public release as a library, npm package and Chrome, Edge and Firefox extension.

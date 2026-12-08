@@ -1,6 +1,6 @@
 # PhotoZone SVG Capture
 
-![License](https://img.shields.io/badge/License-MIT-green.svg) ![Version](https://img.shields.io/badge/version-1.0.0-2855a0.svg) ![npm](https://img.shields.io/badge/npm-%40photozonegraphy%2Fsvg--capture-cb3837.svg) ![Runs locally](https://img.shields.io/badge/Processing-100%25%20on%20your%20device-brightgreen.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg) ![Version](https://img.shields.io/badge/version-1.0.1-2855a0.svg) ![npm](https://img.shields.io/badge/npm-%40photozonegraphy%2Fsvg--capture-cb3837.svg) ![Runs locally](https://img.shields.io/badge/Processing-100%25%20on%20your%20device-brightgreen.svg)
 
 Capture any web page, area or element as one faithful SVG, then export it as PNG, JPG or WebP at an exact scale, width or file size. Use it as a browser extension for Chrome, Edge and Firefox, or as a JavaScript library in your own project.
 
@@ -36,14 +36,14 @@ The extension is not in a browser store yet. Install the packaged build or load 
 
 ### Chrome and Edge
 
-1. Download `photozone-svg-capture-chrome-1.0.0.zip` from [Releases](https://github.com/photozonegraphy-org/open-source/releases) and unzip it. Or run `npm run pack:extension` and unzip the file in `dist-extension/`. You can also use the `extension/` folder from this repository after running `npm run build`.
+1. Download `photozone-svg-capture-chrome-1.0.1.zip` from [Releases](https://github.com/photozonegraphy-org/open-source/releases) and unzip it. Or run `npm run pack:extension` and unzip the file in `dist-extension/`. You can also use the `extension/` folder from this repository after running `npm run build`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the folder that contains `manifest.json`.
 4. Pin the extension from the puzzle-piece menu.
 
 ### Firefox
 
-1. Use `photozone-svg-capture-firefox-1.0.0.zip` from the same place.
+1. Use `photozone-svg-capture-firefox-1.0.1.zip` from the same place.
 2. Open `about:debugging#/runtime/this-firefox` and choose **Load Temporary Add-on**.
 3. Select the zip file. Firefox removes temporary add-ons when it closes. Install a signed build for permanent use.
 

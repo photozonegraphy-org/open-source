@@ -1,6 +1,6 @@
 {
   "name": "@photozonegraphy/svg-capture",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Capture any web page, area or element as a faithful SVG, then export PNG, JPG or WebP at an exact scale, width or file size. Browser library and Chrome, Edge and Firefox extension.",
   "keywords": ["svg", "screenshot", "capture", "dom-to-svg", "html-to-image", "png", "jpg", "webp", "browser-extension", "chrome-extension", "firefox", "photozone"],
   "homepage": "https://github.com/photozonegraphy-org/open-source/tree/main/PhotoZone-SVG-Capture#readme",
