@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+        />
+        <meta name="referrer" content="no-referrer" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Free API Key Generator | Random Tokens | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Generate random API keys and tokens locally with Web Crypto. Choose custom lengths, character sets, prefixes, exclusions and unique batches with a one-time view."
+        />
+        <meta name="robots" content="index,follow,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/api-key-generator/" />
+        <link rel="alternate" type="text/plain" title="API key generator documentation" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="PhotoZone Graphy API Key Generator" />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/api-key-generator/" />
+        <meta
+            property="og:description"
+            content="Generate random API keys and tokens locally with Web Crypto. Choose custom lengths, character sets, prefixes, exclusions and unique batches with a one-time view."
+        />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="PhotoZone Graphy API Key Generator" />
+        <meta
+            name="twitter:description"
+            content="Generate random API keys and tokens locally with Web Crypto. Choose custom lengths, character sets, prefixes, exclusions and unique batches with a one-time view."
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Organization",
+                        "@id": "https://photozonegraphy.com/#organization",
+                        "name": "PhotoZone Graphy",
+                        "url": "https://photozonegraphy.com/"
+                    },
+                    {
+                        "@type": "WebPage",
+                        "@id": "https://opensource.photozonegraphy.com/api-key-generator/#page",
+                        "name": "PhotoZone Graphy API Key Generator",
+                        "url": "https://opensource.photozonegraphy.com/api-key-generator/",
+                        "description": "Generate random API keys and tokens locally with Web Crypto. Choose custom lengths, character sets, prefixes, exclusions and unique batches with a one-time view.",
+                        "mainEntity": {
+                            "@id": "https://opensource.photozonegraphy.com/api-key-generator/#app"
+                        }
+                    },
+                    {
+                        "@type": "WebApplication",
+                        "@id": "https://opensource.photozonegraphy.com/api-key-generator/#app",
+                        "name": "PhotoZone Graphy API Key Generator",
+                        "url": "https://opensource.photozonegraphy.com/api-key-generator/",
+                        "description": "Generate random API keys and tokens locally with Web Crypto. Choose custom lengths, character sets, prefixes, exclusions and unique batches with a one-time view.",
+                        "applicationCategory": "DeveloperApplication",
+                        "operatingSystem": "Any",
+                        "browserRequirements": "Modern browser with JavaScript and Web Crypto",
+                        "isAccessibleForFree": true,
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        },
+                        "publisher": {
+                            "@id": "https://photozonegraphy.com/#organization"
+                        },
+                        "featureList": [
+                            "Web Crypto random strings",
+                            "One-time display",
+                            "Custom alphabets and formatting",
+                            "Batch generation",
+                            "UUID v4 identifiers"
+                        ]
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "@id": "https://github.com/photozonegraphy-org/open-source/tree/main/api-key-generator#source",
+                        "name": "PhotoZone Graphy API Key Generator",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/api-key-generator",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://opensource.org/license/mit/",
+                        "targetProduct": {
+                            "@id": "https://opensource.photozonegraphy.com/api-key-generator/#app"
+                        }
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "@id": "https://opensource.photozonegraphy.com/api-key-generator/#faq",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Does this give me an API key for an existing service?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. This creates random values for software you control. To use a third-party API, request credentials from that provider. To use a generated value in your own application, register it through your service’s credential management process."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I generate 1, 6, 32, 64, 82, 1024 or 2048 characters?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. Choose a shortcut or enter any whole number from 1 to 4,096. Short values are easy to guess. A single digit has only ten possible values. Reserve short codes for testing or properly rate-limited, short-lived workflows."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How random are the characters?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The generator reads random bytes from Web Crypto. It discards values outside a whole multiple of the alphabet size before selecting a character. If you require all selected groups, it retries candidates that miss a required group. It stops if secure randomness is unavailable."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What does the bit estimate mean?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "It is the base-two logarithm of the number of possible individual outputs, rounded down. The count accounts for exclusions, duplicate characters, required groups and repetition rules. Prefixes, suffixes and separators add no randomness. The estimate describes the search space, not how a service stores or protects a key."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I use only lowercase letters, capital letters or digits?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. Pick a preset or enable any combination of groups. Require every selected group guarantees at least one character from each. Custom set lets you define a case-sensitive alphabet of visible ASCII characters."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Is every key unique?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Duplicates are rejected within one batch. Separate batches are independent. No history is kept for cross-batch comparisons. Enforce uniqueness where you register credentials."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I recover a key after closing the result?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. Keys appear in one dialog and are removed when it closes, the tab becomes hidden, the page is left or the selected time elapses. There is no server copy, six-hour cache or recovery feature. The timer clears the view and does not revoke a credential in your system."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What happens when I copy a key?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Copy places the chosen text on your system clipboard. Copies can remain in clipboard history, synced devices or other applications. Copy and clear closes the result only after the clipboard confirms the copy. Keep secrets in a suitable secrets manager and rotate exposed values."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What is the difference between a token and a UUID?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The random string presets draw from the characters you select. UUID v4 generates a standard identifier with version and variant bits and 122 random bits. Use the identifier for records and a separate high-entropy token for access control."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="assets/keys.css" />
+        <script defer src="src/engine.js"></script>
+        <script defer src="src/app.js"></script>
+    </head>
+    <body>
+        <nav>
+            <div>
+                <a href="https://opensource.photozonegraphy.com/">PhotoZone Graphy Open Source</a
+                ><a href="https://photozonegraphy.com/tools/api-key-generator">Website edition ↗</a>
+            </div>
+        </nav>
+        <main>
+            <div class="top">
+                <div>
+                    <h1>API Key Generator</h1>
+                    <p>Create random tokens for your own applications. Keys are generated on this device.</p>
+                </div>
+                <a href="#open-source">Open source &amp; offline use</a>
+            </div>
+            <div id="builder">
+                <form autocomplete="off" spellcheck="false" id="options" novalidate>
+                    <header>
+                        <h2>Key settings</h2>
+                        <button type="button" id="reset">Reset</button>
+                    </header>
+                    <div class="block">
+                        <label
+                            >Preset<select id="preset">
+                                <option value="mixed">Alphanumeric</option>
+                                <option value="url">URL-safe characters</option>
+                                <option value="hex">Hexadecimal · lowercase</option>
+                                <option value="hexCaps">Hexadecimal · uppercase</option>
+                                <option value="letters">Letters only</option>
+                                <option value="lower">Lowercase only</option>
+                                <option value="upper">Uppercase only</option>
+                                <option value="digits">Digits only</option>
+                                <option value="pin">6-digit code</option>
+                                <option value="readable">Easy to read</option>
+                                <option value="base32">Base32 alphabet</option>
+                                <option value="binary">Binary</option>
+                                <option value="ascii">All printable ASCII except space</option>
+                                <option value="uuid">UUID v4 identifier</option>
+                                <option value="custom">Custom alphabet</option>
+                                <option value="manual">Custom settings</option>
+                            </select></label
+                        >
+                        <div class="pair">
+                            <label id="lengthLabel"
+                                >Random length<input
+                                    id="length"
+                                    type="number"
+                                    value="64"
+                                    min="1"
+                                    max="4096"
+                                    inputmode="numeric"
+                            /></label>
+                            <label
+                                >Number of keys<input
+                                    id="count"
+                                    type="number"
+                                    min="1"
+                                    max="1000"
+                                    value="1"
+                                    inputmode="numeric"
+                            /></label>
+                        </div>
+                        <div id="shortcuts" class="chips" aria-label="Length shortcuts">
+                            <button type="button" data-length="1">1</button
+                            ><button type="button" data-length="6">6</button
+                            ><button type="button" data-length="8">8</button
+                            ><button type="button" data-length="12">12</button
+                            ><button type="button" data-length="16">16</button
+                            ><button type="button" data-length="24">24</button
+                            ><button type="button" data-length="32">32</button
+                            ><button type="button" data-length="48">48</button
+                            ><button type="button" data-length="64">64</button
+                            ><button type="button" data-length="82">82</button
+                            ><button type="button" data-length="96">96</button
+                            ><button type="button" data-length="128">128</button
+                            ><button type="button" data-length="256">256</button
+                            ><button type="button" data-length="512">512</button
+                            ><button type="button" data-length="1024">1024</button
+                            ><button type="button" data-length="2048">2048</button
+                            ><button type="button" data-length="4096">4096</button>
+                        </div>
+                    </div>
+                    <div id="rules">
+                        <div class="block">
+                            <div class="row">
+                                <h3>Allowed characters</h3>
+                                <label class="check"><input type="checkbox" id="own" />Custom set</label>
+                            </div>
+                            <div id="groups" class="pair groups">
+                                <label class="check"
+                                    ><input type="checkbox" checked id="lower" />Lowercase<code
+                                        >a–z</code
+                                    ></label
+                                ><label class="check"
+                                    ><input type="checkbox" checked id="upper" />Uppercase<code
+                                        >A–Z</code
+                                    ></label
+                                ><label class="check"
+                                    ><input type="checkbox" checked id="digits" />Digits<code
+                                        >0–9</code
+                                    ></label
+                                ><label class="check"
+                                    ><input type="checkbox" id="symbols" />Symbols<code>!#%</code></label
+                                >
+                            </div>
+                            <label id="symbolBox" hidden
+                                >Allowed symbols<input id="symbolSet" maxlength="64" value="-_"
+                            /></label>
+                            <label id="customBox" hidden
+                                >Custom characters<input
+                                    id="custom"
+                                    maxlength="128"
+                                    placeholder="e.g. 0123456789abcdef"
+                                /><small
+                                    >Use visible ASCII characters. Duplicates count only once.</small
+                                ></label
+                            >
+                            <label class="check" id="requireBox"
+                                ><input id="required" type="checkbox" />Require every selected group</label
+                            >
+                            <label class="check"
+                                ><input id="readable" type="checkbox" />Exclude lookalikes
+                                <code>i l 1 I 0 O o |</code></label
+                            >
+                            <label class="check"
+                                ><input id="noRepeat" type="checkbox" />Use each character at most once per
+                                key</label
+                            >
+                            <label
+                                >Other characters to exclude<input
+                                    id="exclude"
+                                    maxlength="128"
+                                    placeholder="Optional, case-sensitive"
+                            /></label>
+                        </div>
+                        <details class="block" id="format">
+                            <summary>Prefix, suffix &amp; grouping</summary>
+                            <div class="pair">
+                                <label
+                                    >Prefix<input id="prefix" maxlength="64" placeholder="e.g. app_"
+                                /></label>
+                                <label
+                                    >Suffix<input id="suffix" maxlength="64" placeholder="Optional"
+                                /></label>
+                                <label
+                                    >Group every N characters<input
+                                        id="group"
+                                        type="number"
+                                        min="0"
+                                        max="128"
+                                        value="0"
+                                /></label>
+                                <label>Separator<input id="separator" value="-" maxlength="4" /></label>
+                            </div>
+                            <small
+                                >Use 0 for no grouping. Fixed characters increase the final length without
+                                adding randomness. Use public labels only.</small
+                            >
+                        </details>
+                    </div>
+                </form>
+                <aside>
+                    <header><h2>Generation summary</h2></header>
+                    <div class="block">
+                        <div class="sample">
+                            <span>Format preview</span><code id="pattern"></code
+                            ><small>Placeholder only</small>
+                        </div>
+                        <dl>
+                            <div>
+                                <dt>Final length</dt>
+                                <dd id="total"></dd>
+                            </div>
+                            <div>
+                                <dt>Alphabet size</dt>
+                                <dd id="alphabet"></dd>
+                            </div>
+                            <div>
+                                <dt>Randomness per key</dt>
+                                <dd id="bits"></dd>
+                            </div>
+                            <div>
+                                <dt>Batch size</dt>
+                                <dd id="batch"></dd>
+                            </div>
+                        </dl>
+                        <details id="allowed">
+                            <summary>View allowed characters</summary>
+                            <code id="pool"></code>
+                        </details>
+                        <p id="warning" role="status"></p>
+                        <label
+                            >Clear results after<select id="lifetime">
+                                <option value="15">15 seconds</option>
+                                <option value="30">30 seconds</option>
+                                <option value="60" selected>1 minute</option>
+                                <option value="120">2 minutes</option>
+                                <option value="300">5 minutes</option>
+                            </select></label
+                        >
+                        <button id="generate" class="primary" type="button" disabled>Generate key</button>
+                        <p id="status" role="status"></p>
+                        <div class="privacy">
+                            <h3>Shown once</h3>
+                            <p>
+                                Closing the result, hiding the tab or reaching the time limit clears the keys
+                                from this page. There is no history, recovery or Cloud storage. Copy only what
+                                you intend to keep.
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+            <dialog id="result" translate="no" aria-labelledby="resultTitle" aria-describedby="reminder">
+                <header>
+                    <h2 id="resultTitle">Your keys</h2>
+                    <button id="clear" autofocus>Clear &amp; close</button>
+                </header>
+                <div class="block">
+                    <div class="row"><strong id="clock"></strong><button id="copyAll">Copy all</button></div>
+                    <p id="reminder">
+                        This is the only view. Switching tabs clears it. Copies can stay in clipboard history
+                        or sync to other devices.
+                    </p>
+                    <div id="keys" translate="no"></div>
+                    <div class="actions">
+                        <button id="json">Copy JSON array</button
+                        ><button class="primary" id="finish">Copy &amp; clear</button>
+                    </div>
+                    <p id="feedback" role="status"></p>
+                </div>
+            </dialog>
+            <noscript>Enable JavaScript to generate keys with Web Crypto.</noscript>
+            <article>
+                <h2>Choosing a key format</h2>
+                <div class="columns">
+                    <div>
+                        <h3>API tokens</h3>
+                        <p>
+                            Start with 32 or more random characters from the URL-safe preset for an opaque
+                            token. Check the length, case sensitivity and punctuation accepted by your service
+                            first. A provider-issued API key must come from that provider.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>Hexadecimal secrets</h3>
+                        <p>
+                            Choose 32 hexadecimal characters for 128 random bits or 64 for 256 bits. Both
+                            cases are available. The Base32 and URL-safe presets sample alphabets directly.
+                            They do not encode an input file.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>Human-readable codes</h3>
+                        <p>
+                            Exclude lookalikes and split the string into groups for transcription. A prefix
+                            such as <code>test_</code> can mark an environment. Check the final length
+                            including any fixed text.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>Batch creation</h3>
+                        <p>
+                            Generate up to 1,000 distinct values in one view, limited to 500,000 output
+                            characters. Copy one key, all values separated by newlines, or a JSON array with
+                            escaped punctuation. Move them directly to the intended secure destination.
+                        </p>
+                    </div>
+                </div>
+            </article>
+            <article id="open-source">
+                <h2>Open-source generator and offline use</h2>
+                <p>
+                    The
+                    <a href="https://github.com/photozonegraphy-org/open-source/tree/main/api-key-generator"
+                        >PhotoZone Graphy project on GitHub</a
+                    >
+                    includes the MIT-licensed generator, interface, tests and a reusable JavaScript API. Both
+                    editions use the same engine. The generator has no analytics scripts, server requests for
+                    key generation or browser storage for results.
+                </p>
+                <p>
+                    For offline use,
+                    <a href="https://github.com/photozonegraphy-org/open-source/archive/refs/heads/main.zip"
+                        >download the repository</a
+                    >, extract it and open <code>api-key-generator/index.html</code> with its folders intact.
+                    Work on a trusted device. Removing the result from the page cannot erase screenshots,
+                    external copies or guarantee immediate erasure from browser memory.
+                </p>
+                <p>
+                    Developers can review
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues"
+                        >Web Crypto randomness</a
+                    >, the
+                    <a href="https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4">UUID v4 layout</a> and
+                    the
+                    <a
+                        href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+                        >OWASP secrets management guidance</a
+                    >.
+                </p>
+            </article>
+            <article id="faq">
+                <h2>Frequently asked questions</h2>
+                <details>
+                    <summary>Does this give me an API key for an existing service?</summary>
+                    <p>
+                        No. This creates random values for software you control. To use a third-party API,
+                        request credentials from that provider. To use a generated value in your own
+                        application, register it through your service’s credential management process.
+                    </p>
+                </details>
+                <details>
+                    <summary>Can I generate 1, 6, 32, 64, 82, 1024 or 2048 characters?</summary>
+                    <p>
+                        Yes. Choose a shortcut or enter any whole number from 1 to 4,096. Short values are
+                        easy to guess. A single digit has only ten possible values. Reserve short codes for
+                        testing or properly rate-limited, short-lived workflows.
+                    </p>
+                </details>
+                <details>
+                    <summary>How random are the characters?</summary>
+                    <p>
+                        The generator reads random bytes from Web Crypto. It discards values outside a whole
+                        multiple of the alphabet size before selecting a character. If you require all
+                        selected groups, it retries candidates that miss a required group. It stops if secure
+                        randomness is unavailable.
+                    </p>
+                </details>
+                <details>
+                    <summary>What does the bit estimate mean?</summary>
+                    <p>
+                        It is the base-two logarithm of the number of possible individual outputs, rounded
+                        down. The count accounts for exclusions, duplicate characters, required groups and
+                        repetition rules. Prefixes, suffixes and separators add no randomness. The estimate
+                        describes the search space, not how a service stores or protects a key.
+                    </p>
+                </details>
+                <details>
+                    <summary>Can I use only lowercase letters, capital letters or digits?</summary>
+                    <p>
+                        Yes. Pick a preset or enable any combination of groups. Require every selected group
+                        guarantees at least one character from each. Custom set lets you define a
+                        case-sensitive alphabet of visible ASCII characters.
+                    </p>
+                </details>
+                <details>
+                    <summary>Is every key unique?</summary>
+                    <p>
+                        Duplicates are rejected within one batch. Separate batches are independent. No history
+                        is kept for cross-batch comparisons. Enforce uniqueness where you register
+                        credentials.
+                    </p>
+                </details>
+                <details>
+                    <summary>Can I recover a key after closing the result?</summary>
+                    <p>
+                        No. Keys appear in one dialog and are removed when it closes, the tab becomes hidden,
+                        the page is left or the selected time elapses. There is no server copy, six-hour cache
+                        or recovery feature. The timer clears the view and does not revoke a credential in
+                        your system.
+                    </p>
+                </details>
+                <details>
+                    <summary>What happens when I copy a key?</summary>
+                    <p>
+                        Copy places the chosen text on your system clipboard. Copies can remain in clipboard
+                        history, synced devices or other applications. Copy and clear closes the result only
+                        after the clipboard confirms the copy. Keep secrets in a suitable secrets manager and
+                        rotate exposed values.
+                    </p>
+                </details>
+                <details>
+                    <summary>What is the difference between a token and a UUID?</summary>
+                    <p>
+                        The random string presets draw from the characters you select. UUID v4 generates a
+                        standard identifier with version and variant bits and 122 random bits. Use the
+                        identifier for records and a separate high-entropy token for access control.
+                    </p>
+                </details>
+            </article>
+            <footer>
+                <a href="https://github.com/photozonegraphy-org/open-source/tree/main/api-key-generator"
+                    >Source and API</a
+                ><a
+                    href="https://github.com/photozonegraphy-org/open-source/blob/main/api-key-generator/LICENSE"
+                    >MIT license</a
+                ><a href="https://github.com/photozonegraphy-org/open-source/issues"
+                    >Report an issue without sharing keys</a
+                >
+            </footer>
+        </main>
+    </body>
+</html>

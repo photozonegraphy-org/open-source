@@ -1,0 +1,12 @@
+# PhotoZone Graphy API Key Generator
+
+> An open-source local generator for random tokens, test codes and UUID v4 identifiers. It cannot issue credentials for external providers.
+
+- [Standalone generator and FAQ](https://opensource.photozonegraphy.com/api-key-generator/)
+- [Website edition](https://photozonegraphy.com/tools/api-key-generator)
+- [Source, API and tests](https://github.com/photozonegraphy-org/open-source/tree/main/api-key-generator)
+- [MIT license](https://github.com/photozonegraphy-org/open-source/blob/main/api-key-generator/LICENSE)
+
+Web Crypto supplies random bytes. Users choose 1 to 4,096 random characters, optional group coverage and exclusions, prefixes, suffixes and grouping. Batches hold up to 1,000 distinct results and 500,000 total characters. Short codes are easy to guess.
+
+The UI displays results once. Closing the dialog, leaving the page, hiding the tab or reaching the timer clears the view. The tool does not save keys. Clipboard copies may persist elsewhere. Use a trusted secret manager.

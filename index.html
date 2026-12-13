@@ -4,16 +4,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>PhotoZone Graphy Open Source | QR, PDF, image and text tools</title>
+    <title>PhotoZone Graphy Open Source | API key, QR, PDF, image and text tools</title>
     <meta name="description"
-        content="Explore PhotoZone Graphy’s open-source browser tools. Generate QR codes, convert PDFs, edit images and transform text. Find source code, npm packages and local setup instructions.">
+        content="Explore PhotoZone Graphy’s open-source browser tools. Generate API keys and QR codes, convert PDFs, edit images and transform text. Find source code, npm packages and local setup instructions.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://opensource.photozonegraphy.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://opensource.photozonegraphy.com/">
     <meta property="og:title" content="PhotoZone Graphy Open Source">
     <meta property="og:description"
-        content="Browser tools for QR, PDF, image and text work, with source code and local installation instructions.">
+        content="Browser tools for API keys, QR, PDF, image and text work, with source code and local installation instructions.">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="./shared/branding/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./index.css">
@@ -55,8 +55,9 @@
       "@type": "ItemList",
       "@id": "https://opensource.photozonegraphy.com/#catalog",
       "name": "Open-source tools",
-      "numberOfItems": 6,
+      "numberOfItems": 7,
       "itemListElement": [
+        {"@type":"ListItem","position":7,"name":"API Key Generator","url":"https://opensource.photozonegraphy.com/api-key-generator/"},
         {"@type":"ListItem","position":6,"name":"QR Code Generator","url":"https://opensource.photozonegraphy.com/qr-generator/"},
         {"@type":"ListItem","position":5,"name":"Image Compressor","url":"https://opensource.photozonegraphy.com/image-compressor/"},
         {"@type":"ListItem","position":4,"name":"Image to PDF","url":"https://opensource.photozonegraphy.com/image-to-pdf/"},
@@ -150,11 +151,19 @@
                             <option>PDF export</option>
                             <option>Image editing</option>
                             <option>QR codes</option>
+                            <option>Developer tools</option>
                             <option>Text editing</option>
                         </select></label><button type="reset">Reset</button></div>
                 <p id="count" role="status"></p>
             </form>
             <div class="catalog">
+    <article data-keywords="API token random secret uuid hex digits key batch Web Crypto" data-kind="Developer tools">
+        <div class="type">Developer tools</div>
+        <div><h2><a href="./api-key-generator/">API Key Generator</a></h2>
+        <p>Generate random keys with custom alphabets, formatting, batch controls and a one-time display.</p>
+        <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/api-key-generator">Source &amp; docs</a></div></div>
+        <a class="launch" href="./api-key-generator/" aria-label="Open API Key Generator">Open tool ↗</a>
+    </article>
     <article data-keywords="barcode logo scan whatsapp telegram wifi vcard svg png gradient transparent photo" data-kind="QR codes">
         <div class="type">QR codes</div>
         <div><h2><a href="./qr-generator/">QR Code Generator</a></h2>
