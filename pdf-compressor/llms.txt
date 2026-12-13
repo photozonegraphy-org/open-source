@@ -1,0 +1,9 @@
+# PhotoZone Graphy PDF Compressor
+
+> Browser-based PDF optimization with local processing, measured byte counts and before/after comparison.
+
+- [Standalone](https://opensource.photozonegraphy.com/pdf-compressor/)
+- [Website edition with optional Cloud save](https://photozonegraphy.com/tools/compress-pdf)
+- [Source and offline instructions](https://github.com/photozonegraphy-org/open-source/tree/main/pdf-compressor)
+
+Smart recompresses eligible photos. Lossless avoids resampling images. Rebuild pages applies scan effects and produces image-only pages without selectable text or interactive fields. Size targets are best effort. Batch outputs include successful files only. Use unsigned, unlocked copies and check the output before sharing.

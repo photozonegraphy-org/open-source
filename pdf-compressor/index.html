@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2300654b'/%3E%3Cpath d='M8 5h11l5 5v17H8z' fill='white'/%3E%3Cpath stroke='%2300654b' stroke-width='2' d='M11 14h10M11 18h10M11 22h6'/%3E%3C/svg%3E"
+        />
+        <title>Open Source PDF Compressor · Local PDF Optimization | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Compress PDFs in your browser. Keep selectable text, reduce image size, optimize scans and compare actual file sizes before downloading one PDF or a batch ZIP."
+        />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/pdf-compressor/" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta property="og:title" content="Compress PDF | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Compress PDFs in your browser. Keep selectable text, reduce image size, optimize scans and compare actual file sizes before downloading one PDF or a batch ZIP."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/pdf-compressor/" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Compress PDF | PhotoZone Graphy" />
+        <meta
+            name="twitter:description"
+            content="Compress PDFs in your browser. Keep selectable text, reduce image size, optimize scans and compare actual file sizes before downloading one PDF or a batch ZIP."
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Graphy PDF Compressor",
+                        "url": "https://opensource.photozonegraphy.com/pdf-compressor/",
+                        "description": "Compress PDFs in your browser. Keep selectable text, reduce image size, optimize scans and compare actual file sizes before downloading one PDF or a batch ZIP.",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Any",
+                        "featureList": [
+                            "Smart PDF compression",
+                            "Lossless stream optimization",
+                            "Scan cleanup and black-and-white conversion",
+                            "Target size in KB or MB",
+                            "PDF comparison and ZIP download"
+                        ],
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "PDF Compressor",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/pdf-compressor",
+                        "url": "https://opensource.photozonegraphy.com/pdf-compressor/",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/pdf-compressor/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Can I compress a PDF to 100 KB, 200 KB, 500 KB or 1 MB?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Choose Aim for a file size in Smart or Rebuild mode. Each file is tested separately. The editor tries up to five settings, measures the finished files and reports whether the target was met. A large document may exceed your limit even at the lowest allowed quality."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Will my text still be selectable?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Smart and Lossless keep document text objects. Rebuild creates page images and removes text selection, links, bookmarks, forms, layers and attachments. It does not run OCR. Review forms and other interactive features before using a rewritten PDF."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Why is the file no smaller?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Text-only documents and optimized images often have little room for savings. Smart skips unsupported images and keeps the smaller version of each eligible image. The default size guard keeps your original when rewriting does not save space. Removing metadata and rebuilding pages override this guard."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which setting should I use for scans?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Try Smart first. For a scan with no interactive elements, try Rebuild at 150 DPI for screen reading. Clean scan brightens paper and adjusts contrast. Ink saver creates a one-bit black-and-white page. Zoom in to check small text, signatures and stamps."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does my document leave my device?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The compressor reads and rewrites PDFs locally in the browser. No PDF upload is needed for compression. The standalone editor has no analytics or Cloud integration."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I compress encrypted or signed PDFs?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Use an unlocked, unsigned copy. The editor rejects encryption and detected signatures or signature fields. Rewriting can invalidate a signature. Keep the original for your records."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What are the limits?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Add up to 12 PDFs, each up to 100 MB and 200 MB combined. A rendered page is limited to 16 megapixels. Use lower DPI or smaller batches if memory is limited. One KB means 1,000 bytes and one MB means 1,000,000 bytes."
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Compress PDF",
+                                "item": "https://opensource.photozonegraphy.com/pdf-compressor/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/studio.css" />
+        <script defer src="./vendor/jszip/jszip.min.js"></script>
+        <script defer src="./src/core.js"></script>
+        <script defer src="./src/worker.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pdfc">
+            <div class="inner">
+                <nav><a href="../">PhotoZone Graphy Open Source</a> / PDF tools</nav>
+                <div class="title">
+                    <div>
+                        <h1>PDF Compressor</h1>
+                        <p>Reduce file size and check the quality of each page before downloading.</p>
+                    </div>
+                    <a href="#open-source">About the open-source project</a>
+                </div>
+
+                <section id="workspace" aria-label="PDF compressor">
+                    <div class="bench">
+                        <div class="toolbar">
+                            <button id="add" class="primary">Add PDFs</button
+                            ><input id="files" hidden type="file" multiple accept="application/pdf,.pdf" />
+                            <select id="queue" aria-label="Selected file" hidden></select
+                            ><span id="empty">Up to 12 files</span> <button id="remove" hidden>Remove</button
+                            ><button id="clear" disabled>Clear</button>
+                        </div>
+                        <div id="drop">
+                            <div id="welcome">
+                                <svg
+                                    aria-hidden="true"
+                                    viewBox="0 0 70 72"
+                                    width="70"
+                                    height="72"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linejoin="round"
+                                >
+                                    <path d="M15 3h26l14 14v47H15z" fill="white" />
+                                    <path d="M41 3v14h14" />
+                                    <path d="M23 26h24M23 33h17" />
+                                    <rect
+                                        x="7"
+                                        y="40"
+                                        width="39"
+                                        height="20"
+                                        rx="3"
+                                        stroke="none"
+                                        fill="#b63335"
+                                    />
+                                    <text
+                                        x="14"
+                                        y="55"
+                                        fill="white"
+                                        stroke="none"
+                                        font-size="13"
+                                        font-weight="800"
+                                    >
+                                        PDF
+                                    </text>
+                                    <circle cx="54" cy="53" r="13" fill="white" />
+                                    <path d="M54 45v16m-5-11 5-5 5 5m-10 6 5 5 5-5" />
+                                </svg>
+                                <h2>Drop your PDFs here</h2>
+                                <p>Choose a document or compress several files together.</p>
+                                <button id="choose" class="primary">Choose PDFs</button
+                                ><small>100 MB per file · 200 MB per batch</small>
+                            </div>
+                            <div id="viewer" hidden>
+                                <div class="toolbar">
+                                    <button id="prev" aria-label="Previous page">‹</button
+                                    ><input
+                                        id="page"
+                                        aria-label="Page"
+                                        type="number"
+                                        min="1"
+                                        value="1"
+                                    /><span id="pages"></span
+                                    ><button id="next" aria-label="Next page">›</button>
+                                    <select id="view" aria-label="Preview view">
+                                        <option value="before">Original</option>
+                                        <option value="after">Output</option>
+                                        <option value="split">Compare</option>
+                                    </select>
+                                    <div class="zoom">
+                                        <button id="minus" aria-label="Zoom out">−</button
+                                        ><button id="fit">Fit</button
+                                        ><button id="plus" aria-label="Zoom in">+</button>
+                                    </div>
+                                </div>
+                                <div id="viewport">
+                                    <div id="sheet">
+                                        <canvas id="before"></canvas><canvas id="after" hidden></canvas>
+                                        <div id="divider" hidden></div>
+                                    </div>
+                                </div>
+                                <label id="splitBar" hidden
+                                    >Original<input
+                                        id="split"
+                                        type="range"
+                                        aria-label="Comparison position"
+                                        min="0"
+                                        max="100"
+                                        value="50"
+                                    />Output</label
+                                >
+                                <small id="draftNote" hidden
+                                    >Live effect preview at screen resolution · Compress to check actual
+                                    quality</small
+                                ><small id="caption"></small>
+                            </div>
+                        </div>
+                        <div id="details" hidden>
+                            <div id="stats">
+                                <div>Original<strong id="originalSize"></strong></div>
+                                <div>Output<strong id="newSize"></strong></div>
+                                <div>Reduction<strong id="savings"></strong></div>
+                            </div>
+                            <p id="summary"></p>
+                            <p id="resultNote"></p>
+                        </div>
+                        <div id="feedback">
+                            <progress hidden id="progress"></progress>
+                            <p role="status" id="status">
+                                Processing runs on this device. Your original files stay unchanged.
+                            </p>
+                            <button hidden id="cancel">Cancel</button>
+                        </div>
+                        <div class="toolbar" id="actions" hidden>
+                            <button class="primary" id="download">Download PDF</button
+                            ><button id="cloud" hidden>Save to Cloud</button
+                            ><button id="zip" hidden>Download ZIP</button
+                            ><button id="report">Size report</button>
+                        </div>
+                        <details id="batchList" hidden>
+                            <summary id="batchTitle">Batch results</summary>
+                            <div id="batchRows" class="stack"></div>
+                        </details>
+                    </div>
+                    <aside>
+                        <div class="heading">
+                            <h2>Compression settings</h2>
+                            <button id="reset">Reset</button>
+                        </div>
+                        <div class="panel" id="settings">
+                            <label
+                                >Method<select id="mode">
+                                    <option value="smart">Smart · keep selectable text</option>
+                                    <option value="lossless">Lossless · no image quality change</option>
+                                    <option value="scan">Rebuild pages · image only</option>
+                                </select></label
+                            >
+                            <p id="method"></p>
+                            <div id="presets" class="segments">
+                                <button data-preset="small">Smallest</button
+                                ><button data-preset="balanced" aria-pressed="true">Balanced</button
+                                ><button data-preset="print">High quality</button>
+                            </div>
+                            <div class="stack" id="lossy">
+                                <label id="qualityLabel"
+                                    ><span>JPEG quality <output for="quality"></output></span
+                                    ><input type="range" min="20" max="100" id="quality" value="80"
+                                /></label>
+                                <div id="smart" class="stack">
+                                    <label
+                                        >Maximum image edge<select id="edge">
+                                            <option value="1024">1,024 px</option>
+                                            <option value="1440">1,440 px</option>
+                                            <option value="2048" selected>2,048 px</option>
+                                            <option value="2560">2,560 px</option>
+                                            <option value="3200">3,200 px</option>
+                                            <option value="16384">Keep dimensions</option>
+                                        </select></label
+                                    >
+                                    <label
+                                        >Skip images smaller than<select id="minimum">
+                                            <option value="128">128 px</option>
+                                            <option value="384" selected>384 px</option>
+                                            <option value="800">800 px</option>
+                                            <option value="1200">1,200 px</option>
+                                        </select></label
+                                    >
+                                </div>
+                                <div id="scan" class="stack" hidden>
+                                    <label
+                                        >Page resolution<select id="dpi">
+                                            <option>72</option>
+                                            <option>96</option>
+                                            <option>120</option>
+                                            <option selected>150</option>
+                                            <option>180</option>
+                                            <option>200</option>
+                                            <option>240</option>
+                                            <option>300</option>
+                                        </select></label
+                                    >
+                                    <label
+                                        >Pages to include<input
+                                            type="text"
+                                            id="range"
+                                            placeholder="All pages or 1-4, 7, 9"
+                                            maxlength="250"
+                                    /></label>
+                                    <label
+                                        >Page appearance<select id="tone">
+                                            <option value="color">Original colors</option>
+                                            <option value="gray">Grayscale</option>
+                                            <option value="binary">Black &amp; white · 1-bit</option>
+                                            <option value="sepia">Warm paper</option>
+                                            <option value="invert">Negative</option>
+                                        </select></label
+                                    >
+                                    <div class="segments">
+                                        <button data-look="clean">Clean scan</button
+                                        ><button data-look="ink">Ink saver</button
+                                        ><button data-look="reset">Original</button>
+                                    </div>
+                                    <label class="check"
+                                        ><input id="proof" type="checkbox" checked />Preview scan effects
+                                        before compression</label
+                                    >
+                                    <div id="sliders" class="stack"></div>
+                                    <label class="check warning"
+                                        ><input type="checkbox" id="accept" />I understand that rebuilding
+                                        removes selectable text, links, forms, bookmarks and other interactive
+                                        features.</label
+                                    >
+                                </div>
+                                <label class="check"
+                                    ><input type="checkbox" id="goal" />Aim for a file size</label
+                                >
+                                <div id="targets" class="stack" hidden>
+                                    <div class="pair">
+                                        <label
+                                            >Target per PDF<input
+                                                id="target"
+                                                type="number"
+                                                value="500"
+                                                min="1"
+                                                step="any" /></label
+                                        ><label
+                                            >Unit<select id="unit">
+                                                <option>KB</option>
+                                                <option>MB</option>
+                                            </select></label
+                                        >
+                                    </div>
+                                    <div class="segments">
+                                        <button data-size="100">100 KB</button
+                                        ><button data-size="200">200 KB</button
+                                        ><button data-size="500">500 KB</button
+                                        ><button data-size="1000">1 MB</button>
+                                    </div>
+                                    <label id="floorLabel"
+                                        ><span>Minimum quality <output for="floor"></output></span
+                                        ><input type="range" min="20" max="80" id="floor" value="45"
+                                    /></label>
+                                    <p>
+                                        Tests up to five settings, lowering quality and resolution when
+                                        needed. An exact fit is not guaranteed. 1 KB = 1,000 bytes.
+                                    </p>
+                                </div>
+                            </div>
+                            <details>
+                                <summary>Advanced options</summary>
+                                <div class="stack">
+                                    <label class="check" id="packLabel"
+                                        ><input type="checkbox" checked id="repack" />Recompress eligible
+                                        streams</label
+                                    >
+                                    <label class="check" id="stripLabel"
+                                        ><input type="checkbox" id="strip" />Remove document Info and catalog
+                                        XMP</label
+                                    >
+                                    <label class="check" id="guardLabel"
+                                        ><input type="checkbox" id="guard" checked />Keep original if it is
+                                        smaller</label
+                                    >
+                                    <label class="check"
+                                        ><input type="checkbox" id="verify" checked />Check every output
+                                        page</label
+                                    >
+                                    <label
+                                        >Output suffix<input
+                                            id="suffix"
+                                            type="text"
+                                            maxlength="40"
+                                            value="-compressed"
+                                    /></label>
+                                    <small id="advancedNote"
+                                        >Removing document properties does not redact page content or
+                                        guarantee removal of all metadata.</small
+                                    >
+                                </div>
+                            </details>
+                        </div>
+                        <div class="commit">
+                            <button id="run" class="primary" disabled>Compress PDF</button
+                            ><button id="batch" hidden>Compress all</button
+                            ><small>Size and savings are measured from actual files.</small>
+                        </div>
+                    </aside>
+                </section>
+                <article>
+                    <h2>How to reduce a PDF file size</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>01 &nbsp; Pick the right method</h3>
+                            <p>
+                                Start with Smart for reports and photo portfolios. It keeps text and vector
+                                objects and only replaces eligible images when the encoded version is smaller.
+                                Choose Lossless for text-heavy documents or designs where image pixels must
+                                stay unchanged.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>02 &nbsp; Choose a quality limit</h3>
+                            <p>
+                                Balanced uses JPEG quality 80 and a 2,048-pixel maximum image edge. High
+                                quality keeps more detail. To meet an upload limit, set a target and a quality
+                                floor. The search can also reduce image dimensions or scan resolution.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>03 &nbsp; Compare the finished PDF</h3>
+                            <p>
+                                Select Compress PDF. Drag the comparison slider across text, faces and fine
+                                lines. Use the page controls and zoom to inspect details. The size report
+                                shows actual bytes, output page count and any missed target. Changing settings
+                                clears outdated results.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>04 &nbsp; Download a batch</h3>
+                            <p>
+                                Add several files and use Compress all. Each document is processed in
+                                sequence. Download a single result, save a JSON size report or get a numbered
+                                ZIP. Check the file selector for skipped documents. Files marked as originals
+                                were already smaller.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article id="open-source">
+                    <h2>PhotoZone Graphy Open Source</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>How the compressor works</h3>
+                            <p>
+                                The
+                                <a href="https://photozonegraphy.com/tools/compress-pdf">website tool</a> and
+                                <a href="https://opensource.photozonegraphy.com/pdf-compressor/"
+                                    >standalone compressor</a
+                                >
+                                share the same engine. PDF.js renders the original and output. A browser
+                                worker uses pdf-lib and fflate to rewrite the document and compress streams.
+                                JSZip packages multiple results. The website adds optional PhotoZone Cloud
+                                saving.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Run locally or inspect the code</h3>
+                            <p>
+                                The
+                                <a
+                                    href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-compressor"
+                                    >source, tests and setup guide</a
+                                >
+                                include the browser libraries, fonts and license notices. Download the
+                                repository and run <code>node pdf-compressor/bin/serve.mjs</code> from its
+                                root. The MIT-licensed application can run offline with the included
+                                dependencies, which have separate licenses.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article>
+                    <h2>Common questions</h2>
+                    <details>
+                        <summary>Can I compress a PDF to 100 KB, 200 KB, 500 KB or 1 MB?</summary>
+                        <p>
+                            Choose Aim for a file size in Smart or Rebuild mode. Each file is tested
+                            separately. The editor tries up to five settings, measures the finished files and
+                            reports whether the target was met. A large document may exceed your limit even at
+                            the lowest allowed quality.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Will my text still be selectable?</summary>
+                        <p>
+                            Smart and Lossless keep document text objects. Rebuild creates page images and
+                            removes text selection, links, bookmarks, forms, layers and attachments. It does
+                            not run OCR. Review forms and other interactive features before using a rewritten
+                            PDF.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Why is the file no smaller?</summary>
+                        <p>
+                            Text-only documents and optimized images often have little room for savings. Smart
+                            skips unsupported images and keeps the smaller version of each eligible image. The
+                            default size guard keeps your original when rewriting does not save space.
+                            Removing metadata and rebuilding pages override this guard.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Which setting should I use for scans?</summary>
+                        <p>
+                            Try Smart first. For a scan with no interactive elements, try Rebuild at 150 DPI
+                            for screen reading. Clean scan brightens paper and adjusts contrast. Ink saver
+                            creates a one-bit black-and-white page. Zoom in to check small text, signatures
+                            and stamps.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Does my document leave my device?</summary>
+                        <p>
+                            The compressor reads and rewrites PDFs locally in the browser. No PDF upload is
+                            needed for compression. The standalone editor has no analytics or Cloud
+                            integration.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I compress encrypted or signed PDFs?</summary>
+                        <p>
+                            Use an unlocked, unsigned copy. The editor rejects encryption and detected
+                            signatures or signature fields. Rewriting can invalidate a signature. Keep the
+                            original for your records.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What are the limits?</summary>
+                        <p>
+                            Add up to 12 PDFs, each up to 100 MB and 200 MB combined. A rendered page is
+                            limited to 16 megapixels. Use lower DPI or smaller batches if memory is limited.
+                            One KB means 1,000 bytes and one MB means 1,000,000 bytes.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>
