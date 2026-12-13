@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Open Source Image Compressor | Offline JPG, PNG &amp; WebP Tool</title>
+        <meta
+            name="description"
+            content="Run the PhotoZone image compressor locally, self-host the browser app or use its JavaScript API. Compare formats and export smaller photos offline."
+        />
+        <meta name="author" content="PhotoZone Graphy" />
+        <meta
+            name="robots"
+            content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+        />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/image-compressor/" />
+        <link rel="license" href="https://opensource.org/license/mit/" />
+        <link rel="alternate" type="text/plain" title="Image compressor documentation" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/image-compressor/" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta property="og:title" content="Open Source Image Compressor | Offline JPG, PNG &amp; WebP Tool" />
+        <meta
+            property="og:description"
+            content="Run the PhotoZone image compressor locally, self-host the browser app or use its JavaScript API. Compare formats and export smaller photos offline."
+        />
+        <meta property="og:image" content="https://img.photozonegraphy.com/assets/og-imagecompressor.webp" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="Open Source Image Compressor | Offline JPG, PNG &amp; WebP Tool"
+        />
+        <meta
+            name="twitter:description"
+            content="Run the PhotoZone image compressor locally, self-host the browser app or use its JavaScript API. Compare formats and export smaller photos offline."
+        />
+        <meta name="twitter:image" content="https://img.photozonegraphy.com/assets/og-imagecompressor.webp" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Organization",
+                        "@id": "https://photozonegraphy.com/#organization",
+                        "name": "PhotoZone Graphy",
+                        "url": "https://photozonegraphy.com/",
+                        "logo": "https://files.photozonegraphy.com/PhotoZone-Graphy-logo.svg"
+                    },
+                    {
+                        "@type": "WebPage",
+                        "@id": "https://opensource.photozonegraphy.com/image-compressor/#page",
+                        "url": "https://opensource.photozonegraphy.com/image-compressor/",
+                        "name": "Open Source Image Compressor | Offline JPG, PNG & WebP Tool",
+                        "description": "Run the PhotoZone image compressor locally, self-host the browser app or use its JavaScript API. Compare formats and export smaller photos offline.",
+                        "inLanguage": "en",
+                        "mainEntity": {
+                            "@id": "https://opensource.photozonegraphy.com/image-compressor/#app"
+                        },
+                        "breadcrumb": {
+                            "@id": "https://opensource.photozonegraphy.com/image-compressor/#trail"
+                        }
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "@id": "https://opensource.photozonegraphy.com/image-compressor/#trail",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "PhotoZone Graphy Open Source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Image Compressor",
+                                "item": "https://opensource.photozonegraphy.com/image-compressor/"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "WebApplication",
+                        "@id": "https://opensource.photozonegraphy.com/image-compressor/#app",
+                        "name": "PhotoZone Image Compressor",
+                        "url": "https://opensource.photozonegraphy.com/image-compressor/",
+                        "description": "Run the PhotoZone image compressor locally, self-host the browser app or use its JavaScript API. Compare formats and export smaller photos offline.",
+                        "applicationCategory": "MultimediaApplication",
+                        "operatingSystem": "Any",
+                        "browserRequirements": "JavaScript, Canvas and createImageBitmap",
+                        "publisher": {
+                            "@id": "https://photozonegraphy.com/#organization"
+                        },
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        },
+                        "featureList": [
+                            "Target size in KB or MB",
+                            "Percentage reduction",
+                            "JPG, PNG and WebP comparison",
+                            "Crop, resize, rotate and filter",
+                            "Batch ZIP export",
+                            "JPEG metadata inspection"
+                        ],
+                        "isAccessibleForFree": true
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "@id": "https://opensource.photozonegraphy.com/image-compressor/#source",
+                        "name": "PhotoZone Graphy Image Compressor",
+                        "programmingLanguage": "JavaScript",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/image-compressor",
+                        "license": "https://opensource.org/license/mit/",
+                        "targetProduct": {
+                            "@id": "https://opensource.photozonegraphy.com/image-compressor/#app"
+                        }
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "@id": "https://opensource.photozonegraphy.com/image-compressor/#faq",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How do I compress a photo to 100 KB or 200 KB?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Choose Maximum file size, enter the limit in KB and choose JPG or WebP. The compressor searches for a quality at or below your chosen setting. Allow smaller dimensions if the original resolution is too large. KB means 1,000 bytes."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I reduce a file by a percentage?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Select Reduce original by % and enter a number between 0 and 100. For example, a 60% reduction leaves at most 40% of the original file size. A missed target produces a message instead of an oversized download."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Why can a PNG get larger?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "PNG uses lossless encoding. A browser may encode more bytes than the original. Reduce the dimensions or compare WebP and JPG. JPG fills transparent areas with your chosen background."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I compare details?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Drag the divider to inspect the original and the encoded image at matching dimensions. Zoom with the wheel or buttons, hold Alt and drag to pan, and use Fit to recenter."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I batch compress images?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Add multiple files, adjust the shared settings and select Compress all & download ZIP. You can crop each image separately. The ZIP includes successful results. Review the skipped-file messages for anything that needs different settings."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Are my photos uploaded?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The compressor reads and encodes images on this device. The website requests its interface files over the network. A downloaded standalone copy also works offline. Re-encoding creates a new image without copying original camera tags. Downloading the original preserves its metadata."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/workspace.css" />
+        <script defer src="./vendor/jszip/jszip.min.js"></script>
+        <script defer src="./src/engine.js"></script>
+        <script defer src="./src/metadata.js"></script>
+        <script defer src="./src/interface.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzc-tool">
+            <div class="inner">
+                <nav aria-label="Breadcrumb">
+                    <a href="https://opensource.photozonegraphy.com/">PhotoZone Graphy Open Source</a> / Image
+                    Compressor
+                </nav>
+                <div class="title">
+                    <div>
+                        <h1>Image Compressor</h1>
+                        <p>Compress JPG, PNG and WebP images in your browser, online or offline.</p>
+                    </div>
+                    <a href="#guide">How to compress images</a>
+                </div>
+                <div id="compressor">
+                    <p>Loading the image editor… Enable JavaScript to compress photos.</p>
+                </div>
+                <section class="notes" id="guide">
+                    <div>
+                        <h2>How to compress an image</h2>
+                        <p>
+                            Choose photos or drop them into the workspace. Set a quality or file size target,
+                            then inspect the preview. Download the current result or compress the whole batch
+                            as a ZIP.
+                        </p>
+                    </div>
+                    <div>
+                        <h2>Run the compressor offline</h2>
+                        <p>
+                            Download the source, extract the image-compressor directory and open index.html.
+                            Keep the assets, src and vendor folders together. The JavaScript API is documented
+                            in the README.
+                        </p>
+                    </div>
+                </section>
+                <section id="faq" class="help">
+                    <h2>Compression and privacy</h2>
+                    <details>
+                        <summary>How do I compress a photo to 100 KB or 200 KB?</summary>
+                        <p>
+                            Choose Maximum file size, enter the limit in KB and choose JPG or WebP. The
+                            compressor searches for a quality at or below your chosen setting. Allow smaller
+                            dimensions if the original resolution is too large. KB means 1,000 bytes.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I reduce a file by a percentage?</summary>
+                        <p>
+                            Select Reduce original by % and enter a number between 0 and 100. For example, a
+                            60% reduction leaves at most 40% of the original file size. A missed target
+                            produces a message instead of an oversized download.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Why can a PNG get larger?</summary>
+                        <p>
+                            PNG uses lossless encoding. A browser may encode more bytes than the original.
+                            Reduce the dimensions or compare WebP and JPG. JPG fills transparent areas with
+                            your chosen background.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I compare details?</summary>
+                        <p>
+                            Drag the divider to inspect the original and the encoded image at matching
+                            dimensions. Zoom with the wheel or buttons, hold Alt and drag to pan, and use Fit
+                            to recenter.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I batch compress images?</summary>
+                        <p>
+                            Add multiple files, adjust the shared settings and select Compress all &amp;
+                            download ZIP. You can crop each image separately. The ZIP includes successful
+                            results. Review the skipped-file messages for anything that needs different
+                            settings.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Are my photos uploaded?</summary>
+                        <p>
+                            The compressor reads and encodes images on this device. The website requests its
+                            interface files over the network. A downloaded standalone copy also works offline.
+                            Re-encoding creates a new image without copying original camera tags. Downloading
+                            the original preserves its metadata.
+                        </p>
+                    </details>
+                    <p>
+                        Inputs up to 40 megapixels. Maximum output edge of 16,384 pixels. ZIP batches are
+                        limited to 256 MiB of encoded images. GIFs export as stills. Available memory and
+                        browser codec support affect processing.
+                    </p>
+                </section>
+                <div class="credits">
+                    <a href="https://photozonegraphy.com/tools/imagecompressor"
+                        >PhotoZone hosted compressor ↗</a
+                    >
+                    <a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-compressor"
+                        >Source &amp; API</a
+                    ><a href="https://github.com/photozonegraphy-org/open-source/archive/refs/heads/main.zip"
+                        >Download repository</a
+                    ><a
+                        href="https://github.com/photozonegraphy-org/open-source/blob/main/image-compressor/LICENSE"
+                        >MIT license</a
+                    ><a href="https://github.com/photozonegraphy-org/open-source/issues">Report an issue</a>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

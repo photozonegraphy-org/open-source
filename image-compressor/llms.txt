@@ -1,0 +1,10 @@
+# PhotoZone Graphy Image Compressor
+
+> A browser-based MIT-licensed image compressor with local processing, target file sizes, format comparisons and batch ZIP export.
+
+- [Standalone application and FAQ](https://opensource.photozonegraphy.com/image-compressor/)
+- [Hosted tool](https://photozonegraphy.com/tools/imagecompressor)
+- [Source, API and offline usage](https://github.com/photozonegraphy-org/open-source/tree/main/image-compressor)
+- [License](https://github.com/photozonegraphy-org/open-source/blob/main/image-compressor/LICENSE)
+
+JPEG and WebP use adjustable quality. PNG uses lossless encoding. Size limits are checked against encoded bytes. Optional resizing can reduce dimensions. Animated inputs become still images. Available encoders depend on the browser.

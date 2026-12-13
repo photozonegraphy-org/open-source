@@ -55,8 +55,9 @@
       "@type": "ItemList",
       "@id": "https://opensource.photozonegraphy.com/#catalog",
       "name": "Open-source tools",
-      "numberOfItems": 4,
+      "numberOfItems": 5,
       "itemListElement": [
+        {"@type":"ListItem","position":5,"name":"Image Compressor","url":"https://opensource.photozonegraphy.com/image-compressor/"},
         {"@type":"ListItem","position":4,"name":"Image to PDF","url":"https://opensource.photozonegraphy.com/image-to-pdf/"},
         {
           "@type": "ListItem",
@@ -152,6 +153,13 @@
                 <p id="count" role="status"></p>
             </form>
             <div class="catalog">
+    <article data-keywords="compress kb mb jpg jpeg png webp resize batch zip photos" data-kind="Image editing">
+        <div class="type">Image editing</div>
+        <div><h2><a href="./image-compressor/">Image Compressor</a></h2>
+        <p>Compress photos to a size limit, compare formats, crop and resize a batch for ZIP download.</p>
+        <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-compressor">Source &amp; docs</a></div></div>
+        <a class="launch" href="./image-compressor/" aria-label="Open Image Compressor">Open tool ↗</a>
+    </article>
 <article data-keywords="combine jpg png photos watermark grayscale crop resize zip" data-kind="PDF export"><div class="type">PDF export</div><div><h2><a href="./image-to-pdf/">Image to PDF</a></h2><p>Arrange images, crop and watermark each page, then export a PDF or ZIP.</p><div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-to-pdf">Source &amp; docs</a></div></div><a class="launch" href="./image-to-pdf/" aria-label="Open Image to PDF">Open tool ↗</a></article>
                 <article data-keywords="jpeg bitmap dpi raster batch local install npm" data-kind="PDF export">
                     <div class="type">PDF export</div>
@@ -199,7 +207,7 @@
             <h2>Run it locally</h2>
             <p>With Node.js 22 or newer, start PDF to Image from your terminal. Open the local address it prints.</p>
             <pre><code>npx --yes --package=@photozonegraphy/pdf-to-image@1.0.0 photozone-pdf-to-image</code></pre>
-            <p>For all three tools, clone the <a
+            <p>For these tools, clone the <a
                     href="https://github.com/photozonegraphy-org/open-source">repository</a> and serve its root with a
                 static web server. See the <a
                     href="https://github.com/photozonegraphy-org/open-source#getting-started">setup instructions</a> and

@@ -1,0 +1,472 @@
+@font-face {
+    font-family: Compressor;
+    src: url(manrope-latin-wght-normal.woff2) format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+body {
+    margin: 0;
+}
+.pzc-tool {
+    --ink: #142230;
+    --sub: #526174;
+    --line: #d5dce4;
+    --green: #076650;
+    --board: #edf1f5;
+    color: var(--ink);
+    background: #f5f7f9;
+    font:
+        550 14px/1.55 Compressor,
+        system-ui,
+        sans-serif;
+    accent-color: var(--green);
+    min-height: 100vh;
+    & * {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+    & [hidden] {
+        display: none !important;
+    }
+    & .inner {
+        width: min(1240px, 93%);
+        margin: auto;
+        padding: 24px 0 48px;
+    }
+    & nav,
+    & .title,
+    & header,
+    & .actions,
+    & .compare,
+    & .check,
+    & #queue,
+    & #queue > div,
+    & #formats {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+    & nav {
+        font-size: 12px;
+        margin-bottom: 18px;
+        color: var(--sub);
+    }
+    & a {
+        color: var(--green);
+        text-underline-offset: 3px;
+    }
+    & h1,
+    & h2,
+    & h3,
+    & p {
+        margin: 0;
+    }
+    & h1 {
+        font:
+            750 clamp(27px, 3vw, 36px)/1.18 Compressor,
+            sans-serif;
+        letter-spacing: -0.045em;
+    }
+    & h2 {
+        font:
+            750 17px/1.35 Compressor,
+            sans-serif;
+        letter-spacing: -0.025em;
+    }
+    & h3 {
+        font-size: 15px;
+    }
+    & .title {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+    }
+    & p,
+    & small,
+    & footer,
+    & #size,
+    & #count {
+        color: var(--sub);
+        overflow-wrap: anywhere;
+    }
+    & p {
+        margin-top: 6px;
+    }
+    & .bench {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 356px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        overflow: hidden;
+    }
+    & .studio {
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid var(--line);
+    }
+    & header {
+        padding: 12px 18px;
+        min-height: 62px;
+        border-bottom: 1px solid var(--line);
+        flex-wrap: wrap;
+    }
+    & header h2 {
+        margin-right: auto;
+    }
+    & #count {
+        font-size: 13px;
+        margin-left: 4px;
+    }
+    & :is(input, select, button) {
+        background: white;
+        color: var(--ink);
+        border: 1px solid #cbd4dd;
+        border-radius: 4px;
+        min-height: 38px;
+        max-width: 100%;
+        margin: 0;
+        padding: 8px 10px;
+        font:
+            650 13px/1.4 Compressor,
+            system-ui,
+            sans-serif;
+    }
+    & button,
+    & summary,
+    & select {
+        cursor: pointer;
+    }
+    & button {
+        flex: none;
+    }
+    & button:enabled:hover {
+        border-color: #778896;
+        background: #ecf1f5;
+    }
+    & button.primary {
+        background: var(--green);
+        color: #fff;
+        font-size: 14px;
+        padding: 11px 20px;
+    }
+    & button.primary:enabled:hover {
+        background: #044a3b;
+    }
+    & button:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+    & :focus-visible {
+        outline: 3px solid #388bd8;
+        outline-offset: 2px;
+    }
+    & #queue {
+        padding: 10px;
+        overflow: auto;
+    }
+    & #queue button:first-child {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        max-width: min(220px, 54vw);
+        border-radius: 4px 0 0 4px;
+    }
+    & #queue > div {
+        gap: 0;
+        flex: none;
+    }
+    & #queue button + button {
+        border-radius: 0 4px 4px 0;
+    }
+    & #queue [aria-pressed='true'] {
+        border-color: var(--green);
+        color: var(--green);
+    }
+    & #drop {
+        background: var(--board);
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+    }
+    & #drop.over {
+        outline: 2px dashed var(--green);
+        outline-offset: -6px;
+    }
+    & #welcome {
+        text-align: center;
+        padding: 48px 12px;
+    }
+    & #welcome h2 {
+        font-size: 24px;
+        letter-spacing: -0.04em;
+    }
+    & .upload {
+        display: block;
+        width: 42px;
+        border-bottom: 2px solid;
+        margin: 0 auto 19px;
+        font: 38px/1.2 system-ui;
+        color: var(--sub);
+    }
+    & #choose {
+        margin-top: 22px;
+    }
+    & #desk {
+        background: white;
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+    }
+    & #stage {
+        background: #18232f;
+        display: grid;
+        place-items: center;
+        height: clamp(300px, 48vh, 620px);
+        overflow: hidden;
+        position: relative;
+        isolation: isolate;
+        flex: 1 0 auto;
+    }
+    & #surface {
+        --split: 50%;
+        position: absolute;
+        touch-action: none;
+        cursor: ew-resize;
+        background: repeating-conic-gradient(#d7dce1 0 25%, white 0 50%) 50% / 20px 20px;
+    }
+    & #surface :is(img, canvas) {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+    & #after {
+        clip-path: inset(0 0 0 var(--split));
+    }
+    & #divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--split);
+        width: 2px;
+        background: white;
+        box-shadow: 0 0 4px #152536;
+    }
+    & #region {
+        position: absolute;
+        border: 2px solid white;
+        box-shadow: 0 0 0 200vmax #09111b88;
+        cursor: move;
+        background: linear-gradient(
+            to right,
+            transparent 33%,
+            #fff9 33% 33.3%,
+            transparent 33.3% 66%,
+            #fff9 66% 66.3%,
+            transparent 66.3%
+        );
+    }
+    & .compare,
+    & .actions,
+    & footer,
+    & #choices {
+        padding: 12px 18px;
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+    }
+    & .compare {
+        gap: 14px;
+        padding-block: 6px;
+    }
+    & .actions,
+    & #formats {
+        flex-wrap: wrap;
+    }
+    & #size {
+        margin-left: auto;
+    }
+    & #stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--sub);
+    }
+    & #stats div {
+        padding: 14px;
+        border-right: 1px solid var(--line);
+    }
+    & #stats strong {
+        display: block;
+        font-size: clamp(13px, 1.3vw, 19px);
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+    & #formats {
+        margin-top: 10px;
+    }
+    & progress {
+        display: block;
+        width: 100%;
+    }
+    & .tabs {
+        display: flex;
+        justify-content: space-between;
+        gap: 4px;
+        border-bottom: 1px solid var(--line);
+        padding: 0 14px;
+        flex-wrap: wrap;
+    }
+    & .tabs button {
+        padding: 12px 3px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        font-size: 12px;
+    }
+    & .tabs [aria-pressed='true'] {
+        color: var(--green);
+        border-color: currentColor;
+    }
+    & form section,
+    & .bottom,
+    & #adjustments,
+    & details[open] {
+        display: grid;
+        gap: 16px;
+        padding: 18px;
+    }
+    & .bottom {
+        border-top: 1px solid var(--line);
+        gap: 10px;
+    }
+    & #adjustments,
+    & details[open] {
+        padding: 0;
+    }
+    & summary {
+        font-size: 13px;
+        font-weight: 750;
+    }
+    & details label {
+        margin-top: 9px;
+    }
+    & label {
+        display: grid;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+    & input:not([type='checkbox']),
+    & select {
+        width: 100%;
+    }
+    & input[type='range'] {
+        min-height: 24px;
+        padding: 0;
+        cursor: pointer;
+    }
+    & input[type='color'] {
+        padding: 4px;
+    }
+    & input[type='checkbox'] {
+        min-height: 16px;
+        height: 16px;
+        width: 16px;
+        flex-shrink: 0;
+    }
+    & output {
+        float: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--green);
+    }
+    & .pair,
+    & .seg {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    & .seg {
+        gap: 0;
+        grid-template-columns: repeat(3, 1fr);
+    }
+    & .seg button {
+        border-radius: 0;
+    }
+    & .seg button[aria-pressed='true'] {
+        color: white;
+        background: var(--ink);
+        border-color: var(--ink);
+    }
+    & #matte {
+        grid-template-columns: 1fr 65px;
+        align-items: center;
+    }
+    & dl {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 12px;
+        font-size: 13px;
+    }
+    & dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+    & dt {
+        font-weight: 750;
+    }
+    & .notes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+        padding: 24px 0;
+    }
+    & .help details {
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+    }
+    & .help h2 {
+        margin-bottom: 14px;
+    }
+    & .credits {
+        margin-top: 20px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
+@media (max-width: 850px) {
+    .pzc-tool {
+        & .bench,
+        & .notes {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        & .studio {
+            border: 0;
+            border-bottom: 1px solid var(--line);
+        }
+        & #stage {
+            height: 36vh;
+        }
+        & #stats div {
+            padding: 9px;
+        }
+        & header,
+        & .actions {
+            padding: 10px;
+        }
+        & .tabs {
+            padding: 0 9px;
+        }
+        & #welcome {
+            padding: 30px 10px;
+        }
+        & .title {
+            margin-bottom: 16px;
+        }
+    }
+}
