@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>EXIF Extractor, Editor &amp; Remover | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Inspect EXIF, GPS, IPTC and XMP data locally. Remove photo metadata, write JPEG tags, select fields for reports and batch clean images without uploading originals."
+        />
+        <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large" />
+        <meta name="author" content="PhotoZone Graphy" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/exif-extractor/" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" title="EXIF tool documentation" />
+        <link rel="license" href="https://opensource.org/license/mit/" />
+        <meta property="og:title" content="EXIF Extractor, Editor &amp; Remover" />
+        <meta
+            property="og:description"
+            content="Inspect EXIF, GPS, IPTC and XMP data locally. Remove photo metadata, write JPEG tags, select fields for reports and batch clean images without uploading originals."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/exif-extractor/" />
+        <meta property="og:image" content="https://img.photozonegraphy.com/assets/exif-tool-social.webp" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="EXIF Extractor, Editor &amp; Remover" />
+        <meta
+            name="twitter:description"
+            content="Inspect EXIF, GPS, IPTC and XMP data locally. Remove photo metadata, write JPEG tags, select fields for reports and batch clean images without uploading originals."
+        />
+        <meta name="twitter:image" content="https://img.photozonegraphy.com/assets/exif-tool-social.webp" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Organization",
+                        "@id": "https://photozonegraphy.com/#organization",
+                        "name": "PhotoZone Graphy",
+                        "url": "https://photozonegraphy.com/"
+                    },
+                    {
+                        "@type": "WebPage",
+                        "@id": "https://opensource.photozonegraphy.com/exif-extractor/#page",
+                        "url": "https://opensource.photozonegraphy.com/exif-extractor/",
+                        "name": "PhotoZone Graphy EXIF Extractor & Remover",
+                        "description": "Inspect EXIF, GPS, IPTC and XMP data locally. Remove photo metadata, write JPEG tags, select fields for reports and batch clean images without uploading originals.",
+                        "mainEntity": {
+                            "@id": "https://opensource.photozonegraphy.com/exif-extractor/#app"
+                        },
+                        "breadcrumb": {
+                            "@id": "https://opensource.photozonegraphy.com/exif-extractor/#breadcrumb"
+                        }
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "@id": "https://opensource.photozonegraphy.com/exif-extractor/#breadcrumb",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open Source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "PhotoZone Graphy EXIF Extractor & Remover",
+                                "item": "https://opensource.photozonegraphy.com/exif-extractor/"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "WebApplication",
+                        "@id": "https://opensource.photozonegraphy.com/exif-extractor/#app",
+                        "name": "PhotoZone Graphy EXIF Extractor & Remover",
+                        "url": "https://opensource.photozonegraphy.com/exif-extractor/",
+                        "description": "Inspect EXIF, GPS, IPTC and XMP data locally. Remove photo metadata, write JPEG tags, select fields for reports and batch clean images without uploading originals.",
+                        "applicationCategory": "MultimediaApplication",
+                        "operatingSystem": "Any",
+                        "browserRequirements": "JavaScript, Canvas and local file access",
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        },
+                        "publisher": {
+                            "@id": "https://photozonegraphy.com/#organization"
+                        },
+                        "featureList": [
+                            "EXIF, GPS, XMP and IPTC inspection",
+                            "Sensitive field filters",
+                            "JPEG tag writing",
+                            "Selective JSON, CSV, TXT and PDF reports",
+                            "Batch metadata removal",
+                            "Embedded thumbnail download",
+                            "SHA-256 fingerprint"
+                        ],
+                        "isBasedOn": {
+                            "@id": "https://opensource.photozonegraphy.com/exif-extractor/#source"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "@id": "https://opensource.photozonegraphy.com/exif-extractor/#source",
+                        "name": "PhotoZone Graphy EXIF Extractor & Remover",
+                        "url": "https://opensource.photozonegraphy.com/exif-extractor/",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/exif-extractor",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://opensource.org/license/mit/"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "@id": "https://opensource.photozonegraphy.com/exif-extractor/#faq",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "What does Extract clean image do?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "It creates a separate copy without the original metadata. The default removes EXIF, GPS, XMP, IPTC, comments, embedded thumbnails and ICC profiles. The editor decodes the result and checks for metadata again before enabling download. The table keeps showing the original file for comparison."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Why can I still see dimensions, file size or a date?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Images need structural information such as dimensions and compression settings. A browser also supplies file properties such as the name and last modification time. Saving a new file can assign a new date. Those properties are separate from camera metadata."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How can I export only specific fields?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Check individual rows or use Check visible after filtering. Choose Checked fields only under Extract information. Review the report count and choose JSON, CSV, PDF or TXT. Flagged fields are excluded by default. Turn off masking and exclusion to intentionally include them. Binary blocks are represented by size and have separate download controls."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What does Show all fields include?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The initial list shows populated fields only. Show all fields adds empty placeholders from a reference catalog of EXIF, GPS and other common fields. Private camera formats, unsupported encodings, damaged data or encrypted blocks may remain undecoded. Missing fields cannot be reconstructed from pixels."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which details could identify me?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Coordinates, capture dates, serial numbers, contact details, image IDs, file names, editing history and hidden previews can reveal personal information. Sensitivity flags are a guide. Inspect the actual values before sharing. Masking changes the display and report selection, not the image."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I remove specific tags or write my own?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Choose a filtered JPEG policy. Only fields marked Writable EXIF can be carried over. Other metadata, including XMP, IPTC, maker notes, thumbnails and profiles, is discarded. Write new EXIF fields starts with an empty record. Review the resulting tags before sharing."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does cleaning affect image quality?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "For supported upright JPEG, PNG and WebP files the default cleaner preserves compressed image data. Removing color profiles can change appearance. Changes of format, orientation correction or rebuilding pixels may re-encode the image. Check the output before deleting any original."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which files can I inspect?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The reader accepts JPEG, PNG, WebP, TIFF, GIF, HEIC, HEIF, AVIF and JPEG XL signatures. Tag support varies by format and camera. Preview and conversion require a compatible decoder. TIFF conversion uses the first supported page. Unsupported items are listed when a batch finishes."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where do my photos go?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The tool processes images in browser memory. Clearing the queue or leaving the page discards the current workspace. Opening a map sends the coordinates to Google Maps. Downloads, clipboard copies and thumbnail files can retain private details. The standalone editor works offline with the bundled files."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/editor.css" />
+        <script defer src="./vendor/exif-reader.js"></script>
+        <script defer src="./vendor/piexif.js"></script>
+        <script defer src="./vendor/pako_inflate.min.js"></script>
+        <script defer src="./vendor/UTIF.js"></script>
+        <script defer src="./vendor/jspdf/jspdf.umd.min.js"></script>
+        <script defer src="./vendor/jszip/jszip.min.js"></script>
+        <script defer src="./src/clean.js"></script>
+        <script defer src="./src/metadata.js"></script>
+        <script defer src="./src/image.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="exif-app">
+            <div class="inner">
+                <nav aria-label="Breadcrumb">
+                    <a href="https://opensource.photozonegraphy.com/">PhotoZone Graphy Open Source</a> &nbsp;
+                    / &nbsp; EXIF Extractor
+                </nav>
+                <div class="title">
+                    <div>
+                        <h1>EXIF Extractor &amp; Remover</h1>
+                        <p>Inspect photo metadata, export selected details or create a clean copy.</p>
+                    </div>
+                    <a href="#open-source">Open-source project ↗</a>
+                </div>
+                <noscript>Enable JavaScript to inspect photos on your device.</noscript>
+                <div id="lab">
+                    <div class="bar">
+                        <h2>Photos <span id="count">0</span></h2>
+                        <div class="actions">
+                            <button id="add">Add photos</button><button id="clear">Clear</button>
+                        </div>
+                    </div>
+                    <input
+                        id="files"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/tiff,image/heic,image/heif,image/avif,image/gif,image/jxl,.tif,.heic,.heif,.jxl"
+                        multiple
+                        hidden
+                    />
+                    <div id="queue" hidden></div>
+                    <div id="drop">
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 52 46"
+                            width="52"
+                            height="46"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <rect x="2" y="2" width="39" height="33" rx="3" />
+                            <circle cx="14" cy="12" r="4" />
+                            <path d="M3 31l12-11 8 7 8-10 9 9" />
+                            <circle fill="white" cx="36" cy="30" r="10" />
+                            <path d="M43 37l8 8" />
+                        </svg>
+                        <h2>Drop photos here</h2>
+                        <p>Choose multiple files or paste an image from your clipboard.</p>
+                        <button class="primary" id="choose">Choose photos</button
+                        ><small>JPEG, PNG, WebP, TIFF, GIF, HEIC, AVIF and JPEG XL · 80 MiB per file</small>
+                    </div>
+                    <div id="jump" hidden>
+                        <button id="toTable">Inspect fields ↓</button
+                        ><button id="toClean">Clean or edit ↓</button
+                        ><button id="toReport">Export report ↓</button>
+                    </div>
+                    <p id="status" role="status">
+                        Inspection stays in your browser. Originals are never overwritten.
+                    </p>
+                    <div class="workspace" hidden id="workspace">
+                        <aside>
+                            <div id="photo"></div>
+                            <h3 id="name"></h3>
+                            <p id="summary"></p>
+                            <div class="actions">
+                                <button id="thumb" hidden>Save thumbnail</button
+                                ><button id="map" hidden>Open map ↗</button><button id="hash">SHA-256</button>
+                            </div>
+                            <small id="gpsNote" hidden
+                                >Opening the map shares coordinates with Google Maps.</small
+                            >
+                            <div id="riskBox">
+                                <h3 id="riskCount"></h3>
+                                <p id="flags"></p>
+                                <button id="review">Review sensitive fields</button>
+                            </div>
+                            <h3 id="cleanTitle">Extract a new image</h3>
+                            <label
+                                >Metadata policy<select id="mode">
+                                    <option value="all">Remove all metadata</option>
+                                    <option value="technical">Keep shooting settings only</option>
+                                    <option value="keep">Keep checked EXIF fields only</option>
+                                    <option value="remove">Remove checked EXIF fields</option>
+                                    <option value="write">Write new EXIF fields</option>
+                                </select></label
+                            >
+                            <p id="modeNote"></p>
+                            <div id="writer" hidden>
+                                <label
+                                    >Artist<input
+                                        autocomplete="off"
+                                        id="artist"
+                                        maxlength="200"
+                                        type="text" /></label
+                                ><label
+                                    >Copyright<input
+                                        autocomplete="off"
+                                        id="rights"
+                                        maxlength="200"
+                                        type="text" /></label
+                                ><label
+                                    >Image description<input
+                                        autocomplete="off"
+                                        id="description"
+                                        maxlength="200"
+                                        type="text" /></label
+                                ><label
+                                    >Camera brand<input
+                                        autocomplete="off"
+                                        id="make"
+                                        maxlength="200"
+                                        type="text" /></label
+                                ><label
+                                    >Camera model<input
+                                        autocomplete="off"
+                                        id="model"
+                                        maxlength="200"
+                                        type="text" /></label
+                                ><label
+                                    >Software<input
+                                        autocomplete="off"
+                                        id="software"
+                                        maxlength="200"
+                                        type="text" /></label
+                                ><label
+                                    >Lens brand<input id="lensMake" autocomplete="off" maxlength="100"
+                                /></label>
+                                <label
+                                    >Lens model<input id="lens" autocomplete="off" maxlength="100"
+                                /></label>
+                                <label>ISO<input id="iso" type="number" min="1" max="65535" /></label>
+                                <label
+                                    >Aperture (f-number)<input
+                                        id="aperture"
+                                        type="number"
+                                        min="0.01"
+                                        step="0.01"
+                                        max="999"
+                                /></label>
+                                <label
+                                    >Focal length (mm)<input
+                                        id="focal"
+                                        type="number"
+                                        min="0.01"
+                                        step="0.01"
+                                        max="99999"
+                                /></label>
+                                <label
+                                    >Exposure (seconds)<input
+                                        id="exposure"
+                                        placeholder="1/250 or 0.004"
+                                        maxlength="24"
+                                        autocomplete="off"
+                                /></label>
+                                <label
+                                    >Date taken<input
+                                        autocomplete="off"
+                                        id="taken"
+                                        maxlength="200"
+                                        type="datetime-local" /></label
+                                ><label
+                                    >Latitude<input
+                                        autocomplete="off"
+                                        id="lat"
+                                        maxlength="200"
+                                        type="text" /></label
+                                ><label
+                                    >Longitude<input autocomplete="off" id="lng" maxlength="200" type="text"
+                                /></label>
+                                <small
+                                    >Use printable ASCII text. Coordinates are optional and will be public in
+                                    the new file.</small
+                                >
+                            </div>
+                            <details id="settings">
+                                <summary>Output settings</summary>
+                                <label
+                                    >Image format<select id="target">
+                                        <option value="auto">Same format if supported</option>
+                                        <option value="jpeg">JPEG</option>
+                                        <option value="png">PNG</option>
+                                        <option value="webp">WebP</option>
+                                    </select></label
+                                >
+                                <label class="check"
+                                    ><input type="checkbox" id="rebuild" />Rebuild from decoded pixels</label
+                                >
+                                <label
+                                    >JPEG / WebP quality <output id="qualityLabel">95</output
+                                    ><input type="range" min="1" max="100" value="95" id="quality"
+                                /></label>
+                                <label
+                                    >JPEG background<input type="color" id="matte" value="#ffffff"
+                                /></label>
+                                <label class="check"
+                                    ><input type="checkbox" id="originalName" />Include original
+                                    filename</label
+                                >
+                                <p>
+                                    Quality applies when encoding. Rebuilding, rotation or conversion can
+                                    flatten animation and affect color. Other formats default to a single PNG
+                                    when decodable.
+                                </p>
+                            </details>
+                            <button id="extract" class="primary">Extract clean image</button>
+                            <div id="result" hidden>
+                                <h3 id="verified"></h3>
+                                <p id="resultInfo"></p>
+                                <details id="check">
+                                    <summary>Inspect output tags</summary>
+                                    <div id="tagCheck"></div>
+                                </details>
+                                <button class="primary" id="download">Download image</button
+                                ><button id="cloud" hidden>Save to Cloud</button
+                                ><button id="discard">Discard result</button>
+                            </div>
+                            <button id="batch">Clean all photos to ZIP</button
+                            ><button id="stop" hidden>Cancel batch</button
+                            ><small id="batchNote"
+                                >Batch always removes all metadata. Uses your chosen format and neutral
+                                numbered filenames.</small
+                            >
+                        </aside>
+                        <section id="inspector">
+                            <div class="bar">
+                                <h2>Metadata</h2>
+                                <button id="all" aria-pressed="false">Show all fields</button>
+                            </div>
+                            <div class="filters">
+                                <input
+                                    type="search"
+                                    id="search"
+                                    placeholder="Search fields, sources or values"
+                                    aria-label="Search metadata"
+                                    autocomplete="off"
+                                />
+                                <div class="pair">
+                                    <select id="source" aria-label="Metadata source">
+                                        <option value="">All sources</option>
+                                    </select>
+                                    <select id="scope" aria-label="Filter fields">
+                                        <option value="">All categories</option>
+                                        <option value="sensitive">Sensitive</option>
+                                        <option value="location">Location</option>
+                                        <option value="writable">Writable EXIF</option>
+                                        <option value="checked">Checked only</option>
+                                        <option value="camera">Camera &amp; exposure</option>
+                                        <option value="date">Dates &amp; times</option>
+                                        <option value="rights">Author &amp; rights</option>
+                                    </select>
+                                </div>
+                                <div class="actions">
+                                    <label class="check"><input type="checkbox" id="raw" />Raw values</label
+                                    ><label class="check"
+                                        ><input type="checkbox" id="mask" />Mask flagged values</label
+                                    ><label class="check"><input type="checkbox" id="ids" />Tag IDs</label>
+                                </div>
+                                <div class="actions">
+                                    <button id="select">Check visible</button
+                                    ><button id="sensitive">Check sensitive</button
+                                    ><button id="safe">Check unflagged</button
+                                    ><button id="none">Uncheck all</button>
+                                </div>
+                                <p id="stats"></p>
+                            </div>
+                            <details id="reports">
+                                <summary>Extract information · JSON, CSV, PDF, TXT</summary>
+                                <div class="pair">
+                                    <select id="reportScope" aria-label="Fields for report">
+                                        <option value="checked">Checked fields only</option>
+                                        <option value="visible">Visible fields</option>
+                                        <option value="all">All found fields</option>
+                                    </select>
+                                    <select id="reportType" aria-label="Report format">
+                                        <option>JSON</option>
+                                        <option>CSV</option>
+                                        <option>PDF</option>
+                                        <option>TXT</option>
+                                    </select>
+                                </div>
+                                <label class="check"
+                                    ><input type="checkbox" id="omit" checked />Exclude flagged fields from
+                                    report</label
+                                >
+                                <label class="check" id="photoLabel" hidden
+                                    ><input type="checkbox" id="includePhoto" />Include photo in PDF</label
+                                >
+                                <div class="actions">
+                                    <button id="report">Download report</button
+                                    ><button id="copy">Copy report</button>
+                                </div>
+                                <small id="reportCount"></small>
+                            </details>
+                            <div class="bar">
+                                <button id="expand">Expand groups</button
+                                ><button id="collapse">Collapse groups</button
+                                ><select aria-label="Sort fields" id="sort">
+                                    <option value="source">Source order</option>
+                                    <option value="alpha">Field name A–Z</option>
+                                    <option value="risk">Sensitive first</option>
+                                </select>
+                            </div>
+                            <div id="rows"></div>
+                        </section>
+                    </div>
+                </div>
+                <article id="guide">
+                    <h2>How to inspect and remove photo metadata</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>Review what the camera recorded</h3>
+                            <p>
+                                Look for exposure, shutter speed, aperture, ISO, camera body, lens, capture
+                                time, coordinates and altitude. Compare readable descriptions with raw values
+                                and tag IDs. Metadata can be edited, so treat it as supporting information.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Check before publishing</h3>
+                            <p>
+                                Review sensitive fields, including GPS, identity and device identifiers.
+                                Original thumbnails can reveal an earlier crop. Clean the file and inspect the
+                                new copy. Visible faces, text, watermarks and reflections remain in the
+                                pixels.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Prepare a report</h3>
+                            <p>
+                                Filter by source or search for a detail, then check the fields to include.
+                                Export JSON for processing, CSV for spreadsheets, TXT for notes or PDF for a
+                                client. Including a photo in a PDF is optional.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Share only the intended copy</h3>
+                            <p>
+                                Use a neutral filename and download the verified output. Keep the source file
+                                for your records. A report and a cleaned image are separate files.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article id="open-source">
+                    <h2>Open-source photo metadata tools</h2>
+                    <p>
+                        The
+                        <a href="https://opensource.photozonegraphy.com/exif-extractor/">standalone editor</a>
+                        and
+                        <a href="https://photozonegraphy.com/tools/exif-extractor"
+                            >PhotoZone Graphy website</a
+                        >
+                        share a browser-based metadata reader and cleaner. The
+                        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/exif-extractor"
+                            >MIT-licensed project</a
+                        >
+                        includes the inspection logic, image processing code, tests and an API guide. Bundled
+                        libraries have their own licenses.
+                    </p>
+                    <p>
+                        For offline use,
+                        <a
+                            href="https://github.com/photozonegraphy-org/open-source/archive/refs/heads/main.zip"
+                            >download the repository</a
+                        >, extract it and open <code>exif-extractor/index.html</code>. Keep the bundled files
+                        together. You can disconnect before loading private images.
+                    </p>
+                    <p>
+                        Developers can review how the tool separates metadata sources with
+                        <a href="https://github.com/mattiasw/ExifReader">ExifReader</a> and processes
+                        <a href="https://www.w3.org/TR/png-3/">PNG chunks</a> and
+                        <a href="https://developers.google.com/speed/webp/docs/riff_container"
+                            >WebP containers</a
+                        >. Use non-sensitive test files when reporting issues.
+                    </p>
+                </article>
+                <article id="faq">
+                    <h2>Photo metadata questions</h2>
+                    <details>
+                        <summary>What does Extract clean image do?</summary>
+                        <p>
+                            It creates a separate copy without the original metadata. The default removes
+                            EXIF, GPS, XMP, IPTC, comments, embedded thumbnails and ICC profiles. The editor
+                            decodes the result and checks for metadata again before enabling download. The
+                            table keeps showing the original file for comparison.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Why can I still see dimensions, file size or a date?</summary>
+                        <p>
+                            Images need structural information such as dimensions and compression settings. A
+                            browser also supplies file properties such as the name and last modification time.
+                            Saving a new file can assign a new date. Those properties are separate from camera
+                            metadata.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How can I export only specific fields?</summary>
+                        <p>
+                            Check individual rows or use Check visible after filtering. Choose Checked fields
+                            only under Extract information. Review the report count and choose JSON, CSV, PDF
+                            or TXT. Flagged fields are excluded by default. Turn off masking and exclusion to
+                            intentionally include them. Binary blocks are represented by size and have
+                            separate download controls.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What does Show all fields include?</summary>
+                        <p>
+                            The initial list shows populated fields only. Show all fields adds empty
+                            placeholders from a reference catalog of EXIF, GPS and other common fields.
+                            Private camera formats, unsupported encodings, damaged data or encrypted blocks
+                            may remain undecoded. Missing fields cannot be reconstructed from pixels.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Which details could identify me?</summary>
+                        <p>
+                            Coordinates, capture dates, serial numbers, contact details, image IDs, file
+                            names, editing history and hidden previews can reveal personal information.
+                            Sensitivity flags are a guide. Inspect the actual values before sharing. Masking
+                            changes the display and report selection, not the image.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I remove specific tags or write my own?</summary>
+                        <p>
+                            Choose a filtered JPEG policy. Only fields marked Writable EXIF can be carried
+                            over. Other metadata, including XMP, IPTC, maker notes, thumbnails and profiles,
+                            is discarded. Write new EXIF fields starts with an empty record. Review the
+                            resulting tags before sharing.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Does cleaning affect image quality?</summary>
+                        <p>
+                            For supported upright JPEG, PNG and WebP files the default cleaner preserves
+                            compressed image data. Removing color profiles can change appearance. Changes of
+                            format, orientation correction or rebuilding pixels may re-encode the image. Check
+                            the output before deleting any original.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Which files can I inspect?</summary>
+                        <p>
+                            The reader accepts JPEG, PNG, WebP, TIFF, GIF, HEIC, HEIF, AVIF and JPEG XL
+                            signatures. Tag support varies by format and camera. Preview and conversion
+                            require a compatible decoder. TIFF conversion uses the first supported page.
+                            Unsupported items are listed when a batch finishes.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where do my photos go?</summary>
+                        <p>
+                            The tool processes images in browser memory. Clearing the queue or leaving the
+                            page discards the current workspace. Opening a map sends the coordinates to Google
+                            Maps. Downloads, clipboard copies and thumbnail files can retain private details.
+                            The standalone editor works offline with the bundled files.
+                        </p>
+                    </details>
+                </article>
+                <div class="credits">
+                    <a href="https://github.com/photozonegraphy-org/open-source/tree/main/exif-extractor"
+                        >Source and API</a
+                    ><a
+                        href="https://github.com/photozonegraphy-org/open-source/blob/main/exif-extractor/LICENSE"
+                        >MIT license</a
+                    ><a href="https://github.com/photozonegraphy-org/open-source/issues">Report an issue</a>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

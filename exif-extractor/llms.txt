@@ -1,0 +1,12 @@
+# PhotoZone Graphy EXIF Extractor and Remover
+
+> Open-source browser editor for inspecting image metadata, exporting selected fields and cleaning separate copies.
+
+- [Standalone editor, guide and FAQs](https://opensource.photozonegraphy.com/exif-extractor/)
+- [Website edition with optional Save to Cloud](https://photozonegraphy.com/tools/exif-extractor)
+- [Source, API guide and tests](https://github.com/photozonegraphy-org/open-source/tree/main/exif-extractor)
+- [MIT license](https://github.com/photozonegraphy-org/open-source/blob/main/exif-extractor/LICENSE)
+
+The default inspector shows found fields. Show all fields adds a reference catalog. EXIF, XMP, GPS, IPTC, ICC, maker notes and thumbnail availability depends on the file. Sensitivity flags are heuristic. Reports support JSON, CSV, TXT and PDF.
+
+Extract clean image creates a new copy. Filtered JPEG output rebuilds only writable fields. Batch ZIP removes metadata. Essential structure and visible content remain. Proprietary or damaged metadata may be unavailable. The offline editor requires no server or account.
