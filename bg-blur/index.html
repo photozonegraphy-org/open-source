@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Open Source Background Blur Editor | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Blur photo backgrounds on your device. Use portrait or object AI, paint with a brush, draw shapes or set focus zones. Export JPG, WebP and PNG."
+        />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/bg-blur/" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta property="og:title" content="Background Blur | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Blur photo backgrounds on your device. Use portrait or object AI, paint with a brush, draw shapes or set focus zones. Export JPG, WebP and PNG."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/bg-blur/" />
+        <meta property="og:image" content="https://img.photozonegraphy.com/assets/og-bg-blur.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Background Blur | PhotoZone Graphy" />
+        <meta
+            name="twitter:description"
+            content="Blur photo backgrounds on your device. Use portrait or object AI, paint with a brush, draw shapes or set focus zones. Export JPG, WebP and PNG."
+        />
+        <meta name="twitter:image" content="https://img.photozonegraphy.com/assets/og-bg-blur.jpg" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Graphy Background Blur",
+                        "url": "https://opensource.photozonegraphy.com/bg-blur/",
+                        "description": "Blur photo backgrounds on your device. Use portrait or object AI, paint with a brush, draw shapes or set focus zones. Export JPG, WebP and PNG.",
+                        "applicationCategory": "MultimediaApplication",
+                        "operatingSystem": "Any",
+                        "featureList": [
+                            "On-device portrait and object segmentation",
+                            "Brush, polygon, ellipse and color masks",
+                            "Multi-center focus, tilt-shift and iris",
+                            "12 blur effects",
+                            "Crop, rotate, color and export"
+                        ],
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Background Blur",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/bg-blur",
+                        "url": "https://opensource.photozonegraphy.com/bg-blur/",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/bg-blur/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Can I blur a background without AI?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. Choose Iris for a sharp oval, Tilt-shift for a focus band or Blur all and paint back detail with Restore focus. Use the magic wand for a connected area of similar color. Manual editing does not download a model."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What does the AI do?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Portrait estimates a mask around a person. General looks for a prominent object. AI replaces the current mask, then the editor blurs the background. Use Undo to recover the previous mask. Fine hair, glass and busy scenes can need manual corrections."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where are my photos processed?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Your browser processes the photo on this device. The first AI run loads about 15–18 MB of model and runtime files. Recent masks and their photos stay in editor memory until you clear them or reload. The standalone build has no analytics or cloud upload."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What is the difference between the mask and the blur layer?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The mask is a grayscale map of the original frame. White stays sharp, black receives the effect and gray blends the two. The blur layer is the full effect before the sharp areas are composited back in."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does export preserve the original size?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "By default the output uses original photo dimensions after cropping and rotation. The sharp layer uses the original pixels. Masking and blur use a working image up to 1,440 pixels on its longest edge. Inputs are limited to 32 megapixels and 64 MiB. Animated inputs produce a still image."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can blur hide private information?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Blur and mosaic are visual effects. For sensitive text, faces or identifiers, replace the region completely or crop it out and check the exported copy before sharing."
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Background Blur",
+                                "item": "https://opensource.photozonegraphy.com/bg-blur/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/studio.css" />
+        <script defer src="./src/mask.js"></script>
+        <script defer src="./src/effects.js"></script>
+        <script defer src="./src/render.js"></script>
+        <script defer src="../bg-remover/src/ai.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="bg-app">
+            <div class="inner">
+                <nav><a href="../">PhotoZone Graphy Open Source</a> / Photo editing</nav>
+                <div class="title">
+                    <div>
+                        <h1>Background Blur Editor</h1>
+                        <p>Use the standalone editor with local masks, focus zones and lens effects.</p>
+                    </div>
+                    <a href="#open-source">About the open-source project</a>
+                </div>
+                <div id="editor">
+                    <section class="studio">
+                        <div class="bar">
+                            <div class="row">
+                                <button id="open">Open photo</button><button id="new">Clear</button
+                                ><button id="restart">Reset edits</button>
+                            </div>
+                            <div class="row">
+                                <button id="undo">Undo</button><button id="redo">Redo</button>
+                            </div>
+                        </div>
+                        <input
+                            type="file"
+                            id="file"
+                            accept="image/jpeg,image/png,image/webp,image/avif,image/bmp,image/gif"
+                            hidden
+                        />
+                        <div id="board">
+                            <div id="welcome">
+                                <svg
+                                    viewBox="0 0 54 48"
+                                    width="54"
+                                    height="48"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="3" y="5" width="42" height="35" rx="4" />
+                                    <circle cx="16" cy="16" r="4" />
+                                    <path d="M4 35l13-11 7 6 10-12 11 13" />
+                                    <circle cx="41" cy="34" r="11" fill="white" />
+                                    <path d="M41 40V28m-6 6 6-6 6 6" />
+                                </svg>
+                                <h2>Drop a photo here</h2>
+                                <p>Choose a file or paste an image from your clipboard.</p>
+                                <button class="primary" id="choose">Choose photo</button
+                                ><small>JPG, PNG, WebP, AVIF, BMP or GIF · Up to 32 MP</small>
+                            </div>
+                            <div id="stage" hidden>
+                                <div id="surface">
+                                    <canvas id="subject"></canvas><canvas id="guide"></canvas
+                                    ><canvas id="original"></canvas>
+                                </div>
+                                <div id="cursor" hidden></div>
+                            </div>
+                        </div>
+                        <div id="toolbar" hidden>
+                            <div id="quickAmount" class="bar"></div>
+                            <div class="bar">
+                                <div class="row">
+                                    <button id="minus" aria-label="Zoom out">−</button
+                                    ><button id="fit">Fit</button
+                                    ><button id="plus" aria-label="Zoom in">+</button
+                                    ><button id="actual">1:1</button><button id="hand">Pan</button>
+                                </div>
+                                <span id="dims"></span>
+                            </div>
+                            <div class="bar">
+                                <select id="view" aria-label="Preview mode">
+                                    <option value="result">Result</option>
+                                    <option value="before">Original</option>
+                                    <option value="compare">Compare</option>
+                                    <option value="mask">Mask only</option>
+                                    <option value="overlay">Red overlay</option>
+                                </select>
+                                <input
+                                    type="range"
+                                    id="split"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                    aria-label="Comparison divider"
+                                    hidden
+                                />
+                                <select id="mat" aria-label="Preview surface">
+                                    <option value="grid">Checkerboard</option>
+                                    <option value="dark">Charcoal</option>
+                                    <option value="white">White</option>
+                                    <option value="pink">Magenta</option>
+                                </select>
+                            </div>
+                        </div>
+                        <small id="renderStatus" role="status"></small>
+                        <p id="status" role="status">
+                            Paint blur, draw a focus zone or let AI detect your subject.
+                        </p>
+                        <div class="bar" id="savebar">
+                            <select id="format" aria-label="Export format">
+                                <option>PNG</option>
+                                <option>WebP</option>
+                                <option>JPG</option></select
+                            ><button id="download" class="primary">Download PNG</button
+                            ><button id="cloud" hidden>Save to Cloud</button>
+                        </div>
+                        <div id="historyBox" hidden>
+                            <div class="bar">
+                                <h3>Recent AI masks</h3>
+                                <button id="clearRecent">Clear recent</button>
+                            </div>
+                            <div id="recent" class="row"></div>
+                        </div>
+                    </section>
+                    <aside>
+                        <div class="aiBlock">
+                            <label
+                                >AI model<select id="model">
+                                    <option value="u2netp">General · objects and products</option>
+                                    <option value="modnet" selected>Portrait · people and hair</option>
+                                </select></label
+                            >
+                            <button id="ai">
+                                <svg
+                                    width="19"
+                                    height="19"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5" />
+                                    <circle cx="12" cy="12" r="4" /></svg
+                                ><span>Blur background with AI</span>
+                            </button>
+                            <button id="cancel" hidden>Cancel AI</button>
+                            <small id="modelInfo"
+                                >AI runs on your device. The first run downloads the model and runtime.</small
+                            >
+                            <small id="aiStatus" role="status"></small>
+                        </div>
+                        <div id="edit">
+                            <div class="quick row">
+                                <button data-quick="brush">Paint blur</button
+                                ><button data-quick="iris">Iris</button
+                                ><button data-quick="tilt">Tilt-shift</button
+                                ><button data-quick="all">Blur all</button>
+                            </div>
+                            <div class="tabs">
+                                <button data-tab="mask">Mask</button><button data-tab="effects">Blur</button
+                                ><button data-tab="focus">Focus</button><button data-tab="tone">Color</button
+                                ><button data-tab="crop">Crop</button
+                                ><button data-tab="export">Export</button>
+                            </div>
+                            <section id="mask" class="pane">
+                                <div class="toolgrid">
+                                    <button data-tool="brush">Brush</button
+                                    ><button data-tool="wand">Magic wand</button
+                                    ><button data-tool="color">By color</button
+                                    ><button data-tool="rect">Rectangle</button
+                                    ><button data-tool="oval">Ellipse</button
+                                    ><button data-tool="lasso">Lasso</button
+                                    ><button data-tool="polygon">Polygon</button
+                                    ><button data-tool="fade">Fade</button
+                                    ><button data-tool="pan">Pan</button>
+                                </div>
+                                <label
+                                    >Selection action<select id="action">
+                                        <option value="erase">Blur selection</option>
+                                        <option value="restore">Restore focus</option>
+                                        <option value="keep">Keep only selection sharp</option>
+                                    </select></label
+                                >
+                                <div id="brushSliders"></div>
+                                <div id="colors" hidden>
+                                    <div id="colorSliders"></div>
+                                    <div class="pair">
+                                        <label
+                                            >Sample color<input
+                                                type="color"
+                                                id="sample"
+                                                value="#ffffff" /></label
+                                        ><button id="applyColor">Apply color</button>
+                                    </div>
+                                </div>
+                                <div class="row" id="polygonBar" hidden>
+                                    <button id="finishPath">Apply polygon</button
+                                    ><button id="cancelPath">Cancel</button>
+                                </div>
+                                <p id="toolHint"></p>
+                                <div class="row">
+                                    <button id="invert">Invert</button><button id="hide">Blur all</button
+                                    ><button id="resetMask">Focus all</button>
+                                </div>
+                                <details open>
+                                    <summary>Refine edges</summary>
+                                    <div id="edgeSliders"></div>
+                                    <button id="refine">Apply refinement</button>
+                                </details>
+                                <details>
+                                    <summary>Import or save a mask</summary>
+                                    <label
+                                        >Read mask from<select id="channel">
+                                            <option value="gray">Brightness · white stays sharp</option>
+                                            <option value="alpha">Alpha · opaque stays sharp</option>
+                                        </select></label
+                                    ><label
+                                        >Mask image<input
+                                            type="file"
+                                            id="maskFile"
+                                            accept="image/png,image/jpeg,image/webp" /></label
+                                    ><small
+                                        >Uses the full original frame. Imported masks are resized to
+                                        match.</small
+                                    ><button id="saveMask">Download mask PNG</button>
+                                </details>
+                            </section>
+                            <section class="pane" id="effects" hidden>
+                                <label
+                                    >Blur effect<select id="effect" data-style>
+                                        <option value="gaussian">Gaussian · smooth</option>
+                                        <option value="bokeh">Lens bokeh</option>
+                                        <option value="motion">Motion</option>
+                                        <option value="spin">Radial spin</option>
+                                        <option value="zoom">Zoom</option>
+                                        <option value="twist">Spiral</option>
+                                        <option value="cross">Cross streaks</option>
+                                        <option value="box">Box blur</option>
+                                        <option value="frost">Frosted glass</option>
+                                        <option value="pixel">Mosaic</option>
+                                        <option value="glow">Soft glow</option>
+                                        <option value="double">Diffusion</option>
+                                    </select></label
+                                >
+                                <div id="blurSliders"></div>
+                                <label
+                                    >Aperture shape<select id="shape" data-style>
+                                        <option value="circle">Circle</option>
+                                        <option value="hexagon">Hexagon</option>
+                                        <option value="ring">Ring</option>
+                                        <option value="star">Star</option>
+                                        <option value="heart">Heart</option>
+                                    </select></label
+                                >
+                                <div id="special"></div>
+                                <button id="pickOrigin">Pick center on photo</button>
+                                <label
+                                    >Sampling<select id="samples" data-style>
+                                        <option value="11">Quick · 11 samples</option>
+                                        <option value="31" selected>Standard · 31 samples</option>
+                                        <option value="73">Fine · 73 samples</option>
+                                    </select></label
+                                >
+                                <label
+                                    >Subject edge protection<select id="protect" data-style>
+                                        <option value="off">Off · blend neighboring colors</option>
+                                        <option value="on">On · exclude sharp areas</option>
+                                    </select></label
+                                >
+                                <small
+                                    >On a fresh photo, changing the effect or radius blurs the whole image.
+                                    After masking, only blurred regions change.</small
+                                >
+                                <div class="pair">
+                                    <button id="allFx">Blur all</button
+                                    ><button id="resetBlur">Reset blur</button>
+                                </div>
+                            </section>
+                            <section class="pane" id="focus" hidden>
+                                <h3>Focus zones</h3>
+                                <p>
+                                    Click the photo to place a sharp center. Green marks the last center.
+                                    Adjust the transition, then refine with the brush. A new zone replaces the
+                                    current mask.
+                                </p>
+                                <label
+                                    >Focus shape<select id="zoneType" data-zone>
+                                        <option value="iris">Elliptical iris</option>
+                                        <option value="tilt">Tilt-shift band</option>
+                                        <option value="linear">Graduated focus</option>
+                                        <option value="square">Rectangle</option>
+                                    </select></label
+                                >
+                                <div id="zoneSliders"></div>
+                                <label
+                                    >Click behavior<select id="multi">
+                                        <option value="move">Move center</option>
+                                        <option value="add">Add another zone</option>
+                                    </select></label
+                                >
+                                <div class="pair">
+                                    <button id="applyFocus" class="primary">Apply focus</button
+                                    ><button id="removePin">Remove last</button>
+                                </div>
+                                <small id="pinInfo"></small><button id="onePin">Reset centers</button>
+                            </section>
+                            <section class="pane" id="tone" hidden>
+                                <label
+                                    >Apply color to<select id="target" data-style>
+                                        <option value="all">Whole image</option>
+                                        <option value="blur">Blurred region</option>
+                                        <option value="sharp">Sharp region</option>
+                                    </select></label
+                                >
+                                <div class="pair">
+                                    <button data-look="mono">Monochrome</button
+                                    ><button data-look="cinema">Cinema</button
+                                    ><button data-look="warm">Sunlight</button
+                                    ><button data-look="cool">Cool</button
+                                    ><button data-look="vivid">Vivid</button
+                                    ><button data-look="fade">Faded film</button>
+                                </div>
+                                <div id="adjust"></div>
+                                <button id="resetFx">Reset color</button>
+                            </section>
+                            <section class="pane" id="crop" hidden>
+                                <h3>Crop &amp; transform</h3>
+                                <label
+                                    >Aspect ratio<select id="ratio">
+                                        <option value="free">Free</option>
+                                        <option>1:1</option>
+                                        <option>4:3</option>
+                                        <option>3:4</option>
+                                        <option>3:2</option>
+                                        <option>2:3</option>
+                                        <option>4:5</option>
+                                        <option>5:4</option>
+                                        <option>16:9</option>
+                                        <option>9:16</option>
+                                        <option>21:9</option>
+                                        <option value="custom">Custom</option>
+                                    </select></label
+                                >
+                                <div class="pair" id="customRatio" hidden>
+                                    <label
+                                        >Ratio width<input
+                                            id="ratioX"
+                                            type="number"
+                                            min="1"
+                                            value="3" /></label
+                                    ><label
+                                        >Ratio height<input id="ratioY" type="number" min="1" value="2"
+                                    /></label>
+                                </div>
+                                <button id="startCrop">Select crop</button
+                                ><small
+                                    >Drag a new rectangle on the photo. Drag inside to move it, or use the
+                                    pixel fields.</small
+                                >
+                                <div id="cropFields" hidden>
+                                    <div class="pair">
+                                        <label>Left (px)<input type="number" min="0" id="box0" /></label
+                                        ><label>Top (px)<input type="number" min="0" id="box1" /></label
+                                        ><label>Width (px)<input type="number" min="1" id="box2" /></label
+                                        ><label>Height (px)<input type="number" min="1" id="box3" /></label>
+                                    </div>
+                                    <div class="row">
+                                        <button class="primary" id="applyCrop">Apply crop</button
+                                        ><button id="cancelCrop">Cancel</button>
+                                    </div>
+                                </div>
+                                <label
+                                    >Trim padding (preview px)<input
+                                        id="padding"
+                                        type="number"
+                                        min="0"
+                                        max="300"
+                                        value="8"
+                                /></label>
+                                <div class="pair">
+                                    <button id="trim">Trim to focus</button
+                                    ><button id="full">Reset crop</button
+                                    ><button id="left">Rotate left</button
+                                    ><button id="right">Rotate right</button
+                                    ><button id="flipX">Flip horizontal</button
+                                    ><button id="flipY">Flip vertical</button>
+                                </div>
+                            </section>
+                            <section class="pane" id="export" hidden>
+                                <label>Filename<input id="filename" maxlength="90" value="blurred" /></label>
+                                <label
+                                    >Output size<select id="resize">
+                                        <option value="0">Original cropped size</option>
+                                        <option value="4096">Fit 4096 px</option>
+                                        <option value="2048">Fit 2048 px</option>
+                                        <option value="1080">Fit 1080 px</option>
+                                        <option value="512">Fit 512 px</option>
+                                        <option value="custom">Custom longest side</option>
+                                    </select></label
+                                >
+                                <label id="customSize" hidden
+                                    >Longest side (px)<input
+                                        type="number"
+                                        min="1"
+                                        max="8192"
+                                        id="longest"
+                                        value="1200"
+                                /></label>
+                                <div id="qualitySlider"></div>
+                                <label class="check"
+                                    ><input id="auto" type="checkbox" />Download after AI finishes</label
+                                >
+                                <button id="pure">Download blur layer PNG</button>
+                                <button id="copy">Copy PNG</button>
+                                <p>
+                                    JPG fills transparency with white. PNG and WebP support transparency. The
+                                    checkerboard and editing guides are never exported.
+                                </p>
+                                <p id="info"></p>
+                            </section>
+                        </div>
+                    </aside>
+                </div>
+                <article>
+                    <h2>How to blur a background</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>Portraits and product shots</h3>
+                            <p>
+                                Open a photo, choose Portrait for people or General for objects and select
+                                Blur background with AI. Adjust the blur radius below the photo. Compare with
+                                the original before deciding how much detail to keep.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Brush and selection tools</h3>
+                            <p>
+                                Paint blur directly onto the image. Hold Alt to restore focus, or switch the
+                                selection action. Use a soft brush for hair and a polygon for hard edges.
+                                Press Enter to finish a polygon or Escape to cancel. The red overlay shows
+                                where the effect applies.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Iris, tilt-shift and multiple subjects</h3>
+                            <p>
+                                Choose Iris and click the photo to center focus on a face. Pick Add another
+                                zone to include a second person. For a miniature look, try Tilt-shift and
+                                angle the band along a street. Focus controls replace the mask, so finish the
+                                layout before painting corrections.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Night lights and movement</h3>
+                            <p>
+                                Under Blur, try Lens bokeh on small bright lights. Set an aperture shape and
+                                raise the highlight threshold to leave midtones alone. Motion follows a
+                                direction, while Spin, Zoom and Spiral use an adjustable center. Use Color to
+                                mute only the background or add grain to the whole photo.
+                            </p>
+                        </div>
+                    </div>
+                    <p>
+                        <strong>Shortcuts</strong> &nbsp; C toggles the original. [ and ] adjust brush size.
+                        Shift-drag pans. Use + and − to zoom, Ctrl or ⌘ + Z to undo and Ctrl or ⌘ + S to
+                        download.
+                    </p>
+                </article>
+                <article id="open-source">
+                    <h2>PhotoZone Graphy Open Source</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>How the editor works</h3>
+                            <p>
+                                The <a href="https://photozonegraphy.com/tools/bg-blur">website editor</a> and
+                                <a href="https://opensource.photozonegraphy.com/bg-blur/"
+                                    >standalone edition</a
+                                >
+                                use the same image processing code. A background worker renders the effect
+                                layer. The focus mask controls how much of the sharp photo remains visible.
+                                The optional AI models are shared with
+                                <a href="../bg-remover/">AI Background Remover</a>. You can also exchange
+                                grayscale masks between the two editors.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Inspect the code or run it offline</h3>
+                            <p>
+                                The
+                                <a href="https://github.com/photozonegraphy-org/open-source/tree/main/bg-blur"
+                                    >GitHub project</a
+                                >
+                                contains the MIT-licensed editor, rendering algorithms, tests and setup guide.
+                                Keep the bg-blur and bg-remover folders side by side and run
+                                <code>node bg-blur/bin/serve.mjs</code> from the repository root. The
+                                standalone editor runs without an account. The font, AI models and runtime
+                                have separate licenses.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article>
+                    <h2>Common questions</h2>
+                    <details>
+                        <summary>Can I blur a background without AI?</summary>
+                        <p>
+                            Yes. Choose Iris for a sharp oval, Tilt-shift for a focus band or Blur all and
+                            paint back detail with Restore focus. Use the magic wand for a connected area of
+                            similar color. Manual editing does not download a model.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What does the AI do?</summary>
+                        <p>
+                            Portrait estimates a mask around a person. General looks for a prominent object.
+                            AI replaces the current mask, then the editor blurs the background. Use Undo to
+                            recover the previous mask. Fine hair, glass and busy scenes can need manual
+                            corrections.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where are my photos processed?</summary>
+                        <p>
+                            Your browser processes the photo on this device. The first AI run loads about
+                            15–18 MB of model and runtime files. Recent masks and their photos stay in editor
+                            memory until you clear them or reload. The standalone build has no analytics or
+                            cloud upload.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What is the difference between the mask and the blur layer?</summary>
+                        <p>
+                            The mask is a grayscale map of the original frame. White stays sharp, black
+                            receives the effect and gray blends the two. The blur layer is the full effect
+                            before the sharp areas are composited back in.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Does export preserve the original size?</summary>
+                        <p>
+                            By default the output uses original photo dimensions after cropping and rotation.
+                            The sharp layer uses the original pixels. Masking and blur use a working image up
+                            to 1,440 pixels on its longest edge. Inputs are limited to 32 megapixels and 64
+                            MiB. Animated inputs produce a still image.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can blur hide private information?</summary>
+                        <p>
+                            Blur and mosaic are visual effects. For sensitive text, faces or identifiers,
+                            replace the region completely or crop it out and check the exported copy before
+                            sharing.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

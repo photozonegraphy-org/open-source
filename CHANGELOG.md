@@ -7,6 +7,7 @@ Added the local image editor, combined PDF and batch ZIP export, optional six-ho
 Notable changes to the PhotoZone Graphy open-source collection are documented here. Release tags use semantic versioning where applicable.
 
 ## [Unreleased]
+- Added Background Blur with shared on-device models, manual masks, focus zones, 12 effects, color adjustments and export.
 - Added Watermark Studio with 223 bundled font families, layered signatures, logo cleanup through the background remover, per-photo crops and batch ZIP exports.
 - Added an on-device AI Background Remover with two bundled models, manual masking, effects, crop and PNG, WebP or JPG output.
 - Added EXIF Extractor and Remover with metadata review, sensitive-field filters, selective reports, JPEG tag writing, verified clean copies and ZIP export.

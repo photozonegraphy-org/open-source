@@ -1,0 +1,10 @@
+# PhotoZone Graphy Background Blur
+
+> Browser photo editor for selective blur, portrait backgrounds and depth-of-field effects.
+
+- [Standalone editor](https://opensource.photozonegraphy.com/bg-blur/) includes brush, shape and color selection, masks, multi-center focus, iris, tilt-shift, bokeh, motion and other blur effects.
+- [Website edition](https://photozonegraphy.com/tools/bg-blur) adds site services and optional Save to Cloud.
+- [Source, licenses, tests and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/bg-blur).
+- [Background Remover](https://opensource.photozonegraphy.com/bg-remover/) shares the AI models and mask format.
+
+AI processing is optional and on device. Manual editing needs no weights. Supports still JPG, PNG and WebP export. Inputs up to 32 MP. The mask and blur layer use a working frame up to 1440 pixels on the long edge.
