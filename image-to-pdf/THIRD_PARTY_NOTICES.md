@@ -9,3 +9,5 @@ The offline distribution includes the following upstream browser assets from the
 | Font Awesome Free by Fonticons, Inc. | 6.5.2 | Solid icon font and CSS. Fonts use SIL OFL 1.1, code uses MIT, and icon artwork uses CC BY 4.0. See vendor/icons/LICENSE.txt. |
 
 Upstream projects: https://github.com/parallax/jsPDF, https://github.com/Stuk/jszip and https://fontawesome.com/.
+
+Manrope Latin variable font is distributed under the SIL Open Font License 1.1. See assets/manrope-LICENSE.txt.

@@ -12,13 +12,21 @@ Place this tag in the body where the converter should appear, after publishing t
 
 ## Editing and export
 
-Add JPG, PNG, WebP, GIF or BMP images. Animated inputs become a single still page. The grid shows 24 images per page. Use Edit to draw a crop, rotate, change width, invert colours, apply grayscale, black and white or sepia, and add a text or logo watermark. A selected crop is applied before the next rotation. Width preserves aspect ratio. Input images and resized output are limited to 40 megapixels each. Changes apply to one image. Reset restores its original pixels and Cancel discards pending edits.
+Add JPG, PNG, WebP, GIF or BMP images. Animated inputs become a single still page. The grid shows 24 images per page. Use Edit to draw a crop, rotate, change width, invert colours, apply grayscale, black and white or sepia, and add a text or logo watermark. A selected crop is applied before the next rotation. Width preserves aspect ratio. Input images and resized output are limited to 40 megapixels each. Apply edits to one image or the whole queue. Each page has one undo and redo step for its latest applied edit. History is cleared on session restore. Reset restores its original pixels and Cancel discards pending edits.
 
 Choose PDF page size, margins, background and JPEG quality. Fit to image follows each image’s shape. Fixed paper sizes use the selected orientation. Download one combined PDF or a ZIP of individual PDFs. Available device memory limits the batch size.
 
+## Print preview and effects
+
+Use Print preview to inspect the combined document before export. Select 2, 4, 6 or 9 photos per sheet and adjust gaps, margins, frames and page numbers. Multi-image layouts switch from Fit to A4. Auto orientation uses the first photo on each sheet. ZIP always exports one PDF per image. Title, author and subject are optional and travel with the PDF.
+
+The browser API exposes `PhotoZonePDF.sheetLayout(items, options)` for one sheet. It returns page dimensions and image boxes in millimetres. Combined exports accept `perSheet`, `gap`, `numbers`, `border` (hex), `title`, `author`, `subject`, `orientation` (portrait, landscape or auto), `customWidth` and `customHeight` for custom paper, and `dpi` for fit mode. Changing print DPI sets the physical size without adding pixels.
+
+Select a filter thumbnail, then adjust strength, saturation, temperature and vignette. Clean scan and black and white include a threshold control. Use a centered crop preset or draw a custom selection. The live preview reflects applied geometry, effects and watermarks before PDF compression.
+
 ## Maintenance
 
-Edit the interface in `index.html`, styles in `img2pdf.css`, PDF generation in `src/img2pdf-core.js` and editor behaviour in `src/editor.js`. Run `node build.cjs` from this directory after changing JavaScript. Commit the rebuilt `img2pdf-source.js` with its sources. When changing HTML, update the matching website template as well. See LICENSE and THIRD_PARTY_NOTICES.md for licensing.
+Edit the interface in `index.html`, styles in `img2pdf.css`, PDF generation in `src/img2pdf-core.js` and editor behaviour in `src/editor.js`. Change pixel effects in `src/effects.js` and print layout controls in `src/sheets.js`. Run `node build.cjs` from this directory after changing JavaScript. Commit the rebuilt `img2pdf-source.js` with its sources. When changing HTML, update the matching website template as well. See LICENSE and THIRD_PARTY_NOTICES.md for licensing.
 
 ## Local server and package
 
