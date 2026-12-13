@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>AI Background Remover · Open Source Editor | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Remove backgrounds on your device with portrait and object models, refine the mask by hand, change the backdrop and export PNG, WebP or JPG."
+        />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/bg-remover/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="AI Background Remover | PhotoZone Graphy" />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/bg-remover/" />
+        <meta
+            property="og:description"
+            content="Remove backgrounds on your device with portrait and object models, refine the mask by hand, change the backdrop and export PNG, WebP or JPG."
+        />
+        <meta property="og:image" content="https://img.photozonegraphy.com/assets/og-bg-remover.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <link rel="stylesheet" href="./assets/studio.css" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "AI Background Remover",
+                        "url": "https://opensource.photozonegraphy.com/bg-remover/",
+                        "description": "Remove backgrounds on your device with portrait and object models, refine the mask by hand, change the backdrop and export PNG, WebP or JPG.",
+                        "applicationCategory": "MultimediaApplication",
+                        "operatingSystem": "Any",
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "AI Background Remover",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/bg-remover",
+                        "url": "https://opensource.photozonegraphy.com/bg-remover/",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/tree/main/bg-remover/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Does my photo leave this device?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Editing runs locally in your browser. The first AI run fetches the runtime and selected model (about 15–18 MB together). Manual selections work without either download. The standalone editor has no upload step."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which model should I choose?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Start with Portrait for people and hair or General for a distinct object. Fine strands, glass, shadows and overlapping subjects may need brush work. Each AI run replaces the current mask. Undo brings the previous one back."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I keep transparency?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Use a transparent backdrop with PNG or WebP. For just the isolated subject, choose Download transparent cutout in Export. JPG uses white behind transparent pixels."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How much detail is preserved?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The editor uses a mask up to 1,440 pixels on its longest edge for responsive previews. The default export composites the original photo through this mask. Zoom in to check small details. Animated files produce a still image."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I clear my files?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Clear removes the current photo, edits and recent AI masks from the editor. Reloading also ends the session. Download any work you want to keep first."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <script defer src="./src/mask.js"></script>
+        <script defer src="./src/ai.js"></script>
+        <script defer src="./src/render.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="bg-app">
+            <div class="inner">
+                <nav><a href="../">PhotoZone Graphy Open Source</a> / Photo editing</nav>
+                <div class="title">
+                    <div>
+                        <h1>AI Background Remover</h1>
+                        <p>AI runs on your device. Start with a model or cut out your subject by hand.</p>
+                    </div>
+                    <a href="#open-source">About the open-source project</a>
+                </div>
+                <div id="editor">
+                    <section class="studio">
+                        <div class="bar">
+                            <div class="row">
+                                <button id="open">Open photo</button><button id="new">Clear</button>
+                            </div>
+                            <div class="row">
+                                <button id="undo">Undo</button><button id="redo">Redo</button>
+                            </div>
+                        </div>
+                        <input
+                            type="file"
+                            id="file"
+                            accept="image/jpeg,image/png,image/webp,image/avif,image/bmp,image/gif"
+                            hidden
+                        />
+                        <div id="board">
+                            <div id="welcome">
+                                <svg
+                                    viewBox="0 0 54 48"
+                                    width="54"
+                                    height="48"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="3" y="5" width="42" height="35" rx="4" />
+                                    <circle cx="16" cy="16" r="4" />
+                                    <path d="M4 35l13-11 7 6 10-12 11 13" />
+                                    <circle cx="41" cy="34" r="11" fill="white" />
+                                    <path d="M41 40V28m-6 6 6-6 6 6" />
+                                </svg>
+                                <h2>Drop a photo here</h2>
+                                <p>Choose a file or paste an image from your clipboard.</p>
+                                <button class="primary" id="choose">Choose photo</button
+                                ><small>JPG, PNG, WebP, AVIF, BMP or GIF · Up to 32 MP</small>
+                            </div>
+                            <div id="stage" hidden>
+                                <div id="surface">
+                                    <canvas id="back"></canvas><canvas id="light"></canvas
+                                    ><canvas id="subject"></canvas><canvas id="guide"></canvas
+                                    ><canvas id="original"></canvas>
+                                </div>
+                                <div id="cursor" hidden></div>
+                            </div>
+                        </div>
+                        <div id="toolbar" hidden>
+                            <div class="bar">
+                                <div class="row">
+                                    <button id="minus" aria-label="Zoom out">−</button
+                                    ><button id="fit">Fit</button
+                                    ><button id="plus" aria-label="Zoom in">+</button
+                                    ><button id="actual">1:1</button><button id="hand">Pan</button>
+                                </div>
+                                <span id="dims"></span>
+                            </div>
+                            <div class="bar">
+                                <select id="view" aria-label="Preview mode">
+                                    <option value="result">Result</option>
+                                    <option value="before">Original</option>
+                                    <option value="compare">Compare</option>
+                                    <option value="mask">Mask only</option>
+                                    <option value="overlay">Red overlay</option>
+                                </select>
+                                <input
+                                    type="range"
+                                    id="split"
+                                    min="0"
+                                    max="100"
+                                    value="50"
+                                    aria-label="Comparison divider"
+                                    hidden
+                                />
+                                <select id="mat" aria-label="Preview surface">
+                                    <option value="grid">Checkerboard</option>
+                                    <option value="dark">Charcoal</option>
+                                    <option value="white">White</option>
+                                    <option value="pink">Magenta</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p id="status" role="status">Manual editing needs no AI download.</p>
+                        <div class="bar" id="savebar">
+                            <select id="format" aria-label="Export format">
+                                <option>PNG</option>
+                                <option>WebP</option>
+                                <option>JPG</option></select
+                            ><button id="download" class="primary">Download PNG</button
+                            ><button id="cloud" hidden>Save to Cloud</button>
+                        </div>
+                        <div id="historyBox" hidden>
+                            <div class="bar">
+                                <h3>Recent AI masks</h3>
+                                <button id="clearRecent">Clear recent</button>
+                            </div>
+                            <div id="recent" class="row"></div>
+                        </div>
+                    </section>
+                    <aside>
+                        <div class="aiBlock">
+                            <label
+                                >AI model<select id="model">
+                                    <option value="u2netp">General · objects and products</option>
+                                    <option value="modnet">Portrait · people and hair</option>
+                                </select></label
+                            >
+                            <button id="ai">
+                                <svg
+                                    width="19"
+                                    height="19"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.8"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5" />
+                                    <circle cx="12" cy="12" r="4" /></svg
+                                ><span>Remove background with AI</span>
+                            </button>
+                            <button id="cancel" hidden>Cancel AI</button>
+                            <small id="modelInfo"
+                                >AI runs on your device. The first run downloads the model and runtime.</small
+                            >
+                            <small id="aiStatus" role="status"></small>
+                        </div>
+                        <div id="edit">
+                            <div class="tabs">
+                                <button data-tab="mask">Mask</button
+                                ><button data-tab="effects">Effects</button
+                                ><button data-tab="background">Backdrop</button
+                                ><button data-tab="crop">Crop</button
+                                ><button data-tab="export">Export</button>
+                            </div>
+                            <section id="mask" class="pane">
+                                <div class="toolgrid">
+                                    <button data-tool="brush">Brush</button
+                                    ><button data-tool="wand">Magic wand</button
+                                    ><button data-tool="color">By color</button
+                                    ><button data-tool="rect">Rectangle</button
+                                    ><button data-tool="oval">Ellipse</button
+                                    ><button data-tool="lasso">Lasso</button
+                                    ><button data-tool="polygon">Polygon</button
+                                    ><button data-tool="fade">Fade</button
+                                    ><button data-tool="pan">Pan</button>
+                                </div>
+                                <label
+                                    >Selection action<select id="action">
+                                        <option value="erase">Erase area</option>
+                                        <option value="restore">Restore area</option>
+                                        <option value="keep">Keep only selection</option>
+                                    </select></label
+                                >
+                                <div id="brushSliders"></div>
+                                <div id="colors" hidden>
+                                    <div id="colorSliders"></div>
+                                    <div class="pair">
+                                        <label
+                                            >Sample color<input
+                                                type="color"
+                                                id="sample"
+                                                value="#ffffff" /></label
+                                        ><button id="applyColor">Apply color</button>
+                                    </div>
+                                </div>
+                                <div class="row" id="polygonBar" hidden>
+                                    <button id="finishPath">Apply polygon</button
+                                    ><button id="cancelPath">Cancel</button>
+                                </div>
+                                <p id="toolHint"></p>
+                                <div class="row">
+                                    <button id="invert">Invert mask</button><button id="hide">Hide all</button
+                                    ><button id="resetMask">Restore all</button>
+                                </div>
+                                <details open>
+                                    <summary>Refine edges</summary>
+                                    <div id="edgeSliders"></div>
+                                    <button id="refine">Apply refinement</button>
+                                </details>
+                                <details>
+                                    <summary>Import or save a mask</summary>
+                                    <label
+                                        >Read mask from<select id="channel">
+                                            <option value="gray">Brightness · white keeps</option>
+                                            <option value="alpha">Transparency · opaque keeps</option>
+                                        </select></label
+                                    ><label
+                                        >Mask image<input
+                                            type="file"
+                                            id="maskFile"
+                                            accept="image/png,image/jpeg,image/webp" /></label
+                                    ><small
+                                        >Uses the full original frame. Imported masks are resized to
+                                        match.</small
+                                    ><button id="saveMask">Download mask PNG</button>
+                                </details>
+                            </section>
+                            <section class="pane" id="effects" hidden>
+                                <label>Subject filter<select id="look" data-style></select></label>
+                                <div id="adjust"></div>
+                                <details open>
+                                    <summary>Outline, shadow &amp; glow</summary>
+                                    <label
+                                        >Edge style<select id="rim" data-style>
+                                            <option value="none">None</option>
+                                            <option value="outline">Sticker outline</option>
+                                            <option value="shadow">Drop shadow</option>
+                                            <option value="glow">Neon glow</option>
+                                            <option value="pulse">Pulsing glow</option>
+                                            <option value="cycle">Color cycle</option>
+                                        </select></label
+                                    >
+                                    <label
+                                        >Edge color<input
+                                            type="color"
+                                            id="rimColor"
+                                            data-style
+                                            value="#1ce8b3"
+                                    /></label>
+                                    <div id="rimSliders"></div>
+                                    <small>Animated previews export as a single frame.</small>
+                                </details>
+                                <button id="resetFx">Reset effects</button>
+                            </section>
+                            <section class="pane" id="background" hidden>
+                                <label
+                                    >Backdrop<select id="bg" data-style>
+                                        <option value="transparent">Transparent</option>
+                                        <option value="solid">Solid color</option>
+                                        <option value="linear">Linear gradient</option>
+                                        <option value="radial">Radial gradient</option>
+                                        <option value="blur">Blur original</option>
+                                        <option value="photo">Custom image</option>
+                                    </select></label
+                                >
+                                <div class="row" id="swatches"></div>
+                                <div class="pair">
+                                    <label
+                                        >First color<input
+                                            type="color"
+                                            id="bgColor"
+                                            value="#ffffff"
+                                            data-style /></label
+                                    ><label
+                                        >Second color<input
+                                            id="bgEnd"
+                                            type="color"
+                                            value="#869fbd"
+                                            data-style
+                                    /></label>
+                                </div>
+                                <label
+                                    >Replacement image<input
+                                        id="bgFile"
+                                        type="file"
+                                        accept="image/jpeg,image/png,image/webp,image/avif"
+                                /></label>
+                                <label
+                                    >Fit image<select id="bgFit" data-style>
+                                        <option value="cover">Fill frame</option>
+                                        <option value="contain">Fit inside</option>
+                                        <option value="stretch">Stretch</option>
+                                    </select></label
+                                >
+                                <div id="bgSliders"></div>
+                                <button id="noBg">Remove backdrop</button>
+                            </section>
+                            <section class="pane" id="crop" hidden>
+                                <h3>Crop &amp; transform</h3>
+                                <label
+                                    >Aspect ratio<select id="ratio">
+                                        <option value="free">Free</option>
+                                        <option>1:1</option>
+                                        <option>4:3</option>
+                                        <option>3:4</option>
+                                        <option>3:2</option>
+                                        <option>2:3</option>
+                                        <option>4:5</option>
+                                        <option>5:4</option>
+                                        <option>16:9</option>
+                                        <option>9:16</option>
+                                        <option>21:9</option>
+                                        <option value="custom">Custom</option>
+                                    </select></label
+                                >
+                                <div class="pair" id="customRatio" hidden>
+                                    <label
+                                        >Ratio width<input
+                                            id="ratioX"
+                                            type="number"
+                                            min="1"
+                                            value="3" /></label
+                                    ><label
+                                        >Ratio height<input id="ratioY" type="number" min="1" value="2"
+                                    /></label>
+                                </div>
+                                <button id="startCrop">Select crop</button
+                                ><small
+                                    >Drag a new rectangle on the photo. Drag inside to move it, or use the
+                                    pixel fields.</small
+                                >
+                                <div id="cropFields" hidden>
+                                    <div class="pair">
+                                        <label>Left (px)<input type="number" min="0" id="box0" /></label
+                                        ><label>Top (px)<input type="number" min="0" id="box1" /></label
+                                        ><label>Width (px)<input type="number" min="1" id="box2" /></label
+                                        ><label>Height (px)<input type="number" min="1" id="box3" /></label>
+                                    </div>
+                                    <div class="row">
+                                        <button class="primary" id="applyCrop">Apply crop</button
+                                        ><button id="cancelCrop">Cancel</button>
+                                    </div>
+                                </div>
+                                <label
+                                    >Trim padding (preview px)<input
+                                        id="padding"
+                                        type="number"
+                                        min="0"
+                                        max="300"
+                                        value="8"
+                                /></label>
+                                <div class="pair">
+                                    <button id="trim">Trim to subject</button
+                                    ><button id="full">Reset crop</button
+                                    ><button id="left">Rotate left</button
+                                    ><button id="right">Rotate right</button
+                                    ><button id="flipX">Flip horizontal</button
+                                    ><button id="flipY">Flip vertical</button>
+                                </div>
+                            </section>
+                            <section class="pane" id="export" hidden>
+                                <label>Filename<input id="filename" maxlength="90" value="cutout" /></label>
+                                <label
+                                    >Output size<select id="resize">
+                                        <option value="0">Original cropped size</option>
+                                        <option value="4096">Fit 4096 px</option>
+                                        <option value="2048">Fit 2048 px</option>
+                                        <option value="1080">Fit 1080 px</option>
+                                        <option value="512">Fit 512 px</option>
+                                        <option value="custom">Custom longest side</option>
+                                    </select></label
+                                >
+                                <label id="customSize" hidden
+                                    >Longest side (px)<input
+                                        type="number"
+                                        min="1"
+                                        max="8192"
+                                        id="longest"
+                                        value="1200"
+                                /></label>
+                                <div id="qualitySlider"></div>
+                                <label class="check"
+                                    ><input id="auto" type="checkbox" />Download after AI finishes</label
+                                >
+                                <button id="pure">Download transparent cutout</button>
+                                <button id="copy">Copy PNG</button>
+                                <p>
+                                    JPG fills transparency with white. PNG and WebP support transparency. The
+                                    checkerboard and editing guides are never exported.
+                                </p>
+                                <p id="info"></p>
+                            </section>
+                        </div>
+                    </aside>
+                </div>
+                <article>
+                    <h2>From photo to cutout</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>01 &nbsp; Choose a starting point</h3>
+                            <p>
+                                Open a photo and select Remove background with AI. For a studio shot with a
+                                plain backdrop, try Magic wand on a corner instead. Increase tolerance to
+                                include nearby shades. By color reaches matching areas across the entire
+                                photo.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>02 &nbsp; Check the edges</h3>
+                            <p>
+                                Switch to Red overlay to spot missing areas. Restore with a soft brush around
+                                hair. For hard edges, click around the object with Polygon and press Enter to
+                                apply. Choose Keep only selection to isolate an object.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>03 &nbsp; Frame the result</h3>
+                            <p>
+                                Use Trim to subject with extra padding for a sticker outline. Try a radial
+                                gradient for a product shot, or choose a new photo under Backdrop. Compare the
+                                result against the original before downloading.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>04 &nbsp; Reuse your work</h3>
+                            <p>
+                                Save a full-frame mask under Mask to reuse your selections. White keeps pixels
+                                and black removes them. Import the mask on the same original frame, then
+                                change the crop and effects independently.
+                            </p>
+                        </div>
+                    </div>
+                    <p>
+                        <strong>Shortcuts</strong> &nbsp; [ and ] resize the brush. + and − zoom. C toggles
+                        the original. Esc cancels a selection. Ctrl or ⌘ with Z undoes an edit, Shift + Z with
+                        the same modifier redoes it.
+                    </p>
+                </article>
+                <article id="open-source">
+                    <h2>PhotoZone Graphy Open Source</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>One editor, two editions</h3>
+                            <p>
+                                The
+                                <a href="https://photozonegraphy.com/tools/bg-remover">website tool</a> and
+                                <a href="https://opensource.photozonegraphy.com/bg-remover/"
+                                    >standalone editor</a
+                                >
+                                share the same mask engine, AI models and image compositor. The website adds
+                                optional cloud saving. For offline use, download the project with its model
+                                files and run <code>node bin/serve.mjs</code> inside the bg-remover folder.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Explore the implementation</h3>
+                            <p>
+                                The
+                                <a
+                                    href="https://github.com/photozonegraphy-org/open-source/tree/main/bg-remover"
+                                    >source and setup guide on GitHub</a
+                                >
+                                include the selection algorithms, model preprocessing, tests and license
+                                notices. The editor is MIT licensed. U²-Netp and MODNet run in a separate
+                                browser worker through ONNX Runtime Web. Model, runtime and font licenses
+                                travel with the project.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article>
+                    <h2>Common questions</h2>
+                    <details>
+                        <summary>Does my photo leave this device?</summary>
+                        <p>
+                            Editing runs locally in your browser. The first AI run fetches the runtime and
+                            selected model (about 15–18 MB together). Manual selections work without either
+                            download. The standalone editor has no upload step.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Which model should I choose?</summary>
+                        <p>
+                            Start with Portrait for people and hair or General for a distinct object. Fine
+                            strands, glass, shadows and overlapping subjects may need brush work. Each AI run
+                            replaces the current mask. Undo brings the previous one back.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I keep transparency?</summary>
+                        <p>
+                            Use a transparent backdrop with PNG or WebP. For just the isolated subject, choose
+                            Download transparent cutout in Export. JPG uses white behind transparent pixels.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How much detail is preserved?</summary>
+                        <p>
+                            The editor uses a mask up to 1,440 pixels on its longest edge for responsive
+                            previews. The default export composites the original photo through this mask. Zoom
+                            in to check small details. Animated files produce a still image.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I clear my files?</summary>
+                        <p>
+                            Clear removes the current photo, edits and recent AI masks from the editor.
+                            Reloading also ends the session. Download any work you want to keep first.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,0 +1,9 @@
+# PhotoZone Graphy AI Background Remover
+
+> Browser editor for on-device image segmentation, manual selection and compositing.
+
+- [Standalone editor](https://opensource.photozonegraphy.com/bg-remover/) uses U²-Netp for objects and MODNet for portraits. Models download on demand and run locally. Manual editing needs no model.
+- [Website edition](https://photozonegraphy.com/tools/bg-remover) adds optional Save to Cloud for the rendered file.
+- [Source and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/bg-remover) includes MIT editor code and separately licensed models, runtime and font.
+
+Edit by brush, connected or global color, shapes, polygon, lasso or gradient. Import and export masks, adjust edges, change backgrounds, crop and export PNG, WebP or JPG. The working mask is limited to 1440 px per side. Inspect fine details before exporting. Inputs up to 32 MP. Still output only.

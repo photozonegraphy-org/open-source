@@ -7,6 +7,7 @@ Added the local image editor, combined PDF and batch ZIP export, optional six-ho
 Notable changes to the PhotoZone Graphy open-source collection are documented here. Release tags use semantic versioning where applicable.
 
 ## [Unreleased]
+- Added an on-device AI Background Remover with two bundled models, manual masking, effects, crop and PNG, WebP or JPG output.
 - Added EXIF Extractor and Remover with metadata review, sensitive-field filters, selective reports, JPEG tag writing, verified clean copies and ZIP export.
 - Added API Key Generator with Web Crypto randomness, custom token formats, unique batches, UUID v4 and one-time display without result storage.
 - Added QR Code Generator with 21 content types, photo and logo styling, local scan checks and SVG, PNG, WebP and JPG exports.
