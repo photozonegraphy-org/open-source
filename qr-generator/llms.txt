@@ -1,0 +1,12 @@
+# PhotoZone Graphy QR Code Generator
+
+> Open-source browser tool for static QR codes, design, local decoding and export.
+
+- [Standalone editor, guide and FAQ](https://opensource.photozonegraphy.com/qr-generator/)
+- [Hosted editor with optional Cloud storage](https://photozonegraphy.com/tools/qr-generator)
+- [Source, browser API, offline setup and tests](https://github.com/photozonegraphy-org/open-source/tree/main/qr-generator)
+- [MIT license](https://github.com/photozonegraphy-org/open-source/blob/main/qr-generator/LICENSE)
+
+Create QR codes for websites, messages, email, Wi-Fi, contacts, locations, events and hosted media. The editor supports custom gradient stops, transparent backgrounds, photo-filled modules, image borders, logos and batch ZIP export. Local scan tests compare decoded data on white. Check the final design on its real surface.
+
+Full-size photos require an existing URL. Tiny JPEG thumbnails can be embedded and recovered with the included reader. QR codes are static and readable by anyone who has the code. Offline creation needs no registration or analytics service.

@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Open Source QR Code Generator | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Create QR codes with transparent backgrounds, logos, photo patterns, gradients and custom borders. Test scans locally and export PNG, SVG, WebP or JPG."
+        />
+        <meta name="author" content="PhotoZone Graphy" />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/qr-generator/" />
+        <link rel="alternate" type="text/plain" title="QR generator documentation" href="./llms.txt" />
+        <link rel="license" href="https://opensource.org/license/mit/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/qr-generator/" />
+        <meta property="og:title" content="PhotoZone Graphy QR Code Generator" />
+        <meta
+            property="og:description"
+            content="Create QR codes with transparent backgrounds, logos, photo patterns, gradients and custom borders. Test scans locally and export PNG, SVG, WebP or JPG."
+        />
+        <meta property="og:image" content="https://img.photozonegraphy.com/assets/og-qr-generator.webp" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="PhotoZone Graphy QR Code Generator" />
+        <meta
+            name="twitter:description"
+            content="Create QR codes with transparent backgrounds, logos, photo patterns, gradients and custom borders. Test scans locally and export PNG, SVG, WebP or JPG."
+        />
+        <meta name="twitter:image" content="https://img.photozonegraphy.com/assets/og-qr-generator.webp" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Organization",
+                        "@id": "https://photozonegraphy.com/#organization",
+                        "name": "PhotoZone Graphy",
+                        "url": "https://photozonegraphy.com/"
+                    },
+                    {
+                        "@type": "WebPage",
+                        "@id": "https://opensource.photozonegraphy.com/qr-generator/#webpage",
+                        "url": "https://opensource.photozonegraphy.com/qr-generator/",
+                        "name": "Open Source QR Code Generator | PhotoZone Graphy",
+                        "description": "Create QR codes with transparent backgrounds, logos, photo patterns, gradients and custom borders. Test scans locally and export PNG, SVG, WebP or JPG.",
+                        "mainEntity": {
+                            "@id": "https://opensource.photozonegraphy.com/qr-generator/#app"
+                        },
+                        "breadcrumb": {
+                            "@id": "https://opensource.photozonegraphy.com/qr-generator/#breadcrumbs"
+                        }
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "@id": "https://opensource.photozonegraphy.com/qr-generator/#breadcrumbs",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open Source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "QR Code Generator",
+                                "item": "https://opensource.photozonegraphy.com/qr-generator/"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "WebApplication",
+                        "@id": "https://opensource.photozonegraphy.com/qr-generator/#app",
+                        "name": "PhotoZone Graphy QR Code Generator",
+                        "url": "https://opensource.photozonegraphy.com/qr-generator/",
+                        "description": "Create QR codes with transparent backgrounds, logos, photo patterns, gradients and custom borders. Test scans locally and export PNG, SVG, WebP or JPG.",
+                        "applicationCategory": "DesignApplication",
+                        "operatingSystem": "Any",
+                        "browserRequirements": "JavaScript, SVG and Canvas",
+                        "isAccessibleForFree": true,
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        },
+                        "featureList": [
+                            "QR codes for links, text, messaging, Wi-Fi, contacts and events",
+                            "Embedded thumbnails",
+                            "Custom gradient, logo and photo design",
+                            "QR image reader and scan test",
+                            "PNG, SVG, WebP and JPG export"
+                        ],
+                        "isBasedOn": {
+                            "@id": "https://opensource.photozonegraphy.com/qr-generator/#source"
+                        },
+                        "publisher": {
+                            "@id": "https://photozonegraphy.com/#organization"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "@id": "https://opensource.photozonegraphy.com/qr-generator/#source",
+                        "name": "PhotoZone Graphy QR Code Generator",
+                        "url": "https://opensource.photozonegraphy.com/qr-generator/",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/qr-generator",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://opensource.org/license/mit/",
+                        "targetProduct": {
+                            "@id": "https://opensource.photozonegraphy.com/qr-generator/#app"
+                        }
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "@id": "https://opensource.photozonegraphy.com/qr-generator/#faq",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "What can I put inside a QR code?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Use a website, gallery, PDF or video link, plain text, contact card, Wi-Fi credentials, map coordinates or calendar invitation. You can also create a phone, email, SMS, WhatsApp, Telegram, Instagram, Signal or Viber action. The scanning device needs an app that supports the chosen action."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I make a transparent QR code with a logo?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "In Design, turn on Transparent background. In Images, add a transparent PNG as the center logo. Choose None under Logo backing to let the pattern show through. Export PNG, WebP or SVG. For a busy logo, use a light backing and keep the logo small."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I turn a photo into a QR code?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Choose Photo or gallery link for a full-resolution photo hosted elsewhere. Embed tiny photo stores a small JPEG inside the code and can be read with the reader on this page. Photo inside the QR pattern changes the artwork while keeping your chosen content. Image border places a photo outside the clear scanning margin."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I make a gradient that still scans?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Choose a linear or radial fill. Set two dark colors or add a middle color and set its position. Use a light background. Keep the pattern darker than the background across the entire code. Try a solid corner color if a gradient is too light."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How does sharing work?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "WhatsApp chat opens a conversation. WhatsApp share and Telegram share let the person scanning choose a recipient. To send the finished QR image yourself, download it or use Share file on a supported device. Sharing encoded text sends that content to the selected service."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Do static QR codes expire?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The printed pattern stays the same. A gallery URL, temporary transfer, account or website can expire or become unavailable. Test permissions from another device before distributing your code. To change the encoded address you must generate a new code."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which file format should I use?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Choose SVG for scalable artwork, PNG for sharp lossless pixels and transparency, WebP for compact digital graphics or JPG for a solid background. An SVG retains vector modules while embedded photos stay raster."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How does Test scan work?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The browser tries to decode the selected export on a white surface and compares the result with the original content. Large files are sampled at up to 1,250 pixels. A match does not verify that a link is safe or accessible. Check the final size, surface, lighting and background with a phone."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where is my data stored?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "QR creation and image reading happen in browser memory. The editor does not save your entries to an account or local storage. Anyone who receives the code can read its content. The downloaded standalone folder can run offline."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/qr.css" />
+        <script defer src="./vendor/jszip/jszip.min.js"></script>
+        <script defer src="./vendor/qrcode.js"></script>
+        <script defer src="./vendor/jsQR.js"></script>
+        <script defer src="./src/engine.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="qr-app">
+            <div class="wrap">
+                <nav aria-label="Breadcrumb">
+                    <a href="https://opensource.photozonegraphy.com/">PhotoZone Graphy Open Source</a> &nbsp;
+                    / &nbsp; QR Code Generator
+                </nav>
+                <div class="heading">
+                    <div>
+                        <h1>QR Code Generator</h1>
+                        <p>
+                            Create a static code, personalize the design and check the result before printing.
+                        </p>
+                    </div>
+                    <a href="#open-source">Open-source project ↗</a>
+                </div>
+                <noscript>Enable JavaScript to design and read QR codes.</noscript>
+                <div id="qrStudio">
+                    <section class="editor">
+                        <div class="tabs" aria-label="QR settings">
+                            <button data-tab="content">Content</button
+                            ><button data-tab="design">Design</button><button data-tab="art">Images</button
+                            ><button data-tab="output">Export</button>
+                        </div>
+                        <section id="content" class="pane">
+                            <div class="row">
+                                <h2>What should a scan open?</h2>
+                                <button id="example">Try an example</button>
+                            </div>
+                            <div class="shortcuts">
+                                <button data-type="url">Website</button><button data-type="text">Text</button
+                                ><button data-type="photo">Photo</button
+                                ><button data-type="whatsapp">WhatsApp</button
+                                ><button data-type="telegram">Telegram</button
+                                ><button data-type="wifi">Wi-Fi</button>
+                            </div>
+                            <label>Content type<select id="type"></select></label>
+                            <div id="fields"></div>
+                            <p id="hint"></p>
+                            <div id="thumbnailBox" hidden>
+                                <label
+                                    >Local photo<input
+                                        type="file"
+                                        id="tiny"
+                                        accept="image/jpeg,image/png,image/webp"
+                                /></label>
+                                <p id="tinyInfo"></p>
+                            </div>
+                            <p id="photoHelp" hidden>
+                                For a full photo, paste a public image or gallery URL. You can
+                                <a
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    href="https://photozonegraphy.com/transfer/create"
+                                    >create a transfer link</a
+                                >
+                                separately. Check its expiry before printing.
+                            </p>
+                            <div class="row">
+                                <button id="clear">Clear content</button
+                                ><button data-go="design">Customize design →</button>
+                            </div>
+                        </section>
+                        <section id="design" class="pane" hidden>
+                            <div class="row">
+                                <h2>Colors &amp; pattern</h2>
+                                <button id="reset">Reset design</button>
+                            </div>
+                            <div id="styles" class="shortcuts"></div>
+                            <div class="pair">
+                                <label
+                                    >Fill<select id="mode">
+                                        <option value="solid">Solid</option>
+                                        <option value="linear">Linear gradient</option>
+                                        <option value="radial">Radial gradient</option>
+                                    </select></label
+                                >
+                                <label
+                                    >Modules<select id="shape">
+                                        <option value="square">Square</option>
+                                        <option value="round">Rounded</option>
+                                        <option value="dot">Dots</option>
+                                    </select></label
+                                >
+                            </div>
+                            <div class="pair">
+                                <div data-color="ink" data-label="Foreground"></div>
+                                <div data-color="end" data-label="End color"></div>
+                            </div>
+                            <div id="gradient">
+                                <label class="check"
+                                    ><input type="checkbox" id="middle" />Add a third color</label
+                                >
+                                <div class="pair" id="stopBox">
+                                    <div data-color="mid" data-label="Middle color"></div>
+                                    <label
+                                        >Position (%)<input
+                                            type="number"
+                                            id="stop"
+                                            value="50"
+                                            min="1"
+                                            max="99"
+                                    /></label>
+                                </div>
+                                <label id="angleBox"
+                                    >Angle (degrees)<input
+                                        type="number"
+                                        min="0"
+                                        max="360"
+                                        id="angle"
+                                        value="45" /></label
+                                ><button id="reverse">Reverse colors</button>
+                            </div>
+                            <label class="check"
+                                ><input type="checkbox" id="customEyes" />Separate corner color</label
+                            >
+                            <div data-color="eyes" data-label="Corner markers"></div>
+                            <label class="check"
+                                ><input type="checkbox" id="transparent" />Transparent background</label
+                            >
+                            <div data-color="paper" data-label="Background"></div>
+                            <p>
+                                Keep dark modules on a light surface. Transparent areas take on the color of
+                                the page or paper underneath.
+                            </p>
+                            <button data-go="art">Add a logo or photo →</button>
+                        </section>
+                        <section id="art" class="pane" hidden>
+                            <h2>Logo &amp; photos</h2>
+                            <p>
+                                Choose local PNG, JPG or WebP files. Artwork is embedded in the export. Set
+                                the scan destination under Content.
+                            </p>
+                            <div data-upload="logo" data-label="Center logo"></div>
+                            <div id="logoBox">
+                                <label
+                                    >Logo width <output for="logoSize"></output
+                                    ><input type="range" id="logoSize" min="8" max="28" value="17"
+                                /></label>
+                                <label
+                                    >Logo backing<select id="plate">
+                                        <option value="rounded">Rounded square</option>
+                                        <option value="none">None · keep transparency</option>
+                                        <option value="circle">Circle</option>
+                                        <option value="square">Square</option>
+                                    </select></label
+                                >
+                                <div id="plateBox" class="pair">
+                                    <div data-color="plateColor" data-label="Backing color"></div>
+                                    <label
+                                        >Padding<input id="gap" type="number" min="0" max="3" value="1"
+                                    /></label>
+                                </div>
+                                <label class="check"
+                                    ><input type="checkbox" id="clip" />Crop logo to circle</label
+                                >
+                                <p>
+                                    Logo mode uses high error correction. A transparent logo without backing
+                                    lets the QR pattern show through.
+                                </p>
+                            </div>
+                            <div data-upload="texture" data-label="Photo inside the QR pattern"></div>
+                            <label id="strengthBox"
+                                >Photo opacity <output for="strength"></output
+                                ><input type="range" min="5" max="95" value="37" id="strength"
+                            /></label>
+                            <div data-upload="frame" data-label="Image border"></div>
+                            <label
+                                >Border width in modules <output for="border"></output
+                                ><input type="range" min="0" max="16" value="0" id="border"
+                            /></label>
+                            <div data-color="frameColor" data-label="Solid border color"></div>
+                            <p>A zero width hides the border. The quiet zone stays inside the frame.</p>
+                            <button data-go="output">Export settings →</button>
+                        </section>
+                        <section id="output" class="pane" hidden>
+                            <h2>Export settings</h2>
+                            <label
+                                >File name<input id="filename" value="photozone-qr" maxlength="90"
+                            /></label>
+                            <div class="pair">
+                                <label
+                                    >Width &amp; height (px)<input
+                                        type="number"
+                                        id="size"
+                                        min="128"
+                                        max="4096"
+                                        value="1024"
+                                /></label>
+                                <label
+                                    >Quiet zone (modules)<input
+                                        type="number"
+                                        min="4"
+                                        max="16"
+                                        value="4"
+                                        id="margin"
+                                /></label>
+                            </div>
+                            <div class="shortcuts">
+                                <button data-size="512">512</button><button data-size="1024">1024</button
+                                ><button data-size="2048">2048</button><button data-size="4096">4096</button>
+                            </div>
+                            <label
+                                >Error correction<select id="ecc">
+                                    <option value="M">M · Standard</option>
+                                    <option value="L">L · Low</option>
+                                    <option value="Q">Q · Enhanced</option>
+                                    <option value="H">H · High</option>
+                                </select></label
+                            >
+                            <label
+                                >JPG &amp; WebP quality <output for="quality"></output
+                                ><input type="range" id="quality" min="40" max="100" value="95"
+                            /></label>
+                            <p>
+                                PNG and WebP support transparency. JPG fills transparent areas with white. SVG
+                                keeps QR shapes scalable and embeds any photos as raster images.
+                            </p>
+                            <div class="pair">
+                                <label
+                                    >Print resolution (DPI)<input
+                                        type="number"
+                                        id="dpi"
+                                        value="300"
+                                        min="72"
+                                        max="2400"
+                                /></label>
+                                <p id="printSize"></p>
+                            </div>
+                            <p>
+                                Print dimensions are estimates. The resolution field does not change image
+                                metadata.
+                            </p>
+                        </section>
+                    </section>
+                    <section class="preview">
+                        <div class="row">
+                            <h2>Live preview</h2>
+                            <div class="shortcuts">
+                                <button id="expand">Enlarge</button><button id="check">Test scan</button>
+                            </div>
+                            <dialog id="large">
+                                <div class="row">
+                                    <h2>Scan preview</h2>
+                                    <button id="closeLarge">Close</button>
+                                </div>
+                                <img id="big" alt="Large QR preview on white" />
+                            </dialog>
+                        </div>
+                        <div class="board">
+                            <img id="qr" alt="Generated QR code" hidden />
+                            <p id="empty">Enter your content to preview a QR code.</p>
+                        </div>
+                        <p id="layerNote" hidden>
+                            SVG embeds the full artwork files, including areas hidden by cropping. Choose PNG
+                            to share only the visible design.
+                        </p>
+                        <div id="metrics"></div>
+                        <p id="notice" role="status"></p>
+                        <div class="row export">
+                            <select aria-label="File format" id="format">
+                                <option>PNG</option>
+                                <option>SVG</option>
+                                <option>WebP</option>
+                                <option>JPG</option></select
+                            ><button id="download" class="primary">Download PNG</button>
+                        </div>
+                        <div class="shortcuts">
+                            <button id="copyImage">Copy PNG</button><button id="share">Share file</button
+                            ><button id="cloud" hidden>Save to Cloud</button>
+                        </div>
+                        <details id="payload">
+                            <summary>Encoded content &amp; sharing</summary>
+                            <textarea id="raw" aria-label="Encoded content" readonly></textarea>
+                            <p>
+                                Anyone with the code can read this content. These buttons share the encoded
+                                text through the selected service. Use Share file for the QR image.
+                            </p>
+                            <div class="shortcuts">
+                                <button id="copyText">Copy text</button><button id="wa">WhatsApp</button
+                                ><button id="tg">Telegram</button>
+                            </div>
+                        </details>
+                    </section>
+                </div>
+                <details class="reader">
+                    <summary>Batch generator · download up to 50 codes as a ZIP</summary>
+                    <p>
+                        Enter one website address or one text entry per line. Each file uses the current
+                        design, export format, size and file name with a sequence number. Test scan checks the
+                        single live preview only.
+                    </p>
+                    <label
+                        >Batch content<select id="listType">
+                            <option value="url">Website links</option>
+                            <option value="text">Plain text</option>
+                        </select></label
+                    >
+                    <label
+                        >Entries<textarea
+                            id="links"
+                            spellcheck="false"
+                            autocomplete="off"
+                            placeholder="https://example.com/gallery-1&#10;https://example.com/gallery-2"
+                        ></textarea>
+                    </label>
+                    <div class="row">
+                        <button id="zip" class="primary">Download ZIP</button
+                        ><button id="cancelZip" hidden>Cancel batch</button
+                        ><span id="zipStatus" role="status"></span>
+                    </div>
+                </details>
+                <details class="reader">
+                    <summary>Read a QR image or recover an embedded thumbnail</summary>
+                    <p>
+                        Choose a saved QR code or screenshot. Decoded text stays on this page. Links never
+                        open automatically.
+                    </p>
+                    <input
+                        type="file"
+                        aria-label="Read QR image"
+                        id="reader"
+                        accept="image/jpeg,image/png,image/webp"
+                    />
+                    <p id="readStatus" role="status"></p>
+                    <textarea id="decoded" aria-label="Decoded content" readonly hidden></textarea
+                    ><a hidden id="recover" download="qr-thumbnail.jpg">Download embedded thumbnail</a>
+                </details>
+                <p>
+                    Generation and scan checks run on your device. Share only content you intend others to
+                    read.
+                </p>
+                <section class="guide" id="guide">
+                    <h2>How to make a QR code</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>1. Choose the destination</h3>
+                            <p>
+                                Enter a public URL, a message or contact details. To share a client gallery,
+                                verify that guests can open it without your sign-in. Check the exact text
+                                under Encoded content before printing.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>2. Design for the surface</h3>
+                            <p>
+                                Pick solid or gradient modules, change the corners and add artwork. Keep at
+                                least
+                                <a href="https://www.qrcode.com/en/howto/code.html"
+                                    >four clear modules around the code</a
+                                >. Artwork around the edge sits outside this margin.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>3. Balance density and detail</h3>
+                            <p>
+                                More content requires a denser pattern. Higher error correction adds
+                                redundancy and can increase density. Logos automatically use level H. Start
+                                with a short link and reduce the logo width if a phone struggles to focus.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>4. Test the exported design</h3>
+                            <p>
+                                Choose a format, run Test scan and try another device. For a transparent
+                                design, test it on the exact surface you plan to use. For print, check a
+                                physical proof at the intended viewing distance.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <section class="guide" id="open-source">
+                    <h2>Inside the open-source QR generator</h2>
+                    <p>
+                        PhotoZone Graphy publishes the editor and reusable JavaScript renderer under the MIT
+                        license. The
+                        <a href="https://opensource.photozonegraphy.com/qr-generator/">standalone edition</a>
+                        and the <a href="https://photozonegraphy.com/tools/qr-generator">website tool</a> use
+                        the same generator. The website adds optional PhotoZone Cloud storage for PNG, WebP
+                        and JPG exports.
+                    </p>
+                    <div class="columns">
+                        <div>
+                            <h3>Use it offline</h3>
+                            <p>
+                                <a
+                                    href="https://github.com/photozonegraphy-org/open-source/archive/refs/heads/main.zip"
+                                    >Download the repository</a
+                                >, extract it and open <code>qr-generator/index.html</code>. Keep the bundled
+                                scripts, font and styles together. You can create artwork and test scans
+                                without a network connection. Following a website QR still needs access to
+                                that website.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Build with the source</h3>
+                            <p>
+                                Read the
+                                <a
+                                    href="https://github.com/photozonegraphy-org/open-source/tree/main/qr-generator"
+                                    >source, API guide and tests</a
+                                >
+                                to reuse the content builders and SVG renderer in your own project. The
+                                encoder uses node-qrcode, the reader uses jsQR and ZIP exports use JSZip.
+                                Review their bundled licenses before redistributing.
+                                <a href="https://github.com/photozonegraphy-org/open-source/issues"
+                                    >Report an issue</a
+                                >
+                                with non-sensitive examples.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <section class="guide" id="faq">
+                    <h2>QR code questions</h2>
+                    <details>
+                        <summary>What can I put inside a QR code?</summary>
+                        <p>
+                            Use a website, gallery, PDF or video link, plain text, contact card, Wi-Fi
+                            credentials, map coordinates or calendar invitation. You can also create a phone,
+                            email, SMS, WhatsApp, Telegram, Instagram, Signal or Viber action. The scanning
+                            device needs an app that supports the chosen action.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I make a transparent QR code with a logo?</summary>
+                        <p>
+                            In Design, turn on Transparent background. In Images, add a transparent PNG as the
+                            center logo. Choose None under Logo backing to let the pattern show through.
+                            Export PNG, WebP or SVG. For a busy logo, use a light backing and keep the logo
+                            small.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I turn a photo into a QR code?</summary>
+                        <p>
+                            Choose Photo or gallery link for a full-resolution photo hosted elsewhere. Embed
+                            tiny photo stores a small JPEG inside the code and can be read with the reader on
+                            this page. Photo inside the QR pattern changes the artwork while keeping your
+                            chosen content. Image border places a photo outside the clear scanning margin.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I make a gradient that still scans?</summary>
+                        <p>
+                            Choose a linear or radial fill. Set two dark colors or add a middle color and set
+                            its position. Use a light background. Keep the pattern darker than the background
+                            across the entire code. Try a solid corner color if a gradient is too light.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How does sharing work?</summary>
+                        <p>
+                            WhatsApp chat opens a conversation. WhatsApp share and Telegram share let the
+                            person scanning choose a recipient. To send the finished QR image yourself,
+                            download it or use Share file on a supported device. Sharing encoded text sends
+                            that content to the selected service.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Do static QR codes expire?</summary>
+                        <p>
+                            The printed pattern stays the same. A gallery URL, temporary transfer, account or
+                            website can expire or become unavailable. Test permissions from another device
+                            before distributing your code. To change the encoded address you must generate a
+                            new code.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Which file format should I use?</summary>
+                        <p>
+                            Choose SVG for scalable artwork, PNG for sharp lossless pixels and transparency,
+                            WebP for compact digital graphics or JPG for a solid background. An SVG retains
+                            vector modules while embedded photos stay raster.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How does Test scan work?</summary>
+                        <p>
+                            The browser tries to decode the selected export on a white surface and compares
+                            the result with the original content. Large files are sampled at up to 1,250
+                            pixels. A match does not verify that a link is safe or accessible. Check the final
+                            size, surface, lighting and background with a phone.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where is my data stored?</summary>
+                        <p>
+                            QR creation and image reading happen in browser memory. The editor does not save
+                            your entries to an account or local storage. Anyone who receives the code can read
+                            its content. The downloaded standalone folder can run offline.
+                        </p>
+                    </details>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

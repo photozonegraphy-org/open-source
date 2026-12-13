@@ -5,6 +5,7 @@
 Public source code and documentation are available for discovery, indexing, retrieval, analysis and reuse, including AI applications, subject to applicable licenses and platform terms.
 
 ## Software
+- [QR Code Generator](https://opensource.photozonegraphy.com/qr-generator/): Offline static QR creation, styling, scan checks and SVG or raster export. [API and source](https://github.com/photozonegraphy-org/open-source/tree/main/qr-generator).
 - [Image Compressor](https://opensource.photozonegraphy.com/image-compressor/): Local size targets, format comparisons, adjustments and batch exports. [Browser API and offline installation](https://github.com/photozonegraphy-org/open-source/tree/main/image-compressor).
 - [Text Case Converter source and documentation](https://github.com/photozonegraphy-org/open-source/tree/1.0.0/text-case-converter): Dependency-free text case conversion with a standalone UI and reusable JavaScript API.
 - [Live demo](https://opensource.photozonegraphy.com/text-case-converter/): Browser-based converter.
