@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Open Source Watermark Studio · Batch Photo Editor | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Add text, signatures and logos to photos in batches. Choose from 223 self-hosted fonts, clean logo backgrounds on device, crop photos and export JPG, PNG or WebP."
+        />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/watermark/" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/watermark/" />
+        <meta property="og:title" content="Watermark Studio | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Add text, signatures and logos to photos in batches. Choose from 223 self-hosted fonts, clean logo backgrounds on device, crop photos and export JPG, PNG or WebP."
+        />
+        <meta
+            property="og:image"
+            content="https://img.photozonegraphy.com/assets/watermark-tool-social.webp"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Watermark Studio | PhotoZone Graphy" />
+        <meta
+            name="twitter:description"
+            content="Add text, signatures and logos to photos in batches. Choose from 223 self-hosted fonts, clean logo backgrounds on device, crop photos and export JPG, PNG or WebP."
+        />
+        <meta
+            name="twitter:image"
+            content="https://img.photozonegraphy.com/assets/watermark-tool-social.webp"
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Graphy Watermark Studio",
+                        "url": "https://opensource.photozonegraphy.com/watermark/",
+                        "description": "Add text, signatures and logos to photos in batches. Choose from 223 self-hosted fonts, clean logo backgrounds on device, crop photos and export JPG, PNG or WebP.",
+                        "applicationCategory": "MultimediaApplication",
+                        "operatingSystem": "Any",
+                        "browserRequirements": "Modern browser with Canvas 2D and JavaScript",
+                        "creator": {
+                            "@type": "Organization",
+                            "name": "PhotoZone Graphy",
+                            "url": "https://photozonegraphy.com/"
+                        },
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        },
+                        "featureList": [
+                            "Layered logo and text watermarks",
+                            "223 self-hosted font families",
+                            "On-device AI logo background removal",
+                            "Batch ZIP",
+                            "Individual cropping",
+                            "PNG, JPG and WebP export"
+                        ]
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Watermark Studio",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/watermark",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/tree/main/watermark/LICENSE",
+                        "url": "https://opensource.photozonegraphy.com/watermark/"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Do I have to upload my photos?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Editing and AI logo cleanup run locally. This page loads software, fonts and optional model files. The standalone editor has no upload service."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I watermark an entire batch?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Add up to 40 images. Every photo uses the same watermark layers and color settings. Select a photo to adjust its crop or rotation independently. Download saves the active image and Batch ZIP includes them all."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which fonts can I use?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Choose from 223 bundled font families or open a TTF, OTF, WOFF or WOFF2 file you have permission to use. Try Noto Sans Bengali or Hind Siliguri for Bangla. Most families include Latin characters only. Missing characters may use a system fallback."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What happens to a white logo background?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Choose Remove a color and select white. Increase tolerance gradually and inspect the edges. This also removes matching colors inside the logo. Try the AI option for uneven backgrounds or open the full background remover for manual masking."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I save a transparent watermark?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "In Export, select transparent watermarks only. Download gives you a PNG at the photo dimensions with all visible layers. Save logo PNG instead to get the cleaned logo by itself."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does a watermark prevent copying?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "A visible signature helps identify your work but can still be cropped or removed. Keep your original files. Use a repeated proof pattern across important details when sharing previews."
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Watermark Studio",
+                                "item": "https://opensource.photozonegraphy.com/watermark/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./src/studio.css" />
+        <script defer src="./vendor/jszip/jszip.min.js"></script>
+        <script defer src="./src/fonts.js"></script>
+        <script defer src="./src/render.js"></script>
+        <script defer src="./../bg-remover/src/ai.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="wm">
+            <div class="inner">
+                <nav><a href="../">PhotoZone Graphy Open Source</a> / Photo editing</nav>
+                <div class="heading">
+                    <div>
+                        <h1>Watermark Studio</h1>
+                        <p>Sign your photos with text or a logo. Adjust one image or mark a whole batch.</p>
+                    </div>
+                    <a href="#open-source">About the open-source editor</a>
+                </div>
+                <section id="workspace" aria-label="Watermark editor">
+                    <div class="desk">
+                        <div class="row topbar">
+                            <button id="open" class="main">Add photos</button
+                            ><input
+                                hidden
+                                type="file"
+                                multiple
+                                id="photos"
+                                accept="image/jpeg,image/png,image/webp,image/avif,image/bmp"
+                            />
+                            <button id="clear">Clear</button><span class="spacer"></span
+                            ><button id="undo">Undo</button><button id="redo">Redo</button>
+                        </div>
+                        <div id="stage">
+                            <div id="welcome">
+                                <svg
+                                    aria-hidden="true"
+                                    width="54"
+                                    height="48"
+                                    viewBox="0 0 54 48"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <rect x="2" y="3" width="44" height="36" rx="4" />
+                                    <circle cx="15" cy="14" r="4" />
+                                    <path d="m3 34 12-11 8 7 10-13 12 11" />
+                                    <circle cx="41" cy="34" r="11" fill="#fff" />
+                                    <path d="M35 34h12M41 28v12" />
+                                </svg>
+                                <h2>Drop photos here</h2>
+                                <p>Start with one photo or add a batch of up to 40.</p>
+                                <button id="browse" class="main">Choose photos</button
+                                ><small>JPG, PNG, WebP, AVIF or BMP · Up to 32 MP each</small>
+                            </div>
+                            <canvas
+                                id="preview"
+                                hidden
+                                aria-label="Watermark preview. Drag to move the selected watermark or use the position sliders."
+                            ></canvas>
+                        </div>
+                        <div id="controls" hidden>
+                            <div class="row">
+                                <button id="minus" aria-label="Zoom out">−</button
+                                ><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button
+                                ><button id="pan">Pan</button><button id="compare">Before</button
+                                ><span class="spacer"></span><small id="dims"></small>
+                            </div>
+                            <div class="row">
+                                <select aria-label="Current photo" id="current"></select
+                                ><button id="remove">Remove photo</button>
+                            </div>
+                        </div>
+                        <p id="status" role="status">Photos stay on this device while you edit.</p>
+                        <div class="row bottom">
+                            <select aria-label="Export format" id="format">
+                                <option>JPG</option>
+                                <option>PNG</option>
+                                <option>WebP</option></select
+                            ><button id="download" class="main">Download</button
+                            ><button id="zip">Batch ZIP</button
+                            ><button id="cloud" hidden>Save to Cloud</button>
+                        </div>
+                    </div>
+                    <aside>
+                        <div class="stack">
+                            <h2>Watermarks</h2>
+                            <div class="pair">
+                                <button id="addText">+ Text</button><button id="addLogo">+ Logo</button>
+                            </div>
+                            <input
+                                type="file"
+                                hidden
+                                id="logoFile"
+                                accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml"
+                            />
+                            <select id="layers" aria-label="Active watermark"></select>
+                            <div class="row compact">
+                                <button id="show">Hide</button><button id="duplicate">Duplicate</button
+                                ><button id="raise">To front</button><button id="delete">Delete</button>
+                            </div>
+                        </div>
+                        <div class="tabs">
+                            <button data-tab="style">Style</button><button data-tab="place">Position</button
+                            ><button data-tab="photo">Photo</button><button data-tab="export">Export</button>
+                        </div>
+                        <section id="style" class="panel">
+                            <div id="textStyle" class="group">
+                                <label
+                                    >Watermark text<textarea
+                                        id="text"
+                                        rows="2"
+                                        maxlength="300"
+                                        data-key="text"
+                                        spellcheck="false"
+                                    ></textarea>
+                                </label>
+                                <div class="row compact">
+                                    <button data-token="© ">©</button><button data-token="{year}">Year</button
+                                    ><button data-token="{file}">Filename</button
+                                    ><button data-token="{number}">Number</button
+                                    ><button data-token="{date}">Date</button>
+                                </div>
+                                <label
+                                    >Typeface<input
+                                        id="search"
+                                        placeholder="Search 223 font families"
+                                        type="search"
+                                /></label>
+                                <select id="font" data-key="font" aria-label="Font family"></select>
+                                <div id="specimen" dir="auto"></div>
+                                <div class="row compact">
+                                    <button id="custom">Load font</button
+                                    ><input
+                                        type="file"
+                                        accept=".ttf,.otf,.woff,.woff2"
+                                        id="fontFile"
+                                        hidden
+                                    /><label><input type="checkbox" data-key="bold" />Bold</label
+                                    ><label><input type="checkbox" data-key="italic" />Italic</label>
+                                </div>
+                                <div id="typography" class="group"></div>
+                            </div>
+                            <div id="logoStyle" class="group" hidden>
+                                <div class="logoSample">
+                                    <canvas id="logoPreview" width="260" height="96"></canvas>
+                                </div>
+                                <div class="pair">
+                                    <button id="replace">Replace logo</button
+                                    ><button id="saveLogo">Save logo PNG</button>
+                                </div>
+                                <button id="ai" class="dark">Remove logo background with AI</button>
+                                <small
+                                    >PhotoZone AI runs on your device. First use downloads about 15 MB. For
+                                    flat logos, try color removal below.</small
+                                >
+                                <div class="row">
+                                    <button id="original">Original logo</button
+                                    ><a id="aiLink" href="../bg-remover/" target="_blank" rel="noopener"
+                                        >Full AI editor ↗</a
+                                    >
+                                </div>
+                                <div id="logoTools" class="group"></div>
+                                <details>
+                                    <summary>Crop logo</summary>
+                                    <div class="group" id="logoCrop"></div>
+                                </details>
+                            </div>
+                            <div id="common" class="group"></div>
+                            <details>
+                                <summary>Shadow &amp; background</summary>
+                                <div id="decoration" class="group"></div>
+                            </details>
+                            <button id="reset">Reset this layer</button>
+                        </section>
+                        <section id="place" class="panel" hidden>
+                            <h3>Anchor on photo</h3>
+                            <div id="anchors"></div>
+                            <p>
+                                Drag the active watermark on your photo. Placement and size apply to the
+                                entire batch.
+                            </p>
+                            <div id="position" class="group"></div>
+                            <h3>Quick layouts</h3>
+                            <div class="pair">
+                                <button data-layout="signature">Signature</button
+                                ><button data-layout="proof">Proof grid</button
+                                ><button data-layout="center">Centered</button
+                                ><button data-layout="credit">Credit line</button>
+                            </div>
+                        </section>
+                        <section id="photo" class="panel" hidden>
+                            <h3>Crop this photo</h3>
+                            <label
+                                >Aspect ratio<select id="ratio">
+                                    <option>Free</option>
+                                    <option>1:1</option>
+                                    <option>4:5</option>
+                                    <option>5:4</option>
+                                    <option>3:2</option>
+                                    <option>2:3</option>
+                                    <option>16:9</option>
+                                    <option>9:16</option>
+                                    <option>4:3</option>
+                                    <option>3:4</option>
+                                    <option>Custom</option>
+                                </select></label
+                            >
+                            <div class="pair" hidden id="customRatio">
+                                <label
+                                    >Width<input type="number" id="rw" value="3" min="1" max="1000" /></label
+                                ><label
+                                    >Height<input type="number" id="rh" value="2" min="1" max="1000"
+                                /></label>
+                            </div>
+                            <div class="pair">
+                                <button id="crop">Select crop</button><button id="uncrop">Reset crop</button>
+                            </div>
+                            <div id="box" class="group" hidden>
+                                <p>
+                                    Drag a box on the original photo or enter source pixels. Rotation and
+                                    flips apply after cropping.
+                                </p>
+                                <div class="pair">
+                                    <label>Left<input id="x0" type="number" min="0" /></label
+                                    ><label>Top<input id="y0" type="number" min="0" /></label
+                                    ><label>Width<input id="cw" type="number" min="1" /></label
+                                    ><label>Height<input id="ch" type="number" min="1" /></label>
+                                </div>
+                                <div class="pair">
+                                    <button class="main" id="apply">Apply crop</button
+                                    ><button id="cancel">Cancel</button>
+                                </div>
+                            </div>
+                            <div class="pair">
+                                <button id="left">Rotate left</button><button id="right">Rotate right</button
+                                ><button id="flipH">Flip horizontal</button
+                                ><button id="flipV">Flip vertical</button>
+                            </div>
+                            <h3>Color across all photos</h3>
+                            <div class="pair">
+                                <button data-fx="mono">Monochrome</button><button data-fx="warm">Warm</button
+                                ><button data-fx="punch">Vivid</button
+                                ><button data-fx="reset">Original</button>
+                            </div>
+                            <div id="adjust" class="group"></div>
+                        </section>
+                        <section id="export" class="panel" hidden>
+                            <label
+                                >Filename template<input
+                                    id="filename"
+                                    value="{file}-marked"
+                                    maxlength="100" /></label
+                            ><small
+                                >Use {file}, {number}, {year} or {date}. Batch exports add a unique sequence
+                                number.</small
+                            >
+                            <label
+                                >Longest edge<select id="limit">
+                                    <option value="0">Original cropped size</option>
+                                    <option>4096</option>
+                                    <option>2048</option>
+                                    <option>1600</option>
+                                    <option>1080</option>
+                                    <option>800</option>
+                                    <option value="custom">Custom</option>
+                                </select></label
+                            >
+                            <label hidden id="customSize"
+                                >Maximum pixels<input type="number" id="max" value="1200" min="1" max="16384"
+                            /></label>
+                            <label
+                                >JPG / WebP quality<output id="qualityValue">94</output
+                                ><input type="range" id="quality" min="1" max="100" value="94"
+                            /></label>
+                            <label>JPG background<input type="color" id="matte" value="#ffffff" /></label>
+                            <label class="check"
+                                ><input type="checkbox" id="overlay" />Export transparent watermarks
+                                only</label
+                            >
+                            <button id="copy">Copy active PNG</button>
+                            <p>
+                                PNG and WebP preserve transparency. The ZIP includes every photo. Copy uses
+                                the current photo.
+                            </p>
+                        </section>
+                    </aside>
+                </section>
+                <div id="busy" hidden>
+                    <div role="status" id="progress"></div>
+                    <button id="stop">Cancel</button>
+                </div>
+                <article>
+                    <h2>How to watermark a photo</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>01 &nbsp; Design a signature</h3>
+                            <p>
+                                Replace the sample text with your name. Try Great Vibes for a handwritten
+                                signature or Manrope for a small credit line. Add the year or filename with
+                                the shortcut buttons. Combine a logo and a caption using separate layers.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>02 &nbsp; Clean a logo</h3>
+                            <p>
+                                Add a transparent PNG or SVG, or use the on-device AI button to isolate a
+                                subject. With detailed lettering, check the preview for lost strokes. Open the
+                                <a href="../bg-remover/">AI Background Remover</a> to paint a precise mask,
+                                download the cutout and replace the logo here.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>03 &nbsp; Choose placement</h3>
+                            <p>
+                                Drag the selected layer or use the nine anchors under Position. Arrow keys
+                                nudge the mark. Hold Shift for larger steps. For client proofs, try a
+                                staggered grid with reduced opacity. Use Before to hide the marks temporarily.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>04 &nbsp; Review each crop</h3>
+                            <p>
+                                Under Photo, pick an aspect ratio and drag on the original. Apply the crop,
+                                then check how the signature fits. Select the next image from the photo list.
+                                Set the maximum output size and filename template under Export.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article id="open-source">
+                    <h2>Inside PhotoZone Graphy Open Source</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>One shared editor</h3>
+                            <p>
+                                The <a href="https://photozonegraphy.com/tools/watermark">website tool</a> and
+                                <a href="https://opensource.photozonegraphy.com/watermark/"
+                                    >standalone version</a
+                                >
+                                use the same JavaScript renderer for text, logo recoloring, placement,
+                                patterns and downloads. The website adds optional PhotoZone Cloud storage. The
+                                standalone edition can run from a local server without an account.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Run it offline or adapt it</h3>
+                            <p>
+                                Get the
+                                <a
+                                    href="https://github.com/photozonegraphy-org/open-source/tree/main/watermark"
+                                    >source, tests and setup guide</a
+                                >. Keep watermark and bg-remover side by side and run
+                                <code>node watermark/bin/serve.mjs</code> from the repository. The editor code
+                                uses the MIT license. The
+                                <a
+                                    href="https://github.com/photozonegraphy-org/open-source/tree/main/watermark/fonts"
+                                    >font catalog</a
+                                >, ZIP library and AI components have separate licenses.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article>
+                    <h2>Watermarking questions</h2>
+                    <details>
+                        <summary>Do I have to upload my photos?</summary>
+                        <p>
+                            Editing and AI logo cleanup run locally. This page loads software, fonts and
+                            optional model files. The standalone editor has no upload service.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I watermark an entire batch?</summary>
+                        <p>
+                            Add up to 40 images. Every photo uses the same watermark layers and color
+                            settings. Select a photo to adjust its crop or rotation independently. Download
+                            saves the active image and Batch ZIP includes them all.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Which fonts can I use?</summary>
+                        <p>
+                            Choose from 223 bundled font families or open a TTF, OTF, WOFF or WOFF2 file you
+                            have permission to use. Try Noto Sans Bengali or Hind Siliguri for Bangla. Most
+                            families include Latin characters only. Missing characters may use a system
+                            fallback.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What happens to a white logo background?</summary>
+                        <p>
+                            Choose Remove a color and select white. Increase tolerance gradually and inspect
+                            the edges. This also removes matching colors inside the logo. Try the AI option
+                            for uneven backgrounds or open the full background remover for manual masking.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I save a transparent watermark?</summary>
+                        <p>
+                            In Export, select transparent watermarks only. Download gives you a PNG at the
+                            photo dimensions with all visible layers. Save logo PNG instead to get the cleaned
+                            logo by itself.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Does a watermark prevent copying?</summary>
+                        <p>
+                            A visible signature helps identify your work but can still be cropped or removed.
+                            Keep your original files. Use a repeated proof pattern across important details
+                            when sharing previews.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

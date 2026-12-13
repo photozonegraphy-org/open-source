@@ -1,0 +1,10 @@
+# PhotoZone Graphy Watermark Studio
+
+> Browser editor for adding visible text, signature and logo watermarks to one photo or a batch.
+
+- [Open-source editor](https://opensource.photozonegraphy.com/watermark/) supports 40 photos, ten layers, 223 locally served font families, per-photo crop, image adjustments, repeated proof patterns and ZIP downloads.
+- [PhotoZone website edition](https://photozonegraphy.com/tools/watermark) adds optional Save to Cloud for the current rendered result.
+- [Code, tests and offline installation](https://github.com/photozonegraphy-org/open-source/tree/main/watermark) includes the MIT editor, third-party license notices and font catalog.
+- [AI Background Remover](https://opensource.photozonegraphy.com/bg-remover/) provides the shared on-device logo segmentation engine. Manual color removal is available without a model download.
+
+Output formats include JPG, PNG and WebP. The source files remain local during editing. Visible marks can be removed and do not guarantee protection against copying.
