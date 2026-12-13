@@ -1,0 +1,9 @@
+# PhotoZone Graphy Color Palette Extractor
+
+> Local image palette extraction with region sampling, RGB frequency counts, OKLab groups, CSS color names, text contrast, histograms and selective color replacement.
+
+- [Standalone tool](https://opensource.photozonegraphy.com/color-palette-extractor/)
+- [Website edition](https://photozonegraphy.com/tools/color-palette-extractor)
+- [Source, tests and offline instructions](https://github.com/photozonegraphy-org/open-source/tree/main/color-palette-extractor)
+
+Use the eyedropper for decoded 8-bit sRGB values. Named colors are nearest CSS matches. Connected areas use color similarity without an AI model. The standalone edition runs offline from a local server. The website includes optional Cloud saving.
