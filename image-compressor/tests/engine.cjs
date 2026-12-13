@@ -8,7 +8,7 @@ global.document = {
     createElement() {
         return {
             getContext() {
-                return { fillRect() {}, translate() {}, scale() {}, rotate() {}, drawImage() {} };
+                return { fillRect() { }, translate() { }, scale() { }, rotate() { }, drawImage() { } };
             },
             toBlob(done, type, quality) {
                 const size = Math.ceil(this.width * this.height * (type === 'image/png' ? 1 : quality));
@@ -53,4 +53,28 @@ test('rejects invalid encodes, impossible targets and canceled work', async () =
 test('names replace path separators, number files and normalize extensions', () => {
     assert.equal(outputName('a/b.png', 'jpeg', '{n}-{name}', 1), '002-a_b.jpg');
     assert.equal(outputName('a.png', 'webp', '...', 0), 'image.webp');
+});
+
+test('effects change RGB without canvas filters and preserve alpha and the reference view', () => {
+    const pixel = new Uint8ClampedArray([204, 51, 17, 190]);
+    const create = document.createElement;
+    document.createElement = () => {
+        const canvas = create();
+        const ctx = canvas.getContext();
+        ctx.getImageData = () => ({ data: pixel });
+        ctx.putImageData = () => { };
+        canvas.getContext = () => ctx;
+        return canvas;
+    };
+    try {
+        const sample = { width: 1, height: 1 };
+        render(sample, { look: 'grayscale' }, true);
+        assert.deepEqual([...pixel], [204, 51, 17, 190]);
+        render(sample, { look: 'grayscale' });
+        assert.deepEqual([...pixel], [81, 81, 81, 190]);
+        render(sample, { exposure: 10 });
+        assert.deepEqual([...pixel], [162, 162, 162, 190]);
+    } finally {
+        document.createElement = create;
+    }
 });

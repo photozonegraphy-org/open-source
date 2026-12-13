@@ -8,3 +8,5 @@
 - [License](https://github.com/photozonegraphy-org/open-source/blob/main/image-compressor/LICENSE)
 
 JPEG and WebP use adjustable quality. PNG uses lossless encoding. Size limits are checked against encoded bytes. Optional resizing can reduce dimensions. Animated inputs become still images. Available encoders depend on the browser.
+
+The offline edition needs no account or build step. Open image-compressor/index.html from an extracted repository copy. The hosted edition adds optional Save to Cloud for the current compressed result. EXIF inspection runs locally. Use [EXIF Extractor and Remover](https://photozonegraphy.com/tools/exif-extractor) to clean metadata from a separate copy of an original.

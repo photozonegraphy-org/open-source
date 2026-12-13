@@ -7,6 +7,7 @@ Added the local image editor, combined PDF and batch ZIP export, optional six-ho
 Notable changes to the PhotoZone Graphy open-source collection are documented here. Release tags use semantic versioning where applicable.
 
 ## [Unreleased]
+- Improved Image Compressor with stable zoom, live pixel adjustments, undo and redo, custom crop handles, expanded local EXIF inspection and optional hosted Cloud saving.
 - Added Image Compressor with local target-size encoding, measured format comparison, per-image crops, editing presets, metadata inspection and batch ZIP downloads.
 - Image to PDF adds live filter thumbnails, color adjustments, mirrored and centered crops, one-step edit history, page duplication, contact sheets, print preview, custom paper sizes, frames, page numbering and PDF metadata.
 - PDF to Image now shares its workspace with the hosted converter. Added source previews, pixel sizing, page filters, rotation, transparent output, password prompts and three layouts. Raised the standalone limit to 100 MB per PDF.

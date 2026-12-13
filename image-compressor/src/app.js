@@ -4,7 +4,12 @@
     const $ = (id) => root.querySelector('#' + id);
     const engine = window.PhotoZoneCompressor;
     const files = [];
-    let active,
+    let dirty = false,
+        saving = false,
+        revision = 0,
+        sliderPending = false,
+        liveJob = null,
+        active,
         source,
         format = 'jpeg',
         result,
@@ -30,7 +35,17 @@
         thumb: ['webp', 76, 400],
         archive: ['png', 100, 0],
     };
-    const ranges = { brightness: 100, contrast: 100, saturation: 100, hue: 180, sharpness: 10 };
+    const ranges = {
+        brightness: 100,
+        contrast: 100,
+        saturation: 100,
+        hue: 180,
+        temperature: 100,
+        tint: 100,
+        exposure: 30,
+        fade: 60,
+        sharpness: 10,
+    };
     for (const [name, max] of Object.entries(ranges)) {
         const label = document.createElement('label');
         label.innerHTML =
@@ -42,7 +57,7 @@
             '"></output></span><input type="range" id="' +
             name +
             '" min="' +
-            (name === 'sharpness' ? 0 : -max) +
+            (['sharpness', 'fade'].includes(name) ? 0 : -max) +
             '" max="' +
             max +
             '" value="0">';
@@ -56,6 +71,7 @@
             btn.setAttribute('aria-pressed', selected);
             $(btn.dataset.panel).hidden = !selected;
         }
+        if (name === 'color' && number('split') === 100) syncSplit(0);
         if (cropping && name !== 'geometry') endCrop(false);
     }
     for (const btn of root.querySelectorAll('[data-panel]')) btn.onclick = () => panel(btn.dataset.panel);
@@ -68,7 +84,44 @@
         const pattern = val('naming') === 'custom' ? val('pattern') : val('naming');
         return engine.outputName(file.file.name, ext, pattern, files.indexOf(file));
     }
+    const history = [],
+        future = [];
+    let baseline, group;
+    function snapshot() {
+        const values = { format, crop: active?.crop };
+        for (const id of presetFields) values[id] = $(id).type === 'checkbox' ? $(id).checked : val(id);
+        return JSON.stringify(values);
+    }
+    function record(key) {
+        const next = snapshot();
+        if (next === baseline) return;
+        if (baseline && (!key || group !== key)) {
+            history.push(baseline);
+            if (history.length > 40) history.shift();
+        }
+        group = key;
+        baseline = next;
+        future.length = 0;
+    }
+    function restore(from, to) {
+        if (!from.length || cropping) return;
+        to.push(baseline);
+        group = null;
+        baseline = from.pop();
+        const values = JSON.parse(baseline);
+        format = values.format;
+        if (active) active.crop = values.crop;
+        for (const id of presetFields) $(id)[$(id).type === 'checkbox' ? 'checked' : 'value'] = values[id];
+        changed();
+    }
+    $('undo').onclick = () => restore(history, future);
+    $('redo').onclick = () => restore(future, history);
+    $('options').onchange = () => {
+        group = null;
+    };
     function controls() {
+        $('undo').disabled = !history.length || cropping || $('queue').inert;
+        $('redo').disabled = !future.length || cropping || $('queue').inert;
         const limited = val('mode') !== 'quality',
             percent = val('mode') === 'percent';
         $('qualityBox').hidden = format === 'png';
@@ -80,16 +133,26 @@
         $('example').textContent = active ? outputName(active) : '';
         for (const btn of root.querySelectorAll('[data-format]'))
             btn.setAttribute('aria-pressed', btn.dataset.format === format);
-        for (const out of root.querySelectorAll('output')) out.value = val(out.getAttribute('for'));
+        for (const out of root.querySelectorAll('output')) {
+            const id = out.getAttribute('for');
+            out.value = id === 'exposure' ? (number(id) / 10).toFixed(1) + ' EV' : val(id);
+        }
         $('reset').disabled = $('inspect').disabled = $('live').disabled = $('queue').inert;
         $('run').disabled = !source || loading || cropping || !!job;
         $('batch').disabled = !files.length || loading || cropping || !!job;
         $('clear').disabled = !files.length || loading || $('queue').inert;
         $('stop').hidden = !job;
+        $('download').disabled = $('inspect').disabled = dirty || !!job;
+        $('cloud').disabled = dirty || !!job || saving;
+        $('cloud').hidden = !root.hasAttribute('data-cloud');
+        $('customRatio').hidden = val('ratio') !== 'custom';
+        $('cropFields').hidden = $('cropBar').hidden = !cropping;
+        $('quickCrop').hidden = cropping;
+        $('crop').disabled = $('quickCrop').disabled = $('uncrop').disabled = !source || $('queue').inert;
         $('downloads').hidden = !result;
         $('stats').hidden = !result;
         $('compare').hidden = !result;
-        $('divider').hidden = !result;
+        syncSplit();
         $('after').hidden = !result;
         $('region').hidden = $('cropHelp').hidden = !cropping;
         $('crop').textContent = cropping ? 'Apply crop' : 'Crop original';
@@ -127,6 +190,8 @@
     }
     function cancel() {
         clearTimeout(timer);
+        liveJob = null;
+        sliderPending = false;
         job?.abort();
         job = null;
         $('options').inert = $('queue').inert = false;
@@ -136,6 +201,7 @@
     }
     function invalidate() {
         cancel();
+        dirty = false;
         result = null;
         $('choices').hidden = true;
         $('formats').replaceChildren();
@@ -144,13 +210,30 @@
         $('after').removeAttribute('src');
         controls();
     }
-    function changed(reset = true) {
+    function changed(reset = true, key) {
+        record(key);
+        revision++;
         if (reset) $('preset').value = '';
-        invalidate();
+        // Let an in-flight slider frame finish. Coalesce remaining input into the newest frame.
+        const streaming = key && $('live').checked && (sliderPending || (liveJob && liveJob === job));
+        if (!streaming) cancel();
+        dirty = true;
+        $('choices').hidden = true;
+        $('formats').replaceChildren();
+        controls();
         if (!source || cropping || loading) return;
-        displayOriginal();
-        status('Settings changed. Compress to refresh the result.');
-        if ($('live').checked) timer = setTimeout(() => process('one'), 300);
+        if (!result && !$('before').width) displayOriginal();
+        status($('live').checked ? 'Updating preview…' : 'Preview pending. Compress to apply changes.');
+        if ($('live').checked && !streaming) {
+            sliderPending = !!key;
+            timer = setTimeout(
+                () => {
+                    sliderPending = false;
+                    process('live');
+                },
+                key ? 32 : 85,
+            );
+        }
     }
     const presetFields = [
         'quality',
@@ -222,8 +305,9 @@
                 values = saved.get(name);
             $('profile').value = name;
             format = values.format;
+            for (const key of Object.keys(ranges)) $(key).value = 0;
             for (const id of presetFields)
-                $(id)[$(id).type === 'checkbox' ? 'checked' : 'value'] = values[id];
+                if (id in values) $(id)[$(id).type === 'checkbox' ? 'checked' : 'value'] = values[id];
             return;
         }
         const p = choices[val('preset')];
@@ -240,9 +324,16 @@
         $('unit').value = 'KB';
         $('shrink').checked = !!p[3];
     }
+    $('adjustments').ondblclick = (e) => {
+        if (e.target.type === 'range') {
+            e.target.value = 0;
+            changed();
+        }
+    };
     $('options').onsubmit = (e) => e.preventDefault();
     $('options').oninput = (e) => {
         const id = e.target.id;
+        if (e.target.closest('#color') && number('split') === 100) syncSplit(0);
         if (id === 'profile') return;
         if (id === 'preset') syncPreset();
         if (id === 'mode') $('target').value = val(id) === 'percent' ? 50 : 200;
@@ -252,25 +343,34 @@
             $('height').value = height || '';
         }
         if (['width', 'height'].includes(id)) $('dimensions').value = 'custom';
-        if (id === 'ratio') {
-            if (source) startCrop();
+        if (id.startsWith('crop')) {
+            editCrop(id);
+            return;
+        }
+        if (id === 'ratio' || id === 'ratioW' || id === 'ratioH') {
+            controls();
+            if (source) startCrop(true);
             return;
         }
         if (['naming', 'pattern'].includes(id)) {
             controls();
             return;
         }
-        changed(id !== 'preset');
+        changed(id !== 'preset', e.target.type === 'range' ? id : null);
     };
     $('live').onchange = () => {
-        if ($('live').checked && !result) changed(false);
-        else clearTimeout(timer);
+        if ($('live').checked && (dirty || !result)) changed(false);
+        else {
+            clearTimeout(timer);
+            sliderPending = false;
+        }
     };
     $('reset').onclick = () => {
         $('options').reset();
         format = 'jpeg';
         cropping = false;
         if (active) delete active.crop;
+        syncSplit(0);
         panel('export');
         changed();
     };
@@ -321,11 +421,16 @@
         source?.close();
         source = null;
         active = item;
+        baseline = snapshot();
+        history.length = future.length = 0;
+        group = null;
         loading = !!item;
         $('desk').hidden = !item;
         $('welcome').hidden = !!item;
+        referenceKey = null;
         $('before').width = 0;
         $('meta').replaceChildren();
+        $('metaStatus').textContent = '';
         queue();
         controls();
         if (!item) {
@@ -344,6 +449,9 @@
             changed(false);
             const metadata = await readPhotoMetadata(item.file);
             if (active !== item || source !== bitmap) return;
+            $('metaStatus').textContent = Object.keys(metadata).length
+                ? 'Available EXIF tags are shown below.'
+                : 'No supported EXIF tags found in the first 256 KB.';
             const basic = {
                 Name: item.file.name,
                 Type: item.file.type,
@@ -397,10 +505,16 @@
     function place() {
         const canvas = $('before'),
             stage = $('stage');
+        if (!canvas.width || !canvas.height) return;
         const scale = Math.min(stage.clientWidth / canvas.width, stage.clientHeight / canvas.height) * zoom;
         const box = $('surface');
         box.style.width = canvas.width * scale + 'px';
         box.style.height = canvas.height * scale + 'px';
+        const limit = [
+            (stage.clientWidth + canvas.width * scale) / 2 - 32,
+            (stage.clientHeight + canvas.height * scale) / 2 - 32,
+        ];
+        pan = pan.map((v, i) => Math.max(-limit[i], Math.min(limit[i], v)));
         box.style.transform = 'translate(' + pan[0] + 'px,' + pan[1] + 'px)';
     }
     function fit() {
@@ -408,15 +522,17 @@
         pan = [0, 0];
         place();
     }
+    let referenceKey;
     function showCanvas(canvas) {
         const before = $('before');
         before.width = canvas.width;
         before.height = canvas.height;
         before.getContext('2d').drawImage(canvas, 0, 0);
         canvas.width = 0;
-        fit();
+        place();
     }
     function displayOriginal() {
+        referenceKey = null;
         const ratio = Math.min(1, 1800 / Math.max(source.width, source.height));
         const canvas = $('before');
         canvas.width = Math.max(1, Math.round(source.width * ratio));
@@ -450,7 +566,24 @@
         e.preventDefault();
         zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1);
     };
-    $('split').oninput = () => $('surface').style.setProperty('--split', val('split') + '%');
+    function syncSplit(value) {
+        if (typeof value === 'number') $('split').value = value;
+        const split = number('split');
+        $('surface').style.setProperty('--split', split + '%');
+        $('surface').classList.toggle('comparing', !!result);
+        $('divider').hidden = !result || split === 0 || split === 100;
+        $('beforeView').setAttribute('aria-pressed', split === 100);
+        $('afterView').setAttribute('aria-pressed', split === 0);
+        $('splitView').setAttribute('aria-pressed', split > 0 && split < 100);
+    }
+    $('split').oninput = syncSplit;
+    $('beforeView').onclick = () => syncSplit(100);
+    $('splitView').onclick = () => syncSplit(50);
+    $('afterView').onclick = () => syncSplit(0);
+    $('showEffects').onclick = () => {
+        syncSplit(0);
+        if (!job && (dirty || !result)) process('one');
+    };
     function point(e) {
         const rect = $('surface').getBoundingClientRect();
         const bound = (n) => Math.min(1, Math.max(0, n));
@@ -458,11 +591,20 @@
     }
     function cropRatio() {
         if (val('ratio') === 'free') return 0;
-        const [w, h] = val('ratio').split(':').map(Number);
+        const [w, h] =
+            val('ratio') === 'custom'
+                ? [number('ratioW'), number('ratioH')]
+                : val('ratio').split(':').map(Number);
+        if (!(w > 0 && h > 0)) return 0;
         return (w * source.height) / (h * source.width);
     }
-    function drawCrop() {
+    function drawCrop(skip) {
         const [x, y, w, h] = region;
+        const dims = [source.width, source.height, source.width, source.height];
+        ['cropX', 'cropY', 'cropW', 'cropH'].forEach((id, i) => {
+            if (id !== skip) $(id).value = Math.round(region[i] * dims[i]);
+            $(id).max = dims[i] - (i < 2 ? 1 : 0);
+        });
         Object.assign($('region').style, {
             left: x * 100 + '%',
             top: y * 100 + '%',
@@ -471,7 +613,33 @@
         });
         $('size').textContent = Math.round(w * source.width) + ' × ' + Math.round(h * source.height) + ' px';
     }
-    function startCrop() {
+    function editCrop(id) {
+        if (!cropping) return;
+        const ratio = cropRatio();
+        let [x, y, w, h] = region;
+        const v = number(id);
+        if (id === 'cropX') x = v / source.width;
+        if (id === 'cropY') y = v / source.height;
+        if (id === 'cropW') {
+            w = Math.max(1, v) / source.width;
+            if (ratio) h = w / ratio;
+        }
+        if (id === 'cropH') {
+            h = Math.max(1, v) / source.height;
+            if (ratio) w = h * ratio;
+        }
+        if (ratio) {
+            const scale = Math.max(1, w, h);
+            w /= scale;
+            h /= scale;
+        }
+        w = Math.min(1, w);
+        h = Math.min(1, h);
+        region = [Math.max(0, Math.min(1 - w, x)), Math.max(0, Math.min(1 - h, y)), w, h];
+        drawCrop(id);
+    }
+    $('cropFields').onchange = () => drawCrop();
+    function startCrop(fresh = false) {
         if (!source || $('queue').inert) return;
         invalidate();
         cropping = true;
@@ -480,21 +648,43 @@
         const ratio = cropRatio() || 1,
             w = 0.88 * Math.min(1, ratio),
             h = w / ratio;
-        region = [(1 - w) / 2, (1 - h) / 2, w, h];
+        region = !fresh && active.crop ? [...active.crop] : [(1 - w) / 2, (1 - h) / 2, w, h];
         drawCrop();
         status('Select a crop on the original image.');
     }
     function endCrop(save) {
-        if (save) active.crop = region;
+        if (save) {
+            if (
+                (val('ratio') === 'custom' && !cropRatio()) ||
+                region[2] * source.width < 0.5 ||
+                region[3] * source.height < 0.5
+            )
+                return status('Choose a valid crop of at least one pixel.');
+            active.crop = [...region];
+        }
+        if (cropping) $('before').width = 0;
         cropping = false;
         changed(false);
     }
+    $('quickCrop').onclick = () => {
+        panel('geometry');
+        startCrop();
+    };
+    $('applyCrop').onclick = () => endCrop(true);
+    $('cancelCrop').onclick = () => endCrop(false);
+    $('fullCrop').onclick = () => {
+        $('ratio').value = 'free';
+        region = [0, 0, 1, 1];
+        controls();
+        drawCrop();
+    };
     $('crop').onclick = () => {
         if (!cropping) startCrop();
-        else if (region[2] && region[3]) endCrop(true);
+        else endCrop(true);
     };
     $('uncrop').onclick = () => {
         if (active) delete active.crop;
+        $('ratio').value = 'free';
         endCrop(false);
     };
     const pointers = new Map();
@@ -522,10 +712,15 @@
             y,
             left: e.clientX - pan[0],
             top: e.clientY - pan[1],
-            pan: e.altKey || !result,
+            pan: e.altKey || !result || $('divider').hidden,
             move: cropping && e.target === $('region'),
             region,
         };
+        const edge = e.target.dataset.edge;
+        if (cropping && edge) {
+            drag.x = region[0] + (edge.endsWith('w') ? region[2] : 0);
+            drag.y = region[1] + (edge.startsWith('n') ? region[3] : 0);
+        }
     };
     $('surface').onpointermove = (e) => {
         if (!pointers.has(e.pointerId)) return;
@@ -584,14 +779,40 @@
         link.remove();
         setTimeout(() => URL.revokeObjectURL(link.href), 30000);
     }
-    function display(out, opts) {
-        result = out;
+    async function display(out, opts, frame = revision) {
+        const next = URL.createObjectURL(out.blob);
+        const preview = new Image();
+        preview.src = next;
+        try {
+            await preview.decode();
+            opts.signal?.throwIfAborted();
+        } catch (error) {
+            URL.revokeObjectURL(next);
+            throw error;
+        }
         if (url) URL.revokeObjectURL(url);
-        url = URL.createObjectURL(out.blob);
-        $('after').src = url;
-        showCanvas(
-            engine.render(source, { ...opts, width: out.width, height: out.height, fit: 'exact' }, true),
-        );
+        url = next;
+        result = out;
+        dirty = frame !== revision;
+        preview.id = 'after';
+        preview.alt = 'Encoded preview';
+        $('after').replaceWith(preview);
+        // The comparison canvas only changes with geometry or matting, never with quality.
+        const key = JSON.stringify([
+            out.width,
+            out.height,
+            opts.rotation,
+            opts.flipX,
+            opts.flipY,
+            opts.crop,
+            opts.format === 'jpeg' ? opts.background : null,
+        ]);
+        if (key !== referenceKey) {
+            showCanvas(
+                engine.render(source, { ...opts, width: out.width, height: out.height, fit: 'exact' }, true),
+            );
+            referenceKey = key;
+        }
         $('size').textContent = out.width + ' × ' + out.height + ' px';
         $('original').textContent = bytes(active.file.size);
         $('output').textContent = bytes(out.blob.size);
@@ -690,7 +911,22 @@
                     $('width').value = out.width;
                     $('height').value = out.height;
                 }
-                display(out, opts);
+                record();
+                cancel();
+                job = new AbortController();
+                const { signal } = job;
+                dirty = true;
+                controls();
+                display(out, { ...opts, signal })
+                    .catch((e) => {
+                        if (!signal.aborted) status(e.message);
+                    })
+                    .finally(() => {
+                        if (!signal.aborted) {
+                            cancel();
+                            controls();
+                        }
+                    });
             };
             formats.append(button);
         }
@@ -702,7 +938,10 @@
         clearTimeout(timer);
         job = new AbortController();
         const { signal } = job;
-        const bulk = mode !== 'one';
+        const frame = revision;
+        sliderPending = false;
+        if (mode === 'live') liveJob = job;
+        const bulk = mode !== 'one' && mode !== 'live';
         $('options').inert = $('queue').inert = bulk;
         $('add').disabled = $('choose').disabled = bulk;
         $('formats').inert = bulk;
@@ -718,13 +957,16 @@
                 const opts = { ...options(active), signal };
                 const out = await engine.compress(source, opts);
                 signal.throwIfAborted();
-                display(out, opts);
+                await display(out, opts, frame);
             }
         } catch (error) {
             if (!signal.aborted) status(error.message);
         } finally {
             if (!signal.aborted) {
                 cancel();
+                if (mode === 'live' && frame !== revision && $('live').checked) {
+                    timer = setTimeout(() => process('live'), 0);
+                }
                 controls();
             }
         }
@@ -737,8 +979,29 @@
         controls();
         status('Processing canceled.');
     };
+
+    $('cloud').onclick = async () => {
+        if (!result || dirty || saving) return;
+        saving = true;
+        controls();
+        const current = result;
+        try {
+            if (!window.PZCCloudSave?.save)
+                throw Error('Cloud unavailable. You can still download your image.');
+            await window.PZCCloudSave.save([{ blob: current.blob, name: outputName(active) }], {
+                folder: 'Tools/Image Compressor',
+            });
+            if (current === result) status('Check the Cloud notification for the save result.');
+        } catch (error) {
+            if (current === result) status(error.message);
+        } finally {
+            saving = false;
+            controls();
+        }
+    };
     $('download').onclick = () => download(result.blob, outputName(active));
     $('originalFile').onclick = () => download(active.file, active.file.name);
+    baseline = snapshot();
     panel('export');
     queue();
     controls();

@@ -227,10 +227,10 @@ body {
         overflow: hidden;
         position: relative;
         isolation: isolate;
-        flex: 1 0 auto;
+        flex: 0 0 auto;
     }
     & #surface {
-        --split: 50%;
+        --split: 0%;
         position: absolute;
         touch-action: none;
         cursor: ew-resize;
@@ -242,6 +242,12 @@ body {
         width: 100%;
         height: 100%;
         pointer-events: none;
+    }
+    & #drop:has(#welcome[hidden]) {
+        flex: none;
+    }
+    & #surface.comparing #before {
+        clip-path: inset(0 calc(100% - var(--split)) 0 0);
     }
     & #after {
         clip-path: inset(0 0 0 var(--split));
@@ -277,8 +283,52 @@ body {
         font-size: 13px;
         border-top: 1px solid var(--line);
     }
+    & .compare button {
+        font-size: 12px;
+        min-height: 32px;
+        padding: 5px 7px;
+    }
+    & .compare button[aria-pressed='true'] {
+        background: var(--green);
+        color: white;
+        border-color: var(--green);
+    }
+    & #region i {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        touch-action: none;
+    }
+    & #region i::after {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border: 1px solid #152536;
+        background: white;
+        border-radius: 2px;
+    }
+    & [data-edge^='n'] {
+        top: -11px;
+    }
+    & [data-edge^='s'] {
+        bottom: -11px;
+    }
+    & [data-edge$='e'] {
+        right: -11px;
+    }
+    & [data-edge$='w'] {
+        left: -11px;
+    }
+    & [data-edge='nw'],
+    & [data-edge='se'] {
+        cursor: nwse-resize;
+    }
+    & [data-edge='ne'],
+    & [data-edge='sw'] {
+        cursor: nesw-resize;
+    }
     & .compare {
-        gap: 14px;
+        gap: 6px;
         padding-block: 6px;
     }
     & .actions,
@@ -314,14 +364,16 @@ body {
         width: 100%;
     }
     & .tabs {
-        display: flex;
-        justify-content: space-between;
-        gap: 4px;
+        display: grid;
+        grid-template-columns: auto auto auto auto;
+        justify-content: stretch;
+        gap: 0;
         border-bottom: 1px solid var(--line);
         padding: 0 14px;
         flex-wrap: wrap;
     }
     & .tabs button {
+        white-space: nowrap;
         padding: 12px 3px;
         border: 0;
         border-bottom: 2px solid transparent;
@@ -408,7 +460,7 @@ body {
     }
     & dl {
         display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-columns: 40% minmax(0, 1fr);
         gap: 12px;
         font-size: 13px;
     }
@@ -417,6 +469,7 @@ body {
         overflow-wrap: anywhere;
     }
     & dt {
+        overflow-wrap: anywhere;
         font-weight: 750;
     }
     & .notes {
@@ -460,7 +513,10 @@ body {
             padding: 10px;
         }
         & .tabs {
-            padding: 0 9px;
+            padding: 0 3px;
+        }
+        & .compare {
+            padding-inline: 7px;
         }
         & #welcome {
             padding: 30px 10px;
@@ -468,5 +524,75 @@ body {
         & .title {
             margin-bottom: 16px;
         }
+    }
+}
+
+.pzc-tool .project {
+    border-block: 1px solid var(--line);
+    padding: 26px 0 0;
+    margin-bottom: 26px;
+    scroll-margin-top: 90px;
+}
+.pzc-tool .project h2 {
+    font-size: 22px;
+    letter-spacing: -0.03em;
+}
+.pzc-tool .project p {
+    max-width: 82ch;
+    line-height: 1.7;
+}
+.pzc-tool .project code {
+    overflow-wrap: anywhere;
+}
+.pzc-tool .local-note {
+    font-size: 13px;
+    margin: 12px 0 0;
+}
+.pzc-tool #info dl {
+    margin: 0;
+}
+.pzc-tool #info dt,
+.pzc-tool #info dd {
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--line);
+}
+.pzc-tool #info {
+    max-height: 620px;
+    overflow: auto;
+}
+.pzc-tool #color {
+    gap: 12px;
+}
+.pzc-tool #adjustments {
+    gap: 9px;
+}
+.pzc-tool #adjustments label {
+    gap: 2px;
+}
+.pzc-tool .studio {
+    align-self: start;
+}
+.pzc-tool .studio:has(#desk[hidden]) {
+    align-self: stretch;
+}
+.pzc-tool #downloads button {
+    flex: 1 1 auto;
+}
+.pzc-tool #downloads .primary {
+    padding: 9px 12px;
+}
+.pzc-tool #cloud {
+    border-color: var(--green);
+    color: var(--green);
+}
+.pzc-tool #stage {
+    height: clamp(300px, 48vh, 620px);
+}
+@media (max-width: 850px) {
+    .pzc-tool #stage {
+        height: 36vh;
+    }
+    .pzc-tool #info {
+        max-height: none;
     }
 }

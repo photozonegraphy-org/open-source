@@ -14,7 +14,7 @@
         invert: 'invert(1)',
         noir: 'grayscale(1) contrast(1.5)',
         print: 'grayscale(1) contrast(2) brightness(1.12)',
-        soft: 'saturate(.85) brightness(1.08) blur(.7px)',
+        soft: 'saturate(.85) brightness(1.08)',
     };
     function dimensions(w, h, { width = 0, height = 0, fit = 'contain', upscale = false } = {}) {
         if (![w, h, width, height].every((n) => Number.isInteger(n) && n >= 0) || !w || !h)
@@ -44,6 +44,78 @@
                 quality / 100,
             ),
         );
+    }
+    // Compile the affine colour transforms once and apply them in bounded strips.
+    // This keeps exports and previews consistent even without Canvas filter support.
+    function adjustPixels(ctx, w, h, opts) {
+        const {
+            brightness,
+            contrast,
+            saturation,
+            hue,
+            look,
+            temperature = 0,
+            tint = 0,
+            exposure = 0,
+            fade = 0,
+        } = opts;
+        const steps = [...looks[look].matchAll(/([a-z-]+)\(([.0-9]+)(?:deg|px)?\)/g)].map(([, name, n]) => [
+            name,
+            Number(n),
+        ]);
+        steps.push(
+            ['brightness', (1 + brightness / 100) * 2 ** (exposure / 10)],
+            ['contrast', 1 + contrast / 100],
+            ['saturate', 1 + saturation / 100],
+            ['hue-rotate', hue],
+        );
+        function transform(r, g, b) {
+            for (const [op, v] of steps) {
+                const l = 0.213 * r + 0.715 * g + 0.072 * b;
+                if (op === 'brightness') [r, g, b] = [r * v, g * v, b * v];
+                if (op === 'contrast') [r, g, b] = [r, g, b].map((x) => (x - 127.5) * v + 127.5);
+                if (op === 'saturate' || op === 'grayscale')
+                    [r, g, b] = [r, g, b].map((x) => l + (x - l) * (op === 'saturate' ? v : 1 - v));
+                if (op === 'invert') [r, g, b] = [255 - r, 255 - g, 255 - b];
+                if (op === 'sepia')
+                    [r, g, b] = [
+                        r * (1 - v) + v * (0.393 * r + 0.769 * g + 0.189 * b),
+                        g * (1 - v) + v * (0.349 * r + 0.686 * g + 0.168 * b),
+                        b * (1 - v) + v * (0.272 * r + 0.534 * g + 0.131 * b),
+                    ];
+                if (op === 'hue-rotate') {
+                    const co = Math.cos((v * Math.PI) / 180),
+                        si = Math.sin((v * Math.PI) / 180);
+                    [r, g, b] = [
+                        l + co * (r - l) + si * (b - l),
+                        l + co * (g - l) + si * (0.143 * r + 0.14 * g - 0.283 * b),
+                        l + co * (b - l) + si * (l - r),
+                    ];
+                }
+            }
+            return [
+                r + temperature * 0.6 + tint * 0.2,
+                g - tint * 0.5,
+                b - temperature * 0.6 + tint * 0.2,
+            ].map((x) => x + ((255 - x) * fade) / 100);
+        }
+        const base = transform(0, 0, 0);
+        const delta = (a) => a.map((v, i) => (v - base[i]) / 255);
+        const red = delta(transform(255, 0, 0)),
+            green = delta(transform(0, 255, 0)),
+            blue = delta(transform(0, 0, 255));
+        for (let y = 0; y < h; y += 128) {
+            const strip = ctx.getImageData(0, y, w, Math.min(128, h - y));
+            const d = strip.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const r = d[i],
+                    g = d[i + 1],
+                    b = d[i + 2];
+                for (let c = 0; c < 3; c++) d[i + c] = base[c] + r * red[c] + g * green[c] + b * blue[c];
+            }
+            ctx.putImageData(strip, 0, y);
+        }
+        if (look === 'soft') sharpen(ctx, w, h, -1.6);
     }
     function sharpen(ctx, width, height, amount) {
         const strength = amount / 10;
@@ -113,20 +185,20 @@
         ctx.rotate((rotation * Math.PI) / 180);
         const dw = sideways ? h : w,
             dh = sideways ? w : h;
-        if (!original && (look !== 'original' || brightness || contrast || saturation || hue)) {
-            if (!('filter' in ctx))
-                throw Error('This browser lacks canvas filters. Reset adjustments or try another browser.');
-            ctx.filter = [
-                looks[look] === 'none' ? '' : looks[look],
-                'brightness(' + (100 + brightness) + '%)',
-                'contrast(' + (100 + contrast) + '%)',
-                'saturate(' + (100 + saturation) + '%)',
-                'hue-rotate(' + hue + 'deg)',
-            ]
-                .join(' ')
-                .trim();
-        }
+        const filtered =
+            !original &&
+            (look !== 'original' ||
+                brightness ||
+                contrast ||
+                saturation ||
+                hue ||
+                opts.temperature ||
+                opts.tint ||
+                opts.exposure ||
+                opts.fade);
+        if (filtered && !Object.hasOwn(looks, look)) throw Error('Choose a valid filter.');
         ctx.drawImage(image, x * iw, y * ih, cw * iw, ch * ih, -dw / 2, -dh / 2, dw, dh);
+        if (filtered) adjustPixels(ctx, w, h, { ...opts, brightness, contrast, saturation, hue, look });
         if (!original && sharpness) sharpen(ctx, w, h, sharpness);
         return canvas;
     }
