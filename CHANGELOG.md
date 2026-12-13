@@ -7,6 +7,7 @@ Added the local image editor, combined PDF and batch ZIP export, optional six-ho
 Notable changes to the PhotoZone Graphy open-source collection are documented here. Release tags use semantic versioning where applicable.
 
 ## [Unreleased]
+- PDF to Image now shares its workspace with the hosted converter. Added source previews, pixel sizing, page filters, rotation, transparent output, password prompts and three layouts. Raised the standalone limit to 100 MB per PDF.
 - Repository documentation and crawler-access policies prepared.
 
 ## [1.0.0] — 2026-12-04

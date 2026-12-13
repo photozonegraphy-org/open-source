@@ -4,7 +4,7 @@ A self-hosted browser workspace for converting PDF pages to JPG, PNG and WebP. F
 
 ## Run locally
 
-Install Node.js 22 or newer. Once the package is published, run:
+For the current source, run `npm start` in this directory using Node.js 22 or newer. Open the loopback URL printed by the server. The published 1.0.0 package contains the previous interface and can be launched with
 
     npx --yes --package=@photozonegraphy/pdf-to-image@1.0.0 photozone-pdf-to-image
 
@@ -32,18 +32,24 @@ Edit config.js and refresh the page. Defaults apply across all three layouts.
 | navigation | Navbar links specified with label and href |
 | footerText, footerLinks | Footer credit and resource links |
 | showNavbar, showFooter | Show or hide either component |
-| defaultLayout | workspace (settings left), gallery (larger proofs, settings right), compact (settings above results) |
+| defaultLayout | workspace (Workbench), gallery (Darkroom), compact (horizontal controls) |
 | accent | Brand and primary-action color. Use a dark color for readable white text. |
 
 The Layout selector preserves the current queue and outputs. At phone widths the layouts stack. Use assets/workspace.css for workspace controls and assets/shell.css for the header, footer and layout variants. To self-host on a static server, upload the whole folder together and open index.html over HTTP(S). Serve .js and .mjs as JavaScript and .wasm as application/wasm. No Cloud account or analytics installation is required.
 
 ## Conversion and storage
 
-Add up to five PDFs of up to 50 MB each. Set DPI (72–300), image format, quality, filename and page ranges. Blank ranges select all pages. The gallery shows 24 results per page. Originals remain local; the optional six-hour cache stores output images and thumbnails in IndexedDB. Expired entries are removed on a subsequent visit or during an active session. Clear results removes their cached copies. Saved presets use browser local storage. This edition offers local downloads, with no PhotoZone account or Cloud backend integration.
+Add up to five PDFs of up to 100 MB each. Set DPI (72–300), image format, quality, filename and page ranges. Choose all, odd, even or custom pages. The range applies to each PDF. Select a document to preview its pages. Passwords for encrypted PDFs are held in memory only. The gallery shows 24 results per page. Originals remain local; the optional six-hour cache stores output images and thumbnails in IndexedDB. Expired entries are removed on a subsequent visit or during an active session. Clear results removes their cached copies. Saved presets use browser local storage. This edition offers local downloads, with no PhotoZone account or Cloud backend integration.
 
-Pages render as images on white backgrounds. Text selection and PDF interactivity are lost in the export. Large pages consume memory, and batches are subject to browser storage and memory limits. ZIP selections are limited to 256 MiB of encoded images. Use smaller ranges or lower DPI for large documents.
+Pages default to white. PNG and WebP can preserve transparency where the document has no painted background. DPI controls raster dimensions. The browser encoder may write different resolution metadata. Text selection and PDF interactivity are lost in the export. Large pages consume memory, and batches are subject to browser storage and memory limits. ZIP selections are limited to 256 MiB of encoded images. Use smaller ranges or lower DPI for large documents.
+
+## Website integration
+
+The hosted page loads assets/workspace.css and src/app.js from this folder. The data-hosted attribute enables the account check and explicit Cloud save adapter. Standalone deployments use index.html and local files. Keep the module paths, vendor files and fonts together. The site and standalone editions retain separate browser cache and preset keys.
 
 ## Browser API
+
+The optional fifth argument of renderPage accepts { rotation, edge, transparent }. Rotation adds 0, 90, 180 or 270 degrees clockwise to the native PDF rotation. A positive integer edge sets the longest side in pixels, overriding DPI scaling. The limit is 32 million pixels and 16,384 pixels per side. Use pageGeometry(page, dpi, options) to inspect dimensions. openPdf(file, password) accepts an optional password. Destroy opened documents after use.
 
 When serving the package as static files, import its ES module directly. For a plain-browser integration, preserve the directory relationship between src/ and vendor/. Bundlers that move the module must also serve its relative vendor assets.
 
