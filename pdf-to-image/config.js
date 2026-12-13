@@ -3,7 +3,7 @@ export default {
   logo: "./assets/logo.svg",
   home: "./",
   defaultLayout: "workspace",
-  accent: "#b8391d",
+  accent: "#10634f",
   showNavbar: true,
   showFooter: true,
   navigation: [

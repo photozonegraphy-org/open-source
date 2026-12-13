@@ -8,10 +8,10 @@ export function mountWorkspace(root) {
         <input hidden id="files" type="file" multiple accept="application/pdf,.pdf">
         <div id="drop">
             <div id="welcome">
-                <div class="print" aria-hidden="true"><i></i><i></i><i><b></b></i></div>
+                <span class="upload-mark" aria-hidden="true"></span>
                 <h2>Drop your PDFs here</h2>
                 <p>Up to 5 files, 100 MB each</p>
-                <button id="pick" class="primary"><span aria-hidden="true">↑</span> Choose PDFs</button>
+                <button id="pick" class="primary">Choose PDFs</button>
             </div>
             <div id="sources" hidden>
                 <ul id="queue" aria-label="PDF queue"></ul>

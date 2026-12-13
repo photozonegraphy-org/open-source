@@ -7,8 +7,8 @@ body {
         system-ui,
         sans-serif;
     background: #fff;
-    color: #242622;
-    border-bottom: 1px solid #dadad5;
+    color: #17212b;
+    border-bottom: 1px solid #d9dfe5;
 }
 .site-bar[hidden],
 .site-bar [hidden] {
@@ -48,8 +48,16 @@ body {
     text-decoration: underline;
 }
 #siteFooter {
-    border-top: 1px solid #dadad5;
+    border-top: 1px solid #d9dfe5;
     font-size: 13px;
+}
+[data-layout="gallery"] .site-bar {
+    background: #161c23;
+    color: #f3f6fa;
+    border-color: #36404b;
+}
+[data-layout="gallery"] .site-bar a:hover {
+    color: #81dfbf;
 }
 @media (max-width: 620px) {
     .shell-inner {
