@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Source EXIF Photo Border Generator · Batch Photo Frames | PhotoZone Graphy</title>
+<meta name="description" content="Create an EXIF photo border with camera settings, lens, shutter speed, ISO and your own logo. Edit photos locally and export images, PDF contact sheets or metadata."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://opensource.photozonegraphy.com/exif-photo-border/"><link rel="alternate" type="text/plain" href="./llms.txt">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PhotoZone Graphy"><meta property="og:title" content="EXIF Photo Border Generator | PhotoZone Graphy"><meta property="og:description" content="Create an EXIF photo border with camera settings, lens, shutter speed, ISO and your own logo. Edit photos locally and export images, PDF contact sheets or metadata."><meta property="og:url" content="https://opensource.photozonegraphy.com/exif-photo-border/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="EXIF Photo Border Generator | PhotoZone Graphy"><meta name="twitter:description" content="Create an EXIF photo border with camera settings, lens, shutter speed, ISO and your own logo. Edit photos locally and export images, PDF contact sheets or metadata.">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PhotoZone Graphy EXIF Photo Border Generator",
+      "url": "https://opensource.photozonegraphy.com/exif-photo-border/",
+      "description": "Create an EXIF photo border with camera settings, lens, shutter speed, ISO and your own logo. Edit photos locally and export images, PDF contact sheets or metadata.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "featureList": [
+        "EXIF photo borders",
+        "Camera captions",
+        "Local photo effects",
+        "PDF contact sheets",
+        "CSV metadata export"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "EXIF Photo Border Generator",
+      "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/exif-photo-border",
+      "url": "https://opensource.photozonegraphy.com/exif-photo-border/",
+      "programmingLanguage": "JavaScript",
+      "license": "https://github.com/photozonegraphy-org/open-source/blob/main/exif-photo-border/LICENSE"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What if my photo has no EXIF?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose EXIF and show empty fields to enter your own settings or caption. JPEG, PNG, WebP, GIF, BMP and AVIF decoding depends on your browser. Only one frame is used. Convert RAW or unsupported images first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my location be visible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GPS, location, author and date start hidden. Check the selected fields before sharing a batch. Text exports include only the selected fields plus a photo number. Visible text becomes part of each rendered image."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Save style include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The JSON style stores the layout, colors, font, image adjustments and crop controls. It excludes metadata, field visibility, photos, logo and watermark text. Open the file in either edition to reuse the design."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I export?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download JPG, PNG or browser-supported WebP files, a PDF album or a six-photo contact sheet. TXT, CSV and JSON contain selected details. Multiple image files download in one ZIP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my files uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Editing runs in this browser. The standalone editor uses local assets with no analytics or file upload endpoint."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Open source",
+          "item": "https://opensource.photozonegraphy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "EXIF Photo Border Generator",
+          "item": "https://opensource.photozonegraphy.com/exif-photo-border/"
+        }
+      ]
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="./assets/studio.css">
+<script defer src="./vendor/exif-reader.js"></script><script defer src="./vendor/jszip/jszip.min.js"></script><script defer src="./vendor/pdf-lib.min.js"></script><script defer src="./src/core.js"></script><script defer src="./src/render.js"></script><script defer src="./src/app.js"></script>
+
+</head><body><main class="pzborder"><div class="inner">
+<nav><a href="../">PhotoZone Graphy Open Source</a> / Conversion</nav>
+<div class="title"><div><h1>EXIF Photo Border Generator</h1>
+<p>Frame your photograph with the camera settings that made it.</p></div><a href="#open-source">About the open-source project</a></div>
+
+<div class="site-info"><b>Local editing</b><span>Drop or paste a photo. Up to 16 files, 40 MB each, 160 MB total.</span><a href="../exif-extractor/">EXIF extractor</a><a href="../image-converter/">Convert RAW</a></div>
+<div class="desk pad row" id="addBar">
+<div class="tabs"><input hidden id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/bmp,image/gif"><button id="add" class="primary">Add photos</button><button id="demo">Example</button><button id="remove">Remove</button><button id="clear">Clear all</button></div><div><b id="name"></b><small id="fileInfo">Drop photos here or paste an image</small></div><div class="tabs"><button id="saveStyle">Save style</button><button id="loadStyle">Open style</button><input hidden type="file" accept=".json" id="styleFile"></div></div>
+<div id="message" role="alert"></div>
+<div class="work">
+<section class="desk viewer"><div class="row pad"><div class="tabs"><button id="prev" aria-label="Previous photo">‹</button><b id="number"></b><button id="next" aria-label="Next photo">›</button></div><div class="tabs"><button id="compare" aria-pressed="false">Before effects</button><select id="zoom" aria-label="Preview size"><option>Fit</option><option>100%</option><option>150%</option><option>200%</option></select><button id="full">Expand</button></div></div>
+<div id="stage"><p>Drop a photo here to start</p></div>
+<div class="row pad"><div><b id="outputSize"></b><small id="feedback" aria-live="polite"></small></div><div class="tabs"><button id="exportTab">Export options</button><button id="quick" class="primary" disabled>Download JPG</button></div></div>
+<div id="strip"></div>
+</section>
+<div class="desk editor">
+<div id="switches"><button data-tab="Frame" aria-pressed="true">Frame</button><button data-tab="EXIF" aria-pressed="false">EXIF</button><button data-tab="Effects" aria-pressed="false">Effects</button><button data-tab="Brand" aria-pressed="false">Brand</button><button data-tab="Export" aria-pressed="false">Export</button></div>
+<div id="settings">
+<section data-pane="Frame" ><div class="stack pad"><h3>Border style</h3><div id="presets"><button data-style="Gallery">Gallery</button><button data-style="Noir">Noir</button><button data-style="Editorial">Editorial</button><button data-style="Ocean">Ocean</button><button data-style="Film">Film</button><button data-style="Soft focus">Soft focus</button><button data-style="Slate">Slate</button><button data-style="Minimal">Minimal</button></div><div class="pair"><label>Background<select id="background"><option>Solid</option><option>Gradient</option><option>Soft photo</option><option>Transparent</option></select></label><label>Caption strip<select id="position"><option>Bottom</option><option>Top</option></select></label></div><div class="pair"><label>Frame<input type="color" id="paper" value="#ffffff"></label><label>Gradient end<input type="color" id="end" value="#d0e5ec"></label><label>Details<input type="color" id="ink" value="#394958"></label><label>Heading & line<input type="color" id="accent" value="#142a41"></label></div><div><b>Colors from photo</b><div id="swatches"></div><small>Select a color for the frame.</small></div><label>Outer margin<output>5</output><input id="margin" type="range" min="0" max="22" value="5"></label><label>Caption height<output>15</output><input id="band" type="range" min="6" max="40" value="15"></label><label>Corner radius<output>0</output><input id="radius" type="range" min="0" max="30" value="0"></label><label>Photo shadow<output>0</output><input id="shadow" type="range" min="0" max="9" value="0"></label><label>Outline<output>0</output><input id="stroke" type="range" min="0" max="14" value="0"></label><label><input type="checkbox" id="rule" >Divider line</label></div><div class="stack pad"><h3>Layout</h3><div class="pair"><label>Alignment<select id="layout"><option>Split</option><option>Center</option><option>Left</option></select></label><label>Separator<select id="separator"><option>Dot</option><option>Bar</option><option>Slash</option><option>Space</option></select></label></div><label>Typeface<select id="font"><option>Manrope</option><option>DM Sans</option><option>Montserrat</option><option>Archivo</option><option>Alegreya</option><option>Lora</option><option>Playfair Display</option><option>Cinzel</option><option>IBM Plex Mono</option><option>Space Mono</option><option>Oswald</option><option>Bebas Neue</option><option>Raleway</option><option>Roboto Slab</option><option>Abril Fatface</option><option>Allura</option><option>Dancing Script</option></select></label><label>Text size<output>24</output><input id="typeSize" type="range" min="12" max="50" value="24"></label><label><input type="checkbox" id="labels" >Include field labels</label><button id="reset">Reset style and effects</button></div></section>
+<section data-pane="EXIF" hidden><div class="stack pad"><h3>Photo details</h3><p>Choose fields for all photos. Edit the values of the current photo here. Empty fields are skipped.</p><small id="privacy"></small><div class="tabs"><button id="basic">Camera only</button><button id="none">Hide all</button><button id="revert">Restore values</button></div><label><input type="checkbox" id="showEmpty" >Show empty fields for manual entry</label><div class="stack" id="fields"></div><button id="copy">Copy selected details</button></div></section>
+<section data-pane="Effects" hidden><div class="stack pad"><h3>Image adjustments</h3><label>Look<select id="look"><option>Natural</option><option>Monochrome</option><option>Silver</option><option>Warm film</option><option>Faded</option><option>Cool tones</option><option>High contrast</option><option>Vivid</option><option>Soft portrait</option><option>Night</option></select></label><label>Brightness<output>100</output><input id="brightness" type="range" min="25" max="180" value="100"></label><label>Contrast<output>100</output><input id="contrast" type="range" min="20" max="200" value="100"></label><label>Saturation<output>100</output><input id="saturation" type="range" min="0" max="220" value="100"></label><label>Warmth<output>0</output><input id="warmth" type="range" min="-55" max="55" value="0"></label><label>Fade<output>0</output><input id="fade" type="range" min="0" max="65" value="0"></label><label>Film grain<output>0</output><input id="grain" type="range" min="0" max="90" value="0"></label><label>Vignette<output>0</output><input id="vignette" type="range" min="0" max="100" value="0"></label></div><div class="stack pad"><h3>Crop &amp; orientation</h3><div class="pair"><label>Photo ratio<select id="ratio"><option>Original</option><option>1:1</option><option>4:5</option><option>3:2</option><option>2:3</option><option>4:3</option><option>5:4</option><option>16:9</option><option>9:16</option><option>2:1</option></select></label><label>Rotate clockwise<select id="turn"><option>0</option><option>90</option><option>180</option><option>270</option></select></label></div><label>Zoom into photo<output>100</output><input id="crop" type="range" min="100" max="350" value="100"></label><label>Horizontal focus<output>0</output><input id="panX" type="range" min="-100" max="100" value="0"></label><label>Vertical focus<output>0</output><input id="panY" type="range" min="-100" max="100" value="0"></label><div class="pair"><label><input type="checkbox" id="flip" >Mirror</label><label><input type="checkbox" id="vertical" >Flip vertically</label></div><button id="uncrop">Reset crop</button></div></section>
+<section data-pane="Brand" hidden><div class="stack pad"><h3>Logo &amp; watermark</h3><p>Place a transparent logo in the caption strip. Watermarks appear over the photo.</p><input id="logo" type="file" accept="image/png,image/jpeg,image/webp"><button id="noLogo">Remove logo</button><label>Watermark text<input type="text" id="mark" maxlength="100" value=""></label><div class="pair"><label>Placement<select id="markPos"><option>Right</option><option>Left</option><option>Center</option></select></label><label>Text color<input type="color" id="markColor" value="#ffffff"></label></div><label>Opacity<output>75</output><input id="opacity" type="range" min="5" max="100" value="75"></label><label>Watermark size<output>3</output><input id="markSize" type="range" min="1" max="12" value="3"></label><small>Save style downloads the layout and adjustments as JSON. Photo values, logos and watermark text stay out of the style file.</small></div></section>
+<section data-pane="Export" hidden><div class="stack pad"><h3>Export settings</h3><label>File type<select id="format"><option>JPG</option><option>PNG</option><option>WebP</option><option>PDF</option><option>TXT</option><option>CSV</option><option>JSON</option></select></label><label>Photos<select id="scope"><option>Current photo</option><option>All photos</option></select></label><label>Longest edge, including frame<select id="limit"><option>Full size</option><option>4096</option><option>3000</option><option>2048</option><option>1600</option><option>1350</option><option>1080</option><option>800</option></select></label><label>JPG / WebP quality<output>94</output><input id="quality" type="range" min="25" max="100" value="94"></label><label>PDF layout<select id="sheet"><option>Photo size</option><option>A4 portrait</option><option>A4 landscape</option><option>Letter</option><option>Contact sheet</option></select></label><label>Output name<input type="text" id="prefix" maxlength="100" value="PhotoZone"></label><p id="hint"></p><button id="download" class="primary">Download</button><small>Text exports contain the selected photo details. Images are re-encoded. Visible captions remain readable by anyone with the file.</small></div></section>
+</div>
+</div></div>
+<article><h2>Continue editing</h2><p>Download your frame, then open it in another tool. Original files are never passed along automatically.</p><div class="tabs"><a href="../watermark/">Watermark Studio</a><a href="../bg-blur/">Background Blur</a><a href="../bg-remover/">Background Remover</a><a href="../color-palette-extractor/">Color Palette Extractor</a><a href="../image-compressor/">Image Compressor</a><a href="../csv-to-pdf/">CSV to PDF</a></div></article>
+<article id="open-source"><h2>About the open-source photo border generator</h2><p>PhotoZone Graphy publishes the <a href="https://github.com/photozonegraphy-org/open-source/tree/main/exif-photo-border">editor, rendering code and tests</a> under the MIT license. The <a href="https://opensource.photozonegraphy.com/exif-photo-border/">standalone editor</a> and the <a href="https://photozonegraphy.com/tools/exif-photo-border">website edition</a> use the same rendering code. ExifReader reads available metadata. Canvas draws the image and captions, pdf-lib assembles printable PDFs and JSZip packages batches. Fonts and libraries are served from the project.</p><p>For offline work, download the repository and run <code>node exif-photo-border/bin/serve.mjs</code>. Review the <a href="./README.md">guide</a> and <a href="./THIRD_PARTY_NOTICES.md">licenses</a>. The Earthrise example uses an Apollo 8 photograph by NASA / Bill Anders with illustrative captions.</p></article>
+<article><h2>Common questions</h2><details><summary>What if my photo has no EXIF?</summary><p>Choose EXIF and show empty fields to enter your own settings or caption. JPEG, PNG, WebP, GIF, BMP and AVIF decoding depends on your browser. Only one frame is used. Convert RAW or unsupported images first.</p></details><details><summary>Will my location be visible?</summary><p>GPS, location, author and date start hidden. Check the selected fields before sharing a batch. Text exports include only the selected fields plus a photo number. Visible text becomes part of each rendered image.</p></details><details><summary>What does Save style include?</summary><p>The JSON style stores the layout, colors, font, image adjustments and crop controls. It excludes metadata, field visibility, photos, logo and watermark text. Open the file in either edition to reuse the design.</p></details><details><summary>What can I export?</summary><p>Download JPG, PNG or browser-supported WebP files, a PDF album or a six-photo contact sheet. TXT, CSV and JSON contain selected details. Multiple image files download in one ZIP.</p></details><details><summary>Are my files uploaded?</summary><p>Editing runs in this browser. The standalone editor uses local assets with no analytics or file upload endpoint.</p></details></article>
+</div></main></body></html>

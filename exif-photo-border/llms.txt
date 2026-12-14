@@ -1,0 +1,5 @@
+# PhotoZone Graphy EXIF Photo Border Generator
+
+[Standalone editor](https://opensource.photozonegraphy.com/exif-photo-border/) · [Website](https://photozonegraphy.com/tools/exif-photo-border) · [Source and offline guide](https://github.com/photozonegraphy-org/open-source/tree/main/exif-photo-border)
+
+Browser photo frames with selectable EXIF captions, camera and lens details, manual overrides, image adjustments, logo and watermark controls, JSON styles, ZIP image batches, PDF albums and contact sheets. Export selected details as TXT, CSV or JSON. GPS, location, capture date and author are off initially. Website Cloud saving is optional.

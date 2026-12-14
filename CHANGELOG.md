@@ -7,6 +7,7 @@ Added the local image editor, combined PDF and batch ZIP export, optional six-ho
 Notable changes to the PhotoZone Graphy open-source collection are documented here. Release tags use semantic versioning where applicable.
 
 ## [Unreleased]
+- Added EXIF Photo Border Generator with selectable camera data, photo effects, batch framing, local styles and PDF contact sheets.
 - Added local CSV report templates, portable JSON backups and opt-in 12-hour editable file recovery.
 - Added CSV to PDF Converter with local CSV parsing, corporate report templates, typography, page previews and signatures.
 - Fixed Universal Image Converter upload previews, added live output comparison, zoom, panning, file selection and PDF page preview.
