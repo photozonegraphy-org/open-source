@@ -2,9 +2,9 @@
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
 
-Create certificates, awards and circular badges in the browser. Start with 10,532 editable layouts, 14 color themes, 10,564 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+Create certificates, awards and circular badges in the browser. Start with 60,532 editable layouts, 14 color themes, 30,564 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
 
-The collection includes 32 starting layouts, 500 earlier variants and two more collections of 5,000 variants each, combining 25 families with 20 subjects and 10 award editions per collection. The artwork library includes 64 core symbols and 10,500 procedural vectors. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
+The collection includes 32 starting layouts, 500 earlier variants and two more collections of 5,000 variants each, combining 25 families with 20 subjects and 10 award editions per collection, plus 50,000 variations of 25 families across 100 subjects and 20 awards. The artwork library includes 64 core symbols and 30,500 procedural vectors. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
 
 Use Ctrl/Cmd+K inside the editor for commands. Try “Add a round shape in the top right corner” or “Change the name to Alymo Laiba”. Separate edits with semicolons for a single undo step. Direct commands use English patterns. The optional embedding models rank candidate edits and symbols for review. They do not execute generated code.
 
@@ -12,7 +12,7 @@ Use Ctrl/Cmd+K inside the editor for commands. Try “Add a round shape in the t
 
 - Choose a template or use Page → Blank page. Templates replace the current layout and keep the roster. Undo restores the previous design. Convert to badge uses a square medal layout and the active theme.
 - Click a layer to edit its color, size, typography or crop. Drag to move and use the lower right handle to resize. Shift preserves proportions. Alt temporarily disables snapping. Use Layers for locked, small and overlapping objects. Arrow keys nudge, Shift increases the step. Ctrl/Cmd+D duplicates and Ctrl/Cmd+Z undoes changes when the canvas has focus.
-- In Uploads, use PNG, JPEG or WebP files up to 25 MB and 32 MP. Working copies have at most 3200 pixels along the long edge. Uploaded images are stored as PNG. Object and portrait masks are optional local models. Check edges on a contrasting background before printing.
+- In Uploads, use SVG, PNG, JPEG, WebP, AVIF, GIF or BMP files up to 25 MB and 32 MP. Working copies have at most 3200 pixels along the long edge. Uploaded images are stored as PNG. Object and portrait masks are optional local models. Check edges on a contrasting background before printing.
 - Scroll over the page to zoom at the pointer. Drag with Space or the middle mouse button to pan. Choose Fit to recenter. Shift-click layers to select several, then drag, align or distribute them. Hold Shift while rotating for 15° steps. Drag a corner to resize. Hold Alt to resize from the center.
 - The Assistant stores your current command, model choice and up to 20 submitted briefs in this browser for 24 hours. Use Clear commands on a shared device or download your history as JSON. Commands are separate from project files.
 - In Assistant, describe an award in English and enclose the exact title in double quotes. For example, try: portrait, green, titled "Music Honors", issued by "North School", with QR. Your choice of MiniLM (90.4 MB), BGE Base Q8 (110.1 MB), Small FP32 (133.1 MB) or Large Q8 (337 MB) encodes the prompt and ranks layout, palette and award descriptions. The editor combines those decisions into editable layers. This is a constrained template designer. It does not generate new logos, artwork or arbitrary free-form pages.
@@ -39,7 +39,7 @@ Download the register and import it into a verification system you administer. T
 - SVG uses outlines plus embedded raster artwork. Unsupported characters can fall back to browser-rendered bitmap text. Inspect complex scripts and missing glyphs. PNG and JPEG include physical resolution metadata at 150, 300, 450 or 600 dpi. Raster exports are limited to 42 MP per page. Higher DPI cannot recover missing logo detail.
 - All recipients produces one multipage PDF or a ZIP of individual SVG, JPEG or PNG files with the CSV register. Keep ZIP content below 250 MB. Split large sets if browser memory is limited. Save project downloads editable JSON containing personal data, verification settings and original uploaded artwork.
 - The latest applied state is stored in IndexedDB with a rolling 24-hour expiry after each edit. The editor checks on startup and periodically while open. Closed browsers cannot run scheduled deletion. An expired draft is rejected and purged on the next check. Use Clear draft on a shared device. The draft is local, unencrypted and shared by tabs on the same origin. Browser settings, storage pressure or a second tab may overwrite or discard it.
-- Qwen and BGE weights download on request from Hugging Face and can remain in browser cache until removed. The standalone tool reads other models, fonts and dependencies from this repository. No third-party inference service is needed. Website services load in the website edition. Only Save to Cloud explicitly sends an export to your account. ZIPs, registers, projects and documents can include sensitive information.
+- Whisper, Qwen and BGE weights download on request from Hugging Face and can remain in browser cache until removed. The standalone tool reads other models, fonts and dependencies from this repository. No third-party inference service is needed. Website services load in the website edition. Only Save to Cloud explicitly sends an export to your account. ZIPs, registers, projects and documents can include sensitive information.
 
 ## Local development
 
@@ -50,8 +50,8 @@ Run `node certificate-maker/tests/data.cjs` for font, project, URL and batch che
 See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 
-- 10,532 editable certificate templates with typo-tolerant topic, format and color search
-- 10,564 vector elements and 1,470 locally hosted font families
+- 60,532 editable certificate templates with typo-tolerant topic, format and color search
+- 30,564 vector elements and 1,470 locally hosted font families
 - A4, Letter, square, Instagram and custom dimensions
 - Optional on-device neural recommendations and command editing
 - Drag-and-drop layers, multi-select, photo masks, background removal and vector effects
@@ -62,7 +62,7 @@ See [third-party notices](THIRD_PARTY_NOTICES.md).
 How do I find a specific certificate design?
 Search Templates for “red photography certificate of appreciation”, “navy diploma” or “Instagram square”. Results use award wording, subject, colors and format. The search tolerates common misspellings. Browse up to 60 templates per page. Choose one to see four similar layouts, or star designs for your next session. Choosing a template replaces the current design and keeps your recipient list.
 Can I add my own logo to a QR code?
-Select the QR layer, choose Upload QR logo and use a PNG, JPEG or WebP image. Adjust the logo from 8% to 18% of the code width. Logo mode uses high error correction and a white backing. A small printed code, long address or large logo can still fail to scan. Test each exported link on a phone at the intended print size.
+Select the QR layer, choose Upload QR logo and use a SVG, PNG, JPEG, WebP, AVIF, GIF or BMP image. Adjust the logo from 8% to 18% of the code width. Logo mode uses high error correction and a white backing. A small printed code, long address or large logo can still fail to scan. Test each exported link on a phone at the intended print size.
 How do AI suggestions work?
 Suggest element with AI ranks artwork using a local neural model. Pick an element to add it to the page and see similar symbols. Previous suggestion sets remain in the Assistant for up to 24 hours in this browser, subject to available storage. Clear commands removes them. Plan custom edits uses a separate browser language model on supported devices. Review suggested commands before applying. Model support varies by browser and hardware.
 How do I arrange layers and prepare a print file?
@@ -77,3 +77,33 @@ Open Templates and use AI search & filters. Choose a color theme, format and occ
 
 Which keyboard and accessibility controls are available?
 Open View for higher contrast, larger controls, reduced motion and a plain canvas. Both galleries support larger previews. Focus a layer and press the arrow keys to nudge it. Use [ or ] to change its stacking order and hold Shift to send it to the back or bring it to the front. Press Ctrl or Command with K in the editor to focus the command bar.
+
+
+## Studio controls
+
+- Multiple designs in a project and CSV batch automation
+- Optional password-protected PDF export
+- PDF and SVG design import with editable text recovery
+- Object context menus, persistent groups, locking, cropping and keyboard shortcuts
+- 4,470 font faces in 1,470 families with weight and italic choices
+- Optional on-device English voice commands with Whisper Tiny or Base
+- Floating PhotoZone AI with configurable tips and 5,760 command recipes
+
+Can I edit an existing PDF or SVG certificate?
+Choose Import design for an original or licensed PDF or SVG. The editor can recover selectable horizontal PDF text and simple SVG text, rectangles and circles. It substitutes fonts and keeps complex artwork on a locked background. Review spacing, colors and layer order. Outlined letters and scans can remain part of the artwork. Under Pages, choose Keep design as one background if matching the source matters more than editing individual text. AI · match recipient text can suggest which text to turn into a merge field.
+
+
+How do I crop, group and lock items?
+Right-click the canvas or press Shift+F10. Choose Crop image to drag a photo within its frame, or use Crop element to trim vector edges. Shift-click layers, then choose Group. Use Ctrl or Command with G to group, and add Shift to ungroup. Lock protects the object from accidental edits. Right-click a locked item to unlock it. The interaction selector switches between Edit, Select, Pan and View only. View only is a local editing preference, not access control.
+
+
+Can I design several pages and password-protect a PDF?
+Pages holds up to 24 designs per project. Share a recipient list across pages or use different lists. In Export, select PDF or CMYK PDF, choose whether to include every page and set an optional PDF open password last. This produces an encrypted PDF. The password is not saved with the draft. Keep it safe. Other file formats and project files stay unencrypted. The maximum is 500 output pages per PDF.
+
+
+Can I use English voice commands without uploading audio?
+Choose a Whisper model in View, then select Speak and allow microphone access. Stop after a short phrase such as “Add a red circle in the top right corner”. The microphone stops after 20 seconds. Recognition runs in this browser. The first use downloads model files and a shared runtime. Review the transcript, correct any mistakes and apply it. Navigation phrases such as “zoom in” work directly. Use Plan with Qwen for more complex requests. Unsupported commands may need manual editing. Hide PhotoZone AI or turn off AI tools in View.
+
+
+How can I personalize certificates in bulk?
+Upload a CSV with recipient details, add merge fields and generate a unique QR link for each person. Search 5,760 command recipes in Assistant, customize them and check a command across all project pages before applying. Text controls include a searchable font list with 4,470 faces from 1,470 families, bold, italic, underline, strikethrough, highlighting, tracking and a point-based height limit. Text automatically shrinks to fit its box.

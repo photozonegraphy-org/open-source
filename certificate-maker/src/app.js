@@ -169,7 +169,7 @@
         if (!expires) return;
         const n = ++version;
         try {
-            await A.store('save', doc);
+            await A.store('save', book());
             if (n === version) status('Saved in this browser · 24 hours');
         } catch {
             status('Local storage unavailable · save a project', true);
@@ -258,8 +258,10 @@
     for (const g of guides) g.hidden = true;
     page.append(extrasBox, ...guides);
     const handButton = btn('Pan', () => {
-        hand = !hand;
-        cursor();
+        if (interaction === 'View only') {
+            hand = !hand;
+            cursor();
+        } else setMode(hand ? 'Edit' : 'Pan');
     });
     handButton.id = 'pan';
     handButton.title = 'Pan with the mouse or hold Space';
@@ -273,7 +275,11 @@
         if (!doc) return;
         const w = viewport.clientWidth,
             h = viewport.clientHeight,
-            k = Math.max(0.01, Math.min((w - 54) / 1200, (h - 54) / H())) * zoom;
+            k =
+                Math.max(
+                    0.01,
+                    Math.min((w - 54) / 1200, (h - (prefs.active && prefs.visible ? 88 : 54)) / H()),
+                ) * zoom;
         const width = k * 1200,
             height = k * H();
         panX = clamp(panX, -(width + w) / 2 + 45, (width + w) / 2 - 45);
@@ -308,7 +314,7 @@
     viewport.addEventListener(
         'wheel',
         (e) => {
-            if (!e.deltaY || job || !doc) return;
+            if (helper.contains(e.target) || !e.deltaY || job || !doc) return;
             e.preventDefault();
             if (e.shiftKey) {
                 panX -= e.deltaY;
@@ -428,10 +434,15 @@
     function choose(i) {
         extras.clear();
         selected = i;
+        cropping = false;
+        if (el()?.group && !el().locked)
+            for (const t of doc.items)
+                if (t !== el() && t.group === el().group && !t.locked && !t.hidden) extras.add(t);
         editing = null;
         outline();
         properties();
         if (tab === 'Layers') options();
+        showAdvice();
     }
     function add(e) {
         extras.clear();
@@ -576,6 +587,205 @@
         );
         return box;
     }
+    let sheets = [null],
+        sheetIndex = 0;
+    function pages() {
+        return sheets.map((v, i) => (i === sheetIndex ? doc : v));
+    }
+    function book() {
+        return { ...doc, sheets, sheetIndex };
+    }
+    function validateBook(value) {
+        A.validate(value, fonts);
+        if (value.sheets !== undefined) {
+            if (
+                !Array.isArray(value.sheets) ||
+                !value.sheets.length ||
+                value.sheets.length > 24 ||
+                !Number.isInteger(value.sheetIndex) ||
+                value.sheets[value.sheetIndex] !== null
+            )
+                throw Error('Invalid page list');
+            value.sheets.forEach((v, i) => {
+                if (i !== value.sheetIndex) A.validate(v, fonts);
+            });
+        }
+    }
+    function visit(list, i) {
+        const v = list[i];
+        sheets = list;
+        sheetIndex = i;
+        sheets[i] = null;
+        replace(v, true);
+        open('Pages');
+        saveLater();
+    }
+    function sheetNew(copy) {
+        if (sheets.length >= 24) throw Error('Save this project before starting another. Maximum 24 pages.');
+        const v = snapshot();
+        v.pageName = '';
+        if (!copy) {
+            v.items = [];
+            v.assets = {};
+        }
+        visit([...pages(), v], sheets.length);
+    }
+    function pageList(append) {
+        append(
+            pair(
+                btn('New page', () => sheetNew(false)),
+                btn('Duplicate page', () => sheetNew(true)),
+            ),
+            field(
+                'Page name',
+                doc.pageName || '',
+                (v) => {
+                    doc.pageName = v;
+                    saveLater();
+                },
+                { maxLength: 80 },
+            ),
+            btn('Start from a template', () => open('Templates')),
+            field('Keep design as one background', false, () => {}, { type: 'checkbox', id: 'flatImport' }),
+            p(
+                'Import your own licensed work. Editable import estimates text placement and uses substitute fonts.',
+            ),
+            btn('Import PDF or SVG', () => designFile.click()),
+            btn('AI · match recipient text', inferFields),
+            p(
+                'Uses the Assistant model to suggest recipient names. Review before converting to merge fields.',
+            ),
+            title('Project pages'),
+        );
+        pages().forEach((v, i) => {
+            const b = btn(i + 1 + ' · ' + (v.pageName || D.layouts[v.index][0]), () => {
+                if (i !== sheetIndex) visit(pages(), i);
+            });
+            b.setAttribute('aria-pressed', i === sheetIndex);
+            append(b);
+        });
+        function reorder(by) {
+            let list = pages(),
+                i = clamp(sheetIndex + by, 0, list.length - 1);
+            list.splice(i, 0, ...list.splice(sheetIndex, 1));
+            visit(list, i);
+        }
+        if (sheets.length > 1)
+            append(
+                pair(
+                    btn('Move earlier', () => reorder(-1)),
+                    btn('Move later', () => reorder(1)),
+                ),
+                btn('Use this recipient list on every page', () => {
+                    if (confirm('Replace the recipient lists on other pages with this one?')) {
+                        for (const v of sheets)
+                            if (v) {
+                                v.rows = structuredClone(doc.rows);
+                                v.indexRow = 0;
+                                v.link = doc.link;
+                            }
+                        saveLater();
+                    }
+                }),
+                btn('Delete page', () => {
+                    if (!confirm('Delete this page? This cannot be undone.')) return;
+                    const list = pages();
+                    list.splice(sheetIndex, 1);
+                    visit(list, Math.min(list.length - 1, sheetIndex));
+                }),
+            );
+        append(
+            p('Each page has its own design and recipient list. Switching pages starts a new undo history.'),
+            btn('Export', () => open('Export')),
+        );
+    }
+    function fontPanel(e, set, append) {
+        const list = choice('Typeface', e.font, (v) => set('font', v), [], 'family');
+        const select = list.querySelector('select');
+        let q = '',
+            category = 'All';
+        function filter() {
+            const words = tokens(q);
+            const options = fonts.filter(
+                (f) =>
+                    (category === 'All' || category === f[2]) &&
+                    words.every((w) => f[1].toLowerCase().includes(w)),
+            );
+            const current = fonts.find((f) => f[0] === e.font);
+            const visible = q || category !== 'All' ? options : fonts.filter((f) => f.length === 4);
+            select.replaceChildren(
+                ...[...new Set([current, ...visible])].map(([id, n]) => new Option(n, id)),
+            );
+            select.value = e.font;
+            matches.textContent = options.length + ' matches · choose below';
+        }
+        const matches = p('');
+        matches.setAttribute('role', 'status');
+        append(
+            field(
+                'Search 4,470 faces',
+                '',
+                (v) => {
+                    q = v;
+                    filter();
+                },
+                { id: 'fontSearch' },
+            ),
+            choice(
+                'Category',
+                category,
+                (v) => {
+                    category = v;
+                    filter();
+                },
+                ['All', ...new Set(fonts.map((f) => f[2]))],
+            ),
+            matches,
+            list,
+        );
+        filter();
+        const style = node('div', '', 'letterTools');
+        for (const [key, label] of [
+            ['bold', 'Bold'],
+            ['italic', 'Italic'],
+            ['underline', 'Underline'],
+            ['strike', 'Strike'],
+        ]) {
+            const b = btn(label, () => props(e, key, !e[key], true));
+            b.setAttribute('aria-pressed', !!e[key]);
+            style.append(b);
+        }
+        append(
+            num(
+                'Text height limit (pt)',
+                (e.h * ratio() * 72) / 25.4,
+                (v) => props(e, 'h', (v * 25.4) / 72 / ratio(), true),
+                1,
+                Math.min(800, (doc.mh * 72) / 25.4),
+            ),
+            style,
+            field('Highlight', !!e.highlight, (v) => props(e, 'highlight', v ? '#ffed86' : undefined, true), {
+                type: 'checkbox',
+            }),
+        );
+        if (e.highlight)
+            append(field('Highlight color', e.highlight, (v) => set('highlight', v), { type: 'color' }));
+        append(
+            pair(
+                btn('Uppercase', () =>
+                    props(
+                        e,
+                        'txt',
+                        e.txt.replace(/\{\{[^}]+\}\}|[^{}]+/g, (t) =>
+                            t.startsWith('{{') ? t : t.toUpperCase(),
+                        ),
+                        true,
+                    ),
+                ),
+                btn('Lowercase', () => props(e, 'txt', e.txt.toLowerCase(), true)),
+            ),
+        );
+    }
     function properties() {
         right.replaceChildren();
         const e = el(),
@@ -584,6 +794,11 @@
             append(
                 node('h2', members().length + ' layers'),
                 p('Drag any selected layer to move the set. Shift-click to change the selection.'),
+                pair(
+                    btn('Group', () => setGroup(true)),
+                    btn('Ungroup', () => setGroup(false)),
+                ),
+                btn('Lock selection', selectionLock),
                 title('Align'),
                 pair(
                     ...['Left', 'Right', 'Top', 'Bottom', 'Center X', 'Center Y'].map((label, i) =>
@@ -629,40 +844,33 @@
             node('h2', e.kind || { image: 'Image', text: 'Text', qr: 'QR code' }[e.type]),
             line(
                 btn('Deselect', () => choose(-1)),
-                btn(e.locked ? 'Unlock' : 'Lock', () => props(e, 'locked', !e.locked, true)),
+                btn(e.locked ? 'Unlock' : 'Lock', selectionLock),
             ),
         );
         if (e.locked) return;
         if (e.type === 'text') {
             append(field('Text or merge fields', e.txt, (v) => set('txt', v), { area: true, id: 'copy' }));
-            const list = choice(
-                'Font family',
-                e.font,
-                (v) => set('font', v),
-                fonts.map(([id, n]) => [id, n]),
-                'family',
-            );
+            fontPanel(e, set, append);
             append(
-                field(
-                    'Search ' + fonts.length + ' fonts',
-                    '',
-                    (v) => {
-                        const i = list.querySelector('select');
-                        i.replaceChildren(
-                            ...fonts
-                                .filter((f) => f[1].toLowerCase().includes(v.toLowerCase()))
-                                .map(([id, n]) => new Option(n, id)),
-                        );
-                        i.value = e.font;
-                    },
-                    { id: 'fontSearch' },
-                ),
-                list,
                 choice('Alignment', e.align, (v) => set('align', v), ['Left', 'Center', 'Right']),
                 range('Tracking', e.spacing, (v) => set('spacing', v), -3, 16, 0.1),
                 field('Embolden', e.bold || false, (v) => set('bold', v), { type: 'checkbox' }),
                 p('Text fits the box automatically. Resize the box to set the maximum letter height.'),
             );
+        }
+        if (e.type === 'shape') {
+            const trim = node('details', '', 'cropTools');
+            trim.append(node('summary', 'Crop element'));
+            for (const k of ['Left', 'Right', 'Top', 'Bottom']) {
+                const key = 'trim' + k[0];
+                trim.append(range(k + ' (%)', e[key] || 0, (v) => set(key, v), 0, 49));
+            }
+            trim.append(
+                btn('Reset crop', () =>
+                    edit(() => Object.assign(e, { trimL: 0, trimR: 0, trimT: 0, trimB: 0 }), null, true),
+                ),
+            );
+            append(trim);
         }
         if (e.type === 'text' || e.type === 'shape') {
             const box = node('details', '', 'fx');
@@ -703,6 +911,12 @@
         }
         if (e.type === 'image') {
             append(
+                btn(cropping ? 'Finish crop' : 'Crop image', () => {
+                    if (cropping) {
+                        cropping = false;
+                        properties();
+                    } else startCrop(e);
+                }),
                 title('Crop and mask'),
                 choice('Mask', e.mask, (v) => set('mask', v), [
                     'Rectangle',
@@ -763,7 +977,7 @@
                 btn(e.logo ? 'Replace QR logo' : 'Upload QR logo', () => {
                     const file = node('input');
                     file.type = 'file';
-                    file.accept = 'image/png,image/jpeg,image/webp';
+                    file.accept = allowedImages;
                     file.onchange = () => {
                         if (file.files[0]) upload(file.files[0], e);
                     };
@@ -1330,7 +1544,8 @@
         for (const b of all('[data-tool]')) b.setAttribute('aria-pressed', b.dataset.tool === tab);
         left.replaceChildren(node('h2', tab));
         const append = (...v) => left.append(...v);
-        if (tab === 'Templates' || tab === 'Elements') {
+        if (tab === 'Pages') pageList(append);
+        else if (tab === 'Templates' || tab === 'Elements') {
             gallery(append);
         } else if (tab === 'Page') {
             append(
@@ -1599,7 +1814,7 @@
         msg();
         info(label);
         $('busy').hidden = false;
-        for (const n of all('.top,.work')) n.inert = true;
+        for (const n of all('.top,.work,.modeTools')) n.inert = true;
         try {
             await fn(j);
         } catch (e) {
@@ -1609,7 +1824,7 @@
             if (job === j) {
                 job = null;
                 $('busy').hidden = true;
-                for (const n of all('.top,.work')) n.inert = false;
+                for (const n of all('.top,.work,.modeTools')) n.inert = false;
             }
         }
     }
@@ -1624,6 +1839,7 @@
         }
     };
     function run(j, fn, data) {
+        if (!prefs.active) throw Error('Enable AI tools in View first.');
         const u = URL.createObjectURL(new Blob(['(' + fn.toString() + ')()'], { type: 'text/javascript' }));
         const wr = (j.worker = new Worker(u));
         URL.revokeObjectURL(u);
@@ -1729,7 +1945,7 @@
 
     const commandWords = dictionary([
         ...tokens(
-            'letterpress trail stencil offset love like want desire use called golden navy primary coral cyan rectangle display logo word create new first last below above pin place right align grid transparent picture artwork double dark light text royal across horizontally vertically row column across down evenly spaced stars hearts circles boxes rectangles squares triangles diamonds copies margin move nudge horizontal vertical inches duotone relief misprint halo medium tiny add draw insert place put make set change edit update replace rename create move rotate turn shrink duplicate copy delete remove send bring size width height degrees angle opacity apply background page paper color colour name recipient student date course program text heading title issue organization issuer selected layer shape element top left right bottom center upper lower corner middle round circle square box QR font larger smaller bigger small large tiny front back with from where this that here now please can you could would need like want give the into side by and then outline shadow echo extrude engraved inline keyline horizontal vertical logo object image positioned position fade scale percent of for back behind above below use border larger transparent current new resize',
+            'italic underline strike strikethrough highlight bold unbold letterpress trail stencil offset love like want desire use called golden navy primary coral cyan rectangle display logo word create new first last below above pin place right align grid transparent picture artwork double dark light text royal across horizontally vertically row column across down evenly spaced stars hearts circles boxes rectangles squares triangles diamonds copies margin move nudge horizontal vertical inches duotone relief misprint halo medium tiny add draw insert place put make set change edit update replace rename create move rotate turn shrink duplicate copy delete remove send bring size width height degrees angle opacity apply background page paper color colour name recipient student date course program text heading title issue organization issuer selected layer shape element top left right bottom center upper lower corner middle round circle square box QR font larger smaller bigger small large tiny front back with from where this that here now please can you could would need like want give the into side by and then outline shadow echo extrude engraved inline keyline horizontal vertical logo object image positioned position fade scale percent of for back behind above below use border larger transparent current new resize',
         ),
         ...Object.keys(inks),
         ...D.elements.flatMap(tokens),
@@ -1908,6 +2124,7 @@
         msg('Check the commands and select Apply edits. Your design is unchanged.');
     }
     function writePlan(prompt) {
+        if (!prefs.active) throw Error('Enable AI tools in View first.');
         if (!prompt.trim()) throw Error('Describe your changes first.');
         saveCommand(prompt);
         return task('Starting Qwen on this device…', async (j) => {
@@ -1916,6 +2133,7 @@
         });
     }
     async function compose(prompt) {
+        if (!prefs.active) throw Error('Enable AI tools in View first.');
         if (!prompt.trim()) throw Error('Describe the edits first.');
         if (!globalThis.LanguageModel || (await LanguageModel.availability()) === 'unavailable')
             throw Error(
@@ -2012,6 +2230,30 @@
         }
         const axisX = has('left') ? 0 : has('right') ? 1 : has('center') || has('middle') ? 0.5 : null;
         const axisY = has('top') ? 0 : has('bottom') ? 1 : has('center') || has('middle') ? 0.5 : null;
+        if (
+            /^(?:bold|italic|underline|strike|strikethrough|highlight|unbold|remove underline|remove italic|remove highlight)\b/i.test(
+                lower,
+            )
+        ) {
+            const t = has('name') ? layers.find((e) => e.txt === '{{name}}') : target();
+            if (!t || t.locked || t.type !== 'text') throw Error('Select an unlocked text layer.');
+            const key = has('highlight')
+                ? 'highlight'
+                : has('underline')
+                  ? 'underline'
+                  : has('italic')
+                    ? 'italic'
+                    : has('strike') || has('strikethrough')
+                      ? 'strike'
+                      : 'bold';
+            t[key] =
+                key === 'highlight'
+                    ? has('remove')
+                        ? undefined
+                        : color || '#fff18a'
+                    : !has('remove') && !has('unbold');
+            return 'Changed ' + key;
+        }
         const insert = /^(?:add|insert|draw|put|place|create|make me)\b/i.test(lower);
         let e;
         if (insert) {
@@ -2185,6 +2427,7 @@
             parts = prompt.match(/(?:["“][^"”]*["”]|[^;"“\n])+/g) || [];
         if (!parts.length || !prompt.trim() || prompt.length > 600) throw Error('Type a command first.');
         if ((prompt.match(/["“”]/g) || []).length % 2) throw Error('Close the quotation marks.');
+        if (interaction === 'View only') throw Error('Switch to Edit to make changes.');
         if (members().length > 1) throw Error('Deselect the group before editing with commands.');
         const logs = [],
             commands = [];
@@ -2208,7 +2451,7 @@
                     values.push(work.rows[work.indexRow][key]);
             for (const e of work.items)
                 if (e.type === 'text' && !doc.items.some((t) => t.txt === e.txt)) values.push(e.txt);
-            return { values, deleted: work.items.length < doc.items.length, commands, logs };
+            return { work, values, deleted: work.items.length < doc.items.length, commands, logs };
         }
         saveCommand(prompt);
         edit(
@@ -2449,21 +2692,31 @@
                 'orbit science planet',
                 'frame border',
             ];
-            const {
-                ranks: [ids],
-                graph,
-            } = await run(j, certificateAssistant, {
+            // Rank a compact set including named matches and examples from every ornament style.
+            const keywords = query(prompt);
+            const pool = artPool
+                .slice(0, representativeCount)
+                .map((k, i) => [
+                    i,
+                    i < 84
+                        ? 1000
+                        : tokens(k).filter((v) => keywords.includes(v)).length * 100 +
+                          (i % 20 === 0 ? 20 : 0),
+                ])
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 180)
+                .map(([i]) => i);
+            const response = await run(j, certificateAssistant, {
                 root,
                 engine: memory.engine,
                 prompt,
                 neighbors: true,
-                groups: [
-                    artPool
-                        .slice(0, representativeCount)
-                        .map((k, i) => descriptions[i] || k.replace(/\d+$/, '')),
-                ],
+                groups: [pool.map((i) => descriptions[i] || artPool[i].replace(/\d+$/, ''))],
             });
             if (j.cancelled) return;
+            const ids = response.ranks[0].map((i) => pool[i]),
+                graph = {};
+            response.graph.forEach((r, i) => (graph[pool[i]] = r.map((k) => pool[k])));
             pruneChoices();
             const picks = memory.art.filter((r) => r.pick != null).slice(0, 6);
             const scores = ids.map((id, n) => ({
@@ -2598,7 +2851,193 @@
 
     $('project').before($('clear'));
     $('undo').before($('project'));
+    function commandLibrary() {
+        const panel = node('details', '', 'catalogActions'),
+            out = node('div');
+        panel.append(node('summary', 'Command library · 5,760 recipes'));
+        const positions = [
+            'top left',
+            'top center',
+            'top right',
+            'middle left',
+            'center',
+            'middle right',
+            'bottom left',
+            'bottom center',
+            'bottom right',
+        ];
+        const colors = ['red', 'blue', 'navy', 'gold', 'green', 'purple', 'orange', 'black', 'pink', 'teal'];
+        let pageNum = 0,
+            q = '';
+        function list() {
+            const query = tokens(q).map((w) => commandWords(w));
+            const matches = [];
+            for (const shape of D.elements.slice(0, 64))
+                for (const color of colors)
+                    for (const location of positions) {
+                        const cmd = 'Add ' + color + ' ' + shape + ' ' + location;
+                        if (query.every((w) => cmd.toLowerCase().includes(w))) matches.push(cmd);
+                    }
+            out.replaceChildren(p(matches.length + ' options. Choose one to customize it.'));
+            for (const cmd of matches.slice(pageNum * 6, pageNum * 6 + 6))
+                out.append(
+                    btn(cmd, () => {
+                        memory.prompt = cmd;
+                        saveBrief();
+                        $('brief').value = cmd;
+                        $('brief').focus();
+                        left.scrollTop = 0;
+                        $('planReview').hidden = true;
+                    }),
+                );
+            const prev = btn('Earlier', () => {
+                    pageNum--;
+                    list();
+                }),
+                next = btn('More', () => {
+                    pageNum++;
+                    list();
+                });
+            prev.disabled = !pageNum;
+            next.disabled = (pageNum + 1) * 6 >= matches.length;
+            out.append(pair(prev, next));
+        }
+        panel.append(
+            field(
+                'Search recipes',
+                '',
+                (v) => {
+                    q = v;
+                    pageNum = 0;
+                    list();
+                },
+                { id: 'recipes' },
+            ),
+            out,
+        );
+        panel.ontoggle = () => {
+            if (panel.open) list();
+        };
+        return panel;
+    }
+    function automation() {
+        const tools = node('details', '', 'catalogActions');
+        tools.append(
+            node('summary', 'Automate multiple pages'),
+            p(
+                'Repeat the current command on every page. Each page uses its current recipient. Save a project copy before applying.',
+            ),
+        );
+        tools.append(
+            btn('Check all pages', () => batchCommand(false)),
+            btn('Apply to all pages', () => batchCommand(true)),
+        );
+        return tools;
+    }
+    function batchCommand(commit) {
+        const prompt = memory.prompt,
+            old = doc,
+            prior = selected,
+            others = extras;
+        let result;
+        try {
+            extras = new Set();
+            selected = -1;
+            result = pages().map((sheet, i) => {
+                doc = sheet;
+                try {
+                    return applyCommands(prompt, true).work;
+                } catch (e) {
+                    throw Error('Page ' + (i + 1) + ' · ' + e.message);
+                }
+            });
+        } finally {
+            doc = old;
+            selected = prior;
+            extras = others;
+        }
+        if (!commit) return msg('Valid for ' + result.length + ' pages. Nothing changed.');
+        if (!confirm('Apply this command on ' + result.length + ' pages? This resets undo history.')) return;
+        saveCommand(prompt);
+        visit(result, sheetIndex);
+        msg('Updated ' + result.length + ' pages.');
+    }
+    function inferFields() {
+        const items = doc.items
+            .filter((e) => e.type === 'text' && !e.locked && !e.txt.includes('{{') && e.txt.trim())
+            .slice(0, 75);
+        if (!items.length) throw Error('Import a design with readable text first.');
+        task('Matching editable fields…', async (j) => {
+            const labels = [
+                'recipient full name person awarded certificate',
+                'course program completed subject details',
+                'issue date calendar date awarded',
+                'certificate reference number registration ID',
+                'other heading description organization',
+            ];
+            const { ranks } = await run(j, certificateAssistant, {
+                root,
+                engine: memory.engine,
+                prompt: labels[0],
+                groups: [items.map((e) => e.txt)],
+            });
+            if (j.cancelled) return;
+            const order = ranks[0].map((i) => items[i]);
+            const panel = node('div', '', 'mergeReview');
+            panel.append(
+                title('Review imported fields'),
+                p('Likely recipient names appear first. Choose which fields should change for each person.'),
+            );
+            const plans = new Map();
+            for (const e of order) {
+                const opts = [
+                    ['', 'Keep text'],
+                    ['name', 'Recipient'],
+                    ['date', 'Issue date'],
+                    ['course', 'Course'],
+                    ['code', 'ID'],
+                ];
+                panel.append(
+                    choice(
+                        e.txt.slice(0, 55),
+                        '',
+                        (v) => {
+                            if (v) plans.set(e, v);
+                            else plans.delete(e);
+                        },
+                        opts,
+                    ),
+                );
+            }
+            panel.append(
+                btn('Convert to merge fields', () => {
+                    if (!plans.size) return;
+                    edit(
+                        () => {
+                            for (const [e, k] of plans) e.txt = '{{' + k + '}}';
+                        },
+                        null,
+                        true,
+                    );
+                }),
+            );
+            left.append(panel);
+            panel.scrollIntoView({ block: 'nearest' });
+        });
+    }
     function assistantPanel(append) {
+        if (!prefs.active) {
+            append(
+                p('AI tools are off. Enable them under View.'),
+                btn('Enable AI', () => {
+                    prefs.active = true;
+                    storePrefs();
+                    syncHelper();
+                    options();
+                }),
+            );
+            return;
+        }
         append(
             field(
                 'Command or design brief',
@@ -2620,6 +3059,8 @@
                 box.replaceChildren(title('Proposed changes'), ...d.logs.map((t) => p(t)));
             }),
             p('Edit the current page instantly. Separate commands with a semicolon.'),
+            commandLibrary(),
+            automation(),
             choice(
                 'Try a command',
                 '',
@@ -2936,6 +3377,248 @@
             useDesign(variants[0]);
         });
     }
+
+    const designFile = node('input');
+    designFile.type = 'file';
+    designFile.accept = '.pdf,.svg';
+    const allowedImages = 'image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp,image/svg+xml,.svg';
+    $('upload').accept = allowedImages;
+    function sanitizeSvg(text) {
+        if (/<!DOCTYPE|<!ENTITY|@import/i.test(text))
+            throw Error('Use a self-contained SVG without document declarations or imports.');
+        const xml = new DOMParser().parseFromString(text, 'image/svg+xml'),
+            svg = xml.documentElement;
+        if (
+            svg.localName !== 'svg' ||
+            xml.querySelector(
+                'parsererror,script,foreignObject,iframe,object,embed,animate,animateTransform,set',
+            )
+        )
+            throw Error('Choose a static SVG without scripts or embedded HTML.');
+        for (const n of [svg, ...svg.querySelectorAll('*')])
+            for (const a of [...n.attributes]) {
+                if (
+                    /^on/i.test(a.name) ||
+                    (a.localName === 'href' && !/^(?:#|data:image\/(?:png|jpeg|webp);base64,)/i.test(a.value))
+                )
+                    n.removeAttributeNode(a);
+            }
+        const vb = svg.viewBox.baseVal,
+            w = vb.width || parseFloat(svg.getAttribute('width')) || 800,
+            h = vb.height || parseFloat(svg.getAttribute('height')) || 600;
+        if (!vb.width) svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        const scale = 2500 / Math.max(w, h);
+        svg.setAttribute('width', Math.max(1, Math.round(w * scale)));
+        svg.setAttribute('height', Math.max(1, Math.round(h * scale)));
+        return svg;
+    }
+    async function svgImage(svg) {
+        const url = URL.createObjectURL(
+            new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }),
+        );
+        try {
+            const img = new Image();
+            img.src = url;
+            await img.decode();
+            return await createImageBitmap(img);
+        } finally {
+            URL.revokeObjectURL(url);
+        }
+    }
+    function imported(w, h, label) {
+        if (Math.max(w / h, h / w) > 4 || !(w > 0 && h > 0))
+            throw Error('Choose a design between 1:4 and 4:1.');
+        const z = clamp(1, 25 / Math.min(w, h), 650 / Math.max(w, h));
+        return {
+            ...A.fresh(),
+            rows: structuredClone(doc.rows),
+            link: doc.link,
+            indexRow: doc.indexRow,
+            pageName: label,
+            mw: w * z,
+            mh: h * z,
+            items: [],
+        };
+    }
+    function backing(v, c) {
+        const id = crypto.randomUUID();
+        v.assets[id] = c.toDataURL();
+        v.items.unshift({
+            type: 'image',
+            asset: id,
+            original: id,
+            x: 600,
+            y: (600 * v.mh) / v.mw,
+            w: 1200,
+            h: (1200 * v.mh) / v.mw,
+            mask: 'Rectangle',
+            angle: 0,
+            ink: '#000000',
+            opacity: 100,
+            cover: false,
+            zoom: 100,
+            panX: 0,
+            panY: 0,
+            brightness: 100,
+            gray: 0,
+            contrast: 100,
+            locked: true,
+        });
+    }
+    async function importSvg(f, flatten) {
+        const svg = sanitizeSvg(await f.text()),
+            box = svg.viewBox.baseVal,
+            s = 1200 / box.width;
+        const v = imported((box.width * 25.4) / 96, (box.height * 25.4) / 96, f.name);
+        const point = (n, key) =>
+            ((Number(n.getAttribute(key)) || 0) - (['x', 'cx'].includes(key) ? box.x : box.y)) * s;
+        if (!flatten)
+            for (const n of [...svg.children]) {
+                if (
+                    v.items.length >= 170 ||
+                    n.hasAttribute('transform') ||
+                    n.hasAttribute('filter') ||
+                    n.hasAttribute('clip-path')
+                )
+                    continue;
+                const attr = (k) => parseFloat(n.getAttribute(k)) * s;
+                const ink = n.getAttribute('fill') || '#101820';
+                if (!/^#[a-f0-9]{6}$/i.test(ink)) continue;
+                if (n.localName === 'text' && n.textContent.trim() && n.textContent.length < 3000) {
+                    const h = (attr('font-size') || s * 18) * 0.78;
+                    const w = Math.min(1150, Math.max(h, h * n.textContent.length * 0.85));
+                    const anchor = n.getAttribute('text-anchor');
+                    v.items.push(
+                        D.text(
+                            n.textContent.trim(),
+                            point(n, 'x') + (anchor === 'middle' ? 0 : anchor === 'end' ? -w / 2 : w / 2),
+                            point(n, 'y') - h * 0.5,
+                            w,
+                            h,
+                            'inter',
+                            ink,
+                            0,
+                            anchor === 'middle' ? 'Center' : anchor === 'end' ? 'Right' : 'Left',
+                        ),
+                    );
+                    n.remove();
+                } else if (
+                    ['rect', 'circle', 'ellipse'].includes(n.localName) &&
+                    !n.hasAttribute('stroke') &&
+                    (!n.hasAttribute('rx') || n.localName === 'ellipse') &&
+                    n.hasAttribute('fill')
+                ) {
+                    const rect = n.localName === 'rect',
+                        w = rect ? attr('width') : 2 * (attr('r') || attr('rx')),
+                        h = rect ? attr('height') : 2 * (attr('r') || attr('ry'));
+                    if (!(w > 0 && h > 0) || (w >= 1199 && h >= (1199 * v.mh) / v.mw)) continue;
+                    v.items.push(
+                        D.shape(
+                            rect ? 'Rectangle' : 'Oval',
+                            point(n, rect ? 'x' : 'cx') + (rect ? w / 2 : 0),
+                            point(n, rect ? 'y' : 'cy') + (rect ? h / 2 : 0),
+                            w,
+                            h,
+                            ink,
+                        ),
+                    );
+                    n.remove();
+                }
+            }
+        const img = await svgImage(svg),
+            c = R.canvas(img.width, img.height);
+        c.getContext('2d').drawImage(img, 0, 0);
+        img.close();
+        backing(v, c);
+        return v;
+    }
+    async function importPDF(f, flatten, j) {
+        const mod = await import(root + 'vendor/pdf.min.mjs');
+        mod.GlobalWorkerOptions.workerSrc = root + 'vendor/pdf.worker.min.mjs';
+        const file = await mod.getDocument({
+            data: new Uint8Array(await f.arrayBuffer()),
+            isEvalSupported: false,
+        }).promise;
+        const out = [];
+        try {
+            if (file.numPages + sheets.length > 24)
+                throw Error('This project has space for ' + (24 - sheets.length) + ' more pages.');
+            for (let k = 1; k <= file.numPages && !j.cancelled; k++) {
+                info('Reading page ' + k + ' / ' + file.numPages, k / file.numPages);
+                const pg = await file.getPage(k),
+                    base = pg.getViewport({ scale: 1 }),
+                    unit = 1200 / base.width;
+                const v = imported((base.width * 25.4) / 72, (base.height * 25.4) / 72, f.name + ' · ' + k);
+                const content = flatten ? [] : (await pg.getTextContent()).items.filter((r) => r.str?.trim());
+                let editable = content.length && content.length <= 170;
+                if (editable)
+                    for (const r of content) {
+                        const t = mod.Util.transform(base.transform, r.transform);
+                        const w = Math.max(0.5, r.width * unit),
+                            h = Math.max(0.5, Math.hypot(t[2], t[3]) * unit * 0.78);
+                        if (Math.abs(t[1]) > 0.01 || t[0] < 0 || r.str.length > 3000) {
+                            editable = false;
+                            v.items = [];
+                            break;
+                        }
+                        v.items.push(
+                            D.text(
+                                r.str,
+                                t[4] * unit + w / 2,
+                                t[5] * unit - h * 0.5,
+                                w,
+                                h,
+                                'inter',
+                                '#152637',
+                            ),
+                        );
+                    }
+                const viewport = pg.getViewport({
+                    scale: Math.min(4, 2600 / Math.max(base.width, base.height)),
+                });
+                const c = R.canvas(viewport.width, viewport.height),
+                    ops = editable ? await pg.getOperatorList() : null;
+                const textOps = new Set(
+                    ['showText', 'showSpacedText', 'nextLineShowText', 'nextLineSetSpacingShowText'].map(
+                        (k) => mod.OPS[k],
+                    ),
+                );
+                await pg.render({
+                    canvasContext: c.getContext('2d'),
+                    viewport,
+                    operationsFilter: editable ? (i) => !textOps.has(ops.fnArray[i]) : null,
+                }).promise;
+                backing(v, c);
+                out.push(v);
+                pg.cleanup();
+            }
+        } finally {
+            await file.destroy();
+        }
+        return out;
+    }
+    designFile.onchange = () => {
+        const f = designFile.files[0];
+        designFile.value = '';
+        if (!f || interaction === 'View only') return;
+        task('Reading the design…', async (j) => {
+            if (f.size > 40e6 || sheets.length >= 24)
+                throw Error('Choose a file below 40 MB with room for new pages.');
+            const flatten = $('flatImport')?.checked || false;
+            const designs = /\.pdf$/i.test(f.name)
+                ? await importPDF(f, flatten, j)
+                : [await importSvg(f, flatten)];
+            if (j.cancelled) return;
+            for (const v of designs) A.validate(v, fonts);
+            visit([...pages(), ...designs], sheets.length);
+            msg(
+                'Imported ' +
+                    designs.length +
+                    ' page(s). Review text, colors and alignment. Complex artwork remains on a locked background.',
+            );
+        });
+    };
+
     function storeImage(c) {
         const id = crypto.randomUUID();
         doc.assets[id] = c.toDataURL();
@@ -2943,9 +3626,11 @@
     }
     function upload(f, qrTarget) {
         task('Reading image…', async (j) => {
-            if (f.size > 25e6 || !['image/jpeg', 'image/png', 'image/webp'].includes(f.type))
-                throw Error('Use PNG, JPEG or WebP up to 25 MB.');
-            const b = await createImageBitmap(f);
+            if (f.size > 25e6) throw Error('Choose an image up to 25 MB.');
+            const b =
+                f.type === 'image/svg+xml' || /\.svg$/i.test(f.name)
+                    ? await svgImage(sanitizeSvg(await f.text()))
+                    : await createImageBitmap(f);
             try {
                 if (b.width * b.height > 32e6) throw Error('Upload images up to 32 MP.');
                 const z = Math.min(1, (qrTarget ? 512 : 3200) / Math.max(b.width, b.height)),
@@ -2992,6 +3677,7 @@
         });
     }
     function mask(portrait) {
+        if (!prefs.active) throw Error('Enable AI tools in View first.');
         const e = el();
         task('Preparing background removal…', async (j) => {
             const b = await R.image(doc.assets[e.original]),
@@ -3087,6 +3773,23 @@
                 'dpi',
             ),
         );
+        if (pdf) {
+            if (sheets.length > 1)
+                left.append(
+                    field('Include every page', false, () => {}, { type: 'checkbox', id: 'allSheets' }),
+                );
+            left.append(
+                field('PDF open password (optional)', '', () => {}, {
+                    type: 'password',
+                    id: 'pdfSecret',
+                    maxLength: 100,
+                }),
+                p(
+                    'Blank leaves it unlocked. Passwords are not included in projects or drafts. Enter again after changing export settings.',
+                ),
+            );
+            $('pdfSecret').autocomplete = 'new-password';
+        }
         if (['PNG', 'JPEG'].includes(formats.format))
             left.append(
                 p(
@@ -3174,13 +3877,30 @@
         task('Preparing files…', async (j) => {
             const { batch, format, dpi, quality } = formats,
                 isPDF = format.includes('PDF'),
-                count = batch ? doc.rows.length : 1;
+                bundle = isPDF && $('allSheets')?.checked ? pages() : [doc],
+                jobs = bundle.flatMap((v) =>
+                    (batch ? v.rows : [v.rows[v.indexRow]]).map((r, i) => [
+                        v,
+                        {
+                            course: v.course,
+                            date: v.date,
+                            ...r,
+                            number: String(1 + (batch ? i : v.indexRow)),
+                        },
+                    ]),
+                ),
+                count = jobs.length,
+                password = $('pdfSecret')?.value || '';
+            if (password && new TextEncoder().encode(password).length > 127)
+                throw Error('Use a password up to 127 UTF-8 bytes.');
+            if (count > 500)
+                throw Error('Export up to 500 pages per PDF. Reduce your page or recipient count.');
             const pixels = doc.mw * doc.mh * (dpi / 25.4) ** 2;
             if (!isPDF && format !== 'SVG' && pixels > 42000000)
                 throw Error('Choose a lower resolution for this paper size (42 MP per image).');
             if (isPDF) await script('../csv-to-pdf/vendor/pdfkit.standalone.js');
             else if (batch) await script('../qr-generator/vendor/jszip/jszip.min.js');
-            const pdf = isPDF ? R.pdf(format === 'CMYK PDF') : null,
+            const pdf = isPDF ? R.pdf(format === 'CMYK PDF', password) : null,
                 zip = batch && !isPDF ? new JSZip() : null;
             const ext = isPDF ? 'pdf' : format === 'JPEG' ? 'jpg' : format.toLowerCase();
             let file,
@@ -3192,8 +3912,8 @@
                 if (j.cancelled) return;
                 info('Rendering ' + (i + 1) + ' / ' + count, i / count);
                 await new Promise((ok) => setTimeout(ok, 0));
-                const r = row(batch ? i : doc.indexRow),
-                    scene = await R.build(doc, r, scale, cache);
+                const [v, r] = jobs[i],
+                    scene = await R.build(v, r, (scale * v.mw) / doc.mw, cache);
                 fallback ||= scene.items.some((x) => x.fallback);
                 if (isPDF) {
                     pdf.add(scene);
@@ -3253,10 +3973,10 @@
         const a = (-e.angle * Math.PI) / 180;
         return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
     }
-    function hit(x, y) {
+    function hit(x, y, includeLocked = false) {
         for (let i = doc.items.length - 1; i >= 0; i--) {
             let e = doc.items[i];
-            if (e.hidden || e.locked) continue;
+            if (e.hidden || (e.locked && !includeLocked)) continue;
             const [u, v] = local(e, x - e.x, y - e.y),
                 dx = e.w / 2 - Math.abs(u),
                 dy = e.h / 2 - Math.abs(v);
@@ -3271,9 +3991,10 @@
         edit(
             () => {
                 if (mode === 'copy') {
+                    const group = crypto.randomUUID();
                     const list = doc.items
                         .filter((e) => layers.includes(e))
-                        .map((e) => ({ ...e, x: e.x + 18, y: e.y + 18 }));
+                        .map((e) => ({ ...e, x: e.x + 18, y: e.y + 18, group: e.group ? group : undefined }));
                     doc.items.push(...list);
                     selected = doc.items.length - 1;
                     extras = new Set(list.slice(0, -1));
@@ -3332,7 +4053,275 @@
         }
         return v + delta;
     }
+    let interaction = 'Edit',
+        clip = null,
+        cropping = false;
+    const modes = choice(
+        'Interaction',
+        interaction,
+        (v) => setMode(v),
+        ['Edit', 'Select', 'Pan', 'View only'],
+        'interaction',
+    );
+    const controls = node('div', '', 'modeTools');
+    controls.append(
+        modes,
+        btn('Pages', () => open('Pages')),
+        btn('Import design', () => designFile.click()),
+    );
+    ui.querySelector('.top').after(controls);
+    function setMode(v) {
+        if (job || drag) return;
+        interaction = v;
+        $('interaction').value = v;
+        placement = false;
+        cropping = false;
+        const readonly = v === 'View only';
+        hand = v === 'Pan';
+        syncHelper();
+        if (readonly) stopRecord(true);
+        if ($('pan')) $('pan').setAttribute('aria-pressed', hand);
+        if (readonly) {
+            choose(-1);
+            open('Export');
+        }
+        ui.classList.toggle('readOnly', readonly);
+        for (const n of [
+            right,
+            quick,
+            ...all('[data-tool]'),
+            $('clear'),
+            $('undo'),
+            $('redo'),
+            $('project'),
+            controls.children[1],
+            controls.children[2],
+        ])
+            n.inert = readonly;
+        cursor();
+        hideMenu();
+    }
+    function setGroup(on) {
+        const list = members();
+        if (!list.length) return;
+        const id = crypto.randomUUID();
+        edit(
+            () => {
+                for (const t of list) {
+                    if (on) t.group = id;
+                    else delete t.group;
+                }
+            },
+            null,
+            true,
+        );
+    }
+    function selectionLock() {
+        const list = el()?.locked
+            ? doc.items.filter((t) => t === el() || (el().group && t.group === el().group))
+            : members();
+        const locked = !el()?.locked;
+        edit(
+            () => {
+                list.forEach((t) => (t.locked = locked));
+                extras.clear();
+            },
+            null,
+            true,
+        );
+    }
+    function copySelection() {
+        const layers = members();
+        clip = { items: doc.items.filter((t) => layers.includes(t)).map((t) => ({ ...t })), assets: {} };
+        for (const t of layers)
+            for (const id of [t.asset, t.original, t.logo]) if (id) clip.assets[id] = doc.assets[id];
+        msg('Copied ' + layers.length + ' layers in the editor.');
+    }
+    function pasteSelection() {
+        if (!clip?.items.length || doc.items.length + clip.items.length > 180)
+            return msg('Check the clipboard and layer count.', true);
+        edit(
+            () => {
+                Object.assign(doc.assets, clip.assets);
+                const group = crypto.randomUUID();
+                const list = clip.items.map((e) => ({
+                    ...e,
+                    x: clamp(e.x + 18, 0, 1200),
+                    y: clamp(e.y + 18, 0, H()),
+                    group: e.group ? group : undefined,
+                }));
+                doc.items.push(...list);
+                selected = doc.items.length - 1;
+                extras = new Set(list.slice(0, -1));
+            },
+            null,
+            true,
+        );
+    }
+    function selectAll() {
+        const list = doc.items.filter((t) => !t.locked && !t.hidden);
+        choose(doc.items.indexOf(list.at(-1)));
+        extras = new Set(list.slice(0, -1));
+        outline();
+        properties();
+    }
+    const menu = node('div', '', 'editMenu');
+    menu.hidden = true;
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', 'Canvas actions');
+    ui.querySelector('.studio').append(menu);
+    function hideMenu() {
+        menu.hidden = true;
+    }
+    document.addEventListener(
+        'pointerdown',
+        (e) => {
+            if (!menu.contains(e.target)) hideMenu();
+        },
+        true,
+    );
+    window.addEventListener('resize', hideMenu);
+    window.addEventListener(
+        'scroll',
+        (e) => {
+            if (!menu.contains(e.target)) hideMenu();
+        },
+        true,
+    );
+    menu.onkeydown = (e) => {
+        if (e.key === 'Escape') {
+            e.stopPropagation();
+            hideMenu();
+            page.focus();
+        }
+        const entries = [...menu.querySelectorAll('button')];
+        if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+            e.preventDefault();
+            e.stopPropagation();
+            entries[
+                (entries.indexOf(document.activeElement) +
+                    (e.key === 'ArrowDown' ? 1 : -1) +
+                    entries.length) %
+                    entries.length
+            ].focus();
+        }
+    };
+    function context(x, y) {
+        menu.replaceChildren();
+        function action(label, fn) {
+            const b = btn(label, () => {
+                hideMenu();
+                return fn();
+            });
+            b.setAttribute('role', 'menuitem');
+            menu.append(b);
+        }
+        const obj = el(),
+            count = members().length;
+        menu.append(
+            node(
+                'strong',
+                interaction === 'View only'
+                    ? 'View only'
+                    : count > 1
+                      ? count + ' layers'
+                      : obj?.kind || obj?.type || 'Page',
+            ),
+        );
+        if (interaction === 'View only') action('Return to editing', () => setMode('Edit'));
+        else {
+            if (obj?.locked) action('Unlock', selectionLock);
+            else if (obj) {
+                if (count > 1) {
+                    action('Group selection', () => setGroup(true));
+                    action('Ungroup', () => setGroup(false));
+                    action('Align left', () => groupAction('minX'));
+                    action('Align centers', () => groupAction('centerX'));
+                    action('Distribute across', () => groupAction('spaceX'));
+                } else {
+                    if (obj.type === 'text') action('Edit text', () => $('copy')?.select());
+                    if (obj.type === 'image') action('Crop image', () => startCrop(obj));
+                    if (obj.type === 'shape')
+                        action('Crop element', () => {
+                            right.querySelector('.cropTools').open = true;
+                            right.querySelector('.cropTools').scrollIntoView({ block: 'nearest' });
+                        });
+                    if (obj.type === 'qr') action('QR settings', () => open('QR codes'));
+                    action('Bring forward', () => move(1));
+                    action('Send backward', () => move(-1));
+                    action('Bring to front', () => move(180));
+                    action('Send to back', () => move(-180));
+                    action('Center on page', () =>
+                        edit(
+                            () => {
+                                obj.x = 600;
+                                obj.y = H() / 2;
+                            },
+                            null,
+                            true,
+                        ),
+                    );
+                    action('Rotate 90°', () => props(obj, 'angle', (obj.angle + 90) % 360, true));
+                }
+                action('Copy', copySelection);
+                action('Duplicate', duplicate);
+                action('Lock', selectionLock);
+                action('Delete', remove);
+            } else {
+                action('Page size & color', () => open('Page'));
+                action('New page', () => sheetNew(false));
+                action('Duplicate page', () => sheetNew(true));
+                action('Add text', () => newText('Edit this text'));
+                action('Add image', () => $('upload').click());
+                action('Place QR', () => open('QR codes'));
+                action('Templates', () => open('Templates'));
+                action('Select all', selectAll);
+            }
+            if (clip) action('Paste', pasteSelection);
+            action('Layers', () => open('Layers'));
+            action('PhotoZone AI', () => open('Assistant'));
+            action('Undo', () => restore(undo, redo));
+            action('Redo', () => restore(redo, undo));
+        }
+        action('Fit page', resetCamera);
+        action('Export', () => open('Export'));
+        menu.hidden = false;
+        const host = ui.querySelector('.studio').getBoundingClientRect();
+        menu.style.left = clamp(x - host.left, 4, host.width - menu.offsetWidth - 4) + 'px';
+        menu.style.top =
+            clamp(
+                Math.min(y, innerHeight - menu.offsetHeight - 6) - host.top,
+                4,
+                host.height - menu.offsetHeight - 4,
+            ) + 'px';
+        menu.querySelector('button').focus({ preventScroll: true });
+    }
+    viewport.oncontextmenu = (e) => {
+        e.preventDefault();
+        if (job || !doc) return;
+        if (interaction !== 'View only') {
+            const i = hit(...point(e), true);
+            if (i < 0 || !members().includes(doc.items[i])) choose(i);
+        }
+        context(e.clientX, e.clientY);
+    };
+    menu.oncontextmenu = (e) => e.preventDefault();
+    function startCrop(e) {
+        setMode('Edit');
+        cropping = true;
+        edit(
+            () => {
+                e.cover = true;
+            },
+            null,
+            true,
+        );
+        msg(
+            'Drag the picture inside its frame. Use Zoom and the frame handles to crop. Press Escape to finish.',
+        );
+    }
     page.onpointerdown = (e) => {
+        if (interaction === 'View only' || interaction === 'Pan') return;
         if (e.button !== 0 || drag || job || !doc) return;
         page.focus({ preventScroll: true });
         const [x, y] = point(e);
@@ -3362,6 +4351,7 @@
             }
             if (!item || !members().includes(item)) choose(i);
             if (!el() || el().locked) return;
+            if (interaction === 'Select') return;
             if ((e.ctrlKey || e.metaKey) && !handle) duplicate();
         }
         if (!el() || el().locked) return;
@@ -3395,6 +4385,13 @@
             drag.moved = true;
         }
         guides.forEach((g) => (g.hidden = true));
+        if (cropping && item.type === 'image' && !drag.handle) {
+            const [u, v] = local(item, dx, dy);
+            item.panX = clamp(d.panX + (u / item.w) * 100, -100, 100);
+            item.panY = clamp(d.panY + (v / item.h) * 100, -100, 100);
+            changed();
+            return;
+        }
         if (drag.handle === 'rotate') {
             const ang =
                 d.angle +
@@ -3474,6 +4471,11 @@
     ui.onkeydown = (e) => {
         if (job || drag || !doc || ['TEXTAREA', 'INPUT', 'SELECT'].includes(e.target.tagName)) return;
         const k = e.key.toLowerCase();
+        if (k === 'escape' && mic) {
+            stopRecord(true);
+            msg('Recording discarded.');
+            return;
+        }
         if (k === 'escape' && !view.hidden) {
             view.hidden = true;
             access.setAttribute('aria-expanded', 'false');
@@ -3481,12 +4483,29 @@
             return;
         }
         if (k === 'escape') {
+            cropping = false;
+            hideMenu();
             placement = false;
             page.style.cursor = '';
             choose(-1);
             msg();
         }
+        if (interaction === 'View only') return;
+        if (k === 'contextmenu' || (k === 'f10' && e.shiftKey)) {
+            e.preventDefault();
+            const b = page.getBoundingClientRect();
+            context(b.left + b.width / 2, b.top + b.height / 2);
+            return;
+        }
         if (e.ctrlKey || e.metaKey) {
+            if (['a', 'c', 'v', 'g'].includes(k)) {
+                e.preventDefault();
+                if (k === 'a') selectAll();
+                if (k === 'c') copySelection();
+                if (k === 'v') pasteSelection();
+                if (k === 'g') setGroup(!e.shiftKey);
+                return;
+            }
             if (k === 'z') {
                 e.preventDefault();
                 $(e.shiftKey ? 'redo' : 'undo').click();
@@ -3553,11 +4572,18 @@
     $('keep').onclick = () => {
         clean();
         download(
-            new Blob([JSON.stringify({ version: 'PZCert1', doc })], { type: 'application/json' }),
+            new Blob([JSON.stringify({ version: 'PZCert1', doc: book() })], { type: 'application/json' }),
             'certificate-project.json',
         );
     };
-    function replace(value) {
+    function replace(value, swapping = false) {
+        if (!swapping) {
+            sheets = value.sheets || [null];
+            sheetIndex = value.sheetIndex || 0;
+            delete value.sheets;
+            delete value.sheetIndex;
+        }
+        cropping = false;
         panX = panY = 0;
         extras.clear();
         page.style.cursor = '';
@@ -3582,6 +4608,7 @@
             e.target.value = '';
             if (!file) return;
             try {
+                if (interaction === 'View only') return;
                 if (k === 'upload') return upload(file);
                 if (file.size > (k === 'csv' ? 1e6 : 80e6)) throw Error('Choose a smaller file.');
                 const text = await file.text();
@@ -3589,7 +4616,7 @@
                 else {
                     const data = JSON.parse(text);
                     if (data.version !== 'PZCert1') throw Error('Choose a Certificate Maker JSON project.');
-                    A.validate(data.doc, fonts);
+                    validateBook(data.doc);
                     if (confirm('Open this project and replace the current draft?')) {
                         replace(data.doc);
                         saveLater();
@@ -3603,7 +4630,7 @@
     ui.ondrop = (e) => {
         e.preventDefault();
         const f = e.dataTransfer.files[0];
-        if (f && doc && !job) upload(f);
+        if (f && doc && !job && interaction !== 'View only') upload(f);
     };
     async function clear() {
         eraseBriefs();
@@ -3621,14 +4648,371 @@
     $('clear').onclick = () => {
         if (confirm('Delete this browser’s draft, saved images, codes, names and AI commands?')) clear();
     };
+    const voiceKey = 'pz-studio-help-v1';
+    const prefs = { visible: true, active: true, tips: 'All', voice: 'tiny', auto: false };
+    try {
+        Object.assign(prefs, JSON.parse(localStorage.getItem(voiceKey)));
+    } catch {}
+    let mic = null,
+        speechWorker = null,
+        speechTimer,
+        recordTimer,
+        transcript = '';
+    function storePrefs() {
+        try {
+            localStorage.setItem(voiceKey, JSON.stringify(prefs));
+        } catch {}
+    }
+    const helper = node('aside', '', 'floatingAI'),
+        pop = node('div', '', 'helpPanel');
+    const chip = glow(
+        btn('PhotoZone AI', () => {
+            pop.hidden = !pop.hidden;
+            chip.setAttribute('aria-expanded', !pop.hidden);
+            if (!pop.hidden) showAdvice();
+        }),
+    );
+    chip.setAttribute('aria-expanded', 'false');
+    pop.hidden = true;
+    helper.append(chip, pop);
+    viewport.append(helper);
+    helper.onpointerdown = (e) => e.stopPropagation();
+    helper.oncontextmenu = (e) => e.stopPropagation();
+    helper.ondblclick = (e) => e.stopPropagation();
+    helper.onwheel = (e) => e.stopPropagation();
+    function hideAssistant() {
+        pop.hidden = true;
+        chip.setAttribute('aria-expanded', 'false');
+    }
+    function syncHelper() {
+        helper.hidden = !prefs.active || !prefs.visible || interaction === 'View only';
+        if (helper.hidden) hideAssistant();
+    }
+    function endSpeech() {
+        clearTimeout(speechTimer);
+        speechWorker?.terminate();
+        speechWorker = null;
+    }
+    function settings() {
+        const panel = node('details', '', 'aiPreferences');
+        panel.append(
+            node('summary', 'PhotoZone AI settings'),
+            field(
+                'Enable AI tools',
+                prefs.active,
+                (v) => {
+                    prefs.active = v;
+                    if (!v) {
+                        stopRecord(true);
+                        stopPlanner();
+                        endSpeech();
+                    }
+                    storePrefs();
+                    syncHelper();
+                    if (tab === 'Assistant') options();
+                },
+                { type: 'checkbox' },
+            ),
+            field(
+                'Show floating assistant',
+                prefs.visible,
+                (v) => {
+                    prefs.visible = v;
+                    storePrefs();
+                    syncHelper();
+                    fit();
+                },
+                { type: 'checkbox' },
+            ),
+            choice(
+                'Suggestion focus',
+                prefs.tips,
+                (v) => {
+                    prefs.tips = v;
+                    storePrefs();
+                    if (!pop.hidden) showAdvice();
+                },
+                ['All', 'Layout', 'Print', 'Automation'],
+            ),
+            choice(
+                'English voice model',
+                prefs.voice,
+                (v) => {
+                    stopRecord(true);
+                    endSpeech();
+                    prefs.voice = v;
+                    storePrefs();
+                },
+                [
+                    ['tiny', 'Whisper Tiny · ~42 MB'],
+                    ['base', 'Whisper Base · ~78 MB'],
+                ],
+            ),
+            p(
+                'English recognition runs locally after the model and a shared ~23 MB runtime download. Only the transcript can enter command history.',
+            ),
+            field(
+                'Use Qwen for unrecognized requests (~542 MB)',
+                !!prefs.planVoice,
+                (v) => {
+                    prefs.planVoice = v;
+                    storePrefs();
+                },
+                { type: 'checkbox' },
+            ),
+            field(
+                'Apply validated voice edits immediately',
+                prefs.auto,
+                (v) => {
+                    prefs.auto = v;
+                    storePrefs();
+                },
+                { type: 'checkbox' },
+            ),
+            btn('Unload voice and text models', () => {
+                endSpeech();
+                stopPlanner();
+                msg('Model workers released.');
+            }),
+            btn('Clear local AI caches', async () => {
+                endSpeech();
+                stopPlanner();
+                await Promise.all(
+                    ['pz-speech-v1', 'pz-writer-v1', 'pz-cert-weights-v1'].map((k) => caches.delete(k)),
+                );
+                msg('Cleared editor model caches.');
+            }),
+        );
+        return panel;
+    }
+    view.append(settings());
+    function showAdvice() {
+        if (pop.hidden) return;
+        const e = el(),
+            actions = [];
+        const tip = (key, label, fn) => {
+            if (prefs.tips === 'All' || prefs.tips === key)
+                actions.push(
+                    btn(label, () => {
+                        hideAssistant();
+                        return fn();
+                    }),
+                );
+        };
+        if (members().length > 1) tip('Layout', 'Group selected layers', () => setGroup(true));
+        if (e && !e.locked) {
+            if (e.type === 'image') tip('Layout', 'Crop this image', () => startCrop(e));
+            if (e.type === 'text') tip('Layout', 'Change typeface', () => $('fontSearch')?.focus());
+            if (e.x - e.w / 2 < 0 || e.x + e.w / 2 > 1200 || e.y - e.h / 2 < 0 || e.y + e.h / 2 > H())
+                tip('Print', 'Fit this layer inside the page', () =>
+                    edit(
+                        () => {
+                            const z = Math.min(1, 1152 / e.w, (H() - 48) / e.h);
+                            e.w *= z;
+                            e.h *= z;
+                            e.x = 600;
+                            e.y = H() / 2;
+                        },
+                        null,
+                        true,
+                    ),
+                );
+            if (e.type === 'qr' && e.w * ratio() < 20)
+                tip('Print', 'Increase QR to 20 mm', () => props(e, 'w', 20 / ratio(), true));
+        }
+        if (!doc.items.some((t) => t.type === 'qr'))
+            tip('Print', 'Place a verification QR', () => open('QR codes'));
+        if (!doc.items.some((t) => t.txt?.includes('{{name}}')))
+            tip('Automation', 'Add a recipient name field', () => newText('{{name}}'));
+        tip('Automation', doc.rows.length > 1 ? 'Review batch export' : 'Import a list of names', () =>
+            open(doc.rows.length > 1 ? 'Export' : 'Recipients'),
+        );
+        tip('Layout', 'Find related designs', () => {
+            galleryState.Templates.last = doc.index;
+            open('Templates');
+        });
+        tip('Layout', 'Arrange layers', () => open('Layers'));
+        tip('Print', 'Check export settings', () => open('Export'));
+        pop.replaceChildren(
+            title('PhotoZone AI'),
+            p('Suggestions for this page'),
+            ...actions.slice(0, 5),
+            btn('Open AI workspace', () => {
+                hideAssistant();
+                open('Assistant');
+            }),
+            btn('Voice command', () => {
+                hideAssistant();
+                voiceToggle();
+            }),
+            btn('Hide assistant', () => {
+                prefs.visible = false;
+                storePrefs();
+                syncHelper();
+                msg('Restore PhotoZone AI under View.');
+            }),
+        );
+    }
+    syncHelper();
+    function stopRecord(discard = false) {
+        if (!mic) return;
+        clearTimeout(recordTimer);
+        const r = mic;
+        mic = null;
+        r.discard = discard;
+        r.rec.stop();
+        r.stream.getTracks().forEach((t) => t.stop());
+        voiceButton.textContent = 'Speak';
+    }
+    async function voiceToggle() {
+        if (mic) {
+            stopRecord();
+            return;
+        }
+        if (!prefs.active || job || interaction === 'View only')
+            return msg('Enable AI tools in View and return to editing.', true);
+        if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
+            throw Error('Use an HTTPS browser with microphone recording support.');
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        try {
+            const rec = new MediaRecorder(stream),
+                chunks = [],
+                r = { stream, rec };
+            mic = r;
+            rec.ondataavailable = (e) => {
+                if (e.data.size) chunks.push(e.data);
+            };
+            rec.onstop = () => {
+                if (!r.discard && chunks.length) transcribe(new Blob(chunks, { type: rec.mimeType }));
+            };
+            rec.start();
+            voiceButton.textContent = 'Stop recording';
+            msg('Listening locally. Click Stop recording when finished. Maximum 20 seconds.');
+            recordTimer = setTimeout(() => stopRecord(), 20000);
+        } catch (e) {
+            stream.getTracks().forEach((t) => t.stop());
+            mic = null;
+            throw e;
+        }
+    }
+    const voiceButton = btn('Speak', voiceToggle);
+    voiceButton.title = 'Voice command · microphone access required';
+    controls.append(voiceButton);
+    window.addEventListener('pagehide', () => {
+        stopRecord(true);
+        endSpeech();
+        stopPlanner();
+    });
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopRecord(true);
+    });
+    function transcribe(blob) {
+        task('Preparing local voice recognition…', async (j) => {
+            const ctx = new OfflineAudioContext(1, 16000, 16000);
+            const samples = (await ctx.decodeAudioData(await blob.arrayBuffer())).getChannelData(0);
+            if (j.cancelled) return;
+            if (samples.length < 3200 || !samples.some((x) => Math.abs(x) > 0.006))
+                throw Error('No clear speech detected.');
+            clearTimeout(speechTimer);
+            if (!speechWorker) {
+                const url = URL.createObjectURL(
+                    new Blob(['(' + certificateSpeech.toString() + ')()'], { type: 'text/javascript' }),
+                );
+                speechWorker = new Worker(url, { type: 'module' });
+                URL.revokeObjectURL(url);
+            }
+            j.abort = { abort: endSpeech };
+            const text = await new Promise((res, rej) => {
+                j.reject = rej;
+                speechWorker.onerror = (e) => {
+                    endSpeech();
+                    rej(Error(e.message));
+                };
+                speechWorker.onmessage = ({ data }) => {
+                    if (data.status) info(data.status);
+                    else if (data.error) {
+                        endSpeech();
+                        rej(Error(data.error));
+                    } else res(data.text);
+                };
+                speechWorker.postMessage({ root, samples, model: prefs.voice });
+            });
+            speechTimer = setTimeout(endSpeech, 180000);
+            if (!text || j.cancelled) return;
+            setTimeout(() => {
+                if (prefs.active && interaction !== 'View only') voiceResult(text);
+            }, 0);
+        });
+    }
+    function voiceResult(text) {
+        transcript = text;
+        const cmd = text
+            .replace(/[.!?]+$/, '')
+            .replace(/^(?:please )?(?:photo ?zone(?: ai)?[, ]+)/i, '')
+            .replace(/,? and then /gi, '; ');
+        const simple = {
+            undo: () => $('undo').click(),
+            redo: () => $('redo').click(),
+            deselect: () => choose(-1),
+            'group selection': () => {
+                if (members().length > 1) setGroup(true);
+            },
+            ungroup: () => setGroup(false),
+            'show qr codes': () => open('QR codes'),
+            'show assistant': () => open('Assistant'),
+            'show uploads': () => open('Uploads'),
+            'show recipients': () => open('Recipients'),
+            'show text': () => open('Text'),
+            'show pages': () => open('Pages'),
+            'show export': () => open('Export'),
+            'show grid': () => $('grid').click(),
+            'pan mode': () => setMode('Pan'),
+            'edit mode': () => setMode('Edit'),
+            'select mode': () => setMode('Select'),
+            'view only': () => setMode('View only'),
+            'zoom in': () => zoomBy(1.25),
+            'zoom out': () => zoomBy(0.8),
+            'fit page': resetCamera,
+            'zoom to fit': resetCamera,
+            'show layers': () => open('Layers'),
+            'next recipient': () => $('next').click(),
+            'previous recipient': () => $('prev').click(),
+            'show templates': () => open('Templates'),
+            'show elements': () => open('Elements'),
+            'select all': selectAll,
+        };
+        if (Object.hasOwn(simple, cmd.toLowerCase())) return simple[cmd.toLowerCase()]();
+        memory.prompt = cmd;
+        quickInput.value = cmd;
+        saveBrief();
+        open('Assistant');
+        try {
+            const plan = applyCommands(cmd, true);
+            if (prefs.auto && !plan.deleted && !/remove|delete|clear|replace/i.test(cmd)) {
+                applyCommands(cmd);
+                return;
+            }
+            memory.prompt = plan.commands.join('; ');
+            $('brief').value = memory.prompt;
+            const b = $('planReview');
+            b.hidden = false;
+            b.replaceChildren(title('Heard'), p(text), ...plan.logs.map((t) => p(t)));
+            msg('Review the voice command and choose Apply edits.');
+        } catch {
+            if (prefs.planVoice) return writePlan(cmd);
+            msg('Check the transcript in Assistant or choose Plan with Qwen for a free-form request.');
+        }
+    }
+
     async function start() {
         ui.querySelector('.work').inert = true;
+        controls.inert = true;
         ui.querySelector('.top').inert = true;
-        fonts = await (await fetch(root + 'fonts/catalog.json?v=1470')).json();
+        fonts = await (await fetch(root + 'fonts/catalog.json?v=4470')).json();
         let current;
         try {
             current = await A.store('load');
-            if (current) A.validate(current.value, fonts);
+            if (current) validateBook(current.value);
             status(
                 current
                     ? 'Draft restored · expires ' + new Date(current.expires).toLocaleString()
@@ -3641,6 +5025,7 @@
         replace(current?.value || A.fresh());
         expires = current?.expires || 0;
         ui.querySelector('.work').inert = false;
+        controls.inert = false;
         ui.querySelector('.top').inert = false;
         msg(
             'Wheel zooms at the pointer · Space + drag pans · Shift-click selects more · Ctrl + drag duplicates',

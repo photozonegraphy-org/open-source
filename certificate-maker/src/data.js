@@ -96,7 +96,10 @@ function certData() {
             indexRow: 0,
         };
     }
+    const faceIds = new WeakMap();
+    const knownElements = new Set(CertDesign.elements);
     function validate(o, fonts) {
+        if (!faceIds.has(fonts)) faceIds.set(fonts, new Set(fonts.map((f) => f[0])));
         const bad = () => {
             throw Error('Unsupported or invalid certificate project.');
         };
@@ -151,6 +154,10 @@ function certData() {
         for (const e of o.items) {
             if (!['shape', 'qr', 'image', 'text'].includes(e.type)) bad();
             color(e.ink);
+            if (e.highlight) color(e.highlight);
+            for (const key of ['trimL', 'trimR', 'trimT', 'trimB'])
+                if (e[key] !== undefined) num(e[key], 0, 49);
+            if (e.group !== undefined && (typeof e.group !== 'string' || e.group.length > 64)) bad();
             if (e.secondary !== undefined) color(e.secondary);
             if (e.accent !== undefined) color(e.accent);
             if (
@@ -194,7 +201,7 @@ function certData() {
                 if (
                     typeof e.txt !== 'string' ||
                     e.txt.length > 3000 ||
-                    !fonts.some((f) => f[0] === e.font) ||
+                    !faceIds.get(fonts).has(e.font) ||
                     !['Left', 'Center', 'Right'].includes(e.align)
                 )
                     bad();
@@ -207,7 +214,7 @@ function certData() {
                 bad();
             if (e.logoSize !== undefined) num(e.logoSize, 8, 18);
             if (e.type === 'qr' && !['L', 'M', 'Q', 'H'].includes(e.ecc)) bad();
-            if (e.type === 'shape' && !CertDesign.elements.includes(e.kind)) bad();
+            if (e.type === 'shape' && !knownElements.has(e.kind)) bad();
             if (e.type === 'image') {
                 if (
                     !Object.hasOwn(o.assets, e.asset) ||

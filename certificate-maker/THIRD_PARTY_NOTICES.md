@@ -4,7 +4,7 @@ The MIT license in this directory applies to PhotoZone's original source, templa
 
 ## Fonts
 
-The [catalog](fonts/catalog.json) contains 1,470 families. Each tuple gives the Fontsource ID, family name, category and exact package version. For each ID, fonts/ID.woff is the unmodified latin-400-normal WOFF from the npm package @fontsource/ID at that version. The corresponding fonts/ID.txt is the package LICENSE file with copyright and SIL Open Font License terms. Use the package ID and version to locate the source distribution from [Fontsource](https://fontsource.org/). Manrope for the interface is supplied under [its own notice](assets/manrope-LICENSE.txt).
+The [catalog](fonts/catalog.json) contains 4,470 faces across 1,470 families. The base entry lists the Fontsource ID, family name, category and package version. Additional faces append a fifth field for the original family ID. The suffix after -- gives the weight, with i for italic. The WOFF files are unchanged Latin subsets. Each face shares its family license and copyright notice in fonts/FAMILY-ID.txt. Use the package ID and version to locate the source distribution from [Fontsource](https://fontsource.org/). Manrope for the interface is supplied under [its own notice](assets/manrope-LICENSE.txt).
 
 See the [SIL Open Font License FAQ](https://openfontlicense.org/ofl-faq/) on embedding and distributing fonts. Rights in user-uploaded logos, images, text and signatures remain the responsibility of the issuer. No external certificate templates or stock seals are included.
 
@@ -22,3 +22,8 @@ Optional BAAI BGE English v1.5 models (MIT) use the Xenova ONNX conversions for 
 
 - [Transformers.js 3.7.2](https://www.npmjs.com/package/@huggingface/transformers/v/3.7.2) supplies the unmodified browser bundle in vendor/transformers.min.js (Apache 2.0, transformers-LICENSE.txt), including Jinja (MIT, jinja-LICENSE.txt) and ONNX Runtime Web 1.22.0-dev.20250409-89f8206ba4 (MIT). The two ort-wasm-simd-threaded.jsep files come from the same distribution. See [ONNX Runtime license](../content-aware-fill/vendor/ort-LICENSE.txt) and [third-party notices](../content-aware-fill/vendor/ort-ThirdPartyNotices.txt).
 - The [Qwen2.5-0.5B-Instruct ONNX model](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/tree/22942cb7d7ba4cc81bb4673549ca4d4614469b5e) is fetched on request from Hugging Face. The repository does not distribute its weights.
+
+## Design import and local speech
+
+- PDF.js browser and worker modules are copied from the [CSV to PDF distribution](../csv-to-pdf/vendor/pdfjs/) under Apache 2.0. See vendor/pdfjs-LICENSE.txt.
+- Optional English recognition uses Transformers.js and the [Whisper Tiny](https://huggingface.co/onnx-community/whisper-tiny.en/tree/794207fec2761281fe63a23a94b7e9f53a4efbc1) or [Whisper Base](https://huggingface.co/onnx-community/whisper-base.en/tree/51eefc0af78b103839eda9e7e4f4186acc6517fe) ONNX conversions. The models are downloaded from Hugging Face on request. They are not redistributed in this folder.

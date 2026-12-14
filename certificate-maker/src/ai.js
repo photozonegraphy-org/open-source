@@ -253,3 +253,53 @@ function certificateWriter() {
         }
     };
 }
+
+function certificateSpeech() {
+    let asr;
+    self.onmessage = async ({ data: { root, model, samples } }) => {
+        try {
+            const vendor = root + 'vendor/';
+            const { pipeline, env } = await import(vendor + 'transformers.min.js');
+            env.allowLocalModels = false;
+            env.backends.onnx.wasm.wasmPaths = vendor;
+            env.backends.onnx.wasm.numThreads = 1;
+            env.useBrowserCache = false;
+            try {
+                const cache = await caches.open('pz-speech-v1');
+                env.useCustomCache = true;
+                env.customCache = {
+                    match: (u) => cache.match(u),
+                    put: async (u, r) => {
+                        try {
+                            await cache.put(u, r);
+                        } catch {}
+                    },
+                };
+            } catch {}
+            const revision =
+                model === 'tiny'
+                    ? '794207fec2761281fe63a23a94b7e9f53a4efbc1'
+                    : '51eefc0af78b103839eda9e7e4f4186acc6517fe';
+            asr ??= await pipeline(
+                'automatic-speech-recognition',
+                'onnx-community/whisper-' + model + '.en',
+                {
+                    revision,
+                    device: 'wasm',
+                    dtype: 'q8',
+                    progress_callback: (e) => {
+                        if (e.status === 'progress' && e.total > 1e6)
+                            postMessage({
+                                status: 'Loading English speech model · ' + Math.floor(e.progress) + '%',
+                            });
+                    },
+                },
+            );
+            postMessage({ status: 'Transcribing locally…' });
+            const result = await asr(samples, { max_new_tokens: 100, do_sample: false });
+            postMessage({ text: result.text.trim() });
+        } catch (e) {
+            postMessage({ error: e.message || 'Voice recognition failed.' });
+        }
+    };
+}

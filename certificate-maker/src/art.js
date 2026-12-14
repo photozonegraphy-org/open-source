@@ -49,6 +49,71 @@ function certArt(kind, w, h) {
             const colors = [null, accent, light];
             const points = (n, fn) => sample(n, (t) => fn(t * T));
             const petal = (ps) => wheel(N, (a, i) => fill(rot(ps, a), colors[i % 3]));
+            if (s >= 20) {
+                const style = s - 20,
+                    turn = style % 8,
+                    tier = Math.floor(style / 8),
+                    a = phase + tier * 0.026;
+                const points = sample(180, (t) =>
+                    polar(
+                        0.32 +
+                            (0.06 + k * 0.013) * Math.cos(N * t * T + a * 11) +
+                            0.032 * Math.cos((tier + 2) * T * t + style * 0.51),
+                        T * t,
+                    ),
+                );
+                if (turn % 2 === 0) fill(points);
+                else draw(points.concat([points[0]]), null, 1.4 + tier * 0.32);
+                wheel(N, (u, i) => {
+                    const theta = u + style * 0.021;
+                    const hue = colors[(i + turn) % 3];
+                    if (turn < 2)
+                        fill(
+                            rot(
+                                [
+                                    [0.12, 0],
+                                    [0.304, 0.043],
+                                    [0.466, a * 0.119],
+                                    [0.26, -0.04],
+                                ],
+                                theta,
+                            ),
+                            hue,
+                        );
+                    else if (turn < 4)
+                        draw(
+                            rot(
+                                [
+                                    [0.1, 0.01],
+                                    [0.251, a * 0.15],
+                                    [0.443, -0.09],
+                                    [0.357, 0.018],
+                                ],
+                                theta,
+                            ),
+                            hue,
+                            2,
+                        );
+                    else if (turn < 6)
+                        fill(
+                            ring(
+                                0.048 + 0.007 * k,
+                                3 + tier,
+                                0.048 + 0.007 * k,
+                                theta,
+                                ...polar(0.402, theta),
+                            ),
+                            hue,
+                        );
+                    else {
+                        draw([polar(0.121, theta), polar(0.454, theta + a * 0.42)], hue, 1.75);
+                        dot(...polar(0.447, theta + a * 0.42), 0.026, light);
+                    }
+                });
+                fill(ring(0.126, 2 * (tier + 4), 0.074, style * 0.15 + phase), accent);
+                dot(0, 0, 0.027 + 0.003 * k, light);
+                return paths;
+            }
             if (s >= 10) {
                 const spin = phase + f * 0.007,
                     radius = 0.42 - 0.015 * k;

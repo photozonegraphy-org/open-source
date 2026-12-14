@@ -17,10 +17,10 @@ const [D, A] = vm.runInContext(
 const catalog = JSON.parse(read('fonts/catalog.json'));
 test('every font has an OFL notice and an outline for Latin text', () => {
     const opentype = require('../vendor/opentype.min.js');
-    assert.ok(catalog.length === 1470);
+    assert.ok(catalog.length === 4470);
     assert.equal(new Set(catalog.map((f) => f[0])).size, catalog.length);
-    for (const [id] of catalog) {
-        assert.match(read('fonts/' + id + '.txt'), /Open Font License/i);
+    for (const [id, , , , license] of catalog) {
+        assert.match(read('fonts/' + (license || id) + '.txt'), /Open Font License/i);
         const a = fs.readFileSync(path.join(root, 'fonts', id + '.woff')),
             font = opentype.parse(a.buffer.slice(a.byteOffset, a.byteOffset + a.byteLength));
         assert.ok(font.hasChar('A') && font.getPath('Award of Excellence', 0, 0, 100).commands.length, id);
@@ -29,10 +29,10 @@ test('every font has an OFL notice and an outline for Latin text', () => {
 test('every built-in design passes project validation', () => {
     for (let i = 0; i < D.layouts.length; i++) A.validate({ ...A.fresh(), ...D.make(i) }, catalog);
 });
-test('10500 generated layouts and 10500 unique ornament geometries', () => {
+test('60500 generated layouts and 30500 unique ornament geometries', () => {
     const art = vm.runInContext(read('src/art.js') + ';certArt', env);
-    assert.equal(D.layouts.length, 10532);
-    assert.equal(D.elements.length, 10564);
+    assert.equal(D.layouts.length, 60532);
+    assert.equal(D.elements.length, 30564);
     const paths = new Set(),
         layouts = new Set();
     for (const kind of D.elements.slice(64)) {
@@ -40,9 +40,9 @@ test('10500 generated layouts and 10500 unique ornament geometries', () => {
         assert.ok(parts.length);
         const data = JSON.stringify(parts.map((p) => p[0]));
         assert.doesNotMatch(data, /NaN|Infinity/);
-        paths.add(data);
+        paths.add(require('node:crypto').createHash('sha256').update(data).digest('hex'));
     }
-    assert.equal(paths.size, 10500);
+    assert.equal(paths.size, 30500);
     for (let i = 32; i < D.layouts.length; i++) {
         const doc = D.make(i, undefined, undefined, undefined, { qr: true });
         A.validate({ ...A.fresh(), ...doc }, catalog);
@@ -50,7 +50,7 @@ test('10500 generated layouts and 10500 unique ornament geometries', () => {
         assert.ok(doc.items.some((e) => e.txt === '{{name}}'));
         layouts.add(JSON.stringify(doc.items.map((e) => [e.kind, e.txt, e.x, e.y, e.w, e.h, e.font])));
     }
-    assert.equal(layouts.size, 10500);
+    assert.equal(layouts.size, 60500);
 });
 test('500 recipients get distinct stable 10-digit IDs', () => {
     const list = Array.from({ length: 500 }, (_, i) => 'Name ' + i),

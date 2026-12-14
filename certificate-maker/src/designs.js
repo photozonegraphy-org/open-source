@@ -644,6 +644,75 @@ const CertDesign = (() => {
             topic + ' ' + newAwards[n] + ' ' + size,
         ]);
     }
+    const topics3 =
+        'Abstract photography|Aerial photography|Astrophotography|Black and white photography|Commercial photography|Concert photography|Creative portraiture|Fine art photography|Food photography|Macro photography|Mobile photography|Product photography|Travel journalism|Photojournalism|Underwater photography|Studio lighting|Photo editing|Digital imaging|Visual storytelling|Video production|Animation|Calligraphy|Ceramics|Creative writing|Dance|Drawing|Fashion design|Guitar|Illustration|Interior design|Painting|Piano|Poetry reading|Sculpture|Theater|Vocal performance|Web design|Typography|Motion graphics|Sound design|Art history|Biology|Chemistry|Economics|English language|Geography|History|Literature studies|Mathematics|Physics|Academic research|Reading|Public speaking|Debating|Spelling|Science fair|Teamwork|Chess|Innovation challenge|Graduation|Cloud computing|Coding|Data science|Data visualization|Digital marketing|Electronics|Engineering|Game development|Information systems|Product management|Project management|Customer experience|Graphic communications|Business leadership|Employee recognition|Sales performance|Quality assurance|Professional development|Workplace training|Teaching excellence|Animal welfare|Charity|Community outreach|Environmental protection|Public service|Social impact|Volunteer service|Cultural exchange|Youth leadership|Sustainability|Basketball|Cricket|Cycling|Football|Gymnastics|Running|Swimming|Tennis|Yoga|Sportsmanship'.split(
+            '|',
+        );
+    const prizes = [
+        'Certificate of Appreciation',
+        'Certificate of Achievement',
+        'Certificate of Completion',
+        'Certificate of Participation',
+        'Award of Excellence',
+        'Certificate of Attendance',
+        'First Place',
+        'Special Mention',
+        'Outstanding Achievement',
+        'Award of Merit',
+        'Certificate of Recognition',
+        'Distinguished Service',
+        'Honorable Mention',
+        'Gold Award',
+        'Silver Award',
+        'Bronze Award',
+        'Judges Choice',
+        'Community Award',
+        'Certificate of Membership',
+        'Creative Excellence',
+    ];
+    const borders =
+        'Aurora Cascade Sequin Crestline Lantern Comet Crystal Mosaicwork Prism Lanternlight Cathedral Blooming Eclipse Gemstone Keystone Sundial Garland Lattice Kaleidoscope Solstice Glimmer Iris Starlight Sunray Constellation Opal Meridian Radiant Zodiac Atlas Lacework Gradient Orbiting Medallion Northstar Columnar Diamondwork Celestial Tapestry Rippled'.split(
+            ' ',
+        );
+    for (const [n, prefix] of borders.entries())
+        for (let family = 0; family < 20; family++) {
+            const k = prefix + ' ' + sets[family];
+            sets.push(k);
+            for (let v = 0; v < 25; v++) {
+                const name = k + ' ' + String(v + 1).padStart(2, '0');
+                elements.push(name);
+                ornaments.set(name, { family, v, k, series: 20 + n });
+            }
+        }
+    for (let j = 0; j < 50000; j++) {
+        const a = j % 25,
+            b = Math.floor(j / 25) % 100,
+            n = Math.floor(j / 2500),
+            topic = topics3[b],
+            size = formats[(a + b * 3 + n) % 10],
+            theme = (a + b * 5 + n * 3) % themes.length;
+        const icon =
+            b < 20
+                ? ['Camera', 'Aperture', 'Shutter', 'Compass'][b % 4]
+                : b < 40
+                  ? 'Nib'
+                  : b < 60
+                    ? 'Book'
+                    : b < 80
+                      ? 'Orbit'
+                      : b < 90
+                        ? 'Heart'
+                        : 'Trophy';
+        library.push({ a, b, size, icon, topic, series: 20 + n });
+        layouts.push([
+            families[a] + ' · ' + prizes[n] + ' · ' + topic,
+            prizes[n],
+            layouts[(a + n + 3) % 30][2],
+            layouts[(b + n + a + 3) % 30][3],
+            theme,
+            topic + ' ' + prizes[n] + ' ' + size,
+        ]);
+    }
     function collection(index, theme, size, portrait, extra) {
         const { a, b, icon, series, topic } = library[index - 32],
             [, label, head, script] = layouts[index];
@@ -820,7 +889,21 @@ const CertDesign = (() => {
                 word(t, y, d, font, c, 0, measure, x, 'Left');
             if (series >= 10) {
                 const variant = series - 10;
-                const mark = elements[5564 + 500 * variant + 25 * b + a];
+                const mark =
+                    series >= 20
+                        ? elements[10564 + ((variant * 997 + b * 25 + a) % 20000)]
+                        : elements[5564 + 500 * variant + 25 * b + a];
+                if (series >= 20) {
+                    const u = variant % 5;
+                    for (const side of [-1, 1]) {
+                        const at = x + side * measure * 0.446;
+                        if (u === 0) stamp('Diamond', at, 0.704, 0.018);
+                        if (u === 1) rule(0.705, 0.074, at, ink);
+                        if (u === 2) stamp('Star', at, 0.701, 0.023);
+                        if (u === 3) art('Line', at, 0.706, 0.065, 0.002);
+                        if (u === 4) stamp('Gem', at, 0.704, 0.025);
+                    }
+                }
                 const band = variant % 2 === 0;
                 const edge = measure * 0.5,
                     ax = x - edge;

@@ -135,6 +135,10 @@ function certificateRender(root) {
                     path = f.getPath(lines[j], 0, j * 125, 100, opt);
                 if (path.commands.length) p.extend(path);
             }
+            if (e.italic)
+                for (const cmd of p.commands)
+                    for (const key of ['', '1', '2'])
+                        if ('x' + key in cmd) cmd['x' + key] -= 0.2 * cmd['y' + key];
             const b = p.getBoundingBox(),
                 z = Math.min(e.w / Math.max(1, b.x2 - b.x1), e.h / Math.max(1, b.y2 - b.y1));
             const x =
@@ -149,7 +153,42 @@ function certificateRender(root) {
                         cmd['x' + key] = cmd['x' + key] * z + x;
                         cmd['y' + key] = (cmd['y' + key] - (b.y1 + b.y2) / 2) * z;
                     }
-            return { paths: [[p.toPathData(3), true, e.bold ? Math.max(0.25, e.h * 0.018) : 0]] };
+            const width = (b.x2 - b.x1) * z,
+                height = (b.y2 - b.y1) * z,
+                l = x + b.x1 * z,
+                r = l + width;
+            const paths = [[p.toPathData(3), true, e.bold ? Math.max(0.25, e.h * 0.018) : 0]];
+            if (e.highlight)
+                paths.unshift([
+                    'M' +
+                        l +
+                        ' ' +
+                        -height * 0.58 +
+                        'L' +
+                        r +
+                        ' ' +
+                        -height * 0.58 +
+                        'L' +
+                        r +
+                        ' ' +
+                        height * 0.58 +
+                        'L' +
+                        l +
+                        ' ' +
+                        height * 0.58 +
+                        'Z',
+                    true,
+                    0,
+                    e.highlight,
+                ]);
+            for (const ypos of [e.underline ? height * 0.58 : null, e.strike ? 0 : null])
+                if (ypos !== null)
+                    paths.push([
+                        'M' + l + ' ' + ypos + 'L' + r + ' ' + ypos,
+                        false,
+                        Math.max(0.5, height * 0.046),
+                    ]);
+            return { paths };
         } catch {
             const z = Math.min(Math.max(scale, 3), 4096 / Math.max(e.w, e.h)),
                 c = canvas(e.w * z, e.h * z),
@@ -160,8 +199,14 @@ function certificateRender(root) {
                 e.w / Math.max(1, ...lines.map((l) => k.measureText(l).width)),
                 e.h / (135 * lines.length),
             );
-            k.font = (e.bold ? 'bold ' : '') + factor * 100 + 'px sans-serif';
+            k.font = (e.italic ? 'italic ' : '') + (e.bold ? 'bold ' : '') + factor * 100 + 'px sans-serif';
+            if (e.highlight) {
+                k.fillStyle = e.highlight;
+                k.fillRect(0, 0, e.w, e.h);
+            }
             k.fillStyle = e.ink;
+            if (e.strike) k.fillRect(0, e.h * 0.5, e.w, e.h * 0.035);
+            if (e.underline) k.fillRect(0, e.h * 0.94, e.w, e.h * 0.035);
             k.textAlign = e.align.toLowerCase();
             k.textBaseline = 'middle';
             lines.forEach((l, i) =>
@@ -283,7 +328,18 @@ function certificateRender(root) {
         }
         return { items: layers, W, H, paper: doc.paper, mw: doc.mw, mh: doc.mh };
     }
+    function area(e) {
+        return [
+            -e.w / 2 + (e.w * (e.trimL || 0)) / 100,
+            -e.h / 2 + (e.h * (e.trimT || 0)) / 100,
+            (e.w * (100 - (e.trimL || 0) - (e.trimR || 0))) / 100,
+            (e.h * (100 - (e.trimT || 0) - (e.trimB || 0))) / 100,
+        ];
+    }
+    const trimmed = (e) => e.type === 'shape' && (e.trimL || e.trimR || e.trimT || e.trimB);
+    let serial = 0;
     function svg(scene) {
+        const prefix = 'certCrop' + ++serial + '-';
         const { items, W, H, paper, mw, mh } = scene;
         let s =
             '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
@@ -310,6 +366,24 @@ function certificateRender(root) {
                 ')" opacity="' +
                 e.opacity / 100 +
                 '">';
+            if (trimmed(e)) {
+                const [x, y, w, h] = area(e),
+                    key = prefix + id;
+                s +=
+                    '<clipPath id="' +
+                    key +
+                    '"><rect x="' +
+                    x +
+                    '" y="' +
+                    y +
+                    '" width="' +
+                    w +
+                    '" height="' +
+                    h +
+                    '"/></clipPath><g clip-path="url(#' +
+                    key +
+                    ')">';
+            }
             if (bitmap)
                 s +=
                     '<image preserveAspectRatio="none" x="' +
@@ -338,6 +412,7 @@ function certificateRender(root) {
                     (e.type === 'qr' ? 'shape-rendering="crispEdges"' : '') +
                     '/>';
             }
+            if (trimmed(e)) s += '</g>';
             s += '</g>';
         }
         return s + '</svg>';
@@ -354,6 +429,11 @@ function certificateRender(root) {
             k.rotate((e.angle * Math.PI) / 180);
             k.globalAlpha = e.opacity / 100;
             k.lineJoin = 'round';
+            if (trimmed(e)) {
+                k.beginPath();
+                k.rect(...area(e));
+                k.clip();
+            }
             if (bitmap) k.drawImage(bitmap, -e.w / 2, -e.h / 2, e.w, e.h);
             for (const [d, fill, t, color] of paths || []) {
                 const path = new Path2D(d);
@@ -372,9 +452,12 @@ function certificateRender(root) {
         const v = Math.max(r, g, b);
         return v ? [1 - r / v, 1 - g / v, 1 - b / v, 1 - v / 255] : [0, 0, 0, 1];
     }
-    function pdf(cmykMode) {
+    function pdf(cmykMode, password = '') {
         const doc = new PDFDocument({
                 autoFirstPage: false,
+                ...(password
+                    ? { pdfVersion: '1.7ext3', userPassword: password, ownerPassword: crypto.randomUUID() }
+                    : {}),
                 compress: true,
                 info: { Title: 'Certificate', Creator: 'PhotoZone Certificate Maker' },
             }),
@@ -444,6 +527,7 @@ function certificateRender(root) {
                         .rotate(e.angle)
                         .opacity(e.opacity / 100)
                         .lineJoin('round');
+                    if (trimmed(e)) doc.rect(...area(e)).clip();
                     if (bitmap) {
                         if (cmykMode) place(bitmap, e, id);
                         else doc.image(bitmap.toDataURL(), -e.w / 2, -e.h / 2, { width: e.w, height: e.h });

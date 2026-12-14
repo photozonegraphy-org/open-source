@@ -6,19 +6,19 @@
         <title>PhotoZone Certificate Maker | Free Certificate & Badge Designer</title>
         <meta
             name="description"
-            content="Free certificate maker with 10,532 editable templates, 1,470 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
+            content="Free certificate maker with 60,532 editable templates, 4,470 font faces, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
         />
         <link rel="canonical" href="https://opensource.photozonegraphy.com/certificate-maker/" />
         <meta name="robots" content="index,follow,max-image-preview:large" />
         <meta property="og:title" content="PhotoZone Certificate Maker" />
         <meta
             property="og:description"
-            content="Free certificate maker with 10,532 editable templates, 1,470 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
+            content="Free certificate maker with 60,532 editable templates, 4,470 font faces, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
         />
         <meta property="og:url" content="https://opensource.photozonegraphy.com/certificate-maker/" />
         <meta property="og:type" content="website" />
         <link rel="icon" href="data:," />
-        <link rel="stylesheet" href="./assets/style.css?v=10532" />
+        <link rel="stylesheet" href="./assets/style.css?v=60532" />
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -27,14 +27,21 @@
                         "@type": "WebApplication",
                         "name": "PhotoZone Certificate Maker",
                         "url": "https://opensource.photozonegraphy.com/certificate-maker/",
-                        "description": "Free certificate maker with 10,532 editable templates, 1,470 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG.",
+                        "description": "Free certificate maker with 60,532 editable templates, 4,470 font faces, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG.",
                         "applicationCategory": "MultimediaApplication",
                         "featureList": [
+                            "Multiple designs in a project and CSV batch automation",
+                            "Optional password-protected PDF export",
+                            "PDF and SVG design import with editable text recovery",
+                            "Object context menus, persistent groups, locking, cropping and keyboard shortcuts",
+                            "4,470 font faces in 1,470 families with weight and italic choices",
+                            "Optional on-device English voice commands with Whisper Tiny or Base",
+                            "Floating PhotoZone AI with configurable tips and 5,760 command recipes",
                             "Search designs by meaning, color, format and award type",
                             "Preview edits, correct common spelling mistakes and plan English commands with optional local Qwen generation",
                             "Larger controls and previews, high contrast, reduced motion and keyboard stacking controls",
-                            "10,532 editable certificate templates with typo-tolerant topic, format and color search",
-                            "10,564 vector elements and 1,470 locally hosted font families",
+                            "60,532 editable certificate templates with typo-tolerant topic, format and color search",
+                            "30,564 vector elements and 1,470 locally hosted font families",
                             "A4, Letter, square, Instagram and custom dimensions",
                             "Optional on-device neural recommendations and command editing",
                             "Drag-and-drop layers, multi-select, photo masks, background removal and vector effects",
@@ -100,7 +107,7 @@
                                 "name": "What does the design assistant do?",
                                 "acceptedAnswer": {
                                     "@type": "Answer",
-                                    "text": "Preview local commands and use optional on-device Qwen to plan edits from English requests. Choose MiniLM or one of three BGE models to match an English brief to editable layouts, colors and award wording. The editor offers three designs. Separate subject and portrait models remove backgrounds. Downloads start on request. BGE weights come from Hugging Face. Your brief stays on this device."
+                                    "text": "Preview local commands and use optional on-device Qwen to plan edits from English requests. Optional Whisper models transcribe English voice commands locally. Choose MiniLM or one of three BGE models to match an English brief to editable layouts, colors and award wording. The editor offers three designs. Separate subject and portrait models remove backgrounds. Downloads start on request. BGE weights come from Hugging Face. Your brief stays on this device."
                                 }
                             },
                             {
@@ -119,13 +126,13 @@
         <script defer src="../qr-generator/vendor/qrcode.js"></script>
         <script defer src="../csv-to-pdf/vendor/papaparse.min.js"></script>
         <script defer src="./vendor/opentype.min.js"></script>
-        <script defer src="./src/designs.js?v=10532"></script>
-        <script defer src="./src/art.js?v=10532"></script>
-        <script defer src="./src/render.js?v=10532"></script>
+        <script defer src="./src/designs.js?v=60532"></script>
+        <script defer src="./src/art.js?v=60532"></script>
+        <script defer src="./src/render.js?v=60532"></script>
         <script defer src="./src/mask.js"></script>
-        <script defer src="./src/ai.js?v=10532"></script>
-        <script defer src="./src/data.js?v=10532"></script>
-        <script defer src="./src/app.js?v=10532"></script>
+        <script defer src="./src/ai.js?v=60532"></script>
+        <script defer src="./src/data.js?v=60532"></script>
+        <script defer src="./src/app.js?v=60532"></script>
     </head>
     <body>
         <main class="pzcert solo">
@@ -189,15 +196,78 @@
                         ><button id="stop">Cancel</button>
                     </div>
                 </section>
-                <input hidden type="file" id="upload" accept="image/png,image/jpeg,image/webp" /><input
+                <input
                     hidden
                     type="file"
-                    id="csv"
-                    accept=".csv,text/csv"
-                /><input hidden type="file" id="json" accept=".json" />
+                    id="upload"
+                    accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif,image/avif,image/bmp"
+                /><input hidden type="file" id="csv" accept=".csv,text/csv" /><input
+                    hidden
+                    type="file"
+                    id="json"
+                    accept=".json"
+                />
                 <section class="guide" id="guide">
                     <div>
                         <h2>Using Certificate Maker</h2>
+                        <details>
+                            <summary>Can I edit an existing PDF or SVG certificate?</summary>
+                            <p>
+                                Choose Import design for an original or licensed PDF or SVG. The editor can
+                                recover selectable horizontal PDF text and simple SVG text, rectangles and
+                                circles. It substitutes fonts and keeps complex artwork on a locked
+                                background. Review spacing, colors and layer order. Outlined letters and scans
+                                can remain part of the artwork. Under Pages, choose Keep design as one
+                                background if matching the source matters more than editing individual text.
+                                AI · match recipient text can suggest which text to turn into a merge field.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>How do I crop, group and lock items?</summary>
+                            <p>
+                                Right-click the canvas or press Shift+F10. Choose Crop image to drag a photo
+                                within its frame, or use Crop element to trim vector edges. Shift-click
+                                layers, then choose Group. Use Ctrl or Command with G to group, and add Shift
+                                to ungroup. Lock protects the object from accidental edits. Right-click a
+                                locked item to unlock it. The interaction selector switches between Edit,
+                                Select, Pan and View only. View only is a local editing preference, not access
+                                control.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Can I design several pages and password-protect a PDF?</summary>
+                            <p>
+                                Pages holds up to 24 designs per project. Share a recipient list across pages
+                                or use different lists. In Export, select PDF or CMYK PDF, choose whether to
+                                include every page and set an optional PDF open password last. This produces
+                                an encrypted PDF. The password is not saved with the draft. Keep it safe.
+                                Other file formats and project files stay unencrypted. The maximum is 500
+                                output pages per PDF.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Can I use English voice commands without uploading audio?</summary>
+                            <p>
+                                Choose a Whisper model in View, then select Speak and allow microphone access.
+                                Stop after a short phrase such as “Add a red circle in the top right corner”.
+                                The microphone stops after 20 seconds. Recognition runs in this browser. The
+                                first use downloads model files and a shared runtime. Review the transcript,
+                                correct any mistakes and apply it. Navigation phrases such as “zoom in” work
+                                directly. Use Plan with Qwen for more complex requests. Unsupported commands
+                                may need manual editing. Hide PhotoZone AI or turn off AI tools in View.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>How can I personalize certificates in bulk?</summary>
+                            <p>
+                                Upload a CSV with recipient details, add merge fields and generate a unique QR
+                                link for each person. Search 5,760 command recipes in Assistant, customize
+                                them and check a command across all project pages before applying. Text
+                                controls include a searchable font list with 4,470 faces from 1,470 families,
+                                bold, italic, underline, strikethrough, highlighting, tracking and a
+                                point-based height limit. Text automatically shrinks to fit its box.
+                            </p>
+                        </details>
                         <details>
                             <summary>Can I describe changes in my own words?</summary>
                             <p>
@@ -245,11 +315,11 @@
                         <details>
                             <summary>Can I add my own logo to a QR code?</summary>
                             <p>
-                                Select the QR layer, choose Upload QR logo and use a PNG, JPEG or WebP image.
-                                Adjust the logo from 8% to 18% of the code width. Logo mode uses high error
-                                correction and a white backing. A small printed code, long address or large
-                                logo can still fail to scan. Test each exported link on a phone at the
-                                intended print size.
+                                Select the QR layer, choose Upload QR logo and use a SVG, PNG, JPEG, WebP,
+                                AVIF, GIF or BMP image. Adjust the logo from 8% to 18% of the code width. Logo
+                                mode uses high error correction and a white backing. A small printed code,
+                                long address or large logo can still fail to scan. Test each exported link on
+                                a phone at the intended print size.
                             </p>
                         </details>
                         <details>
@@ -292,7 +362,7 @@
                         <details>
                             <summary>Which layouts and elements are included?</summary>
                             <p>
-                                Explore 10,532 editable templates, 10,564 vector elements and 1,470 font
+                                Explore 60,532 editable templates, 30,564 vector elements and 1,470 font
                                 families. The library combines layout families, subjects, motifs, typography
                                 and award styles. Filter by print size or social format, and star favorites in
                                 this browser. Instagram square and portrait export at 1080 × 1080 and 1080 ×
