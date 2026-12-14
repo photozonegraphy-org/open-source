@@ -349,3 +349,105 @@ body {
         padding: 22px 10px;
     }
 }
+
+.pzconvert {
+    & #livePanel {
+        border-top: 1px solid var(--line);
+    }
+    & .liveBar,
+    & .liveInfo {
+        padding: 12px 16px;
+    }
+    & .liveTools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+    & #liveStage {
+        position: relative;
+        overflow: auto;
+        max-height: min(52vh, 540px);
+        background: #1a2736;
+        overscroll-behavior: contain;
+    }
+    & #liveEmpty {
+        display: grid;
+        place-items: center;
+        min-height: 230px;
+        padding: 18px;
+        color: white;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+    & #liveCanvas {
+        display: block;
+        margin: auto;
+        max-width: none;
+        background: repeating-conic-gradient(#e2e6ea 0 25%, white 0 50%) 0/18px 18px;
+    }
+    & #liveCanvas.zoomed {
+        cursor: grab;
+        touch-action: none;
+    }
+    & #liveCanvas.zoomed:active {
+        cursor: grabbing;
+    }
+    & .liveInfo {
+        display: grid;
+        gap: 3px;
+        overflow-wrap: anywhere;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+    }
+    & #liveName {
+        font-size: 14px;
+    }
+    & #liveStatus[data-error] {
+        color: #a3172d;
+    }
+    & #queue .entry {
+        padding: 10px 14px;
+    }
+    & #queue .current {
+        background: var(--pale);
+        border-left: 3px solid var(--focus);
+    }
+    & #queue .fileThumb {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+        background: #e1e8ee;
+        border-radius: 4px;
+    }
+    & #queue .entry > div {
+        flex-basis: 120px;
+    }
+    & #inputs:has(#livePanel:not([hidden])) #queue {
+        max-height: 230px;
+    }
+    & #livePage {
+        max-width: 145px;
+    }
+    & #status {
+        overflow-wrap: anywhere;
+    }
+}
+@media (max-width: 500px) {
+    .pzconvert .liveBar,
+    .pzconvert .liveInfo {
+        padding: 10px;
+    }
+    .pzconvert .liveTools button,
+    .pzconvert .liveTools select {
+        padding: 8px;
+        font-size: 12px;
+    }
+    .pzconvert #queue .entry {
+        padding: 8px;
+    }
+    .pzconvert #queue .fileThumb {
+        width: 36px;
+        height: 36px;
+    }
+}

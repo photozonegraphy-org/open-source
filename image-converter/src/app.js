@@ -193,7 +193,12 @@
             throw Error('File contents do not match the expected ' + f + ' signature.');
         if (advanced.includes(f)) return raster(await magick(file, f));
         const bitmap = await createImageBitmap(file);
-        check(bitmap.width, bitmap.height);
+        try {
+            check(bitmap.width, bitmap.height);
+        } catch (e) {
+            bitmap.close();
+            throw e;
+        }
         return bitmap;
     }
     async function loadPDF(file) {
@@ -236,10 +241,11 @@
             page.cleanup();
         }
     }
-    function transform(img, o) {
+    function transform(img, o, scale = 1) {
         const { w, h, dw, dh } = dimensions(img.width, img.height, o),
-            c = make(w, h),
+            c = make(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale))),
             g = c.getContext('2d');
+        g.scale(c.width / w, c.height / h);
         if (o.flatten || ['JPEG', 'PPM', 'PGM', 'PCX', 'BMP', 'GIF'].includes(o.format)) {
             g.fillStyle = o.matte;
             g.fillRect(0, 0, w, h);
@@ -350,13 +356,295 @@
         $('zip').disabled = true;
         $('proof').removeAttribute('src');
     }
+    // Preview and export share the decoder, PDF reader and worker. Serialize them so
+    // rapid edits cannot replace a worker's reply handler or render a stale frame.
+    const liveCanvas = $('liveCanvas'),
+        stage = $('liveStage'),
+        thumbs = new WeakMap();
+    let selected,
+        cache,
+        frame,
+        version = 0,
+        timer,
+        serial = Promise.resolve(),
+        original = false,
+        drag,
+        displayBrightness = 100;
+    function liveStatus(message, error = false) {
+        put('liveStatus', message);
+        $('liveStatus').toggleAttribute('data-error', error);
+    }
+    function forgetSource() {
+        release(cache?.image);
+        cache = null;
+    }
+    function forgetFrame() {
+        release(frame);
+        frame = null;
+    }
+    function fileKey(file, o) {
+        const f = input(file.name);
+        if (raw.includes(f)) return [o.wb, o.bright, o.half].join('/');
+        if (f === 'PDF') return [o.range, o.dpi, o.transparent, o.matte, val('livePage')].join('/');
+        return f === 'SVG' ? String(o.svg) : '';
+    }
+    function same(file, o) {
+        return cache?.file === file && cache.key === fileKey(file, o);
+    }
+    function sizeLive() {
+        if (liveCanvas.hidden) return;
+        const zoom = num('liveZoom');
+        const factor = Math.min(
+            stage.clientWidth / liveCanvas.width,
+            Math.min(innerHeight * 0.52, 540) / liveCanvas.height,
+        );
+        liveCanvas.style.width = Math.max(1, Math.floor(liveCanvas.width * factor * zoom)) + 'px';
+        liveCanvas.style.height = 'auto';
+        liveCanvas.classList.toggle('zoomed', zoom > 1);
+    }
+    new ResizeObserver(sizeLive).observe(stage);
+    function paint() {
+        const img = original ? (cache?.file === selected ? cache.image : null) : frame;
+        if (!img) return;
+        const scale = Math.min(1, 1800 / Math.max(img.width, img.height));
+        const width = Math.max(1, Math.round(img.width * scale)),
+            height = Math.max(1, Math.round(img.height * scale));
+        if (liveCanvas.width !== width) liveCanvas.width = width;
+        if (liveCanvas.height !== height) liveCanvas.height = height;
+        const g = liveCanvas.getContext('2d');
+        g.clearRect(0, 0, width, height);
+        g.drawImage(img, 0, 0, width, height);
+        liveCanvas.style.filter = '';
+        liveCanvas.hidden = false;
+        $('liveEmpty').hidden = true;
+        sizeLive();
+    }
+    function mode(showOriginal) {
+        original = showOriginal;
+        $('original').setAttribute('aria-pressed', original);
+        $('edited').setAttribute('aria-pressed', !original);
+        paint();
+    }
+    function empty(message) {
+        liveCanvas.style.filter = '';
+        liveCanvas.hidden = true;
+        liveCanvas.width = liveCanvas.height = 1;
+        $('liveEmpty').hidden = false;
+        put('liveEmpty', message);
+        put('liveSize', '');
+    }
+    function resetPage() {
+        $('livePage').replaceChildren();
+        $('livePage').hidden = true;
+    }
+    function selectFile(index) {
+        const file = files[index];
+        if (selected !== file) {
+            task?.cancel();
+            abort?.();
+            selected = file;
+            resetPage();
+            forgetFrame();
+            empty('Opening file…');
+            $('liveZoom').value = '1';
+            stage.scrollLeft = stage.scrollTop = 0;
+            mode(false);
+        }
+        sync();
+        schedule(0);
+    }
+    function updateThumb(file, image) {
+        const scale = Math.min(1, 96 / Math.max(image.width, image.height));
+        const c = make(
+            Math.max(1, Math.round(image.width * scale)),
+            Math.max(1, Math.round(image.height * scale)),
+        );
+        c.getContext('2d').drawImage(image, 0, 0, c.width, c.height);
+        thumbs.set(file, c.toDataURL('image/png'));
+        release(c);
+        const thumb = $('queue').children[files.indexOf(file)]?.querySelector('img');
+        if (thumb) {
+            thumb.src = thumbs.get(file);
+            thumb.hidden = false;
+        }
+    }
+    async function openPreview(file, o) {
+        const fmt = input(file.name);
+        if (fmt !== 'PDF') return decode(file, fmt, o);
+        const pdf = await loadPDF(file);
+        try {
+            const selection = pages(o.range, pdf.numPages);
+            if (selection.length > 100) throw Error('Select up to 100 pages with a page range.');
+            const page = $('livePage'),
+                previous = Number(page.value);
+            if (selected !== file || o.range !== val('range')) throw Error('Selection changed.');
+            page.replaceChildren(...selection.map((n) => new Option('Page ' + n + ' of ' + pdf.numPages, n)));
+            page.value = selection.includes(previous) ? previous : selection[0];
+            page.hidden = selection.length < 2;
+            const rendered = Number(page.value);
+            const result = await pageImage(pdf, rendered, o);
+            if (rendered !== num('livePage')) {
+                release(result);
+                throw Error('Page selection changed.');
+            }
+            return result;
+        } finally {
+            await pdf.destroy();
+        }
+    }
+    async function renderLive(id) {
+        if (version !== id || busy || !selected) return;
+        const file = selected,
+            o = options();
+        let draft, proof;
+
+        try {
+            if (!same(file, o)) {
+                forgetSource();
+                const image = await openPreview(file, o);
+                if (selected !== file || (input(file.name) === 'PDF' && id !== version)) {
+                    release(image);
+                    return;
+                }
+                cache = { file, key: fileKey(file, o), image };
+                updateThumb(file, image);
+            }
+            if (id !== version) return;
+            displayBrightness = o.bright;
+            const image = cache.image;
+            const dims = dimensions(image.width, image.height, o);
+            const scale = Math.min(1, 1600 / Math.max(dims.w, dims.h));
+            put(
+                'liveSize',
+                image.width + ' × ' + image.height + ' px → ' + dims.w + ' × ' + dims.h + ' px · ' + o.format,
+            );
+            draft = transform(image, o, scale);
+            forgetFrame();
+            frame = draft;
+            draft = null;
+            paint();
+            if (input(file.name) === 'PDF' && o.format === 'PDF')
+                throw Error('Choose an image destination for PDF pages.');
+            liveStatus('Checking ' + o.format + ' preview…');
+            const result = await output(frame, o);
+            proof = result.proof;
+            if (id !== version) return;
+            forgetFrame();
+            frame = proof;
+            proof = null;
+            paint();
+            if (o.format === 'PDF')
+                liveStatus(
+                    'Page preview · ' +
+                        (dims.w / o.outDpi).toFixed(2) +
+                        ' × ' +
+                        (dims.h / o.outDpi).toFixed(2) +
+                        ' in at ' +
+                        o.outDpi +
+                        ' DPI',
+                );
+            else
+                liveStatus(
+                    scale < 1
+                        ? 'Scaled preview · Convert for full resolution and exact file size.'
+                        : 'Encoded preview · ' +
+                              size(result.blob.size) +
+                              ' (' +
+                              result.blob.size.toLocaleString() +
+                              ' bytes)',
+                );
+        } catch (e) {
+            if (id !== version) return;
+            liveCanvas.style.filter = '';
+            if (!same(file, o)) {
+                empty('Preview unavailable');
+                forgetFrame();
+            } else {
+                forgetFrame();
+                mode(true);
+            }
+            liveStatus(e.message || 'Unable to preview this file.', true);
+        } finally {
+            release(draft);
+            release(proof);
+        }
+    }
+    function invalidate() {
+        clearTimeout(timer);
+        version++;
+    }
+    function schedule(delay = 110) {
+        invalidate();
+        const id = version;
+        $('livePanel').hidden = !files.length;
+        $('drop').hidden = !!files.length;
+        if (!selected) {
+            task?.cancel();
+            abort?.();
+            forgetFrame();
+            forgetSource();
+            empty('Opening file…');
+            codec?.terminate();
+            codec = null;
+            return;
+        }
+        stopped = false;
+        put('liveName', selected.name + ' · ' + size(selected.size));
+        liveStatus(
+            same(selected, options())
+                ? 'Updating preview…'
+                : 'Opening ' + input(selected.name) + ' on this device…',
+        );
+        timer = setTimeout(() => {
+            serial = serial.then(() => renderLive(id));
+        }, delay);
+    }
+    $('original').onclick = () => mode(true);
+    $('edited').onclick = () => mode(false);
+    $('livePage').onchange = () => schedule(0);
+    $('liveZoom').onchange = () => {
+        const x = (stage.scrollLeft + stage.clientWidth / 2) / stage.scrollWidth;
+        const y = (stage.scrollTop + stage.clientHeight / 2) / stage.scrollHeight;
+        sizeLive();
+        stage.scrollLeft = stage.scrollWidth * x - stage.clientWidth / 2;
+        stage.scrollTop = stage.scrollHeight * y - stage.clientHeight / 2;
+    };
+    liveCanvas.onpointerdown = (e) => {
+        if (!e.isPrimary || num('liveZoom') === 1) return;
+        liveCanvas.setPointerCapture(e.pointerId);
+        drag = { x: stage.scrollLeft + e.clientX, y: stage.scrollTop + e.clientY };
+    };
+    liveCanvas.onpointermove = (e) => {
+        if (drag && e.isPrimary) {
+            stage.scrollLeft = drag.x - e.clientX;
+            stage.scrollTop = drag.y - e.clientY;
+        }
+    };
+    liveCanvas.onpointerup =
+        liveCanvas.onpointercancel =
+        liveCanvas.onlostpointercapture =
+            () => (drag = null);
+    $('addFiles').onclick = () => $('files').click();
+
     function sync() {
         const o = options();
         $('queue').replaceChildren();
         files.forEach((file, i) => {
             const item = row(file.name, size(file.size) + ' · ' + input(file.name));
+            const thumb = document.createElement('img');
+            thumb.className = 'fileThumb';
+            thumb.alt = '';
+            thumb.hidden = !thumbs.has(file);
+            if (!thumb.hidden) thumb.src = thumbs.get(file);
+            item.prepend(thumb);
+            item.classList.toggle('current', selected === file);
+            if (files.length > 1) {
+                const show = action(item, selected === file ? 'Viewing' : 'Preview', () => selectFile(i));
+                show.disabled = selected === file;
+            }
             action(item, 'Remove', () => {
                 files.splice(i, 1);
+                if (file === selected) selectFile(Math.min(i, files.length - 1));
                 changed();
             });
             $('queue').append(item);
@@ -393,9 +681,24 @@
         );
         put('convert', files.length > 1 ? 'Convert ' + files.length + ' files' : 'Convert to ' + o.format);
     }
-    function changed() {
+    function changed(e) {
         clearResults();
-        sync();
+        if (e?.target.id === 'range') resetPage();
+        if (e && e.target.id !== 'suffix' && original) mode(false);
+        if (
+            e?.target.id === 'bright' &&
+            selected &&
+            raw.includes(input(selected.name)) &&
+            !liveCanvas.hidden
+        ) {
+            // Immediate visual feedback while LibRaw develops the exact exposure.
+            liveCanvas.style.filter = 'brightness(' + num('bright') / displayBrightness + ')';
+        }
+        if (!files.includes(selected)) selectFile(0);
+        else {
+            sync();
+            if (e?.target.id !== 'suffix') schedule(e?.target.id === 'bright' ? 230 : 80);
+        }
         say(
             files.length
                 ? 'Ready. Check the settings and convert to verify each output.'
@@ -405,6 +708,7 @@
     function add(list) {
         if (busy) return;
         let failed = [];
+        const before = files.length;
         for (const f of list) {
             try {
                 input(f.name);
@@ -420,7 +724,10 @@
                 failed.push(f.name + ' · ' + e.message);
             }
         }
-        changed();
+        if (files.length > before) {
+            selectFile(before);
+            changed();
+        }
         if (failed.length) say(failed.join(' / '));
     }
     function preview(r) {
@@ -485,6 +792,10 @@
         stopped = false;
         clearResults();
         lock(true);
+        invalidate();
+        say('Preparing conversion…');
+        await serial;
+        if (cache && !same(selected, options())) forgetSource();
         $('status').closest('section').scrollIntoView({ block: 'center' });
         let failures = 0,
             attempts = 0;
@@ -522,10 +833,15 @@
                                     ' → ' +
                                     o.format,
                             );
-                            source = n ? await pageImage(pdf, n, o) : await decode(file, fmt, o);
+                            const cached = same(file, o) && (!n || n === num('livePage'));
+                            source = cached
+                                ? cache.image
+                                : n
+                                  ? await pageImage(pdf, n, o)
+                                  : await decode(file, fmt, o);
                             halt();
                             c = transform(source, o);
-                            release(source);
+                            if (!cached) release(source);
                             source = null;
                             encoded = await output(c, o);
                             halt();
@@ -541,7 +857,7 @@
                             report(file.name + (n ? ' · page ' + n : ''), e);
                             if (n && !stopped && totalBytes > 340000000) break;
                         } finally {
-                            release(source);
+                            if (source !== cache?.image) release(source);
                             release(c);
                             release(encoded?.proof);
                         }
@@ -556,6 +872,17 @@
             codec?.terminate();
             codec = null;
             lock(false);
+            if (
+                !stopped &&
+                (!same(selected, options()) ||
+                    !frame ||
+                    /Opening |Updating |Checking /.test($('liveStatus').textContent))
+            )
+                schedule(0);
+            if (stopped) {
+                liveCanvas.style.filter = '';
+                liveStatus('Conversion canceled. Adjust settings to preview again.');
+            }
             put(
                 'summary',
                 results.length +
@@ -605,8 +932,8 @@
         add(e.target.files);
         e.target.value = '';
     };
-    $('drop').ondragover = (e) => e.preventDefault();
-    $('drop').ondrop = (e) => {
+    $('inputs').ondragover = (e) => e.preventDefault();
+    $('inputs').ondrop = (e) => {
         e.preventDefault();
         add(e.dataTransfer.files);
     };
@@ -621,6 +948,8 @@
     $('settings').oninput = changed;
     $('reset').onclick = () => {
         HTMLFormElement.prototype.reset.call($('settings'));
+        resetPage();
+        mode(false);
         changed();
     };
     $('proof').onclick = () => $('proof').classList.toggle('actual');

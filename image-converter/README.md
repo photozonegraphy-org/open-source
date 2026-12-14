@@ -10,6 +10,12 @@ From the repository root with a current Node.js release, run `node image-convert
 
 For hosting, serve JS and MJS as JavaScript and WASM as application/wasm. Allow blob workers, WebAssembly and CORS access to the public modules, fonts and binaries from the website origin. Avoid changing the relative paths. ImageMagick, LibRaw and PDF.js load on demand.
 
+## Live preview
+
+Choose or drop a file to open the first new item. In a batch, use Preview beside any other file. Original shows the decoded source with the chosen RAW, PDF or SVG import settings. Preview applies output dimensions, effects, transparency handling and encoding. Switch PDF pages in the preview bar. Zoom and drag to inspect the image. RAW brightness shows an approximate change during dragging and is replaced by the developed result.
+
+Large previews use a 1,600 px maximum edge before encoding. Only unscaled image previews show encoded byte counts. Convert uses the requested dimensions and verifies the finished files. Some RAW files take several seconds to develop on the device. Clear all releases the working preview.
+
 ## Input and output
 
 | Files | Operation |

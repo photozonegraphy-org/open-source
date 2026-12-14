@@ -130,12 +130,12 @@
                 ]
             }
         </script>
-        <link rel="stylesheet" href="./assets/studio.css" />
+        <link rel="stylesheet" href="./assets/studio.css?v=preview1" />
         <script defer src="./vendor/jszip/jszip.min.js"></script>
         <script defer src="./vendor/pdf-lib.min.js"></script>
         <script defer src="./src/worker.js"></script>
         <script defer src="./src/core.js"></script>
-        <script defer src="./src/app.js"></script>
+        <script defer src="./src/app.js?v=preview1"></script>
     </head>
     <body>
         <main class="pzconvert">
@@ -168,6 +168,36 @@
                                 >
                                     Choose files</button
                                 ><small>120 MB per file · 300 MB per batch · 40 MP per image</small>
+                            </div>
+                            <div id="livePanel" hidden>
+                                <div class="row liveBar">
+                                    <div class="liveTools">
+                                        <button id="original" aria-pressed="false">Original</button
+                                        ><button id="edited" aria-pressed="true">Preview</button>
+                                    </div>
+                                    <div class="liveTools">
+                                        <select id="livePage" aria-label="Preview PDF page" hidden></select>
+                                        <select id="liveZoom" aria-label="Preview magnification">
+                                            <option value="1">Fit</option>
+                                            <option value="1.5">1.5×</option>
+                                            <option value="2">2×</option>
+                                            <option value="4">4×</option>
+                                        </select>
+                                        <button id="addFiles">Add files</button>
+                                    </div>
+                                </div>
+                                <div id="liveStage">
+                                    <canvas
+                                        id="liveCanvas"
+                                        hidden
+                                        aria-label="Selected image preview"
+                                    ></canvas
+                                    ><span id="liveEmpty">Opening file…</span>
+                                </div>
+                                <div class="liveInfo">
+                                    <b id="liveName"></b><span id="liveSize"></span
+                                    ><small id="liveStatus" role="status"></small>
+                                </div>
                             </div>
                             <div id="queue"></div>
                         </section>
