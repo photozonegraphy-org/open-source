@@ -22,6 +22,7 @@ PhotoZone Graphy is a digital platform focused on photography, creative technolo
 | PDF Compressor | Reduce PDFs locally, clean scans, compare pages and export a batch ZIP. | [Documentation](./pdf-compressor/README.md) · [Open tool](./pdf-compressor/) | Browser tool |
 | Color Palette Extractor | Extract image colors, inspect contrast and recolor selected areas. | [Documentation](./color-palette-extractor/README.md) · [Open tool](./color-palette-extractor/) | Browser tool |
 | Universal Image Converter | Convert image batches, camera files, static SVG and PDF pages locally. | [Documentation](./image-converter/README.md) · [Open tool](./image-converter/) | Browser tool |
+| Passport Photo Maker | Prepare passport and visa photos with local face detection, size lookup, compression and print sheets. | [Documentation](./passport-photo/README.md) · [Open tool](./passport-photo/) | Browser tool |
 | Background Blur | AI and manual background blur, editable focus masks, bokeh, color and crops. | [Documentation](./bg-blur/README.md) · [Open tool](./bg-blur/) | Browser tool |
 | Watermark Studio | Batch logo and text watermarks, local fonts, crops and AI logo cleanup. | [Documentation](./watermark/README.md) · [Open tool](./watermark/) | Browser tool |
 | AI Background Remover | On-device portrait and object cutouts, manual masks, effects and export. | [Documentation](./bg-remover/README.md) · [Open tool](./bg-remover/) | Browser tool |

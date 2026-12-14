@@ -1,0 +1,9 @@
+# PhotoZone Graphy Passport Photo Maker
+
+> Free private in-browser photo preparation for passport, visa and ID applications. No account or photo upload is required.
+
+- [Website tool](https://photozonegraphy.com/tools/passport-photo)
+- [Standalone photo editor](https://opensource.photozonegraphy.com/passport-photo/)
+- [Open source and offline instructions](https://github.com/photozonegraphy-org/open-source/tree/main/passport-photo)
+
+Search destinations, document types and measurements. The tool has local face detection, manual cropping, JPEG compression, PNG, millimetre, centimetre, inch and pixel conversion, and printable PDF sheets. The directory distinguishes source-checked routes from secondary templates. It does not certify acceptance. Requirements change. Follow the issuing authority where unedited originals, studio photos or in-person capture are required. Optional personal-use filters and background blur may invalidate a submission.

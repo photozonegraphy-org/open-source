@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <link rel="icon" href="data:," />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Open Source Passport Photo Maker · Private ID Photo Editor | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Make a passport, visa or ID photo privately in your browser. Search by country or size, auto-crop faces, resize in mm or pixels, compress JPEGs and make PDF print sheets."
+        />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/passport-photo/" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta property="og:title" content="Passport Photo Maker | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Make a passport, visa or ID photo privately in your browser. Search by country or size, auto-crop faces, resize in mm or pixels, compress JPEGs and make PDF print sheets."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/passport-photo/" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Passport Photo Maker | PhotoZone Graphy" />
+        <meta
+            name="twitter:description"
+            content="Make a passport, visa or ID photo privately in your browser. Search by country or size, auto-crop faces, resize in mm or pixels, compress JPEGs and make PDF print sheets."
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Graphy Passport Photo Maker",
+                        "url": "https://opensource.photozonegraphy.com/passport-photo/",
+                        "description": "Make a passport, visa or ID photo privately in your browser. Search by country or size, auto-crop faces, resize in mm or pixels, compress JPEGs and make PDF print sheets.",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Any",
+                        "featureList": [
+                            "Search photo sizes by country, document or dimensions",
+                            "On-device face alignment and manual cropping",
+                            "Convert mm, cm, inches and pixels",
+                            "JPEG size target",
+                            "Print multiple ID photos on a PDF sheet"
+                        ],
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Passport Photo Maker",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/passport-photo",
+                        "url": "https://opensource.photozonegraphy.com/passport-photo/",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/passport-photo/LICENSE"
+                    },
+                    {
+                        "@type": "HowTo",
+                        "name": "Prepare a passport or visa photo locally",
+                        "step": [
+                            {
+                                "@type": "HowToStep",
+                                "text": "Check the photo size and submission route with the issuing authority."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "text": "Choose a portrait and adjust the crop guides."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "text": "Review pixel dimensions, print size and compression."
+                            },
+                            {
+                                "@type": "HowToStep",
+                                "text": "Inspect the encoded photo or download a print sheet."
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Does PhotoZone upload or store my passport photo?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The editor decodes the photo locally and keeps it in browser memory while you work. Face detection and optional portrait masking download software to your browser. Your image is never sent to a photo-processing server by this tool. Clear photo releases the working copy. Downloaded files stay on your device. The standalone version contains no analytics."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I find countries using a 35 × 45 mm photo?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Leave the country blank, enter width 35 and height 45, then choose mm. Use the purpose filter to separate passport, visa and other formats. Results match listed dimensions only. They do not prove your application will be accepted."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I use this for every country?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Search 250 countries and territories by name or code. Authority-linked entries are shown first. Secondary references are optional. Issuers can use different sizes by application route, require in-person capture or prohibit home-made photos. If there is no documented size for your route, use Custom size after checking the authority. Never assume a universal passport size."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I blur the background or improve my face?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "For official applications use an unaltered photo unless your authority explicitly permits changes. Do not disguise features or edit the background. Personal-use adjustments and on-device portrait blur are disabled by default. A plain, evenly lit background at capture is preferable."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I compress a visa photo to a KB limit?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Select JPEG and enter the maximum KB. The editor measures the encoded file including resolution metadata and adjusts quality without changing pixel dimensions. One KB is 1,000 bytes. If the target is missed or the photo looks degraded, check the permitted dimensions and reshoot if needed."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I print at the correct size?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Choose a paper size, copies, gap and margins. Download the PDF and print at actual size. Check the result with a ruler. A digital-only requirement has no unique physical size without a print resolution."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Is this an official biometric compliance check?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. Face detection estimates placement. It cannot certify head measurements, lighting, recency, print quality or acceptance. The US and other countries can require different sizes for printed and digital applications."
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Passport Photo Maker",
+                                "item": "https://opensource.photozonegraphy.com/passport-photo/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/studio.css" />
+        <script defer src="./vendor/pdf-lib.min.js"></script>
+        <script defer src="./../bg-remover/src/ai.js"></script>
+        <script defer src="./src/face.js"></script>
+        <script defer src="./src/catalog.js"></script>
+        <script defer src="./src/core.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzpass">
+            <div class="inner">
+                <nav><a href="../">PhotoZone Graphy Open Source</a> / ID photos</nav>
+                <div class="title">
+                    <div>
+                        <h1>Passport Photo Maker</h1>
+                        <p>Find a document size, frame your portrait and save a photo or print sheet.</p>
+                    </div>
+                    <a href="#open-source">About the open-source project</a>
+                </div>
+
+                <section class="sheet pad directory">
+                    <div class="row">
+                        <h2>Find a photo size</h2>
+                        <button id="custom">Custom size</button>
+                    </div>
+                    <div class="searchgrid">
+                        <label
+                            >Country or territory<input
+                                type="search"
+                                id="country"
+                                placeholder="Country, code or 35 × 45"
+                                autocomplete="off"
+                        /></label>
+                        <label
+                            >Purpose<select id="purpose">
+                                <option value="">All purposes</option>
+                                <option value="passport">Passport</option>
+                                <option value="visa">Visa</option>
+                                <option value="id">ID card</option>
+                                <option value="work">Work &amp; residence</option>
+                                <option value="education">Education</option>
+                                <option value="licence">Driving licence</option>
+                                <option value="other">Other</option>
+                            </select></label
+                        >
+                        <label
+                            >Width<input type="number" id="findW" placeholder="35" min="0" step="any"
+                        /></label>
+                        <label
+                            >Height<input type="number" id="findH" placeholder="45" min="0" step="any"
+                        /></label>
+                        <label
+                            >Units<select id="findUnit">
+                                <option>mm</option>
+                                <option>cm</option>
+                                <option value="in">inches</option>
+                                <option>px</option>
+                            </select></label
+                        ><button id="clearSearch">Clear</button>
+                    </div>
+                    <div class="row">
+                        <small id="found"></small
+                        ><label
+                            ><input type="checkbox" id="official" checked /> Only sizes checked against
+                            authority pages</label
+                        >
+                    </div>
+                    <details id="countryMatches" hidden>
+                        <summary>Matching destinations</summary>
+                        <div id="destinations" class="row"></div>
+                    </details>
+                    <div id="matches"></div>
+                    <button id="more" hidden>Show more</button>
+                    <small id="warning"
+                        >Requirements change. Match the document, country, application route and date with the
+                        issuing authority before submitting. A size match alone cannot establish
+                        acceptance.</small
+                    >
+                </section>
+                <div class="work">
+                    <div class="desk">
+                        <div class="pad row">
+                            <button class="primary" id="open">Choose photo</button
+                            ><input
+                                id="file"
+                                hidden
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp,image/avif,image/bmp"
+                            /><span id="filename">JPEG, PNG, WebP, AVIF or BMP</span
+                            ><button id="clear">Clear photo</button>
+                        </div>
+                        <div id="stage">
+                            <div id="placeholder">
+                                <svg viewBox="0 0 180 218" width="172" fill="none" aria-hidden="true">
+                                    <rect
+                                        x="1"
+                                        y="1"
+                                        width="178"
+                                        height="216"
+                                        stroke="#7793ad"
+                                        stroke-dasharray="4 5"
+                                    />
+                                    <path
+                                        d="M21 217C23 153 60 175 70 141 Q88 158 110 141 C121 174 157 155 159 217"
+                                        fill="#7793ad"
+                                    />
+                                    <ellipse cx="90" cy="86" rx="48" ry="61" fill="#7793ad" />
+                                    <path stroke="#92edda" stroke-dasharray="6 4" d="M0 86H180M90 0V218" />
+                                    <path
+                                        stroke="white"
+                                        stroke-width="3"
+                                        d="M1 28V1H28M152 1H179V28M1 190V217H28M152 217H179V190"
+                                    />
+                                </svg>
+                                <h2>Drop a portrait here</h2>
+                                <p>Or paste a photo from your clipboard</p>
+                            </div>
+                            <div id="frame" hidden>
+                                <canvas
+                                    id="preview"
+                                    tabindex="0"
+                                    aria-label="Crop preview. Drag the photo or use arrow keys to position it."
+                                ></canvas
+                                ><img hidden id="live" alt="" />
+                                <div id="guide" aria-hidden="true">
+                                    <div></div>
+                                    <i></i><em></em>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pad stack">
+                            <div class="row">
+                                <button id="auto">Auto crop</button><button id="center">Center</button
+                                ><button id="left" aria-label="Rotate left">↶ 90°</button
+                                ><button id="right" aria-label="Rotate right">↷ 90°</button
+                                ><label><input id="showGuide" type="checkbox" checked /> Guides</label>
+                            </div>
+                            <div class="pair">
+                                <label
+                                    >Zoom <output id="zv"></output
+                                    ><input id="zoom" type="range" min="100" max="800" value="100" /></label
+                                ><label
+                                    >Straighten <output id="av"></output
+                                    ><input id="angle" type="range" min="-20" max="20" step=".1" value="0"
+                                /></label>
+                            </div>
+                            <p id="faceStatus" role="status">
+                                Auto crop runs on this device. Drag to refine. Guides are approximate and
+                                excluded from downloads.
+                            </p>
+                            <details>
+                                <summary>Manual head alignment</summary>
+                                <label
+                                    >Head height guide <output id="hv"></output
+                                    ><input id="head" type="range" min="35" max="90" value="72" /></label
+                                ><label
+                                    >Top margin guide <output id="tv"></output
+                                    ><input id="top" type="range" min="0" max="30" value="10"
+                                /></label>
+                                <p>
+                                    Align the crown and chin to the horizontal lines. The oval is a visual
+                                    guide only.
+                                </p>
+                            </details>
+                        </div>
+                    </div>
+                    <div class="side">
+                        <div class="pad stack">
+                            <h2 id="chosen">Custom photo</h2>
+                            <div id="reference"></div>
+                            <div class="trio">
+                                <label
+                                    >Width<input
+                                        id="w"
+                                        type="number"
+                                        value="35"
+                                        min="0.01"
+                                        step="any" /></label
+                                ><label
+                                    >Height<input
+                                        id="h"
+                                        type="number"
+                                        value="45"
+                                        min="0.01"
+                                        step="any" /></label
+                                ><label
+                                    >Unit<select id="unit">
+                                        <option>mm</option>
+                                        <option>cm</option>
+                                        <option value="in">inches</option>
+                                        <option>px</option>
+                                    </select></label
+                                >
+                            </div>
+                            <div id="quick" class="row">
+                                <button data-size="35,45,mm">35 × 45 mm</button
+                                ><button data-size="2,2,in">2 × 2 in</button
+                                ><button data-size="600,600,px">600 px square</button>
+                            </div>
+                            <div class="pair">
+                                <label
+                                    >Resolution (DPI)<input
+                                        id="dpi"
+                                        type="number"
+                                        value="300"
+                                        min="72"
+                                        max="1200"
+                                        step="1" /></label
+                                ><label
+                                    >File type<select id="format">
+                                        <option>JPEG</option>
+                                        <option>PNG</option>
+                                    </select></label
+                                >
+                            </div>
+                            <div id="measures"></div>
+                            <div id="compression">
+                                <label
+                                    >JPEG quality <output id="qv"></output
+                                    ><input id="quality" type="range" min="20" max="100" value="94" /></label
+                                ><label
+                                    >Maximum KB (optional)<input
+                                        id="limit"
+                                        type="number"
+                                        min="1"
+                                        step="any"
+                                        placeholder="No limit"
+                                /></label>
+                            </div>
+                            <details id="edits">
+                                <summary>Enhancement &amp; background</summary>
+                                <div class="stack">
+                                    <p class="alert">
+                                        Many authorities prohibit retouching, filters and background changes.
+                                        Use these options for personal copies only.
+                                    </p>
+                                    <label
+                                        ><input type="checkbox" id="creative" /> Enable edits for personal
+                                        use</label
+                                    >
+                                    <div class="stack" id="creativePanel" hidden>
+                                        <label
+                                            >Look<select id="look">
+                                                <option value="none">Natural</option>
+                                                <option value="enhance">Auto enhance</option>
+                                                <option value="mono">Monochrome</option>
+                                                <option value="warm">Warm</option>
+                                                <option value="cool">Cool</option>
+                                                <option value="soft">Soft contrast</option>
+                                            </select></label
+                                        >
+                                        <label
+                                            >Brightness <output id="bv"></output
+                                            ><input
+                                                id="brightness"
+                                                type="range"
+                                                min="-60"
+                                                max="60"
+                                                value="0" /></label
+                                        ><label
+                                            >Contrast <output id="cv"></output
+                                            ><input
+                                                id="contrast"
+                                                type="range"
+                                                min="50"
+                                                max="160"
+                                                value="100" /></label
+                                        ><label
+                                            >Saturation <output id="sv"></output
+                                            ><input
+                                                id="saturation"
+                                                type="range"
+                                                min="0"
+                                                max="180"
+                                                value="100"
+                                        /></label>
+                                        <button id="ai">Load portrait AI &amp; isolate background</button
+                                        ><small id="aiStatus"
+                                            >Uses the Background Blur model on your device. First use loads
+                                            the model (~6.6 MB) and shared runtime if needed.</small
+                                        >
+                                        <div id="bgControls" hidden>
+                                            <label
+                                                >Background<select id="bg">
+                                                    <option value="original">Original</option>
+                                                    <option value="blur">Lens blur</option>
+                                                    <option value="solid">Solid color</option>
+                                                </select></label
+                                            ><label
+                                                >Blur strength<input
+                                                    type="range"
+                                                    id="blur"
+                                                    min="1"
+                                                    max="30"
+                                                    value="9" /></label
+                                            ><label
+                                                >Color <input id="color" type="color" value="#ffffff"
+                                            /></label>
+                                        </div>
+                                        <button id="resetFX">Reset edits</button>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+                <section class="sheet pad">
+                    <div class="row">
+                        <h2>Export</h2>
+                        <span id="actual" role="status"></span>
+                    </div>
+                    <p id="notice"></p>
+                    <div class="row">
+                        <button id="download" class="primary" disabled>Download photo</button
+                        ><button id="proof" disabled>Inspect encoded file</button>
+                    </div>
+                    <div id="inspect" hidden><img id="encoded" alt="Actual encoded photo" /></div>
+                    <details>
+                        <summary>Print multiple copies on one PDF</summary>
+                        <div class="stack">
+                            <div class="searchgrid">
+                                <label
+                                    >Paper<select id="paper">
+                                        <option value="101.6,152.4">4 × 6 inches</option>
+                                        <option value="100,150">10 × 15 cm</option>
+                                        <option value="148,210">A5</option>
+                                        <option value="210,297">A4</option>
+                                        <option value="215.9,279.4">US Letter</option>
+                                        <option value="127,177.8">5 × 7 inches</option>
+                                    </select></label
+                                >
+                                <label
+                                    >Orientation<select id="orientation">
+                                        <option>Portrait</option>
+                                        <option>Landscape</option>
+                                    </select></label
+                                ><label
+                                    >Gap (mm)<input
+                                        id="gap"
+                                        type="number"
+                                        step="0.1"
+                                        min="0"
+                                        max="25"
+                                        value="2" /></label
+                                ><label
+                                    >Margin (mm)<input
+                                        id="margin"
+                                        type="number"
+                                        step="0.1"
+                                        min="0"
+                                        max="50"
+                                        value="4" /></label
+                                ><label
+                                    >Copies<input
+                                        id="copies"
+                                        required
+                                        type="number"
+                                        value="8"
+                                        min="1"
+                                        max="100" /></label
+                                ><button id="print" disabled>Save PDF sheet</button>
+                            </div>
+                            <label><input type="checkbox" id="marks" checked /> Cutting outlines</label
+                            ><small id="printStatus"></small
+                            ><small
+                                >Print at actual size (100%) with scaling disabled. Measure a test copy.
+                                Digital-only templates may have no specified print size.</small
+                            >
+                        </div>
+                    </details>
+                </section>
+                <article>
+                    <h2>Prepare an application photo</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>01 &nbsp; Check the authority</h3>
+                            <p>
+                                For a visa, search the destination and confirm the embassy or portal. For a
+                                passport, use the issuing country. Start with the linked authority and check
+                                for a professional photographer, capture code, unedited original or in-person
+                                appointment requirement.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>02 &nbsp; Frame a clear portrait</h3>
+                            <p>
+                                Face the camera against a plain background. Use even lighting and leave space
+                                around your head. Drag to reposition, use the arrow keys for small changes,
+                                and adjust zoom and tilt. Manual guides let you compare head height and top
+                                margin with the instructions.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>03 &nbsp; Compare measurements</h3>
+                            <p>
+                                Widths come first. At 300 DPI, 35 × 45 mm rounds to 413 × 531 pixels. A 2 × 2
+                                inch photo is 50.8 × 50.8 mm or 600 × 600 pixels. An upload portal may specify
+                                a different pixel size. Always follow its own limits.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>04 &nbsp; Check the saved file</h3>
+                            <p>
+                                Inspect the encoded output before submission. The editor exports a new JPEG or
+                                PNG with resolution information, without copying original camera or location
+                                tags. Download a PDF sheet only for routes that accept your own prints.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article>
+                    <h2>Official photo guidance and reference data</h2>
+                    <p>
+                        Rules change. See
+                        <a href="https://travel.state.gov/en/passports/apply/help/photos.html"
+                            >US passport instructions</a
+                        >,
+                        <a
+                            href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html"
+                            >US visa digital requirements</a
+                        >,
+                        <a href="https://www.gov.uk/photos-for-passports/digital-photos"
+                            >UK digital guidance</a
+                        >
+                        and
+                        <a href="https://www.bhclondon.org.uk/e-passport-application"
+                            >Bangladesh High Commission in London</a
+                        >. Authority entries were researched on 14 December 2026. Other matches are references
+                        and may be incomplete, outdated or unsuitable.
+                    </p>
+                    <p>
+                        Additional dimensions adapted from
+                        <a href="https://doi.org/10.17632/7fgrrjyph9.1"
+                            >chang zhang, Dopic, 2026, version 1</a
+                        >
+                        and
+                        <a href="https://backdropless.com/data/passport-photo-rules/"
+                            >Backdropless, Passport and visa photo rules of the world</a
+                        >
+                        under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Selected
+                        entries were filtered, relabeled and grouped by purpose. Additional templates from
+                        <a href="https://doi.org/10.5281/zenodo.20705585">Elena Dev, passport-photo-specs</a>
+                        under MIT.
+                    </p>
+                </article>
+                <article>
+                    <h2>Passport and visa photo sizes by destination</h2>
+                    <p>
+                        Width × height. These examples are specific to the routes shown. Follow the current
+                        instructions on the linked page. Use the search above to load the matching size or
+                        choose your own.
+                    </p>
+                    <details>
+                        <summary>View examples with authority links</summary>
+                        <div class="rules">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Destination</th>
+                                        <th>Document</th>
+                                        <th>Size</th>
+                                        <th>Instructions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Antigua &amp; Barbuda</td>
+                                        <td>Visa · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://immigration.gov.ag/visa-services/visa-application-process/"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Australia</td>
+                                        <td>Passport · print minimum</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.passports.gov.au/passports-explained/how-apply/passport-photo-guidelines"
+                                                >Source</a
+                                            >
+                                            · Width 35–40 mm and height 45–50 mm. Chin to crown 32–36 mm. No
+                                            digital alterations.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bahamas</td>
+                                        <td>Visa · digital minimum</td>
+                                        <td>480 × 640 px</td>
+                                        <td>
+                                            <a
+                                                href="https://evisa.mofa.gov.bs/bs-evics-entitlement-online-ui/resources/docs/FAQ.pdf#page=7"
+                                                >Source</a
+                                            >
+                                            · 15 KB–7.5 MB. Check the online photo tool before applying.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bangladesh</td>
+                                        <td>Visa · Florida mission, rectangular</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://florida.mofa.gov.bd/pages/static-pages/visa-processing-0fd2c8-6952668035ce18e1c05a99f0"
+                                                >Source</a
+                                            >
+                                            · Florida mission also lists 2 × 2 inches. Other missions can
+                                            differ.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bangladesh</td>
+                                        <td>Visa · Florida mission, square</td>
+                                        <td>50.8 × 50.8 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://florida.mofa.gov.bd/pages/static-pages/visa-processing-0fd2c8-6952668035ce18e1c05a99f0"
+                                                >Source</a
+                                            >
+                                            · 2 × 2 inches. Check the relevant mission for your application.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bangladesh</td>
+                                        <td>Passport · UK mission, under 6 only</td>
+                                        <td>89 × 127 mm</td>
+                                        <td>
+                                            <a href="https://www.bhclondon.org.uk/e-passport-application"
+                                                >Source</a
+                                            >
+                                            · Lab print for children under 6 at the London mission. Other
+                                            applicants normally enrol in person.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Belize</td>
+                                        <td>Passport · print</td>
+                                        <td>50.8 × 50.8 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://immigration.gov.bz/passport/passport-photo-requirements/"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Bhutan</td>
+                                        <td>Passport · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a href="https://www.mfa.gov.bt/passport/photograph-requirements/"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Brazil</td>
+                                        <td>Passport · under 5 only</td>
+                                        <td>50 × 70 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/documentacao/documentacao-fotografia-5x7-o-que-preciso"
+                                                >Source</a
+                                            >
+                                            · Child must still attend the appointment.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Canada</td>
+                                        <td>Passport · printed</td>
+                                        <td>50 × 70 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html"
+                                                >Source</a
+                                            >
+                                            · A commercial photographer is required. Head 31–36 mm. Check
+                                            studio and date requirements on the back.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Canada</td>
+                                        <td>Temporary resident visa · print minimum</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html"
+                                                >Source</a
+                                            >
+                                            · Minimum frame. Confirm your visa office’s checklist. Head 31–36
+                                            mm.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dominica</td>
+                                        <td>Passport · print</td>
+                                        <td>38 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://dominica.gov.dm/services/passports-and-travel-documents-nationals/how-do-i-apply-for-a-passport?highlight=WyJhcHBsaWNhdGlvbiJd"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fiji</td>
+                                        <td>Passport · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.immigration.gov.fj/guidelines-for-passport-photographs"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>France</td>
+                                        <td>Visa · printed</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://france-visas.gouv.fr/documents/d/france-visas/iso_iec_normes_photos_fr#page=1"
+                                                >Source</a
+                                            >
+                                            · Follow the French visa photo standard.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Germany</td>
+                                        <td>Passport · mission in Greece</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://griechenland.diplo.de/gr-de/service/2639906-2639906"
+                                                >Source</a
+                                            >
+                                            · German domestic applications may require secure digital capture.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Germany</td>
+                                        <td>Visa · printed</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a href="https://uk.diplo.de/uk-en/02/visa/visa-faq-2442852"
+                                                >Source</a
+                                            >
+                                            · Check the visa office handling your application.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Guinea</td>
+                                        <td>Visa · digital minimum</td>
+                                        <td>150 × 200 px</td>
+                                        <td>
+                                            <a href="https://www.paf.gov.gn/visa/EditInfo/EditDocScanInfo"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Haiti</td>
+                                        <td>Passport · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://immigration.mict.gouv.ht/informations-utiles/demande-de-passeport/"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>India</td>
+                                        <td>e-Visa · digital minimum</td>
+                                        <td>350 × 350 px</td>
+                                        <td>
+                                            <a
+                                                href="https://www.indianvisaonline.gov.in/evisa/images/SampleForm.pdf#page=5"
+                                                >Source</a
+                                            >
+                                            · Square JPEG, minimum 350 × 350 px. 10 KB–1 MB.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>India</td>
+                                        <td>Passport · minor, printed</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://passportindia.gov.in/pdf/GUIDELINES%20FOR%20CAPTURING%20PHOTOGRAPHS%20FOR%20MINORS_v2.1.pdf#page=2"
+                                                >Source</a
+                                            >
+                                            · For routes that request a physical photo of a minor. Check the
+                                            child’s age and application office.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>India</td>
+                                        <td>Passport · ICAO upload</td>
+                                        <td>630 × 810 px</td>
+                                        <td>
+                                            <a
+                                                href="https://mportal.passportindia.gov.in/pdf/Guidelines_for_ICAO_Compliant_Photographs_for_Passport_Applications.pdf#page=1"
+                                                >Source</a
+                                            >
+                                            · Check that your route requests this upload.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ireland</td>
+                                        <td>Passport · printed minimum</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://api.ireland.ie/en/dfa/passports/photo-guidelines/"
+                                                >Source</a
+                                            >
+                                            · Minimum print size. Digital applications have separate rules.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Italy</td>
+                                        <td>Passport · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.esteri.it/it/servizi-opportunita/italiani-all-estero/documenti_di_viaggio/linee-guida-foto-icao/"
+                                                >Source</a
+                                            >
+                                            · Check the consular instructions for your route.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Japan</td>
+                                        <td>Passport · printed</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a href="https://www.mofa.go.jp/mofaj/toko/passport/pass_5.html"
+                                                >Source</a
+                                            >
+                                            · Width first. Follow current ministry positioning instructions.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Japan</td>
+                                        <td>Visa · application form</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a href="https://www.mofa.go.jp/mofaj/files/000124525.pdf#page=1"
+                                                >Source</a
+                                            >
+                                            · For this form only. Local consulates may ask for a different
+                                            size.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Kosovo</td>
+                                        <td>Visa · conference guidance</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://par.rks-gov.net/Content/images/Practical-Information.pdf#page=2"
+                                                >Source</a
+                                            >
+                                            · Kosovo PAR 2025 guidance. Recheck current consular instructions.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Malaysia</td>
+                                        <td>Visa · upload guidelines</td>
+                                        <td>35 × 50 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://malaysiavisa.imi.gov.my/assets/faq/howto-photo-upload.html"
+                                                >Source</a
+                                            >
+                                            · Check the upload portal for file rules.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Maldives</td>
+                                        <td>Passport · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a href="https://www.immigration.gov.mv/photo-standard">Source</a>
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nauru</td>
+                                        <td>Passport · print minimum</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a href="https://justice.gov.nr/passport-division/">Source</a> ·
+                                            Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Netherlands</td>
+                                        <td>Passport or ID · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.government.nl/themes/justice-security-and-defence/identification-documents/requirements-for-photos"
+                                                >Source</a
+                                            >
+                                            · Age-specific head measurements apply.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>New Zealand</td>
+                                        <td>Passport · online minimum</td>
+                                        <td>900 × 1200 px</td>
+                                        <td>
+                                            <a href="https://www.passports.govt.nz/passport-photos">Source</a>
+                                            · JPEG, 250 KB–5 MB. Up to 4500 × 6000 px. Do not retouch.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>New Zealand</td>
+                                        <td>Visa · printed</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/applying-online/uploading-documents-and-photos/visa-and-nzeta-photos/"
+                                                >Source</a
+                                            >
+                                            · For paper applications. Online specifications differ.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Papua New Guinea</td>
+                                        <td>Passport · first application age 19+</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://ica.gov.pg/uploads/media/post_file_6070572-6.-checklist---ordinary-png-passport-first-time-19-years-older-1-.pdf#page=1"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>People's Republic of China</td>
+                                        <td>Passport · Chicago mission</td>
+                                        <td>33 × 48 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://chicago.china-consulate.gov.cn/chn/lsfw/zj/hzlxz/202605/t20260501_11903971.htm"
+                                                >Source</a
+                                            >
+                                            · Head height 28–33 mm. Check the mission instructions.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>People's Republic of China</td>
+                                        <td>Visa · printed</td>
+                                        <td>33 × 48 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://ir.china-embassy.gov.cn/eng/lsfw_1/202303/P020210623776481203321.pdf#page=1"
+                                                >Source</a
+                                            >
+                                            · Follow the visa application photo instructions for the correct
+                                            head position.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Philippines</td>
+                                        <td>Immigrant visa · Seoul mission</td>
+                                        <td>50.8 × 50.8 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://seoulpe.dfa.gov.ph/images/2025/CONSULAR_FORMS_VISA/Copy_of_Visa_5_-_Immigrant_Visa_Form.docx_1.pdf#page=1"
+                                                >Source</a
+                                            >
+                                            · 2 × 2 inches on this form.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sierra Leone</td>
+                                        <td>Visa · Kuwait mission</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a href="https://kw.slembassy.gov.sl/visas/">Source</a> · Confirm
+                                            the application route with the consulate.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Singapore</td>
+                                        <td>Photo ID · ICA e-Services</td>
+                                        <td>400 × 514 px</td>
+                                        <td>
+                                            <a href="https://www.ica.gov.sg/photo-guidelines">Source</a> · For
+                                            ICA e-Services uploads. Check the specific application.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Solomon Islands</td>
+                                        <td>Passport · printed minimum</td>
+                                        <td>38 × 51 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://immigration.gov.sb/wp-content/uploads/2025/06/PPT-application-form-A.pdf#page=1"
+                                                >Source</a
+                                            >
+                                            · Minimum portrait size in the passport form. Verify with the
+                                            issuing office.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>South Africa</td>
+                                        <td>Passport or ID · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.dirco.gov.za/uk/wp-content/uploads/sites/5/2024/04/Passport_Photo_Requirements.pdf#page=2"
+                                                >Source</a
+                                            >
+                                            · Check the application office for enrolment steps.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>South Korea</td>
+                                        <td>Visa · Singapore mission</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://overseas.mofa.go.kr/sg-ko/brd/m_24822/view.do?page=1&amp;seq=9"
+                                                >Source</a
+                                            >
+                                            · White background. Verify requirements with your local consulate.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>St. Kitts &amp; Nevis</td>
+                                        <td>Passport · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.foreign.gov.kn/wp-content/uploads/2024/11/St-Kitts-and-Nevis-Passport-form-and-instructions_v1_Aug-2-2024-merge.pdf#page=1"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>St. Lucia</td>
+                                        <td>Extension of stay · photo</td>
+                                        <td>38.1 × 50.8 mm</td>
+                                        <td>
+                                            <a href="https://stlucia.gov.lc/extension-of-stay">Source</a> ·
+                                            The form specifies 2 by 1.5 inches. Confirm portrait orientation.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Switzerland</td>
+                                        <td>Passport or ID · printed</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.fedpol.admin.ch/dam/it/sd-web/ZA--3ny9zRWt/fotomustertafel.pdf#page=5"
+                                                >Source</a
+                                            >
+                                            · Check whether the office takes your photo.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Timor-Leste</td>
+                                        <td>Visa · application form</td>
+                                        <td>30 × 40 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.migracao.gov.tl/pdf/1_Visa_Application_Form.pdf#page=7"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>United Kingdom</td>
+                                        <td>Passport · printed</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.gov.uk/government/publications/passport-photos-guide-for-photographers/guidance-for-photographers"
+                                                >Source</a
+                                            >
+                                            · Head 29–34 mm. Do not retouch the image.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>United Kingdom</td>
+                                        <td>Visa · digital face photo</td>
+                                        <td>600 × 750 px</td>
+                                        <td>
+                                            <a
+                                                href="https://www.gov.uk/guidance/how-to-take-a-photo-for-a-visa-application-or-permission"
+                                                >Source</a
+                                            >
+                                            · Guidance only. Submit the unaltered original. The service
+                                            handles the crop. Minimum dimensions. 50 KB–6 MB. Follow the
+                                            online capture instructions.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>United Kingdom</td>
+                                        <td>Passport · online minimum</td>
+                                        <td>600 × 750 px</td>
+                                        <td>
+                                            <a href="https://www.gov.uk/photos-for-passports?sid=a1008b"
+                                                >Source</a
+                                            >
+                                            · Guidance only. Submit the unaltered original. The service
+                                            handles the crop. Do not crop or alter your photo. The online
+                                            service crops it. 50 KB–10 MB.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>United States of America</td>
+                                        <td>Passport · printed</td>
+                                        <td>50.8 × 50.8 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://travel.state.gov/en/passports/apply/help/photos.html"
+                                                >Source</a
+                                            >
+                                            · 2 × 2 inches. Head 25–35 mm. Do not digitally alter your
+                                            appearance.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>United States of America</td>
+                                        <td>Visa · printed</td>
+                                        <td>50.8 × 50.8 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/photo-composition-template.html"
+                                                >Source</a
+                                            >
+                                            · 2 × 2 inches. Check the instructions for your specific visa.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>United States of America</td>
+                                        <td>Visa · digital</td>
+                                        <td>600 × 600 px</td>
+                                        <td>
+                                            <a
+                                                href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html"
+                                                >Source</a
+                                            >
+                                            · JPEG, 600–1200 pixels square, maximum 240 kB. Check the
+                                            application route.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Vanuatu</td>
+                                        <td>Passport · print</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a href="https://immigration.gov.vu/vanuatu-citizen-passport/"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Vietnam</td>
+                                        <td>e-Visa · portrait</td>
+                                        <td>40 × 60 mm</td>
+                                        <td>
+                                            <a href="https://hef.gov.vn/applying-e-visa-instruction/"
+                                                >Source</a
+                                            >
+                                            · Recent JPEG under 2 MB.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Zambia</td>
+                                        <td>Passport · barcoded application form</td>
+                                        <td>35 × 45 mm</td>
+                                        <td>
+                                            <a
+                                                href="https://www.mofaic.gov.zm/diasporaportal/wp-content/uploads/2024/05/Guidelines-and-Procedures-for-the-Acquisition-of-National-Documents.pdf#page=111"
+                                                >Source</a
+                                            >
+                                            · Check the applicable submission method and current photo
+                                            specifications.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </details>
+                </article>
+                <article id="open-source">
+                    <h2>PhotoZone Graphy Open Source</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>Local processing</h3>
+                            <p>
+                                The
+                                <a href="https://photozonegraphy.com/tools/passport-photo">website edition</a>
+                                and
+                                <a href="https://opensource.photozonegraphy.com/passport-photo/"
+                                    >standalone photo maker</a
+                                >
+                                share the sizing, cropping and compression engine. A face detector runs on
+                                your device. Optional MODNet masking uses the same portrait model as
+                                <a href="../bg-blur/">Background Blur</a>. No biometric identity comparison or
+                                registration is needed.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Run offline</h3>
+                            <p>
+                                Read the
+                                <a
+                                    href="https://github.com/photozonegraphy-org/open-source/tree/main/passport-photo"
+                                    >source, tests, data sources and licenses</a
+                                >. Keep the passport-photo and bg-remover directories together. Run
+                                <code>node passport-photo/bin/serve.mjs</code> locally. The standalone version
+                                can work offline with the supplied dependencies. The code is MIT licensed with
+                                separate notices for models and reference data.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article>
+                    <h2>Common questions</h2>
+                    <details>
+                        <summary>Does PhotoZone upload or store my passport photo?</summary>
+                        <p>
+                            The editor decodes the photo locally and keeps it in browser memory while you
+                            work. Face detection and optional portrait masking download software to your
+                            browser. Your image is never sent to a photo-processing server by this tool. Clear
+                            photo releases the working copy. Downloaded files stay on your device. The
+                            standalone version contains no analytics.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I find countries using a 35 × 45 mm photo?</summary>
+                        <p>
+                            Leave the country blank, enter width 35 and height 45, then choose mm. Use the
+                            purpose filter to separate passport, visa and other formats. Results match listed
+                            dimensions only. They do not prove your application will be accepted.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I use this for every country?</summary>
+                        <p>
+                            Search 250 countries and territories by name or code. Authority-linked entries are
+                            shown first. Secondary references are optional. Issuers can use different sizes by
+                            application route, require in-person capture or prohibit home-made photos. If
+                            there is no documented size for your route, use Custom size after checking the
+                            authority. Never assume a universal passport size.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I blur the background or improve my face?</summary>
+                        <p>
+                            For official applications use an unaltered photo unless your authority explicitly
+                            permits changes. Do not disguise features or edit the background. Personal-use
+                            adjustments and on-device portrait blur are disabled by default. A plain, evenly
+                            lit background at capture is preferable.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I compress a visa photo to a KB limit?</summary>
+                        <p>
+                            Select JPEG and enter the maximum KB. The editor measures the encoded file
+                            including resolution metadata and adjusts quality without changing pixel
+                            dimensions. One KB is 1,000 bytes. If the target is missed or the photo looks
+                            degraded, check the permitted dimensions and reshoot if needed.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do I print at the correct size?</summary>
+                        <p>
+                            Choose a paper size, copies, gap and margins. Download the PDF and print at actual
+                            size. Check the result with a ruler. A digital-only requirement has no unique
+                            physical size without a print resolution.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Is this an official biometric compliance check?</summary>
+                        <p>
+                            No. Face detection estimates placement. It cannot certify head measurements,
+                            lighting, recency, print quality or acceptance. The US and other countries can
+                            require different sizes for printed and digital applications.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>
