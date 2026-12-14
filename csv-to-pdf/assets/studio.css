@@ -386,3 +386,71 @@ body {
         }
     }
 }
+
+.pzcsv {
+    & .library {
+        margin-top: 12px;
+    }
+    & .library summary {
+        padding: 12px 18px;
+    }
+    & #localCount {
+        color: var(--muted);
+        font-size: 13px;
+        margin-left: 8px;
+    }
+    & .localGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .localGrid .stack {
+        align-content: start;
+        gap: 10px;
+    }
+    & .localGrid section + section {
+        border-left: 1px solid var(--line);
+    }
+    & .localGrid p {
+        margin: 0;
+    }
+    & .localGrid #saveDraft {
+        justify-self: start;
+    }
+    & .savedList {
+        max-height: 310px;
+        overflow: auto;
+    }
+    & .savedList .row {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+    }
+    & .savedList button {
+        min-height: 34px;
+        padding: 6px 10px;
+    }
+    & .localFoot {
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+    }
+    & .localFoot b {
+        color: var(--focus);
+        display: block;
+    }
+    & .localFoot b[data-error] {
+        color: #a02b14;
+    }
+    @media (max-width: 840px) {
+        & .localGrid {
+            grid-template-columns: 1fr;
+        }
+        & .localGrid section + section {
+            border-left: 0;
+            border-top: 1px solid var(--line);
+        }
+        & #localCount {
+            display: block;
+            margin-left: 0;
+        }
+    }
+}

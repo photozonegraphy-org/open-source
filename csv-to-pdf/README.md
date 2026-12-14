@@ -17,6 +17,17 @@ Run `node csv-to-pdf/bin/serve.mjs` from the repository root and open http://127
 5. Choose paper, orientation, margins, spacing, typography and colors. Six palettes are starting points. Check contrast when overriding colors. Dimensions use points (72 per inch). Wide tables continue in column groups with an optional repeated key. Oversized rows can span pages. Reduce the introduction or choose larger paper when the header leaves too little space.
 6. Preview any page at different zoom levels. Download locally. Only the website edition offers an explicit Save to Cloud action.
 
+## Templates and temporary files
+
+Open **Templates & saved files** above the report editor. Both editions use IndexedDB in the current browser profile. No local save is sent to Cloud. Website and standalone copies use different origins, as do different local server ports.
+
+- **Save template** stores a named design, including report text and logo, until deleted or browser data is cleared or evicted. Saving with the same name asks before replacing it. Template files can contain personal information. Column headings and formats are optional. Signature images require explicit inclusion. Templates omit CSV rows, filters and sorting.
+- **Download template** exports the current design to a JSON file. Keep it private. **Open template** validates and applies a backup. Save it again to keep it in the other browser. Import your CSV first for the most predictable result. Column settings apply only when the original headings match in order.
+- **Save file for 12 hours** creates a manual snapshot of the complete original data (including filtered or hidden content), design, images, column controls, import settings, page and zoom. Restore replaces the current report after confirmation. Saving again creates a separate copy. Restoring never extends the deadline. Expired entries cannot be restored from the library. Cleanup runs while active and on reopening, since a closed tab cannot run timers. Already open reports and downloaded files remain available.
+- Local data is accessible to others using the same browser profile. Avoid shared devices and use Delete to remove individual copies. Keep your original file separately.
+
+For the optional browser regression test, start the local server on the default port and run `node csv-to-pdf/tests/library.browser.cjs` with Chrome and the development dependency `playwright-core` available. The test uses a fresh browser profile and simulates expiry by advancing the page clock.
+
 ## Implementation and limits
 
 - [Papa Parse](https://www.papaparse.com/docs) reads delimited data with support for [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) quoting conventions. Input limits are 5 MB per file, 10,000 rows, 100 columns, 60,000 data cells, 1.2 million parsed characters and 12,000 characters per field. Each uploaded graphic can be up to 10 MB and is rasterized at up to 1,400 pixels on the long side.

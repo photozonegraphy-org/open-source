@@ -46,9 +46,12 @@
         busy = false,
         previewPage,
         task;
+    let headings = [],
+        pendingTemplate = null;
     const demoValues = new Map();
     const versions = { logo: 0, signature: 0 };
     function reset() {
+        pendingTemplate = null;
         for (const field of root.querySelectorAll('#design input,#design select,#design textarea')) {
             if (field.type === 'checkbox') field.checked = field.defaultChecked;
             else if (field.tagName === 'SELECT') field.selectedIndex = 0;
@@ -86,7 +89,8 @@
         example = isSample;
         if (isSample) reset();
         else {
-            if (clean) for (const [id, v] of demoValues) if ($(id).value === v) $(id).value = '';
+            if (clean && !pendingTemplate)
+                for (const [id, v] of demoValues) if ($(id).value === v) $(id).value = '';
             const filename = name.replace(/\.[^.]+$/, '');
             $('name').value = filename;
             if (!clean || !$('title').value) $('title').value = filename;
@@ -94,6 +98,7 @@
         parse();
     }
     function parse() {
+        headings = [];
         rows = [];
         cols = [];
         warning = '';
@@ -144,6 +149,7 @@
             for (const r of rows) while (r.length < max) r.push('');
             for (let id = 0; id < max; id++) {
                 const name = names[id] || 'Column ' + (id + 1);
+                headings.push(name);
                 cols.push({
                     name,
                     id,
@@ -156,6 +162,11 @@
                 $('sort').add(new Option(name, String(id)));
             }
             drawCols();
+            if (pendingTemplate && !example) {
+                if (!setColumns(pendingTemplate))
+                    warning += ' Template columns skipped because the source headings differ.';
+                pendingTemplate = null;
+            }
             update();
         } catch (e) {
             rows = [];
@@ -207,11 +218,11 @@
         if (invalid)
             throw Error(
                 invalid.closest('label').firstChild.textContent +
-                ' — enter a value from ' +
-                invalid.min +
-                ' to ' +
-                invalid.max +
-                '.',
+                    ' — enter a value from ' +
+                    invalid.min +
+                    ' to ' +
+                    invalid.max +
+                    '.',
             );
         const active = cols.filter((c) => c.on);
         if (!active.length) throw Error('Show at least one column.');
@@ -240,8 +251,8 @@
                     ...(c.format === 'Decimal'
                         ? {}
                         : c.format === 'Percent'
-                            ? { style: 'percent' }
-                            : { style: 'currency', currency: c.format, currencyDisplay: 'code' }),
+                          ? { style: 'percent' }
+                          : { style: 'currency', currency: c.format, currencyDisplay: 'code' }),
                 }),
             ]);
         if (formats.length)
@@ -255,6 +266,7 @@
     }
 
     function controls() {
+        if ($('saveDraft')) $('saveDraft').disabled = !ready || busy;
         for (const id of ['cloud', 'download']) if ($(id)) $(id).disabled = !ready || busy;
         $('next').disabled = !ready || busy || index >= count - 1;
         $('prev').disabled = !ready || busy || index <= 0;
@@ -288,8 +300,8 @@
                     new Blob(
                         [
                             'const base=' +
-                            JSON.stringify(base) +
-                            ';importScripts(base+"vendor/pdfkit.standalone.js",base+"src/layout.js",base+"src/worker.js");',
+                                JSON.stringify(base) +
+                                ';importScripts(base+"vendor/pdfkit.standalone.js",base+"src/layout.js",base+"src/worker.js");',
                         ],
                         { type: 'text/javascript' },
                     ),
@@ -550,5 +562,87 @@
     $('pageNo').onchange = () => go(Math.round(+$('pageNo').value) - 1);
     $('download').onclick = () => save(false);
     if ($('cloud')) $('cloud').onclick = () => save(true);
+    const schema = Array.from(
+        root.querySelectorAll('#design input:not([type=file]), #design select, #design textarea'),
+    );
+    const importOptions = ['encoding', 'delimiter', 'headers', 'blank'];
+    const viewOptions = ['filter', 'sort', 'direction', 'zoom', 'name'];
+    function getFields(fields) {
+        return Object.fromEntries(
+            fields.map((el) => [el.id, el.type === 'checkbox' ? el.checked : el.value]),
+        );
+    }
+    function setFields(fields, values) {
+        for (const el of fields) el[el.type === 'checkbox' ? 'checked' : 'value'] = values[el.id];
+    }
+    function snapshot(draft) {
+        if (draft && (!ready || busy)) throw Error('Wait for a valid preview before saving a file.');
+        if (root.querySelector('.side :invalid'))
+            throw Error('Correct the highlighted report settings before saving.');
+        const result = { fields: getFields(schema), images: { ...images } };
+        if (!draft && !$('withSign').checked) delete result.images.signature;
+        if ((draft || $('withColumns').checked) && cols.length && rows.length) {
+            if (cols.some((c) => c.name.length > 12000))
+                throw Error('Shorten the column headings before saving.');
+            result.headings = headings;
+            result.columns = cols;
+        }
+        if (draft)
+            Object.assign(result, {
+                source,
+                label,
+                example,
+                index,
+                options: getFields([...importOptions, ...viewOptions].map($)),
+            });
+        return result;
+    }
+    function setColumns(t) {
+        if (!t.columns) return true;
+        if (t.headings.length !== headings.length || t.headings.some((v, i) => headings[i] !== v))
+            return false;
+        cols = t.columns.map((c) => ({ ...c }));
+        for (const c of cols) $('sort').options[c.id + 1].text = c.name;
+        drawCols();
+        return true;
+    }
+    function loadDesign(t) {
+        setFields(schema, t.fields);
+        for (const id of Object.keys(versions)) {
+            clearImage(id);
+            if (t.images[id]) {
+                images[id] = t.images[id];
+                $(id + 'Name').textContent = 'Restored image · ' + images[id].w + ' × ' + images[id].h;
+                $('clear' + id).disabled = false;
+            }
+        }
+    }
+    function apply(t) {
+        loadDesign(t);
+        pendingTemplate = example ? t : null;
+        const matched = setColumns(t);
+        index = 0;
+        update();
+        return matched;
+    }
+    function restore(t) {
+        ++upload;
+        pendingTemplate = null;
+        source = t.source;
+        label = t.label;
+        example = t.example;
+        $('fileName').textContent = label;
+        $('paste').value = '';
+        $('pasteBox').hidden = true;
+        setFields(importOptions.map($), t.options);
+        loadDesign(t);
+        parse();
+        if (!rows.length || !setColumns(t)) throw Error('The saved file could not be restored.');
+        setFields(viewOptions.map($), t.options);
+        index = t.index;
+        update();
+    }
+    if ($('localLibrary') && typeof setupReportLibrary === 'function')
+        setupReportLibrary({ $, snapshot, apply, restore, schema });
     importData(sample, label, true);
 })();

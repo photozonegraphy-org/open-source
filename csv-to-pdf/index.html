@@ -114,9 +114,10 @@
                 ]
             }
         </script>
-        <link rel="stylesheet" href="./assets/studio.css" />
+        <link rel="stylesheet" href="./assets/studio.css?v=local1" />
         <script defer src="./vendor/papaparse.min.js"></script>
-        <script defer src="./src/app.js"></script>
+        <script defer src="./src/library.js?v=1"></script>
+        <script defer src="./src/app.js?v=local1"></script>
     </head>
     <body>
         <main class="pzcsv">
@@ -148,6 +149,37 @@
                     <label>Paste CSV or tab-separated rows<textarea rows="5" id="paste"></textarea></label
                     ><button id="applyPaste">Use pasted data</button>
                 </div>
+                <details class="desk library" id="localLibrary">
+                    <summary>Templates &amp; saved files <span id="localCount"></span></summary>
+                    <div class="localGrid">
+                        <section class="stack pad">
+                            <h3>Report templates</h3>
+                            <p>Keep the design, report text and logo in this browser until deleted. CSV rows stay out of templates.</p>
+                            <label>Template name<input id="templateName" type="text" maxlength="80" placeholder="Monthly review" /></label>
+                            <label><input type="checkbox" id="withColumns" checked />Include column headings and formatting</label>
+                            <label><input type="checkbox" id="withSign" />Include signature image</label>
+                            <div class="tabs">
+                                <button class="primary" id="saveTemplate">Save template</button>
+                                <button id="exportTemplate">Download template</button>
+                                <button id="importTemplate">Open template</button>
+                                <input type="file" id="templateFile" accept=".json,application/json" hidden />
+                            </div>
+                            <small>Download the current design as JSON for backup or use on another device. Opening a template applies it without saving it.</small>
+                            <div class="savedList" id="templates"></div>
+                        </section>
+                        <section class="stack pad">
+                            <h3>Temporary files</h3>
+                            <p>Save a copy of your original data, including hidden rows and columns, images, signature and current settings. Later edits need a new save.</p>
+                            <button class="primary" id="saveDraft" disabled>Save file for 12 hours</button>
+                            <small>Each copy expires 12 hours after saving. Expired copies are removed while this page is active or the next time you open it.</small>
+                            <div class="savedList" id="drafts"></div>
+                        </section>
+                    </div>
+                    <div class="pad localFoot">
+                        <b id="localMessage" role="status"></b>
+                        <small>Local saves are available to anyone using this browser profile on this site. Each edition has separate storage. Clearing site data, private browsing or low storage can remove local copies. Keep a backup of important files.</small>
+                    </div>
+                </details>
                 <div id="notice" role="alert"></div>
                 <div class="work">
                     <div class="side">

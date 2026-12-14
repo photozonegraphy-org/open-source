@@ -5,3 +5,5 @@ Browser-based CSV and TSV report editor with local PDF generation, transparent l
 - [Standalone](https://opensource.photozonegraphy.com/csv-to-pdf/)
 - [Website edition with optional Cloud save](https://photozonegraphy.com/tools/csv-to-pdf)
 - [Source, limitations, licenses and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/csv-to-pdf)
+
+Named local templates include design, text, logo, optional headings and optional signature images. JSON template backups work across editions. Opt-in editable file snapshots expire after 12 hours in this browser. Cleanup runs on the active page or next visit.
