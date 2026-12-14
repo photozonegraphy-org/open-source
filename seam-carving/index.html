@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23293fa1'/%3E%3Cpath d='M8 6v20M24 6v20M16 3l-3 8 6 9-3 9' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E" />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Open Source Seam Carving · Content-Aware Image Resizing | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Resize photos with content-aware seam carving. Protect subjects with a brush or on-device AI, compare regular scaling, animate seam paths and inspect colors locally."
+        />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/seam-carving/" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta property="og:title" content="Seam Carving | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Resize photos with content-aware seam carving. Protect subjects with a brush or on-device AI, compare regular scaling, animate seam paths and inspect colors locally."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/seam-carving/" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Seam Carving | PhotoZone Graphy" />
+        <meta
+            name="twitter:description"
+            content="Resize photos with content-aware seam carving. Protect subjects with a brush or on-device AI, compare regular scaling, animate seam paths and inspect colors locally."
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Graphy Seam Carving",
+                        "url": "https://opensource.photozonegraphy.com/seam-carving/",
+                        "description": "Resize photos with content-aware seam carving. Protect subjects with a brush or on-device AI, compare regular scaling, animate seam paths and inspect colors locally.",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Any",
+                        "featureList": [
+                            "Forward energy seam carving",
+                            "AI subject protection",
+                            "Mask painting",
+                            "Seam animation",
+                            "Histogram and palette"
+                        ],
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Seam Carving",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/seam-carving",
+                        "url": "https://opensource.photozonegraphy.com/seam-carving/",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/seam-carving/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How does seam carving work?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Each seam is a connected path across the image. The editor removes low-cost paths for shrinking and inserts pixels along distinct paths for enlargement. Forward energy accounts for new edges a removal may create. Gradient mode uses local contrast."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How can I protect a face or a product?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Use the Mask tab to paint a green area or run portrait or general subject detection on your device. Review the mask and correct it by hand. Protection increases the cost of crossing an area but cannot guarantee its shape."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Why do straight lines bend?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Seams shift different parts of the image by different amounts. Architecture, text, repeating patterns and groups of people can distort. Try a smaller change, mark important edges, switch axis order or lower the seam percentage."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does it work offline?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The standalone version can run from your local copy with the included server. Manual editing works without model downloads. Keep the sibling background remover project for local AI."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where do my photos go?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Resizing, analysis and AI inference run in your browser. The standalone editor has no analytics or upload endpoint."
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Seam Carving",
+                                "item": "https://opensource.photozonegraphy.com/seam-carving/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/studio.css" />
+        <script defer src="./src/engine.js"></script>
+        <script defer src="./src/color.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzseam">
+            <div class="inner">
+                <nav><a href="../">PhotoZone Graphy Open Source</a> / Conversion</nav>
+                <div class="title">
+                    <div>
+                        <h1>Seam Carving</h1>
+                        <p>Resize around your subject. Paint what matters and see where pixels move.</p>
+                    </div>
+                    <a href="#open-source">About the open-source project</a>
+                </div>
+
+                <div class="site-info">
+                    <b>Local processing</b
+                    ><span>Drop or paste a photo up to 40 MB and 24 MP. AI is optional.</span
+                    ><a href="../bg-remover/">Background Remover</a
+                    ><a href="../color-palette-extractor/">Palette Extractor</a>
+                </div>
+                <div class="desk pad row" id="toolbar">
+                    <div class="tabs">
+                        <button class="primary" id="open">Open photo</button
+                        ><input
+                            id="file"
+                            type="file"
+                            hidden
+                            accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/bmp"
+                        /><button id="sample">Example</button><button id="clear">Clear</button>
+                    </div>
+                    <div>
+                        <b id="fileName">Choose a photo</b
+                        ><small id="dimensions">Or drop or paste an image</small>
+                    </div>
+                    <div class="tabs">
+                        <button id="reset">Reset</button
+                        ><button id="save" class="primary" disabled>Download PNG</button>
+                    </div>
+                </div>
+                <div id="warning" role="alert"></div>
+                <div class="work">
+                    <div class="desk viewer">
+                        <div class="pad row">
+                            <div class="tabs" id="modes">
+                                <button data-view="Result">Result</button
+                                ><button data-view="Split">Split</button
+                                ><button data-view="Source">Source</button
+                                ><button data-view="Energy">Energy</button
+                                ><button data-view="Seams">Seams</button
+                                ><button data-view="Mask">Mask</button>
+                            </div>
+                            <div class="tabs">
+                                <select aria-label="Zoom" id="zoom">
+                                    <option>Fit</option>
+                                    <option>100%</option>
+                                    <option>150%</option>
+                                    <option>200%</option>
+                                    <option>300%</option></select
+                                ><button id="expand">Expand</button>
+                            </div>
+                        </div>
+                        <div id="stage">
+                            <canvas id="preview" aria-label="Interactive image and mask preview"></canvas>
+                            <p id="empty" hidden>Drop a photo here</p>
+                        </div>
+                        <progress id="progress" max="100" value="0" hidden></progress>
+                        <div class="pad stack">
+                            <div id="splitBox" hidden>
+                                <label
+                                    >Regular scaling on the left · seam carving on the right<output>50</output
+                                    ><input type="range" id="split" min="0" max="100" value="50"
+                                /></label>
+                            </div>
+                            <div id="movie" hidden>
+                                <div class="row">
+                                    <b>Seam sequence</b>
+                                    <div class="tabs">
+                                        <button id="play">Replay</button
+                                        ><select id="speed" aria-label="Playback speed">
+                                            <option>1×</option>
+                                            <option>2×</option>
+                                            <option>0.5×</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <label
+                                    >Paths shown<output>100</output
+                                    ><input type="range" id="timeline" min="0" max="100" value="100" /></label
+                                ><small
+                                    >Red paths are removed. Cyan paths are inserted. Playback shows the path
+                                    order over the original photo.</small
+                                >
+                            </div>
+                            <div class="row">
+                                <div><b id="target"></b><small id="state" role="status"></small></div>
+                                <button id="cancel">Cancel</button><button id="replay">Watch seams</button>
+                            </div>
+                            <small id="explain"></small>
+                        </div>
+                    </div>
+                    <div class="desk editor">
+                        <div id="panels">
+                            <button data-tab="Resize">Resize</button><button data-tab="Mask">Mask</button
+                            ><button data-tab="Effects">Effects</button
+                            ><button data-tab="Analyze">Analyze</button
+                            ><button data-tab="Export">Export</button>
+                        </div>
+                        <section data-pane="Resize">
+                            <div class="pad stack">
+                                <h3>Output dimensions</h3>
+                                <div class="pair">
+                                    <label
+                                        >Width (px)<input
+                                            id="width"
+                                            type="number"
+                                            min="1"
+                                            step="1"
+                                            required /></label
+                                    ><label
+                                        >Height (px)<input
+                                            id="height"
+                                            type="number"
+                                            min="1"
+                                            step="1"
+                                            required
+                                    /></label>
+                                </div>
+                                <label
+                                    >Width (%)<output>80</output
+                                    ><input type="range" id="scaleX" min="50" max="150" value="80" /></label
+                                ><label
+                                    >Height (%)<output>100</output
+                                    ><input type="range" id="scaleY" min="50" max="150" value="100" /></label
+                                ><label
+                                    ><input type="checkbox" id="lock" />Link dimensions for proportional
+                                    scaling</label
+                                >
+                                <div id="ratios">
+                                    <button data-ratio="Original">Original</button
+                                    ><button data-ratio="1:1">1:1</button><button data-ratio="4:5">4:5</button
+                                    ><button data-ratio="3:2">3:2</button
+                                    ><button data-ratio="16:9">16:9</button
+                                    ><button data-ratio="9:16">9:16</button>
+                                </div>
+                                <small id="bounds"></small>
+                            </div>
+                            <div class="pad stack">
+                                <h3>Content awareness</h3>
+                                <label
+                                    >Seam carving (%)<output>100</output
+                                    ><input type="range" id="amount" min="0" max="100" value="100"
+                                /></label>
+                                <div class="pair">
+                                    <label
+                                        >Energy cost<select id="energy">
+                                            <option>Forward</option>
+                                            <option>Gradient</option>
+                                        </select></label
+                                    ><label
+                                        >Axis order<select id="order">
+                                            <option>Width first</option>
+                                            <option>Height first</option>
+                                        </select></label
+                                    >
+                                </div>
+                                <label
+                                    >Analysis resolution<select id="detail">
+                                        <option>Balanced · 480 px</option>
+                                        <option>Draft · 280 px</option>
+                                        <option>Detailed · 720 px</option>
+                                        <option>Fine · 960 px</option>
+                                    </select></label
+                                ><label
+                                    >Keep outer edges<output>15</output
+                                    ><input type="range" id="edge" min="0" max="180" value="15" /></label
+                                ><small
+                                    >Lower the seam percentage to mix in standard scaling. Review straight
+                                    lines, faces and text at high zoom.</small
+                                ><button id="swap">Compare with regular scaling</button>
+                            </div>
+                        </section>
+                        <section data-pane="Mask" hidden>
+                            <div class="pad stack">
+                                <h3>Protect the subject</h3>
+                                <label
+                                    >AI selection<select id="model">
+                                        <option>General object</option>
+                                        <option>Portrait</option>
+                                    </select></label
+                                ><button id="detect" class="primary">Detect &amp; protect subject</button
+                                ><small id="aiInfo"
+                                    >Optional on-device AI. First use downloads about 15–18 MB of model and
+                                    runtime files. The image stays on this device.</small
+                                ><label
+                                    >Selection threshold<output>44</output
+                                    ><input type="range" id="threshold" min="5" max="95" value="44" /></label
+                                ><button id="applyAI">Apply threshold again</button>
+                            </div>
+                            <div class="pad stack">
+                                <h3>Manual selection</h3>
+                                <div class="tabs" id="tools">
+                                    <button data-brush="Protect">Protect</button
+                                    ><button data-brush="Prefer">Prefer</button
+                                    ><button data-brush="Erase">Erase</button>
+                                </div>
+                                <small
+                                    >Green discourages seams. Red attracts them for removal or expansion.
+                                    Paint on the original image. A mask is a preference and can be
+                                    crossed.</small
+                                ><label
+                                    >Shape<select id="shape">
+                                        <option>Brush</option>
+                                        <option>Rectangle</option>
+                                        <option>Ellipse</option>
+                                    </select></label
+                                ><label
+                                    >Brush diameter<output>6</output
+                                    ><input type="range" id="brush" min="1" max="30" value="6" /></label
+                                ><label
+                                    >Mask priority<output>70</output
+                                    ><input type="range" id="strength" min="1" max="100" value="70"
+                                /></label>
+                                <div class="tabs">
+                                    <button id="undo">Undo</button><button id="redo">Redo</button
+                                    ><button id="wipe">Clear mask</button>
+                                </div>
+                                <div class="pair">
+                                    <button id="grow">Grow protection</button
+                                    ><button id="shrink">Shrink protection</button>
+                                </div>
+                                <button id="viewResult">Show resized photo</button
+                                ><button id="saveMask">Download mask PNG</button
+                                ><label
+                                    >Load a mask<input
+                                        type="file"
+                                        id="maskFile"
+                                        accept="image/png,image/jpeg,image/webp" /></label
+                                ><small
+                                    >White or green protects. Red attracts seams. Black and transparent areas
+                                    stay neutral.</small
+                                >
+                            </div>
+                        </section>
+                        <section data-pane="Effects" hidden>
+                            <div class="pad stack">
+                                <h3>Photo adjustments</h3>
+                                <label
+                                    >Look<select id="look">
+                                        <option>Original</option>
+                                        <option>Vivid</option>
+                                        <option>Noir</option>
+                                        <option>Silver</option>
+                                        <option>Warm film</option>
+                                        <option>Cool shadows</option>
+                                        <option>Soft matte</option>
+                                        <option>High contrast</option>
+                                        <option>Sunset</option>
+                                        <option>Custom</option>
+                                    </select></label
+                                ><label
+                                    >Brightness<output>100</output
+                                    ><input type="range" id="bright" min="30" max="175" value="100" /></label
+                                ><label
+                                    >Contrast<output>100</output
+                                    ><input
+                                        type="range"
+                                        id="contrast"
+                                        min="25"
+                                        max="190"
+                                        value="100" /></label
+                                ><label
+                                    >Saturation<output>100</output
+                                    ><input
+                                        type="range"
+                                        id="saturation"
+                                        min="0"
+                                        max="220"
+                                        value="100" /></label
+                                ><label
+                                    >Warmth<output>0</output
+                                    ><input type="range" id="warmth" min="-60" max="60" value="0" /></label
+                                ><label
+                                    >Green tint<output>0</output
+                                    ><input type="range" id="tint" min="-40" max="40" value="0" /></label
+                                ><label
+                                    >Shadows<output>0</output
+                                    ><input type="range" id="shadows" min="-80" max="80" value="0" /></label
+                                ><label
+                                    >Highlights<output>0</output
+                                    ><input
+                                        type="range"
+                                        id="highlights"
+                                        min="-80"
+                                        max="80"
+                                        value="0" /></label
+                                ><label
+                                    >Matte fade<output>0</output
+                                    ><input type="range" id="fade" min="0" max="60" value="0" /></label
+                                ><label
+                                    >Vignette<output>0</output
+                                    ><input type="range" id="vignette" min="0" max="95" value="0" /></label
+                                ><label
+                                    >Grain<output>0</output
+                                    ><input type="range" id="grain" min="0" max="65" value="0"
+                                /></label>
+                                <div class="pair">
+                                    <button id="before">Bypass effects</button
+                                    ><button id="resetTone">Reset effects</button>
+                                </div>
+                                <small>Effects follow resizing. Bypass affects only the preview.</small>
+                            </div>
+                        </section>
+                        <section data-pane="Analyze" hidden>
+                            <div class="pad stack">
+                                <h3>Output histogram</h3>
+                                <label
+                                    >Channels<select id="channel">
+                                        <option>RGB + luminance</option>
+                                        <option>Luminance</option>
+                                        <option>Red</option>
+                                        <option>Green</option>
+                                        <option>Blue</option>
+                                    </select></label
+                                ><canvas
+                                    id="hist"
+                                    width="600"
+                                    height="236"
+                                    aria-label="Preview histogram"
+                                ></canvas
+                                ><small id="stats"></small
+                                ><small
+                                    >Sampled from the result preview. Heights use a square-root scale.</small
+                                ><button id="exportHist">Histogram CSV</button>
+                            </div>
+                            <div class="pad stack">
+                                <h3>Dominant colors</h3>
+                                <div id="colors"></div>
+                                <small
+                                    >Click a swatch to copy its hex value. Percentages show approximate
+                                    coverage by color group.</small
+                                >
+                                <div class="pair">
+                                    <button id="exportPalette">Palette JSON</button
+                                    ><button id="exportCss">CSS variables</button>
+                                </div>
+                            </div>
+                        </section>
+                        <section data-pane="Export" hidden>
+                            <div class="pad stack">
+                                <h3>Save your image</h3>
+                                <label
+                                    >File format<select id="format">
+                                        <option>PNG</option>
+                                        <option>JPG</option>
+                                        <option>WebP</option>
+                                    </select></label
+                                ><label
+                                    >JPG / WebP quality<output>94</output
+                                    ><input type="range" id="quality" min="20" max="100" value="94" /></label
+                                ><label
+                                    >JPEG background<input type="color" id="matte" value="#ffffff" /></label
+                                ><label
+                                    >File name<input
+                                        type="text"
+                                        id="filename"
+                                        maxlength="100"
+                                        value="resized" /></label
+                                ><small id="saveInfo"></small
+                                ><button class="primary" id="save2">Download result</button>
+                                <p>
+                                    Re-encoded files omit original EXIF metadata. PNG and supported WebP
+                                    preserve transparency.
+                                </p>
+                            </div>
+                            <div class="pad stack">
+                                <h3>Inspection maps</h3>
+                                <button id="saveEnergy">Energy map PNG</button
+                                ><button id="saveSeams">Seam overlay PNG</button
+                                ><small>Maps are exported at the analysis resolution.</small>
+                            </div>
+                        </section>
+                        <button class="primary" id="jump">View preview ↑</button>
+                    </div>
+                </div>
+                <article id="open-source">
+                    <h2>Open-source content-aware image resizing</h2>
+                    <p>
+                        PhotoZone Graphy publishes the
+                        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/seam-carving"
+                            >seam solver, image sampler and tests</a
+                        >
+                        under the MIT license. Both the
+                        <a href="https://photozonegraphy.com/tools/seam-carving">website tool</a> and
+                        <a href="https://opensource.photozonegraphy.com/seam-carving/">standalone editor</a>
+                        use this code. For offline use, download the repository and run
+                        <code>node seam-carving/bin/serve.mjs</code>. Read the
+                        <a href="./README.md">technical guide</a> and
+                        <a href="./THIRD_PARTY_NOTICES.md">credits</a>.
+                    </p>
+                    <p>
+                        Use Split to compare ordinary scaling with the edited image. Energy shows the initial
+                        contrast cost, and Seams reveals where the image changes. For large photographs the
+                        editor computes a smaller displacement map, then uses that map to sample the original
+                        pixels at the requested size. A finer grid costs more time. Inspect your result before
+                        printing.
+                    </p>
+                    <p>
+                        Continue with <a href="../exif-photo-border/">Photo Border</a>,
+                        <a href="../image-compressor/">Image Compressor</a> or
+                        <a href="../image-converter/">Image Converter</a>. Download the edited photo first.
+                        Your original stays in this tab.
+                    </p>
+                </article>
+                <article>
+                    <h2>Common questions</h2>
+                    <details>
+                        <summary>How does seam carving work?</summary>
+                        <p>
+                            Each seam is a connected path across the image. The editor removes low-cost paths
+                            for shrinking and inserts pixels along distinct paths for enlargement. Forward
+                            energy accounts for new edges a removal may create. Gradient mode uses local
+                            contrast.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How can I protect a face or a product?</summary>
+                        <p>
+                            Use the Mask tab to paint a green area or run portrait or general subject
+                            detection on your device. Review the mask and correct it by hand. Protection
+                            increases the cost of crossing an area but cannot guarantee its shape.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Why do straight lines bend?</summary>
+                        <p>
+                            Seams shift different parts of the image by different amounts. Architecture, text,
+                            repeating patterns and groups of people can distort. Try a smaller change, mark
+                            important edges, switch axis order or lower the seam percentage.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Does it work offline?</summary>
+                        <p>
+                            The standalone version can run from your local copy with the included server.
+                            Manual editing works without model downloads. Keep the sibling background remover
+                            project for local AI.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where do my photos go?</summary>
+                        <p>
+                            Resizing, analysis and AI inference run in your browser. The standalone editor has
+                            no analytics or upload endpoint.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>
