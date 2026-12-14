@@ -59,15 +59,15 @@
         $('title').value = $('name').value = label.replace(/\.[^.]+$/, '');
         if (example) {
             for (const [id, v] of Object.entries({
-                title: 'Quarterly project register',
-                company: 'Northline Studio',
-                tagline: 'Architecture and planning',
+                title: 'PhotoZone Project Register',
+                company: 'PhotoZone Studio',
+                tagline: 'Cloud Architecture Design',
                 reference: 'OPERATIONS     /     Q2 2026',
-                contact: 'London, UK\nstudio@northline.example',
-                intro: 'Project milestones for April through June. Delivery dates reflect the latest review with each department lead.',
-                signer: 'Morgan Reid',
-                role: 'Director of operations',
-                footer: 'Northline Studio     /     Internal circulation',
+                contact: 'Sylhet, Bd\ninfo@photozonegraphy.com',
+                intro: 'Project milestones for December through February. Delivery dates reflect the latest review with each core department lead.',
+                signer: 'Istiak Ahmed Mozumder',
+                role: 'Founder and Director',
+                footer: 'PhotoZone Graphy     /     Internal circulation',
                 name: 'project-register',
             })) {
                 $(id).value = v;
@@ -207,11 +207,11 @@
         if (invalid)
             throw Error(
                 invalid.closest('label').firstChild.textContent +
-                    ' — enter a value from ' +
-                    invalid.min +
-                    ' to ' +
-                    invalid.max +
-                    '.',
+                ' — enter a value from ' +
+                invalid.min +
+                ' to ' +
+                invalid.max +
+                '.',
             );
         const active = cols.filter((c) => c.on);
         if (!active.length) throw Error('Show at least one column.');
@@ -240,8 +240,8 @@
                     ...(c.format === 'Decimal'
                         ? {}
                         : c.format === 'Percent'
-                          ? { style: 'percent' }
-                          : { style: 'currency', currency: c.format, currencyDisplay: 'code' }),
+                            ? { style: 'percent' }
+                            : { style: 'currency', currency: c.format, currencyDisplay: 'code' }),
                 }),
             ]);
         if (formats.length)
@@ -288,8 +288,8 @@
                     new Blob(
                         [
                             'const base=' +
-                                JSON.stringify(base) +
-                                ';importScripts(base+"vendor/pdfkit.standalone.js",base+"src/layout.js",base+"src/worker.js");',
+                            JSON.stringify(base) +
+                            ';importScripts(base+"vendor/pdfkit.standalone.js",base+"src/layout.js",base+"src/worker.js");',
                         ],
                         { type: 'text/javascript' },
                     ),
