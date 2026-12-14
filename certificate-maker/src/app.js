@@ -219,69 +219,194 @@
         saveLater();
         if (tab === 'QR codes') options();
     }
-    let panX=0,panY=0,space=false,hand=false,panning=null,extras=new Set()
-const members=()=>[el(),...extras].filter(e=>e&&!e.locked&&!e.hidden&&doc.items.includes(e))
-const handles=$('selection')
-handles.replaceChildren()
-for(const [key,x,y,cursor] of [['se',1,1,'nwse'],['s',0,1,'ns'],['sw',-1,1,'nesw'],['w',-1,0,'ew'],['nw',-1,-1,'nwse'],['n',0,-1,'ns'],['ne',1,-1,'nesw'],['e',1,0,'ew'],['rotate',0,-1,'grab']]){
-const h=node('span');h.dataset.handle=key;h.dataset.x=x;h.dataset.y=y
-Object.assign(h.style,{left:(x+1)*50+'%',top:key==='rotate'?'-24px':(y+1)*50+'%',cursor:cursor==='grab'?cursor:cursor+'-resize'})
-h.title=key==='rotate'?'Rotate · Shift snaps to 15°':'Resize · Shift locks proportions'
-handles.append(h)
-}
-const extrasBox=node('div','','extras'),guides=[node('i','','verticalGuide'),node('i','','horizontalGuide')]
-for(const g of guides)g.hidden=true
-page.append(extrasBox,...guides)
-const handButton=btn('Pan',()=>{hand=!hand;cursor()})
-handButton.id='pan';handButton.title='Pan with the mouse or hold Space'
-$('grid').before(handButton)
-function cursor(){handButton.setAttribute('aria-pressed',hand);viewport.style.cursor=panning?'grabbing':hand||space?'grab':'default';page.style.cursor=placement?'crosshair':viewport.style.cursor}
-function fit(){
-if(!doc)return
-const w=viewport.clientWidth,h=viewport.clientHeight,k=Math.max(.01,Math.min((w-54)/1200,(h-54)/H()))*zoom
-const width=k*1200,height=k*H()
-panX=clamp(panX,-(width+w)/2+45,(width+w)/2-45);panY=clamp(panY,-(height+h)/2+45,(height+h)/2-45)
-Object.assign(page.style,{width:width+'px',height:height+'px',left:((w-width)/2+panX)+'px',top:((h-height)/2+panY)+'px'})
-$('fit').textContent=zoom===1&&!panX&&!panY?'Fit':Math.round(zoom*100)+'%'
-$('fit').title='Fit page · double-click the workspace to reset'
-$('dims').textContent=+doc.mw.toFixed(1)+' × '+ +doc.mh.toFixed(1)+' mm'
-}
-function resetCamera(){zoom=1;panX=panY=0;fit()}
-function zoomBy(factor,e){
-if(!doc||drag||job)return
-const b=viewport.getBoundingClientRect(),x=e?e.clientX-b.left-b.width/2:0,y=e?e.clientY-b.top-b.height/2:0,next=clamp(zoom*factor,.35,10),z=next/zoom
-panX=x-(x-panX)*z;panY=y-(y-panY)*z;zoom=next;fit()
-}
-viewport.addEventListener('wheel',e=>{
-if(!e.deltaY||job||!doc)return
-e.preventDefault()
-if(e.shiftKey){panX-=e.deltaY;fit()}else zoomBy(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-250,250)*.0018),e)
-},{passive:false})
-viewport.addEventListener('pointerdown',e=>{
-if(job||drag||panning||placement||!(e.button===1||e.button===0&&(space||hand||e.target===viewport)))return
-e.preventDefault();e.stopPropagation();page.focus({preventScroll:true})
-panning={id:e.pointerId,x:e.clientX-panX,y:e.clientY-panY};viewport.setPointerCapture(e.pointerId);cursor()
-},true)
-viewport.addEventListener('pointermove',e=>{if(e.pointerId!==panning?.id)return;panX=e.clientX-panning.x;panY=e.clientY-panning.y;fit()})
-viewport.addEventListener('lostpointercapture',e=>{if(e.pointerId===panning?.id){panning=null;cursor()}})
-viewport.ondblclick=e=>{if(e.target===viewport)resetCamera()}
-window.addEventListener('keydown',e=>{if(e.code==='Space'&&viewport.matches(':hover')&&!job&&!drag&&!['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();space=true;cursor()}})
-function releaseSpace(){space=false;cursor()}
-window.addEventListener('keyup',e=>{if(e.code==='Space')releaseSpace()})
-window.addEventListener('blur',releaseSpace)
-new ResizeObserver(fit).observe(viewport)
-function boxStyle(e){return {left:(e.x-e.w/2)/12+'%',top:(e.y-e.h/2)*100/H()+'%',width:e.w/12+'%',height:e.h*100/H()+'%',transform:'rotate('+e.angle+'deg)'}}
-function outline(){
-const e=el()
-if(!e)extras.clear()
-extrasBox.replaceChildren()
-for(const other of extras){if(other===e||!doc.items.includes(other)||other.hidden||other.locked){extras.delete(other);continue}const b=node('i');Object.assign(b.style,boxStyle(other));extrasBox.append(b)}
-handles.hidden=!e||e.hidden||placement
-if(handles.hidden)return
-Object.assign(handles.style,boxStyle(e))
-for(const h of handles.children)h.hidden=e.locked||extras.size>0||(e.type==='qr'&&(h.dataset.handle==='rotate'||h.dataset.x==='0'||h.dataset.y==='0'))||((e.h*page.clientWidth/1200)<35&&h.dataset.y==='0')
-}
-async function render() {
+    let panX = 0,
+        panY = 0,
+        space = false,
+        hand = false,
+        panning = null,
+        extras = new Set();
+    const members = () =>
+        [el(), ...extras].filter((e) => e && !e.locked && !e.hidden && doc.items.includes(e));
+    const handles = $('selection');
+    handles.replaceChildren();
+    for (const [key, x, y, cursor] of [
+        ['se', 1, 1, 'nwse'],
+        ['s', 0, 1, 'ns'],
+        ['sw', -1, 1, 'nesw'],
+        ['w', -1, 0, 'ew'],
+        ['nw', -1, -1, 'nwse'],
+        ['n', 0, -1, 'ns'],
+        ['ne', 1, -1, 'nesw'],
+        ['e', 1, 0, 'ew'],
+        ['rotate', 0, -1, 'grab'],
+    ]) {
+        const h = node('span');
+        h.dataset.handle = key;
+        h.dataset.x = x;
+        h.dataset.y = y;
+        Object.assign(h.style, {
+            left: (x + 1) * 50 + '%',
+            top: key === 'rotate' ? '-24px' : (y + 1) * 50 + '%',
+            cursor: cursor === 'grab' ? cursor : cursor + '-resize',
+        });
+        h.title = key === 'rotate' ? 'Rotate · Shift snaps to 15°' : 'Resize · Shift locks proportions';
+        handles.append(h);
+    }
+    const extrasBox = node('div', '', 'extras'),
+        guides = [node('i', '', 'verticalGuide'), node('i', '', 'horizontalGuide')];
+    for (const g of guides) g.hidden = true;
+    page.append(extrasBox, ...guides);
+    const handButton = btn('Pan', () => {
+        hand = !hand;
+        cursor();
+    });
+    handButton.id = 'pan';
+    handButton.title = 'Pan with the mouse or hold Space';
+    $('grid').before(handButton);
+    function cursor() {
+        handButton.setAttribute('aria-pressed', hand);
+        viewport.style.cursor = panning ? 'grabbing' : hand || space ? 'grab' : 'default';
+        page.style.cursor = placement ? 'crosshair' : viewport.style.cursor;
+    }
+    function fit() {
+        if (!doc) return;
+        const w = viewport.clientWidth,
+            h = viewport.clientHeight,
+            k = Math.max(0.01, Math.min((w - 54) / 1200, (h - 54) / H())) * zoom;
+        const width = k * 1200,
+            height = k * H();
+        panX = clamp(panX, -(width + w) / 2 + 45, (width + w) / 2 - 45);
+        panY = clamp(panY, -(height + h) / 2 + 45, (height + h) / 2 - 45);
+        Object.assign(page.style, {
+            width: width + 'px',
+            height: height + 'px',
+            left: (w - width) / 2 + panX + 'px',
+            top: (h - height) / 2 + panY + 'px',
+        });
+        $('fit').textContent = zoom === 1 && !panX && !panY ? 'Fit' : Math.round(zoom * 100) + '%';
+        $('fit').title = 'Fit page · double-click the workspace to reset';
+        $('dims').textContent = +doc.mw.toFixed(1) + ' × ' + +doc.mh.toFixed(1) + ' mm';
+    }
+    function resetCamera() {
+        zoom = 1;
+        panX = panY = 0;
+        fit();
+    }
+    function zoomBy(factor, e) {
+        if (!doc || drag || job) return;
+        const b = viewport.getBoundingClientRect(),
+            x = e ? e.clientX - b.left - b.width / 2 : 0,
+            y = e ? e.clientY - b.top - b.height / 2 : 0,
+            next = clamp(zoom * factor, 0.35, 10),
+            z = next / zoom;
+        panX = x - (x - panX) * z;
+        panY = y - (y - panY) * z;
+        zoom = next;
+        fit();
+    }
+    viewport.addEventListener(
+        'wheel',
+        (e) => {
+            if (!e.deltaY || job || !doc) return;
+            e.preventDefault();
+            if (e.shiftKey) {
+                panX -= e.deltaY;
+                fit();
+            } else zoomBy(Math.exp(-clamp(e.deltaY * (e.deltaMode ? 16 : 1), -250, 250) * 0.0018), e);
+        },
+        { passive: false },
+    );
+    viewport.addEventListener(
+        'pointerdown',
+        (e) => {
+            if (
+                job ||
+                drag ||
+                panning ||
+                placement ||
+                !(e.button === 1 || (e.button === 0 && (space || hand || e.target === viewport)))
+            )
+                return;
+            e.preventDefault();
+            e.stopPropagation();
+            page.focus({ preventScroll: true });
+            panning = { id: e.pointerId, x: e.clientX - panX, y: e.clientY - panY };
+            viewport.setPointerCapture(e.pointerId);
+            cursor();
+        },
+        true,
+    );
+    viewport.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== panning?.id) return;
+        panX = e.clientX - panning.x;
+        panY = e.clientY - panning.y;
+        fit();
+    });
+    viewport.addEventListener('lostpointercapture', (e) => {
+        if (e.pointerId === panning?.id) {
+            panning = null;
+            cursor();
+        }
+    });
+    viewport.ondblclick = (e) => {
+        if (e.target === viewport) resetCamera();
+    };
+    window.addEventListener('keydown', (e) => {
+        if (
+            e.code === 'Space' &&
+            viewport.matches(':hover') &&
+            !job &&
+            !drag &&
+            !['TEXTAREA', 'INPUT', 'SELECT'].includes(e.target.tagName)
+        ) {
+            e.preventDefault();
+            space = true;
+            cursor();
+        }
+    });
+    function releaseSpace() {
+        space = false;
+        cursor();
+    }
+    window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') releaseSpace();
+    });
+    window.addEventListener('blur', releaseSpace);
+    new ResizeObserver(fit).observe(viewport);
+    function boxStyle(e) {
+        return {
+            left: (e.x - e.w / 2) / 12 + '%',
+            top: ((e.y - e.h / 2) * 100) / H() + '%',
+            width: e.w / 12 + '%',
+            height: (e.h * 100) / H() + '%',
+            transform: 'rotate(' + e.angle + 'deg)',
+        };
+    }
+    function outline() {
+        const e = el();
+        if (!e) extras.clear();
+        extrasBox.replaceChildren();
+        for (const other of extras) {
+            if (other === e || !doc.items.includes(other) || other.hidden || other.locked) {
+                extras.delete(other);
+                continue;
+            }
+            const b = node('i');
+            Object.assign(b.style, boxStyle(other));
+            extrasBox.append(b);
+        }
+        handles.hidden = !e || e.hidden || placement;
+        if (handles.hidden) return;
+        Object.assign(handles.style, boxStyle(e));
+        for (const h of handles.children)
+            h.hidden =
+                e.locked ||
+                extras.size > 0 ||
+                (e.type === 'qr' &&
+                    (h.dataset.handle === 'rotate' || h.dataset.x === '0' || h.dataset.y === '0')) ||
+                ((e.h * page.clientWidth) / 1200 < 35 && h.dataset.y === '0');
+    }
+    async function render() {
         const token = ++serial;
         $('undo').disabled = !undo.length;
         $('redo').disabled = !redo.length;
@@ -299,14 +424,16 @@ async function render() {
             if (token === serial) fail(e);
         }
     }
-    function choose(i){extras.clear();
+    function choose(i) {
+        extras.clear();
         selected = i;
         editing = null;
         outline();
         properties();
         if (tab === 'Layers') options();
     }
-    function add(e){extras.clear();
+    function add(e) {
+        extras.clear();
         if (doc.items.length >= 180) throw Error('Maximum 180 layers.');
         edit(
             () => {
@@ -317,9 +444,13 @@ async function render() {
             true,
         );
     }
-    function remove(){groupAction('delete')}
-function duplicate(){groupAction('copy')}
-function open(k) {
+    function remove() {
+        groupAction('delete');
+    }
+    function duplicate() {
+        groupAction('copy');
+    }
+    function open(k) {
         placement = false;
         page.style.cursor = '';
         tab = k;
@@ -332,6 +463,7 @@ function open(k) {
         edit(
             () => {
                 Object.assign(doc, design);
+                panX = panY = 0;
                 selected = -1;
                 zoom = 1;
             },
@@ -392,15 +524,33 @@ function open(k) {
         right.replaceChildren();
         const e = el(),
             append = (...v) => right.append(...v);
-        if(extras.size&&e){
-append(node('h2',members().length+' layers'),p('Drag any selected layer to move the set. Shift-click to change the selection.'),
-title('Align'),pair(...['Left','Right','Top','Bottom','Center X','Center Y'].map((label,i)=>btn(label,()=>groupAction(['minX','maxX','minY','maxY','centerX','centerY'][i])))),
-title('Distribute centers'),line(btn('Across',()=>groupAction('spaceX')),btn('Down',()=>groupAction('spaceY'))),line(btn('Duplicate',duplicate),btn('Remove',remove)),btn('Deselect',()=>choose(-1)));return
-}
-if (!e) {append(
+        if (extras.size && e) {
+            append(
+                node('h2', members().length + ' layers'),
+                p('Drag any selected layer to move the set. Shift-click to change the selection.'),
+                title('Align'),
+                pair(
+                    ...['Left', 'Right', 'Top', 'Bottom', 'Center X', 'Center Y'].map((label, i) =>
+                        btn(label, () =>
+                            groupAction(['minX', 'maxX', 'minY', 'maxY', 'centerX', 'centerY'][i]),
+                        ),
+                    ),
+                ),
+                title('Distribute centers'),
+                line(
+                    btn('Across', () => groupAction('spaceX')),
+                    btn('Down', () => groupAction('spaceY')),
+                ),
+                line(btn('Duplicate', duplicate), btn('Remove', remove)),
+                btn('Deselect', () => choose(-1)),
+            );
+            return;
+        }
+        if (!e) {
+            append(
                 node('h2', 'Document'),
                 p(
-                    'Select text or artwork on the page to edit it. Drag to move, or use the corner handle to resize.',
+                    'Scroll over the page to zoom. Hold Space or the middle button to pan. Shift-click layers to align or move them together.',
                 ),
                 title('Certificate details'),
                 field('Program or recognition', doc.course, (v) => edit(() => (doc.course = v), 'course'), {
@@ -458,6 +608,26 @@ if (!e) {append(
                 p('Text fits the box automatically. Resize the box to set the maximum letter height.'),
             );
         }
+        if (e.type === 'text' || e.type === 'shape') {
+            const box = node('details', '', 'fx');
+            box.open = !!e.fx && e.fx !== 'None';
+            box.append(
+                node('summary', 'Vector effects'),
+                choice(
+                    'Treatment',
+                    e.fx || 'None',
+                    (v) => set('fx', v),
+                    ['None', 'Shadow', 'Keyline', 'Outline', 'Extrude', 'Inline', 'Engraved', 'Echo'],
+                    'treatment',
+                ),
+                field('Accent color', e.accent || '#b78a43', (v) => set('accent', v), { type: 'color' }),
+                range('Offset', e.depth ?? 4, (v) => set('depth', v), 0, 24, 0.5),
+                range('Direction (°)', e.bearing ?? 45, (v) => set('bearing', v), -180, 180),
+                range('Line thickness', e.weight ?? 1.5, (v) => set('weight', v), 0.1, 12, 0.1),
+                p('Effects apply to vector paths. Font fallback characters use a bitmap.'),
+            );
+            append(box);
+        }
         if (e.type === 'image') {
             append(
                 title('Crop and mask'),
@@ -476,6 +646,35 @@ if (!e) {append(
                 slider('Brightness', 'brightness', 0, 200),
                 slider('Contrast', 'contrast', 0, 200),
                 slider('Grayscale', 'gray', 0, 100),
+                title('Image effects'),
+                range('Saturation', e.sat ?? 100, (v) => set('sat', v), 0, 250),
+                range('Sepia', e.sepia ?? 0, (v) => set('sepia', v), 0, 100),
+                range('Invert', e.negative ?? 0, (v) => set('negative', v), 0, 100),
+                range('Hue (°)', e.hue ?? 0, (v) => set('hue', v), -180, 180),
+                range('Soft focus', e.blur ?? 0, (v) => set('blur', v), 0, 15, 0.5),
+                line(
+                    btn('Flip X', () => set('flipX', !e.flipX)),
+                    btn('Flip Y', () => set('flipY', !e.flipY)),
+                ),
+                btn('Reset image effects', () =>
+                    edit(
+                        () =>
+                            Object.assign(e, {
+                                brightness: 100,
+                                contrast: 100,
+                                gray: 0,
+                                flipX: false,
+                                flipY: false,
+                                sepia: 0,
+                                negative: 0,
+                                blur: 0,
+                                hue: 0,
+                                sat: 100,
+                            }),
+                        null,
+                        true,
+                    ),
+                ),
                 title('Remove background'),
                 p('Runs locally. Shared runtime adds about 12 MB on first use.'),
                 btn('Object · 4.6 MB', () => mask(false)),
@@ -538,7 +737,19 @@ if (!e) {append(
         left.replaceChildren(node('h2', tab));
         const append = (...v) => left.append(...v);
         if (tab === 'Templates') {
-            append(p('Choose a layout to replace the page. Your recipient list stays in place.'));
+            append(
+                field(
+                    'Find a template',
+                    '',
+                    (v) =>
+                        all('.thumb').forEach(
+                            (b, i) =>
+                                (b.hidden = !D.layouts[i].join(' ').toLowerCase().includes(v.toLowerCase())),
+                        ),
+                    { id: 'templateFilter' },
+                ),
+                p('Choose a layout to replace the page. Your recipient list stays in place.'),
+            );
             D.layouts.forEach(([label], i) => {
                 const b = btn(label, () => template(i), 'thumb');
                 b.setAttribute('aria-pressed', i === doc.index);
@@ -634,6 +845,17 @@ if (!e) {append(
                 );
         } else if (tab === 'Elements') {
             const list = node('div', '', 'twins');
+            append(
+                field(
+                    'Find an element',
+                    '',
+                    (v) =>
+                        Array.from(list.children).forEach(
+                            (b) => (b.hidden = !b.textContent.toLowerCase().includes(v.toLowerCase())),
+                        ),
+                    { id: 'elementFilter' },
+                ),
+            );
             append(p('Select a vector element to add it.'), list);
             for (const kind of D.elements) {
                 const b = btn(
@@ -792,21 +1014,7 @@ if (!e) {append(
                     ),
                 );
         } else if (tab === 'Assistant') {
-            let prompt = '';
-            append(
-                field('Describe the certificate', '', (v) => (prompt = v), {
-                    area: true,
-                    maxLength: 600,
-                    id: 'brief',
-                }),
-                p(
-                    'Try “A formal navy and gold university award for graduation, titled "Academic Excellence".” Put the exact heading in double quotes.',
-                ),
-                btn('Create with AI', () => assist(prompt), 'main'),
-                p(
-                    'MiniLM · 90.4 MB plus vocabulary and about 12 MB of shared runtime on first use. Matches your English brief to curated layouts, colors and award titles. Your draft becomes an editable design. Undo restores the previous page.',
-                ),
-            );
+            assistantPanel(append);
         } else exportPanel();
     }
     function applyRows(raw) {
@@ -891,8 +1099,190 @@ if (!e) {append(
             wr.postMessage(data);
         });
     }
+    const promptKey = 'pz-certificate-briefs-v1';
+    const engines = [
+        ['mini', 'MiniLM · 90.4 MB'],
+        ['base', 'BGE Base Q8 · 110.1 MB'],
+        ['small', 'BGE Small FP32 · 133.1 MB'],
+        ['large', 'BGE Large Q8 · 337 MB'],
+    ];
+    let memory = { prompt: '', engine: 'mini', entries: [] },
+        suggestions = [];
+    function saveBrief() {
+        memory.until = Date.now() + A.ttl;
+        memory.entries = memory.entries.filter((r) => r.at + A.ttl > Date.now()).slice(0, 20);
+        try {
+            localStorage.setItem(promptKey, JSON.stringify(memory));
+        } catch {
+            msg('Browser storage is unavailable. Download your prompts to keep them.', true);
+        }
+    }
+    function eraseBriefs() {
+        memory = { prompt: '', engine: 'mini', entries: [] };
+        suggestions = [];
+        try {
+            localStorage.removeItem(promptKey);
+        } catch {}
+    }
+    try {
+        const v = JSON.parse(localStorage.getItem(promptKey));
+        if (
+            v?.until > Date.now() &&
+            typeof v.prompt === 'string' &&
+            engines.some(([k]) => k === v.engine) &&
+            Array.isArray(v.entries)
+        ) {
+            memory = v;
+            memory.entries = v.entries.filter(
+                (r) =>
+                    typeof r?.prompt === 'string' &&
+                    engines.some(([k]) => k === r.engine) &&
+                    r.at + A.ttl > Date.now(),
+            );
+            localStorage.setItem(promptKey, JSON.stringify(memory));
+        } else eraseBriefs();
+    } catch {
+        eraseBriefs();
+    }
+    setInterval(() => {
+        const now = Date.now();
+        if (memory.until && memory.until <= now) {
+            eraseBriefs();
+            if (tab === 'Assistant') options();
+        } else if (memory.entries.some((r) => r.at + A.ttl <= now)) {
+            memory.entries = memory.entries.filter((r) => r.at + A.ttl > now);
+            try {
+                localStorage.setItem(promptKey, JSON.stringify(memory));
+            } catch {}
+            if (tab === 'Assistant') options();
+        }
+    }, 30000);
+    function assistantPanel(append) {
+        append(
+            field(
+                'Describe the certificate',
+                memory.prompt,
+                (v) => {
+                    memory.prompt = v;
+                    saveBrief();
+                },
+                { area: true, maxLength: 600, id: 'brief' },
+            ),
+            p(
+                'Example: A portrait diploma, navy and gold, titled "Honors in Music", issued by "North School", with QR.',
+            ),
+            choice(
+                'Design model',
+                memory.engine,
+                (v) => {
+                    memory.engine = v;
+                    saveBrief();
+                    options();
+                },
+                engines,
+                'engine',
+            ),
+            p(
+                (memory.engine === 'mini'
+                    ? 'MiniLM loads from PhotoZone.'
+                    : 'BGE downloads from Hugging Face. Use a desktop for Large.') +
+                    ' Runs on this device with an additional 12 MB runtime. Downloads start when you create a design.',
+            ),
+            btn('Create with AI', () => assist(memory.prompt), 'main'),
+        );
+        if (suggestions.length) {
+            append(title('Alternate designs'));
+            for (const design of suggestions)
+                append(
+                    btn(D.layouts[design.index][0] + ' · ' + D.themes[design.theme][0], () =>
+                        useDesign(design),
+                    ),
+                );
+        }
+        append(
+            title('Saved commands'),
+            p(
+                'This browser keeps your current prompt and up to 20 submitted briefs for 24 hours. Prompts are separate from project files.',
+            ),
+        );
+        for (const r of memory.entries)
+            append(
+                btn(
+                    r.prompt,
+                    () => {
+                        memory.prompt = r.prompt;
+                        memory.engine = r.engine;
+                        saveBrief();
+                        options();
+                        left.scrollTop = 0;
+                    },
+                    'savedBrief',
+                ),
+            );
+        append(
+            btn('Download commands', () =>
+                download(
+                    new Blob([JSON.stringify(memory, null, 2)], { type: 'application/json' }),
+                    'certificate-briefs.json',
+                ),
+            ),
+            btn('Clear commands', () => {
+                eraseBriefs();
+                options();
+            }),
+            btn('Remove cached AI weights', async () => {
+                await caches.delete('pz-cert-weights-v1');
+                msg('Removed the design model cache. Browser HTTP caching may still apply.');
+            }),
+        );
+    }
+    function useDesign(spec) {
+        const { index, theme, portrait, title, org, qr } = spec;
+        const design = D.make(index, theme, undefined, portrait, { title, org });
+        if (qr === false) design.items = design.items.filter((e) => e.type !== 'qr');
+        if (qr && !design.items.some((e) => e.type === 'qr')) {
+            const h = (1200 * design.mh) / design.mw;
+            const size = Math.min(1200, h) * 0.105;
+            const badge = index === 15 || index >= 30;
+            if (badge || index === 26) {
+                const y = badge ? 0.742 : 0.815;
+                design.items = design.items.filter(
+                    (e) => Math.abs(e.y - h * y) > 0.1 || Math.abs(e.x - (badge ? 600 : 978)) > 0.1,
+                );
+                design.items.push(D.qr(badge ? 600 : 978, badge ? h * 0.773 : h * 0.815, size));
+            } else {
+                const name = design.items.find((e) => e.txt === '{{name}}');
+                if (name) name.w = Math.min(name.w, Math.max(100, 2 * (name.x - 235)));
+                design.items.push(D.qr(164, h * 0.555, size));
+            }
+        }
+        edit(
+            () => {
+                Object.assign(doc, design);
+                selected = -1;
+                zoom = 1;
+                panX = panY = 0;
+            },
+            null,
+            true,
+        );
+        msg(
+            'Created ' +
+                D.layouts[index][0] +
+                ' · ' +
+                D.themes[theme][0] +
+                '. Review placement before printing.',
+        );
+    }
     function assist(prompt) {
-        if (!prompt.trim()) throw Error('Describe an occasion, style and colors.');
+        prompt = prompt.trim();
+        if (!prompt) throw Error('Describe an occasion, style and colors.');
+        const engine = memory.engine;
+        memory.entries = [
+            { prompt, engine, at: Date.now() },
+            ...memory.entries.filter((r) => r.prompt !== prompt || r.engine !== engine),
+        ];
+        saveBrief();
         task('Reading design brief…', async (j) => {
             const titles = [
                 'Certificate of Achievement',
@@ -905,27 +1295,77 @@ if (!e) {append(
                 'Diploma of Honor',
                 'First Prize',
                 'Certificate of Service',
+                'Volunteer Award',
+                'Scholarship Award',
+                'Professional Accreditation',
+                'Certificate of Attendance',
+                'Outstanding Contribution',
             ];
+            const org = prompt.match(
+                /(?:issued by|issuer|organization|organisation|from)\s*:?\s*["“]([^"”]{1,100})["”]/i,
+            )?.[1];
+            const heading =
+                prompt.match(/(?:title[d]?|heading|named)\s*:?\s*["“]([^"”]{1,110})["”]/i)?.[1] ||
+                [...prompt.matchAll(/["“]([^"”]{1,110})["”]/g)].map((m) => m[1]).find((x) => x !== org);
+            const body = prompt.replace(/["“][^"”]+["”]/g, ' ').trim() || prompt;
             const {
-                picks: [layout, palette, award],
+                ranks: [layouts, palettes, awards],
             } = await run(j, certificateAssistant, {
                 root,
-                prompt,
+                engine,
+                prompt: body,
                 groups: [D.layouts.map((x) => x[5]), D.themes.map((x) => x[4]), titles],
             });
             if (j.cancelled) return;
-            let title = prompt.match(/["“]([^"”]{1,110})["”]/)?.[1] || titles[award];
-            const i = /\bbadge\b/i.test(prompt) ? 15 : layout,
-                t = D.themes.findIndex((x) => prompt.toLowerCase().includes(x[0].toLowerCase()));
-            template(i, t < 0 ? palette : t, { title });
-            if (/\bportrait\b/i.test(prompt) && doc.mw > doc.mh) resize(doc.mh, doc.mw);
-            msg(
-                'Created ' +
-                    D.layouts[i][0] +
-                    ' in ' +
-                    D.themes[doc.theme][0] +
-                    '. Select any layer to customize it.',
-            );
+            const lower = body.toLowerCase(),
+                words = lower.match(/[a-z]+/g) || [],
+                has = (v) => words.includes(v);
+            const exact = D.layouts.findIndex((t) => lower.includes(t[0].toLowerCase() + ' template'));
+            const theme = D.themes.findIndex((x) => has(x[0].toLowerCase()));
+            const colors = [
+                [0, 'navy'],
+                [1, 'green'],
+                [2, 'burgundy'],
+                [3, 'monochrome'],
+                [4, 'blue'],
+                [5, 'purple'],
+                [6, 'copper'],
+                [7, 'midnight'],
+                [8, 'emerald'],
+                [9, 'black'],
+                [10, 'red'],
+                [11, 'teal'],
+                [12, 'sky'],
+                [13, 'pink'],
+            ];
+            const color = theme >= 0 ? theme : colors.find(([i, k]) => has(k))?.[0];
+            const title =
+                heading ||
+                titles.find((t) => lower.includes(t.toLowerCase())) ||
+                titles.find((t) => has(t.split(' ').at(-1).toLowerCase())) ||
+                titles[awards[0]];
+            const portrait = has('portrait') ? true : has('landscape') ? false : undefined,
+                qr = /\b(no|without|remove)\s+(?:a\s+)?qr\b/i.test(body)
+                    ? false
+                    : has('qr')
+                      ? true
+                      : undefined;
+            const order = has('badge')
+                ? [...new Set([exact, ...layouts, 15, 30, 31].filter((i) => i === 15 || i >= 30))]
+                : [...new Set([...(exact >= 0 ? [exact] : []), ...layouts.filter((i) => i !== 15)])];
+            const variants = Array.from({ length: 3 }, (_, i) => ({
+                index: order[i % order.length],
+                theme:
+                    color != null && order.length > 1
+                        ? color
+                        : [...new Set([color, ...palettes].filter((v) => v != null))][i],
+                title,
+                org,
+                portrait,
+                qr,
+            }));
+            suggestions = variants;
+            useDesign(variants[0]);
         });
     }
     function storeImage(c) {
@@ -1232,107 +1672,211 @@ if (!e) {append(
         }
         return -1;
     }
-    function groupAction(mode){
-const layers=members();if(!layers.length)return
-if(mode==='copy'&&doc.items.length+layers.length>180)throw Error('Maximum 180 layers.')
-edit(()=>{
-if(mode==='copy'){
-const list=doc.items.filter(e=>layers.includes(e)).map(e=>({...e,x:e.x+18,y:e.y+18}))
-doc.items.push(...list);selected=doc.items.length-1;extras=new Set(list.slice(0,-1))
-}else if(mode==='delete'){doc.items=doc.items.filter(e=>!layers.includes(e));selected=-1;extras.clear()}
-else{
-const axis=mode.endsWith('X')?'x':'y',size=axis==='x'?'w':'h'
-const low=Math.min(...layers.map(e=>e[axis]-e[size]/2)),high=Math.max(...layers.map(e=>e[axis]+e[size]/2))
-if(mode.startsWith('space')){
-layers.sort((a,b)=>a[axis]-b[axis]);const start=layers[0][axis],step=(layers.at(-1)[axis]-start)/(layers.length-1)
-layers.forEach((item,i)=>item[axis]=start+i*step)
-}else for(const item of layers)item[axis]=mode.startsWith('min')?low+item[size]/2:mode.startsWith('max')?high-item[size]/2:(low+high)/2
-}
-},null,true)
-}
-function snapAxis(axis,v,n,dim,off){
-if(!snap||off)return v
-const target=[0,n/2,n]
-if(page.classList.contains('grid'))target.push(Math.round(v*20/n)*n/20)
-for(const e of doc.items){
-if(e.hidden||drag.sources.some(o=>o.item===e))continue
-const size=(axis==='x'?e.w:e.h)/2
-target.push(e[axis],e[axis]+size,e[axis]-size)
-}
-let best=5*1200/page.clientWidth,delta=0,line
-for(const edge of [0,-dim/2,dim/2])for(const t of target){
-const diff=t-v-edge
-if(Math.abs(diff)<best){delta=diff;best=Math.abs(diff);line=t}}
-if(line!=null){const g=guides[axis==='x'?0:1];g.hidden=false;g.style[axis==='x'?'left':'top']=100*line/n+'%'}
-return v+delta
-}
-page.onpointerdown=e=>{
-if(e.button!==0||drag||job||!doc)return
-page.focus({preventScroll:true})
-const [x,y]=point(e)
-if(placement){placement=false;cursor();const size=Math.min(1200,H())*.16
-add(D.qr(clamp(x,size/2,1200-size/2),clamp(y,size/2,H()-size/2),size));msg('QR added for every recipient. Keep the white margin clear.');return}
-const handle=e.target.dataset.handle
-if(!handle){
-const i=hit(x,y),item=doc.items[i]
-if(e.shiftKey&&item&&el()&&!el().locked){
-if(item===el()){if(extras.size){selected=doc.items.indexOf([...extras].pop());extras.delete(el())}}
-else if(extras.has(item))extras.delete(item)
-else extras.add(item)
-outline();properties();return
-}
-if(!item||!members().includes(item))choose(i)
-if(!el()||el().locked)return
-if((e.ctrlKey||e.metaKey)&&!handle)duplicate()
-}
-if(!el()||el().locked)return
-drag={id:e.pointerId,x,y,initial:{...el()},handle,sx:+e.target.dataset.x,sy:+e.target.dataset.y,sources:members().map(item=>({item,x:item.x,y:item.y}))}
-page.setPointerCapture(e.pointerId)
-}
-page.onpointermove=e=>{
-if(!doc)return
-const [x,y]=point(e)
-if(!drag){if(!placement&&!hand&&!space)page.style.cursor=hit(x,y)>=0?'move':'default';return}
-if(e.pointerId!==drag.id)return
-const item=el(),d=drag.initial,dx=x-drag.x,dy=y-drag.y
-if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<.6)return
-if(!drag.moved){remember();drag.moved=true}
-guides.forEach(g=>g.hidden=true)
-if(drag.handle==='rotate'){
-const ang=d.angle+(Math.atan2(y-d.y,x-d.x)-Math.atan2(drag.y-d.y,drag.x-d.x))*180/Math.PI
-const step=e.shiftKey?15:.1
-item.angle=+(((Math.round(ang/step)*step+540)%360)-180).toFixed(1)
-msg('Rotation · '+item.angle+'°')
-}else if(drag.handle){
-const [a,b]=local(d,dx,dy),{sx,sy}=drag,mult=e.altKey?2:1
-let w=sx?clamp(d.w+sx*a*mult,2,2400):d.w,h=sy?clamp(d.h+sy*b*mult,.2,H()*2):d.h
-if(d.type==='qr'||e.shiftKey){
-const z=Math.min(2400/d.w,H()*2/d.h,!sx||sy&&Math.abs(h/d.h-1)>Math.abs(w/d.w-1)?h/d.h:w/d.w)
-w=z*d.w;h=z*d.h
-}
-const [u,v]=local({angle:-d.angle},sx*(w-d.w)/2,sy*(h-d.h)/2)
-item.w=w;item.h=h;item.x=d.x+(e.altKey?0:u);item.y=d.y+(e.altKey?0:v)
-msg('Size · '+(w*ratio()).toFixed(1)+' × '+(h*ratio()).toFixed(1)+' mm')
-}else{
-let mx=snapAxis('x',d.x+dx,1200,d.w,e.altKey)-d.x,my=snapAxis('y',d.y+dy,H(),d.h,e.altKey)-d.y
-if(e.shiftKey){if(Math.abs(dx)>Math.abs(dy))my=0;else mx=0}
-for(const src of drag.sources){mx=clamp(mx,-src.x,1200-src.x);my=clamp(my,-src.y,H()-src.y)}
-for(const src of drag.sources){src.item.x=src.x+mx;src.item.y=src.y+my}
-msg('Center · '+(item.x*ratio()).toFixed(1)+' × '+(item.y*ratio()).toFixed(1)+' mm · Alt bypasses snapping')
-}
-outline()
-for(const {item} of drag.sources){
-const g=$('drawing').querySelector('[data-item="'+doc.items.indexOf(item)+'"]')
-if(g)g.setAttribute('transform','translate('+item.x+' '+item.y+') rotate('+item.angle+')')}
-if(drag.handle&&drag.handle!=='rotate')render()
-}
-function finish(e){
-if(!drag||drag.id!==e.pointerId)return
-const moved=drag.moved;drag=null;guides.forEach(g=>g.hidden=true)
-if(moved){changed();properties()}
-}
-page.onlostpointercapture=page.onpointerup=page.onpointercancel=finish
-page.ondblclick = () => {
+    function groupAction(mode) {
+        const layers = members();
+        if (!layers.length) return;
+        if (mode === 'copy' && doc.items.length + layers.length > 180) throw Error('Maximum 180 layers.');
+        edit(
+            () => {
+                if (mode === 'copy') {
+                    const list = doc.items
+                        .filter((e) => layers.includes(e))
+                        .map((e) => ({ ...e, x: e.x + 18, y: e.y + 18 }));
+                    doc.items.push(...list);
+                    selected = doc.items.length - 1;
+                    extras = new Set(list.slice(0, -1));
+                } else if (mode === 'delete') {
+                    doc.items = doc.items.filter((e) => !layers.includes(e));
+                    selected = -1;
+                    extras.clear();
+                } else {
+                    const axis = mode.endsWith('X') ? 'x' : 'y',
+                        size = axis === 'x' ? 'w' : 'h';
+                    const low = Math.min(...layers.map((e) => e[axis] - e[size] / 2)),
+                        high = Math.max(...layers.map((e) => e[axis] + e[size] / 2));
+                    if (mode.startsWith('space')) {
+                        layers.sort((a, b) => a[axis] - b[axis]);
+                        const start = layers[0][axis],
+                            step = (layers.at(-1)[axis] - start) / (layers.length - 1);
+                        layers.forEach((item, i) => (item[axis] = start + i * step));
+                    } else
+                        for (const item of layers)
+                            item[axis] = mode.startsWith('min')
+                                ? low + item[size] / 2
+                                : mode.startsWith('max')
+                                  ? high - item[size] / 2
+                                  : (low + high) / 2;
+                }
+            },
+            null,
+            true,
+        );
+    }
+    function snapAxis(axis, v, n, dim, off) {
+        if (!snap || off) return v;
+        const target = [0, n / 2, n];
+        if (page.classList.contains('grid')) target.push((Math.round((v * 20) / n) * n) / 20);
+        for (const e of doc.items) {
+            if (e.hidden || drag.sources.some((o) => o.item === e)) continue;
+            const size = (axis === 'x' ? e.w : e.h) / 2;
+            target.push(e[axis], e[axis] + size, e[axis] - size);
+        }
+        let best = (5 * 1200) / page.clientWidth,
+            delta = 0,
+            line;
+        for (const edge of [0, -dim / 2, dim / 2])
+            for (const t of target) {
+                const diff = t - v - edge;
+                if (Math.abs(diff) < best) {
+                    delta = diff;
+                    best = Math.abs(diff);
+                    line = t;
+                }
+            }
+        if (line != null) {
+            const g = guides[axis === 'x' ? 0 : 1];
+            g.hidden = false;
+            g.style[axis === 'x' ? 'left' : 'top'] = (100 * line) / n + '%';
+        }
+        return v + delta;
+    }
+    page.onpointerdown = (e) => {
+        if (e.button !== 0 || drag || job || !doc) return;
+        page.focus({ preventScroll: true });
+        const [x, y] = point(e);
+        if (placement) {
+            placement = false;
+            cursor();
+            const size = Math.min(1200, H()) * 0.16;
+            add(D.qr(clamp(x, size / 2, 1200 - size / 2), clamp(y, size / 2, H() - size / 2), size));
+            msg('QR added for every recipient. Keep the white margin clear.');
+            return;
+        }
+        const handle = e.target.dataset.handle;
+        if (!handle) {
+            const i = hit(x, y),
+                item = doc.items[i];
+            if (e.shiftKey && item && el() && !el().locked) {
+                if (item === el()) {
+                    if (extras.size) {
+                        selected = doc.items.indexOf([...extras].pop());
+                        extras.delete(el());
+                    }
+                } else if (extras.has(item)) extras.delete(item);
+                else extras.add(item);
+                outline();
+                properties();
+                return;
+            }
+            if (!item || !members().includes(item)) choose(i);
+            if (!el() || el().locked) return;
+            if ((e.ctrlKey || e.metaKey) && !handle) duplicate();
+        }
+        if (!el() || el().locked) return;
+        drag = {
+            id: e.pointerId,
+            x,
+            y,
+            initial: { ...el() },
+            handle,
+            sx: +e.target.dataset.x,
+            sy: +e.target.dataset.y,
+            sources: members().map((item) => ({ item, x: item.x, y: item.y })),
+        };
+        page.setPointerCapture(e.pointerId);
+    };
+    page.onpointermove = (e) => {
+        if (!doc) return;
+        const [x, y] = point(e);
+        if (!drag) {
+            if (!placement && !hand && !space) page.style.cursor = hit(x, y) >= 0 ? 'move' : 'default';
+            return;
+        }
+        if (e.pointerId !== drag.id) return;
+        const item = el(),
+            d = drag.initial,
+            dx = x - drag.x,
+            dy = y - drag.y;
+        if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 0.6) return;
+        if (!drag.moved) {
+            remember();
+            drag.moved = true;
+        }
+        guides.forEach((g) => (g.hidden = true));
+        if (drag.handle === 'rotate') {
+            const ang =
+                d.angle +
+                ((Math.atan2(y - d.y, x - d.x) - Math.atan2(drag.y - d.y, drag.x - d.x)) * 180) / Math.PI;
+            const step = e.shiftKey ? 15 : 0.1;
+            item.angle = +(((Math.round(ang / step) * step + 540) % 360) - 180).toFixed(1);
+            msg('Rotation · ' + item.angle + '°');
+        } else if (drag.handle) {
+            const [a, b] = local(d, dx, dy),
+                { sx, sy } = drag,
+                mult = e.altKey ? 2 : 1;
+            let w = sx ? clamp(d.w + sx * a * mult, 2, 2400) : d.w,
+                h = sy ? clamp(d.h + sy * b * mult, 0.2, H() * 2) : d.h;
+            if (d.type === 'qr' || e.shiftKey) {
+                const z = Math.min(
+                    2400 / d.w,
+                    (H() * 2) / d.h,
+                    !sx || (sy && Math.abs(h / d.h - 1) > Math.abs(w / d.w - 1)) ? h / d.h : w / d.w,
+                );
+                w = z * d.w;
+                h = z * d.h;
+            }
+            const [u, v] = local({ angle: -d.angle }, (sx * (w - d.w)) / 2, (sy * (h - d.h)) / 2);
+            item.w = w;
+            item.h = h;
+            item.x = d.x + (e.altKey ? 0 : u);
+            item.y = d.y + (e.altKey ? 0 : v);
+            msg('Size · ' + (w * ratio()).toFixed(1) + ' × ' + (h * ratio()).toFixed(1) + ' mm');
+        } else {
+            let mx = snapAxis('x', d.x + dx, 1200, d.w, e.altKey) - d.x,
+                my = snapAxis('y', d.y + dy, H(), d.h, e.altKey) - d.y;
+            if (e.shiftKey) {
+                if (Math.abs(dx) > Math.abs(dy)) my = 0;
+                else mx = 0;
+            }
+            for (const src of drag.sources) {
+                mx = clamp(mx, -src.x, 1200 - src.x);
+                my = clamp(my, -src.y, H() - src.y);
+            }
+            for (const src of drag.sources) {
+                src.item.x = src.x + mx;
+                src.item.y = src.y + my;
+            }
+            msg(
+                'Center · ' +
+                    (item.x * ratio()).toFixed(1) +
+                    ' × ' +
+                    (item.y * ratio()).toFixed(1) +
+                    ' mm · Alt bypasses snapping',
+            );
+        }
+        outline();
+        for (const { item } of drag.sources) {
+            const g = $('drawing').querySelector('[data-item="' + doc.items.indexOf(item) + '"]');
+            if (g)
+                g.setAttribute(
+                    'transform',
+                    'translate(' + item.x + ' ' + item.y + ') rotate(' + item.angle + ')',
+                );
+        }
+        if (drag.handle && drag.handle !== 'rotate') render();
+    };
+    function finish(e) {
+        if (!drag || drag.id !== e.pointerId) return;
+        const moved = drag.moved;
+        drag = null;
+        guides.forEach((g) => (g.hidden = true));
+        if (moved) {
+            changed();
+            properties();
+        }
+    }
+    page.onlostpointercapture = page.onpointerup = page.onpointercancel = finish;
+    page.ondblclick = () => {
         if (el()?.type === 'text') $('copy')?.select();
     };
     ui.onkeydown = (e) => {
@@ -1368,16 +1912,18 @@ page.ondblclick = () => {
             e.preventDefault();
             const step = e.shiftKey ? 10 : 1;
             edit(() => {
-                el().x = clamp(el().x + step * ((k === 'arrowright') - (k === 'arrowleft')), 0, 1200);
-                el().y = clamp(el().y + step * ((k === 'arrowdown') - (k === 'arrowup')), 0, H());
+                for (const e of members()) {
+                    e.x = clamp(e.x + step * ((k === 'arrowright') - (k === 'arrowleft')), 0, 1200);
+                    e.y = clamp(e.y + step * ((k === 'arrowdown') - (k === 'arrowup')), 0, H());
+                }
             }, 'arrow');
             properties();
         }
     };
-    $('fit').onclick=resetCamera
-$('zoomIn').onclick=()=>zoomBy(1.25)
-$('zoomOut').onclick=()=>zoomBy(.8)
-$('grid').onclick = () => $('grid').setAttribute('aria-pressed', page.classList.toggle('grid'));
+    $('fit').onclick = resetCamera;
+    $('zoomIn').onclick = () => zoomBy(1.25);
+    $('zoomOut').onclick = () => zoomBy(0.8);
+    $('grid').onclick = () => $('grid').setAttribute('aria-pressed', page.classList.toggle('grid'));
     $('expand').onclick = async () => {
         try {
             if (document.fullscreenElement) await document.exitFullscreen();
@@ -1405,6 +1951,8 @@ $('grid').onclick = () => $('grid').setAttribute('aria-pressed', page.classList.
         );
     };
     function replace(value) {
+        panX = panY = 0;
+        extras.clear();
         page.style.cursor = '';
         doc = value;
         undo = [];
@@ -1451,6 +1999,7 @@ $('grid').onclick = () => $('grid').setAttribute('aria-pressed', page.classList.
         if (f && doc && !job) upload(f);
     };
     async function clear() {
+        eraseBriefs();
         clearTimeout(saveTimer);
         version++;
         expires = 0;
@@ -1463,8 +2012,7 @@ $('grid').onclick = () => $('grid').setAttribute('aria-pressed', page.classList.
         }
     }
     $('clear').onclick = () => {
-        if (confirm('Delete the current draft, including saved images, codes and names, from this browser?'))
-            clear();
+        if (confirm('Delete this browser’s draft, saved images, codes, names and AI commands?')) clear();
     };
     async function start() {
         ui.querySelector('.work').inert = true;
@@ -1487,7 +2035,9 @@ $('grid').onclick = () => $('grid').setAttribute('aria-pressed', page.classList.
         expires = current?.expires || 0;
         ui.querySelector('.work').inert = false;
         ui.querySelector('.top').inert = false;
-        msg('Drag a layer to move it. Use the corner to resize, or choose Recipients for batch creation.');
+        msg(
+            'Wheel zooms at the pointer · Space + drag pans · Shift-click selects more · Ctrl + drag duplicates',
+        );
         setInterval(async () => {
             if (expires && Date.now() >= expires && !job) {
                 try {

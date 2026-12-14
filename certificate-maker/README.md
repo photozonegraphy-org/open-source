@@ -2,14 +2,16 @@
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
 
-Create certificates, awards and circular badges in the browser. Start with 16 editable layouts, 14 color themes, 40 vector elements and 470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+Create certificates, awards and circular badges in the browser. Start with 32 editable layouts, 14 color themes, 64 vector elements and 470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
 
 ## Design
 
 - Choose a template or use Page → Blank page. Templates replace the current layout and keep the roster. Undo restores the previous design. Convert to badge uses a square medal layout and the active theme.
 - Click a layer to edit its color, size, typography or crop. Drag to move and use the lower right handle to resize. Shift preserves proportions. Alt temporarily disables snapping. Use Layers for locked, small and overlapping objects. Arrow keys nudge, Shift increases the step. Ctrl/Cmd+D duplicates and Ctrl/Cmd+Z undoes changes when the canvas has focus.
 - In Uploads, use PNG, JPEG or WebP files up to 25 MB and 32 MP. Working copies have at most 3200 pixels along the long edge. Uploaded images are stored as PNG. Object and portrait masks are optional local models. Check edges on a contrasting background before printing.
-- In Assistant, describe an award in English and enclose the exact title in double quotes. MiniLM encodes the prompt and ranks layout, palette and award descriptions. The editor combines those decisions into editable layers. This is a constrained template designer. It does not generate new logos, artwork or arbitrary free-form pages.
+- Scroll over the page to zoom at the pointer. Drag with Space or the middle mouse button to pan. Choose Fit to recenter. Shift-click layers to select several, then drag, align or distribute them. Hold Shift while rotating for 15° steps. Drag a corner to resize. Hold Alt to resize from the center.
+- The Assistant stores your current command, model choice and up to 20 submitted briefs in this browser for 24 hours. Use Clear commands on a shared device or download your history as JSON. Commands are separate from project files.
+- In Assistant, describe an award in English and enclose the exact title in double quotes. For example, try: portrait, green, titled "Music Honors", issued by "North School", with QR. Your choice of MiniLM (90.4 MB), BGE Base Q8 (110.1 MB), Small FP32 (133.1 MB) or Large Q8 (337 MB) encodes the prompt and ranks layout, palette and award descriptions. The editor combines those decisions into editable layers. This is a constrained template designer. It does not generate new logos, artwork or arbitrary free-form pages.
 
 ## Batch and QR workflow
 
@@ -33,12 +35,12 @@ Download the register and import it into a verification system you administer. T
 - SVG uses outlines plus embedded raster artwork. Unsupported characters can fall back to browser-rendered bitmap text. Inspect complex scripts and missing glyphs. PNG and JPEG include physical resolution metadata at 150, 300, 450 or 600 dpi. Raster exports are limited to 42 MP per page. Higher DPI cannot recover missing logo detail.
 - All recipients produces one multipage PDF or a ZIP of individual SVG, JPEG or PNG files with the CSV register. Keep ZIP content below 250 MB. Split large sets if browser memory is limited. Save project downloads editable JSON containing personal data, verification settings and original uploaded artwork.
 - The latest applied state is stored in IndexedDB with a rolling 24-hour expiry after each edit. The editor checks on startup and periodically while open. Closed browsers cannot run scheduled deletion. An expired draft is rejected and purged on the next check. Use Clear draft on a shared device. The draft is local, unencrypted and shared by tabs on the same origin. Browser settings, storage pressure or a second tab may overwrite or discard it.
-- The standalone tool reads fonts, models and dependencies from this repository. No third-party inference service is needed. Website services load in the website edition. Only Save to Cloud explicitly sends an export to your account. ZIPs, registers, projects and documents can include sensitive information.
+- BGE weights download on request from Hugging Face and can remain in browser cache until removed. The standalone tool reads other models, fonts and dependencies from this repository. No third-party inference service is needed. Website services load in the website edition. Only Save to Cloud explicitly sends an export to your account. ZIPs, registers, projects and documents can include sensitive information.
 
 ## Local development
 
 Run `node certificate-maker/bin/serve.mjs` from the repository root and open http://127.0.0.1:43829/. Use a recent browser supporting canvas, SVG, Web Crypto, IndexedDB and blob workers. AI requires WebAssembly SIMD. For a cross-origin deployment, serve fonts, JSON, JavaScript, WASM, vocabulary and model files with CORS access from the website. Retain the sibling qr-generator, csv-to-pdf, bg-remover and content-aware-fill vendor directories. The local server restricts sibling access to the files used by this tool.
 
-Run `node certificate-maker/tests/data.cjs` for font, project, URL and batch checks. With Chrome, playwright-core and the local server available run `node certificate-maker/tests/browser.cjs`. Set CERT_SITE=1 to run the sibling website page with simulated site services. CERT_AI=1 additionally requests local model runs. CERT_PROOFS can point to an existing temporary directory for printable test files.
+Run `node certificate-maker/tests/data.cjs` for font, project, URL and batch checks. With Chrome, playwright-core and the local server available run `node certificate-maker/tests/browser.cjs` and `node certificate-maker/tests/controls.cjs`. Set CERT_SITE=1 to run the sibling website page with simulated site services. CERT_AI=1 additionally requests local model runs. CERT_PROOFS can point to an existing temporary directory for printable test files.
 
 See [third-party notices](THIRD_PARTY_NOTICES.md).

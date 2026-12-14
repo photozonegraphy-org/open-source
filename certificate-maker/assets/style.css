@@ -540,3 +540,92 @@ body:has(.pzcert) {
         }
     }
 }
+
+.pzcert #viewport {
+    position: relative;
+    overflow: clip;
+    display: block;
+    padding: 0;
+    touch-action: none;
+}
+.pzcert #page {
+    position: absolute;
+    margin: 0;
+}
+.pzcert #selection span {
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+    z-index: 3;
+}
+.pzcert #selection span[data-handle='rotate'] {
+    width: 14px;
+    height: 14px;
+    border-radius: 100%;
+    background: #1264da;
+    box-shadow: 0 0 0 2px white;
+}
+.pzcert #selection span[data-handle='rotate']:after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 12px;
+    width: 1px;
+    height: 14px;
+    background: #1264da;
+    pointer-events: none;
+}
+.pzcert #page .extras i {
+    position: absolute;
+    border: 1.5px dashed #1264da;
+    box-shadow: 0 0 0 1px white;
+    pointer-events: none;
+}
+.pzcert .verticalGuide,
+.pzcert .horizontalGuide {
+    position: absolute;
+    background: #ce358c;
+    pointer-events: none;
+    z-index: 2;
+}
+.pzcert .verticalGuide {
+    top: 0;
+    bottom: 0;
+    width: 1px;
+}
+.pzcert .horizontalGuide {
+    left: 0;
+    right: 0;
+    height: 1px;
+}
+.pzcert #options .savedBrief {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.pzcert #brief {
+    min-height: 132px;
+}
+.pzcert #pan[aria-pressed='true'] {
+    background: var(--active);
+    color: white;
+}
+.pzcert .fx {
+    padding: 0 0 9px;
+}
+.pzcert .fx[open] {
+    display: grid;
+    gap: 8px;
+}
+.pzcert .fx summary {
+    margin-bottom: 9px;
+}
+.pzcert .fx label {
+    padding-bottom: 7px;
+}

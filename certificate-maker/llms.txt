@@ -2,7 +2,7 @@
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
 
-Create certificates, awards and circular badges in the browser. Start with 16 editable layouts, 14 color themes, 40 vector elements and 470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+Create certificates, awards and circular badges in the browser. Start with 32 editable layouts, 14 color themes, 64 vector elements and 470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
 
 Includes local CSV merge, stable per-recipient QR links, a 24-hour local draft, editable JSON projects, an optional on-device semantic design assistant, logo background masking, SVG, JPEG, PNG and vector RGB or unprofiled DeviceCMYK PDF. Creating links does not register or authenticate certificates.
 

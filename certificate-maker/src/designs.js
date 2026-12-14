@@ -138,6 +138,136 @@ const CertDesign = (() => {
             'children kids school playful fun stars classroom',
         ],
         ['Medallion', 'EXCELLENCE', 'cinzel', 'marcellus', 2, 'round badge seal medal square emblem'],
+        ...[
+            [
+                'Atlas',
+                'Fellowship Award',
+                'marcellus',
+                'baskervville',
+                0,
+                'travel explorer geography research international fellowship achievement compass',
+            ],
+            [
+                'Faculty',
+                'Diploma of Honor',
+                'eb-garamond',
+                'cinzel',
+                2,
+                'traditional academic portrait university school diploma honors graduation cap',
+            ],
+            [
+                'Podium',
+                'First Prize',
+                'oswald',
+                'montserrat',
+                9,
+                'first place champion winner sports competition trophy',
+            ],
+            [
+                'Recital',
+                'Performance Award',
+                'prata',
+                'great-vibes',
+                7,
+                'concert music instrument orchestra violin piano performance award',
+            ],
+            [
+                'Press',
+                'Editorial Selection',
+                'bodoni-moda',
+                'eb-garamond',
+                3,
+                'journalism editorial newspaper magazine literature book publisher award',
+            ],
+            [
+                'Frame No. 1',
+                'Selected Photographer',
+                'space-grotesk',
+                'inter',
+                10,
+                'photo exhibition editorial photography camera minimalist monochrome red photographer',
+            ],
+            [
+                'Foundry',
+                'Innovation Award',
+                'archivo',
+                'space-grotesk',
+                4,
+                'startup innovation product development engineering technology bold geometric blue',
+            ],
+            [
+                'Trail',
+                'Expedition Leader',
+                'oswald',
+                'marcellus',
+                1,
+                'outdoor hiking adventure camp leadership mountains wilderness landscape',
+            ],
+            [
+                'Orchard',
+                'Certificate of Gratitude',
+                'cormorant-garamond',
+                'parisienne',
+                1,
+                'gratitude garden organic nature floral botanical wedding anniversary',
+            ],
+            [
+                'Patron',
+                'Patron of the Arts',
+                'cinzel',
+                'baskervville',
+                2,
+                'contribution arts donation elegant ornate traditional patron sponsorship',
+            ],
+            [
+                'Charter',
+                'Charter Member',
+                'marcellus',
+                'eb-garamond',
+                8,
+                'club association founder special member charter society membership',
+            ],
+            [
+                'Meridian',
+                'Training Certificate',
+                'inter',
+                'lora',
+                11,
+                'clean professional corporate training education course completion',
+            ],
+            [
+                'Pulse',
+                'Volunteer Recognition',
+                'montserrat',
+                'lora',
+                13,
+                'volunteering health care support kindness heart charity recognition',
+            ],
+            [
+                'Signal',
+                'Design Distinction',
+                'space-grotesk',
+                'montserrat',
+                5,
+                'design creative contemporary geometric festival playful abstract illustration',
+            ],
+            [
+                'Sprint',
+                'FINISHER',
+                'oswald',
+                'oswald',
+                6,
+                'marathon running athletics finisher sport race medal badge',
+            ],
+            [
+                'Laureate',
+                'LAUREATE',
+                'cinzel',
+                'baskervville',
+                7,
+                'luxury academic honors gold round badge seal award',
+            ],
+        ],
     ];
     const elements = [
         'Rectangle',
@@ -180,6 +310,32 @@ const CertDesign = (() => {
         'Gem',
         'Plus ring',
         'Petals',
+        ...[
+            'Compass',
+            'Trophy',
+            'Nib',
+            'Graduation cap',
+            'Summit',
+            'Script mark',
+            'Quatrefoil',
+            'Filigree',
+            'Spiral',
+            'Maze',
+            'Decagon',
+            'Chevron',
+            'Facets',
+            'Crosshair',
+            'Music',
+            'Oak sprig',
+            'Shutter',
+            'Diamond chain',
+            'Rays',
+            'Steps',
+            'Roundel',
+            'Wings',
+            'Heart',
+            'Lightning',
+        ],
     ];
     const sizes = {
         A4: [297, 210],
@@ -226,8 +382,8 @@ const CertDesign = (() => {
     function make(
         index,
         theme = layouts[index][4],
-        size = index === 15 ? 'Badge' : 'A4',
-        portrait = index === 12,
+        size = index === 15 || index >= 30 ? 'Badge' : 'A4',
+        portrait = index === 12 || index === 17,
         extra = {},
     ) {
         const [, , head, script] = layouts[index],
@@ -259,7 +415,125 @@ const CertDesign = (() => {
             );
         const frame = (m, c, thick = 1) =>
             art('Frame', 0.5, 0.5, 1 - (2 * m * S) / W, 1 - (2 * m * S) / H, c, { stroke: thick });
-        if (index === 15) {
+        if (index >= 16) {
+            const n = index - 16,
+                icon = [
+                    'Compass',
+                    'Graduation cap',
+                    'Trophy',
+                    'Music',
+                    'Nib',
+                    'Shutter',
+                    'Facets',
+                    'Summit',
+                    'Oak sprig',
+                    'Filigree',
+                    'Quatrefoil',
+                    'Steps',
+                    'Heart',
+                    'Orbit',
+                    'Lightning',
+                    'Wings',
+                ][n];
+            const motif = (x, y, r, color = gold, kind = icon) =>
+                items.push(shape(kind, x * W, y * H, r * S, r * S, color));
+            const school = extra.org || 'THE PHOTOGRAPHY INSTITUTE';
+            if (n >= 14) {
+                art(n === 14 ? 'Hexagon' : 'Oval', 0.5, 0.5, 0.98, 0.98, ink);
+                art(n === 14 ? 'Hexagon' : 'Oval', 0.5, 0.5, 0.932, 0.932, gold);
+                art(n === 14 ? 'Hexagon' : 'Oval', 0.5, 0.5, 0.907, 0.907, paper);
+                if (n === 15) motif(0.5, 0.5, 0.84, gold, 'Star ring');
+                motif(0.5, 0.265, 0.15);
+                word(title, 0.5, 0.413, 0.62, 0.092, head, ink, 4);
+                word('{{name}}', 0.5, 0.53, 0.68, 0.061, script, ink);
+                word('{{course}}', 0.5, 0.605, 0.55, 0.028, 'inter', ink);
+                word('{{date}}', 0.5, 0.683, 0.4, 0.024, 'inter', gold, 2);
+                art('Divider', 0.5, 0.742, 0.24, 0.017);
+            } else if (n < 4 || n === 8 || n === 9) {
+                if (n === 0 || n === 9) {
+                    frame(0.038, ink, 3);
+                    frame(0.052, gold, 1.3);
+                    for (let x of [0.083, 0.917])
+                        for (let y of [0.09, 0.91]) motif(x, y, 0.07, gold, n ? 'Quatrefoil' : 'Compass');
+                } else if (n === 1) {
+                    frame(0.036, gold, 2);
+                    frame(0.06, ink, 5);
+                    for (let y of [0.11, 0.89]) art('Diamond chain', 0.5, y, 0.34, 0.019);
+                } else if (n === 8) {
+                    for (let i = 0; i < 4; i++)
+                        items.push(
+                            shape(
+                                'Oak sprig',
+                                (i % 2 ? 0.89 : 0.11) * W,
+                                (i < 2 ? 0.16 : 0.84) * H,
+                                0.19 * S,
+                                0.19 * S,
+                                gold,
+                                { angle: [0, 90, -90, 180][i] },
+                            ),
+                        );
+                } else {
+                    frame(0.047, gold, 2);
+                    for (let x of [0.085, 0.915]) {
+                        art('Rectangle', x, 0.5, 0.003, 0.74);
+                        for (let y of [0.14, 0.86]) motif(x, y, 0.042, gold, 'Diamond');
+                    }
+                }
+                motif(0.5, 0.17, n === 1 ? 0.1 : 0.145);
+                word(school, 0.5, 0.282, 0.67, 0.02, 'inter', ink, 3.5);
+                word(title, 0.5, 0.374, 0.77, 0.074, head, ink, n === 2 ? 4 : 0);
+                word('P R E S E N T E D   T O', 0.5, 0.46, 0.57, 0.014, 'inter', gold);
+                word('{{name}}', 0.5, 0.552, 0.72, 0.087, script, ink);
+                word('{{course}}', 0.5, 0.657, 0.65, 0.031, 'lora', ink);
+                art('Divider', 0.5, 0.718, 0.32, 0.014);
+                word('{{date}}', 0.31, 0.797, 0.25, 0.022, 'inter', ink);
+                word('ID  {{code}}', 0.69, 0.797, 0.25, 0.02, 'inter', ink, 1.5);
+                word('DATE OF ISSUE', 0.31, 0.845, 0.26, 0.014, 'inter', gold, 2);
+                word('CERTIFICATE NUMBER', 0.69, 0.845, 0.26, 0.014, 'inter', gold, 2);
+            } else {
+                const offset = n === 6 || n === 10 ? 0.27 : 0.092;
+                if (n === 6 || n === 10) {
+                    art('Rectangle', 0.1, 0.5, 0.2, 1, ink);
+                    for (let i = 0; i < 5; i++)
+                        motif(0.1, 0.15 + i * 0.175, 0.116, paper, i % 2 ? 'Diamond' : icon);
+                }
+                if (n === 4) {
+                    art('Line', 0.5, 0.069, 0.84, 0.008, ink);
+                    art('Line', 0.5, 0.084, 0.84, 0.002, ink);
+                    art('Line', 0.5, 0.92, 0.84, 0.006, ink);
+                }
+                if (n === 5) {
+                    art('Rectangle', 0.045, 0.5, 0.026, 0.86, gold);
+                    art('Line', 0.5, 0.225, 0.81, 0.002, ink);
+                }
+                if (n === 7) {
+                    art('Rectangle', 0.5, 0.87, 1, 0.26, ink);
+                    motif(0.75, 0.417, 0.34, gold);
+                }
+                if (n === 11) {
+                    art('Rectangle', 0.5, 0.038, 1, 0.076, ink);
+                    art('Line', 0.5, 0.731, 0.82, 0.003);
+                }
+                if (n === 12 || n === 13) {
+                    art('Rectangle', 0.5, 0.947, 1, 0.106, gold);
+                    motif(0.814, 0.3, 0.19, gold);
+                    motif(0.918, 0.156, 0.071, ink);
+                } else if (n !== 6 && n !== 7 && n !== 10) motif(0.847, 0.15, 0.106);
+                const span = (n === 7 ? 0.54 : n >= 12 ? 0.67 : 0.91) - offset;
+                const label = (txt, y, height, font, color = ink, k = 0) =>
+                    word(txt, offset + span / 2, y, span, height, font, color, k, true);
+                label(school, 0.155, 0.02, 'inter', ink, 2.8);
+                label(title, 0.32, 0.082, head);
+                label('AWARDED TO', 0.445, 0.019, 'inter', gold, 3);
+                label('{{name}}', 0.53, 0.078, script);
+                label('{{course}}', 0.65, 0.031, 'lora');
+                const fg = n === 7 ? paper : ink;
+                word('{{date}}', offset + 0.12, 0.815, 0.24, 0.023, 'inter', fg, 0, true);
+                word('ID  {{code}}', offset + 0.405, 0.815, 0.22, 0.019, 'inter', fg, 1, true);
+                if (n === 10) motif(0.815, 0.815, 0.109, gold, 'Filigree');
+                else items.push(qr(W * 0.834, H * 0.808, 0.129 * S));
+            }
+        } else if (index === 15) {
             art('Rosette', 0.5, 0.5, 0.98, 0.98, ink);
             art('Oval', 0.5, 0.5, 0.89, 0.89, gold);
             art('Oval', 0.5, 0.5, 0.85, 0.85, paper);

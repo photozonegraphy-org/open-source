@@ -87,7 +87,7 @@
                                 "name": "What does the design assistant do?",
                                 "acceptedAnswer": {
                                     "@type": "Answer",
-                                    "text": "An optional on-device language model matches a brief to layouts, palettes and award wording. A layout engine creates editable layers. Separate subject and portrait models remove image backgrounds. Model files load on request."
+                                    "text": "Choose MiniLM or one of three BGE models to match an English brief to editable layouts, colors and award wording. The editor offers three designs. Separate subject and portrait models remove backgrounds. Downloads start on request. BGE weights come from Hugging Face. Your brief stays on this device."
                                 }
                             },
                             {
@@ -186,6 +186,23 @@
                     <div>
                         <h2>Using Certificate Maker</h2>
                         <details>
+                            <summary>How do I position layers precisely?</summary>
+                            <p>
+                                Scroll over the page to zoom at the pointer. Drag with Space or the middle
+                                mouse button to pan. Choose Fit to recenter. Shift-click layers to select
+                                several, then drag, align or distribute them. Hold Shift while rotating for
+                                15° steps. Drag a corner to resize. Hold Alt to resize from the center.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Where are my design commands saved?</summary>
+                            <p>
+                                The Assistant stores your current command, model choice and up to 20 submitted
+                                briefs in this browser for 24 hours. Use Clear commands on a shared device or
+                                download your history as JSON. Commands are separate from project files.
+                            </p>
+                        </details>
+                        <details>
                             <summary>How do I create certificates for a whole class?</summary>
                             <p>
                                 Pick a design. Open Recipients and paste one name per line or import a UTF-8
@@ -235,9 +252,10 @@
                         <details>
                             <summary>What does the design assistant do?</summary>
                             <p>
-                                An optional on-device language model matches a brief to layouts, palettes and
-                                award wording. A layout engine creates editable layers. Separate subject and
-                                portrait models remove image backgrounds. Model files load on request.
+                                Choose MiniLM or one of three BGE models to match an English brief to editable
+                                layouts, colors and award wording. The editor offers three designs. Separate
+                                subject and portrait models remove backgrounds. Downloads start on request.
+                                BGE weights come from Hugging Face. Your brief stays on this device.
                             </p>
                         </details>
                         <details>

@@ -8,6 +8,8 @@ Notable changes to the PhotoZone Graphy open-source collection are documented he
 
 ## [Unreleased]
 
+- Certificate Maker adds pointer zoom, panning, multi-layer alignment, resize and rotation handles, searchable collections of 32 designs and 64 elements, vector and photo effects, three optional BGE models and 24-hour local command history.
+
 - Added [PhotoZone Certificate Maker](./certificate-maker/) with batch QR generation, 470 fonts and print exports.
 
 - Added [PhotoZone Depth Studio](./depth-map-generator/) for depth estimation, lens effects, 16-bit PNG and relief STL.

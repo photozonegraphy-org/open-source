@@ -99,6 +99,26 @@ function certificateRender(root) {
             H = i.height * z;
         p.filter =
             'brightness(' + e.brightness + '%) grayscale(' + e.gray + '%) contrast(' + e.contrast + '%)';
+        p.filter +=
+            ' saturate(' +
+            (e.sat ?? 100) +
+            '%) sepia(' +
+            (e.sepia ?? 0) +
+            '%) hue-rotate(' +
+            (e.hue ?? 0) +
+            'deg) blur(' +
+            (e.blur ?? 0) * ratio +
+            'px) invert(' +
+            (e.negative ?? 0) +
+            '%)';
+        if (e.flipX) {
+            p.translate(e.w, 0);
+            p.scale(-1, 1);
+        }
+        if (e.flipY) {
+            p.translate(0, e.h);
+            p.scale(1, -1);
+        }
         p.drawImage(i, (e.w - W) / 2 + (e.panX * e.w) / 100, (e.h - H) / 2 + (e.panY * e.h) / 100, W, H);
         return c;
     }
@@ -155,6 +175,37 @@ function certificateRender(root) {
             return { bitmap: c, fallback: true };
         }
     }
+    // Work on absolute vector commands so SVG, canvas and both PDF color modes share the geometry.
+    function decorate(paths, e) {
+        if (!e.fx || e.fx === 'None') return paths;
+        const offset = e.depth ?? 4,
+            stroke = e.weight ?? 1.5,
+            ink = e.accent || '#b78a43',
+            a = ((e.bearing ?? 45) * Math.PI) / 180;
+        function shift(d, k) {
+            let count = 0;
+            return d.replace(
+                /-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g,
+                (v, i) =>
+                    ' ' +
+                    Math.round((Number(v) + k * (count++ % 2 ? Math.sin(a) : Math.cos(a))) * 1000) / 1000 +
+                    ' ',
+            );
+        }
+        const copy = (distance, color) => paths.map(([d, f, w]) => [shift(d, distance), f, w, color]);
+        if (e.fx === 'Outline') return paths.map(([d]) => [d, false, stroke, e.ink]);
+        if (e.fx === 'Keyline') return [...paths.map(([d]) => [d, false, 2 * stroke, ink]), ...paths];
+        if (e.fx === 'Shadow') return [...copy(offset, ink), ...paths];
+        if (e.fx === 'Engraved') return [...copy(-offset / 2, '#ffffff'), ...copy(offset / 2, ink), ...paths];
+        if (e.fx === 'Echo') return [...copy(offset * 2, ink), ...copy(offset, '#ffffff'), ...paths];
+        if (e.fx === 'Extrude')
+            return [
+                ...Array.from({ length: 6 }, (_, i) => copy((offset * (6 - i)) / 6, ink)).flat(),
+                ...paths,
+            ];
+        if (e.fx === 'Inline') return [...paths, ...paths.map(([d]) => [d, false, stroke, ink])];
+        return paths;
+    }
     async function build(doc, row, scale = 1, cache) {
         let W = 1200,
             H = (1200 * doc.mh) / doc.mw;
@@ -168,6 +219,7 @@ function certificateRender(root) {
                     if (e.type === 'qr') s = { paths: qrPath(e, qrUrl(doc.link, row.code)) };
                     if (e.type === 'image') s = { bitmap: crop(e, await image(doc.assets[e.asset]), scale) };
                 }
+                if (s.paths && e.type !== 'qr') s.paths = decorate(s.paths, e);
                 const part = { ...s, e, id };
                 if (cache && e.type !== 'qr' && !(e.type === 'text' && e.txt.includes('{{')))
                     cache.set(e, part);

@@ -22,6 +22,320 @@ function certArt(kind, w, h) {
         ],
         loop = (r, t = 1.6) => stroke(ring(r, 96).concat([[0, -r]]), t);
     switch (kind) {
+        case 'Compass':
+            loop(0.43, 1);
+            loop(0.36, 1);
+            poly(ring(0.5, 8, 0.105));
+            for (let i = 0; i < 4; i++) {
+                const a = pi / 4 + (i * pi) / 2;
+                poly(ring(0.046, 4, 0.046, a, 0.32 * Math.cos(a), 0.32 * Math.sin(a)));
+            }
+            break;
+        case 'Trophy':
+            poly([
+                [-0.31, -0.46],
+                [0.31, -0.46],
+                [0.26, -0.03],
+                [0.056, 0.16],
+                [0.043, 0.32],
+                [0.22, 0.38],
+                [0.22, 0.45],
+                [-0.22, 0.45],
+                [-0.22, 0.38],
+                [-0.043, 0.32],
+                [-0.056, 0.16],
+                [-0.26, -0.03],
+            ]);
+            for (let t of [-1, 1])
+                stroke(
+                    [
+                        [t * 0.3, -0.34],
+                        [t * 0.46, -0.34],
+                        [t * 0.42, -0.09],
+                        [t * 0.25, 0.03],
+                    ],
+                    3,
+                );
+            break;
+        case 'Nib':
+            stroke(
+                [
+                    [0, -0.48],
+                    [0.36, 0.14],
+                    [0.21, 0.44],
+                    [-0.21, 0.44],
+                    [-0.36, 0.14],
+                    [0, -0.48],
+                    [0, -0.01],
+                ],
+                3,
+            );
+            loop(0.068, 3);
+            stroke(
+                [
+                    [-0.28, 0.26],
+                    [0.28, 0.26],
+                ],
+                3,
+            );
+            break;
+        case 'Graduation cap':
+            poly([
+                [-0.5, -0.13],
+                [0, -0.42],
+                [0.5, -0.13],
+                [0, 0.14],
+            ]);
+            poly([
+                [-0.31, 0.045],
+                [0, 0.225],
+                [0.31, 0.045],
+                [0.31, 0.27],
+                [0, 0.41],
+                [-0.31, 0.27],
+            ]);
+            stroke(
+                [
+                    [0.438, -0.13],
+                    [0.438, 0.25],
+                ],
+                2.5,
+            );
+            poly([
+                [0.438, 0.22],
+                [0.39, 0.43],
+                [0.48, 0.43],
+            ]);
+            break;
+        case 'Summit':
+            stroke(
+                [
+                    [-0.49, 0.37],
+                    [-0.15, -0.39],
+                    [0.21, 0.37],
+                    [-0.49, 0.37],
+                ],
+                3,
+            );
+            stroke(
+                [
+                    [0, -0.07],
+                    [0.19, -0.34],
+                    [0.49, 0.37],
+                    [0.21, 0.37],
+                ],
+                3,
+            );
+            stroke(
+                [
+                    [-0.27, -0.12],
+                    [-0.19, -0.07],
+                    [-0.11, -0.15],
+                    [-0.03, -0.12],
+                ],
+                2,
+            );
+            break;
+        case 'Script mark':
+            for (const s of [-1, 1])
+                stroke(
+                    Array.from({ length: 121 }, (_, i) => {
+                        let a = (i * T) / 84;
+                        return [s * (0.49 - i * 0.004 + 0.062 * Math.sin(2 * a)), 0.37 * Math.sin(a)];
+                    }),
+                    1.8,
+                );
+            break;
+        case 'Quatrefoil':
+        case 'Filigree':
+        case 'Spiral':
+            for (let k = 0; k < (kind === 'Filigree' ? 6 : 1); k++)
+                stroke(
+                    Array.from({ length: 321 }, (_, i) => {
+                        const a = (T * i) / 320,
+                            r =
+                                kind === 'Spiral'
+                                    ? (0.49 * i) / 320
+                                    : kind === 'Quatrefoil'
+                                      ? 0.35 + 0.13 * Math.cos(4 * a)
+                                      : 0.38 + 0.105 * Math.sin(14 * a + k);
+                        const t = kind === 'Spiral' ? 7 * a : a;
+                        return [Math.cos(t) * r, Math.sin(t) * r];
+                    }),
+                    kind === 'Filigree' ? 1 : 2.5,
+                );
+            break;
+        case 'Maze':
+            for (let i = 0; i < 5; i++) {
+                let v = 0.46 - 0.09 * i;
+                stroke(
+                    [
+                        [v, -v + 0.08],
+                        [-v + 0.08, -v + 0.08],
+                        [-v + 0.08, v - 0.08],
+                        [v - 0.08, v - 0.08],
+                        [v - 0.08, -v + 0.17],
+                    ],
+                    2,
+                );
+            }
+            break;
+        case 'Decagon':
+            poly(ring(0.49, 10));
+            break;
+        case 'Chevron':
+            poly([
+                [-0.5, -0.35],
+                [0, 0.01],
+                [0.5, -0.35],
+                [0.5, 0.045],
+                [0, 0.405],
+                [-0.5, 0.045],
+            ]);
+            break;
+        case 'Facets':
+            for (let i = 0; i < 6; i++) {
+                const a = ring(0.48, 6);
+                stroke([[0, 0], a[i], a[(i + 1) % 6], [0, 0]], 2);
+            }
+            break;
+        case 'Crosshair':
+            loop(0.36);
+            loop(0.29);
+            for (let s of [-1, 1]) {
+                stroke(
+                    [
+                        [s * 0.49, 0],
+                        [s * 0.16, 0],
+                    ],
+                    2,
+                );
+                stroke(
+                    [
+                        [0, s * 0.49],
+                        [0, s * 0.16],
+                    ],
+                    2,
+                );
+            }
+            break;
+        case 'Music':
+            for (let i of [0, 1]) {
+                poly(ring(0.12, 32, 0.12, 0, i * 0.48 - 0.28, 0.32 - i * 0.13));
+                stroke(
+                    [
+                        [i * 0.48 - 0.18, 0.32 - i * 0.13],
+                        [i * 0.48 - 0.18, -0.27 - i * 0.13],
+                    ],
+                    3,
+                );
+            }
+            poly([
+                [-0.19, -0.27],
+                [0.31, -0.4],
+                [0.31, -0.25],
+                [-0.19, -0.12],
+            ]);
+            break;
+        case 'Oak sprig':
+            stroke(
+                [
+                    [-0.42, 0.45],
+                    [0.42, -0.45],
+                ],
+                2,
+            );
+            for (let j = 0; j < 6; j++) {
+                const x = j * 0.109 - 0.315,
+                    y = -x;
+                for (let s of [-1, 1])
+                    poly([
+                        [x, y],
+                        [x + 0.09 + s * 0.06, y - 0.09 + s * 0.07],
+                        [x + 0.142 + s * 0.12, y - 0.142 + s * 0.12],
+                        [x + 0.045 + s * 0.11, y - 0.045 + s * 0.12],
+                    ]);
+            }
+            break;
+        case 'Shutter':
+            for (let i = 0; i < 8; i++) {
+                const a = ring(0.48, 8),
+                    b = ring(0.21, 8);
+                poly([a[i], a[(i + 1) % 8], b[(i + 2) % 8]]);
+            }
+            break;
+        case 'Diamond chain':
+            for (let i = -4; i <= 4; i++) {
+                let x = i * 0.105;
+                stroke(
+                    [
+                        [x - 0.07, 0],
+                        [x, -0.37],
+                        [x + 0.07, 0],
+                        [x, 0.37],
+                        [x - 0.07, 0],
+                    ],
+                    1.4,
+                );
+            }
+            break;
+        case 'Rays':
+            for (let i = 0; i < 32; i++) {
+                const t = (i * T) / 32;
+                stroke(
+                    [
+                        [0.17 * Math.cos(t), 0.17 * Math.sin(t)],
+                        [0.47 * Math.cos(t), 0.47 * Math.sin(t)],
+                    ],
+                    i % 2 ? 1 : 3,
+                );
+            }
+            break;
+        case 'Steps':
+            for (let i = 0; i < 5; i++) {
+                let x = i * 0.2 - 0.49;
+                poly([
+                    [x, 0.48],
+                    [x, 0.3 - i * 0.19],
+                    [x + 0.15, 0.3 - i * 0.19],
+                    [x + 0.15, 0.48],
+                ]);
+            }
+            break;
+        case 'Roundel':
+            for (let i = 0; i < 5; i++) loop(0.49 - i * 0.08, i % 2 ? 1 : 3);
+            break;
+        case 'Wings':
+            for (let s of [-1, 1])
+                for (let i = 0; i < 4; i++)
+                    poly([
+                        [s * 0.02, 0.04 + i * 0.1],
+                        [s * 0.48, -0.47 + i * 0.18],
+                        [s * 0.4, -0.26 + i * 0.18],
+                    ]);
+            break;
+        case 'Heart':
+            poly(
+                Array.from({ length: 100 }, (_, i) => {
+                    const t = (T * i) / 100;
+                    return [
+                        0.49 * Math.sin(t) ** 3,
+                        -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) /
+                            36,
+                    ];
+                }),
+            );
+            break;
+        case 'Lightning':
+            poly([
+                [0.18, -0.49],
+                [-0.37, 0.04],
+                [-0.02, 0.04],
+                [-0.19, 0.49],
+                [0.4, -0.1],
+                [0.05, -0.1],
+            ]);
+            break;
         case 'Engraving':
             for (let k = 0; k < 5; k++)
                 stroke(

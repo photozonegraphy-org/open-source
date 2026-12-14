@@ -151,6 +151,25 @@ function certData() {
         for (const e of o.items) {
             if (!['shape', 'qr', 'image', 'text'].includes(e.type)) bad();
             color(e.ink);
+            if (e.accent !== undefined) color(e.accent);
+            if (
+                e.fx !== undefined &&
+                !['None', 'Shadow', 'Keyline', 'Outline', 'Extrude', 'Inline', 'Engraved', 'Echo'].includes(
+                    e.fx,
+                )
+            )
+                bad();
+            for (const [key, min, max] of [
+                ['sat', 0, 250],
+                ['sepia', 0, 100],
+                ['negative', 0, 100],
+                ['blur', 0, 15],
+                ['hue', -180, 180],
+                ['bearing', -180, 180],
+                ['depth', 0, 24],
+                ['weight', 0.1, 12],
+            ])
+                if (e[key] !== undefined) num(e[key], min, max);
             for (const k of ['x', 'y', 'angle']) num(e[k], -10000, 10000);
             for (const k of ['w', 'h']) num(e[k], 0.01, 10000);
             num(e.opacity, 0, 100);

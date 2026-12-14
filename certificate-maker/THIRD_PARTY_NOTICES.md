@@ -15,3 +15,5 @@ See the [SIL Open Font License FAQ](https://openfontlicense.org/ofl-faq/) on emb
 - [U²-Net Portable and MODNet](../bg-remover/THIRD_PARTY_NOTICES.md), Apache 2.0, loaded on request from bg-remover/vendor. src/mask.js adapts the PhotoZone background removal worker for this editor. [ONNX Runtime Web 1.22.0](../content-aware-fill/THIRD_PARTY_NOTICES.md), MIT, reused from content-aware-fill/vendor.
 - [QR tools](../qr-generator/THIRD_PARTY_NOTICES.md) supply node-qrcode, JSZip and jsQR for tests. See qr-generator/vendor for license files.
 - [CSV and PDF tools](../csv-to-pdf/THIRD_PARTY_NOTICES.md) supply Papa Parse and PDFKit 0.21.0. See csv-to-pdf/vendor for their license files.
+
+Optional BAAI BGE English v1.5 models (MIT) use the Xenova ONNX conversions for [Base Q8](https://huggingface.co/Xenova/bge-base-en-v1.5), [Small FP32](https://huggingface.co/Xenova/bge-small-en-v1.5) and [Large Q8](https://huggingface.co/Xenova/bge-large-en-v1.5). The worker downloads pinned weights directly on request, checks SHA-256 and normalizes CLS embeddings. No BGE weights are included in this repository.
