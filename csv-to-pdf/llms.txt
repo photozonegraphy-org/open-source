@@ -1,0 +1,7 @@
+# PhotoZone Graphy CSV to PDF Converter
+
+Browser-based CSV and TSV report editor with local PDF generation, transparent logos and signature images, custom colors, 16 selectable fonts, page settings, column controls and a live PDF preview. The standalone tool runs offline after download with Node.js serving local files. Signatures are images only.
+
+- [Standalone](https://opensource.photozonegraphy.com/csv-to-pdf/)
+- [Website edition with optional Cloud save](https://photozonegraphy.com/tools/csv-to-pdf)
+- [Source, limitations, licenses and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/csv-to-pdf)

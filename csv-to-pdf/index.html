@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Open Source CSV to PDF Converter · Local Reports | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Convert CSV or TSV into a branded PDF report in your browser. Add a transparent logo, opening paragraphs, custom fonts, table styles and signatures with a live page preview."
+        />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/csv-to-pdf/" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta property="og:title" content="CSV to PDF Converter | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Convert CSV or TSV into a branded PDF report in your browser. Add a transparent logo, opening paragraphs, custom fonts, table styles and signatures with a live page preview."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/csv-to-pdf/" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="CSV to PDF Converter | PhotoZone Graphy" />
+        <meta
+            name="twitter:description"
+            content="Convert CSV or TSV into a branded PDF report in your browser. Add a transparent logo, opening paragraphs, custom fonts, table styles and signatures with a live page preview."
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Graphy CSV to PDF Converter",
+                        "url": "https://opensource.photozonegraphy.com/csv-to-pdf/",
+                        "description": "Convert CSV or TSV into a branded PDF report in your browser. Add a transparent logo, opening paragraphs, custom fonts, table styles and signatures with a live page preview.",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Any",
+                        "featureList": [
+                            "Transparent logos",
+                            "Selectable PDF text",
+                            "Live page preview",
+                            "Signatures",
+                            "Column formatting"
+                        ],
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "CSV to PDF Converter",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/csv-to-pdf",
+                        "url": "https://opensource.photozonegraphy.com/csv-to-pdf/",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/csv-to-pdf/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How do I convert a spreadsheet to PDF?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Export a CSV from your spreadsheet, then open it here or paste tab-separated cells. Check the separator and header row, set up your report, preview the pages and download the PDF. Formulas are treated as plain text."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What happens to wide tables?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Auto orientation can switch to landscape. Extra columns appear in new groups with an optional repeated first column. Choose A3 or reduce padding to fit more columns. Long cells wrap and oversized rows continue on the next page."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I include a signature?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Upload a transparent image, add your name and position and choose the first, last or every page. The image is a visual sign-off and does not certify or cryptographically sign the PDF. Last-page mode reserves space on all pages."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where does my data go?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "CSV parsing, image processing and PDF creation run in your browser. The standalone edition contains its own fonts and libraries and has no upload endpoint or analytics."
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "CSV to PDF Converter",
+                                "item": "https://opensource.photozonegraphy.com/csv-to-pdf/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/studio.css" />
+        <script defer src="./vendor/papaparse.min.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzcsv">
+            <div class="inner">
+                <nav><a href="../">PhotoZone Graphy Open Source</a> / Conversion</nav>
+                <div class="title">
+                    <div>
+                        <h1>CSV to PDF Converter</h1>
+                        <p>Turn spreadsheet data into a branded report. Preview each page as you edit.</p>
+                    </div>
+                    <a href="#open-source">About the open-source project</a>
+                </div>
+
+                <div class="desk row pad" id="importBar">
+                    <div class="tabs">
+                        <input type="file" accept=".csv,.tsv,.txt,text/csv" id="file" hidden /><button
+                            class="primary"
+                            data-pick="file"
+                        >
+                            Open CSV</button
+                        ><button id="pasteBtn">Paste data</button><button id="sample">Example</button>
+                    </div>
+                    <div><b id="fileName"></b><small id="stats"></small></div>
+                    <div class="tabs">
+                        <button class="primary" id="download" disabled>Download PDF</button>
+                    </div>
+                </div>
+                <div class="pad desk" hidden id="pasteBox">
+                    <label>Paste CSV or tab-separated rows<textarea rows="5" id="paste"></textarea></label
+                    ><button id="applyPaste">Use pasted data</button>
+                </div>
+                <div id="notice" role="alert"></div>
+                <div class="work">
+                    <div class="side">
+                        <div class="row pad">
+                            <h2>Report settings</h2>
+                            <button id="reset">Reset design</button>
+                        </div>
+                        <section id="design">
+                            <details open>
+                                <summary>Report &amp; introduction</summary>
+                                <div class="pad stack">
+                                    <label
+                                        >Report title<input
+                                            id="title"
+                                            type="text"
+                                            maxlength="300"
+                                            value="" /></label
+                                    ><label
+                                        >Reference or date<input
+                                            id="reference"
+                                            type="text"
+                                            maxlength="300"
+                                            value="" /></label
+                                    ><label
+                                        >Opening paragraphs<textarea
+                                            id="intro"
+                                            rows="4"
+                                            maxlength="2500"
+                                        ></textarea>
+                                    </label>
+                                    <div class="pair">
+                                        <label
+                                            >Show this section<select id="titleScope">
+                                                <option>First page</option>
+                                                <option>Every page</option>
+                                                <option>Off</option>
+                                            </select></label
+                                        ><label
+                                            >Space above table (pt)<input
+                                                id="offset"
+                                                type="number"
+                                                required
+                                                min="0"
+                                                max="400"
+                                                value="10"
+                                        /></label>
+                                    </div>
+                                    <label
+                                        ><input type="checkbox" id="offsetAll" />Apply spacing to every
+                                        page</label
+                                    >
+                                </div>
+                            </details>
+                            <details>
+                                <summary>Logo &amp; company</summary>
+                                <div class="pad stack">
+                                    <div class="row">
+                                        <button data-pick="logo">Choose logo</button
+                                        ><input
+                                            id="logo"
+                                            type="file"
+                                            accept="image/png,image/jpeg,image/webp"
+                                            hidden
+                                        /><button id="clearlogo" disabled>Remove</button>
+                                    </div>
+                                    <small id="logoName">PNG with transparency, JPEG or WebP</small>
+                                    <div class="pair">
+                                        <label
+                                            >Letterhead<select id="brandScope">
+                                                <option>Every page</option>
+                                                <option>First page</option>
+                                                <option>Off</option>
+                                            </select></label
+                                        ><label
+                                            >Logo height (pt)<input
+                                                id="logoSize"
+                                                type="number"
+                                                required
+                                                min="16"
+                                                max="120"
+                                                value="40"
+                                        /></label>
+                                    </div>
+                                    <label
+                                        >Company name<input
+                                            id="company"
+                                            type="text"
+                                            maxlength="300"
+                                            value="" /></label
+                                    ><label
+                                        >Tagline<input
+                                            id="tagline"
+                                            type="text"
+                                            maxlength="300"
+                                            value="" /></label
+                                    ><label
+                                        >Contact details<textarea
+                                            id="contact"
+                                            rows="3"
+                                            maxlength="2500"
+                                        ></textarea>
+                                    </label>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>Typography &amp; colors</summary>
+                                <div class="pad stack">
+                                    <label
+                                        >Color theme<select id="theme">
+                                            <option>Atlantic</option>
+                                            <option>Graphite</option>
+                                            <option>Evergreen</option>
+                                            <option>Bordeaux</option>
+                                            <option>Cobalt</option>
+                                            <option>Monochrome</option>
+                                        </select></label
+                                    >
+                                    <div class="pair">
+                                        <label
+                                            >Headings<select id="display">
+                                                <option>Inter</option>
+                                                <option>Lato</option>
+                                                <option>Libre Baskerville</option>
+                                                <option>Merriweather</option>
+                                                <option>Montserrat</option>
+                                                <option>IBM Plex Sans</option>
+                                                <option>IBM Plex Mono</option>
+                                                <option>Noto Sans</option>
+                                                <option>Nunito</option>
+                                                <option>Open Sans</option>
+                                                <option>Oswald</option>
+                                                <option>Playfair Display</option>
+                                                <option>Roboto</option>
+                                                <option>Roboto Slab</option>
+                                                <option>Source Sans 3</option>
+                                                <option>Work Sans</option>
+                                            </select></label
+                                        ><label
+                                            >Table &amp; body<select id="body">
+                                                <option>Inter</option>
+                                                <option>Lato</option>
+                                                <option>Libre Baskerville</option>
+                                                <option>Merriweather</option>
+                                                <option>Montserrat</option>
+                                                <option>IBM Plex Sans</option>
+                                                <option>IBM Plex Mono</option>
+                                                <option>Noto Sans</option>
+                                                <option>Nunito</option>
+                                                <option>Open Sans</option>
+                                                <option>Oswald</option>
+                                                <option>Playfair Display</option>
+                                                <option>Roboto</option>
+                                                <option>Roboto Slab</option>
+                                                <option>Source Sans 3</option>
+                                                <option>Work Sans</option>
+                                            </select></label
+                                        ><label
+                                            >Title (pt)<input
+                                                id="titleSize"
+                                                type="number"
+                                                required
+                                                min="12"
+                                                max="50"
+                                                value="24" /></label
+                                        ><label
+                                            >Introduction (pt)<input
+                                                id="introSize"
+                                                type="number"
+                                                required
+                                                min="7"
+                                                max="20"
+                                                value="10" /></label
+                                        ><label
+                                            >Table type (pt)<input
+                                                id="size"
+                                                type="number"
+                                                required
+                                                min="6"
+                                                max="22"
+                                                value="10"
+                                        /></label>
+                                    </div>
+                                    <small>Bengali and Devanagari use Noto Sans automatically.</small>
+                                    <div class="pair">
+                                        <label>Page<input id="page" type="color" value="#ffffff" /></label
+                                        ><label
+                                            >Title<input id="heading" type="color" value="#ffffff" /></label
+                                        ><label
+                                            >Accent<input id="accent" type="color" value="#ffffff" /></label
+                                        ><label
+                                            >Secondary<input id="muted" type="color" value="#ffffff" /></label
+                                        ><label
+                                            >Table header<input
+                                                id="header"
+                                                type="color"
+                                                value="#ffffff" /></label
+                                        ><label
+                                            >Header text<input
+                                                id="headText"
+                                                type="color"
+                                                value="#ffffff" /></label
+                                        ><label
+                                            >Body text<input id="ink" type="color" value="#ffffff" /></label
+                                        ><label>Rows<input id="fill" type="color" value="#ffffff" /></label
+                                        ><label
+                                            >Alternate<input
+                                                id="stripe"
+                                                type="color"
+                                                value="#ffffff" /></label
+                                        ><label>Rules<input id="rule" type="color" value="#ffffff" /></label>
+                                    </div>
+                                </div>
+                            </details>
+                            <details>
+                                <summary>Page &amp; table</summary>
+                                <div class="pad stack">
+                                    <div class="pair">
+                                        <label
+                                            >Paper<select id="paper">
+                                                <option>A4</option>
+                                                <option>Letter</option>
+                                                <option>Legal</option>
+                                                <option>A3</option>
+                                                <option>A5</option>
+                                            </select></label
+                                        ><label
+                                            >Orientation<select id="orientation">
+                                                <option>Auto</option>
+                                                <option>Portrait</option>
+                                                <option>Landscape</option>
+                                            </select></label
+                                        ><label
+                                            >Margins (pt)<input
+                                                id="margin"
+                                                type="number"
+                                                required
+                                                min="16"
+                                                max="100"
+                                                value="38" /></label
+                                        ><label
+                                            >Cell padding (pt)<input
+                                                id="pad"
+                                                type="number"
+                                                required
+                                                min="2"
+                                                max="16"
+                                                value="7" /></label
+                                        ><label
+                                            >Borders<select id="grid">
+                                                <option>Horizontal</option>
+                                                <option>Grid</option>
+                                                <option>None</option>
+                                            </select></label
+                                        ><label
+                                            >Columns per group<input
+                                                id="band"
+                                                type="number"
+                                                required
+                                                min="2"
+                                                max="30"
+                                                value="12"
+                                        /></label>
+                                    </div>
+                                    <label
+                                        ><input type="checkbox" id="zebra" checked />Alternate row
+                                        colors</label
+                                    ><label
+                                        ><input type="checkbox" id="repeat" checked />Repeat first column in
+                                        wide tables</label
+                                    ><small
+                                        >72 points equal one inch. Extra columns flow into additional groups
+                                        when space is limited.</small
+                                    >
+                                </div>
+                            </details>
+                            <details>
+                                <summary>Signature &amp; footer</summary>
+                                <div class="pad stack">
+                                    <div class="row">
+                                        <button data-pick="signature">Choose signature</button
+                                        ><input
+                                            id="signature"
+                                            type="file"
+                                            accept="image/png,image/jpeg,image/webp"
+                                            hidden
+                                        /><button id="clearsignature" disabled>Remove</button>
+                                    </div>
+                                    <small id="signatureName">PNG with transparency, JPEG or WebP</small
+                                    ><label
+                                        >Signed by<input
+                                            id="signer"
+                                            type="text"
+                                            maxlength="300"
+                                            value="" /></label
+                                    ><label
+                                        >Position or closing line<input
+                                            id="role"
+                                            type="text"
+                                            maxlength="300"
+                                            value=""
+                                    /></label>
+                                    <div class="pair">
+                                        <label
+                                            >Signature on<select id="signScope">
+                                                <option>Last page</option>
+                                                <option>Every page</option>
+                                                <option>First page</option>
+                                                <option>Off</option>
+                                            </select></label
+                                        ><label
+                                            >Position<select id="signAlign">
+                                                <option>Right</option>
+                                                <option>Left</option>
+                                            </select></label
+                                        ><label
+                                            >Image height (pt)<input
+                                                id="signSize"
+                                                type="number"
+                                                required
+                                                min="16"
+                                                max="100"
+                                                value="36"
+                                        /></label>
+                                    </div>
+                                    <label
+                                        >Footer text<textarea
+                                            id="footer"
+                                            rows="2"
+                                            maxlength="2500"
+                                        ></textarea></label
+                                    ><label
+                                        >Footer on<select id="footerScope">
+                                            <option>Every page</option>
+                                            <option>First page</option>
+                                            <option>Off</option>
+                                        </select></label
+                                    ><label><input type="checkbox" id="numbers" checked />Page numbers</label>
+                                </div>
+                            </details>
+                        </section>
+                        <details>
+                            <summary>CSV import &amp; sorting</summary>
+                            <div class="pad stack">
+                                <div class="pair">
+                                    <label
+                                        >Separator<select id="delimiter">
+                                            <option>Auto</option>
+                                            <option>Comma</option>
+                                            <option>Semicolon</option>
+                                            <option>Tab</option>
+                                            <option>Pipe</option>
+                                        </select></label
+                                    ><label
+                                        >Encoding<select id="encoding">
+                                            <option>UTF-8</option>
+                                            <option>UTF-16LE</option>
+                                            <option>UTF-16BE</option>
+                                            <option>Windows-1252</option>
+                                        </select></label
+                                    >
+                                </div>
+                                <label
+                                    ><input type="checkbox" id="headers" checked />Use first row as
+                                    headers</label
+                                ><label><input type="checkbox" id="blank" checked />Skip empty rows</label
+                                ><label
+                                    >Keep rows containing<input
+                                        id="filter"
+                                        type="text"
+                                        maxlength="300"
+                                        value=""
+                                /></label>
+                                <div class="pair">
+                                    <label
+                                        >Sort by<select id="sort">
+                                            <option>File order</option>
+                                        </select></label
+                                    ><label
+                                        >Direction<select id="direction">
+                                            <option>Ascending</option>
+                                            <option>Descending</option>
+                                        </select></label
+                                    >
+                                </div>
+                                <small
+                                    >Changing the separator, encoding or header resets column settings.</small
+                                >
+                            </div>
+                        </details>
+                        <details>
+                            <summary>Columns &amp; number formats</summary>
+                            <div class="pad stack">
+                                <small
+                                    >Rename or move columns, change alignment and set relative widths. Use 0
+                                    for automatic width. Number formats expect a decimal point and no
+                                    thousands separator. Percent multiplies by 100.</small
+                                >
+                                <div id="columns"></div>
+                            </div>
+                        </details>
+                        <label class="pad export"
+                            >Download name<input id="name" maxlength="100" value="report" /></label
+                        ><button class="primary jump" id="jump">View PDF preview ↑</button>
+                    </div>
+                    <div class="desk preview">
+                        <div class="row pad">
+                            <h2>Live preview</h2>
+                            <div class="tabs">
+                                <button id="prev" aria-label="Previous page">‹</button
+                                ><input type="number" id="pageNo" aria-label="Page" min="1" value="1" /><span
+                                    id="total"
+                                ></span
+                                ><button id="next" aria-label="Next page">›</button
+                                ><select id="zoom" aria-label="Preview zoom">
+                                    <option>Fit page</option>
+                                    <option>Fit width</option>
+                                    <option>100%</option>
+                                    <option>150%</option>
+                                    <option>200%</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="paperView"><canvas hidden aria-label="Rendered PDF page"></canvas></div>
+                        <div class="pad" id="status" role="status">Preparing preview…</div>
+                    </div>
+                </div>
+                <article id="open-source">
+                    <h2>CSV to PDF as an open-source project</h2>
+                    <p>
+                        PhotoZone Graphy publishes the
+                        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/csv-to-pdf"
+                            >source, layout tests and local setup instructions</a
+                        >
+                        under the MIT license. The
+                        <a href="https://opensource.photozonegraphy.com/csv-to-pdf/"
+                            >standalone report editor</a
+                        >
+                        and <a href="https://photozonegraphy.com/tools/csv-to-pdf">website edition</a> share
+                        one layout engine. Papa Parse reads quoted values and multiline fields. PDFKit embeds
+                        the fonts, draws the table and keeps the text selectable. PDF.js displays the selected
+                        page from the same layout used for export.
+                    </p>
+                    <p>
+                        For offline work, download the project and run
+                        <code>node csv-to-pdf/bin/serve.mjs</code> from the repository root. The local server
+                        only listens on your computer.
+                        <a href="./THIRD_PARTY_NOTICES.md">Font and library licenses</a> are included.
+                    </p>
+                    <p>
+                        Use up to 5 MB, 10,000 data rows, 100 columns, 60,000 cells and 300 pages. Fonts cover
+                        basic Latin, Bengali and Devanagari. Unsupported glyphs may require replacing text.
+                        Review script shaping and page breaks before distribution.
+                    </p>
+                </article>
+                <article>
+                    <h2>Common questions</h2>
+                    <details>
+                        <summary>How do I convert a spreadsheet to PDF?</summary>
+                        <p>
+                            Export a CSV from your spreadsheet, then open it here or paste tab-separated
+                            cells. Check the separator and header row, set up your report, preview the pages
+                            and download the PDF. Formulas are treated as plain text.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What happens to wide tables?</summary>
+                        <p>
+                            Auto orientation can switch to landscape. Extra columns appear in new groups with
+                            an optional repeated first column. Choose A3 or reduce padding to fit more
+                            columns. Long cells wrap and oversized rows continue on the next page.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I include a signature?</summary>
+                        <p>
+                            Upload a transparent image, add your name and position and choose the first, last
+                            or every page. The image is a visual sign-off and does not certify or
+                            cryptographically sign the PDF. Last-page mode reserves space on all pages.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where does my data go?</summary>
+                        <p>
+                            CSV parsing, image processing and PDF creation run in your browser. The standalone
+                            edition contains its own fonts and libraries and has no upload endpoint or
+                            analytics.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

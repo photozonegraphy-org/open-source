@@ -1,0 +1,388 @@
+@font-face {
+    font-family: CSVStudio;
+    src: url(manrope-latin-wght-normal.woff2) format('woff2');
+    font-weight: 200 800;
+    font-display: swap;
+}
+body {
+    margin: 0;
+}
+.pzcsv {
+    --ink: #172339;
+    --line: #d2dbe4;
+    --muted: #4c5e72;
+    --focus: #293fa1;
+    --pale: #edf1ff;
+    font:
+        550 14px/1.55 CSVStudio,
+        system-ui,
+        sans-serif;
+    color: var(--ink);
+    background: #f4f6f9;
+    min-height: 100vh;
+    accent-color: var(--focus);
+    &[data-cloud] {
+        --focus: #00694e;
+        --pale: #e6f6f1;
+        background: #f5f8fa;
+    }
+    & * {
+        box-sizing: border-box;
+        min-width: 0;
+    }
+    & [hidden],
+    & p:empty {
+        display: none !important;
+    }
+    & .inner {
+        width: min(94%, 1350px);
+        margin: auto;
+        padding: 24px 0 60px;
+    }
+    & a {
+        color: var(--focus);
+        font-weight: 750;
+        text-underline-offset: 3px;
+    }
+    & nav {
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+    & :is(h1, h2, h3, p) {
+        margin: 0;
+        overflow-wrap: anywhere;
+    }
+    & h1 {
+        font:
+            800 clamp(29px, 3.1vw, 42px)/1.14 CSVStudio,
+            system-ui;
+        letter-spacing: -0.047em;
+    }
+    & h2 {
+        font-size: 19px;
+        letter-spacing: -0.025em;
+    }
+    & h3 {
+        font-size: 16px;
+    }
+    & :is(small, p, #filename, #pixel, #area) {
+        color: var(--muted);
+        overflow-wrap: anywhere;
+    }
+    & p {
+        margin: 7px 0;
+    }
+    & .row,
+    & .title,
+    & .tabs,
+    & #family {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+    & .title {
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+    & .site-info {
+        background: #102e40;
+        color: #fff;
+        padding: 13px 18px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+        border-radius: 6px;
+    }
+    & .site-info a {
+        color: #a0f5dc;
+    }
+    & .site-info span {
+        flex: 1 1 240px;
+    }
+    & .work,
+    & .split,
+    & .columns,
+    & .pair {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 355px;
+        gap: 16px;
+        align-items: start;
+    }
+    & .split,
+    & .columns,
+    & .pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    & .pair {
+        gap: 10px;
+    }
+    & .split {
+        align-items: stretch;
+    }
+    & .desk,
+    & .side,
+    & .sheet {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        overflow: hidden;
+    }
+    & .pad {
+        padding: 16px 18px;
+    }
+    & .sheet {
+        margin: 16px 0 0;
+    }
+    & .desk .pad + .pad,
+    & .side .pad {
+        border-top: 1px solid var(--line);
+    }
+    & .stack {
+        display: grid;
+        gap: 14px;
+    }
+    & button,
+    & select,
+    & input:not([type='range'], [type='checkbox']) {
+        font:
+            700 13px/1.3 CSVStudio,
+            system-ui;
+        min-height: 39px;
+        padding: 9px 12px;
+        border: 1px solid #bdcad8;
+        background: white;
+        color: var(--ink);
+        border-radius: 5px;
+        cursor: pointer;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    & button:hover:enabled,
+    & select:hover {
+        border-color: var(--focus);
+        background: var(--pale);
+    }
+    & button.primary,
+    & button.primary:hover:enabled {
+        background: var(--focus);
+        color: white;
+        border-color: var(--focus);
+    }
+    & button:disabled {
+        opacity: 0.48;
+        cursor: default;
+    }
+    & button[aria-pressed='true'] {
+        box-shadow: inset 0 0 0 1px var(--focus);
+        border-color: var(--focus);
+        background: var(--pale);
+        color: var(--focus);
+    }
+
+    & .row {
+        justify-content: space-between;
+    }
+    & .side > .stack {
+        border-top: 1px solid var(--line);
+    }
+    & label,
+    & summary {
+        font-weight: 700;
+        cursor: pointer;
+    }
+    & label select,
+    & input:not([type='checkbox'], [type='color']) {
+        width: 100%;
+        display: block;
+        margin-top: 6px;
+    }
+    & input[type='range'] {
+        accent-color: var(--focus);
+    }
+    & output {
+        float: right;
+        color: var(--focus);
+    }
+    & .stack {
+        display: grid;
+        gap: 15px;
+    }
+    & small {
+        display: block;
+        overflow-wrap: anywhere;
+    }
+
+    &[data-cloud] .inner {
+        padding-top: 34px;
+    }
+    & .work {
+        margin-top: 16px;
+        grid-template-columns: 370px minmax(0, 1fr);
+    }
+    &[data-cloud] .work {
+        grid-template-columns: minmax(0, 1fr) 380px;
+    }
+    &[data-cloud] .side {
+        order: 2;
+    }
+    & .preview {
+        position: sticky;
+        top: 12px;
+    }
+    &[data-cloud] .preview {
+        top: 80px;
+    }
+    & #paperView {
+        background: #e0e6ec;
+        overflow: auto;
+        height: clamp(320px, 69vh, 1050px);
+        padding: 20px;
+    }
+    & canvas {
+        display: block;
+        margin: auto;
+        box-shadow: 0 2px 9px #1827382b;
+        max-width: none;
+    }
+    & #pageNo {
+        width: 62px;
+        margin: 0;
+    }
+    & .preview button {
+        font-size: 20px;
+        padding: 4px 12px;
+    }
+    & #status {
+        font-size: 13px;
+        color: var(--muted);
+    }
+    & details,
+    .export {
+        border-top: 1px solid var(--line);
+        display: block;
+    }
+    & summary {
+        padding: 16px 18px;
+        font-size: 15px;
+    }
+    & summary:hover,
+    & details[open] > summary {
+        color: var(--focus);
+        background: var(--pale);
+    }
+    & .pair {
+        align-items: end;
+    }
+    & input[type='color'] {
+        padding: 2px !important;
+        width: 100%;
+        display: block;
+    }
+    & input[type='checkbox'] {
+        width: 16px;
+        height: 16px;
+        vertical-align: middle;
+        margin: 0 8px 0 0;
+    }
+    & textarea {
+        display: block;
+        border: 1px solid #bdcad8;
+        border-radius: 5px;
+        resize: vertical;
+        padding: 10px;
+        width: 100%;
+        font:
+            500 14px/1.5 CSVStudio,
+            system-ui;
+        color: inherit;
+        margin: 6px 0;
+    }
+    & input[type='text'],
+    & input[type='number'] {
+        cursor: text !important;
+        font-weight: 550 !important;
+    }
+    & #notice:not(:empty) {
+        background: #fff1ef;
+        color: #8a2a17;
+        padding: 12px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+    & #fileName {
+        display: block;
+        max-width: 360px;
+        overflow-wrap: anywhere;
+    }
+    & .col {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 10px;
+    }
+    & .jump {
+        display: none;
+    }
+    & article {
+        max-width: 960px;
+        margin: 32px auto;
+        line-height: 1.8;
+    }
+    & article p {
+        margin: 12px 0;
+    }
+    & article details p {
+        padding: 0 18px;
+    }
+    & .drag {
+        outline: 2px dashed var(--focus);
+    }
+    @media (max-width: 920px) {
+        & .work,
+        &[data-cloud] .work {
+            display: flex;
+            flex-direction: column;
+        }
+        & .preview,
+        &[data-cloud] .preview {
+            order: -1;
+            width: 100%;
+            position: static;
+        }
+        & .side {
+            width: 100%;
+        }
+        & .jump {
+            display: block;
+            position: sticky;
+            bottom: 14px;
+            margin: 10px auto;
+            z-index: 3;
+            box-shadow: 0 2px 10px #16283d24;
+        }
+        & .preview {
+            scroll-margin-top: 80px;
+        }
+        & #paperView {
+            height: 55vh;
+        }
+        & .site-info span {
+            flex-basis: 100%;
+        }
+        & .pad {
+            padding: 12px;
+        }
+        & .preview .tabs {
+            gap: 5px;
+        }
+        & .preview button {
+            padding: 4px 9px;
+        }
+        & .site-info {
+            gap: 8px;
+        }
+    }
+}
