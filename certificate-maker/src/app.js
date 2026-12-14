@@ -219,30 +219,69 @@
         saveLater();
         if (tab === 'QR codes') options();
     }
-    function fit() {
-        if (!doc) return;
-        let k = Math.min((viewport.clientWidth - 54) / 1200, (viewport.clientHeight - 54) / H()) * zoom;
-        page.style.width = Math.max(1, 1200 * k) + 'px';
-        page.style.height = Math.max(1, H() * k) + 'px';
-        $('fit').textContent = zoom === 1 ? 'Fit' : Math.round(zoom * 100) + '%';
-        $('dims').textContent = +doc.mw.toFixed(1) + ' × ' + +doc.mh.toFixed(1) + ' mm';
-    }
-    new ResizeObserver(fit).observe(viewport);
-    function outline() {
-        const e = el(),
-            box = $('selection');
-        box.hidden = !e || e.hidden || placement;
-        if (box.hidden) return;
-        Object.assign(box.style, {
-            left: (e.x - e.w / 2) / 12 + '%',
-            top: ((e.y - e.h / 2) * 100) / H() + '%',
-            width: e.w / 12 + '%',
-            height: (e.h * 100) / H() + '%',
-            transform: 'rotate(' + e.angle + 'deg)',
-        });
-        box.firstElementChild.hidden = !!e.locked;
-    }
-    async function render() {
+    let panX=0,panY=0,space=false,hand=false,panning=null,extras=new Set()
+const members=()=>[el(),...extras].filter(e=>e&&!e.locked&&!e.hidden&&doc.items.includes(e))
+const handles=$('selection')
+handles.replaceChildren()
+for(const [key,x,y,cursor] of [['se',1,1,'nwse'],['s',0,1,'ns'],['sw',-1,1,'nesw'],['w',-1,0,'ew'],['nw',-1,-1,'nwse'],['n',0,-1,'ns'],['ne',1,-1,'nesw'],['e',1,0,'ew'],['rotate',0,-1,'grab']]){
+const h=node('span');h.dataset.handle=key;h.dataset.x=x;h.dataset.y=y
+Object.assign(h.style,{left:(x+1)*50+'%',top:key==='rotate'?'-24px':(y+1)*50+'%',cursor:cursor==='grab'?cursor:cursor+'-resize'})
+h.title=key==='rotate'?'Rotate · Shift snaps to 15°':'Resize · Shift locks proportions'
+handles.append(h)
+}
+const extrasBox=node('div','','extras'),guides=[node('i','','verticalGuide'),node('i','','horizontalGuide')]
+for(const g of guides)g.hidden=true
+page.append(extrasBox,...guides)
+const handButton=btn('Pan',()=>{hand=!hand;cursor()})
+handButton.id='pan';handButton.title='Pan with the mouse or hold Space'
+$('grid').before(handButton)
+function cursor(){handButton.setAttribute('aria-pressed',hand);viewport.style.cursor=panning?'grabbing':hand||space?'grab':'default';page.style.cursor=placement?'crosshair':viewport.style.cursor}
+function fit(){
+if(!doc)return
+const w=viewport.clientWidth,h=viewport.clientHeight,k=Math.max(.01,Math.min((w-54)/1200,(h-54)/H()))*zoom
+const width=k*1200,height=k*H()
+panX=clamp(panX,-(width+w)/2+45,(width+w)/2-45);panY=clamp(panY,-(height+h)/2+45,(height+h)/2-45)
+Object.assign(page.style,{width:width+'px',height:height+'px',left:((w-width)/2+panX)+'px',top:((h-height)/2+panY)+'px'})
+$('fit').textContent=zoom===1&&!panX&&!panY?'Fit':Math.round(zoom*100)+'%'
+$('fit').title='Fit page · double-click the workspace to reset'
+$('dims').textContent=+doc.mw.toFixed(1)+' × '+ +doc.mh.toFixed(1)+' mm'
+}
+function resetCamera(){zoom=1;panX=panY=0;fit()}
+function zoomBy(factor,e){
+if(!doc||drag||job)return
+const b=viewport.getBoundingClientRect(),x=e?e.clientX-b.left-b.width/2:0,y=e?e.clientY-b.top-b.height/2:0,next=clamp(zoom*factor,.35,10),z=next/zoom
+panX=x-(x-panX)*z;panY=y-(y-panY)*z;zoom=next;fit()
+}
+viewport.addEventListener('wheel',e=>{
+if(!e.deltaY||job||!doc)return
+e.preventDefault()
+if(e.shiftKey){panX-=e.deltaY;fit()}else zoomBy(Math.exp(-clamp(e.deltaY*(e.deltaMode?16:1),-250,250)*.0018),e)
+},{passive:false})
+viewport.addEventListener('pointerdown',e=>{
+if(job||drag||panning||placement||!(e.button===1||e.button===0&&(space||hand||e.target===viewport)))return
+e.preventDefault();e.stopPropagation();page.focus({preventScroll:true})
+panning={id:e.pointerId,x:e.clientX-panX,y:e.clientY-panY};viewport.setPointerCapture(e.pointerId);cursor()
+},true)
+viewport.addEventListener('pointermove',e=>{if(e.pointerId!==panning?.id)return;panX=e.clientX-panning.x;panY=e.clientY-panning.y;fit()})
+viewport.addEventListener('lostpointercapture',e=>{if(e.pointerId===panning?.id){panning=null;cursor()}})
+viewport.ondblclick=e=>{if(e.target===viewport)resetCamera()}
+window.addEventListener('keydown',e=>{if(e.code==='Space'&&viewport.matches(':hover')&&!job&&!drag&&!['TEXTAREA','INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();space=true;cursor()}})
+function releaseSpace(){space=false;cursor()}
+window.addEventListener('keyup',e=>{if(e.code==='Space')releaseSpace()})
+window.addEventListener('blur',releaseSpace)
+new ResizeObserver(fit).observe(viewport)
+function boxStyle(e){return {left:(e.x-e.w/2)/12+'%',top:(e.y-e.h/2)*100/H()+'%',width:e.w/12+'%',height:e.h*100/H()+'%',transform:'rotate('+e.angle+'deg)'}}
+function outline(){
+const e=el()
+if(!e)extras.clear()
+extrasBox.replaceChildren()
+for(const other of extras){if(other===e||!doc.items.includes(other)||other.hidden||other.locked){extras.delete(other);continue}const b=node('i');Object.assign(b.style,boxStyle(other));extrasBox.append(b)}
+handles.hidden=!e||e.hidden||placement
+if(handles.hidden)return
+Object.assign(handles.style,boxStyle(e))
+for(const h of handles.children)h.hidden=e.locked||extras.size>0||(e.type==='qr'&&(h.dataset.handle==='rotate'||h.dataset.x==='0'||h.dataset.y==='0'))||((e.h*page.clientWidth/1200)<35&&h.dataset.y==='0')
+}
+async function render() {
         const token = ++serial;
         $('undo').disabled = !undo.length;
         $('redo').disabled = !redo.length;
@@ -260,14 +299,14 @@
             if (token === serial) fail(e);
         }
     }
-    function choose(i) {
+    function choose(i){extras.clear();
         selected = i;
         editing = null;
         outline();
         properties();
         if (tab === 'Layers') options();
     }
-    function add(e) {
+    function add(e){extras.clear();
         if (doc.items.length >= 180) throw Error('Maximum 180 layers.');
         edit(
             () => {
@@ -278,22 +317,9 @@
             true,
         );
     }
-    function remove() {
-        if (!el() || el().locked) return;
-        edit(
-            () => {
-                doc.items.splice(selected, 1);
-                selected = -1;
-            },
-            null,
-            true,
-        );
-    }
-    function duplicate() {
-        if (!el()) return;
-        add({ ...el(), x: el().x + 18, y: el().y + 18, locked: false });
-    }
-    function open(k) {
+    function remove(){groupAction('delete')}
+function duplicate(){groupAction('copy')}
+function open(k) {
         placement = false;
         page.style.cursor = '';
         tab = k;
@@ -366,8 +392,12 @@
         right.replaceChildren();
         const e = el(),
             append = (...v) => right.append(...v);
-        if (!e) {
-            append(
+        if(extras.size&&e){
+append(node('h2',members().length+' layers'),p('Drag any selected layer to move the set. Shift-click to change the selection.'),
+title('Align'),pair(...['Left','Right','Top','Bottom','Center X','Center Y'].map((label,i)=>btn(label,()=>groupAction(['minX','maxX','minY','maxY','centerX','centerY'][i])))),
+title('Distribute centers'),line(btn('Across',()=>groupAction('spaceX')),btn('Down',()=>groupAction('spaceY'))),line(btn('Duplicate',duplicate),btn('Remove',remove)),btn('Deselect',()=>choose(-1)));return
+}
+if (!e) {append(
                 node('h2', 'Document'),
                 p(
                     'Select text or artwork on the page to edit it. Drag to move, or use the corner handle to resize.',
@@ -1202,81 +1232,107 @@
         }
         return -1;
     }
-    page.onpointerdown = (e) => {
-        if (e.button !== 0 || drag || job || !doc) return;
-        page.focus({ preventScroll: true });
-        const [x, y] = point(e);
-        if (placement) {
-            placement = false;
-            page.style.cursor = '';
-            const size = Math.min(1200, H()) * 0.16;
-            add(D.qr(clamp(x, size / 2, 1200 - size / 2), clamp(y, size / 2, H() - size / 2), size));
-            msg('QR added for every recipient. Keep the white margin clear.');
-            return;
-        }
-        const resize = e.target === $('selection').firstElementChild;
-        if (!resize) choose(hit(x, y));
-        if (!el() || el().locked) return;
-        drag = { id: e.pointerId, x, y, initial: { ...el() }, resize };
-        page.setPointerCapture(e.pointerId);
-    };
-    page.onpointermove = (e) => {
-        if (!drag || e.pointerId !== drag.id) return;
-        const [x, y] = point(e),
-            item = el(),
-            d = drag.initial,
-            dx = x - drag.x,
-            dy = y - drag.y;
-        if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 1) return;
-        if (!drag.moved) {
-            remember();
-            drag.moved = true;
-        }
-        if (drag.resize) {
-            const [a, b] = local(d, dx, dy);
-            let w = clamp(d.w + a, 5, 2400),
-                h = clamp(d.h + b, 2, H() * 2);
-            if (d.type === 'qr' || e.shiftKey) {
-                w = Math.min(w, (H() * 2 * d.w) / d.h);
-                h = (w * d.h) / d.w;
-            }
-            const [u, v] = local({ angle: -d.angle }, (w - d.w) / 2, (h - d.h) / 2);
-            item.w = w;
-            item.h = h;
-            item.x = d.x + u;
-            item.y = d.y + v;
-        } else {
-            const align = (v, n) =>
-                !snap || e.altKey
-                    ? v
-                    : Math.abs(v - n / 2) < 8
-                      ? n / 2
-                      : page.classList.contains('grid')
-                        ? (Math.round((v * 20) / n) * n) / 20
-                        : v;
-            item.x = clamp(align(d.x + dx, 1200), 0, 1200);
-            item.y = clamp(align(d.y + dy, H()), 0, H());
-        }
-        outline();
-        const g = $('drawing').querySelector('[data-item="' + selected + '"]');
-        if (g)
-            g.setAttribute(
-                'transform',
-                'translate(' + item.x + ' ' + item.y + ') rotate(' + item.angle + ')',
-            );
-        if (drag.resize) render();
-    };
-    function finish(e) {
-        if (!drag || drag.id !== e.pointerId) return;
-        const moved = drag.moved;
-        drag = null;
-        if (moved) {
-            changed();
-            properties();
-        }
-    }
-    page.onlostpointercapture = page.onpointerup = page.onpointercancel = finish;
-    page.ondblclick = () => {
+    function groupAction(mode){
+const layers=members();if(!layers.length)return
+if(mode==='copy'&&doc.items.length+layers.length>180)throw Error('Maximum 180 layers.')
+edit(()=>{
+if(mode==='copy'){
+const list=doc.items.filter(e=>layers.includes(e)).map(e=>({...e,x:e.x+18,y:e.y+18}))
+doc.items.push(...list);selected=doc.items.length-1;extras=new Set(list.slice(0,-1))
+}else if(mode==='delete'){doc.items=doc.items.filter(e=>!layers.includes(e));selected=-1;extras.clear()}
+else{
+const axis=mode.endsWith('X')?'x':'y',size=axis==='x'?'w':'h'
+const low=Math.min(...layers.map(e=>e[axis]-e[size]/2)),high=Math.max(...layers.map(e=>e[axis]+e[size]/2))
+if(mode.startsWith('space')){
+layers.sort((a,b)=>a[axis]-b[axis]);const start=layers[0][axis],step=(layers.at(-1)[axis]-start)/(layers.length-1)
+layers.forEach((item,i)=>item[axis]=start+i*step)
+}else for(const item of layers)item[axis]=mode.startsWith('min')?low+item[size]/2:mode.startsWith('max')?high-item[size]/2:(low+high)/2
+}
+},null,true)
+}
+function snapAxis(axis,v,n,dim,off){
+if(!snap||off)return v
+const target=[0,n/2,n]
+if(page.classList.contains('grid'))target.push(Math.round(v*20/n)*n/20)
+for(const e of doc.items){
+if(e.hidden||drag.sources.some(o=>o.item===e))continue
+const size=(axis==='x'?e.w:e.h)/2
+target.push(e[axis],e[axis]+size,e[axis]-size)
+}
+let best=5*1200/page.clientWidth,delta=0,line
+for(const edge of [0,-dim/2,dim/2])for(const t of target){
+const diff=t-v-edge
+if(Math.abs(diff)<best){delta=diff;best=Math.abs(diff);line=t}}
+if(line!=null){const g=guides[axis==='x'?0:1];g.hidden=false;g.style[axis==='x'?'left':'top']=100*line/n+'%'}
+return v+delta
+}
+page.onpointerdown=e=>{
+if(e.button!==0||drag||job||!doc)return
+page.focus({preventScroll:true})
+const [x,y]=point(e)
+if(placement){placement=false;cursor();const size=Math.min(1200,H())*.16
+add(D.qr(clamp(x,size/2,1200-size/2),clamp(y,size/2,H()-size/2),size));msg('QR added for every recipient. Keep the white margin clear.');return}
+const handle=e.target.dataset.handle
+if(!handle){
+const i=hit(x,y),item=doc.items[i]
+if(e.shiftKey&&item&&el()&&!el().locked){
+if(item===el()){if(extras.size){selected=doc.items.indexOf([...extras].pop());extras.delete(el())}}
+else if(extras.has(item))extras.delete(item)
+else extras.add(item)
+outline();properties();return
+}
+if(!item||!members().includes(item))choose(i)
+if(!el()||el().locked)return
+if((e.ctrlKey||e.metaKey)&&!handle)duplicate()
+}
+if(!el()||el().locked)return
+drag={id:e.pointerId,x,y,initial:{...el()},handle,sx:+e.target.dataset.x,sy:+e.target.dataset.y,sources:members().map(item=>({item,x:item.x,y:item.y}))}
+page.setPointerCapture(e.pointerId)
+}
+page.onpointermove=e=>{
+if(!doc)return
+const [x,y]=point(e)
+if(!drag){if(!placement&&!hand&&!space)page.style.cursor=hit(x,y)>=0?'move':'default';return}
+if(e.pointerId!==drag.id)return
+const item=el(),d=drag.initial,dx=x-drag.x,dy=y-drag.y
+if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<.6)return
+if(!drag.moved){remember();drag.moved=true}
+guides.forEach(g=>g.hidden=true)
+if(drag.handle==='rotate'){
+const ang=d.angle+(Math.atan2(y-d.y,x-d.x)-Math.atan2(drag.y-d.y,drag.x-d.x))*180/Math.PI
+const step=e.shiftKey?15:.1
+item.angle=+(((Math.round(ang/step)*step+540)%360)-180).toFixed(1)
+msg('Rotation · '+item.angle+'°')
+}else if(drag.handle){
+const [a,b]=local(d,dx,dy),{sx,sy}=drag,mult=e.altKey?2:1
+let w=sx?clamp(d.w+sx*a*mult,2,2400):d.w,h=sy?clamp(d.h+sy*b*mult,.2,H()*2):d.h
+if(d.type==='qr'||e.shiftKey){
+const z=Math.min(2400/d.w,H()*2/d.h,!sx||sy&&Math.abs(h/d.h-1)>Math.abs(w/d.w-1)?h/d.h:w/d.w)
+w=z*d.w;h=z*d.h
+}
+const [u,v]=local({angle:-d.angle},sx*(w-d.w)/2,sy*(h-d.h)/2)
+item.w=w;item.h=h;item.x=d.x+(e.altKey?0:u);item.y=d.y+(e.altKey?0:v)
+msg('Size · '+(w*ratio()).toFixed(1)+' × '+(h*ratio()).toFixed(1)+' mm')
+}else{
+let mx=snapAxis('x',d.x+dx,1200,d.w,e.altKey)-d.x,my=snapAxis('y',d.y+dy,H(),d.h,e.altKey)-d.y
+if(e.shiftKey){if(Math.abs(dx)>Math.abs(dy))my=0;else mx=0}
+for(const src of drag.sources){mx=clamp(mx,-src.x,1200-src.x);my=clamp(my,-src.y,H()-src.y)}
+for(const src of drag.sources){src.item.x=src.x+mx;src.item.y=src.y+my}
+msg('Center · '+(item.x*ratio()).toFixed(1)+' × '+(item.y*ratio()).toFixed(1)+' mm · Alt bypasses snapping')
+}
+outline()
+for(const {item} of drag.sources){
+const g=$('drawing').querySelector('[data-item="'+doc.items.indexOf(item)+'"]')
+if(g)g.setAttribute('transform','translate('+item.x+' '+item.y+') rotate('+item.angle+')')}
+if(drag.handle&&drag.handle!=='rotate')render()
+}
+function finish(e){
+if(!drag||drag.id!==e.pointerId)return
+const moved=drag.moved;drag=null;guides.forEach(g=>g.hidden=true)
+if(moved){changed();properties()}
+}
+page.onlostpointercapture=page.onpointerup=page.onpointercancel=finish
+page.ondblclick = () => {
         if (el()?.type === 'text') $('copy')?.select();
     };
     ui.onkeydown = (e) => {
@@ -1318,16 +1374,10 @@
             properties();
         }
     };
-    $('fit').onclick = () => {
-        zoom = 1;
-        fit();
-    };
-    for (const k of ['zoomIn', 'zoomOut'])
-        $(k).onclick = () => {
-            zoom = clamp(zoom * (k === 'zoomIn' ? 1.25 : 0.8), 0.5, 5);
-            fit();
-        };
-    $('grid').onclick = () => $('grid').setAttribute('aria-pressed', page.classList.toggle('grid'));
+    $('fit').onclick=resetCamera
+$('zoomIn').onclick=()=>zoomBy(1.25)
+$('zoomOut').onclick=()=>zoomBy(.8)
+$('grid').onclick = () => $('grid').setAttribute('aria-pressed', page.classList.toggle('grid'));
     $('expand').onclick = async () => {
         try {
             if (document.fullscreenElement) await document.exitFullscreen();
