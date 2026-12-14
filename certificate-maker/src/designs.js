@@ -379,13 +379,298 @@ const CertDesign = (() => {
         opacity: 100,
     });
     const qr = (x, y, w) => ({ type: 'qr', x, y, w, h: w, angle: 0, opacity: 100, ink: '#10191f', ecc: 'M' });
+    const families =
+        'Regent|Index|Arcade|Column|Studio|Regatta|Portico|Trellis|Folio|Horizon|Ledger|Mosaic|Beacon|Laurel Court|Prism|Archway|Heritage|Edition|Cascade|Terrace|Gala|Keystone|Linework|Spectrum|Monument'.split(
+            '|',
+        );
+    const occasions = [
+        ['Diploma', 'Diploma of Honor', 'Graduation cap', 'education university graduate'],
+        ['Workshop', 'Workshop Completion', 'Book', 'training course seminar'],
+        ['Service', 'Distinguished Service', 'Shield', 'public service commitment'],
+        ['Exhibition', 'Exhibition Selection', 'Camera', 'photography gallery selection'],
+        ['Athletics', 'Athletic Excellence', 'Trophy', 'sports race champion'],
+        ['Music', 'Musical Achievement', 'Music', 'performance concert recital'],
+        ['Leadership', 'Leadership Award', 'Crown', 'business management leadership'],
+        ['Volunteer', 'Volunteer Recognition', 'Heart', 'charity community care'],
+        ['Innovation', 'Innovation Award', 'Orbit', 'technology research science'],
+        ['Fellowship', 'Research Fellowship', 'Compass', 'academic scholarship'],
+        ['Design', 'Design Excellence', 'Facets', 'art creative graphic design'],
+        ['Writing', 'Literary Merit', 'Nib', 'author writing journalism'],
+        ['Membership', 'Certificate of Membership', 'Seal', 'association society membership'],
+        ['Attendance', 'Certificate of Attendance', 'Check', 'attendance participation'],
+        ['Environment', 'Environmental Stewardship', 'Leaf', 'sustainability nature conservation'],
+        ['Appreciation', 'Certificate of Appreciation', 'Laurel', 'gratitude thank you'],
+        ['Adventure', 'Expedition Award', 'Summit', 'mountains travel'],
+        ['Honors', 'Award of Distinction', 'Star', 'honor award excellence'],
+        ['Mentor', 'Outstanding Mentor', 'Oak sprig', 'teacher mentor coach'],
+        ['Partnership', 'Partnership Award', 'Wings', 'sponsor collaboration partner'],
+    ];
+    const formats = [
+        'A4',
+        'Letter',
+        'A4 portrait',
+        'Instagram square',
+        'Letter portrait',
+        'A5',
+        'Instagram portrait',
+        'Wide',
+        'Tabloid',
+        'A3',
+    ];
+    Object.assign(sizes, {
+        'A4 portrait': [210, 297],
+        'Letter portrait': [215.9, 279.4],
+        'Instagram square': [182.88, 182.88],
+        'Instagram portrait': [182.88, 228.6],
+        Story: [182.88, 325.12],
+        A6: [148, 105],
+        Executive: [266.7, 184.15],
+        A2: [594, 420],
+    });
+    const sets =
+        'Blossom|Sunwheel|Compass rose|Jewelled seal|Ribbon fan|Orbital|Mandala|Prismatic|Aster|Snowflake|Scallop|Stripes|Peaks|Weave|Confetti|Spokes|Tile|Arch|Wreath|Ripple'.split(
+            '|',
+        );
+    const ornaments = new Map();
+    for (const [family, k] of sets.entries())
+        for (let v = 0; v < 25; v++) {
+            const name = k + ' ' + String(v + 1).padStart(2, '0');
+            elements.push(name);
+            ornaments.set(name, { family, v, k });
+        }
+    const library = [];
+    for (let j = 0; j < 500; j++) {
+        const a = j % 25,
+            b = Math.floor(j / 25),
+            [topic, label, icon, desc] = occasions[b],
+            style =
+                layouts[
+                    [
+                        0, 21, 17, 27, 5, 18, 19, 24, 20, 22, 4, 29, 6, 25, 7, 11, 2, 8, 23, 10, 13, 16, 26,
+                        28, 12,
+                    ][a]
+                ];
+        const size = formats[(a + 3 * b) % formats.length];
+        library.push({ a, b, size, icon, topic });
+        layouts.push([
+            families[a] + ' · ' + topic,
+            label,
+            style[2],
+            layouts[(b * 3 + a) % 30][3],
+            (a * 3 + b * 5) % themes.length,
+            desc + ' ' + size + ' ' + style[5],
+        ]);
+    }
+    function collection(index, theme, size, portrait, extra) {
+        const { a, b, icon } = library[index - 32],
+            [, label, head, script] = layouts[index];
+        let [mw, mh] = sizes[size];
+        if (portrait !== undefined && portrait !== mh > mw) [mw, mh] = [mh, mw];
+        const [, paper, ink, gold] = themes[theme],
+            W = 1200,
+            H = (W * mh) / mw,
+            S = Math.min(W, H),
+            items = [];
+        function art(kind, x, y, w, h, c = gold, extra = {}) {
+            items.push(shape(kind, x * W, y * H, w * W, h * H, c, extra));
+        }
+        const rect = (...args) => art('Rectangle', ...args);
+        const rule = (y, w = 0.72, x = 0.5, c = gold) => rect(x, y, w, 0.002, c);
+        const box = (m, t, c = ink) => art('Frame', 0.5, 0.5, 1 - 2 * m, 1 - 2 * m, c, { stroke: t });
+        const stamp = (k, x, y, d, c = gold) => art(k, x, y, (d * S) / W, (d * S) / H, c);
+        const motif = elements[64 + ((b * 25 + a * 7) % 500)];
+        let x = 0.5,
+            width = 0.74,
+            left = false;
+        switch (a) {
+            case 0:
+                box(0.032, 4);
+                box(0.045, 1, gold);
+                for (let u of [0.09, 0.91]) for (let v of [0.11, 0.89]) stamp(motif, u, v, 0.062);
+                break;
+            case 1:
+                rect(0.06, 0.5, 0.12, 1, ink);
+                rect(0.125, 0.5, 0.01, 1);
+                x = 0.56;
+                left = true;
+                break;
+            case 2:
+                for (let i = 0; i < 4; i++) box(0.026 + i * 0.01, 1 + i * 0.4, i % 2 ? ink : gold);
+                break;
+            case 3:
+                for (let u of [0.05, 0.95]) art('Pillar', u, 0.5, 0.06, 0.9);
+                rule(0.06);
+                rule(0.94);
+                break;
+            case 4:
+                rect(0.5, 0.028, 1, 0.056, ink);
+                rect(0.5, 0.98, 1, 0.04);
+                left = true;
+                break;
+            case 5:
+                for (let u of [0.035, 0.965])
+                    for (let i = 0; i < 6; i++)
+                        rect(u, 0.5, (6 - i) * 0.01, 0.98 - i * 0.065, i % 2 ? ink : gold);
+                break;
+            case 6:
+                box(0.05, 2);
+                for (let u of [0.05, 0.95]) for (let v of [0.05, 0.95]) stamp('Diamond', u, v, 0.062);
+                break;
+            case 7:
+                for (let i = 0; i < 9; i++)
+                    for (let u of [0.055, 0.945]) stamp(motif, u, 0.1 + i * 0.1, 0.065, i % 2 ? ink : gold);
+                break;
+            case 8:
+                rule(0.074, 0.86, 0.5, ink);
+                rule(0.93, 0.86, 0.5, ink);
+                left = true;
+                width = 0.83;
+                break;
+            case 9:
+                for (let u of [0.04, 0.96]) art('Wave', 0.5, u, 0.98, 0.055);
+                break;
+            case 10:
+                box(0.04, 2);
+                for (let i = 0; i < 15; i++) rect(0.053 + i * 0.012, 0.068, 0.005, 0.029, i % 3 ? ink : gold);
+                left = true;
+                break;
+            case 11:
+                for (let u of [0.045, 0.955])
+                    for (let i = 0; i < 12; i++) rect(u, (i + 0.5) / 12, 0.076, 0.078, i % 3 ? gold : ink);
+                break;
+            case 12:
+                rect(0.94, 0.5, 0.12, 1, ink);
+                stamp(motif, 0.94, 0.14, 0.085);
+                x = 0.44;
+                left = true;
+                break;
+            case 13:
+                for (let u of [0.08, 0.92])
+                    art('Branch', u, 0.5, 0.085, 0.65, gold, { angle: u < 0.5 ? 0 : 180 });
+                box(0.018, 1);
+                break;
+            case 14:
+                for (let u of [0.065, 0.935]) for (let v of [0.1, 0.9]) stamp('Facets', u, v, 0.11);
+                rule(0.05);
+                rule(0.95);
+                break;
+            case 15:
+                for (let u of [0.05, 0.95])
+                    art('Arch 09', 0.5, u, 0.8, 0.07, gold, { angle: u > 0.5 ? 180 : 0 });
+                break;
+            case 16:
+                box(0.03, 6);
+                for (let v of [0.068, 0.932]) art('Diamond chain', 0.5, v, 0.42, 0.02);
+                break;
+            case 17:
+                rect(0.5, 0.97, 1, 0.06, ink);
+                rule(0.073, 0.82, 0.5);
+                left = true;
+                width = 0.81;
+                break;
+            case 18:
+                for (let i = 0; i < 8; i++)
+                    rect(0.015 + i * 0.012, 0.5, 0.006, 1 - i * 0.115, i % 2 ? ink : gold);
+                x = 0.55;
+                break;
+            case 19:
+                for (let v of [0.04, 0.96])
+                    for (let i = 0; i < 3; i++)
+                        rect(
+                            0.5,
+                            v + (v > 0.5 ? -1 : 1) * 0.014 * i,
+                            0.98 - i * 0.22,
+                            0.009,
+                            i === 1 ? ink : gold,
+                        );
+                break;
+            case 20:
+                box(0.04, 1, gold);
+                for (let u of [0.09, 0.91]) for (let v of [0.123, 0.877]) stamp('Filigree', u, v, 0.092);
+                break;
+            case 21:
+                for (let u of [0.055, 0.945]) {
+                    rect(u, 0.5, 0.003, 0.86, ink);
+                    stamp('Gem', u, 0.5, 0.078);
+                }
+                break;
+            case 22:
+                for (let u of [0.03, 0.97])
+                    for (let i = 0; i < 6; i++)
+                        rect(u + (u > 0.5 ? -1 : 1) * i * 0.009, 0.5, 0.002, 0.86 + i * 0.023);
+                left = true;
+                break;
+            case 23:
+                for (let i = 0; i < 8; i++) art('Tile 0' + (i + 1), (i + 0.5) / 8, 0.045, 0.12, 0.075);
+                rule(0.927, 0.88);
+                break;
+            case 24:
+                rect(0.5, 0.5, 0.945, 0.945, ink);
+                rect(0.5, 0.5, 0.925, 0.878, paper);
+                box(0.048, 1, gold);
+                break;
+        }
+        const L = x - width / 2,
+            R = x + width / 2;
+        const word = (
+            t,
+            y,
+            h,
+            font = 'inter',
+            color = ink,
+            space = 0,
+            w = width,
+            c = x,
+            align = left ? 'Left' : 'Center',
+        ) => items.push(text(t, c * W, y * H, w * W, h * S, font, color, space, align));
+        const variant = (a + b) % 4;
+        stamp(icon, left ? R - 0.045 : x, 0.158, 0.089, variant === 1 ? ink : gold);
+        word(
+            extra.org || 'THE PHOTOGRAPHY INSTITUTE',
+            left ? 0.155 : 0.24,
+            0.022,
+            'inter',
+            ink,
+            3,
+            left ? width - 0.12 : width,
+            left ? x - 0.06 : x,
+        );
+        word(extra.title || label, left ? 0.284 : 0.337, 0.085, head, ink, variant === 3 ? 1 : 0);
+        if (variant === 0) rule(0.407, width, x);
+        if (variant === 1) art('Divider', left ? L + 0.093 : x, 0.409, 0.186, 0.016);
+        if (variant === 2) rule(0.414, 0.114, left ? L + 0.057 : x, ink);
+        if (variant === 3) art('Diamond chain', left ? L + 0.12 : x, 0.411, 0.24, 0.014);
+        word(
+            ['PRESENTED TO', 'AWARDED TO', 'IN RECOGNITION OF', 'PROUDLY PRESENTED TO'][variant],
+            0.464,
+            0.018,
+            'inter',
+            ink,
+            3,
+        );
+        word('{{name}}', 0.553, 0.094, script);
+        word('{{course}}', 0.665, 0.032, 'lora');
+        const q = width * 0.26;
+        for (const [c, t, caption] of [
+            [L + q / 2, '{{date}}', 'DATE OF ISSUE'],
+            [R - q / 2, '{{code}}', 'CERTIFICATE ID'],
+        ]) {
+            word(t, 0.782, 0.023, 'inter', ink, 0, q, c, 'Center');
+            rule(0.813, q, c);
+            word(caption, 0.844, 0.015, 'inter', ink, 2, q, c, 'Center');
+        }
+        if (extra.qr) items.push(qr(x * W, 0.806 * H, 0.125 * S));
+        else stamp(motif, x, 0.806, 0.122);
+        return { index, theme, paper, mw, mh, items };
+    }
     function make(
         index,
         theme = layouts[index][4],
-        size = index === 15 || index >= 30 ? 'Badge' : 'A4',
-        portrait = index === 12 || index === 17,
+        size = library[index - 32]?.size || (index === 15 || index >= 30 ? 'Badge' : 'A4'),
+        portrait = index >= 32 ? undefined : index === 12 || index === 17,
         extra = {},
     ) {
+        if (index >= 32) return collection(index, theme, size, portrait, extra);
         const [, , head, script] = layouts[index],
             title = extra.title || layouts[index][1],
             [, paper, ink, gold] = themes[theme];
@@ -677,5 +962,19 @@ const CertDesign = (() => {
         }
         return { index, theme, paper, mw, mh, items };
     }
-    return { themes, layouts, elements, sizes, shape, text, qr, make };
+    return {
+        library,
+        occasions,
+        sets,
+        ornaments,
+        families,
+        themes,
+        layouts,
+        elements,
+        sizes,
+        shape,
+        text,
+        qr,
+        make,
+    };
 })();

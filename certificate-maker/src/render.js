@@ -215,7 +215,15 @@ function certificateRender(root) {
                 let s = {};
                 if (!e.hidden) {
                     if (e.type === 'text') s = await textShape(e, row, scale);
-                    if (e.type === 'shape') s = { paths: certArt(e.kind, e.w, e.h) };
+                    if (e.type === 'shape')
+                        s = {
+                            paths: certArt(e.kind, e.w, e.h).map(([d, f, t, c]) => [
+                                d,
+                                f,
+                                t,
+                                c && !e.mono ? e.secondary || c : undefined,
+                            ]),
+                        };
                     if (e.type === 'qr') s = { paths: qrPath(e, qrUrl(doc.link, row.code)) };
                     if (e.type === 'image') s = { bitmap: crop(e, await image(doc.assets[e.asset]), scale) };
                 }

@@ -29,6 +29,29 @@ test('every font has an OFL notice and an outline for Latin text', () => {
 test('every built-in design passes project validation', () => {
     for (let i = 0; i < D.layouts.length; i++) A.validate({ ...A.fresh(), ...D.make(i) }, catalog);
 });
+test('500 new layouts and 500 unique ornament geometries', () => {
+    const art = vm.runInContext(read('src/art.js') + ';certArt', env);
+    assert.equal(D.layouts.length, 532);
+    assert.equal(D.elements.length, 564);
+    const paths = new Set(),
+        layouts = new Set();
+    for (const kind of D.elements.slice(64)) {
+        const parts = art(kind, 100, 100);
+        assert.ok(parts.length);
+        const data = JSON.stringify(parts.map((p) => p[0]));
+        assert.doesNotMatch(data, /NaN|Infinity/);
+        paths.add(data);
+    }
+    assert.equal(paths.size, 500);
+    for (let i = 32; i < D.layouts.length; i++) {
+        const doc = D.make(i, undefined, undefined, undefined, { qr: true });
+        A.validate({ ...A.fresh(), ...doc }, catalog);
+        assert.equal(doc.items.filter((e) => e.type === 'qr').length, 1);
+        assert.ok(doc.items.some((e) => e.txt === '{{name}}'));
+        layouts.add(JSON.stringify(doc.items.map((e) => [e.kind, e.x, e.y, e.w, e.h])));
+    }
+    assert.equal(layouts.size, 500);
+});
 test('500 recipients get distinct stable 10-digit IDs', () => {
     const list = Array.from({ length: 500 }, (_, i) => 'Name ' + i),
         one = A.rows(list.join('\n')),

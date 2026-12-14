@@ -151,6 +151,7 @@ function certData() {
         for (const e of o.items) {
             if (!['shape', 'qr', 'image', 'text'].includes(e.type)) bad();
             color(e.ink);
+            if (e.secondary !== undefined) color(e.secondary);
             if (e.accent !== undefined) color(e.accent);
             if (
                 e.fx !== undefined &&

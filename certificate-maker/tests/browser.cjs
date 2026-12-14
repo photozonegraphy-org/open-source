@@ -57,8 +57,8 @@ const { chromium } = require('playwright-core'),
             }
             const tmp = process.env.CERT_PROOFS;
             await ready();
-            assert.equal((await p.locator('.thumb svg').count()) <= 32, true);
-            await p.waitForFunction(() => document.querySelectorAll('.thumb svg').length === 32);
+            assert.equal((await p.locator('.thumb svg').count()) <= 8, true);
+            await p.waitForFunction(() => document.querySelectorAll('.thumb svg').length === 8);
             assert.equal(models.length, 0);
             await tool('Recipients');
             await p.fill(

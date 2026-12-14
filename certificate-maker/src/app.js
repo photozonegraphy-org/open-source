@@ -201,6 +201,7 @@
         editing = null;
         to.push(snapshot());
         doc = from.pop();
+        extras.clear();
         selected = -1;
         changed(true);
     }
@@ -460,6 +461,7 @@
     }
     function template(i, t, extra) {
         const design = D.make(i, t, undefined, undefined, extra);
+        extras.clear();
         edit(
             () => {
                 Object.assign(doc, design);
@@ -519,6 +521,60 @@
             key,
             refresh,
         );
+    }
+    function arrangement(e) {
+        const box = node('details');
+        box.append(node('summary', 'Position & repeat'));
+        let spacing = 5,
+            count = 3;
+        const pad = () => spacing / ratio();
+        const position = (x, y) =>
+            edit(
+                () => {
+                    e.x = x;
+                    e.y = y;
+                },
+                null,
+                true,
+            );
+        const grid = node('div', '', 'pinGrid');
+        for (let y = 0; y < 3; y++)
+            for (let x = 0; x < 3; x++) {
+                const axis = (a, size, length) =>
+                    a === 1 ? length / 2 : a === 0 ? size / 2 + pad() : length - size / 2 - pad();
+                const pin = btn(['↖', '↑', '↗', '←', '•', '→', '↙', '↓', '↘'][y * 3 + x], () =>
+                    position(axis(x, e.w, 1200), axis(y, e.h, H())),
+                );
+                pin.title = ['Top', 'Middle', 'Bottom'][y] + ' ' + ['left', 'center', 'right'][x];
+                grid.append(pin);
+            }
+        function repeat(axis) {
+            const limit = axis === 'x' ? 1200 : H(),
+                size = axis === 'x' ? e.w : e.h;
+            if (doc.items.length + count - 1 > 180 || count * size + 2 * pad() > limit)
+                throw Error('Reduce the count, margin or layer size.');
+            edit(
+                () => {
+                    for (let i = 0; i < count; i++) {
+                        const item = i ? { ...e } : e;
+                        item[axis] = pad() + size / 2 + (i * (limit - 2 * pad() - size)) / (count - 1);
+                        if (i) doc.items.push(item);
+                    }
+                },
+                null,
+                true,
+            );
+        }
+        box.append(
+            num('Edge margin (mm)', spacing, (v) => (spacing = v), 0, Math.min(doc.mw, doc.mh) / 3),
+            grid,
+            field('Total copies', count, (v) => (count = +v), { list: [2, 3, 4, 5, 6, 8, 10, 12, 16, 20] }),
+            pair(
+                btn('Row', () => repeat('x')),
+                btn('Column', () => repeat('y')),
+            ),
+        );
+        return box;
     }
     function properties() {
         right.replaceChildren();
@@ -690,6 +746,16 @@
             );
         if (!['qr', 'image'].includes(e.type))
             append(field('Color', e.ink, (v) => set('ink', v), { type: 'color' }));
+        if (D.ornaments.has(e.kind))
+            append(
+                field(
+                    'Secondary color',
+                    e.secondary || certArt(e.kind, 1, 1).find((p) => p[3])?.[3] || '#118b82',
+                    (v) => set('secondary', v),
+                    { type: 'color' },
+                ),
+                field('Single ink', !!e.mono, (v) => set('mono', v), { type: 'checkbox' }),
+            );
         if (e.kind === 'Frame') append(slider('Rule thickness', 'stroke', 0.5, 12));
         const mm = (label, key, min, max) =>
             num(label, e[key] * ratio(), (v) => set(key, v / ratio()), min, max);
@@ -708,6 +774,7 @@
         if (e.type !== 'qr')
             append(slider('Rotation (°)', 'angle', -180, 180), slider('Opacity (%)', 'opacity', 0, 100));
         append(
+            arrangement(e),
             line(btn('Duplicate', duplicate), btn('Remove', remove)),
             line(
                 btn('Lower', () => move(-1)),
@@ -732,48 +799,199 @@
         add(D.text(t, 600, H() / 2, 770, height, font, D.themes[doc.theme][2]));
         $('copy')?.select();
     }
+    const galleryState = {
+        Templates: { q: '', filter: 'All formats', page: 0 },
+        Elements: { q: '', filter: 'All collections', page: 0 },
+    };
+    const stars = new Set();
+    try {
+        for (const s of JSON.parse(localStorage.getItem('pz-cert-stars') || '[]')) stars.add(s);
+    } catch {}
+    function gallery(append) {
+        const isTemplate = tab === 'Templates',
+            state = galleryState[tab],
+            size = isTemplate ? 8 : 24,
+            group = isTemplate
+                ? ['All formats', 'Favorites', ...new Set(D.library.map((v) => v.size)), 'Originals']
+                : ['All collections', 'Favorites', 'Basics', ...D.sets];
+        const results = node('div', '', 'catalog ' + (isTemplate ? 'layouts' : 'objects')),
+            counter = node('span');
+        const prev = btn('‹', () => {
+                state.page--;
+                draw();
+            }),
+            next = btn('›', () => {
+                state.page++;
+                draw();
+            });
+        prev.setAttribute('aria-label', 'Previous results');
+        next.setAttribute('aria-label', 'Next results');
+        const reset = () => {
+            state.page = 0;
+            draw();
+        };
+        append(
+            field(
+                isTemplate ? 'Find a template' : 'Find an element',
+                state.q,
+                (v) => {
+                    state.q = v;
+                    reset();
+                },
+                { id: isTemplate ? 'templateFilter' : 'elementFilter' },
+            ),
+            choice(
+                isTemplate ? 'Format' : 'Collection',
+                state.filter,
+                (v) => {
+                    state.filter = v;
+                    reset();
+                },
+                group,
+                'collection',
+            ),
+            line(prev, counter, next),
+            results,
+        );
+        const entries = isTemplate ? D.layouts : D.elements;
+        function draw() {
+            const words = state.q.toLowerCase().trim().split(/\s+/);
+            const ids = [];
+            entries.forEach((entry, i) => {
+                const meta = isTemplate ? D.library[i - 32] : D.ornaments.get(entry);
+                const cat = isTemplate ? meta?.size || 'Originals' : meta?.k || 'Basics';
+                const key = (isTemplate ? 'T' : 'E') + i;
+                if (
+                    state.filter === 'Favorites'
+                        ? !stars.has(key)
+                        : state.filter !== group[0] && cat !== state.filter
+                )
+                    return;
+                let terms = isTemplate
+                    ? entry.join(' ') +
+                      ' ' +
+                      D.themes[entry[4]][0] +
+                      ' ' +
+                      (meta?.size || '') +
+                      ' ' +
+                      (meta ? (D.sizes[meta.size][0] > D.sizes[meta.size][1] ? 'landscape' : '') : '')
+                    : entry + (entry === 'Oval' ? ' circle round disc' : '');
+                if (words.every((w) => terms.toLowerCase().includes(w))) ids.push(i);
+            });
+            state.page = clamp(state.page, 0, Math.max(0, Math.ceil(ids.length / size) - 1));
+            prev.disabled = state.page === 0;
+            next.disabled = (state.page + 1) * size >= ids.length;
+            counter.textContent = ids.length
+                ? state.page * size +
+                  1 +
+                  '–' +
+                  Math.min((state.page + 1) * size, ids.length) +
+                  ' of ' +
+                  ids.length
+                : 'No matches';
+            results.replaceChildren();
+            for (const i of ids.slice(state.page * size, state.page * size + size)) {
+                const kind = entries[i],
+                    key = (isTemplate ? 'T' : 'E') + i,
+                    card = node('div', '', 'sample'),
+                    star = btn(
+                        stars.has(key) ? '★' : '☆',
+                        () => {
+                            if (stars.has(key)) stars.delete(key);
+                            else stars.add(key);
+                            try {
+                                localStorage.setItem('pz-cert-stars', JSON.stringify([...stars]));
+                            } catch {}
+                            draw();
+                        },
+                        'favorite',
+                    );
+                star.setAttribute('aria-label', 'Favorite ' + (isTemplate ? kind[0] : kind));
+                star.setAttribute('aria-pressed', stars.has(key));
+                if (isTemplate) {
+                    const b = btn(kind[0], () => template(i), 'thumb');
+                    b.setAttribute('aria-pressed', i === doc.index);
+                    const design = D.make(i);
+                    b.append(
+                        node(
+                            'small',
+                            D.library[i - 32]?.size ||
+                                Object.keys(D.sizes).find(
+                                    (k) => D.sizes[k][0] === design.mw && D.sizes[k][1] === design.mh,
+                                ) ||
+                                'A4 portrait',
+                        ),
+                    );
+                    card.append(b, star);
+                    if (!thumbs.has(i)) {
+                        if (thumbs.size >= 40) thumbs.delete(thumbs.keys().next().value);
+                        thumbs.set(
+                            i,
+                            R.build(
+                                { ...design, link: A.link },
+                                {
+                                    name: 'Alexandra Ellis',
+                                    course: 'For outstanding work in documentary photography',
+                                    date: '15 December 2026',
+                                    code: '1234567890',
+                                },
+                            ).then(R.svg),
+                        );
+                    }
+                    thumbs
+                        .get(i)
+                        .then((svg) => {
+                            if (b.isConnected) b.insertAdjacentHTML('afterbegin', svg);
+                        })
+                        .catch((e) => {
+                            thumbs.delete(i);
+                            fail(e);
+                        });
+                } else {
+                    const b = btn(kind, () => add(shapeFor(kind)), 'shape');
+                    b.insertAdjacentHTML(
+                        'afterbegin',
+                        '<svg viewBox="-55 -55 110 110">' +
+                            certArt(kind, 96, kind === 'Line' ? 5 : kind === 'Divider' ? 22 : 96)
+                                .map(
+                                    ([d, f, t, c]) =>
+                                        '<path d="' +
+                                        d +
+                                        '" fill="' +
+                                        (f ? c || 'currentColor' : 'none') +
+                                        '" stroke="' +
+                                        (f ? 'none' : c || 'currentColor') +
+                                        '" stroke-width="' +
+                                        (t || 1.2) +
+                                        '"/>',
+                                )
+                                .join('') +
+                            '</svg>',
+                    );
+                    card.append(b, star);
+                }
+                results.append(card);
+            }
+        }
+        draw();
+    }
+    function shapeFor(kind) {
+        return D.shape(
+            kind,
+            600,
+            H() / 2,
+            170,
+            kind === 'Line' ? 3 : kind === 'Divider' ? 18 : 170,
+            D.themes[doc.theme][3],
+            kind === 'Frame' ? { stroke: 2 } : {},
+        );
+    }
     function options() {
         for (const b of all('[data-tool]')) b.setAttribute('aria-pressed', b.dataset.tool === tab);
         left.replaceChildren(node('h2', tab));
         const append = (...v) => left.append(...v);
-        if (tab === 'Templates') {
-            append(
-                field(
-                    'Find a template',
-                    '',
-                    (v) =>
-                        all('.thumb').forEach(
-                            (b, i) =>
-                                (b.hidden = !D.layouts[i].join(' ').toLowerCase().includes(v.toLowerCase())),
-                        ),
-                    { id: 'templateFilter' },
-                ),
-                p('Choose a layout to replace the page. Your recipient list stays in place.'),
-            );
-            D.layouts.forEach(([label], i) => {
-                const b = btn(label, () => template(i), 'thumb');
-                b.setAttribute('aria-pressed', i === doc.index);
-                append(b);
-                if (!thumbs.has(i))
-                    thumbs.set(
-                        i,
-                        R.build(
-                            { ...D.make(i), link: A.link },
-                            {
-                                name: 'Alexandra Ellis',
-                                course: 'For outstanding work in documentary photography',
-                                date: '15 December 2026',
-                                code: '1234567890',
-                            },
-                        ).then(R.svg),
-                    );
-                thumbs
-                    .get(i)
-                    .then((svg) => {
-                        if (b.isConnected) b.insertAdjacentHTML('afterbegin', svg);
-                    })
-                    .catch(fail);
-            });
+        if (tab === 'Templates' || tab === 'Elements') {
+            gallery(append);
         } else if (tab === 'Page') {
             append(
                 choice(
@@ -843,56 +1061,6 @@
                         ),
                     ),
                 );
-        } else if (tab === 'Elements') {
-            const list = node('div', '', 'twins');
-            append(
-                field(
-                    'Find an element',
-                    '',
-                    (v) =>
-                        Array.from(list.children).forEach(
-                            (b) => (b.hidden = !b.textContent.toLowerCase().includes(v.toLowerCase())),
-                        ),
-                    { id: 'elementFilter' },
-                ),
-            );
-            append(p('Select a vector element to add it.'), list);
-            for (const kind of D.elements) {
-                const b = btn(
-                    kind,
-                    () =>
-                        add(
-                            D.shape(
-                                kind,
-                                600,
-                                H() / 2,
-                                170,
-                                kind === 'Line' ? 3 : kind === 'Divider' ? 18 : 150,
-                                D.themes[doc.theme][3],
-                                kind === 'Frame' ? { stroke: 2 } : {},
-                            ),
-                        ),
-                    'shape',
-                );
-                b.insertAdjacentHTML(
-                    'afterbegin',
-                    '<svg viewBox="-55 -55 110 110">' +
-                        certArt(kind, 96, kind === 'Line' ? 5 : kind === 'Divider' ? 22 : 96)
-                            .map(
-                                ([d, f, t]) =>
-                                    '<path d="' +
-                                    d +
-                                    '" fill="' +
-                                    (f ? 'currentColor' : 'none') +
-                                    '" stroke="currentColor" stroke-width="' +
-                                    (t || 1.2) +
-                                    '"/>',
-                            )
-                            .join('') +
-                        '</svg>',
-                );
-                list.append(b);
-            }
         } else if (tab === 'Uploads') {
             append(
                 btn('Upload image', () => $('upload').click(), 'main'),
@@ -1118,6 +1286,7 @@
         }
     }
     function eraseBriefs() {
+        if ($('quickCommand')) $('quickCommand').value = '';
         memory = { prompt: '', engine: 'mini', entries: [] };
         suggestions = [];
         try {
@@ -1157,19 +1326,462 @@
             if (tab === 'Assistant') options();
         }
     }, 30000);
+    const inks = {
+        red: '#da2936',
+        orange: '#ed7425',
+        yellow: '#ffcf34',
+        green: '#128455',
+        blue: '#235ccc',
+        navy: '#142744',
+        black: '#111111',
+        white: '#ffffff',
+        gold: '#bc9035',
+        silver: '#acb7c4',
+        teal: '#007e80',
+        purple: '#7737bc',
+        pink: '#e44f89',
+        gray: '#767b84',
+        grey: '#767b84',
+        violet: '#7138c4',
+        cyan: '#0eaecc',
+        burgundy: '#782641',
+        brown: '#855637',
+        coral: '#ef645a',
+    };
+    const names = [...D.elements].sort((a, b) => b.length - a.length);
+    const withoutQuotes = (t) => t.trim().replace(/^["“]|["”]$/g, '');
+    function commandStep(raw, work, state) {
+        const cmd = raw
+            .trim()
+            .replace(/^please\s+/i, '')
+            .replace(/[.!]$/, '');
+        const lower = cmd
+            .toLowerCase()
+            .replace(/["“][^"”]*["”]/g, ' ')
+            .replace(/conrer|cornor/g, 'corner')
+            .replace(/\b(?:upper|north)\b/g, 'top')
+            .replace(/\b(?:lower|south)\b/g, 'bottom')
+            .replaceAll('centre', 'center');
+        const has = (k) => (' ' + lower.replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + k + ' ');
+        const value = cmd.match(
+            /^(?:change|update|set|edit|replace|rename)\s+(?:the\s+)?(?:(?:current|recipient|student|recipient's)\s+)*(name|course|date|title|heading|text|issuer|organization|program|issue date|recipient)\s+(?:to\s+|with\s+|:\s*)?(.+)$/i,
+        );
+        const h = (1200 * work.mh) / work.mw,
+            layers = work.items,
+            person = work.rows[work.indexRow];
+        const target = () => {
+            const e = layers[state.i];
+            if (!e || e.locked) throw Error('Select one unlocked layer first.');
+            return e;
+        };
+        if (value && !/^(?:color|colour|font|size)\b/i.test(value[2])) {
+            const k = value[1].toLowerCase(),
+                v = withoutQuotes(value[2]);
+            if (!v || v.length > 500) throw Error('Use 1–500 characters.');
+            if (['name', 'recipient', 'course', 'date', 'issue date', 'program'].includes(k)) {
+                const key =
+                    k === 'recipient' ? 'name' : k === 'program' ? 'course' : k === 'issue date' ? 'date' : k;
+                person[key] = v;
+                return 'Updated ' + key + ' for recipient ' + (work.indexRow + 1);
+            }
+            const e =
+                k === 'text'
+                    ? target()
+                    : layers.find(
+                          (x) =>
+                              x.type === 'text' &&
+                              x.y / h > (['title', 'heading'].includes(k) ? 0.25 : 0.11) &&
+                              x.y / h < (['title', 'heading'].includes(k) ? 0.39 : 0.25) &&
+                              !x.txt.includes('{{'),
+                      );
+            if (!e || e.type !== 'text' || e.locked)
+                throw Error('Select that text layer and use “change text to …”.');
+            e.txt = v;
+            state.i = layers.indexOf(e);
+            return 'Updated ' + k;
+        }
+        const color = lower.match(/#[a-f0-9]{6}\b/)?.[0] || inks[Object.keys(inks).find(has)];
+        if ((has('background') || has('paper') || has('page color')) && color) {
+            work.paper = color;
+            return 'Changed paper color';
+        }
+        const axisX = has('left') ? 0 : has('right') ? 1 : has('center') || has('middle') ? 0.5 : null;
+        const axisY = has('top') ? 0 : has('bottom') ? 1 : has('center') || has('middle') ? 0.5 : null;
+        const insert = /^(?:add|insert|draw|put|place|create|make me)\b/i.test(lower);
+        let e;
+        if (insert) {
+            const text = cmd.match(/["“]([^"”]+)["”]/)?.[1];
+            if (text && (has('text') || has('heading') || has('title') || has('caption')))
+                e = D.text(text, 600, h / 2, 570, has('heading') ? 70 : 45, 'inter', D.themes[work.theme][2]);
+            else if (has('qr')) e = D.qr(600, h / 2, 145);
+            else {
+                const kind =
+                    has('round') || has('circle') || has('disc')
+                        ? 'Oval'
+                        : has('square') || has('box')
+                          ? 'Rectangle'
+                          : names.find((k) => has(k.toLowerCase()));
+                if (!kind) throw Error('Use an element name or choose Suggest element with AI.');
+                e = shapeFor(kind);
+                if (kind === 'Frame') {
+                    e.w = 1152;
+                    e.h = h - 48;
+                }
+                if (kind === 'Divider') {
+                    e.w = 380;
+                    e.h = 24;
+                }
+            }
+            layers.push(e);
+            state.i = layers.length - 1;
+        } else {
+            const key = ['name', 'date', 'course', 'code'].find(has);
+            if (key) {
+                state.i = layers.findIndex((o) => o.txt?.includes('{{' + key + '}}'));
+            } else if (!has('selected')) {
+                const kind = has('circle') || has('round') ? 'Oval' : names.find((k) => has(k.toLowerCase()));
+                if (kind || has('qr'))
+                    state.i = layers.findLastIndex((o) => (kind ? o.kind === kind : o.type === 'qr'));
+            }
+            e = target();
+            if (
+                /^(remove|delete)\s+(?:it|this|selected|the selected|selected layer|this layer|the selected layer)$/i.test(
+                    cmd,
+                )
+            ) {
+                layers.splice(state.i, 1);
+                state.i = -1;
+                return 'Removed layer';
+            }
+            if (/^duplicate\b/.test(lower)) {
+                e = { ...e, x: e.x + 20, y: e.y + 20 };
+                layers.push(e);
+                state.i = layers.length - 1;
+                return 'Duplicated layer';
+            }
+            if (/^(bring|send|move)\b/.test(lower) && (has('front') || has('back'))) {
+                layers.splice(state.i, 1);
+                if (has('front')) layers.push(e);
+                else layers.unshift(e);
+                state.i = layers.indexOf(e);
+                return 'Changed layer order';
+            }
+        }
+        let changed = insert;
+        const angle = lower.match(
+            /(?:rotate|turn|rotation)\s*(?:it |by |to |selected |layer )*(-?\d+(?:\.\d+)?)/,
+        );
+        if (angle) {
+            e.angle = Number(angle[1]) % 360;
+            changed = true;
+        }
+        const opacity = lower.match(/(?:opacity\s*(?:to |at )?(\d+)|(\d+)%?\s+opacity)/);
+        if (opacity) {
+            e.opacity = clamp(+(opacity[1] || opacity[2]), 0, 100);
+            changed = true;
+        }
+        if (color) {
+            e.ink = color;
+            changed = true;
+        }
+        const size = lower.match(/(\d+(?:\.\d+)?)\s*(mm|px|cm|inches)\b/);
+        if (size) {
+            const w =
+                (+size[1] * { mm: 1, cm: 10, inches: 25.4, px: work.mw / 1200 }[size[2]] * 1200) / work.mw;
+            if (w < 1 || w > 1200 || (w * e.h) / e.w > h) throw Error('Choose a width that fits the page.');
+            e.h *= w / e.w;
+            e.w = w;
+            changed = true;
+        } else if (['larger', 'bigger', 'smaller', 'small', 'large', 'tiny'].some(has)) {
+            const k = has('tiny')
+                ? 0.35
+                : has('small')
+                  ? 0.56
+                  : has('smaller')
+                    ? 0.8
+                    : has('large')
+                      ? 1.6
+                      : 1.25;
+            e.w *= k;
+            e.h *= k;
+            changed = true;
+        }
+        const fx = ['Shadow', 'Keyline', 'Outline', 'Extrude', 'Inline', 'Engraved', 'Echo'].find((x) =>
+            has(x.toLowerCase()),
+        );
+        if (fx && ['shape', 'text'].includes(e.type)) {
+            e.fx = has('remove') ? 'None' : fx;
+            changed = true;
+        }
+        if (has('font') && e.type === 'text') {
+            const font = fonts.find(([id, name]) => has(name.toLowerCase()) || has(id.replaceAll('-', ' ')));
+            if (!font) throw Error('Use a font name from the font menu.');
+            e.font = font[0];
+            changed = true;
+        }
+        if (axisX != null || axisY != null) {
+            const pos = (n, d, a) => d / 2 + 24 + (n - d - 48) * a;
+            if (insert || axisX != null) e.x = pos(1200, e.w, axisX ?? 0.5);
+            if (insert || axisY != null) e.y = pos(h, e.h, axisY ?? 0.5);
+            changed = true;
+        }
+        if (!changed) throw Error('Try “add a gold circle top right” or “change the name to Alymo Laiba”.');
+        return (insert ? 'Added ' : 'Updated ') + (e.kind || e.type);
+    }
+    function applyCommands(prompt) {
+        const work = snapshot(),
+            state = { i: selected },
+            parts = prompt.match(/(?:["“][^"”]*["”]|[^;"“\n])+/g) || [];
+        if (!parts.length || !prompt.trim() || prompt.length > 600) throw Error('Type a command first.');
+        if ((prompt.match(/["“”]/g) || []).length % 2) throw Error('Close the quotation marks.');
+        if (members().length > 1) throw Error('Deselect the group before editing with commands.');
+        const logs = [];
+        for (const part of parts) {
+            const pieces = part.split(
+                /\s+(?:and then|then|and)\s+(?=(?:add|insert|change|set|move|rotate|make|draw|place)\b)(?=(?:[^"“”]*["“”][^"“”]*["“”])*[^"“”]*$)/i,
+            );
+            for (const s of pieces) if (s.trim()) logs.push(commandStep(s, work, state));
+        }
+        if (!logs.length) throw Error('Enter a command.');
+        A.validate(work, fonts);
+        saveCommand(prompt);
+        edit(
+            () => {
+                doc = work;
+                selected = state.i;
+                extras.clear();
+            },
+            null,
+            true,
+        );
+        msg(logs.join(' · ') + '. Undo to revert.');
+    }
+    function saveCommand(prompt) {
+        memory.prompt = prompt;
+        const engine = memory.engine;
+        memory.entries = [
+            { prompt, engine, at: Date.now() },
+            ...memory.entries.filter((r) => r.prompt !== prompt || r.engine !== engine),
+        ];
+        saveBrief();
+    }
+    async function interpret(prompt) {
+        if (!prompt.trim()) throw Error('Describe an edit to suggest.');
+        saveCommand(prompt);
+        const actions = [
+            ['make the selected item larger bigger enlarge grow increase scale', 'Make it larger'],
+            ['reduce shrink decrease the size make it smaller', 'Make it smaller'],
+            ['place it in the middle center of the page', 'Move it to the center'],
+            ['fade reduce opacity translucent semi transparent', 'Set opacity to 50%'],
+            ['restore visibility solid fully opaque', 'Set opacity to 100%'],
+            ['another copy duplicate clone selected layer', 'Duplicate selected'],
+            ['send behind the other layers underneath', 'Send to back'],
+            ['bring above everything on top of layers', 'Bring to front'],
+            ['apply soft shadow behind letters and artwork', 'Apply shadow'],
+            ['outline border around the letters', 'Apply outline'],
+            ['engraved effect etched embossed', 'Apply engraved'],
+            ['insert scannable verification code', 'Add QR bottom right'],
+            ['add a gold award medal', 'Add gold seal bottom center'],
+            ['add round shape circle dot', 'Add circle'],
+            ['add a rectangular square box', 'Add square'],
+            ['add a horizontal separator dividing line', 'Add divider'],
+            ['insert graduation hat education school symbol', 'Add graduation cap'],
+            ['winner award prize contest cup', 'Add trophy'],
+            ['insert ornamental flower bloom', 'Add Blossom 13'],
+            ['minimal decorative line border frame', 'Add frame'],
+            ['position the selected item in a corner', 'Move it'],
+        ];
+        const words = prompt.toLowerCase().match(/[a-z]+|#[\da-f]{6}/g) || [];
+        const modifiers = words.filter((v) =>
+            ['left', 'right', 'top', 'bottom', 'center', 'upper', 'lower', 'middle'].includes(v),
+        );
+        const color = words.find((w) => Object.hasOwn(inks, w) || w.startsWith('#'));
+        if (color)
+            actions.push(
+                ['change selected item color tint paint', 'Make it ' + color],
+                ['change background color page paper', 'Set background to ' + color],
+            );
+        await task('Interpreting edit…', async (j) => {
+            const {
+                ranks: [order],
+            } = await run(j, certificateAssistant, {
+                root,
+                engine: memory.engine,
+                prompt,
+                groups: [actions.map((a) => a[0])],
+            });
+            if (j.cancelled) return;
+            const out = $('artSuggestions');
+            out.replaceChildren(title('Review suggested edits'));
+            for (const i of order) {
+                let edit = actions[i][1];
+                if (edit === 'Move it' && !modifiers.length) continue;
+                if (edit.startsWith('Add ') || edit === 'Move it') {
+                    if (modifiers.length)
+                        edit = edit.replace(/ bottom (right|center)/, '') + ' ' + modifiers.join(' ');
+                    if (color) edit = edit.replace('gold ', '') + ' ' + color;
+                }
+                out.append(btn(edit, () => applyCommands(edit)));
+                if (out.children.length === 4) break;
+            }
+            out.scrollIntoView({ block: 'nearest' });
+        });
+    }
+    function recommend(prompt) {
+        if (!prompt.trim()) throw Error('Describe the symbol you need.');
+        saveCommand(prompt);
+        task('Matching artwork…', async (j) => {
+            const descriptions = [
+                'rectangle square box',
+                'oval round circle',
+                'line underline',
+                'diamond jewel',
+                'triangle',
+                'hexagon',
+                'star winner',
+                'rosette flower',
+                'seal award',
+                'laurel wreath champion',
+                'branch nature',
+                'sunburst light',
+                'ribbon prize',
+                'banner',
+                'shield security protection',
+                'book reading education',
+                'crown royal king',
+                'camera photography',
+                'aperture lens',
+                'corner decoration',
+                'flourish ornament',
+                'divider horizontal',
+                'cross first aid',
+                'wave sea',
+                'orbit science planet',
+                'frame border',
+            ];
+            const {
+                ranks: [ids],
+            } = await run(j, certificateAssistant, {
+                root,
+                engine: memory.engine,
+                prompt,
+                groups: [D.elements.slice(0, 64).map((k, i) => descriptions[i] || k)],
+            });
+            if (j.cancelled) return;
+            const out = $('artSuggestions');
+            out.replaceChildren(
+                title('Choose a match'),
+                ...ids
+                    .slice(0, 4)
+                    .map((i) =>
+                        btn(D.elements[i], () =>
+                            applyCommands(
+                                'add ' +
+                                    D.elements[i] +
+                                    ' ' +
+                                    (
+                                        prompt
+                                            .toLowerCase()
+                                            .match(
+                                                /\b(top|bottom|left|right|center|middle|upper|lower)\b/g,
+                                            ) || []
+                                    ).join(' '),
+                            ),
+                        ),
+                    ),
+            );
+        });
+    }
+    const sparkle =
+        '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 2Q10 12 1 13Q10 14 10 23Q11 14 20 13Q11 12 10 2M19 0Q19 5 14 6Q19 7 19 12Q20 7 24 6Q20 5 19 0"/></svg>';
+    function glow(b) {
+        b.classList.add('spark');
+        b.insertAdjacentHTML('afterbegin', sparkle);
+        return b;
+    }
+    const quick = node('div', '', 'commandBar');
+    const quickInput = node('input');
+    quickInput.id = 'quickCommand';
+    quickInput.placeholder = 'Add a gold circle at the top right…';
+    quickInput.maxLength = 600;
+    quickInput.setAttribute('aria-label', 'Edit by command');
+    const launch = glow(
+        btn('Assistant', () => {
+            if (quickInput.value) {
+                memory.prompt = quickInput.value;
+                saveBrief();
+            }
+            open('Assistant');
+            $('brief').focus();
+        }),
+    );
+    const apply = btn('Apply', () => {
+        applyCommands(quickInput.value);
+        quickInput.value = '';
+    });
+    quick.append(launch, quickInput, apply);
+    $('viewport').before(quick);
+    quickInput.onkeydown = (e) => {
+        if (e.key === 'Enter' && !e.isComposing) apply.click();
+    };
+    quickInput.oninput = () => {
+        memory.prompt = quickInput.value;
+        saveBrief();
+        if ($('brief')) $('brief').value = quickInput.value;
+    };
+    ui.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            quickInput.focus();
+            quickInput.select();
+        }
+    });
+    const rail = $('rail');
+    rail.prepend(rail.querySelector('[data-tool=Assistant]'));
+    $('download').before($('keep'));
+    $('project').before($('clear'));
+    $('undo').before($('project'));
     function assistantPanel(append) {
         append(
             field(
-                'Describe the certificate',
+                'Command or design brief',
                 memory.prompt,
                 (v) => {
                     memory.prompt = v;
+                    quickInput.value = '';
                     saveBrief();
                 },
                 { area: true, maxLength: 600, id: 'brief' },
             ),
+            btn('Apply edits', () => applyCommands(memory.prompt), 'main'),
+            p('Edit the current page instantly. Separate commands with a semicolon.'),
+            choice(
+                'Try a command',
+                '',
+                (v) => {
+                    if (v) {
+                        memory.prompt = v;
+                        $('brief').value = v;
+                        saveBrief();
+                    }
+                },
+                [
+                    ['', 'Choose an example…'],
+                    'Add a round shape in the top right corner',
+                    'Change the name to Alymo Laiba',
+                    'Add a gold star bottom left',
+                    'Add text "With distinction" top center',
+                    'Add QR bottom right',
+                    'Set background to #eef4ff',
+                    'Rotate it 15 degrees',
+                    'Make it larger',
+                    'Set opacity to 60%',
+                    'Bring to front',
+                ],
+            ),
+            title('Model assistance'),
             p(
-                'Example: A portrait diploma, navy and gold, titled "Honors in Music", issued by "North School", with QR.',
+                'Choose a model for icon suggestions or a new editable design. Creating a design replaces this page.',
             ),
             choice(
                 'Design model',
@@ -1186,9 +1798,26 @@
                 (memory.engine === 'mini'
                     ? 'MiniLM loads from PhotoZone.'
                     : 'BGE downloads from Hugging Face. Use a desktop for Large.') +
-                    ' Runs on this device with an additional 12 MB runtime. Downloads start when you create a design.',
+                    ' Runs on this device with an additional 12 MB runtime. Downloads start on the first model request.',
             ),
-            btn('Create with AI', () => assist(memory.prompt), 'main'),
+            glow(btn('Interpret edit with AI', () => interpret(memory.prompt))),
+            glow(btn('Suggest element with AI', () => recommend(memory.prompt))),
+            Object.assign(node('div'), { id: 'artSuggestions' }),
+            p(
+                'Try “Letter portrait, navy and gold, titled "Honors in Music", issued by "North School", with QR”.',
+            ),
+            glow(
+                btn(
+                    'Create with AI',
+                    () =>
+                        /^(?:please )?(add|place|put|draw|insert|change|set|edit|rotate|move|rename|update|duplicate|delete|remove)\b/i.test(
+                            memory.prompt.trim(),
+                        )
+                            ? applyCommands(memory.prompt)
+                            : assist(memory.prompt),
+                    'main',
+                ),
+            ),
         );
         if (suggestions.length) {
             append(title('Alternate designs'));
@@ -1228,6 +1857,7 @@
             ),
             btn('Clear commands', () => {
                 eraseBriefs();
+                quickInput.value = '';
                 options();
             }),
             btn('Remove cached AI weights', async () => {
@@ -1237,13 +1867,14 @@
         );
     }
     function useDesign(spec) {
-        const { index, theme, portrait, title, org, qr } = spec;
-        const design = D.make(index, theme, undefined, portrait, { title, org });
+        extras.clear();
+        const { index, theme, portrait, title, org, qr, size } = spec;
+        const design = D.make(index, theme, size, portrait, { title, org, qr });
         if (qr === false) design.items = design.items.filter((e) => e.type !== 'qr');
         if (qr && !design.items.some((e) => e.type === 'qr')) {
             const h = (1200 * design.mh) / design.mw;
             const size = Math.min(1200, h) * 0.105;
-            const badge = index === 15 || index >= 30;
+            const badge = [15, 30, 31].includes(index);
             if (badge || index === 26) {
                 const y = badge ? 0.742 : 0.815;
                 design.items = design.items.filter(
@@ -1309,18 +1940,23 @@
                 [...prompt.matchAll(/["“]([^"”]{1,110})["”]/g)].map((m) => m[1]).find((x) => x !== org);
             const body = prompt.replace(/["“][^"”]+["”]/g, ' ').trim() || prompt;
             const {
-                ranks: [layouts, palettes, awards],
+                ranks: [layouts, palettes, awards, topics],
             } = await run(j, certificateAssistant, {
                 root,
                 engine,
                 prompt: body,
-                groups: [D.layouts.map((x) => x[5]), D.themes.map((x) => x[4]), titles],
+                groups: [
+                    D.layouts.slice(0, 32).map((x) => x[5]),
+                    D.themes.map((x) => x[4]),
+                    titles,
+                    D.occasions.map((r) => r.join(' ')),
+                ],
             });
             if (j.cancelled) return;
             const lower = body.toLowerCase(),
                 words = lower.match(/[a-z]+/g) || [],
                 has = (v) => words.includes(v);
-            const exact = D.layouts.findIndex((t) => lower.includes(t[0].toLowerCase() + ' template'));
+            let exact = D.layouts.findIndex((t) => lower.includes(t[0].toLowerCase() + ' template'));
             const theme = D.themes.findIndex((x) => has(x[0].toLowerCase()));
             const colors = [
                 [0, 'navy'],
@@ -1350,11 +1986,44 @@
                     : has('qr')
                       ? true
                       : undefined;
+            const family = D.families.findIndex((k) => lower.includes(k.toLowerCase() + ' template'));
+            const format =
+                [
+                    'Instagram square',
+                    'Instagram portrait',
+                    'Letter portrait',
+                    'A4 portrait',
+                    'Letter',
+                    'A5',
+                    'Tabloid',
+                    'Wide',
+                    'A3',
+                    'A4',
+                ].find((k) => lower.includes(k.toLowerCase())) || (has('square') ? 'Instagram square' : '');
+            const picks = topics.flatMap((b) =>
+                D.library
+                    .map((r, i) =>
+                        r.b === b && (family < 0 || family === r.a) && (!format || r.size === format)
+                            ? i + 32
+                            : -1,
+                    )
+                    .filter((i) => i >= 0),
+            );
+            if (exact < 0 && (format || family >= 0) && picks.length) exact = picks[0];
             const order = has('badge')
-                ? [...new Set([exact, ...layouts, 15, 30, 31].filter((i) => i === 15 || i >= 30))]
-                : [...new Set([...(exact >= 0 ? [exact] : []), ...layouts.filter((i) => i !== 15)])];
+                ? [...new Set([exact, ...layouts, 15, 30, 31].filter((i) => [15, 30, 31].includes(i)))]
+                : [
+                      ...new Set([
+                          ...(exact >= 0 ? [exact] : []),
+                          ...(format || family >= 0
+                              ? picks
+                              : [layouts.find((i) => i !== 15 && i < 30), ...picks.slice(0, 2)]),
+                          ...layouts.filter((i) => i !== 15 && i < 30),
+                      ]),
+                  ];
             const variants = Array.from({ length: 3 }, (_, i) => ({
                 index: order[i % order.length],
+                size: !has('badge') && format ? format : undefined,
                 theme:
                     color != null && order.length > 1
                         ? color
@@ -1499,11 +2168,23 @@
             choice(
                 'Raster resolution',
                 formats.dpi,
-                (v) => (formats.dpi = +v),
+                (v) => {
+                    formats.dpi = +v;
+                    options();
+                },
                 [150, 300, 450, 600].map((v) => [v, v + ' dpi']),
                 'dpi',
             ),
         );
+        if (['PNG', 'JPEG'].includes(formats.format))
+            left.append(
+                p(
+                    Math.round((doc.mw * formats.dpi) / 25.4) +
+                        ' × ' +
+                        Math.round((doc.mh * formats.dpi) / 25.4) +
+                        ' pixels',
+                ),
+            );
         if (formats.format === 'JPEG')
             left.append(range('JPEG quality', formats.quality, (v) => (formats.quality = v), 60, 100));
         left.append(

@@ -21,6 +21,279 @@ function certArt(kind, w, h) {
             [-0.5, 0.5],
         ],
         loop = (r, t = 1.6) => stroke(ring(r, 96).concat([[0, -r]]), t);
+    const spec = CertDesign.ornaments.get(kind);
+    if (spec) {
+        const { family: f, v } = spec,
+            m = v % 5,
+            k = Math.floor(v / 5),
+            count = 3 + m,
+            spikes = 5 + v;
+        const accent = ['#c77b25', '#118b82', '#bb4774', '#5378ce', '#7751b9'][m],
+            light = ['#f7c958', '#76d4bf', '#f7adc1', '#8cd2ff', '#c9abff'][m];
+        const sample = (n, fn) => Array.from({ length: n }, (_, i) => fn(i / n, i));
+        const polar = (r, a) => [r * Math.cos(a), r * Math.sin(a)];
+        const rot = (ps, a) =>
+            ps.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+        const fill = (ps, c) => paths.push([line(ps) + 'Z', true, 0, c]);
+        const dot = (x, y, r, c) => fill(ring(r, 24, r, 0, x, y), c);
+        const wheel = (n, fn) => {
+            for (let i = 0; i < n; i++) fn((i * T) / n - pi / 2, i);
+        };
+        const draw = (ps, c, t) => paths.push([line(ps), false, t, c]);
+        const d = 0.06 + 0.021 * k;
+        switch (f) {
+            case 0:
+                wheel(count, (a, i) =>
+                    fill(
+                        rot(
+                            sample(32, (t) => [
+                                0.263 + 0.225 * Math.cos(T * t),
+                                d * Math.sin(T * t) * (1 + 0.35 * Math.cos(T * t)),
+                            ]),
+                            a,
+                        ),
+                        i % 2 ? accent : null,
+                    ),
+                );
+                dot(0, 0, 0.095, light);
+                break;
+            case 1:
+                wheel(spikes, (a, i) =>
+                    fill(
+                        [polar(0.21, a), polar(0.49, a + 0.9 / spikes), polar(0.21, a + 4 / spikes)],
+                        i % 2 ? accent : null,
+                    ),
+                );
+                dot(0, 0, 0.19, light);
+                break;
+            case 2:
+                wheel(count, (a, i) => {
+                    fill(
+                        rot(
+                            [
+                                [0, 0],
+                                [0.49, 0],
+                                [0.13, d],
+                            ],
+                            a,
+                        ),
+                    );
+                    fill(
+                        rot(
+                            [
+                                [0, 0],
+                                [0.49, 0],
+                                [0.13, -d],
+                            ],
+                            a,
+                        ),
+                        accent,
+                    );
+                });
+                dot(0, 0, 0.04, light);
+                break;
+            case 3:
+                poly(ring(0.5, spikes * 2, 0.412));
+                fill(ring(0.36), accent);
+                fill(ring(0.27, 2 * count, 0.119), light);
+                break;
+            case 4:
+                wheel(count + 2, (a, i) =>
+                    fill(
+                        rot(
+                            [
+                                [0, 0],
+                                [0.41, -d],
+                                [0.47, 0.032],
+                                [0.28, d],
+                            ],
+                            a,
+                        ),
+                        [null, accent, light][i % 3],
+                    ),
+                );
+                break;
+            case 5:
+                wheel(count, (a, i) =>
+                    draw(
+                        rot(
+                            sample(65, (t) => [0.482 * Math.cos(T * t), d * Math.sin(T * t)]),
+                            a / 2,
+                        ),
+                        i % 2 ? accent : null,
+                        1.6,
+                    ),
+                );
+                dot(0, 0, 0.067, light);
+                break;
+            case 6:
+                for (let j = 0; j < 3; j++)
+                    draw(
+                        sample(145, (t) =>
+                            polar(0.285 + 0.047 * j + d * 0.73 * Math.sin(T * t * (count + 3) + j), T * t),
+                        ),
+                        [null, accent, light][j],
+                        1.7,
+                    );
+                dot(0, 0, d);
+                break;
+            case 7:
+                wheel(count, (a, i) => {
+                    fill(
+                        [polar(0.49, a), polar(0.49, a + T / count), polar(0.13 + k * 0.035, a + 0.3)],
+                        i % 2 ? accent : null,
+                    );
+                    fill([[0, 0], polar(0.49, a), polar(0.13 + k * 0.035, a + 0.3)], light);
+                });
+                break;
+            case 8:
+                wheel(spikes, (a, i) =>
+                    fill(
+                        rot(
+                            [
+                                [0.01, 0],
+                                [0.323, -0.043],
+                                [0.493, 0],
+                                [0.288, 0.04],
+                            ],
+                            a,
+                        ),
+                        i % 3 ? null : accent,
+                    ),
+                );
+                dot(0, 0, 0.102, light);
+                break;
+            case 9:
+                wheel(count, (a, i) => {
+                    draw([[0, 0], polar(0.49, a)], null, 2);
+                    for (let j = 0; j <= k; j++) {
+                        const x = 0.39 - j * 0.066;
+                        draw(
+                            rot(
+                                [
+                                    [x + 0.056, -0.055],
+                                    [x, 0],
+                                    [x + 0.056, 0.055],
+                                ],
+                                a,
+                            ),
+                            accent,
+                            1.6,
+                        );
+                    }
+                });
+                break;
+            case 10:
+                fill(sample(240, (t) => polar(0.454 + 0.039 * Math.cos(spikes * T * t), T * t)));
+                fill(ring(0.374), light);
+                fill(ring(0.31, count + 2), accent);
+                break;
+            case 11:
+                for (let i = 0; i < count; i++) {
+                    const y = (i + 0.5) / count - 0.5,
+                        u = 0.48 - k * 0.014 * i;
+                    fill(
+                        [
+                            [-u, y - 0.37 / count],
+                            [u, y - 0.37 / count],
+                            [u, y + 0.37 / count],
+                            [-u, y + 0.37 / count],
+                        ],
+                        i % 2 ? accent : null,
+                    );
+                }
+                break;
+            case 12:
+                for (let i = 0; i < count; i++) {
+                    const x = (i + 0.5) / count - 0.5;
+                    fill(
+                        [
+                            [x - 0.5 / count, 0.35],
+                            [x, -0.42 + 0.12 * ((i + k) % 5)],
+                            [x + 0.5 / count, 0.35],
+                        ],
+                        [null, accent, light][i % 3],
+                    );
+                }
+                break;
+            case 13:
+                for (let i = 0; i < count; i++)
+                    draw(
+                        sample(81, (t) => [
+                            t - 0.5,
+                            (i + 0.5) / count - 0.5 + 0.042 * Math.sin(T * (k + 1) * t + i * pi),
+                        ]),
+                        i % 2 ? accent : null,
+                        3,
+                    );
+                break;
+            case 14:
+                for (let i = 1; i <= v + 5; i++)
+                    dot(
+                        0.405 * Math.sin(i * 31),
+                        0.42 * Math.cos(i * 11),
+                        0.024 + 0.012 * (i % 4),
+                        [null, accent, light][i % 3],
+                    );
+                break;
+            case 15:
+                wheel(spikes, (a, i) => {
+                    draw([polar(0.15, a), polar(0.414, a)], null, 1.6);
+                    dot(...polar(0.45, a), 0.031, i % 2 ? accent : light);
+                });
+                break;
+            case 16:
+                for (let i = 0; i < count; i++)
+                    for (let j = 0; j < count; j++) {
+                        let u = (i + 0.5) / count - 0.5,
+                            z = (j + 0.5) / count - 0.5;
+                        fill(
+                            ring(0.45 / count, 4, 0.45 / count, (k * pi) / 16, u, z),
+                            [null, accent, light][(i + j + k) % 3],
+                        );
+                    }
+                break;
+            case 17:
+                for (let i = 0; i < count; i++)
+                    draw(
+                        sample(41, (t) => polar(0.46 - (i * 0.39) / count, pi + pi * t)).map(([x, y]) => [
+                            x,
+                            y * (0.6 + k * 0.18) + 0.22,
+                        ]),
+                        i % 2 ? accent : null,
+                        1.5 + k * 0.65,
+                    );
+                break;
+            case 18:
+                wheel(spikes, (a, i) =>
+                    fill(
+                        rot(
+                            [
+                                [0.265, 0],
+                                [0.451, -0.043],
+                                [0.471, 0.067],
+                                [0.4, 0.137],
+                            ],
+                            a,
+                        ),
+                        i % 2 ? accent : null,
+                    ),
+                );
+                break;
+            case 19:
+                for (let i = 0; i < count; i++)
+                    draw(
+                        sample(81, (t) => [
+                            t - 0.5,
+                            (i + 0.5) / count - 0.5 + 0.052 * Math.sin(T * (k + 1) * t),
+                        ]),
+                        [null, accent, light][i % 3],
+                        2.8,
+                    );
+                break;
+        }
+        return paths;
+    }
     switch (kind) {
         case 'Compass':
             loop(0.43, 1);

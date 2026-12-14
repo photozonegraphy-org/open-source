@@ -629,3 +629,182 @@ body:has(.pzcert) {
 .pzcert .fx label {
     padding-bottom: 7px;
 }
+
+.pzcert .commandBar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    padding: 7px 10px;
+    border-block: 1px solid var(--line);
+}
+.pzcert .commandBar input {
+    min-width: 0;
+    flex: 1;
+    border: 0;
+    background: #f0f4fa;
+    padding: 8px;
+    font-size: 13px;
+    height: 36px;
+}
+.pzcert .commandBar button {
+    padding: 6px 11px;
+    min-height: 36px;
+    font-size: 12px;
+}
+.pzcert .studio button.spark,
+.pzcert #rail [data-tool='Assistant'] {
+    background: #11253b;
+    color: #efffff;
+    border: 1px solid #348f94;
+    gap: 6px;
+    box-shadow: inset 0 0 12px #24dfdb21;
+    transition: box-shadow 0.2s;
+}
+.pzcert .studio button.spark:hover,
+.pzcert #rail [data-tool='Assistant'][aria-pressed='true'] {
+    box-shadow:
+        0 0 9px #1ad7ca88,
+        inset 0 0 18px #20dfcb42;
+    background: #12364b;
+}
+.pzcert .spark svg,
+.pzcert #rail [data-tool='Assistant'] svg {
+    color: #78fff2;
+    filter: drop-shadow(0 0 4px #00e9d2);
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pzcert .spark svg,
+    .pzcert #rail [data-tool='Assistant'] svg {
+        animation: certLight 3.8s ease-in-out infinite;
+    }
+}
+@keyframes certLight {
+    50% {
+        transform: rotate(12deg) scale(1.12);
+        color: #c7bcff;
+        filter: drop-shadow(0 0 5px #8e8aff);
+    }
+}
+.pzcert #options .catalog {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(94px, 100%), 1fr));
+}
+.pzcert #options .sample {
+    position: relative;
+    min-width: 0;
+}
+.pzcert #options .sample :is(.thumb, .shape) {
+    height: 100%;
+    width: 100%;
+    font-size: 12px;
+    line-height: 1.35;
+    padding: 6px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: border-color 0.15s;
+}
+.pzcert #options .sample .shape {
+    padding-top: 21px;
+}
+.pzcert #options .sample .thumb svg {
+    box-shadow: none;
+    height: 88px;
+    margin: 0 auto 8px;
+}
+.pzcert #options .sample small {
+    display: block;
+    color: #51647a;
+    font-weight: 500;
+    margin-top: 3px;
+}
+.pzcert #options .sample .favorite {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: #345371;
+    background: #fff;
+    border: 1px solid #d9e3ea;
+    min-height: 24px;
+    width: 24px;
+    padding: 0;
+    font-size: 16px;
+}
+.pzcert #options .favorite[aria-pressed='true'] {
+    color: #855509;
+    background: #fff3ae;
+}
+.pzcert .catalog + * {
+    margin-top: 8px;
+}
+.pzcert #artSuggestions button {
+    margin-block: 2px;
+}
+.pzcert #viewport {
+    background-color: #e7ecf2;
+    background-image: radial-gradient(#bac5d1 0.65px, transparent 0.85px);
+    background-size: 16px 16px;
+}
+.pzcert #rail button {
+    min-height: 55px;
+    padding: 6px 0;
+}
+.pzcert .top #clear {
+    background: transparent;
+    border-color: transparent;
+    color: #8e3941;
+}
+.pzcert .top #keep {
+    border-color: #7896af;
+}
+.pzcert #options .row:has([aria-label='Next results']) {
+    display: grid;
+    grid-template-columns: 32px 1fr 32px;
+    text-align: center;
+    font-size: 12px;
+    gap: 4px;
+}
+.pzcert #options .row:has([aria-label='Next results']) button {
+    padding: 0;
+    min-height: 30px;
+    font-size: 19px;
+}
+@media (min-width: 1251px) {
+    .pzcert .work {
+        grid-template-columns: 78px 266px minmax(0, 1fr) 258px;
+    }
+}
+@media (max-width: 850px) {
+    .pzcert .middle {
+        height: clamp(430px, 59vh, 630px);
+    }
+    .pzcert .commandBar {
+        padding: 6px;
+    }
+    .pzcert .commandBar button {
+        padding: 4px 6px;
+    }
+}
+@media (max-width: 520px) {
+    .pzcert .top #clear {
+        font-size: 10px;
+    }
+    .pzcert .commandBar .spark {
+        font-size: 0;
+        gap: 0;
+    }
+    .pzcert .commandBar input {
+        font-size: 12px;
+    }
+}
+
+.pzcert .pinGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin: 10px 0;
+}
+.pzcert .pinGrid button {
+    font-size: 18px;
+}

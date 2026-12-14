@@ -2,7 +2,11 @@
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
 
-Create certificates, awards and circular badges in the browser. Start with 32 editable layouts, 14 color themes, 64 vector elements and 470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+Create certificates, awards and circular badges in the browser. Start with 532 editable layouts, 14 color themes, 564 vector elements and 470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+
+The 500 additional templates combine 25 layout families with 20 occasions across print and social formats. The 500 new vector designs use 20 procedural families with 25 geometries each. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
+
+Use Ctrl/Cmd+K inside the editor for commands. Try “Add a round shape in the top right corner” or “Change the name to Alymo Laiba”. Separate edits with semicolons for a single undo step. Direct commands use English patterns. The optional embedding models rank candidate edits and symbols for review. They do not execute generated code.
 
 ## Design
 
