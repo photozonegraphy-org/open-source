@@ -54,6 +54,7 @@ const server = http.createServer(async (req, res) => {
         }
         const entry = pathname.endsWith('/') ? pathname.slice(1) + 'index.html' : pathname.slice(1);
         if (
+            !/^content-aware-fill\/photography-by-istiak(?:-removed)?\.png$/.test(entry) &&
             !/^(content-aware-fill|bg-remover)\/(index\.html|llms\.txt|README\.md|LICENSE|THIRD_PARTY_NOTICES\.md|(?:assets|fonts|src|vendor)\/.+)$/.test(
                 entry,
             )

@@ -34,6 +34,9 @@ const { chromium } = require('playwright-core'),
                 const d = await pending;
                 return fs.readFileSync(await d.path());
             };
+            assert.equal(await p.inputValue('#wipe'), '50');
+            assert(await p.isVisible('#wipeBox'));
+            assert.equal(await p.locator('#stage').evaluate(el => getComputedStyle(el).overflow), 'clip');
             const mask = await save('maskSave');
             const t = Date.now();
             await p.click('#generate');
@@ -42,27 +45,27 @@ const { chromium } = require('playwright-core'),
             console.log('AI elapsed seconds', (Date.now() - t) / 1000);
             const exact = await p.evaluate(
                 async ([data, selection]) => {
-                    const orig = await createImageBitmap(await (await fetch('./assets/coffee.png')).blob());
+                    const orig = await createImageBitmap(await (await fetch('./photography-by-istiak.png')).blob());
                     const decode = (b) =>
                         createImageBitmap(new Blob([Uint8Array.from(atob(b), (v) => v.charCodeAt(0))]));
                     const repair = await decode(data),
                         m = await decode(selection);
                     const c = document.createElement('canvas');
-                    c.width = 600;
-                    c.height = 400;
+                    c.width = 2048;
+                    c.height = 1366;
                     const p = c.getContext('2d', { willReadFrequently: true });
                     const read = (im) => {
                         p.drawImage(im, 0, 0);
-                        return p.getImageData(0, 0, 600, 400).data;
+                        return p.getImageData(0, 0, 2048, 1366).data;
                     };
                     const a = read(orig),
                         b = read(repair),
                         d = read(m),
-                        size = 600 * 400;
+                        size = 2048 * 1366;
                     const inside = fillEngine().expand(
                         Uint8Array.from({ length: size }, (_, i) => (d[i * 4] === 255 ? 1 : 0)),
-                        600,
-                        400,
+                        2048,
+                        1366,
                         Number(document.getElementById('expand').value),
                     );
                     let changed = 0,

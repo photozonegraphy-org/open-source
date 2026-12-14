@@ -6,7 +6,7 @@ Remove a distraction, repair a gap or sample an intact section of a photo. The s
 
 ## Try a repair
 
-1. Run the spoon example or open a photo. Paint over the object and its shadow. Use the lasso, rectangle, ellipse or color wand for larger regions. Optional subject detection uses the sibling [Background Remover](../bg-remover/) project. Inspect and correct its selection before filling.
+1. Drag the divider in Istiak’s dog example or open a photo. Paint over the object and its shadow. Use the lasso, rectangle, ellipse or color wand for larger regions. Optional subject detection uses the sibling [Background Remover](../bg-remover/) project. Inspect and correct its selection before filling.
 2. Paint green to protect details such as a nearby face or a thin railing. Adjust expansion to cover color fringes. Feathering blends **inside** the expanded selection. Mask PNGs use white for removal, green for protection and black for untouched areas.
 3. Pick a method and generate a preview. Use Split and Original at high zoom to inspect the join. Fine-tune edge color, opacity, warmth, exposure, contrast, saturation and grain. Apply a repair before working on a second area. Undo history is memory-limited to roughly 96 MB and up to 24 steps.
 4. Download PNG for lossless output. JPEG and WebP compression can change pixels across the image. Exports are canvas renders, so original metadata and hidden RGB under transparency may be lost.
@@ -32,4 +32,4 @@ The editor accepts browser-decodable PNG, JPEG, WebP, BMP, GIF and AVIF still fr
 
 Run `node --test content-aware-fill/tests/engine.cjs`. For the integration test, keep the local server running at its default port, make playwright-core available to Node and install Chrome. Run `node content-aware-fill/tests/browser.cjs` to check the real example inference, exported PNG pixels outside the effective mask, undo, redo and narrow layout.
 
-Original editor code is MIT licensed. See [third-party notices](THIRD_PARTY_NOTICES.md) for model, runtime, font and example terms.
+Original editor code is MIT licensed. The demo photos are credited to Istiak and excluded from the code license. See [third-party notices](THIRD_PARTY_NOTICES.md) for model, runtime, font and example terms.

@@ -253,6 +253,9 @@ body {
         background-image: conic-gradient(#dbe1e8 25%, transparent 0 50%, #dbe1e8 0 75%, transparent 0);
         background-size: 20px 20px;
     }
+    & #stage.fit-photo {
+        overflow: clip;
+    }
     & #stage > * {
         margin: auto;
         flex: none;

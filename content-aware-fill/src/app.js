@@ -148,6 +148,7 @@
     }
     function fit() {
         if (!src) return;
+        stage.classList.toggle("fit-photo", v("zoom") === "Fit");
         const z =
             v('zoom') === 'Fit'
                 ? Math.min((stage.clientWidth - 34) / w, (stage.clientHeight - 34) / h)
@@ -745,33 +746,28 @@
             w = img.width;
             h = img.height;
             original = next;
-            $('fileName').textContent = example ? 'Coffee · example' : file.name;
-            $('filename').value = (example ? 'coffee' : file.name.replace(/\.[^.]+$/, '')) + '-repaired';
+            $('fileName').textContent = example ? 'Photography by Istiak · example' : file.name;
+            $('filename').value = (example ? 'photography-by-istiak' : file.name.replace(/\.[^.]+$/, '')) + '-repaired';
             $('dimensions').textContent = w + ' × ' + h + ' px · ' + (file.size / 1e6).toFixed(2) + ' MB';
             $('exportInfo').textContent = w + ' × ' + h + ' pixels. Repair previews are included.';
             resetPhoto();
             if (example) {
-                const c = canvas(w, h),
-                    p = ctx(c);
-                p.beginPath();
-                p.ellipse(364, 282, 50, 58, 0.28, 0, 2 * Math.PI);
-                p.fill();
-                p.beginPath();
-                p.moveTo(385, 253);
-                p.lineTo(410, 156);
-                p.lineTo(425, 112);
-                p.lineTo(432, 64);
-                p.lineTo(404, 57);
-                p.lineTo(390, 66);
-                p.lineTo(402, 128);
-                p.lineTo(359, 236);
-                p.lineTo(315, 237);
-                p.lineTo(310, 269);
-                p.fill();
-                const rgba = p.getImageData(0, 0, w, h).data;
-                for (let i = 0; i < mask.length; i++) mask[i] = rgba[i * 4 + 3] > 100 ? 1 : 0;
+                if (example.width !== w || example.height !== h) throw Error('Example sizes differ.');
+                const repaired = canvas(w, h);
+                ctx(repaired).drawImage(example, 0, 0);
+                const pixels = ctx(repaired).getImageData(0, 0, w, h).data;
+                // Both demo images share the same background. Recover the editable removal mask.
+                const before = new Uint32Array(src.buffer);
+                const after = new Uint32Array(pixels.buffer);
+                for (let i = 0; i < mask.length; i++) mask[i] = before[i] !== after[i] ? 1 : 0;
                 invalidate();
-                status('Example · the spoon is selected. Try Fill with AI.');
+                raw = pixels;
+                dist = E.distance(expanded, w, h, true);
+                result = repaired;
+                $('wipe').value = 50;
+                outputs();
+                setView('Compare');
+                status('Original on the left · Dog removed on the right. Drag the divider to compare.');
             }
         } catch (e) {
             warn(e.message);
@@ -782,9 +778,18 @@
     async function demo() {
         const id = ++upload;
         try {
-            const r = await fetch(base + 'assets/coffee.png');
-            if (!r.ok) throw Error();
-            await openPhoto(await r.blob(), true, id);
+            const [photo, repair] = await Promise.all(['', '-removed'].map(async suffix => {
+                const response = await fetch(base + 'photography-by-istiak' + suffix + '.png');
+                if (!response.ok) throw Error();
+                return response.blob();
+            }));
+            if (id !== upload) return;
+            const bitmap = await createImageBitmap(repair);
+            try {
+                await openPhoto(photo, bitmap, id);
+            } finally {
+                bitmap.close();
+            }
         } catch {
             if (id === upload) warn('Example unavailable. Open a photo.');
         }
