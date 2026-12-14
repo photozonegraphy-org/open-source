@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Median Stacking – Tourist Remover | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Remove moving tourists, vehicles and distractions from multiple photos with local median stacking, automatic shift alignment, AI masks and full-size export."
+        />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/median-stacking/" />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        <meta property="og:title" content="Median Stacking – Tourist Remover | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Remove moving tourists, vehicles and distractions from multiple photos with local median stacking, automatic shift alignment, AI masks and full-size export."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/median-stacking/" />
+        <meta property="og:type" content="website" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <link rel="icon" href="data:," />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "Median Stacking",
+                        "url": "https://opensource.photozonegraphy.com/median-stacking/",
+                        "description": "Remove moving tourists, vehicles and distractions from multiple photos with local median stacking, automatic shift alignment, AI masks and full-size export.",
+                        "operatingSystem": "Any",
+                        "applicationCategory": "MultimediaApplication",
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "PhotoZone Graphy Median Stacking",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/median-stacking",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/median-stacking/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How many photographs do I need?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Use 5–15 frames taken several seconds apart. With a median, each background detail should be visible in more than half the usable frames. Two frames can leave a double image."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does this work with handheld photos?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Auto-align corrects modest horizontal and vertical shifts. Adjust rotation and scale by hand. A tripod and locked exposure work best. Camera movement that changes perspective or depth can cause double edges."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What does AI do?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Optional portrait or foreground detection excludes likely subjects before stacking. It may miss distant people or mask architecture. Inspect AI mask and Coverage. The model does not invent scenery."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What if a person never moves?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "A stack cannot recover a view hidden in every shot. Paint from a clear frame if available or try Content-Aware Fill. An ordinary-looking result can still contain a stationary subject."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where are my images processed?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "This editor combines images on your device. Models load only when requested. No photo is sent for inference."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/style.css" />
+        <script defer src="./src/engine.js"></script>
+        <script defer src="./src/worker.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="msx solo">
+            <div class="wrap">
+                <nav>
+                    <a href="../">PhotoZone Graphy Open Source</a
+                    ><a href="https://photozonegraphy.com/tools/median-stacking">Website edition ↗</a>
+                </nav>
+
+                <header>
+                    <div>
+                        <h1>Median Stacking <span>Tourist Remover</span></h1>
+                        <p>Combine a sequence of photos to reveal the scene behind moving subjects.</p>
+                    </div>
+                    <a href="#msx-about">Open source &amp; local use</a>
+                </header>
+                <input
+                    type="file"
+                    hidden
+                    multiple
+                    id="files"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                />
+                <div class="bar">
+                    <button class="primary" id="open">Open photos</button><button id="add">Add frames</button
+                    ><button id="demo">Example</button><button id="clear">Clear</button
+                    ><span id="fileinfo">Select a sequence</span
+                    ><button class="primary" id="download">Download PNG</button>
+                </div>
+                <div id="process" hidden>
+                    <strong id="phase"></strong><progress id="progress" max="1"></progress
+                    ><button id="stop">Cancel</button>
+                </div>
+                <div id="msg" role="status"></div>
+                <div class="layout">
+                    <section class="viewer">
+                        <div class="row view">
+                            <div class="group">
+                                <button data-view="Result">Result</button
+                                ><button data-view="Compare">Compare</button
+                                ><button data-view="Frame">Frame</button
+                                ><button data-view="Motion">Motion</button
+                                ><button data-view="Coverage">Coverage</button
+                                ><button data-view="AI mask">AI mask</button>
+                            </div>
+                            <span class="spacer"></span><button id="play">▶ Play</button
+                            ><select aria-label="Zoom" id="zoom">
+                                <option>Fit</option>
+                                <option>150%</option>
+                                <option>200%</option>
+                                <option>300%</option>
+                                <option>500%</option></select
+                            ><button id="expand">Expand</button>
+                        </div>
+                        <div id="stage">
+                            <div id="sheet">
+                                <canvas id="picture"></canvas
+                                ><canvas id="overlay" aria-label="Comparison and brush corrections"></canvas>
+                            </div>
+                            <button id="empty" hidden>Choose photos or drop a sequence here</button>
+                        </div>
+                        <div id="split">
+                            Frame<input
+                                aria-label="Comparison divider"
+                                id="wipe"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                            />Stack
+                        </div>
+                        <div class="readout"><strong id="stats"></strong><span id="coords"></span></div>
+                        <div id="note"></div>
+                        <div id="strip" aria-label="Source frames"></div>
+                    </section>
+                    <aside>
+                        <div class="tabs">
+                            <button data-tab="Stack">Stack</button><button data-tab="Align">Align</button
+                            ><button data-tab="AI">AI</button><button data-tab="Brush">Brush</button
+                            ><button data-tab="Export">Export</button>
+                        </div>
+                        <section data-pane="Stack">
+                            <h2>Stack settings</h2>
+                            <label
+                                >Method<select id="mode">
+                                    <option>Median</option>
+                                    <option>Closest frame</option>
+                                    <option>Clean mean</option>
+                                    <option>Average</option>
+                                    <option>Percentile</option>
+                                    <option>Darken</option>
+                                    <option>Lighten</option>
+                                </select></label
+                            >
+                            <p id="method"></p>
+                            <label
+                                >Percentile<output for="percent">50</output
+                                ><input type="range" id="percent" min="0" max="100" value="50" /></label
+                            ><label
+                                >Agreement tolerance<output for="tolerance">22</output
+                                ><input type="range" id="tolerance" min="1" max="100" value="22"
+                            /></label>
+                            <label class="tick"
+                                ><input id="auto" type="checkbox" checked />Align new sequences
+                                automatically</label
+                            ><label class="tick"
+                                ><input id="match" type="checkbox" checked />Match brightness estimates</label
+                            >
+                            <label class="tick"
+                                ><input id="holes" type="checkbox" />Leave missing samples transparent</label
+                            >
+                            <button id="build" class="primary">Rebuild preview</button>
+                            <h2>Stack diagnostics</h2>
+                            <div id="metrics"></div>
+                            <canvas
+                                id="chart"
+                                width="600"
+                                height="160"
+                                aria-label="Distribution by usable frames"
+                            ></canvas>
+                            <p id="chartNote"></p>
+                            <p>
+                                Amber marks weak agreement. Red means no usable sample. By default the first
+                                available source fills missing pixels. A stationary subject can still appear
+                                in every frame.
+                            </p>
+                            <label
+                                >Playback interval (ms)<output for="delay">600</output
+                                ><input type="range" id="delay" min="100" max="1600" value="600"
+                            /></label>
+                            <button id="report">Download frame report · CSV</button>
+                        </section>
+                        <section data-pane="Align" hidden>
+                            <h2>Frame alignment</h2>
+                            <strong class="activeName"></strong
+                            ><label class="tick"
+                                ><input id="include" type="checkbox" checked />Include in stack</label
+                            >
+                            <div class="row">
+                                <button id="reference">Make reference</button
+                                ><button id="remove">Remove frame</button>
+                            </div>
+                            <label
+                                >Shift search (%)<output for="search">8</output
+                                ><input type="range" id="search" min="1" max="15" value="8"
+                            /></label>
+                            <button id="align" class="primary">Align to first frame</button>
+                            <p>
+                                Auto-align estimates horizontal and vertical movement. It resets manual
+                                transforms. The first photo stays fixed.
+                            </p>
+                            <div class="pair">
+                                <label
+                                    >X shift (px)<input
+                                        type="number"
+                                        id="dx"
+                                        min="-8192"
+                                        max="8192"
+                                        value="0" /></label
+                                ><label
+                                    >Y shift (px)<input
+                                        type="number"
+                                        id="dy"
+                                        min="-8192"
+                                        max="8192"
+                                        value="0"
+                                /></label>
+                            </div>
+                            <label
+                                >Rotation<output for="angle">0</output
+                                ><input type="range" id="angle" min="-1000" max="1000" value="0" /></label
+                            ><label
+                                >Scale<output for="scale">1000</output
+                                ><input type="range" id="scale" min="800" max="1200" value="1000"
+                            /></label>
+                            <label
+                                >Brightness correction<output for="light">0</output
+                                ><input type="range" id="light" min="-80" max="80" value="0"
+                            /></label>
+                            <div class="row">
+                                <button id="ghost">Overlay reference</button
+                                ><button id="reset">Reset frame</button>
+                            </div>
+                            <p>
+                                Compare edges against the first frame. Select any thumbnail to edit its
+                                placement.
+                            </p>
+                        </section>
+                        <section data-pane="AI" hidden>
+                            <h2>AI exclusion masks</h2>
+                            <p>
+                                Find likely foreground pixels locally, then leave them out of the stack. For
+                                small, distant pedestrians, try the median first.
+                            </p>
+                            <label
+                                >Detection model<select id="model">
+                                    <option>Portrait · MODNet</option>
+                                    <option>Foreground · U²-Netp</option>
+                                </select></label
+                            >
+                            <button id="detect" class="primary">Detect in all frames</button
+                            ><button id="single">Detect in selected frame</button>
+                            <label class="tick"><input id="ai" type="checkbox" checked />Use AI masks</label
+                            ><label
+                                >Exclusion threshold (%)<output for="threshold">55</output
+                                ><input type="range" id="threshold" min="1" max="99" value="55" /></label
+                            ><label
+                                >Mask margin (model px)<output for="margin">2</output
+                                ><input type="range" id="margin" min="0" max="20" value="2"
+                            /></label>
+                            <p id="aiCount"></p>
+                            <button id="dropAI">Clear AI masks</button>
+                            <p>
+                                First use downloads about 15–18 MB of model and runtime files. Images stay in
+                                this browser. Red shows excluded areas. Review Coverage before downloading.
+                            </p>
+                        </section>
+                        <section data-pane="Brush" hidden>
+                            <h2>Manual corrections</h2>
+                            <strong class="activeName"></strong>
+                            <div class="tools">
+                                <button data-tool="Use">Use</button
+                                ><button data-tool="Exclude">Exclude</button
+                                ><button data-tool="Erase">Erase</button><button data-tool="Pan">Pan</button>
+                            </div>
+                            <p id="brushHelp"></p>
+                            <label
+                                >Diameter (% of short side)<output for="size">6</output
+                                ><input type="range" id="size" min="1" max="35" value="6"
+                            /></label>
+                            <div class="row">
+                                <button id="undo">Undo stroke</button><button id="redo">Redo stroke</button
+                                ><button id="clearMask">Clear strokes</button>
+                            </div>
+                            <p>
+                                Green takes the selected source directly. Red excludes it. Erase clears manual
+                                corrections across frames in the painted area. Strokes stay at their canvas
+                                locations when frames move.
+                            </p>
+                            <button id="inspect">Inspect result</button>
+                        </section>
+                        <section data-pane="Export" hidden>
+                            <h2>Full-size output</h2>
+                            <p id="dims"></p>
+                            <label
+                                >Image format<select id="format">
+                                    <option>PNG</option>
+                                    <option>JPG</option>
+                                    <option>WebP</option>
+                                </select></label
+                            ><label
+                                >Lossy quality (%)<output for="quality">94</output
+                                ><input type="range" id="quality" min="1" max="100" value="94"
+                            /></label>
+                            <label class="tick"
+                                ><input id="crop" type="checkbox" />Crop to shared frame area</label
+                            >
+                            <p>
+                                Shared crop uses translation offsets. Reset rotation and scale to enable it.
+                            </p>
+                            <label>JPEG background <input type="color" id="paper" value="#ffffff" /></label>
+                            <button id="export">Download image</button
+                            ><button id="motion">Save motion map</button
+                            ><button id="coverage">Save coverage map</button>
+                            <p>
+                                Diagnostic maps use preview resolution. The photo is rebuilt from the
+                                full-size frames. Original metadata is omitted.
+                            </p>
+                        </section>
+                    </aside>
+                </div>
+                <article id="msx-about">
+                    <h2>How to photograph a busy scene</h2>
+                    <p>
+                        Keep the camera in one position. Lock focus, white balance and exposure. Take a new
+                        frame when pedestrians have moved. Drop 2–24 photos with matching dimensions into the
+                        editor. The limits are 24 MP per image, 8192 pixels per side and 144 MP in total. Use
+                        JPEG, PNG, WebP or browser-supported AVIF.
+                    </p>
+                    <h2>Median and AI removal</h2>
+                    <p>
+                        Median sorts the samples at each position and keeps the middle value in each color
+                        channel. Closest frame picks a photographed color near that median. Clean mean
+                        averages agreeing values. Use Motion to find changes and Coverage to inspect weak
+                        samples. For a single image, try
+                        <a href="../content-aware-fill">Content-Aware Fill</a>. For perspective adjustments
+                        use <a href="../mesh-warping">Mesh Warping</a>.
+                    </p>
+                    <h2>Open source and offline use</h2>
+                    <p>
+                        The
+                        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/median-stacking"
+                            >Median Stacking source</a
+                        >
+                        includes the alignment engine, statistical filters, browser editor and tests. Both the
+                        <a href="https://opensource.photozonegraphy.com/median-stacking/">standalone tool</a>
+                        and the
+                        <a href="https://photozonegraphy.com/tools/median-stacking">website edition</a> use
+                        this code. Download the repository and run
+                        <code>node median-stacking/bin/serve.mjs</code> locally. Optional AI uses the shared
+                        Background Remover models. The simulated sequence uses Istiak’s original and repaired
+                        photographs.
+                    </p>
+                    <details>
+                        <summary>How many photographs do I need?</summary>
+                        <p>
+                            Use 5–15 frames taken several seconds apart. With a median, each background detail
+                            should be visible in more than half the usable frames. Two frames can leave a
+                            double image.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Does this work with handheld photos?</summary>
+                        <p>
+                            Auto-align corrects modest horizontal and vertical shifts. Adjust rotation and
+                            scale by hand. A tripod and locked exposure work best. Camera movement that
+                            changes perspective or depth can cause double edges.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What does AI do?</summary>
+                        <p>
+                            Optional portrait or foreground detection excludes likely subjects before
+                            stacking. It may miss distant people or mask architecture. Inspect AI mask and
+                            Coverage. The model does not invent scenery.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What if a person never moves?</summary>
+                        <p>
+                            A stack cannot recover a view hidden in every shot. Paint from a clear frame if
+                            available or try Content-Aware Fill. An ordinary-looking result can still contain
+                            a stationary subject.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where are my images processed?</summary>
+                        <p>
+                            This editor combines images on your device. Models load only when requested. No
+                            photo is sent for inference.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

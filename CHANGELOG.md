@@ -8,6 +8,8 @@ Notable changes to the PhotoZone Graphy open-source collection are documented he
 
 ## [Unreleased]
 
+- Added [Median Stacking](./median-stacking/) with frame alignment, diagnostic maps, optional AI masks and manual corrections.
+
 - Added [Mesh Warping](./mesh-warping/) with adjustable grids, local deformation brushes, artwork layers and reusable mesh files.
 - Added Content-Aware Fill with on-device LaMa inpainting, protected selections, texture matching and clone tools.
 - Seam Carving now runs local portrait and object detection automatically, locks subject geometry and falls back to proportional fit with edge fill. Added processing animations and reduced-motion support.

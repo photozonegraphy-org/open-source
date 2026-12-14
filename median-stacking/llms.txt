@@ -1,0 +1,7 @@
+# Median Stacking (Tourist Remover)
+
+> Combine photos of one scene to remove moving people and vehicles. Local translation alignment, seven stacking methods, optional on-device portrait and general foreground masks, manual sample selection, motion and coverage maps, and full-size PNG, JPEG or WebP export. Best with 5–15 matching views. The tool cannot recover scenery hidden in all frames.
+
+- [Standalone tool](https://opensource.photozonegraphy.com/median-stacking/)
+- [Website with optional Cloud saving](https://photozonegraphy.com/tools/median-stacking)
+- [Source, limitations and local setup](https://github.com/photozonegraphy-org/open-source/tree/main/median-stacking)
