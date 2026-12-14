@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Image Forensics Studio – ELA, EXIF & Photo Comparison | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Investigate photographs locally with JPEG error and ghost maps, clone search, EXIF comparison, noise analysis, pixel differences, hashes and C2PA integrity checks."
+        />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/image-forensics/" />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        <meta
+            property="og:title"
+            content="Image Forensics Studio – ELA, EXIF & Photo Comparison | PhotoZone Graphy"
+        />
+        <meta
+            property="og:description"
+            content="Investigate photographs locally with JPEG error and ghost maps, clone search, EXIF comparison, noise analysis, pixel differences, hashes and C2PA integrity checks."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/image-forensics/" />
+        <meta property="og:type" content="website" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <link rel="icon" href="data:," />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "Image Forensics Studio",
+                        "url": "https://opensource.photozonegraphy.com/image-forensics/",
+                        "description": "Investigate photographs locally with JPEG error and ghost maps, clone search, EXIF comparison, noise analysis, pixel differences, hashes and C2PA integrity checks.",
+                        "operatingSystem": "Any",
+                        "applicationCategory": "MultimediaApplication",
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "PhotoZone Graphy Image Forensics Studio",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/image-forensics",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/image-forensics/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Can one test prove a photo was edited?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. Edges, texture, resizing, compression and normal camera processing can all change a map. Inspect the original file and corroborate observations with independent evidence."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What is JPEG error level analysis?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "ELA shows the difference between decoded pixels and a new JPEG encoding. Bright regions can be ordinary edges. A PNG has no original JPEG quality to recover."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What does Content Credentials verification cover?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The optional C2PA reader checks supported embedded claims and asset binding locally. This configuration does not establish signer identity, check revocation online or fetch remote manifests. An absent credential is inconclusive."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How should I read AI scores?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Each model uses its own training data, classes and preprocessing. Scores can be wrong on real photographs, edited work and unfamiliar generators. Do not use a score alone to accuse a creator or decide a contest."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where are my files processed?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Images are processed in this browser. Opening an image does not trigger an AI model download. Saved reports may reveal locations and personal data."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/style.css" />
+        <script defer src="./src/engine.js"></script>
+        <script defer src="./src/worker.js"></script>
+        <script defer src="./src/ai.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzfs solo">
+            <div class="wrap">
+                <nav>
+                    <a href="../">PhotoZone Graphy Open Source</a
+                    ><a href="https://photozonegraphy.com/tools/image-forensics">Website edition ↗</a>
+                </nav>
+
+                <header>
+                    <div>
+                        <h1>Image Forensics Studio</h1>
+                        <p>Inspect the file, compare pixels and document what you find.</p>
+                    </div>
+                    <a href="#fs-about">Methods &amp; limitations</a>
+                </header>
+                <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden /><input
+                    id="reference"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                />
+                <div class="bar">
+                    <button id="open" class="primary">Open photograph</button
+                    ><button id="compare">Add reference</button><button id="example">Example</button
+                    ><button id="clear">Clear</button><span class="grow"></span
+                    ><button id="save">Save view PNG</button
+                    ><button class="primary" id="report">Export report</button>
+                </div>
+                <div class="files">
+                    <div><b>A</b><span id="sourceName">Photograph under review</span></div>
+                    <div>
+                        <b>B</b><span id="refName">Optional original</span><button id="swap">Swap</button
+                        ><button id="discard">×</button>
+                    </div>
+                </div>
+                <div id="message" role="status"></div>
+                <div class="desk">
+                    <aside class="rail">
+                        <div id="menu"></div>
+                        <select id="tool" aria-label="Analysis tool"></select>
+                    </aside>
+                    <div class="work">
+                        <div class="editor">
+                            <section class="viewer">
+                                <div class="row toolbar">
+                                    <div class="group">
+                                        <button data-view="Analysis">Analysis</button
+                                        ><button data-view="Original">Original</button
+                                        ><button data-view="Split">Split</button
+                                        ><button data-view="Reference">Reference</button>
+                                    </div>
+                                    <span class="grow"></span
+                                    ><select id="zoom" aria-label="Zoom">
+                                        <option>Fit</option>
+                                        <option>50%</option>
+                                        <option>100%</option>
+                                        <option>200%</option>
+                                        <option>400%</option>
+                                        <option>800%</option></select
+                                    ><button id="expand">Expand</button>
+                                </div>
+                                <div id="stage">
+                                    <div id="sheet">
+                                        <canvas id="picture"></canvas
+                                        ><canvas
+                                            id="overlay"
+                                            aria-label="Click a pixel or drag to select a region"
+                                        ></canvas>
+                                    </div>
+                                    <button id="empty" hidden>Drop a photograph or choose a file</button>
+                                </div>
+                                <div class="row" id="split" hidden>
+                                    Original<input
+                                        id="wipe"
+                                        aria-label="Split position"
+                                        type="range"
+                                        min="0"
+                                        max="100"
+                                        value="50"
+                                    />Analysis
+                                </div>
+                                <div id="readout">
+                                    <span id="position"></span><span id="color"></span
+                                    ><span id="sample"></span>
+                                </div>
+                                <div class="row foot">
+                                    <button id="region">Select area</button
+                                    ><button id="whole">Full image</button><button id="grid">8 px grid</button
+                                    ><span id="area"></span>
+                                </div>
+                            </section>
+                            <aside class="settings">
+                                <h2 id="heading"></h2>
+                                <p id="description"></p>
+                                <div id="params"></div>
+                                <div class="row" id="runBar">
+                                    <button id="run" class="primary">Analyze</button
+                                    ><button id="reset">Reset</button>
+                                </div>
+                                <div id="busy" hidden>
+                                    <span id="progress"></span><button id="stop">Cancel</button>
+                                </div>
+                                <div id="summary"></div>
+                                <div id="loupe">
+                                    <div class="row">
+                                        <strong>Pixel magnifier</strong><span class="grow"></span
+                                        ><select id="mag" aria-label="Magnification">
+                                            <option>8×</option>
+                                            <option>16×</option>
+                                            <option>32×</option>
+                                            <option>64×</option>
+                                        </select>
+                                    </div>
+                                    <canvas id="detail" width="256" height="160"></canvas
+                                    ><small id="pixel">Move over the photo. Click to lock.</small>
+                                </div>
+                            </aside>
+                        </div>
+                        <section id="results">
+                            <div class="row">
+                                <h2 id="resultTitle">Inspection</h2>
+                                <span class="grow"></span><button id="csv">Save table CSV</button>
+                            </div>
+                            <div id="data"></div>
+                        </section>
+                    </div>
+                </div>
+                <article id="fs-about">
+                    <h2>How to investigate a photograph</h2>
+                    <p>
+                        Start with the earliest available file. Drop one photo to inspect it or two to compare
+                        them. A is the submission, B the reference. Keep the unmodified originals. Record a
+                        SHA-256 digest, inspect the capture data and review pixel differences before
+                        interpreting compression or noise patterns. JPEG, PNG and WebP stills up to 16 MP and
+                        50 MB are supported. The Earthrise exercise includes an intentional duplicate for
+                        testing.
+                    </p>
+                    <h2>Open-source Image Forensics Studio</h2>
+                    <p>
+                        The
+                        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-forensics"
+                            >source repository</a
+                        >
+                        contains the browser editor, forensic calculations, tests, model credits and an
+                        offline server. The
+                        <a href="https://opensource.photozonegraphy.com/image-forensics/"
+                            >standalone studio</a
+                        >
+                        and
+                        <a href="https://photozonegraphy.com/tools/image-forensics">website edition</a> use
+                        the same engine. Run <code>node image-forensics/bin/serve.mjs</code> from a local copy
+                        of the repository. The three optional models are loaded individually. View
+                        <a href="./THIRD_PARTY_NOTICES.md">licenses and sources</a>.
+                    </p>
+                    <p>
+                        Related tools · <a href="../exif-extractor">EXIF Extractor</a> ·
+                        <a href="../image-converter">Image Converter</a> ·
+                        <a href="../image-compressor">Image Compressor</a>
+                    </p>
+                    <details>
+                        <summary>Can one test prove a photo was edited?</summary>
+                        <p>
+                            No. Edges, texture, resizing, compression and normal camera processing can all
+                            change a map. Inspect the original file and corroborate observations with
+                            independent evidence.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What is JPEG error level analysis?</summary>
+                        <p>
+                            ELA shows the difference between decoded pixels and a new JPEG encoding. Bright
+                            regions can be ordinary edges. A PNG has no original JPEG quality to recover.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What does Content Credentials verification cover?</summary>
+                        <p>
+                            The optional C2PA reader checks supported embedded claims and asset binding
+                            locally. This configuration does not establish signer identity, check revocation
+                            online or fetch remote manifests. An absent credential is inconclusive.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How should I read AI scores?</summary>
+                        <p>
+                            Each model uses its own training data, classes and preprocessing. Scores can be
+                            wrong on real photographs, edited work and unfamiliar generators. Do not use a
+                            score alone to accuse a creator or decide a contest.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where are my files processed?</summary>
+                        <p>
+                            Images are processed in this browser. Opening an image does not trigger an AI
+                            model download. Saved reports may reveal locations and personal data.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

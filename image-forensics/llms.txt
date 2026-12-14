@@ -1,0 +1,8 @@
+# PhotoZone Graphy Image Forensics Studio
+
+Browser-based photo inspection and comparison for JPEG, PNG and WebP. Inspect EXIF and GPS, embedded thumbnails, quantization, JPEG residuals, possible copy-move regions, noise, resampling, hashes and pixel differences. Optional local C2PA integrity checks exclude signer trust. Three opt-in AI classifiers can disagree. No single test proves authenticity. Exported files may contain sensitive metadata.
+
+- [Open the studio](https://opensource.photozonegraphy.com/image-forensics/)
+- [Methods and limitations](https://opensource.photozonegraphy.com/image-forensics/README.md)
+- [Source](https://github.com/photozonegraphy-org/open-source/tree/main/image-forensics)
+- [Website edition](https://photozonegraphy.com/tools/image-forensics)
