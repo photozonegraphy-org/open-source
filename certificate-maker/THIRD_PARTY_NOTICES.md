@@ -1,0 +1,17 @@
+# Third-party notices
+
+The MIT license in this directory applies to PhotoZone's original source, templates and geometric artwork. Third-party packages retain their licenses.
+
+## Fonts
+
+The [catalog](fonts/catalog.json) contains 470 families. Each tuple gives the Fontsource ID, family name, category and exact package version. For each ID, fonts/ID.woff is the unmodified latin-400-normal WOFF from the npm package @fontsource/ID at that version. The corresponding fonts/ID.txt is the package LICENSE file with copyright and SIL Open Font License terms. Use the package ID and version to locate the source distribution from [Fontsource](https://fontsource.org/). Manrope for the interface is supplied under [its own notice](assets/manrope-LICENSE.txt).
+
+See the [SIL Open Font License FAQ](https://openfontlicense.org/ofl-faq/) on embedding and distributing fonts. Rights in user-uploaded logos, images, text and signatures remain the responsibility of the issuer. No external certificate templates or stock seals are included.
+
+## Browser libraries and models
+
+- [opentype.js 1.3.4](https://www.npmjs.com/package/opentype.js/v/1.3.4), MIT, unmodified browser distribution. See vendor/opentype-LICENSE.txt, vendor/string.prototype.codepointat-LICENSE.txt and vendor/tiny-inflate-LICENSE.txt.
+- [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) under Apache 2.0. The [Xenova ONNX conversion](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9) supplies vendor/minilm.onnx (90,387,606 bytes) and vendor/vocab.txt (231,508 bytes), unchanged. See vendor/Apache-2.0.txt. src/ai.js checks their SHA-256 values. The editor uses a compact English WordPiece tokenizer, mean pooling and normalized cosine similarity.
+- [U²-Net Portable and MODNet](../bg-remover/THIRD_PARTY_NOTICES.md), Apache 2.0, loaded on request from bg-remover/vendor. src/mask.js adapts the PhotoZone background removal worker for this editor. [ONNX Runtime Web 1.22.0](../content-aware-fill/THIRD_PARTY_NOTICES.md), MIT, reused from content-aware-fill/vendor.
+- [QR tools](../qr-generator/THIRD_PARTY_NOTICES.md) supply node-qrcode, JSZip and jsQR for tests. See qr-generator/vendor for license files.
+- [CSV and PDF tools](../csv-to-pdf/THIRD_PARTY_NOTICES.md) supply Papa Parse and PDFKit 0.21.0. See csv-to-pdf/vendor for their license files.

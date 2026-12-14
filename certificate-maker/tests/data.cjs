@@ -1,0 +1,58 @@
+const fs = require('node:fs'),
+    path = require('node:path'),
+    vm = require('node:vm'),
+    test = require('node:test'),
+    assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..'),
+    read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const env = vm.createContext({
+    Papa: require('../../csv-to-pdf/vendor/papaparse.min.js'),
+    crypto: require('node:crypto').webcrypto,
+    URL,
+});
+const [D, A] = vm.runInContext(
+    read('src/designs.js') + ';' + read('src/data.js') + ';[CertDesign,certData()]',
+    env,
+);
+const catalog = JSON.parse(read('fonts/catalog.json'));
+test('every font has an OFL notice and an outline for Latin text', () => {
+    const opentype = require('../vendor/opentype.min.js');
+    assert.ok(catalog.length > 400);
+    assert.equal(new Set(catalog.map((f) => f[0])).size, catalog.length);
+    for (const [id] of catalog) {
+        assert.match(read('fonts/' + id + '.txt'), /Open Font License/i);
+        const a = fs.readFileSync(path.join(root, 'fonts', id + '.woff')),
+            font = opentype.parse(a.buffer.slice(a.byteOffset, a.byteOffset + a.byteLength));
+        assert.ok(font.hasChar('A') && font.getPath('Award of Excellence', 0, 0, 100).commands.length, id);
+    }
+});
+test('every built-in design passes project validation', () => {
+    for (let i = 0; i < D.layouts.length; i++) A.validate({ ...A.fresh(), ...D.make(i) }, catalog);
+});
+test('500 recipients get distinct stable 10-digit IDs', () => {
+    const list = Array.from({ length: 500 }, (_, i) => 'Name ' + i),
+        one = A.rows(list.join('\n')),
+        two = A.rows(list.reverse().join('\n'), one);
+    assert.equal(new Set(one.map((r) => r.code)).size, 500);
+    one.forEach((r, i) => {
+        assert.match(r.code, /^[1-9]\d{9}$/);
+        assert.equal(r.code, two[499 - i].code);
+    });
+});
+test('preserve supplied IDs and reject conflicts', () => {
+    assert.equal(A.rows('name,code\n"West, Mina",0123456789')[0].code, '0123456789');
+    assert.throws(() => A.rows('name,code\nA,1234567890\nB,1234567890'));
+    assert.throws(() => A.rows('name,code\nA,123'));
+    assert.throws(() => A.rows('name,name\nA,B'));
+});
+test('verification links support paths and query strings', () => {
+    assert.equal(A.url('https://photozonegraphy.com/certificates/verify/2016345022'), A.link);
+    assert.equal(A.url('https://example.org/?id=2345678912'), 'https://example.org/?id={code}');
+    assert.throws(() => A.url('javascript:alert(1)'));
+    assert.throws(() => A.url('https://example.org/{code}/{code}'));
+});
+test('reject markup in untrusted style attributes', () => {
+    const obj = A.fresh();
+    obj.items[0].ink = '" onclick="';
+    assert.throws(() => A.validate(obj, catalog));
+});

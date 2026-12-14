@@ -1,0 +1,362 @@
+'use strict';
+function certificateRender(root) {
+    const fonts = new Map(),
+        images = new Map(),
+        xml = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+    async function font(id) {
+        if (!fonts.has(id))
+            fonts.set(
+                id,
+                fetch(root + 'fonts/' + id + '.woff')
+                    .then((r) => {
+                        if (!r.ok) throw Error('Font unavailable: ' + id);
+                        return r.arrayBuffer();
+                    })
+                    .then((b) => opentype.parse(b))
+                    .catch((e) => {
+                        fonts.delete(id);
+                        throw e;
+                    }),
+            );
+        return fonts.get(id);
+    }
+    async function image(src) {
+        if (!images.has(src)) {
+            if (images.size > 20) images.clear();
+            const i = new Image();
+            i.src = src;
+            images.set(
+                src,
+                i.decode().then(() => i),
+            );
+        }
+        return images.get(src);
+    }
+    function canvas(w, h) {
+        return Object.assign(document.createElement('canvas'), { width: Math.ceil(w), height: Math.ceil(h) });
+    }
+    function format(t, row) {
+        return t.replace(/\{\{([\w-]+)\}\}/g, (_, k) => row[k] ?? '');
+    }
+    function qrUrl(link, code) {
+        if (!link.includes('{code}')) throw Error('Include {code} in the verification URL.');
+        const u = new URL(link.replaceAll('{code}', code));
+        if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password || u.href.length > 512)
+            throw Error('Enter a valid HTTP or HTTPS verification URL under 513 characters.');
+        return u.href;
+    }
+    function qrPath(e, url) {
+        const m = QRCode.create(url, { errorCorrectionLevel: e.ecc }).modules,
+            n = m.size,
+            r = e.w / (n + 8);
+        let d = '';
+        for (let y = 0; y < n; y++)
+            for (let x = 0; x < n; x++)
+                if (m.get(y, x)) {
+                    let j = x;
+                    while (j < n && m.get(y, j)) j++;
+                    const a = (x + 4) * r - e.w / 2,
+                        b = (y + 4) * r - e.w / 2,
+                        c = (j + 4) * r - e.w / 2;
+                    d +=
+                        'M' +
+                        a +
+                        ' ' +
+                        b +
+                        'L' +
+                        c +
+                        ' ' +
+                        b +
+                        'L' +
+                        c +
+                        ' ' +
+                        (b + r) +
+                        'L' +
+                        a +
+                        ' ' +
+                        (b + r) +
+                        'Z';
+                    x = j - 1;
+                }
+        return [
+            [certArt('Rectangle', e.w, e.w)[0][0], true, 0, '#ffffff'],
+            [d, true, 0, '#101820'],
+        ];
+    }
+    function crop(e, i, scale = 1) {
+        const ratio = Math.min(scale, 4096 / Math.max(e.w, e.h)),
+            c = canvas(e.w * ratio, e.h * ratio),
+            p = c.getContext('2d');
+        p.scale(c.width / e.w, c.height / e.h);
+        if (e.mask !== 'Rectangle') {
+            const path = new Path2D(certArt(e.mask, e.w, e.h)[0][0]);
+            p.translate(e.w / 2, e.h / 2);
+            p.clip(path);
+            p.translate(-e.w / 2, -e.h / 2);
+        }
+        const z = ((e.cover ? Math.max : Math.min)(e.w / i.width, e.h / i.height) * e.zoom) / 100,
+            W = i.width * z,
+            H = i.height * z;
+        p.filter =
+            'brightness(' + e.brightness + '%) grayscale(' + e.gray + '%) contrast(' + e.contrast + '%)';
+        p.drawImage(i, (e.w - W) / 2 + (e.panX * e.w) / 100, (e.h - H) / 2 + (e.panY * e.h) / 100, W, H);
+        return c;
+    }
+    async function textShape(e, row, scale) {
+        let str = format(e.txt, row),
+            f = await font(e.font);
+        if (!str.trim()) return {};
+        const lines = str.split('\n'),
+            p = new opentype.Path();
+        try {
+            if ([...str].some((ch) => ch !== '\n' && ch !== ' ' && !f.hasChar(ch))) throw Error();
+            for (let j = 0; j < lines.length; j++) {
+                const opt = { letterSpacing: e.spacing / 100 },
+                    path = f.getPath(lines[j], 0, j * 125, 100, opt);
+                if (path.commands.length) p.extend(path);
+            }
+            const b = p.getBoundingBox(),
+                z = Math.min(e.w / Math.max(1, b.x2 - b.x1), e.h / Math.max(1, b.y2 - b.y1));
+            const x =
+                e.align === 'Left'
+                    ? -e.w / 2 - b.x1 * z
+                    : e.align === 'Right'
+                      ? e.w / 2 - b.x2 * z
+                      : (-(b.x1 + b.x2) * z) / 2;
+            for (let cmd of p.commands)
+                for (let key of ['', '1', '2'])
+                    if ('x' + key in cmd) {
+                        cmd['x' + key] = cmd['x' + key] * z + x;
+                        cmd['y' + key] = (cmd['y' + key] - (b.y1 + b.y2) / 2) * z;
+                    }
+            return { paths: [[p.toPathData(3), true, e.bold ? Math.max(0.25, e.h * 0.018) : 0]] };
+        } catch {
+            const z = Math.min(Math.max(scale, 3), 4096 / Math.max(e.w, e.h)),
+                c = canvas(e.w * z, e.h * z),
+                k = c.getContext('2d');
+            k.scale(z, z);
+            k.font = (e.bold ? 'bold ' : '') + '100px sans-serif';
+            const factor = Math.min(
+                e.w / Math.max(1, ...lines.map((l) => k.measureText(l).width)),
+                e.h / (135 * lines.length),
+            );
+            k.font = (e.bold ? 'bold ' : '') + factor * 100 + 'px sans-serif';
+            k.fillStyle = e.ink;
+            k.textAlign = e.align.toLowerCase();
+            k.textBaseline = 'middle';
+            lines.forEach((l, i) =>
+                k.fillText(
+                    l,
+                    e.align === 'Center' ? e.w / 2 : e.align === 'Left' ? 0 : e.w,
+                    (e.h * (i + 0.5)) / lines.length,
+                    e.w,
+                ),
+            );
+            return { bitmap: c, fallback: true };
+        }
+    }
+    async function build(doc, row, scale = 1, cache) {
+        let W = 1200,
+            H = (1200 * doc.mh) / doc.mw;
+        const items = await Promise.all(
+            doc.items.map(async (e, id) => {
+                if (cache?.has(e)) return cache.get(e);
+                let s = {};
+                if (!e.hidden) {
+                    if (e.type === 'text') s = await textShape(e, row, scale);
+                    if (e.type === 'shape') s = { paths: certArt(e.kind, e.w, e.h) };
+                    if (e.type === 'qr') s = { paths: qrPath(e, qrUrl(doc.link, row.code)) };
+                    if (e.type === 'image') s = { bitmap: crop(e, await image(doc.assets[e.asset]), scale) };
+                }
+                const part = { ...s, e, id };
+                if (cache && e.type !== 'qr' && !(e.type === 'text' && e.txt.includes('{{')))
+                    cache.set(e, part);
+                return part;
+            }),
+        );
+        return { items, W, H, paper: doc.paper, mw: doc.mw, mh: doc.mh };
+    }
+    function svg(scene) {
+        const { items, W, H, paper, mw, mh } = scene;
+        let s =
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' +
+            W +
+            ' ' +
+            H +
+            '" width="' +
+            mw +
+            'mm" height="' +
+            mh +
+            'mm"><rect width="100%" height="100%" fill="' +
+            paper +
+            '"/>';
+        for (const { e, id, paths, bitmap } of items) {
+            s +=
+                '<g data-item="' +
+                id +
+                '" transform="translate(' +
+                e.x +
+                ' ' +
+                e.y +
+                ') rotate(' +
+                e.angle +
+                ')" opacity="' +
+                e.opacity / 100 +
+                '">';
+            if (bitmap)
+                s +=
+                    '<image preserveAspectRatio="none" x="' +
+                    -e.w / 2 +
+                    '" y="' +
+                    -e.h / 2 +
+                    '" width="' +
+                    e.w +
+                    '" height="' +
+                    e.h +
+                    '" href="' +
+                    bitmap.toDataURL() +
+                    '"/>';
+            for (const [d, fill, t, color] of paths || []) {
+                const ink = color || e.ink;
+                s +=
+                    '<path d="' +
+                    xml(d) +
+                    '" fill="' +
+                    (fill ? ink : 'none') +
+                    '" stroke="' +
+                    (!fill || (t && e.type === 'text') ? ink : 'none') +
+                    '" stroke-width="' +
+                    (e.stroke || t || 1) +
+                    '" stroke-linejoin="round" ' +
+                    (e.type === 'qr' ? 'shape-rendering="crispEdges"' : '') +
+                    '/>';
+            }
+            s += '</g>';
+        }
+        return s + '</svg>';
+    }
+    function raster(scene, dpi) {
+        const c = canvas(Math.round((scene.mw * dpi) / 25.4), Math.round((scene.mh * dpi) / 25.4)),
+            k = c.getContext('2d');
+        k.scale(c.width / scene.W, c.height / scene.H);
+        k.fillStyle = scene.paper;
+        k.fillRect(0, 0, scene.W, scene.H);
+        for (const { e, paths, bitmap } of scene.items) {
+            k.save();
+            k.translate(e.x, e.y);
+            k.rotate((e.angle * Math.PI) / 180);
+            k.globalAlpha = e.opacity / 100;
+            k.lineJoin = 'round';
+            if (bitmap) k.drawImage(bitmap, -e.w / 2, -e.h / 2, e.w, e.h);
+            for (const [d, fill, t, color] of paths || []) {
+                const path = new Path2D(d);
+                k.strokeStyle = k.fillStyle = color || e.ink;
+                if (fill) k.fill(path);
+                if (!fill || (t && e.type === 'text')) {
+                    k.lineWidth = e.stroke || t || 1;
+                    k.stroke(path);
+                }
+            }
+            k.restore();
+        }
+        return c;
+    }
+    function cmyk(r, g, b) {
+        const v = Math.max(r, g, b);
+        return v ? [1 - r / v, 1 - g / v, 1 - b / v, 1 - v / 255] : [0, 0, 0, 1];
+    }
+    function pdf(cmykMode) {
+        const doc = new PDFDocument({
+                autoFirstPage: false,
+                compress: true,
+                info: { Title: 'Certificate', Creator: 'PhotoZone Certificate Maker' },
+            }),
+            chunks = [];
+        const closed = new Promise((ok, no) => {
+            doc.on('data', (b) => chunks.push(b));
+            doc.on('end', () => ok(new Blob(chunks, { type: 'application/pdf' })));
+            doc.on('error', no);
+        });
+        const ink = (hex) =>
+            cmykMode
+                ? cmyk(...[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))).map((x) => 100 * x)
+                : hex;
+        const refs = new WeakMap();
+        function place(c, e, id) {
+            if (refs.has(c)) {
+                paint(refs.get(c), e, id);
+                return;
+            }
+            const { width: w, height: h } = c,
+                n = w * h,
+                pix = c.getContext('2d').getImageData(0, 0, w, h).data,
+                bytes = new Uint8Array(n * 4),
+                alpha = new Uint8Array(n);
+            let trans = false;
+            for (let i = 0, j = 0; i < n; i++, j += 4) {
+                const r = pix[j],
+                    g = pix[j + 1],
+                    b = pix[j + 2],
+                    v = Math.max(r, g, b);
+                bytes[j] = v ? 255 - Math.round((255 * r) / v) : 0;
+                bytes[j + 1] = v ? 255 - Math.round((255 * g) / v) : 0;
+                bytes[j + 2] = v ? 255 - Math.round((255 * b) / v) : 0;
+                bytes[j + 3] = 255 - v;
+                alpha[i] = pix[j + 3];
+                if (alpha[i] < 255) trans = true;
+            }
+            const meta = { Type: 'XObject', Subtype: 'Image', Width: w, Height: h, BitsPerComponent: 8 };
+            if (trans) {
+                const mask = doc.ref({ ...meta, ColorSpace: 'DeviceGray' });
+                mask.end(alpha);
+                meta.SMask = mask;
+            }
+            const image = doc.ref({ ...meta, ColorSpace: 'DeviceCMYK' });
+            image.end(bytes);
+            refs.set(c, image);
+            paint(image, e, id);
+        }
+        function paint(image, e, id) {
+            const label = 'Cert' + id;
+            doc.page.xobjects[label] = image;
+            doc.save()
+                .transform(e.w, 0, 0, -e.h, -e.w / 2, e.h / 2)
+                .addContent('/' + label + ' Do')
+                .restore();
+        }
+        return {
+            add(scene) {
+                const w = (scene.mw * 72) / 25.4,
+                    h = (scene.mh * 72) / 25.4;
+                doc.addPage({ size: [w, h], margin: 0 });
+                doc.scale(w / scene.W);
+                doc.rect(0, 0, scene.W, scene.H).fill(ink(scene.paper));
+                for (const { e, paths, bitmap, id } of scene.items) {
+                    doc.save()
+                        .translate(e.x, e.y)
+                        .rotate(e.angle)
+                        .opacity(e.opacity / 100)
+                        .lineJoin('round');
+                    if (bitmap) {
+                        if (cmykMode) place(bitmap, e, id);
+                        else doc.image(bitmap.toDataURL(), -e.w / 2, -e.h / 2, { width: e.w, height: e.h });
+                    }
+                    for (const [d, fill, t, color] of paths || []) {
+                        if (!d) continue;
+                        const col = ink(color || e.ink);
+                        doc.path(d).lineWidth(e.stroke || t || 1);
+                        if (!fill) doc.stroke(col);
+                        else if (t && e.type === 'text') doc.fillAndStroke(col, col);
+                        else doc.fill(col);
+                    }
+                    doc.restore();
+                }
+            },
+            finish() {
+                doc.end();
+                return closed;
+            },
+        };
+    }
+    return { build, svg, raster, pdf, qrUrl, format, image, canvas, font, release: () => images.clear() };
+}

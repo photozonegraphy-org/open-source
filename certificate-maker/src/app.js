@@ -1,0 +1,1457 @@
+'use strict';
+(() => {
+    const root = new URL('../', document.currentScript.src).href,
+        ui = document.querySelector('.pzcert'),
+        $ = (id) => ui.querySelector('#' + id),
+        all = (q) => [...ui.querySelectorAll(q)],
+        D = CertDesign,
+        R = certificateRender(root),
+        A = certData(),
+        host = ui.classList.contains('live'),
+        left = $('options'),
+        right = $('properties'),
+        page = $('page'),
+        viewport = $('viewport');
+    let doc,
+        fonts,
+        tab = 'Templates',
+        selected = -1,
+        zoom = 1,
+        grid = false,
+        snap = true,
+        placement = false,
+        drag,
+        job,
+        undo = [],
+        redo = [],
+        serial = 0,
+        expires = 0,
+        saveTimer,
+        editing,
+        version = 0;
+    const thumbs = new Map(),
+        formats = { format: 'PDF', dpi: 300, quality: 100, batch: false };
+    const H = () => (1200 * doc.mh) / doc.mw,
+        ratio = () => doc.mw / 1200,
+        el = () => doc.items[selected],
+        row = (i = doc.indexRow) => ({
+            course: doc.course,
+            date: doc.date,
+            ...doc.rows[i],
+            number: String(i + 1),
+        }),
+        clamp = (x, l, h) => Math.min(h, Math.max(l, x));
+    function msg(t = '', error = false, k = 'note') {
+        $(k).textContent = t;
+        $(k).classList.toggle('error', error);
+    }
+    const fail = (e) => msg(e.message || String(e), true),
+        status = (t, err = false) => msg(t, err, 'status');
+    const icons = {
+        Templates: 'M3 3h18v18H3zM3 10h18M11 10v11',
+        Page: 'M5 3h10l4 4v14H5zM15 3v5h4M8 13h8M8 17h8',
+        Text: 'M4 8V4h16v4M12 4v16M8 20h8',
+        Elements: 'M3 3h7v7H3zM15 4l6 6h-8zM3 20l4-7 4 7zM21 17a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+        Uploads: 'M12 16V3M6 9l6-6 6 6M4 14v7h16v-7',
+        Recipients: 'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2a7 5 0 0 1 14 0v2M17 5q6 3 0 6M19 15q3 2 2 6',
+        'QR codes': 'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h4v4M14 21h2M21 13h-1',
+        Layers: 'M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+        Assistant: 'M3 18l12-12 3 3-12 12H3zM11 10l3 3M4 4v6M1 7h6M19 14v6M16 17h6',
+        Export: 'M4 16v5h16v-5M12 3v13M7 11l5 5 5-5',
+    };
+    function node(tag, text = '', cls = '') {
+        const v = document.createElement(tag);
+        v.textContent = text;
+        v.className = cls;
+        return v;
+    }
+    function btn(text, fn, cls = '') {
+        const b = node('button', text, cls);
+        b.onclick = () => {
+            try {
+                Promise.resolve(fn()).catch(fail);
+            } catch (e) {
+                fail(e);
+            }
+        };
+        return b;
+    }
+    const line = (...nodes) => {
+            const v = node('div', '', 'row');
+            v.append(...nodes);
+            return v;
+        },
+        pair = (...nodes) => {
+            const v = line(...nodes);
+            v.className = 'twins';
+            return v;
+        },
+        p = (t) => node('p', t),
+        title = (t) => node('h3', t);
+    function field(label, value, change, opts = {}) {
+        const l = node('label', label),
+            i = node(opts.list ? 'select' : opts.area ? 'textarea' : 'input');
+        if (opts.id) i.id = opts.id;
+        if (opts.list)
+            for (let a of opts.list) {
+                if (!Array.isArray(a)) a = [a, a];
+                i.add(new Option(a[1], a[0]));
+            }
+        else if (!opts.area) i.type = opts.type || 'text';
+        if (opts.min != null) {
+            i.min = opts.min;
+            i.max = opts.max;
+            i.step = opts.step || 1;
+        }
+        if (opts.type === 'checkbox') {
+            i.checked = value;
+            l.prepend(i);
+        } else {
+            if (!opts.list) i.maxLength = opts.maxLength || 3000;
+            if (opts.type === 'range') l.append(node('output', value));
+            i.value = value;
+            l.append(i);
+        }
+        i[opts.lazy ? 'onchange' : 'oninput'] = () => {
+            let v = opts.type === 'checkbox' ? i.checked : i.value;
+            if (opts.min != null) {
+                if (v === '') return;
+                v = clamp(Number(v), opts.min, opts.max);
+            }
+            if (opts.type === 'range') l.querySelector('output').value = v;
+            try {
+                change(v, i);
+            } catch (e) {
+                fail(e);
+            }
+        };
+        return l;
+    }
+    const range = (l, v, f, min, max, step = 1) => field(l, v, f, { type: 'range', min, max, step }),
+        num = (l, v, f, min = 1, max = 9999) =>
+            field(l, Math.round(v * 100) / 100, f, { type: 'number', min, max, step: 0.1, lazy: true }),
+        choice = (l, v, f, list, id) => field(l, v, f, { list, id });
+    for (const [k, path] of Object.entries(icons)) {
+        const b = btn(k, () => open(k));
+        b.dataset.tool = k;
+        b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24"><path d="' + path + '"/></svg>');
+        $('rail').append(b);
+    }
+    function clean() {
+        const used = new Set(doc.items.flatMap((e) => [e.asset, e.original]));
+        for (const k of Object.keys(doc.assets)) if (!used.has(k)) delete doc.assets[k];
+    }
+    function snapshot() {
+        return {
+            ...doc,
+            assets: { ...doc.assets },
+            items: doc.items.map((e) => ({ ...e })),
+            rows: doc.rows.map((r) => ({ ...r })),
+        };
+    }
+    function remember(key) {
+        if (!key || key !== editing) {
+            undo.push(snapshot());
+            if (undo.length > 30) undo.shift();
+        }
+        editing = key;
+        redo = [];
+    }
+    ui.addEventListener('focusout', () => (editing = null));
+    function saveLater() {
+        version++;
+        clearTimeout(saveTimer);
+        expires = Date.now() + A.ttl;
+        status('Saving locally…');
+        saveTimer = setTimeout(persist, 350);
+    }
+    async function persist() {
+        if (!expires) return;
+        const n = ++version;
+        try {
+            await A.store('save', doc);
+            if (n === version) status('Saved in this browser · 24 hours');
+        } catch {
+            status('Local storage unavailable · save a project', true);
+        }
+    }
+    window.addEventListener('pagehide', () => {
+        if ($('status').textContent === 'Saving locally…') {
+            clearTimeout(saveTimer);
+            persist();
+        }
+    });
+    function changed(refresh = false) {
+        clean();
+        saveLater();
+        render();
+        if (refresh) {
+            properties();
+            options();
+            recipients();
+        }
+    }
+    function edit(fn, key, refresh = false) {
+        remember(key);
+        fn();
+        changed(refresh);
+    }
+    function restore(from, to) {
+        if (!from.length) return;
+        editing = null;
+        to.push(snapshot());
+        doc = from.pop();
+        selected = -1;
+        changed(true);
+    }
+    function recipients() {
+        const sel = $('recipient');
+        sel.replaceChildren(...doc.rows.map((v, i) => new Option(v.name, i)));
+        sel.value = doc.indexRow;
+        $('counter').textContent = doc.indexRow + 1 + ' of ' + doc.rows.length;
+        $('prev').disabled = doc.indexRow === 0;
+        $('next').disabled = doc.indexRow === doc.rows.length - 1;
+    }
+    function preview(i) {
+        doc.indexRow = clamp(i, 0, doc.rows.length - 1);
+        recipients();
+        render();
+        saveLater();
+        if (tab === 'QR codes') options();
+    }
+    function fit() {
+        if (!doc) return;
+        let k = Math.min((viewport.clientWidth - 54) / 1200, (viewport.clientHeight - 54) / H()) * zoom;
+        page.style.width = Math.max(1, 1200 * k) + 'px';
+        page.style.height = Math.max(1, H() * k) + 'px';
+        $('fit').textContent = zoom === 1 ? 'Fit' : Math.round(zoom * 100) + '%';
+        $('dims').textContent = +doc.mw.toFixed(1) + ' × ' + +doc.mh.toFixed(1) + ' mm';
+    }
+    new ResizeObserver(fit).observe(viewport);
+    function outline() {
+        const e = el(),
+            box = $('selection');
+        box.hidden = !e || e.hidden || placement;
+        if (box.hidden) return;
+        Object.assign(box.style, {
+            left: (e.x - e.w / 2) / 12 + '%',
+            top: ((e.y - e.h / 2) * 100) / H() + '%',
+            width: e.w / 12 + '%',
+            height: (e.h * 100) / H() + '%',
+            transform: 'rotate(' + e.angle + 'deg)',
+        });
+        box.firstElementChild.hidden = !!e.locked;
+    }
+    async function render() {
+        const token = ++serial;
+        $('undo').disabled = !undo.length;
+        $('redo').disabled = !redo.length;
+        fit();
+        outline();
+        try {
+            const scene = await R.build(doc, row());
+            if (token !== serial) return;
+            $('drawing').innerHTML = R.svg(scene);
+            if (scene.items.some((x) => x.fallback))
+                msg(
+                    'Some characters use the browser’s fallback font. Check their appearance before printing.',
+                );
+        } catch (e) {
+            if (token === serial) fail(e);
+        }
+    }
+    function choose(i) {
+        selected = i;
+        editing = null;
+        outline();
+        properties();
+        if (tab === 'Layers') options();
+    }
+    function add(e) {
+        if (doc.items.length >= 180) throw Error('Maximum 180 layers.');
+        edit(
+            () => {
+                doc.items.push(e);
+                selected = doc.items.length - 1;
+            },
+            null,
+            true,
+        );
+    }
+    function remove() {
+        if (!el() || el().locked) return;
+        edit(
+            () => {
+                doc.items.splice(selected, 1);
+                selected = -1;
+            },
+            null,
+            true,
+        );
+    }
+    function duplicate() {
+        if (!el()) return;
+        add({ ...el(), x: el().x + 18, y: el().y + 18, locked: false });
+    }
+    function open(k) {
+        placement = false;
+        page.style.cursor = '';
+        tab = k;
+        msg();
+        options();
+        left.scrollTop = 0;
+    }
+    function template(i, t, extra) {
+        const design = D.make(i, t, undefined, undefined, extra);
+        edit(
+            () => {
+                Object.assign(doc, design);
+                selected = -1;
+                zoom = 1;
+            },
+            null,
+            true,
+        );
+    }
+    function theme(i) {
+        const old = D.themes[doc.theme],
+            next = D.themes[i];
+        edit(
+            () => {
+                doc.theme = i;
+                doc.paper = next[1];
+                for (const e of doc.items) {
+                    const k = old.indexOf(e.ink);
+                    if (k >= 1 && k <= 3) e.ink = next[k];
+                }
+            },
+            null,
+            true,
+        );
+    }
+    function resize(w, h) {
+        if (Math.max(w / h, h / w) > 4) throw Error('Choose an aspect ratio between 1:4 and 4:1.');
+        edit(
+            () => {
+                const sy = ((h / w) * 1200) / H();
+                for (const e of doc.items) {
+                    e.y *= sy;
+                    if (e.type === 'shape' && ['Frame', 'Rectangle', 'Line'].includes(e.kind)) e.h *= sy;
+                    else if (e.type === 'text') e.h *= Math.min(1.35, sy);
+                    else if (e.h > (h / w) * 1150) {
+                        e.w *= ((h / w) * 1150) / e.h;
+                        e.h = (h / w) * 1150;
+                    }
+                }
+                doc.mw = w;
+                doc.mh = h;
+                zoom = 1;
+            },
+            null,
+            true,
+        );
+        msg('Review the resized layout before export.');
+    }
+    function props(e, key, val, refresh = false) {
+        edit(
+            () => {
+                e[key] = val;
+                if (key === 'w' && e.type === 'qr') e.h = val;
+            },
+            key,
+            refresh,
+        );
+    }
+    function properties() {
+        right.replaceChildren();
+        const e = el(),
+            append = (...v) => right.append(...v);
+        if (!e) {
+            append(
+                node('h2', 'Document'),
+                p(
+                    'Select text or artwork on the page to edit it. Drag to move, or use the corner handle to resize.',
+                ),
+                title('Certificate details'),
+                field('Program or recognition', doc.course, (v) => edit(() => (doc.course = v), 'course'), {
+                    area: true,
+                }),
+                field('Issue date', doc.date, (v) => edit(() => (doc.date = v), 'date')),
+                btn('Edit recipients', () => open('Recipients')),
+                title('Quick actions'),
+                btn('Add text', () => newText('Edit this text')),
+                btn('Upload a logo', () => $('upload').click()),
+                btn('Place QR code', () => open('QR codes')),
+                btn('Page & colors', () => open('Page')),
+                p('Use Layers to select fine details, move them forward or hide them.'),
+            );
+            return;
+        }
+        const set = (key, v) => props(e, key, v),
+            slider = (l, k, min, max) => range(l, e[k], (v) => set(k, v), min, max);
+        append(
+            node('h2', e.kind || { image: 'Image', text: 'Text', qr: 'QR code' }[e.type]),
+            line(
+                btn('Deselect', () => choose(-1)),
+                btn(e.locked ? 'Unlock' : 'Lock', () => props(e, 'locked', !e.locked, true)),
+            ),
+        );
+        if (e.locked) return;
+        if (e.type === 'text') {
+            append(field('Text or merge fields', e.txt, (v) => set('txt', v), { area: true, id: 'copy' }));
+            const list = choice(
+                'Font family',
+                e.font,
+                (v) => set('font', v),
+                fonts.map(([id, n]) => [id, n]),
+                'family',
+            );
+            append(
+                field(
+                    'Search 470 fonts',
+                    '',
+                    (v) => {
+                        const i = list.querySelector('select');
+                        i.replaceChildren(
+                            ...fonts
+                                .filter((f) => f[1].toLowerCase().includes(v.toLowerCase()))
+                                .map(([id, n]) => new Option(n, id)),
+                        );
+                        i.value = e.font;
+                    },
+                    { id: 'fontSearch' },
+                ),
+                list,
+                choice('Alignment', e.align, (v) => set('align', v), ['Left', 'Center', 'Right']),
+                range('Tracking', e.spacing, (v) => set('spacing', v), -3, 16, 0.1),
+                field('Embolden', e.bold || false, (v) => set('bold', v), { type: 'checkbox' }),
+                p('Text fits the box automatically. Resize the box to set the maximum letter height.'),
+            );
+        }
+        if (e.type === 'image') {
+            append(
+                title('Crop and mask'),
+                choice('Mask', e.mask, (v) => set('mask', v), [
+                    'Rectangle',
+                    'Oval',
+                    'Diamond',
+                    'Hexagon',
+                    'Star',
+                    'Shield',
+                ]),
+                field('Fill frame', e.cover, (v) => set('cover', v), { type: 'checkbox' }),
+                slider('Zoom (%)', 'zoom', 25, 400),
+                slider('Horizontal crop', 'panX', -100, 100),
+                slider('Vertical crop', 'panY', -100, 100),
+                slider('Brightness', 'brightness', 0, 200),
+                slider('Contrast', 'contrast', 0, 200),
+                slider('Grayscale', 'gray', 0, 100),
+                title('Remove background'),
+                p('Runs locally. Shared runtime adds about 12 MB on first use.'),
+                btn('Object · 4.6 MB', () => mask(false)),
+                btn('Portrait · 6.6 MB', () => mask(true)),
+                btn('Restore original', () => props(e, 'asset', e.original, true)),
+            );
+        }
+        if (e.type === 'qr')
+            append(
+                choice('Error correction', e.ecc, (v) => set('ecc', v), ['L', 'M', 'Q', 'H']),
+                btn('Edit verification link', () => open('QR codes')),
+                p('Keep the white margin unobstructed. Test a printed sample.'),
+            );
+        if (!['qr', 'image'].includes(e.type))
+            append(field('Color', e.ink, (v) => set('ink', v), { type: 'color' }));
+        if (e.kind === 'Frame') append(slider('Rule thickness', 'stroke', 0.5, 12));
+        const mm = (label, key, min, max) =>
+            num(label, e[key] * ratio(), (v) => set(key, v / ratio()), min, max);
+        append(
+            title('Position & size · mm'),
+            pair(mm('Center X', 'x', 0, doc.mw), mm('Center Y', 'y', 0, doc.mh)),
+            pair(
+                mm('Width', 'w', 0.1, doc.mw * 2),
+                ...(e.type === 'qr' ? [] : [mm('Height', 'h', 0.1, doc.mh * 2)]),
+            ),
+            line(
+                btn('Center X', () => props(e, 'x', 600, true)),
+                btn('Center Y', () => props(e, 'y', H() / 2, true)),
+            ),
+        );
+        if (e.type !== 'qr')
+            append(slider('Rotation (°)', 'angle', -180, 180), slider('Opacity (%)', 'opacity', 0, 100));
+        append(
+            line(btn('Duplicate', duplicate), btn('Remove', remove)),
+            line(
+                btn('Lower', () => move(-1)),
+                btn('Raise', () => move(1)),
+            ),
+        );
+    }
+    function move(step) {
+        if (!el()) return;
+        const i = clamp(selected + step, 0, doc.items.length - 1);
+        edit(
+            () => {
+                const e = doc.items.splice(selected, 1)[0];
+                doc.items.splice(i, 0, e);
+                selected = i;
+            },
+            null,
+            true,
+        );
+    }
+    function newText(t, font = 'inter', height = 54) {
+        add(D.text(t, 600, H() / 2, 770, height, font, D.themes[doc.theme][2]));
+        $('copy')?.select();
+    }
+    function options() {
+        for (const b of all('[data-tool]')) b.setAttribute('aria-pressed', b.dataset.tool === tab);
+        left.replaceChildren(node('h2', tab));
+        const append = (...v) => left.append(...v);
+        if (tab === 'Templates') {
+            append(p('Choose a layout to replace the page. Your recipient list stays in place.'));
+            D.layouts.forEach(([label], i) => {
+                const b = btn(label, () => template(i), 'thumb');
+                b.setAttribute('aria-pressed', i === doc.index);
+                append(b);
+                if (!thumbs.has(i))
+                    thumbs.set(
+                        i,
+                        R.build(
+                            { ...D.make(i), link: A.link },
+                            {
+                                name: 'Alexandra Ellis',
+                                course: 'For outstanding work in documentary photography',
+                                date: '15 December 2026',
+                                code: '1234567890',
+                            },
+                        ).then(R.svg),
+                    );
+                thumbs
+                    .get(i)
+                    .then((svg) => {
+                        if (b.isConnected) b.insertAdjacentHTML('afterbegin', svg);
+                    })
+                    .catch(fail);
+            });
+        } else if (tab === 'Page') {
+            append(
+                choice(
+                    'Paper size',
+                    Object.keys(D.sizes).find((k) => D.sizes[k][0] === doc.mw && D.sizes[k][1] === doc.mh) ||
+                        'Custom',
+                    (v) => {
+                        if (D.sizes[v]) resize(...D.sizes[v]);
+                    },
+                    [...Object.keys(D.sizes), 'Custom'],
+                ),
+                pair(
+                    num('Width mm', doc.mw, (v) => resize(v, doc.mh), 25, 650),
+                    num('Height mm', doc.mh, (v) => resize(doc.mw, v), 25, 650),
+                ),
+                btn('Swap orientation', () => resize(doc.mh, doc.mw)),
+                field('Paper color', doc.paper, (v) => edit(() => (doc.paper = v), 'paper'), {
+                    type: 'color',
+                }),
+                field('Snap to center & grid', snap, (v) => (snap = v), { type: 'checkbox' }),
+                btn('Convert to badge', () => {
+                    template(15, doc.theme, { title: 'EXCELLENCE' });
+                }),
+                btn('Blank page', () =>
+                    edit(
+                        () => {
+                            doc.items = [];
+                            selected = -1;
+                        },
+                        null,
+                        true,
+                    ),
+                ),
+                title('Color themes'),
+            );
+            for (const [i, t] of D.themes.entries()) {
+                let b = btn(t[0], () => theme(i), 'theme');
+                for (const c of t.slice(1, 4)) {
+                    const sample = node('span', '', 'swatch');
+                    sample.style.background = c;
+                    b.prepend(sample);
+                }
+                append(b);
+            }
+        } else if (tab === 'Text') {
+            append(
+                btn('Add heading', () => newText('Certificate', 'cinzel', 82), 'main'),
+                btn('Add paragraph', () => newText('Enter your wording', 'lora', 34)),
+                btn('Signature text', () => newText('Signature', 'great-vibes', 65)),
+                title('Insert dynamic text'),
+                p('Fields update with each recipient.'),
+            );
+            for (const k of new Set([
+                'name',
+                'course',
+                'date',
+                'code',
+                'number',
+                ...doc.rows.flatMap((r) => Object.keys(r)),
+            ]))
+                append(
+                    btn('{{' + k + '}}', () =>
+                        newText(
+                            '{{' + k + '}}',
+                            k === 'name' ? 'cormorant-garamond' : 'inter',
+                            k === 'name' ? 85 : 28,
+                        ),
+                    ),
+                );
+        } else if (tab === 'Elements') {
+            const list = node('div', '', 'twins');
+            append(p('Select a vector element to add it.'), list);
+            for (const kind of D.elements) {
+                const b = btn(
+                    kind,
+                    () =>
+                        add(
+                            D.shape(
+                                kind,
+                                600,
+                                H() / 2,
+                                170,
+                                kind === 'Line' ? 3 : kind === 'Divider' ? 18 : 150,
+                                D.themes[doc.theme][3],
+                                kind === 'Frame' ? { stroke: 2 } : {},
+                            ),
+                        ),
+                    'shape',
+                );
+                b.insertAdjacentHTML(
+                    'afterbegin',
+                    '<svg viewBox="-55 -55 110 110">' +
+                        certArt(kind, 96, kind === 'Line' ? 5 : kind === 'Divider' ? 22 : 96)
+                            .map(
+                                ([d, f, t]) =>
+                                    '<path d="' +
+                                    d +
+                                    '" fill="' +
+                                    (f ? 'currentColor' : 'none') +
+                                    '" stroke="currentColor" stroke-width="' +
+                                    (t || 1.2) +
+                                    '"/>',
+                            )
+                            .join('') +
+                        '</svg>',
+                );
+                list.append(b);
+            }
+        } else if (tab === 'Uploads') {
+            append(
+                btn('Upload image', () => $('upload').click(), 'main'),
+                p(
+                    'Drop a PNG, JPEG or WebP on the editor. Keep transparency for logos and signatures. Up to 25 MB and 32 MP. Working images are resized to 3200 px on the long edge.',
+                ),
+                p(
+                    'Select an image for cropping, shape masks, color controls and on-device AI background removal.',
+                ),
+            );
+            for (const [i, e] of doc.items.entries())
+                if (e.type === 'image') append(btn('Image layer ' + (i + 1), () => choose(i)));
+        } else if (tab === 'Recipients') {
+            const body = doc.rows.map((r) => {
+                const { code, ...v } = r;
+                return v;
+            });
+            const names = body.every((r) => Object.keys(r).length === 1 && !r.name.includes(','));
+            let raw = names ? body.map((r) => r.name).join('\n') : Papa.unparse(body);
+            const input = field('Names or CSV', raw, (v) => (raw = v), {
+                area: true,
+                id: 'roster',
+                maxLength: 1000000,
+            });
+            input.lastChild.style.height = '175px';
+            append(
+                input,
+                btn('Apply list', () => applyRows(raw), 'main'),
+                btn('Import CSV', () => $('csv').click()),
+                p(
+                    'Up to 500 rows. Paste one name per line or use a header such as name,course,date,code. Supply codes as ten digits. Unchanged names keep their assigned IDs.',
+                ),
+                btn('CSV example', () =>
+                    download(
+                        new Blob(
+                            [
+                                'name,course,date,grade\r\nMina Patel,Design,15 December 2026,A\r\nAlex Lee,Design,15 December 2026,A',
+                            ],
+                            { type: 'text/csv' },
+                        ),
+                        'example.csv',
+                    ),
+                ),
+                btn('Download register', register),
+                btn('Verification links', () => open('QR codes')),
+            );
+        } else if (tab === 'QR codes') {
+            let raw = doc.link;
+            const url = field('URL pattern', raw, (v) => (raw = v), { area: true, id: 'pattern' });
+            function saveLink() {
+                const v = A.url(raw);
+                url.lastChild.value = raw = v;
+                edit(() => (doc.link = v));
+            }
+            append(
+                url,
+                btn('Save pattern', () => {
+                    saveLink();
+                    msg('URL pattern updated.');
+                }),
+                btn(
+                    'Place QR',
+                    () => {
+                        saveLink();
+                        placement = true;
+                        page.style.cursor = 'crosshair';
+                        outline();
+                        msg('Click on the page to place the QR. Press Escape to cancel.');
+                    },
+                    'main',
+                ),
+                btn('Add ID text', () => newText('ID  {{code}}', 'inter', 22)),
+                title('Selected recipient'),
+                p(row().name + ' · ' + row().code),
+                p(R.qrUrl(doc.link, row().code)),
+                p(
+                    'The link alone does not register a certificate. Register these IDs with your issuer before distribution.',
+                ),
+                btn('Download register', register),
+                btn('Regenerate all IDs', () => {
+                    if (confirm('Replace every ID? Previous QR links will differ.'))
+                        edit(
+                            () => {
+                                let used = new Set(doc.rows.map((r) => r.code));
+                                for (const r of doc.rows) {
+                                    r.code = A.code(used);
+                                    used.add(r.code);
+                                }
+                            },
+                            null,
+                            true,
+                        );
+                }),
+            );
+        } else if (tab === 'Layers') {
+            append(p('Front to back. Select a layer to edit, lock or reorder it.'));
+            for (let i = doc.items.length - 1; i >= 0; i--) {
+                let e = doc.items[i],
+                    b = btn(
+                        i +
+                            1 +
+                            ' · ' +
+                            (e.locked ? 'Locked · ' : '') +
+                            (e.txt || e.kind || e.type).slice(0, 28),
+                        () => choose(i),
+                        'layer',
+                    );
+                b.setAttribute('aria-pressed', i === selected);
+                append(b);
+            }
+            if (el())
+                append(
+                    line(
+                        btn('To back', () => move(-180)),
+                        btn('To front', () => move(180)),
+                    ),
+                    btn(el().hidden ? 'Show layer' : 'Hide layer', () =>
+                        props(el(), 'hidden', !el().hidden, true),
+                    ),
+                );
+        } else if (tab === 'Assistant') {
+            let prompt = '';
+            append(
+                field('Describe the certificate', '', (v) => (prompt = v), {
+                    area: true,
+                    maxLength: 600,
+                    id: 'brief',
+                }),
+                p(
+                    'Try “A formal navy and gold university award for graduation, titled "Academic Excellence".” Put the exact heading in double quotes.',
+                ),
+                btn('Create with AI', () => assist(prompt), 'main'),
+                p(
+                    'MiniLM · 90.4 MB plus vocabulary and about 12 MB of shared runtime on first use. Matches your English brief to curated layouts, colors and award titles. Your draft becomes an editable design. Undo restores the previous page.',
+                ),
+            );
+        } else exportPanel();
+    }
+    function applyRows(raw) {
+        const rows = A.rows(raw, doc.rows);
+        edit(
+            () => {
+                doc.rows = rows;
+                doc.indexRow = 0;
+                formats.batch = rows.length > 1;
+            },
+            null,
+            true,
+        );
+        msg(
+            rows.length +
+                ' recipients ready. Review each preview, then export the register and certificates.',
+        );
+    }
+    const download = (blob, name) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    };
+    function registerData() {
+        const data = doc.rows.map((r, i) => ({ ...row(i), url: R.qrUrl(doc.link, r.code) }));
+        return (
+            '\uFEFF' +
+            Papa.unparse(data, {
+                columns: [...new Set(data.flatMap((r) => Object.keys(r)))],
+                escapeFormulae: true,
+            })
+        );
+    }
+    function register() {
+        download(new Blob([registerData()], { type: 'text/csv' }), 'certificate-register.csv');
+    }
+    function info(t, value) {
+        $('progress').textContent = t;
+        if (value == null) $('meter').removeAttribute('value');
+        else $('meter').value = value;
+    }
+    async function task(label, fn) {
+        if (job) return;
+        const j = (job = {});
+        msg();
+        info(label);
+        $('busy').hidden = false;
+        for (const n of all('.top,.work')) n.inert = true;
+        try {
+            await fn(j);
+        } catch (e) {
+            if (!j.cancelled) fail(e);
+        } finally {
+            j.worker?.terminate();
+            if (job === j) {
+                job = null;
+                $('busy').hidden = true;
+                for (const n of all('.top,.work')) n.inert = false;
+            }
+        }
+    }
+    $('stop').onclick = () => {
+        if (job) {
+            job.cancelled = true;
+            job.worker?.terminate();
+            job.reject?.(Error('Cancelled.'));
+            info('Stopping…');
+            msg('Cancelled.');
+        }
+    };
+    function run(j, fn, data) {
+        const u = URL.createObjectURL(new Blob(['(' + fn.toString() + ')()'], { type: 'text/javascript' }));
+        const wr = (j.worker = new Worker(u));
+        URL.revokeObjectURL(u);
+        return new Promise((resolve, reject) => {
+            j.reject = reject;
+            wr.onerror = (e) => reject(Error(e.message || 'Worker unavailable.'));
+            wr.onmessage = ({ data: r }) =>
+                r.status ? info(r.status) : r.error ? reject(Error(r.error)) : resolve(r);
+            wr.postMessage(data);
+        });
+    }
+    function assist(prompt) {
+        if (!prompt.trim()) throw Error('Describe an occasion, style and colors.');
+        task('Reading design brief…', async (j) => {
+            const titles = [
+                'Certificate of Achievement',
+                'Certificate of Appreciation',
+                'Certificate of Completion',
+                'Certificate of Participation',
+                'Award of Excellence',
+                'Certificate of Membership',
+                'Exhibition Selection',
+                'Diploma of Honor',
+                'First Prize',
+                'Certificate of Service',
+            ];
+            const {
+                picks: [layout, palette, award],
+            } = await run(j, certificateAssistant, {
+                root,
+                prompt,
+                groups: [D.layouts.map((x) => x[5]), D.themes.map((x) => x[4]), titles],
+            });
+            if (j.cancelled) return;
+            let title = prompt.match(/["“]([^"”]{1,110})["”]/)?.[1] || titles[award];
+            const i = /\bbadge\b/i.test(prompt) ? 15 : layout,
+                t = D.themes.findIndex((x) => prompt.toLowerCase().includes(x[0].toLowerCase()));
+            template(i, t < 0 ? palette : t, { title });
+            if (/\bportrait\b/i.test(prompt) && doc.mw > doc.mh) resize(doc.mh, doc.mw);
+            msg(
+                'Created ' +
+                    D.layouts[i][0] +
+                    ' in ' +
+                    D.themes[doc.theme][0] +
+                    '. Select any layer to customize it.',
+            );
+        });
+    }
+    function storeImage(c) {
+        const id = crypto.randomUUID();
+        doc.assets[id] = c.toDataURL();
+        return id;
+    }
+    function upload(f) {
+        task('Reading image…', async (j) => {
+            if (f.size > 25e6 || !['image/jpeg', 'image/png', 'image/webp'].includes(f.type))
+                throw Error('Use PNG, JPEG or WebP up to 25 MB.');
+            const b = await createImageBitmap(f);
+            try {
+                if (b.width * b.height > 32e6) throw Error('Upload images up to 32 MP.');
+                const z = Math.min(1, 3200 / Math.max(b.width, b.height)),
+                    c = R.canvas(b.width * z, b.height * z);
+                c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+                if (j.cancelled) return;
+                const id = storeImage(c),
+                    size = Math.min(375 / c.width, (H() * 0.35) / c.height);
+                add({
+                    type: 'image',
+                    asset: id,
+                    original: id,
+                    x: 600,
+                    y: H() / 2,
+                    w: c.width * size,
+                    h: c.height * size,
+                    opacity: 100,
+                    angle: 0,
+                    ink: '#111111',
+                    cover: false,
+                    mask: 'Rectangle',
+                    panX: 0,
+                    panY: 0,
+                    zoom: 100,
+                    brightness: 100,
+                    contrast: 100,
+                    gray: 0,
+                });
+            } finally {
+                b.close();
+            }
+        });
+    }
+    function mask(portrait) {
+        const e = el();
+        task('Preparing background removal…', async (j) => {
+            const b = await R.image(doc.assets[e.original]),
+                scale = Math.min(512 / Math.min(b.width, b.height), 768 / Math.max(b.width, b.height));
+            const dim = (x) => (portrait ? Math.max(32, Math.round((x * scale) / 32) * 32) : 320),
+                w = dim(b.width),
+                h = dim(b.height),
+                c = R.canvas(w, h),
+                p = c.getContext('2d');
+            p.fillStyle = 'white';
+            p.fillRect(0, 0, w, h);
+            p.drawImage(b, 0, 0, w, h);
+            if (j.cancelled) return;
+            const result = await run(j, window.photoZoneInference, {
+                base: new URL('../content-aware-fill/vendor/', root).href,
+                model: portrait ? 'modnet' : 'u2netp',
+                pixels: p.getImageData(0, 0, w, h).data,
+                w,
+                h,
+            });
+            if (j.cancelled) return;
+            c.width = result.w;
+            c.height = result.h;
+            const im = p.createImageData(c.width, c.height);
+            result.mask.forEach((v, i) => (im.data[i * 4 + 3] = v));
+            p.putImageData(im, 0, 0);
+            const output = R.canvas(b.width, b.height),
+                ctx = output.getContext('2d');
+            ctx.drawImage(b, 0, 0);
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.drawImage(c, 0, 0, b.width, b.height);
+            edit(
+                () => {
+                    e.asset = storeImage(output);
+                },
+                null,
+                true,
+            );
+            msg('Background removed. Use Restore original to revert.');
+        });
+    }
+    function preflight() {
+        const problems = new Set(),
+            rows = formats.batch ? doc.rows.map((r, i) => row(i)) : [row()];
+        for (const e of doc.items.filter((e) => !e.hidden)) {
+            if (e.type === 'qr' && e.w * ratio() < 20)
+                problems.add('A QR is smaller than 20 mm. Test its print size.');
+            if (
+                e.x - e.w / 2 < -0.1 ||
+                e.y - e.h / 2 < -0.1 ||
+                e.x + e.w / 2 > 1200.1 ||
+                e.y + e.h / 2 > H() + 0.1
+            )
+                problems.add('A layer reaches outside the page.');
+            if (e.type === 'text')
+                for (const [, field] of e.txt.matchAll(/\{\{([\w-]+)\}\}/g))
+                    if (rows.some((r) => !Object.hasOwn(r, field) || !r[field]))
+                        problems.add('Missing values for ' + field + '.');
+        }
+        return [...problems].join(' ');
+    }
+    function exportPanel() {
+        const pdf = formats.format.includes('PDF');
+        left.append(
+            choice(
+                'Format',
+                formats.format,
+                (v) => {
+                    formats.format = v;
+                    options();
+                },
+                ['PDF', 'CMYK PDF', 'SVG', 'PNG', 'JPEG'],
+                'format',
+            ),
+            choice(
+                'Recipients',
+                formats.batch ? 'All' : 'Current',
+                (v) => {
+                    formats.batch = v === 'All';
+                    options();
+                },
+                ['Current', 'All'],
+                'scope',
+            ),
+            choice(
+                'Raster resolution',
+                formats.dpi,
+                (v) => (formats.dpi = +v),
+                [150, 300, 450, 600].map((v) => [v, v + ' dpi']),
+                'dpi',
+            ),
+        );
+        if (formats.format === 'JPEG')
+            left.append(range('JPEG quality', formats.quality, (v) => (formats.quality = v), 60, 100));
+        left.append(
+            p(
+                pdf
+                    ? 'One PDF, one page per recipient. Text and ornaments are vector where supported. Resolution controls raster content.'
+                    : 'All recipients are packaged in a ZIP with a CSV register. Output resolution is based on the physical page size.',
+            ),
+            btn('Download ' + formats.format, () => output(false), 'main'),
+        );
+        const issues = preflight();
+        if (issues) left.append(title('Check before printing'), p(issues));
+        if (host) left.append(btn('Save to Cloud', () => output(true)));
+        left.append(
+            btn('Download register', register),
+            p(
+                'CMYK uses DeviceCMYK without an ICC profile. Confirm print requirements before production. Font fallback and images may be rasterized.',
+            ),
+            p('For large batches, PDF is recommended. Raster batches are limited by available memory.'),
+        );
+    }
+    const scripts = new Map();
+    function script(path) {
+        if (!scripts.has(path))
+            scripts.set(
+                path,
+                new Promise((yes, no) => {
+                    const s = node('script');
+                    s.src = new URL(path, root);
+                    s.onload = yes;
+                    s.onerror = () => {
+                        scripts.delete(path);
+                        no(Error('Export library unavailable.'));
+                    };
+                    document.head.append(s);
+                }),
+            );
+        return scripts.get(path);
+    }
+    // Store physical resolution as PNG pHYs or JPEG JFIF density.
+    async function density(blob, dpi) {
+        const b = new Uint8Array(await blob.arrayBuffer());
+        if (blob.type === 'image/jpeg') {
+            if (String.fromCharCode(...b.subarray(6, 10)) === 'JFIF') {
+                b[13] = 1;
+                const view = new DataView(b.buffer);
+                view.setUint16(14, dpi);
+                view.setUint16(16, dpi);
+                return new Blob([b], { type: blob.type });
+            }
+            return blob;
+        }
+        const chunk = new Uint8Array(21),
+            v = new DataView(chunk.buffer);
+        v.setUint32(0, 9);
+        chunk.set([112, 72, 89, 115], 4);
+        v.setUint32(8, Math.round(dpi / 0.0254));
+        v.setUint32(12, Math.round(dpi / 0.0254));
+        chunk[16] = 1;
+        let crc = -1;
+        for (const byte of chunk.subarray(4, 17)) {
+            crc ^= byte;
+            for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+        }
+        v.setUint32(17, ~crc);
+        const blocks = [b.slice(0, 33), chunk],
+            dv = new DataView(b.buffer);
+        for (let pos = 33; pos + 12 <= b.length;) {
+            let next = pos + 12 + dv.getUint32(pos);
+            if (dv.getUint32(pos + 4) !== 0x70485973) blocks.push(b.subarray(pos, next));
+            pos = next;
+        }
+        return new Blob(blocks, { type: blob.type });
+    }
+    function output(cloud) {
+        task('Preparing files…', async (j) => {
+            const { batch, format, dpi, quality } = formats,
+                isPDF = format.includes('PDF'),
+                count = batch ? doc.rows.length : 1;
+            const pixels = doc.mw * doc.mh * (dpi / 25.4) ** 2;
+            if (!isPDF && format !== 'SVG' && pixels > 42000000)
+                throw Error('Choose a lower resolution for this paper size (42 MP per image).');
+            if (isPDF) await script('../csv-to-pdf/vendor/pdfkit.standalone.js');
+            else if (batch) await script('../qr-generator/vendor/jszip/jszip.min.js');
+            const pdf = isPDF ? R.pdf(format === 'CMYK PDF') : null,
+                zip = batch && !isPDF ? new JSZip() : null;
+            const ext = isPDF ? 'pdf' : format === 'JPEG' ? 'jpg' : format.toLowerCase();
+            let file,
+                total = 0,
+                fallback = false;
+            const scale = (dpi * ratio()) / 25.4,
+                cache = new Map();
+            for (let i = 0; i < count; i++) {
+                if (j.cancelled) return;
+                info('Rendering ' + (i + 1) + ' / ' + count, i / count);
+                await new Promise((ok) => setTimeout(ok, 0));
+                const r = row(batch ? i : doc.indexRow),
+                    scene = await R.build(doc, r, scale, cache);
+                fallback ||= scene.items.some((x) => x.fallback);
+                if (isPDF) {
+                    pdf.add(scene);
+                    continue;
+                }
+                if (format === 'SVG') file = new Blob([R.svg(scene)], { type: 'image/svg+xml' });
+                else {
+                    const c = R.raster(scene, dpi);
+                    file = await new Promise((done) =>
+                        c.toBlob(done, format === 'PNG' ? 'image/png' : 'image/jpeg', quality / 100),
+                    );
+                    c.width = 1;
+                }
+                if (!file) throw Error('Encoding failed. Try a smaller output.');
+                if (['PNG', 'JPEG'].includes(format)) file = await density(file, dpi);
+                total += file.size;
+                if (total > 250e6) throw Error('ZIP exceeds 250 MB. Export smaller batches or choose PDF.');
+                if (zip) zip.file(String(i + 1).padStart(3, '0') + '-' + r.code + '.' + ext, file);
+            }
+            if (j.cancelled) return;
+            if (pdf) file = await pdf.finish();
+            if (zip) {
+                zip.file('register.csv', registerData());
+                file = await zip.generateAsync({ type: 'blob' }, (v) =>
+                    info('Packaging files…', v.percent / 100),
+                );
+            }
+            if (j.cancelled) return;
+            const name =
+                (batch ? 'certificates' : 'certificate-' + row().code) +
+                (format === 'CMYK PDF' ? '-cmyk' : '') +
+                '.' +
+                (zip ? 'zip' : ext);
+            if (cloud) {
+                if (!window.PZCCloudSave) throw Error('Cloud service unavailable. Download a local copy.');
+                $('stop').disabled = true;
+                try {
+                    await window.PZCCloudSave.save([{ name, blob: file }], { folder: 'Tools/Certificates' });
+                } finally {
+                    $('stop').disabled = false;
+                }
+            } else download(file, name);
+            msg(
+                count +
+                    ' certificate(s) · ' +
+                    (file.size / 1e6).toFixed(2) +
+                    ' MB' +
+                    (fallback ? ' · Check fallback characters before printing.' : ''),
+            );
+        });
+    }
+    function point(e) {
+        const b = page.getBoundingClientRect();
+        return [((e.clientX - b.left) * 1200) / b.width, ((e.clientY - b.top) * H()) / b.height];
+    }
+    function local(e, x, y) {
+        const a = (-e.angle * Math.PI) / 180;
+        return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
+    }
+    function hit(x, y) {
+        for (let i = doc.items.length - 1; i >= 0; i--) {
+            let e = doc.items[i];
+            if (e.hidden || e.locked) continue;
+            const [u, v] = local(e, x - e.x, y - e.y),
+                dx = e.w / 2 - Math.abs(u),
+                dy = e.h / 2 - Math.abs(v);
+            if (dx >= -3 && dy >= -3 && (e.kind !== 'Frame' || Math.min(dx, dy) < 9)) return i;
+        }
+        return -1;
+    }
+    page.onpointerdown = (e) => {
+        if (e.button !== 0 || drag || job || !doc) return;
+        page.focus({ preventScroll: true });
+        const [x, y] = point(e);
+        if (placement) {
+            placement = false;
+            page.style.cursor = '';
+            const size = Math.min(1200, H()) * 0.16;
+            add(D.qr(clamp(x, size / 2, 1200 - size / 2), clamp(y, size / 2, H() - size / 2), size));
+            msg('QR added for every recipient. Keep the white margin clear.');
+            return;
+        }
+        const resize = e.target === $('selection').firstElementChild;
+        if (!resize) choose(hit(x, y));
+        if (!el() || el().locked) return;
+        drag = { id: e.pointerId, x, y, initial: { ...el() }, resize };
+        page.setPointerCapture(e.pointerId);
+    };
+    page.onpointermove = (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        const [x, y] = point(e),
+            item = el(),
+            d = drag.initial,
+            dx = x - drag.x,
+            dy = y - drag.y;
+        if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 1) return;
+        if (!drag.moved) {
+            remember();
+            drag.moved = true;
+        }
+        if (drag.resize) {
+            const [a, b] = local(d, dx, dy);
+            let w = clamp(d.w + a, 5, 2400),
+                h = clamp(d.h + b, 2, H() * 2);
+            if (d.type === 'qr' || e.shiftKey) {
+                w = Math.min(w, (H() * 2 * d.w) / d.h);
+                h = (w * d.h) / d.w;
+            }
+            const [u, v] = local({ angle: -d.angle }, (w - d.w) / 2, (h - d.h) / 2);
+            item.w = w;
+            item.h = h;
+            item.x = d.x + u;
+            item.y = d.y + v;
+        } else {
+            const align = (v, n) =>
+                !snap || e.altKey
+                    ? v
+                    : Math.abs(v - n / 2) < 8
+                      ? n / 2
+                      : page.classList.contains('grid')
+                        ? (Math.round((v * 20) / n) * n) / 20
+                        : v;
+            item.x = clamp(align(d.x + dx, 1200), 0, 1200);
+            item.y = clamp(align(d.y + dy, H()), 0, H());
+        }
+        outline();
+        const g = $('drawing').querySelector('[data-item="' + selected + '"]');
+        if (g)
+            g.setAttribute(
+                'transform',
+                'translate(' + item.x + ' ' + item.y + ') rotate(' + item.angle + ')',
+            );
+        if (drag.resize) render();
+    };
+    function finish(e) {
+        if (!drag || drag.id !== e.pointerId) return;
+        const moved = drag.moved;
+        drag = null;
+        if (moved) {
+            changed();
+            properties();
+        }
+    }
+    page.onlostpointercapture = page.onpointerup = page.onpointercancel = finish;
+    page.ondblclick = () => {
+        if (el()?.type === 'text') $('copy')?.select();
+    };
+    ui.onkeydown = (e) => {
+        if (job || drag || !doc || ['TEXTAREA', 'INPUT', 'SELECT'].includes(e.target.tagName)) return;
+        const k = e.key.toLowerCase();
+        if (k === 'escape') {
+            placement = false;
+            page.style.cursor = '';
+            choose(-1);
+            msg();
+        }
+        if (e.ctrlKey || e.metaKey) {
+            if (k === 'z') {
+                e.preventDefault();
+                $(e.shiftKey ? 'redo' : 'undo').click();
+            }
+            if (k === 'd') {
+                e.preventDefault();
+                duplicate();
+            }
+            if (k === 'y') {
+                e.preventDefault();
+                $('redo').click();
+            }
+            return;
+        }
+        if (!el() || el().locked) return;
+        if (['delete', 'backspace'].includes(k)) {
+            e.preventDefault();
+            remove();
+        }
+        if (k.startsWith('arrow')) {
+            e.preventDefault();
+            const step = e.shiftKey ? 10 : 1;
+            edit(() => {
+                el().x = clamp(el().x + step * ((k === 'arrowright') - (k === 'arrowleft')), 0, 1200);
+                el().y = clamp(el().y + step * ((k === 'arrowdown') - (k === 'arrowup')), 0, H());
+            }, 'arrow');
+            properties();
+        }
+    };
+    $('fit').onclick = () => {
+        zoom = 1;
+        fit();
+    };
+    for (const k of ['zoomIn', 'zoomOut'])
+        $(k).onclick = () => {
+            zoom = clamp(zoom * (k === 'zoomIn' ? 1.25 : 0.8), 0.5, 5);
+            fit();
+        };
+    $('grid').onclick = () => $('grid').setAttribute('aria-pressed', page.classList.toggle('grid'));
+    $('expand').onclick = async () => {
+        try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else await ui.querySelector('.studio').requestFullscreen();
+        } catch {
+            msg('Fullscreen unavailable.', true);
+        }
+    };
+    document.addEventListener(
+        'fullscreenchange',
+        () => ($('expand').textContent = document.fullscreenElement ? 'Exit' : 'Expand'),
+    );
+    $('undo').onclick = () => restore(undo, redo);
+    $('redo').onclick = () => restore(redo, undo);
+    $('next').onclick = () => preview(doc.indexRow + 1);
+    $('prev').onclick = () => preview(doc.indexRow - 1);
+    $('recipient').onchange = (e) => preview(+e.target.value);
+    $('project').onclick = () => $('json').click();
+    $('download').onclick = () => open('Export');
+    $('keep').onclick = () => {
+        clean();
+        download(
+            new Blob([JSON.stringify({ version: 'PZCert1', doc })], { type: 'application/json' }),
+            'certificate-project.json',
+        );
+    };
+    function replace(value) {
+        page.style.cursor = '';
+        doc = value;
+        undo = [];
+        redo = [];
+        selected = -1;
+        placement = false;
+        drag = null;
+        zoom = 1;
+        editing = null;
+        R.release();
+        formats.batch = doc.rows.length > 1;
+        open('Templates');
+        properties();
+        recipients();
+        render();
+    }
+    for (const k of ['json', 'csv', 'upload'])
+        $(k).onchange = async (e) => {
+            const file = e.target.files[0];
+            e.target.value = '';
+            if (!file) return;
+            try {
+                if (k === 'upload') return upload(file);
+                if (file.size > (k === 'csv' ? 1e6 : 80e6)) throw Error('Choose a smaller file.');
+                const text = await file.text();
+                if (k === 'csv') applyRows(text);
+                else {
+                    const data = JSON.parse(text);
+                    if (data.version !== 'PZCert1') throw Error('Choose a Certificate Maker JSON project.');
+                    A.validate(data.doc, fonts);
+                    if (confirm('Open this project and replace the current draft?')) {
+                        replace(data.doc);
+                        saveLater();
+                    }
+                }
+            } catch (e) {
+                fail(e);
+            }
+        };
+    ui.ondragover = (e) => e.preventDefault();
+    ui.ondrop = (e) => {
+        e.preventDefault();
+        const f = e.dataTransfer.files[0];
+        if (f && doc && !job) upload(f);
+    };
+    async function clear() {
+        clearTimeout(saveTimer);
+        version++;
+        expires = 0;
+        replace(A.fresh());
+        try {
+            await A.store('clear');
+            status('No saved draft');
+        } catch {
+            status('Storage unavailable', true);
+        }
+    }
+    $('clear').onclick = () => {
+        if (confirm('Delete the current draft, including saved images, codes and names, from this browser?'))
+            clear();
+    };
+    async function start() {
+        ui.querySelector('.work').inert = true;
+        ui.querySelector('.top').inert = true;
+        fonts = await (await fetch(root + 'fonts/catalog.json')).json();
+        let current;
+        try {
+            current = await A.store('load');
+            if (current) A.validate(current.value, fonts);
+            status(
+                current
+                    ? 'Draft restored · expires ' + new Date(current.expires).toLocaleString()
+                    : 'Local autosave · 24 hours',
+            );
+        } catch {
+            current = null;
+            status('Draft unavailable · save a project', true);
+        }
+        replace(current?.value || A.fresh());
+        expires = current?.expires || 0;
+        ui.querySelector('.work').inert = false;
+        ui.querySelector('.top').inert = false;
+        msg('Drag a layer to move it. Use the corner to resize, or choose Recipients for batch creation.');
+        setInterval(async () => {
+            if (expires && Date.now() >= expires && !job) {
+                try {
+                    const current = await A.store('load');
+                    if (!current) {
+                        expires = 0;
+                        replace(A.fresh());
+                        status('Draft expired.');
+                    }
+                } catch {
+                    status('Could not check draft storage', true);
+                }
+            }
+        }, 30000);
+    }
+    start().catch(fail);
+})();

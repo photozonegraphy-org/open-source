@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>PhotoZone Certificate Maker | Free Certificate & Badge Designer</title>
+        <meta
+            name="description"
+            content="Design certificates and badges with 470 free font families, custom logos and editable templates. Merge names from CSV, place unique QR codes and export CMYK PDF, SVG, PNG or JPEG."
+        />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/certificate-maker/" />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        <meta property="og:title" content="PhotoZone Certificate Maker" />
+        <meta
+            property="og:description"
+            content="Design certificates and badges with 470 free font families, custom logos and editable templates. Merge names from CSV, place unique QR codes and export CMYK PDF, SVG, PNG or JPEG."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/certificate-maker/" />
+        <meta property="og:type" content="website" />
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="./assets/style.css" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Certificate Maker",
+                        "url": "https://opensource.photozonegraphy.com/certificate-maker/",
+                        "description": "Design certificates and badges with 470 free font families, custom logos and editable templates. Merge names from CSV, place unique QR codes and export CMYK PDF, SVG, PNG or JPEG.",
+                        "applicationCategory": "MultimediaApplication",
+                        "operatingSystem": "Any",
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "PhotoZone Certificate Maker",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/certificate-maker",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/certificate-maker/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How do I create certificates for a whole class?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Pick a design. Open Recipients and paste one name per line or import a UTF-8 CSV with a name header. Optional course, date and code columns customize each certificate. Add your own fields with headers like grade or team. Insert {{grade}} or {{team}} in any text. Review the recipient list, then export everyone as one PDF or ZIP."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How does batch QR placement work?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "In QR codes, enter a public HTTP or HTTPS verification link. Replace the ID with {code}, or paste a link ending in a ten-digit ID. Choose Place QR and click the page. Drag or resize it once. Each row gets a distinct ten-digit code unless you supplied one. Download the CSV register for your issuing system."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does a QR code authenticate a certificate?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The QR contains a link. Generating a code does not create a record in PhotoZone or another verification service. Use an issuer URL you control, register the records separately and test a printed sample. Check for conflicts with previously issued codes."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What should I send to a print shop?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The vector PDF preserves paths for ornaments, QR modules and supported Latin text. CMYK export uses unprofiled DeviceCMYK conversion. It is not a press-specific ICC proof or PDF/X file. Ask your printer about profile, trim and bleed requirements. Photos and fallback glyphs remain raster."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I reuse fonts and artwork?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The bundled Latin font families are distributed under the SIL Open Font License. This project supplies original templates and geometric ornaments. Check rights to every logo, signature and image you upload. Only issue credentials you are authorized to create."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What does the design assistant do?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "An optional on-device language model matches a brief to layouts, palettes and award wording. A layout engine creates editable layers. Separate subject and portrait models remove image backgrounds. Model files load on request."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where is the draft stored?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "This browser saves the active design, uploaded elements, recipients, codes and URL in IndexedDB for 24 hours after your last edit when storage is available. The editor rejects expired drafts and clears them when open or next visited. Download a project to keep it longer. Clear draft removes your local copy."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <script defer src="../qr-generator/vendor/qrcode.js"></script>
+        <script defer src="../csv-to-pdf/vendor/papaparse.min.js"></script>
+        <script defer src="./vendor/opentype.min.js"></script>
+        <script defer src="./src/designs.js"></script>
+        <script defer src="./src/art.js"></script>
+        <script defer src="./src/render.js"></script>
+        <script defer src="./src/mask.js"></script>
+        <script defer src="./src/ai.js"></script>
+        <script defer src="./src/data.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzcert solo">
+            <div class="wrap">
+                <div class="line brand">
+                    <a href="/">PhotoZone Graphy Open Source</a
+                    ><a href="https://photozonegraphy.com/tools/certificate-maker">Website edition ↗</a>
+                </div>
+                <div class="line head">
+                    <div>
+                        <h1>PhotoZone Certificate Maker</h1>
+                        <p>Design one certificate, then personalize the whole set.</p>
+                    </div>
+                    <a href="#guide">Printing, QR codes &amp; source</a>
+                </div>
+                <section class="studio">
+                    <div class="line top">
+                        <div class="row">
+                            <button id="undo">Undo</button><button id="redo">Redo</button
+                            ><button id="project">Open project</button><button id="keep">Save project</button>
+                        </div>
+                        <span id="status" role="status">Opening editor…</span>
+                        <div class="row">
+                            <button id="clear">Clear draft</button
+                            ><button id="download" class="main">Export…</button>
+                        </div>
+                    </div>
+                    <div class="work">
+                        <div id="rail" aria-label="Design tools"></div>
+                        <div id="options"></div>
+                        <div class="middle">
+                            <div class="line util">
+                                <span id="dims"></span>
+                                <div class="row">
+                                    <button id="zoomOut" aria-label="Zoom out">−</button
+                                    ><button id="fit">Fit</button
+                                    ><button id="zoomIn" aria-label="Zoom in">+</button
+                                    ><button id="grid">Grid</button><button id="expand">Expand</button>
+                                </div>
+                            </div>
+                            <div id="viewport">
+                                <div id="page" tabindex="0" aria-label="Design canvas">
+                                    <div id="drawing"></div>
+                                    <div id="selection" hidden><span></span></div>
+                                </div>
+                            </div>
+                            <div class="line bottom">
+                                <div class="row">
+                                    <button id="prev" aria-label="Previous recipient">‹</button
+                                    ><select id="recipient" aria-label="Preview recipient"></select
+                                    ><button id="next" aria-label="Next recipient">›</button>
+                                </div>
+                                <span id="counter"></span>
+                            </div>
+                            <div id="note" role="status"></div>
+                        </div>
+                        <div id="properties"></div>
+                    </div>
+                    <div id="busy" hidden>
+                        <strong id="progress"></strong><progress id="meter"></progress
+                        ><button id="stop">Cancel</button>
+                    </div>
+                </section>
+                <input hidden type="file" id="upload" accept="image/png,image/jpeg,image/webp" /><input
+                    hidden
+                    type="file"
+                    id="csv"
+                    accept=".csv,text/csv"
+                /><input hidden type="file" id="json" accept=".json" />
+                <section class="guide" id="guide">
+                    <div>
+                        <h2>Using Certificate Maker</h2>
+                        <details>
+                            <summary>How do I create certificates for a whole class?</summary>
+                            <p>
+                                Pick a design. Open Recipients and paste one name per line or import a UTF-8
+                                CSV with a name header. Optional course, date and code columns customize each
+                                certificate. Add your own fields with headers like grade or team. Insert
+                                {{grade}} or {{team}} in any text. Review the recipient list, then export
+                                everyone as one PDF or ZIP.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>How does batch QR placement work?</summary>
+                            <p>
+                                In QR codes, enter a public HTTP or HTTPS verification link. Replace the ID
+                                with {code}, or paste a link ending in a ten-digit ID. Choose Place QR and
+                                click the page. Drag or resize it once. Each row gets a distinct ten-digit
+                                code unless you supplied one. Download the CSV register for your issuing
+                                system.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Does a QR code authenticate a certificate?</summary>
+                            <p>
+                                The QR contains a link. Generating a code does not create a record in
+                                PhotoZone or another verification service. Use an issuer URL you control,
+                                register the records separately and test a printed sample. Check for conflicts
+                                with previously issued codes.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>What should I send to a print shop?</summary>
+                            <p>
+                                The vector PDF preserves paths for ornaments, QR modules and supported Latin
+                                text. CMYK export uses unprofiled DeviceCMYK conversion. It is not a
+                                press-specific ICC proof or PDF/X file. Ask your printer about profile, trim
+                                and bleed requirements. Photos and fallback glyphs remain raster.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Can I reuse fonts and artwork?</summary>
+                            <p>
+                                The bundled Latin font families are distributed under the SIL Open Font
+                                License. This project supplies original templates and geometric ornaments.
+                                Check rights to every logo, signature and image you upload. Only issue
+                                credentials you are authorized to create.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>What does the design assistant do?</summary>
+                            <p>
+                                An optional on-device language model matches a brief to layouts, palettes and
+                                award wording. A layout engine creates editable layers. Separate subject and
+                                portrait models remove image backgrounds. Model files load on request.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Where is the draft stored?</summary>
+                            <p>
+                                This browser saves the active design, uploaded elements, recipients, codes and
+                                URL in IndexedDB for 24 hours after your last edit when storage is available.
+                                The editor rejects expired drafts and clears them when open or next visited.
+                                Download a project to keep it longer. Clear draft removes your local copy.
+                            </p>
+                        </details>
+                    </div>
+                    <div>
+                        <h2>Open-source certificate design</h2>
+                        <p>
+                            PhotoZone Certificate Maker combines a visual page editor, a CSV merge tool and a
+                            batch QR generator. Use it for workshops, exhibitions, course completion,
+                            competitions and membership badges. Review long names and spacing before printing.
+                        </p>
+                        <p>
+                            The
+                            <a href="https://opensource.photozonegraphy.com/certificate-maker/"
+                                >standalone editor</a
+                            >
+                            and website use the same rendering code. Inspect the
+                            <a
+                                href="https://github.com/photozonegraphy-org/open-source/tree/main/certificate-maker"
+                                >MIT-licensed source, templates and tests</a
+                            >, run the app locally or adapt the layouts for your organization. Fonts, models
+                            and libraries retain their
+                            <a
+                                href="https://github.com/photozonegraphy-org/open-source/blob/main/certificate-maker/THIRD_PARTY_NOTICES.md"
+                                >individual licenses</a
+                            >.
+                        </p>
+                        <p>
+                            For related work, try
+                            <a href="https://photozonegraphy.com/tools/qr-generator">QR Generator</a>,
+                            <a href="https://photozonegraphy.com/tools/bg-remover">Background Remover</a> or
+                            <a href="https://photozonegraphy.com/tools/csv-to-pdf">CSV to PDF</a>.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>
