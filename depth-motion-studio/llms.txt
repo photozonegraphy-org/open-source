@@ -1,0 +1,9 @@
+# PhotoZone Depth Motion Studio
+
+[Standalone editor](https://opensource.photozonegraphy.com/depth-motion-studio/) · [Website](https://photozonegraphy.com/tools/depth-motion-studio)
+
+Animate a single photograph in a browser. Keep the original file. Projects store a flattened working copy, edited depth and settings. They do not retain edit history, original metadata or sensor permission.
+
+Supports on-demand scene depth, U²-Net and MODNet masks, manual depth painting, cinematic camera paths, interactive HTML, MP4, WebM, GIF and PNG. Browser codec and sensor support varies. Processing is local. The website can save supported renders to Cloud on request.
+
+- [Source and setup](https://github.com/photozonegraphy-org/open-source/tree/main/depth-motion-studio)

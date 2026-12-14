@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>PhotoZone Depth Motion Studio | 2.5D Parallax Generator</title>
+        <meta
+            name="description"
+            content="Animate a single photograph with on-device AI depth estimation, editable parallax layers and looping camera moves. Export MP4, WebM, GIF or interactive HTML."
+        />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/depth-motion-studio/" />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        <meta property="og:title" content="PhotoZone Depth Motion Studio" />
+        <meta
+            property="og:description"
+            content="Animate a single photograph with on-device AI depth estimation, editable parallax layers and looping camera moves. Export MP4, WebM, GIF or interactive HTML."
+        />
+        <meta
+            property="og:image"
+            content="https://opensource.photozonegraphy.com/depth-motion-studio/assets/lake.jpg"
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/depth-motion-studio/" />
+        <meta property="og:type" content="website" />
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="./assets/style.css" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Depth Motion Studio",
+                        "url": "https://opensource.photozonegraphy.com/depth-motion-studio/",
+                        "description": "Animate a single photograph with on-device AI depth estimation, editable parallax layers and looping camera moves. Export MP4, WebM, GIF or interactive HTML.",
+                        "applicationCategory": "MultimediaApplication",
+                        "operatingSystem": "Any",
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "PhotoZone Depth Motion Studio",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/depth-motion-studio",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/depth-motion-studio/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How do I animate a photo?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Open a JPG, PNG or WebP. The starter map treats the bottom as near. In Depth, choose a scene or subject model, import a matching grayscale map or paint your own. In Camera, start with a short slide. Use the timeline to check the edges before exporting."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What does the depth map mean?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "White moves as the foreground and black as the background. Gray represents intermediate layers. The AI estimates relative distance. It cannot see behind an object. The renderer extends neighboring colors under closer layers. For halos, reduce travel or smooth and repaint the boundary."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which model should I use?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Depth Anything V2 Small estimates relative depth for a whole scene. U²-Net Portable isolates a main subject. MODNet targets people. For portraits, run scene depth first, then use Lift subject with MODNet. Each model runs locally and only loads when selected and run."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I embed the animation?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Download Interactive HTML and open the file directly or use it inside an iframe. The photo, depth, settings and playback code are embedded. Allow scripts and serve over HTTPS for tilt. Motion sensors need permission on some devices. A reduced-motion preference pauses autoplay."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where are my photos processed?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The editor processes images locally. Models may stay in your browser cache. Project and HTML exports include the working photo and map. Share them only if you want others to have those images."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What can I export?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "MP4 uses H.264 and WebM uses VP9 or VP8 where supported by your browser. GIF has a limited color palette. Video and GIF use the timeline path, independent of your pointer and phone. Choose HTML for live interaction."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <script defer src="./src/scene.js"></script>
+        <script defer src="./src/ai.js"></script>
+        <script defer src="./src/export.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzdm solo">
+            <div class="shell">
+                <div class="line brand">
+                    <a href="/">PhotoZone Graphy Open Source</a
+                    ><a href="https://photozonegraphy.com/tools/depth-motion-studio">Website edition ↗</a>
+                </div>
+                <div class="line head">
+                    <div>
+                        <h1>PhotoZone Depth Motion Studio</h1>
+                        <p>Turn a still photograph into a looping 2.5D scene.</p>
+                    </div>
+                    <a href="#guide">How it works &amp; source</a>
+                </div>
+                <div class="line tools">
+                    <div class="row">
+                        <button class="primary" id="open">Open photo</button><button id="demo">Example</button
+                        ><button id="clear">Clear</button>
+                    </div>
+                    <span id="name">Drop a photo here</span>
+                    <div class="row">
+                        <button id="load">Open project</button><button id="save">Save project</button
+                        ><button class="primary" id="export">Export…</button>
+                    </div>
+                </div>
+                <input hidden type="file" id="photo" accept="image/jpeg,image/webp,image/png" /><input
+                    hidden
+                    type="file"
+                    id="depthFile"
+                    accept="image/png,image/jpeg,image/webp"
+                /><input hidden type="file" id="project" accept=".json" />
+                <div class="board">
+                    <div class="left">
+                        <section class="monitor">
+                            <div class="line modes">
+                                <div class="row">
+                                    <button data-view="Motion">Motion</button
+                                    ><button data-view="Original">Original</button
+                                    ><button data-view="Depth">Depth</button
+                                    ><button data-view="Overlay">Overlay</button>
+                                </div>
+                                <button id="full">Expand</button>
+                            </div>
+                            <div id="stage">
+                                <canvas id="out" aria-label="Motion preview and depth painting"></canvas>
+                                <div id="ring" hidden></div>
+                                <button id="pick" hidden>Choose a photograph</button>
+                            </div>
+                            <div class="timeline">
+                                <button id="play">Play</button
+                                ><input
+                                    type="range"
+                                    aria-label="Timeline"
+                                    id="time"
+                                    min="0"
+                                    max="1000"
+                                    value="0"
+                                /><output id="clock"></output>
+                            </div>
+                            <div class="line details">
+                                <span id="stats"></span
+                                ><span id="hint">Move the pointer over the preview</span>
+                            </div>
+                        </section>
+                        <div id="notice" role="status"></div>
+                        <div class="line" id="busy" hidden>
+                            <progress id="meter"></progress><strong id="progress"></strong
+                            ><button id="stop">Cancel</button>
+                        </div>
+                    </div>
+                    <section class="inspector">
+                        <div class="tabs">
+                            <button data-tab="Camera">Camera</button><button data-tab="Depth">Depth</button
+                            ><button data-tab="Paint">Paint</button><button data-tab="Look">Look</button
+                            ><button data-tab="Export">Export</button>
+                        </div>
+                        <div id="panel"></div>
+                    </section>
+                </div>
+                <section class="guide" id="guide">
+                    <div>
+                        <h2>Working with depth</h2>
+                        <details>
+                            <summary>How do I animate a photo?</summary>
+                            <p>
+                                Open a JPG, PNG or WebP. The starter map treats the bottom as near. In Depth,
+                                choose a scene or subject model, import a matching grayscale map or paint your
+                                own. In Camera, start with a short slide. Use the timeline to check the edges
+                                before exporting.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>What does the depth map mean?</summary>
+                            <p>
+                                White moves as the foreground and black as the background. Gray represents
+                                intermediate layers. The AI estimates relative distance. It cannot see behind
+                                an object. The renderer extends neighboring colors under closer layers. For
+                                halos, reduce travel or smooth and repaint the boundary.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Which model should I use?</summary>
+                            <p>
+                                Depth Anything V2 Small estimates relative depth for a whole scene. U²-Net
+                                Portable isolates a main subject. MODNet targets people. For portraits, run
+                                scene depth first, then use Lift subject with MODNet. Each model runs locally
+                                and only loads when selected and run.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Can I embed the animation?</summary>
+                            <p>
+                                Download Interactive HTML and open the file directly or use it inside an
+                                iframe. The photo, depth, settings and playback code are embedded. Allow
+                                scripts and serve over HTTPS for tilt. Motion sensors need permission on some
+                                devices. A reduced-motion preference pauses autoplay.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Where are my photos processed?</summary>
+                            <p>
+                                The editor processes images locally. Models may stay in your browser cache.
+                                Project and HTML exports include the working photo and map. Share them only if
+                                you want others to have those images.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>What can I export?</summary>
+                            <p>
+                                MP4 uses H.264 and WebM uses VP9 or VP8 where supported by your browser. GIF
+                                has a limited color palette. Video and GIF use the timeline path, independent
+                                of your pointer and phone. Choose HTML for live interaction.
+                            </p>
+                        </details>
+                    </div>
+                    <div>
+                        <h2>Open-source parallax editor</h2>
+                        <p>
+                            PhotoZone Depth Motion Studio combines an editable grayscale depth map with a
+                            layered Canvas renderer. It moves near and distant surfaces at different speeds.
+                            Camera paths repeat over a full cycle, so a loop needs no duplicated final frame.
+                        </p>
+                        <p>
+                            The
+                            <a href="https://opensource.photozonegraphy.com/depth-motion-studio/"
+                                >standalone edition</a
+                            >
+                            includes the same editor, local inference and export tools. Inspect the
+                            <a
+                                href="https://github.com/photozonegraphy-org/open-source/tree/main/depth-motion-studio"
+                                >MIT-licensed source</a
+                            >, run it locally or adapt the self-contained HTML player for a portfolio. Models
+                            and libraries have separate
+                            <a
+                                href="https://github.com/photozonegraphy-org/open-source/blob/main/depth-motion-studio/THIRD_PARTY_NOTICES.md"
+                                >licenses</a
+                            >.
+                        </p>
+                        <p>
+                            Also try
+                            <a href="https://photozonegraphy.com/tools/bg-remover">Background Remover</a>,
+                            <a href="https://photozonegraphy.com/tools/content-aware-fill"
+                                >Content-Aware Fill</a
+                            >
+                            and <a href="https://photozonegraphy.com/tools/mesh-warping">Mesh Warping</a>.
+                        </p>
+                        <small
+                            >Example photograph ·
+                            <a href="https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg"
+                                >Moraine Lake by Gorgo</a
+                            >, public domain.</small
+                        >
+                    </div>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

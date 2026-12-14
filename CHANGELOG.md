@@ -8,6 +8,8 @@ Notable changes to the PhotoZone Graphy open-source collection are documented he
 
 ## [Unreleased]
 
+- Added [PhotoZone Depth Motion Studio](./depth-motion-studio/) for local parallax animation and interactive exports.
+
 - Added [Image Forensics Studio](./image-forensics/) with pixel analysis, JPEG inspection, metadata comparison, optional AI models and C2PA checks.
 
 - Added [Star Trail Stacking](./star-trail-stacking/) with nine blending modes, dark calibration, sky masks and full-resolution export.
