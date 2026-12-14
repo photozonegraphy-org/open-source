@@ -1,0 +1,7 @@
+# PhotoZone Graphy Content-Aware Fill
+
+> Browser-based object removal and local photo repair. Select an object, protect nearby details and compare a preview before applying. LaMa estimates missing pixels from a 512 × 512 context crop. Texture, Smooth and Clone work without downloading the AI model. Export PNG, JPEG or WebP at the original dimensions.
+
+- [Standalone editor](https://opensource.photozonegraphy.com/content-aware-fill/). Photo processing stays on device.
+- [Website editor](https://photozonegraphy.com/tools/content-aware-fill). Cloud saving is optional.
+- [Usage, limitations and local setup](https://github.com/photozonegraphy-org/open-source/tree/main/content-aware-fill)

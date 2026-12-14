@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <link rel="icon" href="data:," />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Open Source Content-Aware Fill · AI Object Remover | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Remove objects from photos using on-device AI inpainting, texture matching, smooth interpolation or a clone source. Refine a mask and compare full-resolution repairs."
+        />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/content-aware-fill/" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta property="og:title" content="Content-Aware Fill | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Remove objects from photos using on-device AI inpainting, texture matching, smooth interpolation or a clone source. Refine a mask and compare full-resolution repairs."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/content-aware-fill/" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Content-Aware Fill | PhotoZone Graphy" />
+        <meta
+            name="twitter:description"
+            content="Remove objects from photos using on-device AI inpainting, texture matching, smooth interpolation or a clone source. Refine a mask and compare full-resolution repairs."
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Graphy Content-Aware Fill",
+                        "url": "https://opensource.photozonegraphy.com/content-aware-fill/",
+                        "description": "Remove objects from photos using on-device AI inpainting, texture matching, smooth interpolation or a clone source. Refine a mask and compare full-resolution repairs.",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Any",
+                        "featureList": [
+                            "LaMa inpainting",
+                            "Object removal",
+                            "Texture matching",
+                            "Clone sampling",
+                            "Local masking"
+                        ],
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Content-Aware Fill",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/content-aware-fill",
+                        "url": "https://opensource.photozonegraphy.com/content-aware-fill/",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/content-aware-fill/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How do I remove an object?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Paint over the entire object and its shadow. Mark important nearby details in green. Choose Fill selection. Inspect the repair at 100%, adjust Blend and apply before starting the next repair."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which method should I use?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "AI reconstructs missing content using LaMa. Texture matches a clean patch from the photo. Smooth interpolates gradients. Clone copies pixels from a point you choose. Repair distant objects separately for better detail."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does AI recover what was behind the object?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. It predicts plausible pixels. Check straight lines, faces and lettering carefully. A clone sample can give more control over patterns."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does my image leave my browser?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "All repair methods run on your device. This standalone editor has no analytics or upload endpoint."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Is the output full resolution?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The output keeps the original dimensions. AI reconstructs a square neighborhood at 512 × 512, then maps the repair back to the original. Only the expanded selection is blended. Choose PNG for lossless export."
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Content-Aware Fill",
+                                "item": "https://opensource.photozonegraphy.com/content-aware-fill/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/studio.css" />
+        <script defer src="./src/engine.js"></script>
+        <script defer src="./src/worker.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzfill">
+            <div class="inner">
+                <nav><a href="../">PhotoZone Graphy Open Source</a> / Image editing</nav>
+                <div class="title">
+                    <div>
+                        <h1>Content-Aware Fill</h1>
+                        <p>Paint over distractions, rebuild the background and refine the edges.</p>
+                    </div>
+                    <a href="#open-source">About the open-source project</a>
+                </div>
+
+                <div class="site-info">
+                    <b>Local processing</b
+                    ><span>Drop or paste a photo up to 40 MB and 12 MP. AI is optional.</span
+                    ><a href="../bg-remover/">Background Remover</a
+                    ><a href="../color-palette-extractor/">Palette Extractor</a>
+                </div>
+                <div class="desk pad row" id="toolbar">
+                    <div class="tabs">
+                        <button class="primary" id="open">Open photo</button
+                        ><input
+                            id="file"
+                            hidden
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp,image/avif,image/bmp,image/gif"
+                        /><button id="sample">Example</button><button id="clear">Clear</button>
+                    </div>
+                    <div>
+                        <b id="fileName">Choose a photo</b
+                        ><small id="dimensions">Or drop or paste an image</small>
+                    </div>
+                    <div class="tabs">
+                        <button id="original">Revert photo</button
+                        ><button class="primary" id="save" disabled>Download PNG</button>
+                    </div>
+                </div>
+                <div id="warning" role="alert"></div>
+                <div class="work">
+                    <section class="desk viewer">
+                        <div class="pad row">
+                            <div class="tabs" id="modes">
+                                <button data-view="Selection">Selection</button
+                                ><button data-view="Result">Result</button
+                                ><button data-view="Compare">Compare</button
+                                ><button data-view="Original">Original</button>
+                            </div>
+                            <div class="tabs">
+                                <select id="zoom" aria-label="Preview zoom">
+                                    <option>Fit</option>
+                                    <option>50%</option>
+                                    <option>100%</option>
+                                    <option>200%</option>
+                                    <option>400%</option>
+                                    <option>800%</option></select
+                                ><button id="full">Expand</button>
+                            </div>
+                        </div>
+                        <div id="stage">
+                            <canvas id="preview" aria-label="Photo selection and repair preview"></canvas>
+                            <p id="empty">Drop a photo here</p>
+                            <span id="brushCursor" hidden></span>
+                        </div>
+                        <div class="processing pad" hidden id="loading">
+                            <i></i>
+                            <div><b id="activity"></b><small id="seconds"></small></div>
+                            <button id="stop">Cancel</button>
+                        </div>
+                        <progress value="0" max="100" hidden id="progress"></progress>
+                        <div class="pad stack">
+                            <div id="wipeBox" hidden>
+                                <label
+                                    >Before / after<output>50</output
+                                    ><input type="range" id="wipe" min="0" max="100" value="50"
+                                /></label>
+                            </div>
+                            <div class="row">
+                                <div><b id="area"></b><small id="status" role="status"></small></div>
+                                <div class="tabs">
+                                    <button id="discard">Discard</button
+                                    ><button id="apply">Apply repair</button
+                                    ><button id="generate" class="primary">Fill selection</button>
+                                </div>
+                            </div>
+                            <small id="hint"
+                                >Paint over the object, including shadows. Zoom in for fine edges. Hold Space
+                                to pan.</small
+                            >
+                        </div>
+                    </section>
+                    <div class="desk editor">
+                        <div id="panels">
+                            <button data-tab="Select">Select</button><button data-tab="Fill">Fill</button
+                            ><button data-tab="Blend">Blend</button><button data-tab="Export">Export</button>
+                        </div>
+                        <div data-pane="Select">
+                            <section class="stack pad">
+                                <h3>Selection tools</h3>
+                                <div id="actions">
+                                    <button data-action="Remove">Remove</button
+                                    ><button data-action="Protect">Protect</button
+                                    ><button data-action="Erase">Erase</button>
+                                </div>
+                                <small
+                                    >Red marks the repair. Green keeps pixels unchanged, including during
+                                    expansion.</small
+                                >
+                                <div id="shapes">
+                                    <button data-shape="Brush">Brush</button
+                                    ><button data-shape="Lasso">Lasso</button
+                                    ><button data-shape="Rectangle">Rectangle</button
+                                    ><button data-shape="Ellipse">Ellipse</button
+                                    ><button data-shape="Wand">Wand</button
+                                    ><button data-shape="Pan">Pan</button>
+                                </div>
+                                <label
+                                    >Brush diameter (px)<output>36</output
+                                    ><input type="range" id="size" min="1" max="300" value="36"
+                                /></label>
+                                <div class="stack" id="wand" hidden>
+                                    <label
+                                        >Color tolerance<output>28</output
+                                        ><input
+                                            type="range"
+                                            id="tolerance"
+                                            min="0"
+                                            max="120"
+                                            value="28" /></label
+                                    ><label
+                                        ><input type="checkbox" id="connected" checked />Connected pixels
+                                        only</label
+                                    >
+                                </div>
+                                <label
+                                    >Mask visibility (%)<output>56</output
+                                    ><input type="range" id="overlay" min="10" max="100" value="56"
+                                /></label>
+                                <div class="tabs">
+                                    <button id="undo">Undo</button><button id="redo">Redo</button
+                                    ><button id="wipeMask">Clear mask</button>
+                                </div>
+                                <div class="pair">
+                                    <button id="grow">Grow 2 px</button
+                                    ><button id="shrink">Shrink 2 px</button>
+                                </div>
+                            </section>
+                            <section class="stack pad">
+                                <h3>Automatic selection</h3>
+                                <label
+                                    >Detect<select id="model">
+                                        <option>Main subject</option>
+                                        <option>Portrait</option>
+                                    </select></label
+                                ><button id="detect">Select subject with AI</button
+                                ><small
+                                    >Uses the Background Remover models on this device. Review the mask before
+                                    filling.</small
+                                ><button id="alpha">Select transparent areas</button>
+                            </section>
+                            <section class="stack pad">
+                                <h3>Mask exchange</h3>
+                                <button id="maskSave">Download mask PNG</button
+                                ><label
+                                    >Import mask<input
+                                        type="file"
+                                        id="maskFile"
+                                        accept="image/png,image/webp,image/jpeg" /></label
+                                ><small
+                                    >White or red selects. Green protects. Black and transparent pixels stay
+                                    neutral. Use the same aspect ratio.</small
+                                >
+                            </section>
+                        </div>
+                        <div data-pane="Fill" hidden>
+                            <section class="stack pad">
+                                <h3>Reconstruction</h3>
+                                <div id="methods">
+                                    <button data-method="AI">AI</button
+                                    ><button data-method="Texture">Texture</button
+                                    ><button data-method="Smooth">Smooth</button
+                                    ><button data-method="Clone">Clone</button>
+                                </div>
+                                <p id="methodInfo"></p>
+                                <div class="stack" id="contextBox">
+                                    <label
+                                        >AI context (%)<output>230</output
+                                        ><input
+                                            type="range"
+                                            id="context"
+                                            min="140"
+                                            max="440"
+                                            value="230" /></label
+                                    ><small
+                                        >Increase context for larger structures. Decrease it for small
+                                        details.</small
+                                    >
+                                </div>
+                                <div id="cloneBox" hidden class="stack">
+                                    <button id="pick">Pick source on photo</button
+                                    ><small id="sourceNote">Click the center of the area to copy.</small>
+                                </div>
+                                <label
+                                    >Expand repair (px)<output>3</output
+                                    ><input type="range" id="expand" min="0" max="32" value="3" /></label
+                                ><label
+                                    >Inside feather (px)<output>2</output
+                                    ><input type="range" id="feather" min="0" max="32" value="2" /></label
+                                ><small
+                                    >Expansion adds a margin around red pixels. Feathering softens the inside
+                                    edge of this expanded area.</small
+                                ><button class="primary" id="run">Fill selection</button>
+                            </section>
+                            <section class="stack pad">
+                                <h3>Workflow</h3>
+                                <p>
+                                    Preview the repair, then Apply repair to keep editing. Download includes
+                                    the current preview. Undo restores earlier selections and applied edits
+                                    while this tab is open.
+                                </p>
+                            </section>
+                        </div>
+                        <div data-pane="Blend" hidden>
+                            <section class="stack pad">
+                                <h3>Match the surrounding photo</h3>
+                                <small
+                                    >Changes appear live on the filled area only. Unselected pixels are
+                                    preserved.</small
+                                ><label
+                                    >Edge color match (%)<output>85</output
+                                    ><input
+                                        type="range"
+                                        id="matchColor"
+                                        min="0"
+                                        max="100"
+                                        value="85" /></label
+                                ><label
+                                    >Repair opacity (%)<output>100</output
+                                    ><input type="range" id="opacity" min="0" max="100" value="100" /></label
+                                ><label
+                                    >Brightness<output>0</output
+                                    ><input type="range" id="exposure" min="-65" max="65" value="0" /></label
+                                ><label
+                                    >Contrast<output>100</output
+                                    ><input
+                                        type="range"
+                                        id="contrast"
+                                        min="30"
+                                        max="180"
+                                        value="100" /></label
+                                ><label
+                                    >Saturation<output>100</output
+                                    ><input
+                                        type="range"
+                                        id="saturation"
+                                        min="0"
+                                        max="200"
+                                        value="100" /></label
+                                ><label
+                                    >Warmth<output>0</output
+                                    ><input type="range" id="warmth" min="-50" max="50" value="0" /></label
+                                ><label
+                                    >Texture grain<output>0</output
+                                    ><input type="range" id="grain" min="0" max="55" value="0" /></label
+                                ><button id="resetBlend">Reset blending</button
+                                ><button id="compare">Compare with previous image</button>
+                            </section>
+                        </div>
+                        <div data-pane="Export" hidden>
+                            <section class="stack pad">
+                                <h3>Full-resolution export</h3>
+                                <label
+                                    >Format<select id="format">
+                                        <option>PNG</option>
+                                        <option>JPG</option>
+                                        <option>WebP</option>
+                                    </select></label
+                                ><label
+                                    >JPG / WebP quality<output>96</output
+                                    ><input type="range" id="quality" min="25" max="100" value="96" /></label
+                                ><label
+                                    >JPEG background<input type="color" id="matte" value="#ffffff" /></label
+                                ><label
+                                    >Download name<input
+                                        id="filename"
+                                        type="text"
+                                        maxlength="100"
+                                        value="repaired" /></label
+                                ><small id="exportInfo"></small
+                                ><button class="primary" id="save2">Download image</button
+                                ><small
+                                    >Use PNG to preserve decoded pixels without lossy compression. Original
+                                    EXIF is omitted. Preview overlays never appear in exports.</small
+                                >
+                            </section>
+                        </div>
+                        <button class="primary" id="jump">View photo ↑</button>
+                    </div>
+                </div>
+
+                <article id="open-source">
+                    <h2>About the open-source photo repair editor</h2>
+                    <p>
+                        PhotoZone Graphy publishes the
+                        <a
+                            href="https://github.com/photozonegraphy-org/open-source/tree/main/content-aware-fill"
+                            >selection tools, local fill engine and tests</a
+                        >
+                        under the MIT license. The
+                        <a href="https://opensource.photozonegraphy.com/content-aware-fill/"
+                            >standalone editor</a
+                        >
+                        and the
+                        <a href="https://photozonegraphy.com/tools/content-aware-fill">website edition</a>
+                        share the same processing code. The AI option uses the LaMa inpainting model through
+                        ONNX Runtime Web. It loads about 74 MB of model and runtime data on first use. Other
+                        fill methods need no model.
+                    </p>
+                    <p>
+                        For offline editing, download the project and run
+                        <code>node content-aware-fill/bin/serve.mjs</code> from the repository root. Read the
+                        <a href="./README.md">guide</a> and <a href="./THIRD_PARTY_NOTICES.md">licenses</a>.
+                        Example photograph by Rachel Michetti.
+                    </p>
+                    <p>
+                        For other edits, try <a href="../seam-carving/">Seam Carving</a> to resize around a
+                        subject, <a href="../bg-blur/">Background Blur</a> to soften distractions or
+                        <a href="../image-converter/">Image Converter</a> for unsupported inputs.
+                    </p>
+                </article>
+                <article>
+                    <h2>Common questions</h2>
+                    <details>
+                        <summary>How do I remove an object?</summary>
+                        <p>
+                            Paint over the entire object and its shadow. Mark important nearby details in
+                            green. Choose Fill selection. Inspect the repair at 100%, adjust Blend and apply
+                            before starting the next repair.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Which method should I use?</summary>
+                        <p>
+                            AI reconstructs missing content using LaMa. Texture matches a clean patch from the
+                            photo. Smooth interpolates gradients. Clone copies pixels from a point you choose.
+                            Repair distant objects separately for better detail.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Does AI recover what was behind the object?</summary>
+                        <p>
+                            No. It predicts plausible pixels. Check straight lines, faces and lettering
+                            carefully. A clone sample can give more control over patterns.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Does my image leave my browser?</summary>
+                        <p>
+                            All repair methods run on your device. This standalone editor has no analytics or
+                            upload endpoint.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Is the output full resolution?</summary>
+                        <p>
+                            The output keeps the original dimensions. AI reconstructs a square neighborhood at
+                            512 × 512, then maps the repair back to the original. Only the expanded selection
+                            is blended. Choose PNG for lossless export.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

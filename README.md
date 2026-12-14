@@ -24,6 +24,7 @@ PhotoZone Graphy is a digital platform focused on photography, creative technolo
 | Universal Image Converter | Convert image batches, camera files, static SVG and PDF pages locally. | [Documentation](./image-converter/README.md) · [Open tool](./image-converter/) | Browser tool |
 | Passport Photo Maker | Prepare passport and visa photos with local face detection, size lookup, compression and print sheets. | [Documentation](./passport-photo/README.md) · [Open tool](./passport-photo/) | Browser tool |
 | Seam Carving | Content-aware resizing with subject masks, seam playback and color analysis. | [Documentation](./seam-carving/README.md) · [Open tool](./seam-carving/) | Browser tool |
+| Content-Aware Fill | Inpaint a masked area with local AI or sample from the original photo. | [Documentation](./content-aware-fill/README.md) · [Open tool](./content-aware-fill/) | Browser tool |
 | EXIF Photo Border Generator | Add camera settings, captions and effects to photos and create PDF contact sheets. | [Documentation](./exif-photo-border/README.md) · [Open tool](./exif-photo-border/) | Browser tool |
 | CSV to PDF Converter | Create branded PDF tables with a live preview. | [Documentation](./csv-to-pdf/README.md) · [Open tool](./csv-to-pdf/) | Browser tool |
 | Background Blur | AI and manual background blur, editable focus masks, bokeh, color and crops. | [Documentation](./bg-blur/README.md) · [Open tool](./bg-blur/) | Browser tool |
