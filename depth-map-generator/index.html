@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>PhotoZone Depth Studio | AI Depth Map Generator</title>
+        <meta
+            name="description"
+            content="Generate and paint relative depth maps, preview a 3D relief, adjust bokeh, fog and lighting, export grayscale 16-bit PNG and printable STL, or animate photos with parallax."
+        />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/depth-map-generator/" />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        <meta property="og:title" content="PhotoZone Depth Studio" />
+        <meta
+            property="og:description"
+            content="Generate and paint relative depth maps, preview a 3D relief, adjust bokeh, fog and lighting, export grayscale 16-bit PNG and printable STL, or animate photos with parallax."
+        />
+        <meta
+            property="og:image"
+            content="https://opensource.photozonegraphy.com/depth-motion-studio/assets/lake.jpg"
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/depth-map-generator/" />
+        <meta property="og:type" content="website" />
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="./assets/style.css" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Depth Studio",
+                        "url": "https://opensource.photozonegraphy.com/depth-map-generator/",
+                        "description": "Generate and paint relative depth maps, preview a 3D relief, adjust bokeh, fog and lighting, export grayscale 16-bit PNG and printable STL, or animate photos with parallax.",
+                        "applicationCategory": "MultimediaApplication",
+                        "operatingSystem": "Any",
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "PhotoZone Depth Studio",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/depth-map-generator",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/depth-map-generator/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How do I make a depth map?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Open a JPEG, PNG or WebP. Choose a scene model and press Generate depth. Near surfaces appear white, distant surfaces black. For a map you already have, choose Import map. Corrections use the Paint tab."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which model should I choose?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Start with V2 Quick. V2 Float keeps full model weights. V3 Base uses a different architecture and needs substantially more memory. It downloads from Hugging Face only on request. Portrait and Object produce subject masks for local corrections. They do not estimate full scene depth."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I recover real distances?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "These models estimate relative depth. A photograph can hide surfaces and confuse depth at glass, reflections, fine hair and sky. Inspect the map and adjust local errors. Larger models and 16-bit files cannot guarantee real distances."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do I use the lens tools?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "In Effects, click on the area that should stay sharp. Increase the blur radius and adjust the in-focus band. Use the depth range to isolate an area for color grading or export a cutout. The fog and light controls affect the whole scene."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I print the relief?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "STL converts the edited map to a closed height field with a flat base. Set the physical width, base thickness and relief height. Choose millimeters in your slicer, check wall thickness and inspect a slice preview before printing. The back of an object cannot be recovered from one photograph."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where are my images processed?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Your photo and map are processed in this browser. Model hosts receive download requests. The Motion project includes both the working photo and an 8-bit map. Keep the 16-bit file separately for editing."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <script defer src="./src/files.js"></script>
+        <script defer src="./src/ai.js"></script>
+        <script defer src="./src/render.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzdepth solo">
+            <div class="shell">
+                <div class="line brand">
+                    <a href="/">PhotoZone Graphy Open Source</a
+                    ><a href="https://photozonegraphy.com/tools/depth-map-generator">Website edition ↗</a>
+                </div>
+                <div class="line head">
+                    <div>
+                        <h1>PhotoZone Depth Studio</h1>
+                        <p>Create a depth map, refine the focus and explore the scene in 3D.</p>
+                    </div>
+                    <a href="#guide">How it works &amp; source</a>
+                </div>
+                <div class="line tools">
+                    <div class="row">
+                        <button class="primary" id="open">Open photo</button><button id="demo">Example</button
+                        ><button id="clear">Clear</button>
+                    </div>
+                    <span id="name">Drop a photo here</span>
+                    <div class="row">
+                        <button id="load">Import map</button><button id="save">Save 16-bit PNG</button
+                        ><button class="primary" id="export">Export…</button>
+                    </div>
+                </div>
+                <input hidden type="file" id="photo" accept="image/jpeg,image/webp,image/png" /><input
+                    hidden
+                    type="file"
+                    id="depthFile"
+                    accept="image/png,image/jpeg,image/webp"
+                />
+                <div class="board">
+                    <div class="left">
+                        <section class="monitor">
+                            <div class="line modes">
+                                <div class="row">
+                                    <button data-view="Photo">Photo</button
+                                    ><button data-view="Map">Map</button
+                                    ><button data-view="Overlay">Overlay</button
+                                    ><button data-view="Effects">Effects</button
+                                    ><button data-view="3D">3D</button><button data-view="Mask">Mask</button>
+                                </div>
+                                <button id="full">Expand</button>
+                            </div>
+                            <div id="stage">
+                                <canvas id="out" aria-label="Interactive depth map and relief"></canvas>
+                                <div id="ring" hidden></div>
+                                <button id="pick" hidden>Choose a photograph</button>
+                            </div>
+                            <div class="line scale">
+                                <span>Far · 0</span>
+                                <div id="ramp"></div>
+                                <span>Near · 1</span>
+                            </div>
+                            <canvas id="hist" aria-label="Depth histogram" width="512" height="52"></canvas>
+                            <div class="line details"><span id="stats"></span><span id="hint"></span></div>
+                        </section>
+                        <div id="notice" role="status"></div>
+                        <div class="line" id="busy" hidden>
+                            <progress id="meter"></progress><strong id="progress"></strong
+                            ><button id="stop">Cancel</button>
+                        </div>
+                    </div>
+                    <section class="inspector">
+                        <div class="tabs">
+                            <button data-tab="Depth">Depth</button><button data-tab="Paint">Paint</button
+                            ><button data-tab="Effects">Effects</button><button data-tab="3D">3D</button
+                            ><button data-tab="Export">Export</button>
+                        </div>
+                        <div id="panel"></div>
+                    </section>
+                </div>
+                <section class="guide" id="guide">
+                    <div>
+                        <h2>Working with depth</h2>
+                        <details>
+                            <summary>How do I make a depth map?</summary>
+                            <p>
+                                Open a JPEG, PNG or WebP. Choose a scene model and press Generate depth. Near
+                                surfaces appear white, distant surfaces black. For a map you already have,
+                                choose Import map. Corrections use the Paint tab.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Which model should I choose?</summary>
+                            <p>
+                                Start with V2 Quick. V2 Float keeps full model weights. V3 Base uses a
+                                different architecture and needs substantially more memory. It downloads from
+                                Hugging Face only on request. Portrait and Object produce subject masks for
+                                local corrections. They do not estimate full scene depth.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Can I recover real distances?</summary>
+                            <p>
+                                These models estimate relative depth. A photograph can hide surfaces and
+                                confuse depth at glass, reflections, fine hair and sky. Inspect the map and
+                                adjust local errors. Larger models and 16-bit files cannot guarantee real
+                                distances.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>How do I use the lens tools?</summary>
+                            <p>
+                                In Effects, click on the area that should stay sharp. Increase the blur radius
+                                and adjust the in-focus band. Use the depth range to isolate an area for color
+                                grading or export a cutout. The fog and light controls affect the whole scene.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Can I print the relief?</summary>
+                            <p>
+                                STL converts the edited map to a closed height field with a flat base. Set the
+                                physical width, base thickness and relief height. Choose millimeters in your
+                                slicer, check wall thickness and inspect a slice preview before printing. The
+                                back of an object cannot be recovered from one photograph.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Where are my images processed?</summary>
+                            <p>
+                                Your photo and map are processed in this browser. Model hosts receive download
+                                requests. The Motion project includes both the working photo and an 8-bit map.
+                                Keep the 16-bit file separately for editing.
+                            </p>
+                        </details>
+                    </div>
+                    <div>
+                        <h2>From depth map to animation</h2>
+                        <p>
+                            Choose Export → Motion project to save a compatible project. In
+                            <a href="../depth-motion-studio/" target="_blank" rel="noopener"
+                                >PhotoZone Depth Motion Studio</a
+                            >, choose Open project. Your scene is ready for camera paths and video, GIF or
+                            interactive HTML.
+                        </p>
+                        <h2>Open source and local processing</h2>
+                        <p>
+                            The
+                            <a href="https://opensource.photozonegraphy.com/depth-map-generator/"
+                                >standalone edition</a
+                            >
+                            shares the same floating-point depth editor, 3D renderer, lens simulation and PNG
+                            encoder with the website. Review the
+                            <a
+                                href="https://github.com/photozonegraphy-org/open-source/tree/main/depth-map-generator"
+                                >MIT-licensed source and tests</a
+                            >, run it locally or reuse the tools under the applicable
+                            <a
+                                href="https://github.com/photozonegraphy-org/open-source/blob/main/depth-map-generator/THIRD_PARTY_NOTICES.md"
+                                >licenses</a
+                            >.
+                        </p>
+                        <p>
+                            Related tools ·
+                            <a href="https://photozonegraphy.com/tools/bg-blur">Background Blur</a> ·
+                            <a href="https://photozonegraphy.com/tools/bg-remover">Background Remover</a>
+                        </p>
+                        <small
+                            >Example photograph ·
+                            <a href="https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg"
+                                >Moraine Lake by Gorgo</a
+                            >, public domain.</small
+                        >
+                    </div>
+                </section>
+            </div>
+        </main>
+    </body>
+</html>

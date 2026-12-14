@@ -1046,6 +1046,23 @@
         put('full', document.fullscreenElement ? 'Exit' : 'Expand'),
     );
     $('clear').click();
-    example();
+    // One-use, same-origin transfer from Depth Studio. No project bytes in the URL or storage.
+    if (/^#depth-[a-f0-9-]{36}$/.test(location.hash) && window.BroadcastChannel) {
+        const channel = new BroadcastChannel(location.hash.slice(1));
+        window.history.replaceState(null, '', location.pathname + location.search);
+        notice('Waiting for Depth Studio…');
+        const expiry = setTimeout(() => {
+            channel.close();
+            if (!photo) notice('Transfer expired. Use Open project to load a saved scene.');
+        }, 30000);
+        channel.onmessage = ({ data }) => {
+            if (!(data instanceof File) || photo || job) return;
+            clearTimeout(expiry);
+            channel.postMessage('received');
+            channel.close();
+            openFile(data, 'project');
+        };
+        channel.postMessage('ready');
+    } else example();
     requestAnimationFrame(frame);
 })();

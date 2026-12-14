@@ -1,0 +1,9 @@
+# PhotoZone Depth Studio
+
+[Standalone editor](https://opensource.photozonegraphy.com/depth-map-generator/) · [Website edition](https://photozonegraphy.com/tools/depth-map-generator) · [Depth Motion Studio](https://opensource.photozonegraphy.com/depth-motion-studio/)
+
+Make relative depth maps from one photo, paint corrections, inspect a textured height field, simulate depth of field and export a 16-bit height map, a printable relief or an animation project.
+
+PhotoZone Depth Studio runs in the browser. Scene models estimate relative depth. They cannot establish real distances. V3 Base uses a third-party download on request. Animated output is handled by Depth Motion Studio.
+
+- [Source, setup and limits](https://github.com/photozonegraphy-org/open-source/tree/main/depth-map-generator)
