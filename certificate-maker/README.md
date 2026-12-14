@@ -2,9 +2,9 @@
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
 
-Create certificates, awards and circular badges in the browser. Start with 5,532 editable layouts, 14 color themes, 5,564 vector elements and 970 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+Create certificates, awards and circular badges in the browser. Start with 10,532 editable layouts, 14 color themes, 10,564 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
 
-The collection includes 32 starting layouts, 500 earlier variants and 5,000 more combinations of 25 families, 20 subjects and 10 award editions. The artwork library includes 64 core symbols and 5,500 procedural vectors. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
+The collection includes 32 starting layouts, 500 earlier variants and two more collections of 5,000 variants each, combining 25 families with 20 subjects and 10 award editions per collection. The artwork library includes 64 core symbols and 10,500 procedural vectors. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
 
 Use Ctrl/Cmd+K inside the editor for commands. Try “Add a round shape in the top right corner” or “Change the name to Alymo Laiba”. Separate edits with semicolons for a single undo step. Direct commands use English patterns. The optional embedding models rank candidate edits and symbols for review. They do not execute generated code.
 
@@ -39,7 +39,7 @@ Download the register and import it into a verification system you administer. T
 - SVG uses outlines plus embedded raster artwork. Unsupported characters can fall back to browser-rendered bitmap text. Inspect complex scripts and missing glyphs. PNG and JPEG include physical resolution metadata at 150, 300, 450 or 600 dpi. Raster exports are limited to 42 MP per page. Higher DPI cannot recover missing logo detail.
 - All recipients produces one multipage PDF or a ZIP of individual SVG, JPEG or PNG files with the CSV register. Keep ZIP content below 250 MB. Split large sets if browser memory is limited. Save project downloads editable JSON containing personal data, verification settings and original uploaded artwork.
 - The latest applied state is stored in IndexedDB with a rolling 24-hour expiry after each edit. The editor checks on startup and periodically while open. Closed browsers cannot run scheduled deletion. An expired draft is rejected and purged on the next check. Use Clear draft on a shared device. The draft is local, unencrypted and shared by tabs on the same origin. Browser settings, storage pressure or a second tab may overwrite or discard it.
-- BGE weights download on request from Hugging Face and can remain in browser cache until removed. The standalone tool reads other models, fonts and dependencies from this repository. No third-party inference service is needed. Website services load in the website edition. Only Save to Cloud explicitly sends an export to your account. ZIPs, registers, projects and documents can include sensitive information.
+- Qwen and BGE weights download on request from Hugging Face and can remain in browser cache until removed. The standalone tool reads other models, fonts and dependencies from this repository. No third-party inference service is needed. Website services load in the website edition. Only Save to Cloud explicitly sends an export to your account. ZIPs, registers, projects and documents can include sensitive information.
 
 ## Local development
 
@@ -50,8 +50,8 @@ Run `node certificate-maker/tests/data.cjs` for font, project, URL and batch che
 See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 
-- 5,532 editable certificate templates with typo-tolerant topic, format and color search
-- 5,564 vector elements and 970 locally hosted font families
+- 10,532 editable certificate templates with typo-tolerant topic, format and color search
+- 10,564 vector elements and 1,470 locally hosted font families
 - A4, Letter, square, Instagram and custom dimensions
 - Optional on-device neural recommendations and command editing
 - Drag-and-drop layers, multi-select, photo masks, background removal and vector effects
@@ -67,3 +67,13 @@ How do AI suggestions work?
 Suggest element with AI ranks artwork using a local neural model. Pick an element to add it to the page and see similar symbols. Previous suggestion sets remain in the Assistant for up to 24 hours in this browser, subject to available storage. Clear commands removes them. Plan custom edits uses a separate browser language model on supported devices. Review suggested commands before applying. Model support varies by browser and hardware.
 How do I arrange layers and prepare a print file?
 Drag on the canvas to position artwork. In Layers, drag a row upward to bring it forward, or downward to send it back. Use Shift-click to align a group. Add vector effects such as Relief, Halo or Misprint, or adjust the crop and color of an uploaded photo. Use PDF for printing, SVG for vector artwork, and PNG or JPEG for sharing. Batch exports use your recipient list and preserve each person's verification link.
+
+
+Can I describe changes in my own words?
+In Assistant, choose Preview changes to check direct commands and spelling corrections. Plan with Qwen is an optional English text generator for desktop. It downloads about 542 MB including the runtime, runs in your browser and can take several minutes. If there is too little cache space the next session may download it again. Review the proposed wording and placements before applying. Unsupported actions can fail, and AI can misinterpret details. Quote exact names and titles. Undo reverses the applied set.
+
+How do I search by meaning or narrow the results?
+Open Templates and use AI search & filters. Choose a color theme, format and occasion, or use Search with AI to rank designs by related subjects and wording. Try “red photography certificate of appreciation” or “mentoring award”. The selected model downloads on request. Standard search and favorites work without a model. Use Go to page below the results or browse up to 60 designs at a time.
+
+Which keyboard and accessibility controls are available?
+Open View for higher contrast, larger controls, reduced motion and a plain canvas. Both galleries support larger previews. Focus a layer and press the arrow keys to nudge it. Use [ or ] to change its stacking order and hold Shift to send it to the back or bring it to the front. Press Ctrl or Command with K in the editor to focus the command bar.

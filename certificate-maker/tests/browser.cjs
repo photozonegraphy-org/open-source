@@ -201,7 +201,17 @@ const { chromium } = require('playwright-core'),
                 await tool('Layers');
                 await tool('Assistant');
                 assert.equal(await p.locator('.artLog details').count(), 2);
-                console.log('AI layout, recommendations and mask passed');
+                await tool('Templates');
+                await p.fill('#templateFilter', 'red photography certificate of appreciation');
+                await p.click('.searchTools summary');
+                await button('Search with AI');
+                await idle();
+                await p.locator('.thumb').first().click();
+                const picked = JSON.parse(await save('Save project')).doc;
+                assert.equal(picked.theme, 10);
+                assert.ok(picked.items.some((e) => /photography/i.test(e.txt || '')));
+                assert.ok(picked.items.some((e) => e.txt === 'Certificate of Appreciation'));
+                console.log('AI search, layout, recommendations and mask passed');
             }
             await p.setViewportSize({ width: 375, height: 800 });
             for (const k of [

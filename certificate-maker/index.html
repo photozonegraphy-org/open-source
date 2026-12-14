@@ -6,19 +6,19 @@
         <title>PhotoZone Certificate Maker | Free Certificate & Badge Designer</title>
         <meta
             name="description"
-            content="Free certificate maker with 5,532 editable templates, 970 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
+            content="Free certificate maker with 10,532 editable templates, 1,470 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
         />
         <link rel="canonical" href="https://opensource.photozonegraphy.com/certificate-maker/" />
         <meta name="robots" content="index,follow,max-image-preview:large" />
         <meta property="og:title" content="PhotoZone Certificate Maker" />
         <meta
             property="og:description"
-            content="Free certificate maker with 5,532 editable templates, 970 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
+            content="Free certificate maker with 10,532 editable templates, 1,470 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
         />
         <meta property="og:url" content="https://opensource.photozonegraphy.com/certificate-maker/" />
         <meta property="og:type" content="website" />
         <link rel="icon" href="data:," />
-        <link rel="stylesheet" href="./assets/style.css?v=5532" />
+        <link rel="stylesheet" href="./assets/style.css?v=10532" />
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -27,11 +27,14 @@
                         "@type": "WebApplication",
                         "name": "PhotoZone Certificate Maker",
                         "url": "https://opensource.photozonegraphy.com/certificate-maker/",
-                        "description": "Free certificate maker with 5,532 editable templates, 970 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG.",
+                        "description": "Free certificate maker with 10,532 editable templates, 1,470 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG.",
                         "applicationCategory": "MultimediaApplication",
                         "featureList": [
-                            "5,532 editable certificate templates with typo-tolerant topic, format and color search",
-                            "5,564 vector elements and 970 locally hosted font families",
+                            "Search designs by meaning, color, format and award type",
+                            "Preview edits, correct common spelling mistakes and plan English commands with optional local Qwen generation",
+                            "Larger controls and previews, high contrast, reduced motion and keyboard stacking controls",
+                            "10,532 editable certificate templates with typo-tolerant topic, format and color search",
+                            "10,564 vector elements and 1,470 locally hosted font families",
                             "A4, Letter, square, Instagram and custom dimensions",
                             "Optional on-device neural recommendations and command editing",
                             "Drag-and-drop layers, multi-select, photo masks, background removal and vector effects",
@@ -97,7 +100,7 @@
                                 "name": "What does the design assistant do?",
                                 "acceptedAnswer": {
                                     "@type": "Answer",
-                                    "text": "Use local commands for direct edits. Choose MiniLM or one of three BGE models to match an English brief to editable layouts, colors and award wording. The editor offers three designs. Separate subject and portrait models remove backgrounds. Downloads start on request. BGE weights come from Hugging Face. Your brief stays on this device."
+                                    "text": "Preview local commands and use optional on-device Qwen to plan edits from English requests. Choose MiniLM or one of three BGE models to match an English brief to editable layouts, colors and award wording. The editor offers three designs. Separate subject and portrait models remove backgrounds. Downloads start on request. BGE weights come from Hugging Face. Your brief stays on this device."
                                 }
                             },
                             {
@@ -116,13 +119,13 @@
         <script defer src="../qr-generator/vendor/qrcode.js"></script>
         <script defer src="../csv-to-pdf/vendor/papaparse.min.js"></script>
         <script defer src="./vendor/opentype.min.js"></script>
-        <script defer src="./src/designs.js?v=5532"></script>
-        <script defer src="./src/art.js?v=5532"></script>
-        <script defer src="./src/render.js?v=5532"></script>
+        <script defer src="./src/designs.js?v=10532"></script>
+        <script defer src="./src/art.js?v=10532"></script>
+        <script defer src="./src/render.js?v=10532"></script>
         <script defer src="./src/mask.js"></script>
-        <script defer src="./src/ai.js?v=5532"></script>
-        <script defer src="./src/data.js?v=5532"></script>
-        <script defer src="./src/app.js?v=5532"></script>
+        <script defer src="./src/ai.js?v=10532"></script>
+        <script defer src="./src/data.js?v=10532"></script>
+        <script defer src="./src/app.js?v=10532"></script>
     </head>
     <body>
         <main class="pzcert solo">
@@ -196,6 +199,39 @@
                     <div>
                         <h2>Using Certificate Maker</h2>
                         <details>
+                            <summary>Can I describe changes in my own words?</summary>
+                            <p>
+                                In Assistant, choose Preview changes to check direct commands and spelling
+                                corrections. Plan with Qwen is an optional English text generator for desktop.
+                                It downloads about 542 MB including the runtime, runs in your browser and can
+                                take several minutes. If there is too little cache space the next session may
+                                download it again. Review the proposed wording and placements before applying.
+                                Unsupported actions can fail, and AI can misinterpret details. Quote exact
+                                names and titles. Undo reverses the applied set.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>How do I search by meaning or narrow the results?</summary>
+                            <p>
+                                Open Templates and use AI search &amp; filters. Choose a color theme, format
+                                and occasion, or use Search with AI to rank designs by related subjects and
+                                wording. Try “red photography certificate of appreciation” or “mentoring
+                                award”. The selected model downloads on request. Standard search and favorites
+                                work without a model. Use Go to page below the results or browse up to 60
+                                designs at a time.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Which keyboard and accessibility controls are available?</summary>
+                            <p>
+                                Open View for higher contrast, larger controls, reduced motion and a plain
+                                canvas. Both galleries support larger previews. Focus a layer and press the
+                                arrow keys to nudge it. Use [ or ] to change its stacking order and hold Shift
+                                to send it to the back or bring it to the front. Press Ctrl or Command with K
+                                in the editor to focus the command bar.
+                            </p>
+                        </details>
+                        <details>
                             <summary>How do I find a specific certificate design?</summary>
                             <p>
                                 Search Templates for “red photography certificate of appreciation”, “navy
@@ -256,11 +292,11 @@
                         <details>
                             <summary>Which layouts and elements are included?</summary>
                             <p>
-                                Explore 5,532 editable templates, 5,564 vector elements and 970 font families.
-                                The library combines layout families, subjects, motifs, typography and award
-                                styles. Filter by print size or social format, and star favorites in this
-                                browser. Instagram square and portrait export at 1080 × 1080 and 1080 × 1350
-                                pixels at 150 dpi. Under Position &amp; repeat, pin an item to an edge or
+                                Explore 10,532 editable templates, 10,564 vector elements and 1,470 font
+                                families. The library combines layout families, subjects, motifs, typography
+                                and award styles. Filter by print size or social format, and star favorites in
+                                this browser. Instagram square and portrait export at 1080 × 1080 and 1080 ×
+                                1350 pixels at 150 dpi. Under Position &amp; repeat, pin an item to an edge or
                                 space copies evenly in a row or column.
                             </p>
                         </details>
@@ -331,11 +367,12 @@
                         <details>
                             <summary>What does the design assistant do?</summary>
                             <p>
-                                Use local commands for direct edits. Choose MiniLM or one of three BGE models
-                                to match an English brief to editable layouts, colors and award wording. The
-                                editor offers three designs. Separate subject and portrait models remove
-                                backgrounds. Downloads start on request. BGE weights come from Hugging Face.
-                                Your brief stays on this device.
+                                Preview local commands and use optional on-device Qwen to plan edits from
+                                English requests. Choose MiniLM or one of three BGE models to match an English
+                                brief to editable layouts, colors and award wording. The editor offers three
+                                designs. Separate subject and portrait models remove backgrounds. Downloads
+                                start on request. BGE weights come from Hugging Face. Your brief stays on this
+                                device.
                             </p>
                         </details>
                         <details>

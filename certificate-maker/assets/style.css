@@ -906,3 +906,104 @@ body:has(.pzcert) {
         filter: drop-shadow(0 0 4px #06acbb);
     }
 }
+
+.pzcert .viewMenu {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    align-items: center;
+    gap: 10px 20px;
+    background: #f4f7fb;
+    border-bottom: 1px solid var(--line);
+}
+.pzcert .viewMenu p {
+    width: 100%;
+    font-size: 12px;
+    margin: 0;
+}
+.pzcert .viewMenu label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+.pzcert .viewMenu[hidden],
+.pzcert .review[hidden] {
+    display: none;
+}
+.pzcert .studio:has(.viewMenu:not([hidden])):fullscreen {
+    overflow: auto;
+}
+.pzcert #options .catalog.largeCards {
+    grid-template-columns: minmax(0, 1fr);
+}
+.pzcert #options .catalog.largeCards .sample svg {
+    height: 142px;
+    max-width: 100%;
+}
+.pzcert .searchTools > *:not(summary),
+.pzcert .catalogFoot > * {
+    margin-top: 10px;
+}
+.pzcert .review {
+    padding: 8px 10px;
+    border-left: 3px solid #127966;
+    overflow-wrap: anywhere;
+    background: #f2fbf9;
+}
+.pzcert .review p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+.pzcert .studio :focus-visible {
+    outline: 3px solid #134fc1;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+}
+.pzcert #rail button:focus-visible {
+    outline-color: #63ffeb;
+}
+.pzcert.certView0 {
+    --dim: #16283a;
+    --line: #697a89;
+}
+.pzcert.certView0 .studio :is(button, input, select, textarea) {
+    border-color: #425c71;
+}
+.pzcert.certView0 #options .sample small {
+    color: #0b1c2e;
+}
+.pzcert.certView1 .studio :is(input, button, select, textarea):not(.favorite) {
+    min-height: 44px;
+}
+.pzcert.certView1 :is(#options, #properties) :is(button, label, input:not([type='checkbox']), select, p) {
+    font-size: 15px;
+}
+.pzcert.certView2 * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
+.pzcert.certView3 #viewport {
+    background: #e5ebf1;
+}
+.pzcert #rail button[aria-pressed='true'] {
+    box-shadow: inset 3px 0 #66ffe4;
+}
+.pzcert #options .catalogFoot {
+    padding-bottom: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pzcert .review,
+    .pzcert .viewMenu,
+    .pzcert .artLog details[open] .twins {
+        animation: certReveal 0.19s ease-out;
+    }
+}
+@media (forced-colors: active) {
+    .pzcert .studio button[aria-pressed='true'] {
+        outline: 2px solid Highlight;
+    }
+    .pzcert .studio button:focus-visible {
+        outline-color: Highlight;
+    }
+}

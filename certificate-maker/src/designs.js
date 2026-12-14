@@ -540,6 +540,16 @@ const CertDesign = (() => {
         'Facet',
         'Compass',
         'Bloom',
+        'Guilloche',
+        'Pinwheel',
+        'Soundwave',
+        'Knot',
+        'Mosaic',
+        'Whorl',
+        'Fountain',
+        'Chevron',
+        'Pearl',
+        'Halo',
     ];
     for (const [series, prefix] of patterns.entries()) {
         for (let family = 0; family < 20; family++) {
@@ -568,6 +578,70 @@ const CertDesign = (() => {
             layouts[(b * 3 + a + series) % 30][3],
             theme,
             topic + ' ' + awards[series] + ' ' + size + ' ' + style[2],
+        ]);
+    }
+    const newTopics = [
+        'Fashion photography',
+        'Nature photography',
+        'Travel photography',
+        'Sports photography',
+        'Wedding photography',
+        'Digital illustration',
+        'Architecture',
+        'Performing arts',
+        'Poetry',
+        'Marathon',
+        'First aid',
+        'Online learning',
+        'Entrepreneurship',
+        'Software engineering',
+        'Robotics',
+        'Climate action',
+        'Fundraising',
+        'Customer service',
+        'Mentoring',
+        'Cinematography',
+    ];
+    const newAwards = [
+        'Certificate of Achievement',
+        'Certificate of Appreciation',
+        'Award of Excellence',
+        'Professional Certification',
+        'Certificate of Attendance',
+        'Special Recognition',
+        'Certificate of Completion',
+        'Outstanding Contribution',
+        'Creative Achievement',
+        'Honorable Mention',
+    ];
+    const newSeries = [
+        'Press',
+        'Signature',
+        'Vanguard',
+        'Charter',
+        'Seminar',
+        'Ribbon',
+        'Scholars',
+        'Patrons',
+        'Salon',
+        'Honor',
+    ];
+    for (let j = 0; j < 5000; j++) {
+        const a = j % 25,
+            b = Math.floor(j / 25) % 20,
+            n = Math.floor(j / 500),
+            series = 10 + n,
+            topic = newTopics[b],
+            size = formats[(a + 7 * b + n + 1) % formats.length],
+            theme = (3 * a + 5 * b + 9 * n) % themes.length;
+        library.push({ a, b, size, icon: symbols[b], topic, series });
+        layouts.push([
+            families[a] + ' · ' + newSeries[n] + ' · ' + topic,
+            newAwards[n],
+            layouts[(a + n + 6) % 30][2],
+            layouts[(b + n * 2 + 5) % 30][3],
+            theme,
+            topic + ' ' + newAwards[n] + ' ' + size,
         ]);
     }
     function collection(index, theme, size, portrait, extra) {
@@ -744,6 +818,68 @@ const CertDesign = (() => {
             const issuer = extra.org || 'THE PHOTOGRAPHY INSTITUTE';
             const leftTitle = (t, y, d, font = 'inter', c = ink) =>
                 word(t, y, d, font, c, 0, measure, x, 'Left');
+            if (series >= 10) {
+                const variant = series - 10;
+                const mark = elements[5564 + 500 * variant + 25 * b + a];
+                const band = variant % 2 === 0;
+                const edge = measure * 0.5,
+                    ax = x - edge;
+                const org = extra.org || 'THE PHOTOGRAPHY INSTITUTE';
+                const align = variant % 3 === 0 ? 'Center' : variant % 3 === 1 ? 'Left' : 'Right';
+                const lineText = (t, y, height, font = 'inter', c = ink, tracking = 0) =>
+                    word(t, y, height, font, c, tracking, measure, x, align);
+                if (band) {
+                    rect(x, 0.164, measure, 0.082, ink);
+                    center(org, 0.164, 0.022, 'inter', paper, 2, measure - 0.045);
+                } else {
+                    stamp(icon, ax + 0.04, 0.163, 0.071);
+                    word(org, 0.163, 0.022, 'inter', ink, 2, measure - 0.12, x + 0.06, 'Right');
+                    rule(0.22, measure, x, ink);
+                }
+                lineText(labelText, 0.303, 0.081, head);
+                lineText(subject, 0.386, 0.022, 'inter', ink, 2);
+                if (variant % 4 === 0) art('Diamond chain', x, 0.428, measure * 0.6, 0.012);
+                else if (variant % 4 === 1) rule(0.43, measure, x);
+                else if (variant % 4 === 2) {
+                    for (const sign of [-1, 1]) rule(0.43, measure * 0.44, x + sign * measure * 0.28);
+                    stamp('Diamond', x, 0.43, 0.018);
+                } else art('Divider', x, 0.43, measure * 0.45, 0.014);
+                lineText(
+                    variant % 2 ? 'THIS AWARD IS PRESENTED TO' : 'IN RECOGNITION OF',
+                    0.475,
+                    0.016,
+                    'inter',
+                    ink,
+                    2.4,
+                );
+                lineText('{{name}}', 0.555, 0.088, script);
+                lineText('{{course}}', 0.653, 0.029, 'lora');
+                const mx = variant % 3 === 0 ? x : variant % 3 === 1 ? x + edge - 0.068 : ax + 0.068;
+                const labelX =
+                    variant % 3 === 0
+                        ? [x - 0.34 * measure, x + 0.34 * measure]
+                        : variant % 3 === 1
+                          ? [ax + 0.14 * measure, ax + 0.5 * measure]
+                          : [x, x + 0.36 * measure];
+                for (let v = 0; v < 2; v++) {
+                    const c = labelX[v];
+                    center(v ? '{{code}}' : '{{date}}', 0.813, 0.023, 'inter', ink, 0, 0.268 * measure, c);
+                    center(
+                        v ? 'CREDENTIAL NO.' : 'ISSUED ON',
+                        0.749,
+                        0.015,
+                        'inter',
+                        ink,
+                        2,
+                        0.268 * measure,
+                        c,
+                    );
+                    rule(0.857, 0.26 * measure, c, ink);
+                }
+                if (extra.qr) items.push(qr(mx * W, 0.805 * H, 0.119 * S));
+                else stamp(mark, mx, 0.805, 0.119);
+                return { index, theme, paper, mw, mh, items };
+            }
             if (side === 0) {
                 stamp(icon, x, 0.153, 0.086);
                 center(issuer, 0.23, 0.02, 'inter', ink, 2);

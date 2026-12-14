@@ -4,7 +4,7 @@ The MIT license in this directory applies to PhotoZone's original source, templa
 
 ## Fonts
 
-The [catalog](fonts/catalog.json) contains 970 families. Each tuple gives the Fontsource ID, family name, category and exact package version. For each ID, fonts/ID.woff is the unmodified latin-400-normal WOFF from the npm package @fontsource/ID at that version. The corresponding fonts/ID.txt is the package LICENSE file with copyright and SIL Open Font License terms. Use the package ID and version to locate the source distribution from [Fontsource](https://fontsource.org/). Manrope for the interface is supplied under [its own notice](assets/manrope-LICENSE.txt).
+The [catalog](fonts/catalog.json) contains 1,470 families. Each tuple gives the Fontsource ID, family name, category and exact package version. For each ID, fonts/ID.woff is the unmodified latin-400-normal WOFF from the npm package @fontsource/ID at that version. The corresponding fonts/ID.txt is the package LICENSE file with copyright and SIL Open Font License terms. Use the package ID and version to locate the source distribution from [Fontsource](https://fontsource.org/). Manrope for the interface is supplied under [its own notice](assets/manrope-LICENSE.txt).
 
 See the [SIL Open Font License FAQ](https://openfontlicense.org/ofl-faq/) on embedding and distributing fonts. Rights in user-uploaded logos, images, text and signatures remain the responsibility of the issuer. No external certificate templates or stock seals are included.
 
@@ -17,3 +17,8 @@ See the [SIL Open Font License FAQ](https://openfontlicense.org/ofl-faq/) on emb
 - [CSV and PDF tools](../csv-to-pdf/THIRD_PARTY_NOTICES.md) supply Papa Parse and PDFKit 0.21.0. See csv-to-pdf/vendor for their license files.
 
 Optional BAAI BGE English v1.5 models (MIT) use the Xenova ONNX conversions for [Base Q8](https://huggingface.co/Xenova/bge-base-en-v1.5), [Small FP32](https://huggingface.co/Xenova/bge-small-en-v1.5) and [Large Q8](https://huggingface.co/Xenova/bge-large-en-v1.5). The worker downloads pinned weights directly on request, checks SHA-256 and normalizes CLS embeddings. No BGE weights are included in this repository.
+
+## Optional text generation
+
+- [Transformers.js 3.7.2](https://www.npmjs.com/package/@huggingface/transformers/v/3.7.2) supplies the unmodified browser bundle in vendor/transformers.min.js (Apache 2.0, transformers-LICENSE.txt), including Jinja (MIT, jinja-LICENSE.txt) and ONNX Runtime Web 1.22.0-dev.20250409-89f8206ba4 (MIT). The two ort-wasm-simd-threaded.jsep files come from the same distribution. See [ONNX Runtime license](../content-aware-fill/vendor/ort-LICENSE.txt) and [third-party notices](../content-aware-fill/vendor/ort-ThirdPartyNotices.txt).
+- The [Qwen2.5-0.5B-Instruct ONNX model](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/tree/22942cb7d7ba4cc81bb4673549ca4d4614469b5e) is fetched on request from Hugging Face. The repository does not distribute its weights.

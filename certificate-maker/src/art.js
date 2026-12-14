@@ -49,6 +49,144 @@ function certArt(kind, w, h) {
             const colors = [null, accent, light];
             const points = (n, fn) => sample(n, (t) => fn(t * T));
             const petal = (ps) => wheel(N, (a, i) => fill(rot(ps, a), colors[i % 3]));
+            if (s >= 10) {
+                const spin = phase + f * 0.007,
+                    radius = 0.42 - 0.015 * k;
+                const inkAt = (i) => colors[(i + k) % 3];
+                switch (s) {
+                    case 10:
+                        for (let j = 0; j < 3; j++)
+                            draw(
+                                sample(241, (t) =>
+                                    polar(
+                                        0.29 +
+                                            j * 0.046 +
+                                            0.062 * Math.sin(T * N * t + j + phase * 10) +
+                                            0.024 * Math.sin(T * t * (k + 2)),
+                                        T * t,
+                                    ),
+                                ),
+                                colors[j],
+                                1.35,
+                            );
+                        break;
+                    case 11:
+                        wheel(N, (a, i) =>
+                            fill(
+                                rot(
+                                    [
+                                        [depth * 0.55, 0],
+                                        [0.448, -0.09],
+                                        [0.41, phase * 0.34],
+                                        [0.33, 0.095],
+                                        [0.24, 0.065],
+                                    ],
+                                    a + spin,
+                                ),
+                                inkAt(i),
+                            ),
+                        );
+                        dot(0, 0, 0.042, accent);
+                        break;
+                    case 12:
+                        for (let j = 0; j < 3; j++)
+                            draw(
+                                sample(151, (t) => [
+                                    0.94 * t - 0.47,
+                                    0.18 * (j - 1) +
+                                        0.109 *
+                                            Math.sin(T * (f + 2) * t + phase * 12 + j * 0.33) *
+                                            Math.cos(pi * (k + 1) * t),
+                                ]),
+                                colors[j],
+                                2,
+                            );
+                        break;
+                    case 13:
+                        for (let j = 0; j < 4; j++)
+                            draw(
+                                sample(
+                                    81,
+                                    (t) =>
+                                        rot(
+                                            [
+                                                [
+                                                    radius * (1 - j * 0.16) * Math.cos(T * t),
+                                                    (0.18 + phase * 0.5) * Math.sin(T * t),
+                                                ],
+                                            ],
+                                            (j * pi) / 4 + f * 0.039,
+                                        )[0],
+                                ),
+                                inkAt(j),
+                                1.55,
+                            );
+                        break;
+                    case 14:
+                        wheel(N, (a, i) => {
+                            const c = polar(0.33 + phase * 0.23, a);
+                            fill(ring(0.088, 3 + k, 0.088, a + spin, ...c), inkAt(i));
+                        });
+                        poly(ring(0.15, N, 0.15, spin));
+                        break;
+                    case 15:
+                        for (let j = 0; j < 3; j++)
+                            draw(
+                                sample(160, (t) =>
+                                    polar(
+                                        0.052 + t * (0.375 + phase * 0.14),
+                                        T * ((N + 1) * 0.225 * t + j / 3) + depth,
+                                    ),
+                                ),
+                                colors[j],
+                                2,
+                            );
+                        break;
+                    case 16:
+                        wheel(N, (a, i) => {
+                            const tip = polar(radius, a + phase);
+                            draw([polar(0.09, a), tip, polar(0.21, a + pi / N)], inkAt(i), 1.7);
+                            dot(...tip, 0.025, accent);
+                        });
+                        break;
+                    case 17:
+                        for (let j = 0; j < 4; j++)
+                            draw(
+                                sample(161, (t) => [
+                                    t - 0.5,
+                                    (j - 1.5) * 0.15 +
+                                        (0.049 + k * 0.012) *
+                                            Math.asin(Math.sin(T * N * t + j * phase + spin)),
+                                ]),
+                                inkAt(j),
+                                2,
+                            );
+                        break;
+                    case 18:
+                        wheel(N, (a, i) => {
+                            const p = polar(0.35, a + phase);
+                            fill(ring(0.11, (N % 6) + 4, 0.11, a, ...p), inkAt(i));
+                            dot(...p, 0.024 + k * 0.009, light);
+                        });
+                        dot(0, 0, 0.102 + phase * 0.16);
+                        break;
+                    case 19:
+                        for (let i = 0; i < N + 7; i++) {
+                            const t = i / (N + 7),
+                                a = t * T;
+                            draw(
+                                [
+                                    polar(0.155 + depth * 0.24, a),
+                                    polar(0.39 + 0.07 * Math.cos(3 * a + phase * 12), a + spin),
+                                ],
+                                inkAt(i),
+                                3.4,
+                            );
+                        }
+                        break;
+                }
+                return paths;
+            }
             switch (s) {
                 case 0:
                     for (let j = 0; j < 3; j++)

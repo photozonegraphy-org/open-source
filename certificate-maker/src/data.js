@@ -168,6 +168,10 @@ function certData() {
                     'Relief',
                     'Misprint',
                     'Halo',
+                    'Letterpress',
+                    'Trail',
+                    'Stencil',
+                    'Offset',
                 ].includes(e.fx)
             )
                 bad();

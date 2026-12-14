@@ -195,6 +195,22 @@ function certificateRender(root) {
         const copy = (distance, color) => paths.map(([d, f, w]) => [shift(d, distance), f, w, color]);
         if (e.fx === 'Outline') return paths.map(([d]) => [d, false, stroke, e.ink]);
         if (e.fx === 'Keyline') return [...paths.map(([d]) => [d, false, 2 * stroke, ink]), ...paths];
+        if (e.fx === 'Letterpress')
+            return [...copy(-offset * 0.45, ink), ...copy(offset * 0.45, '#ffffff'), ...paths];
+        if (e.fx === 'Trail')
+            return [
+                ...[3, 2, 1].flatMap((k) =>
+                    paths.map(([d]) => [shift(d, offset * k), false, stroke / k, ink]),
+                ),
+                ...paths,
+            ];
+        if (e.fx === 'Stencil')
+            return [
+                ...paths.map(([d]) => [d, false, stroke * 3, ink]),
+                ...paths.map(([d]) => [d, false, stroke, e.ink]),
+            ];
+        if (e.fx === 'Offset')
+            return [...paths, ...paths.map(([d]) => [shift(d, offset), false, stroke, ink])];
         if (e.fx === 'Duotone') return [...copy(offset, ink), ...copy(0, e.ink)];
         if (e.fx === 'Relief') return [...copy(offset, ink), ...copy(-offset, '#ffffff'), ...paths];
         if (e.fx === 'Misprint') return [...copy(-offset, '#08b3c6'), ...copy(offset, '#e34576'), ...paths];

@@ -196,3 +196,60 @@ function certificateAssistant() {
         }
     };
 }
+
+function certificateWriter() {
+    let writer;
+    self.onmessage = async ({ data: { prompt, root } }) => {
+        try {
+            const vendor = root + 'vendor/';
+            const { pipeline, env } = await import(vendor + 'transformers.min.js');
+            env.allowLocalModels = false;
+            env.useBrowserCache = false;
+            let store;
+            try {
+                store = await caches.open('pz-writer-v1');
+            } catch {}
+            if (store) {
+                env.useCustomCache = true;
+                env.customCache = {
+                    match: (u) => store.match(u),
+                    put: async (u, r) => {
+                        try {
+                            await store.put(u, r);
+                        } catch {}
+                    },
+                };
+            }
+            env.backends.onnx.wasm.wasmPaths = vendor;
+            env.backends.onnx.wasm.numThreads = 1;
+            let last = -1;
+            writer ??= await pipeline('text-generation', 'onnx-community/Qwen2.5-0.5B-Instruct', {
+                revision: '22942cb7d7ba4cc81bb4673549ca4d4614469b5e',
+                device: 'wasm',
+                dtype: 'q8',
+                progress_callback: (e) => {
+                    if (e.status === 'progress' && e.total > 1e8 && Math.floor(e.progress) !== last) {
+                        last = Math.floor(e.progress);
+                        postMessage({ status: 'Downloading Qwen · ' + last + '%' });
+                    }
+                },
+            });
+            postMessage({ status: 'Planning your edits on this device…' });
+            const answer = await writer(
+                [
+                    {
+                        role: 'system',
+                        content:
+                            'Convert the user request into concise English certificate editor commands. Output only commands separated by semicolons. Do not invent missing details. Examples: "Put a crimson disk in the upper right and make the recipient Mei Lin" -> add red circle top right; change name to "Mei Lin". "I want a blue page and a gold winner cup at the bottom" -> set background to blue; add gold trophy bottom center. "Write Well done above everything" -> add text "Well done" top center. Other valid commands: change title to "Award"; change course to "Math"; rotate it 20 degrees; set opacity to 60%; add QR bottom right; move it to top left; apply shadow; make it bigger. Use short commands, no explanation.',
+                    },
+                    { role: 'user', content: prompt },
+                ],
+                { max_new_tokens: 110, do_sample: false, return_full_text: false },
+            );
+            const result = answer[0].generated_text;
+            postMessage({ plan: typeof result === 'string' ? result : result.at(-1).content });
+        } catch (e) {
+            postMessage({ error: e.message || 'Cannot load text model.' });
+        }
+    };
+}
