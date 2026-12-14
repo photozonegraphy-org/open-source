@@ -461,8 +461,117 @@ const CertDesign = (() => {
             desc + ' ' + size + ' ' + style[5],
         ]);
     }
+    const editions = [
+        'Atelier',
+        'Merit',
+        'Archive',
+        'Guild',
+        'Festival',
+        'Forum',
+        'Academy',
+        'Summit',
+        'Society',
+        'Distinction',
+    ];
+    const subjects = [
+        'Portrait photography',
+        'Street photography',
+        'Wildlife photography',
+        'Landscape photography',
+        'Documentary photography',
+        'Visual arts',
+        'Graphic design',
+        'Music',
+        'Literature',
+        'Athletics',
+        'Public service',
+        'Teaching',
+        'Leadership',
+        'Technology',
+        'Research',
+        'Conservation',
+        'Community',
+        'Business',
+        'Volunteering',
+        'Film',
+    ];
+    const symbols = [
+        'Camera',
+        'Shutter',
+        'Aperture',
+        'Summit',
+        'Camera',
+        'Facets',
+        'Nib',
+        'Music',
+        'Book',
+        'Trophy',
+        'Shield',
+        'Graduation cap',
+        'Crown',
+        'Orbit',
+        'Compass',
+        'Leaf',
+        'Heart',
+        'Seal',
+        'Wings',
+        'Star',
+    ];
+    const awards = [
+        'Certificate of Appreciation',
+        'Award of Merit',
+        'Exhibition Selection',
+        'Certificate of Membership',
+        'First Prize',
+        'Certificate of Participation',
+        'Certificate of Completion',
+        'Leadership Award',
+        'Distinguished Service',
+        'Award of Excellence',
+    ];
+    const patterns = [
+        'Lace',
+        'Arc',
+        'Flame',
+        'Crest',
+        'Ribbon',
+        'Lotus',
+        'Orbit',
+        'Facet',
+        'Compass',
+        'Bloom',
+    ];
+    for (const [series, prefix] of patterns.entries()) {
+        for (let family = 0; family < 20; family++) {
+            const k = prefix + ' ' + sets[family];
+            sets.push(k);
+            for (let v = 0; v < 25; v++) {
+                const name = k + ' ' + String(v + 1).padStart(2, '0');
+                elements.push(name);
+                ornaments.set(name, { family, v, k, series });
+            }
+        }
+    }
+    for (let j = 0; j < 5000; j++) {
+        const a = j % 25,
+            b = Math.floor(j / 25) % 20,
+            series = Math.floor(j / 500);
+        const topic = subjects[b],
+            size = formats[(a + 3 * b + series) % formats.length],
+            style = layouts[32 + a];
+        const theme = (a + 3 * b + series * 5) % themes.length;
+        library.push({ a, b, size, icon: symbols[b], topic, series });
+        layouts.push([
+            families[a] + ' · ' + editions[series] + ' · ' + topic,
+            awards[series],
+            layouts[(a + series * 3) % 30][2],
+            layouts[(b * 3 + a + series) % 30][3],
+            theme,
+            topic + ' ' + awards[series] + ' ' + size + ' ' + style[2],
+        ]);
+    }
     function collection(index, theme, size, portrait, extra) {
-        const { a, b, icon } = library[index - 32],
+        const { a, b, icon, series, topic } = library[index - 32],
             [, label, head, script] = layouts[index];
         let [mw, mh] = sizes[size];
         if (portrait !== undefined && portrait !== mh > mw) [mw, mh] = [mh, mw];
@@ -623,6 +732,90 @@ const CertDesign = (() => {
             c = x,
             align = left ? 'Left' : 'Center',
         ) => items.push(text(t, c * W, y * H, w * W, h * S, font, color, space, align));
+        if (series != null) {
+            const measure = Math.min(width, 0.708),
+                l = x - measure / 2,
+                r = x + measure / 2,
+                side = series % 3;
+            const center = (txt, y, h, font = 'inter', c = ink, spacing = 0, w = measure, at = x) =>
+                word(txt, y, h, font, c, spacing, w, at, 'Center');
+            const labelText = extra.title || label;
+            const subject = topic.toUpperCase();
+            const issuer = extra.org || 'THE PHOTOGRAPHY INSTITUTE';
+            const leftTitle = (t, y, d, font = 'inter', c = ink) =>
+                word(t, y, d, font, c, 0, measure, x, 'Left');
+            if (side === 0) {
+                stamp(icon, x, 0.153, 0.086);
+                center(issuer, 0.23, 0.02, 'inter', ink, 2);
+                center(labelText, 0.316, 0.079, head);
+                center(subject, 0.397, 0.021, 'inter', ink, 2.4);
+            } else if (side === 1) {
+                stamp(icon, r - 0.047, 0.175, 0.088);
+                word(issuer, 0.157, 0.021, 'inter', ink, 1.2, measure - 0.11, x - 0.055, 'Left');
+                word(subject, 0.206, 0.018, 'inter', ink, 1.6, measure - 0.11, x - 0.055, 'Left');
+                leftTitle(labelText, 0.315, 0.084, head);
+                rule(0.401, measure, x);
+            } else {
+                center(issuer, 0.15, 0.022, 'inter', ink, 2.6);
+                center(labelText, 0.246, 0.078, head);
+                stamp(icon, x, 0.332, 0.058);
+                for (const u of [-1, 1]) rule(0.332, measure * 0.36, x + u * measure * 0.296);
+                center(subject, 0.408, 0.019, 'inter', ink, 3);
+            }
+            const shift = ((series % 5) - 2) * 0.006;
+            const align = side === 1 ? 'Left' : 'Center';
+            word(
+                series % 2 ? 'AWARDED TO' : 'PRESENTED TO',
+                0.466 + shift,
+                0.017,
+                'inter',
+                ink,
+                2.4,
+                measure,
+                x,
+                align,
+            );
+            word('{{name}}', 0.552 + shift, 0.088, script, ink, 0, measure, x, align);
+            word('{{course}}', 0.65 + shift, 0.027, 'lora', ink, 0, measure, x, align);
+            const marker = elements[564 + series * 500 + ((b * 25 + a * 7) % 500)];
+            if (series % 2 === 0) {
+                for (const u of [-1, 1]) {
+                    const c = x + u * measure * 0.339;
+                    center(u < 0 ? '{{date}}' : '{{code}}', 0.778, 0.022, 'inter', ink, 0, measure * 0.27, c);
+                    rule(0.809, measure * 0.27, c);
+                    center(
+                        u < 0 ? 'ISSUE DATE' : 'CERTIFICATE ID',
+                        0.84,
+                        0.014,
+                        'inter',
+                        ink,
+                        1.7,
+                        measure * 0.27,
+                        c,
+                    );
+                }
+            } else {
+                rule(0.731, measure, x);
+                for (const [i, t] of ['{{date}}', '{{code}}'].entries()) {
+                    const c = l + measure * (0.15 + i * 0.339);
+                    center(t, 0.788, 0.023, 'inter', ink, 0, measure * 0.29, c);
+                    center(
+                        i ? 'CREDENTIAL ID' : 'ISSUED ON',
+                        0.837,
+                        0.014,
+                        'inter',
+                        ink,
+                        1.5,
+                        measure * 0.29,
+                        c,
+                    );
+                }
+            }
+            const mx = series % 2 === 0 ? x : r - 0.075;
+            if (extra.qr) items.push(qr(mx * W, 0.805 * H, 0.118 * S));
+            else stamp(marker, mx, 0.805, 0.112);
+            return { index, theme, paper, mw, mh, items };
+        }
         const variant = (a + b) % 4;
         stamp(icon, left ? R - 0.045 : x, 0.158, 0.089, variant === 1 ? ink : gold);
         word(
@@ -963,6 +1156,8 @@ const CertDesign = (() => {
         return { index, theme, paper, mw, mh, items };
     }
     return {
+        subjects,
+        awards,
         library,
         occasions,
         sets,

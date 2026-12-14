@@ -138,7 +138,7 @@
         $('rail').append(b);
     }
     function clean() {
-        const used = new Set(doc.items.flatMap((e) => [e.asset, e.original]));
+        const used = new Set(doc.items.flatMap((e) => [e.asset, e.original, e.logo]));
         for (const k of Object.keys(doc.assets)) if (!used.has(k)) delete doc.assets[k];
     }
     function snapshot() {
@@ -644,7 +644,7 @@
             );
             append(
                 field(
-                    'Search 470 fonts',
+                    'Search ' + fonts.length + ' fonts',
                     '',
                     (v) => {
                         const i = list.querySelector('select');
@@ -673,7 +673,20 @@
                     'Treatment',
                     e.fx || 'None',
                     (v) => set('fx', v),
-                    ['None', 'Shadow', 'Keyline', 'Outline', 'Extrude', 'Inline', 'Engraved', 'Echo'],
+                    [
+                        'None',
+                        'Shadow',
+                        'Keyline',
+                        'Outline',
+                        'Extrude',
+                        'Inline',
+                        'Engraved',
+                        'Echo',
+                        'Duotone',
+                        'Relief',
+                        'Misprint',
+                        'Halo',
+                    ],
                     'treatment',
                 ),
                 field('Accent color', e.accent || '#b78a43', (v) => set('accent', v), { type: 'color' }),
@@ -740,7 +753,25 @@
         }
         if (e.type === 'qr')
             append(
-                choice('Error correction', e.ecc, (v) => set('ecc', v), ['L', 'M', 'Q', 'H']),
+                e.logo
+                    ? p('High error correction · H')
+                    : choice('Error correction', e.ecc, (v) => set('ecc', v), ['L', 'M', 'Q', 'H']),
+                btn(e.logo ? 'Replace QR logo' : 'Upload QR logo', () => {
+                    const file = node('input');
+                    file.type = 'file';
+                    file.accept = 'image/png,image/jpeg,image/webp';
+                    file.onchange = () => {
+                        if (file.files[0]) upload(file.files[0], e);
+                    };
+                    file.click();
+                }),
+                ...(e.logo
+                    ? [
+                          range('Logo width (%)', e.logoSize ?? 14, (v) => set('logoSize', v), 8, 18),
+                          btn('Remove QR logo', () => edit(() => delete e.logo, null, true)),
+                          p('A logo covers some modules. Test scans at print size for every link.'),
+                      ]
+                    : []),
                 btn('Edit verification link', () => open('QR codes')),
                 p('Keep the white margin unobstructed. Test a printed sample.'),
             );
@@ -799,6 +830,149 @@
         add(D.text(t, 600, H() / 2, 770, height, font, D.themes[doc.theme][2]));
         $('copy')?.select();
     }
+
+    const tokens = (t) =>
+        String(t)
+            .toLowerCase()
+            .match(/[a-z0-9]+/g) || [];
+    const ignored = new Set(
+        tokens(
+            'a an and the of for to me please any is this my design designs certificate certificates template templates with has have that having some in on at as from elements element like showing can you make create i want need find show give',
+        ),
+    );
+    const aliases = {
+        photo: 'photography',
+        photos: 'photography',
+        photographic: 'photography',
+        photographer: 'photography',
+        pictures: 'photography',
+        thanks: 'appreciation',
+        gratitude: 'appreciation',
+        school: 'education',
+        prize: 'award',
+        college: 'university',
+        crimson: 'red',
+        scarlet: 'red',
+        round: 'circle',
+        grey: 'gray',
+        centre: 'center',
+        conrer: 'corner',
+        corner: 'corner',
+        cornor: 'corner',
+    };
+    function distance(a, b) {
+        let prev = Array.from({ length: b.length + 1 }, (_, i) => i),
+            older;
+        for (let i = 1; i <= a.length; i++) {
+            const row = [i];
+            for (let j = 1; j <= b.length; j++) {
+                row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+                if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+                    row[j] = Math.min(row[j], older[j - 2] + 1);
+            }
+            older = prev;
+            prev = row;
+        }
+        return prev[b.length];
+    }
+    function dictionary(words) {
+        const set = new Set(words),
+            cache = new Map();
+        return (key) => {
+            if (set.has(key) || key.length < 3 || key.length > 28 || /\d/.test(key)) return key;
+            if (cache.has(key)) return cache.get(key);
+            let limit = key.length > 7 ? 2 : 1,
+                best = key;
+            for (const w of set) {
+                if (Math.abs(w.length - key.length) > limit || w.length < 3) continue;
+                const d = distance(key, w);
+                if (d <= limit) {
+                    best = w;
+                    limit = d - 1;
+                    if (!limit) break;
+                }
+            }
+            if (cache.size > 1500) cache.clear();
+            cache.set(key, best);
+            return best;
+        };
+    }
+    const searchDocs = D.layouts.map(([label, title, , , theme, description], i) => {
+        const m = D.library[i - 32],
+            size =
+                m?.size || ([15, 30, 31].includes(i) ? 'Badge' : i === 12 || i === 17 ? 'A4 portrait' : 'A4');
+        const [w, h] = D.sizes[size];
+        return new Set(
+            tokens(
+                [
+                    label,
+                    title,
+                    D.themes[theme][0],
+                    D.themes[theme][4],
+                    m?.topic,
+                    m?.icon,
+                    m ? (m.series == null ? D.occasions[m.b][3] : '') : description,
+                    size,
+                    w === h ? 'square' : w > h ? 'landscape horizontal' : 'portrait vertical',
+                ].join(' '),
+            ),
+        );
+    });
+    const artDocs = D.elements.map(
+        (k) =>
+            new Set(
+                tokens(k + (k === 'Oval' ? ' circle round disc' : k === 'Rectangle' ? ' square box' : '')),
+            ),
+    );
+    const correctSearch = dictionary(
+        [...searchDocs, ...artDocs].flatMap((s) => [...s]).concat([...ignored, ...Object.keys(aliases)]),
+    );
+    function query(t) {
+        return [
+            ...new Set(
+                tokens(t)
+                    .map((w) => aliases[w] || correctSearch(w))
+                    .map((w) => aliases[w] || w)
+                    .filter((w) => !ignored.has(w)),
+            ),
+        ];
+    }
+    function matches(words, i, isTemplate = true) {
+        const set = (isTemplate ? searchDocs : artDocs)[i];
+        return words.every((w) => set.has(w) || [...set].some((s) => s.startsWith(w)));
+    }
+    function relatives(i) {
+        const row = D.library[i - 32],
+            words = searchDocs[i],
+            scores = [];
+        for (let j = 0; j < searchDocs.length; j++) {
+            if (i === j) continue;
+            const other = D.library[j - 32];
+            let score = D.layouts[i][4] === D.layouts[j][4] ? 4 : 0;
+            if (row && other) {
+                if (row.a === other.a) score += 3;
+                if (row.topic === other.topic) score += 5;
+                if (row.size === other.size) score += 3;
+            }
+            for (const w of words) if (!ignored.has(w) && searchDocs[j].has(w)) score++;
+            scores.push([score, j]);
+        }
+        return scores
+            .sort((a, b) => b[0] - a[0])
+            .slice(0, 4)
+            .map((a) => a[1]);
+    }
+    const previews = new IntersectionObserver(
+        (list) => {
+            for (const entry of list)
+                if (entry.isIntersecting) {
+                    const b = entry.target;
+                    previews.unobserve(b);
+                    if (b.isConnected) b.paintPreview();
+                }
+        },
+        { root: left, rootMargin: '280px' },
+    );
     const galleryState = {
         Templates: { q: '', filter: 'All formats', page: 0 },
         Elements: { q: '', filter: 'All collections', page: 0 },
@@ -810,7 +984,7 @@
     function gallery(append) {
         const isTemplate = tab === 'Templates',
             state = galleryState[tab],
-            size = isTemplate ? 8 : 24,
+            size = isTemplate ? 60 : 48,
             group = isTemplate
                 ? ['All formats', 'Favorites', ...new Set(D.library.map((v) => v.size)), 'Originals']
                 : ['All collections', 'Favorites', 'Basics', ...D.sets];
@@ -853,9 +1027,29 @@
             line(prev, counter, next),
             results,
         );
+        const related = node('div', '', 'related');
+        if (isTemplate && state.last != null) {
+            related.append(title('Similar layouts'));
+            for (const j of relatives(state.last))
+                related.append(
+                    btn(D.layouts[j][0] + ' · ' + D.themes[D.layouts[j][4]][0], () => {
+                        state.last = j;
+                        template(j);
+                        left.scrollTop = 0;
+                    }),
+                );
+            results.before(related);
+        }
+        const searchNote = node('p', '', 'searchNote');
+        results.before(searchNote);
         const entries = isTemplate ? D.layouts : D.elements;
         function draw() {
-            const words = state.q.toLowerCase().trim().split(/\s+/);
+            previews.disconnect();
+            const words = query(state.q);
+            const wordsNote = words.join(' ');
+            counter.title = wordsNote;
+            searchNote.textContent = wordsNote ? 'Matching ' + wordsNote : '';
+            searchNote.hidden = !wordsNote;
             const ids = [];
             entries.forEach((entry, i) => {
                 const meta = isTemplate ? D.library[i - 32] : D.ornaments.get(entry);
@@ -867,16 +1061,7 @@
                         : state.filter !== group[0] && cat !== state.filter
                 )
                     return;
-                let terms = isTemplate
-                    ? entry.join(' ') +
-                      ' ' +
-                      D.themes[entry[4]][0] +
-                      ' ' +
-                      (meta?.size || '') +
-                      ' ' +
-                      (meta ? (D.sizes[meta.size][0] > D.sizes[meta.size][1] ? 'landscape' : '') : '')
-                    : entry + (entry === 'Oval' ? ' circle round disc' : '');
-                if (words.every((w) => terms.toLowerCase().includes(w))) ids.push(i);
+                if (matches(words, i, isTemplate)) ids.push(i);
             });
             state.page = clamp(state.page, 0, Math.max(0, Math.ceil(ids.length / size) - 1));
             prev.disabled = state.page === 0;
@@ -909,7 +1094,15 @@
                 star.setAttribute('aria-label', 'Favorite ' + (isTemplate ? kind[0] : kind));
                 star.setAttribute('aria-pressed', stars.has(key));
                 if (isTemplate) {
-                    const b = btn(kind[0], () => template(i), 'thumb');
+                    const b = btn(
+                        kind[0],
+                        () => {
+                            state.last = i;
+                            template(i);
+                            left.scrollTop = 0;
+                        },
+                        'thumb',
+                    );
                     b.setAttribute('aria-pressed', i === doc.index);
                     const design = D.make(i);
                     b.append(
@@ -923,30 +1116,33 @@
                         ),
                     );
                     card.append(b, star);
-                    if (!thumbs.has(i)) {
-                        if (thumbs.size >= 40) thumbs.delete(thumbs.keys().next().value);
-                        thumbs.set(
-                            i,
-                            R.build(
-                                { ...design, link: A.link },
-                                {
-                                    name: 'Alexandra Ellis',
-                                    course: 'For outstanding work in documentary photography',
-                                    date: '15 December 2026',
-                                    code: '1234567890',
-                                },
-                            ).then(R.svg),
-                        );
-                    }
-                    thumbs
-                        .get(i)
-                        .then((svg) => {
-                            if (b.isConnected) b.insertAdjacentHTML('afterbegin', svg);
-                        })
-                        .catch((e) => {
-                            thumbs.delete(i);
-                            fail(e);
-                        });
+                    b.paintPreview = () => {
+                        if (!thumbs.has(i)) {
+                            if (thumbs.size >= 80) thumbs.delete(thumbs.keys().next().value);
+                            thumbs.set(
+                                i,
+                                R.build(
+                                    { ...design, link: A.link },
+                                    {
+                                        name: 'Alexandra Ellis',
+                                        course: 'For outstanding work in documentary photography',
+                                        date: '15 December 2026',
+                                        code: '1234567890',
+                                    },
+                                ).then(R.svg),
+                            );
+                        }
+                        thumbs
+                            .get(i)
+                            .then((svg) => {
+                                if (b.isConnected) b.insertAdjacentHTML('afterbegin', svg);
+                            })
+                            .catch((e) => {
+                                thumbs.delete(i);
+                                fail(e);
+                            });
+                    };
+                    previews.observe(b);
                 } else {
                     const b = btn(kind, () => add(shapeFor(kind)), 'shape');
                     b.insertAdjacentHTML(
@@ -987,6 +1183,7 @@
         );
     }
     function options() {
+        previews.disconnect();
         for (const b of all('[data-tool]')) b.setAttribute('aria-pressed', b.dataset.tool === tab);
         left.replaceChildren(node('h2', tab));
         const append = (...v) => left.append(...v);
@@ -1156,7 +1353,8 @@
                 }),
             );
         } else if (tab === 'Layers') {
-            append(p('Front to back. Select a layer to edit, lock or reorder it.'));
+            append(p('Drag a layer up to bring it forward, or down to send it back.'));
+            let moving = -1;
             for (let i = doc.items.length - 1; i >= 0; i--) {
                 let e = doc.items[i],
                     b = btn(
@@ -1168,6 +1366,32 @@
                         () => choose(i),
                         'layer',
                     );
+                b.draggable = !e.locked;
+                b.ondragstart = (ev) => {
+                    moving = i;
+                    ev.dataTransfer.setData('text/plain', String(i));
+                    ev.dataTransfer.effectAllowed = 'move';
+                };
+                b.ondragover = (ev) => {
+                    if (moving !== -1) {
+                        ev.preventDefault();
+                        b.classList.add('dropLayer');
+                    }
+                };
+                b.ondragleave = () => b.classList.remove('dropLayer');
+                b.ondragend = () => {
+                    moving = -1;
+                    all('.dropLayer').forEach((n) => n.classList.remove('dropLayer'));
+                };
+                b.ondrop = (ev) => {
+                    ev.preventDefault();
+                    b.classList.remove('dropLayer');
+                    if (moving === -1 || moving === i) return;
+                    selected = moving;
+                    extras.clear();
+                    moving = -1;
+                    move(i - selected);
+                };
                 b.setAttribute('aria-pressed', i === selected);
                 append(b);
             }
@@ -1249,6 +1473,7 @@
     $('stop').onclick = () => {
         if (job) {
             job.cancelled = true;
+            job.abort?.abort();
             job.worker?.terminate();
             job.reject?.(Error('Cancelled.'));
             info('Stopping…');
@@ -1277,6 +1502,7 @@
     let memory = { prompt: '', engine: 'mini', entries: [] },
         suggestions = [];
     function saveBrief() {
+        pruneChoices();
         memory.until = Date.now() + A.ttl;
         memory.entries = memory.entries.filter((r) => r.at + A.ttl > Date.now()).slice(0, 20);
         try {
@@ -1318,7 +1544,11 @@
         if (memory.until && memory.until <= now) {
             eraseBriefs();
             if (tab === 'Assistant') options();
-        } else if (memory.entries.some((r) => r.at + A.ttl <= now)) {
+        } else if (
+            memory.art?.some((r) => r.at + A.ttl <= now) ||
+            memory.entries.some((r) => r.at + A.ttl <= now)
+        ) {
+            pruneChoices();
             memory.entries = memory.entries.filter((r) => r.at + A.ttl > now);
             try {
                 localStorage.setItem(promptKey, JSON.stringify(memory));
@@ -1350,9 +1580,120 @@
     };
     const names = [...D.elements].sort((a, b) => b.length - a.length);
     const withoutQuotes = (t) => t.trim().replace(/^["“]|["”]$/g, '');
+
+    const commandWords = dictionary([
+        ...tokens(
+            'row column across down evenly spaced stars hearts circles boxes rectangles squares triangles diamonds copies margin move nudge horizontal vertical inches duotone relief misprint halo medium tiny add draw insert place put make set change edit update replace rename create move rotate turn shrink duplicate copy delete remove send bring size width height degrees angle opacity apply background page paper color colour name recipient student date course program text heading title issue organization issuer selected layer shape element top left right bottom center upper lower corner middle round circle square box QR font larger smaller bigger small large tiny front back with from where this that here now please can you could would need like want give the into side by and then outline shadow echo extrude engraved inline keyline horizontal vertical logo object image positioned position fade scale percent of for back behind above below use border larger transparent current new resize',
+        ),
+        ...Object.keys(inks),
+        ...D.elements.flatMap(tokens),
+    ]);
+    function cleanPhrase(input) {
+        const fixed = [];
+        let protect = false;
+        const s = input.replace(/["“][^"”]+["”]|#[a-f0-9]{6}|[a-z]+(?:'[a-z]+)?/gi, (word) => {
+            if (protect || !/[a-z]/i.test(word[0])) return word;
+            const k = word.toLowerCase(),
+                v = commandWords(k);
+            if (
+                (v === 'to' || v === 'with') &&
+                /^(?:please )?(?:set|change|rename|update|replace|edit)\b/i.test(input)
+            )
+                protect = true;
+            if (
+                [
+                    'name',
+                    'recipient',
+                    'issuer',
+                    'heading',
+                    'title',
+                    'course',
+                    'program',
+                    'date',
+                    'text',
+                    'font',
+                ].includes(v) &&
+                !/^add/i.test(input)
+            )
+                protect = true;
+            if (v !== k) fixed.push(word + ' → ' + v);
+            return k === v ? word : v;
+        });
+        return {
+            fixed,
+            s: s
+                .trim()
+                .replace(
+                    /^(?:please |can you |could you |would you |i would like (?:you to )?|i want (?:you to )?|i need (?:you to )?|kindly )+/i,
+                    '',
+                )
+                .replace(
+                    /^(?:give me|throw in|pop in|include|position a|put a|make a|create a|insert a)\s+/i,
+                    'add ',
+                )
+                .replace(
+                    /^(?:a |an )?(?=(?:round|circle|rectangle|gold star|star|square|triangle|blue circle|red circle|green circle)\b)/i,
+                    'add ',
+                )
+                .replace(/^copy\b/i, 'duplicate')
+                .replace(/^(?:shrink|reduce)\b/i, 'make smaller')
+                .replace(/^(?:enlarge|grow)\b/i, 'make larger')
+                .replace(/^(?:move|put|place|position)\s+(?:it|this|the selected layer)\b/i, 'move it')
+                .replace(/^(?:rename|change)\s+(?:the )?recipient(?:'s)?\s+to /i, 'change name to ')
+                .replace(
+                    /^(?:change|set)\s+(?:the )?(?:recipient |student )?name (?:as|is|=) /i,
+                    'change name to ',
+                )
+                .replace(/^([a-z]+)\s*:\s*/i, 'set $1 to '),
+        };
+    }
+    async function compose(prompt) {
+        if (!prompt.trim()) throw Error('Describe the edits first.');
+        if (!globalThis.LanguageModel || (await LanguageModel.availability()) === 'unavailable')
+            throw Error(
+                'Local text generation is unavailable in this browser. Use Interpret edit with AI or Apply edits.',
+            );
+        saveCommand(prompt);
+        await task('Planning edits on this device…', async (j) => {
+            const abort = new AbortController();
+            j.abort = abort;
+            const session = await LanguageModel.create({
+                signal: abort.signal,
+                monitor(m) {
+                    m.addEventListener('downloadprogress', (e) =>
+                        info('Downloading browser model · ' + Math.round(e.loaded * 100) + '%'),
+                    );
+                },
+            });
+            try {
+                const schema = { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 10 };
+                const response = await session.prompt(
+                    'Translate this certificate edit request to an ordered list of English editor commands. No commentary. Use exact names and quoted text. Commands may add [color] [element] [width in mm] [position], add text "..." [position], change name/title/course/issuer/date/text to "...", move it to top left, rotate it 20 degrees, set opacity to 50%, set background to #FFFFFF, make it blue, duplicate selected, bring to front, send to back, apply shadow. Use only requested edits. Elements include ' +
+                        D.elements.slice(0, 64).join(', ') +
+                        '. Request: ' +
+                        prompt,
+                    { responseConstraint: schema, signal: abort.signal },
+                );
+                if (j.cancelled) return;
+                const plan = JSON.parse(response).join('; ');
+                if (plan.length > 600) throw Error('Try fewer edits at once.');
+                $('brief').value = memory.prompt = plan;
+                saveBrief();
+                $('brief').focus();
+                msg('Review the proposed commands, then select Apply edits.');
+            } finally {
+                session.destroy();
+            }
+        });
+    }
     function commandStep(raw, work, state) {
         const cmd = raw
             .trim()
+            .replace(
+                /^(add|draw|insert|place)\s+(\d+\s+)?((?:[a-z]+\s+){0,3})(circles|stars|triangles|rectangles|squares|hearts|diamonds|boxes)\b/i,
+                (_, action, count, prefix, word) =>
+                    action + ' ' + (count || '') + prefix + (word === 'boxes' ? 'box' : word.slice(0, -1)),
+            )
             .replace(/^please\s+/i, '')
             .replace(/[.!]$/, '');
         const lower = cmd
@@ -1362,7 +1703,8 @@
             .replace(/\b(?:upper|north)\b/g, 'top')
             .replace(/\b(?:lower|south)\b/g, 'bottom')
             .replaceAll('centre', 'center');
-        const has = (k) => (' ' + lower.replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + k + ' ');
+        const normalized = ' ' + lower.replace(/[^a-z0-9]+/g, ' ') + ' ',
+            has = (k) => normalized.includes(' ' + k + ' ');
         const value = cmd.match(
             /^(?:change|update|set|edit|replace|rename)\s+(?:the\s+)?(?:(?:current|recipient|student|recipient's)\s+)*(name|course|date|title|heading|text|issuer|organization|program|issue date|recipient)\s+(?:to\s+|with\s+|:\s*)?(.+)$/i,
         );
@@ -1484,6 +1826,18 @@
             e.ink = color;
             changed = true;
         }
+        const nudge = lower.match(/^(?:move|nudge)\b.*?(\d+(?:\.\d+)?)\s*(mm|cm|px|inches)\b/);
+        if (nudge) {
+            const amount =
+                (+nudge[1] * { mm: 1, cm: 10, px: work.mw / 1200, inches: 25.4 }[nudge[2]] * 1200) / work.mw;
+            if (!has('left') && !has('right') && !has('up') && !has('down'))
+                throw Error('Specify a direction for the move.');
+            e.x += amount * (has('left') ? -1 : has('right') ? 1 : 0);
+            e.y += amount * (has('up') ? -1 : has('down') ? 1 : 0);
+            if (e.x < 0 || e.x > 1200 || e.y < 0 || e.y > h)
+                throw Error('Move would take the center off the page.');
+            return 'Moved layer';
+        }
         const size = lower.match(/(\d+(?:\.\d+)?)\s*(mm|px|cm|inches)\b/);
         if (size) {
             const w =
@@ -1506,15 +1860,27 @@
             e.h *= k;
             changed = true;
         }
-        const fx = ['Shadow', 'Keyline', 'Outline', 'Extrude', 'Inline', 'Engraved', 'Echo'].find((x) =>
-            has(x.toLowerCase()),
-        );
+        const fx = [
+            'Shadow',
+            'Keyline',
+            'Outline',
+            'Extrude',
+            'Inline',
+            'Engraved',
+            'Echo',
+            'Duotone',
+            'Relief',
+            'Misprint',
+            'Halo',
+        ].find((x) => has(x.toLowerCase()));
         if (fx && ['shape', 'text'].includes(e.type)) {
             e.fx = has('remove') ? 'None' : fx;
             changed = true;
         }
         if (has('font') && e.type === 'text') {
-            const font = fonts.find(([id, name]) => has(name.toLowerCase()) || has(id.replaceAll('-', ' ')));
+            const font = fonts
+                .filter(([id, name]) => has(name.toLowerCase()) || has(id.replaceAll('-', ' ')))
+                .sort((a, b) => b[1].length - a[1].length)[0];
             if (!font) throw Error('Use a font name from the font menu.');
             e.font = font[0];
             changed = true;
@@ -1524,6 +1890,24 @@
             if (insert || axisX != null) e.x = pos(1200, e.w, axisX ?? 0.5);
             if (insert || axisY != null) e.y = pos(h, e.h, axisY ?? 0.5);
             changed = true;
+        }
+        const howMany = insert && lower.match(/^(?:add|draw|insert|place)\s+(\d+)\s+(?!mm|cm|inches|px)/);
+        if (howMany) {
+            const count = +howMany[1];
+            if (count < 1 || count > 60 || layers.length + count - 1 > 180)
+                throw Error('Choose 1–60 copies within the 180 layer limit.');
+            const vertical = has('column') || has('vertical'),
+                length = vertical ? h : 1200;
+            const cell = (length - 48) / count,
+                k = Math.min(1, (0.9 * cell) / (vertical ? e.h : e.w));
+            e.w *= k;
+            e.h *= k;
+            for (let i = 0; i < count; i++) {
+                const copy = i ? { ...e } : e;
+                copy[vertical ? 'y' : 'x'] = 24 + (i + 0.5) * cell;
+                if (i) layers.push(copy);
+            }
+            return 'Added ' + count + ' layers';
         }
         if (!changed) throw Error('Try “add a gold circle top right” or “change the name to Alymo Laiba”.');
         return (insert ? 'Added ' : 'Updated ') + (e.kind || e.type);
@@ -1540,7 +1924,11 @@
             const pieces = part.split(
                 /\s+(?:and then|then|and)\s+(?=(?:add|insert|change|set|move|rotate|make|draw|place)\b)(?=(?:[^"“”]*["“”][^"“”]*["“”])*[^"“”]*$)/i,
             );
-            for (const s of pieces) if (s.trim()) logs.push(commandStep(s, work, state));
+            for (const s of pieces)
+                if (s.trim()) {
+                    const { s: corrected, fixed } = cleanPhrase(s.trim());
+                    logs.push(...fixed, commandStep(corrected, work, state));
+                }
         }
         if (!logs.length) throw Error('Enter a command.');
         A.validate(work, fonts);
@@ -1627,6 +2015,95 @@
             out.scrollIntoView({ block: 'nearest' });
         });
     }
+    const artPool = [
+        ...D.elements.slice(0, 64),
+        ...D.sets.map((k, i) => k + ' ' + String(1 + ((i * 7) % 25)).padStart(2, '0')),
+    ];
+    function pruneChoices() {
+        memory.art = Array.isArray(memory.art)
+            ? memory.art.filter(
+                  (v) =>
+                      v?.at + A.ttl > Date.now() &&
+                      Array.isArray(v.ids) &&
+                      v.ids.every((i) => Number.isInteger(i) && artPool[i]) &&
+                      typeof v.prompt === 'string',
+              )
+            : [];
+    }
+    function choiceLog() {
+        pruneChoices();
+        const out = node('div', '', 'artLog');
+        if (memory.art.length) out.append(title('Element suggestions · ' + memory.art.length));
+        for (const [idx, row] of memory.art.entries()) {
+            const area = node('details');
+            area.open = idx === 0;
+            const summary = node('summary', row.prompt.slice(0, 84));
+            area.append(summary);
+            if (row.pick != null) area.append(p('Used ' + artPool[row.pick]));
+            const grid = node('div', '', 'twins');
+            for (const i of row.ids) {
+                const kind = artPool[i];
+                const b = btn(
+                    kind,
+                    () => {
+                        const item = shapeFor(kind);
+                        const hints = tokens(row.prompt);
+                        const c = hints.find((v) => Object.hasOwn(inks, v));
+                        if (c) item.ink = inks[c];
+                        if (hints.includes('top') || hints.includes('upper')) item.y = item.h / 2 + 24;
+                        if (hints.includes('bottom') || hints.includes('lower'))
+                            item.y = H() - item.h / 2 - 24;
+                        if (hints.includes('left')) item.x = item.w / 2 + 24;
+                        if (hints.includes('right')) item.x = 1200 - item.w / 2 - 24;
+                        if (doc.items.length >= 180) throw Error('Maximum 180 layers.');
+                        row.pick = i;
+                        const used = new Set(memory.art.flatMap((a) => a.ids));
+                        const ranked = row.near?.[i] || [];
+                        const ids = ranked.filter((id) => !used.has(id)).slice(0, 4);
+                        if (ids.length) {
+                            const near = Object.fromEntries(ids.map((id) => [id, memory.graph?.[id] || []]));
+                            memory.art.unshift({
+                                prompt: row.prompt,
+                                at: Date.now(),
+                                ids,
+                                near,
+                                source: kind,
+                            });
+                        }
+                        saveBrief();
+                        add(item);
+                        $('options').querySelector('.artLog')?.scrollIntoView({ block: 'nearest' });
+                    },
+                    'shape',
+                );
+                b.setAttribute('aria-pressed', row.pick === i);
+                b.insertAdjacentHTML(
+                    'afterbegin',
+                    '<svg viewBox="-55 -55 110 110">' +
+                        certArt(kind, 96, 96)
+                            .map(
+                                ([d, f, t, c]) =>
+                                    '<path d="' +
+                                    d +
+                                    '" fill="' +
+                                    (f ? c || 'currentColor' : 'none') +
+                                    '" stroke="' +
+                                    (f ? 'none' : c || 'currentColor') +
+                                    '" stroke-width="' +
+                                    (t || 1) +
+                                    '"/>',
+                            )
+                            .join('') +
+                        '</svg>',
+                );
+                grid.append(b);
+            }
+            if (row.source) area.append(p('Similar to ' + row.source));
+            area.append(grid);
+            out.append(area);
+        }
+        return out;
+    }
     function recommend(prompt) {
         if (!prompt.trim()) throw Error('Describe the symbol you need.');
         saveCommand(prompt);
@@ -1661,35 +2138,40 @@
             ];
             const {
                 ranks: [ids],
+                graph,
             } = await run(j, certificateAssistant, {
                 root,
                 engine: memory.engine,
                 prompt,
-                groups: [D.elements.slice(0, 64).map((k, i) => descriptions[i] || k)],
+                neighbors: true,
+                groups: [artPool.map((k, i) => descriptions[i] || k.replace(/\d+$/, ''))],
             });
             if (j.cancelled) return;
-            const out = $('artSuggestions');
-            out.replaceChildren(
-                title('Choose a match'),
-                ...ids
-                    .slice(0, 4)
-                    .map((i) =>
-                        btn(D.elements[i], () =>
-                            applyCommands(
-                                'add ' +
-                                    D.elements[i] +
-                                    ' ' +
-                                    (
-                                        prompt
-                                            .toLowerCase()
-                                            .match(
-                                                /\b(top|bottom|left|right|center|middle|upper|lower)\b/g,
-                                            ) || []
-                                    ).join(' '),
-                            ),
-                        ),
-                    ),
-            );
+            pruneChoices();
+            const picks = memory.art.filter((r) => r.pick != null).slice(0, 6);
+            const scores = ids.map((id, n) => ({
+                id,
+                score:
+                    n -
+                    picks.reduce((s, r) => {
+                        const pos = graph[r.pick]?.indexOf(id);
+                        return s + (pos >= 0 ? Math.max(0, 4 - pos * 0.25) : 0);
+                    }, 0),
+            }));
+            const best = scores
+                .sort((a, b) => a.score - b.score)
+                .slice(0, 4)
+                .map((x) => x.id);
+            memory.graph = graph;
+            memory.art.unshift({
+                prompt,
+                at: Date.now(),
+                ids: best,
+                near: Object.fromEntries(best.map((id) => [id, graph[id]])),
+            });
+            saveBrief();
+            options();
+            $('options').querySelector('.artLog')?.scrollIntoView({ block: 'nearest' });
         });
     }
     const sparkle =
@@ -1800,9 +2282,14 @@
                     : 'BGE downloads from Hugging Face. Use a desktop for Large.') +
                     ' Runs on this device with an additional 12 MB runtime. Downloads start on the first model request.',
             ),
+            glow(btn('Plan custom edits', () => compose(memory.prompt))),
+            p(
+                'Optional browser text model. May download several GB on supported devices. Review the plan before applying.',
+            ),
             glow(btn('Interpret edit with AI', () => interpret(memory.prompt))),
             glow(btn('Suggest element with AI', () => recommend(memory.prompt))),
             Object.assign(node('div'), { id: 'artSuggestions' }),
+            choiceLog(),
             p(
                 'Try “Letter portrait, navy and gold, titled "Honors in Music", issued by "North School", with QR”.',
             ),
@@ -2000,6 +2487,25 @@
                     'A3',
                     'A4',
                 ].find((k) => lower.includes(k.toLowerCase())) || (has('square') ? 'Instagram square' : '');
+            const relevant = query(body).filter(
+                (w) =>
+                    ![
+                        'title',
+                        'titled',
+                        'named',
+                        'issued',
+                        'by',
+                        'qr',
+                        'link',
+                        'without',
+                        'no',
+                        'code',
+                        'heading',
+                        'organization',
+                        'issuer',
+                    ].includes(w),
+            );
+            const smart = D.layouts.map((_, i) => i).filter((i) => relevant.length && matches(relevant, i));
             const picks = topics.flatMap((b) =>
                 D.library
                     .map((r, i) =>
@@ -2009,13 +2515,17 @@
                     )
                     .filter((i) => i >= 0),
             );
+            if (smart.length && exact < 0 && !has('badge')) {
+                exact = smart[0];
+                picks.unshift(...smart.slice(0, 4));
+            }
             if (exact < 0 && (format || family >= 0) && picks.length) exact = picks[0];
             const order = has('badge')
                 ? [...new Set([exact, ...layouts, 15, 30, 31].filter((i) => [15, 30, 31].includes(i)))]
                 : [
                       ...new Set([
                           ...(exact >= 0 ? [exact] : []),
-                          ...(format || family >= 0
+                          ...(smart.length || format || family >= 0
                               ? picks
                               : [layouts.find((i) => i !== 15 && i < 30), ...picks.slice(0, 2)]),
                           ...layouts.filter((i) => i !== 15 && i < 30),
@@ -2042,17 +2552,29 @@
         doc.assets[id] = c.toDataURL();
         return id;
     }
-    function upload(f) {
+    function upload(f, qrTarget) {
         task('Reading image…', async (j) => {
             if (f.size > 25e6 || !['image/jpeg', 'image/png', 'image/webp'].includes(f.type))
                 throw Error('Use PNG, JPEG or WebP up to 25 MB.');
             const b = await createImageBitmap(f);
             try {
                 if (b.width * b.height > 32e6) throw Error('Upload images up to 32 MP.');
-                const z = Math.min(1, 3200 / Math.max(b.width, b.height)),
+                const z = Math.min(1, (qrTarget ? 512 : 3200) / Math.max(b.width, b.height)),
                     c = R.canvas(b.width * z, b.height * z);
                 c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
                 if (j.cancelled) return;
+                if (qrTarget) {
+                    if (doc.items.includes(qrTarget))
+                        edit(
+                            () => {
+                                qrTarget.logo = storeImage(c);
+                                qrTarget.ecc = 'H';
+                            },
+                            null,
+                            true,
+                        );
+                    return;
+                }
                 const id = storeImage(c),
                     size = Math.min(375 / c.width, (H() * 0.35) / c.height);
                 add({
@@ -2698,7 +3220,7 @@
     async function start() {
         ui.querySelector('.work').inert = true;
         ui.querySelector('.top').inert = true;
-        fonts = await (await fetch(root + 'fonts/catalog.json')).json();
+        fonts = await (await fetch(root + 'fonts/catalog.json?v=970')).json();
         let current;
         try {
             current = await A.store('load');

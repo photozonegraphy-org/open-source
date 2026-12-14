@@ -6,19 +6,19 @@
         <title>PhotoZone Certificate Maker | Free Certificate & Badge Designer</title>
         <meta
             name="description"
-            content="Design certificates and badges with 470 free font families, custom logos and editable templates. Merge names from CSV, place unique QR codes and export CMYK PDF, SVG, PNG or JPEG."
+            content="Free certificate maker with 5,532 editable templates, 970 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
         />
         <link rel="canonical" href="https://opensource.photozonegraphy.com/certificate-maker/" />
         <meta name="robots" content="index,follow,max-image-preview:large" />
         <meta property="og:title" content="PhotoZone Certificate Maker" />
         <meta
             property="og:description"
-            content="Design certificates and badges with 470 free font families, custom logos and editable templates. Merge names from CSV, place unique QR codes and export CMYK PDF, SVG, PNG or JPEG."
+            content="Free certificate maker with 5,532 editable templates, 970 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
         />
         <meta property="og:url" content="https://opensource.photozonegraphy.com/certificate-maker/" />
         <meta property="og:type" content="website" />
         <link rel="icon" href="data:," />
-        <link rel="stylesheet" href="./assets/style.css" />
+        <link rel="stylesheet" href="./assets/style.css?v=5532" />
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -27,8 +27,18 @@
                         "@type": "WebApplication",
                         "name": "PhotoZone Certificate Maker",
                         "url": "https://opensource.photozonegraphy.com/certificate-maker/",
-                        "description": "Design certificates and badges with 470 free font families, custom logos and editable templates. Merge names from CSV, place unique QR codes and export CMYK PDF, SVG, PNG or JPEG.",
+                        "description": "Free certificate maker with 5,532 editable templates, 970 fonts, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG.",
                         "applicationCategory": "MultimediaApplication",
+                        "featureList": [
+                            "5,532 editable certificate templates with typo-tolerant topic, format and color search",
+                            "5,564 vector elements and 970 locally hosted font families",
+                            "A4, Letter, square, Instagram and custom dimensions",
+                            "Optional on-device neural recommendations and command editing",
+                            "Drag-and-drop layers, multi-select, photo masks, background removal and vector effects",
+                            "CSV and name list merge with per-recipient QR links and uploaded logos",
+                            "RGB and DeviceCMYK PDF, SVG, PNG, JPEG and ZIP export",
+                            "24-hour local drafts, command history and editable project files"
+                        ],
                         "operatingSystem": "Any",
                         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
                     },
@@ -106,13 +116,13 @@
         <script defer src="../qr-generator/vendor/qrcode.js"></script>
         <script defer src="../csv-to-pdf/vendor/papaparse.min.js"></script>
         <script defer src="./vendor/opentype.min.js"></script>
-        <script defer src="./src/designs.js"></script>
-        <script defer src="./src/art.js"></script>
-        <script defer src="./src/render.js"></script>
+        <script defer src="./src/designs.js?v=5532"></script>
+        <script defer src="./src/art.js?v=5532"></script>
+        <script defer src="./src/render.js?v=5532"></script>
         <script defer src="./src/mask.js"></script>
-        <script defer src="./src/ai.js"></script>
-        <script defer src="./src/data.js"></script>
-        <script defer src="./src/app.js"></script>
+        <script defer src="./src/ai.js?v=5532"></script>
+        <script defer src="./src/data.js?v=5532"></script>
+        <script defer src="./src/app.js?v=5532"></script>
     </head>
     <body>
         <main class="pzcert solo">
@@ -186,6 +196,49 @@
                     <div>
                         <h2>Using Certificate Maker</h2>
                         <details>
+                            <summary>How do I find a specific certificate design?</summary>
+                            <p>
+                                Search Templates for “red photography certificate of appreciation”, “navy
+                                diploma” or “Instagram square”. Results use award wording, subject, colors and
+                                format. The search tolerates common misspellings. Browse up to 60 templates
+                                per page. Choose one to see four similar layouts, or star designs for your
+                                next session. Choosing a template replaces the current design and keeps your
+                                recipient list.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>Can I add my own logo to a QR code?</summary>
+                            <p>
+                                Select the QR layer, choose Upload QR logo and use a PNG, JPEG or WebP image.
+                                Adjust the logo from 8% to 18% of the code width. Logo mode uses high error
+                                correction and a white backing. A small printed code, long address or large
+                                logo can still fail to scan. Test each exported link on a phone at the
+                                intended print size.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>How do AI suggestions work?</summary>
+                            <p>
+                                Suggest element with AI ranks artwork using a local neural model. Pick an
+                                element to add it to the page and see similar symbols. Previous suggestion
+                                sets remain in the Assistant for up to 24 hours in this browser, subject to
+                                available storage. Clear commands removes them. Plan custom edits uses a
+                                separate browser language model on supported devices. Review suggested
+                                commands before applying. Model support varies by browser and hardware.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>How do I arrange layers and prepare a print file?</summary>
+                            <p>
+                                Drag on the canvas to position artwork. In Layers, drag a row upward to bring
+                                it forward, or downward to send it back. Use Shift-click to align a group. Add
+                                vector effects such as Relief, Halo or Misprint, or adjust the crop and color
+                                of an uploaded photo. Use PDF for printing, SVG for vector artwork, and PNG or
+                                JPEG for sharing. Batch exports use your recipient list and preserve each
+                                person's verification link.
+                            </p>
+                        </details>
+                        <details>
                             <summary>How do I edit a certificate with commands?</summary>
                             <p>
                                 Type “Add a gold circle in the top right corner” above the canvas and press
@@ -203,11 +256,12 @@
                         <details>
                             <summary>Which layouts and elements are included?</summary>
                             <p>
-                                Explore 532 templates and 564 elements. The expanded collection combines 25
-                                layout families and 20 occasions. Filter by print size or social format, and
-                                star favorites in this browser. Instagram square and portrait export at 1080 ×
-                                1080 and 1080 × 1350 pixels at 150 dpi. Under Position &amp; repeat, pin an
-                                item to an edge or space copies evenly in a row or column.
+                                Explore 5,532 editable templates, 5,564 vector elements and 970 font families.
+                                The library combines layout families, subjects, motifs, typography and award
+                                styles. Filter by print size or social format, and star favorites in this
+                                browser. Instagram square and portrait export at 1080 × 1080 and 1080 × 1350
+                                pixels at 150 dpi. Under Position &amp; repeat, pin an item to an edge or
+                                space copies evenly in a row or column.
                             </p>
                         </details>
                         <details>

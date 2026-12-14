@@ -1,6 +1,6 @@
 'use strict';
 function certificateAssistant() {
-    self.onmessage = async ({ data: { root, prompt, groups, engine = 'mini' } }) => {
+    self.onmessage = async ({ data: { root, prompt, groups, neighbors = false, engine = 'mini' } }) => {
         try {
             const runtime = new URL('../content-aware-fill/vendor/', root).href;
             postMessage({ status: 'Loading the design model…' });
@@ -175,7 +175,22 @@ function certificateAssistant() {
                 const scores = g.map(() => features[start++].reduce((sum, x, k) => sum + x * target[k], 0));
                 return scores.map((_, i) => i).sort((a, b) => scores[b] - scores[a]);
             });
-            postMessage({ picks: ranks.map((r) => r[0]), ranks });
+            let graph;
+            if (neighbors) {
+                graph = features.map((v, i) =>
+                    features
+                        .map((u, k) => {
+                            let dot = 0;
+                            for (let a = 0; a < v.length; a++) dot += v[a] * u[a];
+                            return { k, dot };
+                        })
+                        .filter((r) => r.k !== i)
+                        .sort((a, b) => b.dot - a.dot)
+                        .slice(0, 32)
+                        .map((r) => r.k),
+                );
+            }
+            postMessage({ graph, picks: ranks.map((r) => r[0]), ranks });
         } catch (e) {
             postMessage({ error: e.message || 'Design assistant could not start.' });
         }

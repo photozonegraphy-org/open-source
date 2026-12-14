@@ -155,9 +155,20 @@ function certData() {
             if (e.accent !== undefined) color(e.accent);
             if (
                 e.fx !== undefined &&
-                !['None', 'Shadow', 'Keyline', 'Outline', 'Extrude', 'Inline', 'Engraved', 'Echo'].includes(
-                    e.fx,
-                )
+                ![
+                    'None',
+                    'Shadow',
+                    'Keyline',
+                    'Outline',
+                    'Extrude',
+                    'Inline',
+                    'Engraved',
+                    'Echo',
+                    'Duotone',
+                    'Relief',
+                    'Misprint',
+                    'Halo',
+                ].includes(e.fx)
             )
                 bad();
             for (const [key, min, max] of [
@@ -185,6 +196,12 @@ function certData() {
                     bad();
                 num(e.spacing, -5, 50);
             }
+            if (
+                e.logo !== undefined &&
+                (e.type !== 'qr' || typeof e.logo !== 'string' || !Object.hasOwn(o.assets, e.logo))
+            )
+                bad();
+            if (e.logoSize !== undefined) num(e.logoSize, 8, 18);
             if (e.type === 'qr' && !['L', 'M', 'Q', 'H'].includes(e.ecc)) bad();
             if (e.type === 'shape' && !CertDesign.elements.includes(e.kind)) bad();
             if (e.type === 'image') {

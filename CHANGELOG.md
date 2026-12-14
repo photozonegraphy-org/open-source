@@ -8,6 +8,8 @@ Notable changes to the PhotoZone Graphy open-source collection are documented he
 
 ## [Unreleased]
 
+- Certificate Maker adds 5,000 template variants, 5,000 vector ornaments and 500 font families. New tools include adaptive artwork recommendations, typo correction, custom edit planning, QR logos and layer dragging.
+
 - Certificate Maker expands to 532 layouts and 564 vector elements with paged previews, local favorites, command editing, AI suggestions, position controls and repeating shapes.
 
 - Certificate Maker adds pointer zoom, panning, multi-layer alignment, resize and rotation handles, searchable collections of 32 designs and 64 elements, vector and photo effects, three optional BGE models and 24-hour local command history.

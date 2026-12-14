@@ -2,12 +2,31 @@
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
 
-Create certificates, awards and circular badges in the browser. Start with 532 editable layouts, 14 color themes, 564 vector elements and 470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+Create certificates, awards and circular badges in the browser. Start with 5,532 editable layouts, 14 color themes, 5,564 vector elements and 970 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
 
-The 500 additional templates combine 25 layout families with 20 occasions across print and social formats. The 500 new vector designs use 20 procedural families with 25 geometries each. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
+The collection includes 32 starting layouts, 500 earlier variants and 5,000 more combinations of 25 families, 20 subjects and 10 award editions. The artwork library includes 64 core symbols and 5,500 procedural vectors. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
 
 Use Ctrl/Cmd+K inside the editor for commands. Try “Add a round shape in the top right corner” or “Change the name to Alymo Laiba”. Separate edits with semicolons for a single undo step. Direct commands use English patterns. The optional embedding models rank candidate edits and symbols for review. They do not execute generated code.
 
 Includes local CSV merge, stable per-recipient QR links, a 24-hour local draft, editable JSON projects, an optional on-device semantic design assistant, logo background masking, SVG, JPEG, PNG and vector RGB or unprofiled DeviceCMYK PDF. Creating links does not register or authenticate certificates.
 
 - [Source, workflow and limitations](https://github.com/photozonegraphy-org/open-source/tree/main/certificate-maker)
+
+
+- 5,532 editable certificate templates with typo-tolerant topic, format and color search
+- 5,564 vector elements and 970 locally hosted font families
+- A4, Letter, square, Instagram and custom dimensions
+- Optional on-device neural recommendations and command editing
+- Drag-and-drop layers, multi-select, photo masks, background removal and vector effects
+- CSV and name list merge with per-recipient QR links and uploaded logos
+- RGB and DeviceCMYK PDF, SVG, PNG, JPEG and ZIP export
+- 24-hour local drafts, command history and editable project files
+
+How do I find a specific certificate design?
+Search Templates for “red photography certificate of appreciation”, “navy diploma” or “Instagram square”. Results use award wording, subject, colors and format. The search tolerates common misspellings. Browse up to 60 templates per page. Choose one to see four similar layouts, or star designs for your next session. Choosing a template replaces the current design and keeps your recipient list.
+Can I add my own logo to a QR code?
+Select the QR layer, choose Upload QR logo and use a PNG, JPEG or WebP image. Adjust the logo from 8% to 18% of the code width. Logo mode uses high error correction and a white backing. A small printed code, long address or large logo can still fail to scan. Test each exported link on a phone at the intended print size.
+How do AI suggestions work?
+Suggest element with AI ranks artwork using a local neural model. Pick an element to add it to the page and see similar symbols. Previous suggestion sets remain in the Assistant for up to 24 hours in this browser, subject to available storage. Clear commands removes them. Plan custom edits uses a separate browser language model on supported devices. Review suggested commands before applying. Model support varies by browser and hardware.
+How do I arrange layers and prepare a print file?
+Drag on the canvas to position artwork. In Layers, drag a row upward to bring it forward, or downward to send it back. Use Shift-click to align a group. Add vector effects such as Relief, Halo or Misprint, or adjust the crop and color of an uploaded photo. Use PDF for printing, SVG for vector artwork, and PNG or JPEG for sharing. Batch exports use your recipient list and preserve each person's verification link.

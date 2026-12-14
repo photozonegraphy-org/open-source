@@ -4,7 +4,7 @@ The MIT license in this directory applies to PhotoZone's original source, templa
 
 ## Fonts
 
-The [catalog](fonts/catalog.json) contains 470 families. Each tuple gives the Fontsource ID, family name, category and exact package version. For each ID, fonts/ID.woff is the unmodified latin-400-normal WOFF from the npm package @fontsource/ID at that version. The corresponding fonts/ID.txt is the package LICENSE file with copyright and SIL Open Font License terms. Use the package ID and version to locate the source distribution from [Fontsource](https://fontsource.org/). Manrope for the interface is supplied under [its own notice](assets/manrope-LICENSE.txt).
+The [catalog](fonts/catalog.json) contains 970 families. Each tuple gives the Fontsource ID, family name, category and exact package version. For each ID, fonts/ID.woff is the unmodified latin-400-normal WOFF from the npm package @fontsource/ID at that version. The corresponding fonts/ID.txt is the package LICENSE file with copyright and SIL Open Font License terms. Use the package ID and version to locate the source distribution from [Fontsource](https://fontsource.org/). Manrope for the interface is supplied under [its own notice](assets/manrope-LICENSE.txt).
 
 See the [SIL Open Font License FAQ](https://openfontlicense.org/ofl-faq/) on embedding and distributing fonts. Rights in user-uploaded logos, images, text and signatures remain the responsibility of the issuer. No external certificate templates or stock seals are included.
 

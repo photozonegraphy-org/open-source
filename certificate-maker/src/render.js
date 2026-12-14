@@ -46,7 +46,7 @@ function certificateRender(root) {
         return u.href;
     }
     function qrPath(e, url) {
-        const m = QRCode.create(url, { errorCorrectionLevel: e.ecc }).modules,
+        const m = QRCode.create(url, { errorCorrectionLevel: e.logo ? 'H' : e.ecc }).modules,
             n = m.size,
             r = e.w / (n + 8);
         let d = '';
@@ -195,6 +195,15 @@ function certificateRender(root) {
         const copy = (distance, color) => paths.map(([d, f, w]) => [shift(d, distance), f, w, color]);
         if (e.fx === 'Outline') return paths.map(([d]) => [d, false, stroke, e.ink]);
         if (e.fx === 'Keyline') return [...paths.map(([d]) => [d, false, 2 * stroke, ink]), ...paths];
+        if (e.fx === 'Duotone') return [...copy(offset, ink), ...copy(0, e.ink)];
+        if (e.fx === 'Relief') return [...copy(offset, ink), ...copy(-offset, '#ffffff'), ...paths];
+        if (e.fx === 'Misprint') return [...copy(-offset, '#08b3c6'), ...copy(offset, '#e34576'), ...paths];
+        if (e.fx === 'Halo')
+            return [
+                ...paths.map(([d]) => [d, false, stroke * 4, ink]),
+                ...paths.map(([d]) => [d, false, stroke * 2, '#ffffff']),
+                ...paths,
+            ];
         if (e.fx === 'Shadow') return [...copy(offset, ink), ...paths];
         if (e.fx === 'Engraved') return [...copy(-offset / 2, '#ffffff'), ...copy(offset / 2, ink), ...paths];
         if (e.fx === 'Echo') return [...copy(offset * 2, ink), ...copy(offset, '#ffffff'), ...paths];
@@ -234,7 +243,29 @@ function certificateRender(root) {
                 return part;
             }),
         );
-        return { items, W, H, paper: doc.paper, mw: doc.mw, mh: doc.mh };
+        const layers = [];
+        for (const part of items) {
+            layers.push(part);
+            const { e, id } = part;
+            if (!e.hidden && e.type === 'qr' && e.logo) {
+                const img = await image(doc.assets[e.logo]),
+                    mark = canvas(256, 256),
+                    ctx = mark.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, 256, 256);
+                const scale = 218 / Math.max(img.width, img.height);
+                ctx.drawImage(
+                    img,
+                    (256 - img.width * scale) / 2,
+                    (256 - img.height * scale) / 2,
+                    img.width * scale,
+                    img.height * scale,
+                );
+                const side = (e.w * (e.logoSize ?? 14)) / 100;
+                layers.push({ e: { ...e, w: side, h: side }, bitmap: mark, id });
+            }
+        }
+        return { items: layers, W, H, paper: doc.paper, mw: doc.mw, mh: doc.mh };
     }
     function svg(scene) {
         const { items, W, H, paper, mw, mh } = scene;

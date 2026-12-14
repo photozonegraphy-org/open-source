@@ -41,6 +41,111 @@ function certArt(kind, w, h) {
         };
         const draw = (ps, c, t) => paths.push([line(ps), false, t, c]);
         const d = 0.06 + 0.021 * k;
+        if (spec.series != null) {
+            const s = spec.series,
+                N = 3 + f,
+                phase = (v % 5) * 0.068,
+                depth = 0.12 + 0.052 * k;
+            const colors = [null, accent, light];
+            const points = (n, fn) => sample(n, (t) => fn(t * T));
+            const petal = (ps) => wheel(N, (a, i) => fill(rot(ps, a), colors[i % 3]));
+            switch (s) {
+                case 0:
+                    for (let j = 0; j < 3; j++)
+                        draw(
+                            sample(201, (t) =>
+                                polar(
+                                    0.285 +
+                                        0.036 * j +
+                                        (0.08 + d * 0.26) * Math.cos(T * t * N + j * 0.6 + phase * 4),
+                                    T * t,
+                                ),
+                            ),
+                            colors[j],
+                            1.1 + k * 0.32,
+                        );
+                    break;
+                case 1:
+                    wheel(N, (a, i) =>
+                        draw(
+                            sample(25, (t) => polar(0.13 + depth * t, t * (0.7 + phase * 5) + a)),
+                            colors[i % 3],
+                            1.7 + m * 0.32,
+                        ),
+                    );
+                    dot(0, 0, 0.088, light);
+                    break;
+                case 2:
+                    petal([
+                        [depth, 0],
+                        [0.31, -0.09],
+                        [0.485, phase * 0.34],
+                        [0.36, 0.024],
+                        [0.28, 0.088],
+                    ]);
+                    dot(0, 0, 0.078, accent);
+                    break;
+                case 3:
+                    poly(ring(0.486, N * 2, 0.22 + d, phase));
+                    fill(ring(0.249, N, 0.249, -phase), light);
+                    fill(ring(0.132, 6 + 2 * k, 0.053, phase), accent);
+                    break;
+                case 4:
+                    for (let j = 0; j < 3; j++)
+                        draw(
+                            sample(151, (t) => [
+                                t - 0.5,
+                                (0.115 + 0.02 * k) * Math.sin(t * N * pi + phase * 8 + j * 0.7) +
+                                    0.14 * (j - 1),
+                            ]),
+                            colors[j],
+                            1.7 + k * 0.38,
+                        );
+                    break;
+                case 5:
+                    petal(
+                        points(30, (t) => [
+                            0.269 + 0.2 * Math.cos(t),
+                            (0.034 + d * 0.44) * Math.sin(t) + phase * 0.19 * Math.cos(2 * t),
+                        ]),
+                    );
+                    dot(0, 0, 0.11 + phase * 0.21, accent);
+                    break;
+                case 6:
+                    wheel(N, (a, i) => {
+                        const ps = rot(
+                            sample(39, (t) => [0.449 * Math.cos(T * t), depth * 0.68 * Math.sin(T * t)]),
+                            a / 2 + phase,
+                        );
+                        draw(ps, colors[i % 3], 1.3);
+                        dot(...ps[0], 0.019 + 0.004 * k, light);
+                    });
+                    break;
+                case 7:
+                    wheel(N, (a, i) => {
+                        const b = a + T / N,
+                            z = polar(depth, a + phase);
+                        fill([polar(0.47, a), z, polar(0.47, b)], colors[i % 3]);
+                        draw([z, [0, 0]], accent, 1.6);
+                    });
+                    break;
+                case 8:
+                    wheel(N, (a, i) => {
+                        draw([polar(depth, a), polar(0.447, a + phase)], colors[i % 3], 2);
+                        fill(ring(0.034, 4, 0.034, a, ...polar(0.45, a + phase)), accent);
+                    });
+                    break;
+                case 9:
+                    wheel(N, (a, i) => {
+                        const r = 0.314 + phase * 0.28;
+                        dot(...polar(r, a), 0.045 + 0.014 * k, colors[i % 3]);
+                        dot(...polar(0.172, a + 0.22), 0.032, accent);
+                    });
+                    dot(0, 0, 0.07 + phase * 0.12);
+                    break;
+            }
+            return paths;
+        }
         switch (f) {
             case 0:
                 wheel(count, (a, i) =>

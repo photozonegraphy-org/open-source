@@ -57,8 +57,8 @@ const { chromium } = require('playwright-core'),
             }
             const tmp = process.env.CERT_PROOFS;
             await ready();
-            assert.equal((await p.locator('.thumb svg').count()) <= 8, true);
-            await p.waitForFunction(() => document.querySelectorAll('.thumb svg').length === 8);
+            assert.equal((await p.locator('.thumb').count()) === 60, true);
+            await p.waitForFunction(() => document.querySelectorAll('.thumb svg').length > 0);
             assert.equal(models.length, 0);
             await tool('Recipients');
             await p.fill(
@@ -73,6 +73,23 @@ const { chromium } = require('playwright-core'),
             const b1 = await p.locator('#page').boundingBox();
             await p.mouse.click(b1.x + b1.width * 0.147, b1.y + b1.height * 0.56);
             await p.waitForSelector('#properties #ecc', { state: 'attached', timeout: 300 }).catch(() => {});
+            const chosen = p.waitForEvent('filechooser');
+            await button('Upload QR logo');
+            const icon = await p.evaluate(() => {
+                const c = document.createElement('canvas');
+                c.width = c.height = 100;
+                const g = c.getContext('2d');
+                g.fillStyle = '#084f72';
+                g.fillRect(5, 5, 90, 90);
+                g.fillStyle = '#fff';
+                g.font = 'bold 65px sans-serif';
+                g.fillText('P', 28, 73);
+                return c.toDataURL().split(',')[1];
+            });
+            await (
+                await chosen
+            ).setFiles({ name: 'brand.png', mimeType: 'image/png', buffer: Buffer.from(icon, 'base64') });
+            await p.getByText('Remove QR logo', { exact: true }).waitFor();
             const register = (await save('Download register')).toString(),
                 urls = register.match(/https:\/\/photozonegraphy.com\/certificates\/verify\/\d{10}/g);
             assert.equal(new Set(urls).size, 3);
@@ -80,6 +97,7 @@ const { chromium } = require('playwright-core'),
             const first = await save('Save project'),
                 doc = JSON.parse(first).doc;
             assert.equal(doc.items.at(-1).type, 'qr');
+            assert.ok(doc.assets[doc.items.at(-1).logo]);
             assert.equal(doc.rows[1].name, 'Jamal, Khan');
             await p.waitForFunction(() => document.querySelector('#status').textContent.includes('Saved in'));
             await p.reload();
@@ -175,7 +193,15 @@ const { chromium } = require('playwright-core'),
                         (e) => e.txt === 'Academic Excellence',
                     ),
                 );
-                console.log('AI layout and mask passed');
+                await p.fill('#brief', 'photography camera top left');
+                await button('Suggest element with AI');
+                await idle();
+                await p.locator('.artLog button').first().click();
+                assert.equal(await p.locator('.artLog details').count(), 2);
+                await tool('Layers');
+                await tool('Assistant');
+                assert.equal(await p.locator('.artLog details').count(), 2);
+                console.log('AI layout, recommendations and mask passed');
             }
             await p.setViewportSize({ width: 375, height: 800 });
             for (const k of [
