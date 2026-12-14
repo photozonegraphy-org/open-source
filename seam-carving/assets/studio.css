@@ -455,3 +455,106 @@ body {
         box-shadow: 0 0 0 4px #4eb5be55;
     }
 }
+
+.pzseam {
+    & .guard {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        background: var(--pale);
+        padding: 12px;
+        border-radius: 6px;
+        color: var(--focus);
+    }
+    & .guard button {
+        flex: none;
+        font-size: 12px;
+        padding: 7px;
+    }
+    & #processing {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--pale);
+        color: var(--focus);
+        padding: 10px 16px;
+    }
+    & #processing i {
+        width: 22px;
+        height: 22px;
+        border: 3px solid currentColor;
+        border-top-color: transparent;
+        border-radius: 50%;
+        flex: none;
+    }
+    & #stage {
+        position: relative;
+        isolation: isolate;
+    }
+    & .editor {
+        scroll-margin-top: 90px;
+    }
+    &[data-processing='detect'] #stage::after,
+    &[data-processing='solve'] #stage::after,
+    &[data-processing='export'] #stage::after {
+        content: '';
+        position: absolute;
+        pointer-events: none;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 18%;
+        background: linear-gradient(transparent, #46e6c12e);
+        border-bottom: 2px solid #48dfc9;
+        box-shadow: 0 7px 15px -11px #57efd7;
+    }
+    &[data-processing='solve'] #stage::after {
+        background: linear-gradient(90deg, transparent, #5688fe26);
+        width: 16%;
+        height: 100%;
+        border: 0;
+        border-right: 2px solid #6495fa;
+    }
+    &[data-processing='export'] #stage::after {
+        border-color: #8ab2ff;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        & #processing i {
+            animation: pzSpin 0.9s linear infinite;
+        }
+        &[data-processing='detect'] #stage::after,
+        &[data-processing='export'] #stage::after {
+            animation: pzScan 1.85s ease-in-out infinite alternate;
+        }
+        &[data-processing='solve'] #stage::after {
+            animation: pzInspect 1.25s ease-in-out infinite alternate;
+        }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        & #stage::after {
+            display: none;
+        }
+    }
+}
+@keyframes pzSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@keyframes pzScan {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(445%);
+    }
+}
+@keyframes pzInspect {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(515%);
+    }
+}

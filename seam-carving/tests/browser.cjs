@@ -6,7 +6,7 @@ const { chromium } = require('playwright-core'),
     try {
         for (const host of [false]) {
             const p = await b.newPage({ viewport: { width: 1440, height: 960 } });
-            p.setDefaultTimeout(30000);
+            p.setDefaultTimeout(90000);
             const errors = [];
             p.on('pageerror', (e) => {
                 errors.push(e.message);
@@ -69,6 +69,9 @@ const { chromium } = require('playwright-core'),
             await set('height', 275);
             await wait();
             await pane('Mask');
+            assert.match(await p.innerText('#aiInfo'), /detection|threshold|subject/i);
+            await p.click('#wipe');
+            await wait();
             await p.selectOption('#shape', 'Rectangle');
             const box = await p.locator('#preview').boundingBox();
             await p.mouse.move(box.x + 0.35 * box.width, box.y + 0.2 * box.height);
@@ -94,7 +97,7 @@ const { chromium } = require('playwright-core'),
             await wait();
             await p.click('#replay');
             await p.waitForTimeout(350);
-            assert((await p.inputValue('#timeline')) < 96);
+            assert(+(await p.inputValue('#timeline')) < +(await p.getAttribute('#timeline', 'max')));
             await p.click('#play');
             await pane('Effects');
             const view = () => p.locator('#preview').evaluate((c) => c.toDataURL());

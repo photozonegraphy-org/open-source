@@ -1,6 +1,6 @@
 # Seam Carving by PhotoZone Graphy
 
-Content-aware resizing with forward or gradient costs. Manual masks, optional local U²-Netp and MODNet, animated seam paths, split comparison, image effects, histogram CSV and color palettes. The editor uses a reduced analysis map and samples the original image for export. Protection is a preference. Check the preview before saving.
+Content-aware resizing with forward or gradient costs. Manual masks, automatic local U²-Netp and MODNet, animated seam paths, split comparison, image effects, histogram CSV and color palettes. The editor uses a reduced analysis map and samples the original image for export. Seams stay outside a padded subject box. Proportional fit preserves the full image when the mask is empty. Check the preview before saving.
 
 - [Standalone](https://opensource.photozonegraphy.com/seam-carving/)
 - [Website with optional Cloud saving](https://photozonegraphy.com/tools/seam-carving)

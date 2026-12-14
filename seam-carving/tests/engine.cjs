@@ -89,3 +89,76 @@ test('color analysis ignores transparent pixels and effects preserve alpha', () 
     assert.equal(d[3], 255);
     assert.equal(d[7], 0);
 });
+
+// Automatic subject locking must not alter the distance between protected samples.
+test('portrait to square keeps head, shoulders and torso rigid through both axis orders', () => {
+    for (const order of ['Width first', 'Height first'])
+        for (const energy of ['Forward', 'Gradient']) {
+            const input = grid(90, 120);
+            for (let i = 0; i < input.pixels.length; i += 4) input.pixels[i] = (i * 37) % 251;
+            for (let y = 34; y < 120; y++)
+                for (let x = 31; x < 62; x++) if (y < 52 || y > 60) input.mask[y * 90 + x] = 1;
+            input.options = {
+                energy,
+                order,
+                locked: true,
+                ratio: 1670 / 1252,
+                sourceRatio: 1252 / 1670,
+                amount: 1,
+                padding: 4,
+            };
+            const m = E.solve(input);
+            assert.equal(m.hits, 0);
+            assert(m.total > 0);
+            const b = m.box;
+            let shift;
+            for (let y = b.top; y <= b.bottom; y++)
+                for (let x = b.left; x <= b.right; x++) {
+                    assert.equal(m.paths[y * 90 + x], 0);
+                }
+            let count = 0;
+            for (let i = 0; i < m.x.length; i++) {
+                const x = m.x[i],
+                    y = m.y[i];
+                if (x < b.left || x > b.right || y < b.top || y > b.bottom) continue;
+                const delta = [(i % m.w) - x, Math.floor(i / m.w) - y];
+                shift ??= delta;
+                assert.deepEqual(delta, shift);
+                count++;
+            }
+            assert.equal(count, (b.right - b.left + 1) * (b.bottom - b.top + 1));
+            const [fw, fh] = E.fit(m, 1252, 1252);
+            assert(Math.abs(fw / fh / (((1252 / 1670) * m.w) / 90 / (m.h / 120)) - 1) < 0.002);
+        }
+});
+test('full-frame or missing detection uses proportional fit at requested output size', () => {
+    for (const protection of [0, 1]) {
+        const input = grid(30, 40);
+        input.mask.fill(protection);
+        input.options = { locked: true, ratio: 4 / 3, amount: 1, sourceRatio: 0.75 };
+        const m = E.solve(input);
+        assert.equal(m.total, 0);
+        assert.equal(m.hits, 0);
+        assert.deepEqual(E.fit(m, 400, 400), [300, 400]);
+        const out = E.sample(input.pixels, 30, 40, m, 400, 400);
+        assert.equal(out.length, 400 * 400 * 4);
+        assert(out.every((x) => x === 255));
+    }
+});
+test('strict protection remains safe with diagonal seams, expansion and extreme ratios', () => {
+    for (const order of ['Height first', 'Width first'])
+        for (const ratio of [0.34, 0.67, 1, 1.7, 3]) {
+            const input = grid(48, 36);
+            input.options = { order, locked: true, ratio, amount: 1, padding: 1 };
+            for (let y = 0; y < 36; y++)
+                for (let x = 0; x < 48; x++) {
+                    const i = y * 48 + x;
+                    input.pixels[i * 4] = i % 240;
+                    input.mask[i] = x > 12 && x < 33 && y > 4 && y < 28 ? 1 : -1;
+                }
+            const m = E.solve(input);
+            assert.equal(m.hits, 0);
+            assert(m.x.every((x) => Number.isFinite(x) && x < 48));
+            assert(m.y.every((y) => Number.isFinite(y) && y < 36));
+        }
+});

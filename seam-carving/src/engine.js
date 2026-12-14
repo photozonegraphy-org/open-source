@@ -68,7 +68,7 @@ function seamEngine() {
                     let cost = dx + dy + Math.abs(A[l] - A[rt]) + Math.abs(A[up] - A[dn]);
                     if (forward) cost += dx;
                     if (c === 0 || c === w - 1) cost += o.edge;
-                    cost += M[p] * o.protection;
+                    cost += o.locked && M[p] > 0 ? Infinity : M[p] * o.protection;
                     let best = prev[c],
                         dir = 0;
                     if (r && c) {
@@ -145,6 +145,17 @@ function seamEngine() {
         )
             throw Error('Invalid analysis dimensions.');
         const o = { edge: 15, energy: 'Forward', protection: 4000, ...options };
+        let box = null;
+        if (o.locked) {
+            const target = plan(mask, w, h, o.ratio, o.amount, o.padding);
+            tw = target.tw;
+            th = target.th;
+            box = target.box;
+            mask = mask.slice();
+            if (box)
+                for (let y = box.top; y <= box.bottom; y++)
+                    mask.fill(1, y * w + box.left, y * w + box.right + 1);
+        }
         let state = build(pixels, w, h, mask),
             hits = 0,
             done = 0;
@@ -180,9 +191,122 @@ function seamEngine() {
             state = vertical ? result.state : transpose(result.state);
             hits += result.hits;
         }
-        return { x: state.x, y: state.y, w: tw, h: th, sw: w, sh: h, energy, paths, total, hits };
+        if (o.locked && hits) throw Error('A seam reached the locked region. Reduce the seam percentage.');
+        return {
+            x: state.x,
+            y: state.y,
+            w: tw,
+            h: th,
+            sw: w,
+            sh: h,
+            energy,
+            paths,
+            total,
+            hits,
+            box,
+            locked: !!o.locked,
+            sourceRatio: o.sourceRatio || w / h,
+        };
     }
+
+    // Lock a padded, connected region. A continuous seam cannot pass between
+    // parts of the subject (for example between the head and the torso).
+    function plan(mask, w, h, ratio, amount = 1, padding = 4) {
+        let left = w,
+            right = -1,
+            top = h,
+            bottom = -1;
+        for (let i = 0; i < mask.length; i++)
+            if (mask[i] > 0) {
+                const x = i % w,
+                    y = Math.floor(i / w);
+                left = Math.min(left, x);
+                right = Math.max(right, x);
+                top = Math.min(top, y);
+                bottom = Math.max(bottom, y);
+            }
+        if (right < 0) return { tw: w, th: h, box: null };
+        const margin = Math.max(1, Math.ceil((Math.min(w, h) * padding) / 100));
+        left = Math.max(0, left - margin);
+        top = Math.max(0, top - margin);
+        right = Math.min(w - 1, right + margin);
+        bottom = Math.min(h - 1, bottom + margin);
+        const box = { left, right, top, bottom };
+        const freeX = w - (right - left + 1),
+            freeY = h - (bottom - top + 1);
+        // Spend the background budget on the shorter axis first. If necessary,
+        // expand the other axis and use a single scale factor for the subject.
+        function shrinkBudget(n, space) {
+            return Math.min(Math.floor(n * 0.32), Math.max(0, space - 2));
+        }
+        function growBudget(n, space) {
+            return Math.floor(Math.min(n * 0.37, space * 0.72));
+        }
+        let tw = w,
+            th = h;
+        const desired = Math.pow(ratio, amount);
+        if (desired < 1) {
+            tw -= Math.min(Math.round(w * (1 - desired)), shrinkBudget(w, freeX));
+            th += Math.min(Math.max(0, Math.round((tw * h) / (w * desired) - h)), growBudget(h, freeY));
+        } else {
+            th -= Math.min(Math.round(h * (1 - 1 / desired)), shrinkBudget(h, freeY));
+            tw += Math.min(Math.max(0, Math.round((th * w * desired) / h - w)), growBudget(w, freeX));
+        }
+        return { tw, th, box };
+    }
+    function fit(map, W, H) {
+        if (!map.locked) return [W, H];
+        const ratio = (map.sourceRatio * (map.w / map.sw)) / (map.h / map.sh);
+        const w = Math.max(1, Math.min(W, Math.round(H * ratio))),
+            h = Math.max(1, Math.min(H, Math.round(W / ratio)));
+        return [W - w < 2 ? W : w, H - h < 2 ? H : h];
+    }
+    // Keep the inner photograph sharp and fill only uncovered margins with
+    // a softened version of its edge colors. Works inside a worker too.
     function sample(src, w, h, map, W, H) {
+        const [iw, ih] = fit(map, W, H);
+        const photo = resample(src, w, h, map, iw, ih);
+        if (iw === W && ih === H) return photo;
+        const out = new Uint8ClampedArray(W * H * 4),
+            left = Math.floor((W - iw) / 2),
+            top = Math.floor((H - ih) / 2);
+        for (let y = 0; y < ih; y++)
+            out.set(photo.subarray(y * iw * 4, (y + 1) * iw * 4), ((y + top) * W + left) * 4);
+        // Average along each edge using a sliding, alpha-weighted window.
+        for (const vertical of [true, false]) {
+            const size = vertical ? ih : iw,
+                radius = Math.max(1, Math.round(size * 0.075));
+            for (const end of [false, true]) {
+                const depth = vertical ? (end ? W - left - iw : left) : end ? H - top - ih : top;
+                if (!depth) continue;
+                const origin = vertical ? (end ? iw - 1 : 0) : end ? (ih - 1) * iw : 0;
+                const stride = vertical ? iw : 1,
+                    sums = [0, 0, 0, 0];
+                function add(i, sign) {
+                    const p = 4 * (origin + i * stride),
+                        a = photo[p + 3] * sign;
+                    for (let k = 0; k < 3; k++) sums[k] += photo[p + k] * a;
+                    sums[3] += a;
+                }
+                for (let i = 0; i < Math.min(radius, size); i++) add(i, 1);
+                for (let i = 0; i < size; i++) {
+                    if (i + radius < size) add(i + radius, 1);
+                    if (i > radius) add(i - radius - 1, -1);
+                    const count = Math.min(size, i + radius + 1) - Math.max(0, i - radius);
+                    const alpha = sums[3] / count;
+                    for (let j = 0; j < depth; j++) {
+                        const index = vertical
+                            ? (i + top) * W + (end ? W - depth + j : j)
+                            : (end ? H - depth + j : j) * W + i + left;
+                        for (let k = 0; k < 3; k++) out[index * 4 + k] = sums[k] / (sums[3] || 1);
+                        out[index * 4 + 3] = alpha;
+                    }
+                }
+            }
+        }
+        return out;
+    }
+    function resample(src, w, h, map, W, H) {
         const out = new Uint8ClampedArray(W * H * 4);
         const dx = w / map.sw,
             dy = h / map.sh;
@@ -242,6 +366,6 @@ function seamEngine() {
         }
         return out;
     }
-    return { solve, sample };
+    return { solve, sample, plan, fit };
 }
 if (typeof module !== 'undefined') module.exports = seamEngine();

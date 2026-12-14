@@ -121,10 +121,14 @@
         for (const id of ['grow', 'shrink', 'detect', 'saveMask', 'maskFile', 'wipe', 'reset', 'clear'])
             $(id).disabled = !source || exporting;
         $('applyAI').disabled = !aiMask || !!ai;
-        $('undo').disabled = !history.length;
-        $('redo').disabled = !future.length;
+        for (const id of ['wipe', 'maskFile', 'grow', 'shrink', 'saveMask'])
+            $(id).disabled = !!ai || !source || exporting;
+        $('undo').disabled = !!ai || !history.length;
+        $('redo').disabled = !!ai || !future.length;
         $('replay').disabled = $('play').disabled = !ok || !solution.total;
-        $('cancel').hidden = !(solving || exporting);
+        $('cancel').hidden = !(solving || exporting || ai);
+        $('model').disabled = !!ai;
+        activity();
         $('progress').hidden = $('cancel').hidden;
         $('save').textContent = 'Download ' + v('format');
         $('quality').disabled = v('format') === 'PNG';
@@ -192,6 +196,7 @@
                 return;
             }
             if (data.progress !== undefined) {
+                $('workDetail').textContent = data.progress + '% of seam paths';
                 $('progress').value = data.progress;
                 return;
             }
@@ -234,10 +239,15 @@
         const rgba = pixels(resize(mask, w, h)),
             d = new Int8Array(w * h);
         for (let i = 0; i < d.length; i++)
-            if (rgba[i * 4 + 3] > 72) d[i] = rgba[i * 4 + 1] > rgba[i * 4] ? 1 : -1;
+            if (rgba[i * 4 + 3] > 12) d[i] = rgba[i * 4 + 1] > rgba[i * 4] ? 1 : -1;
         return d;
     }
     function schedule(delay = 160) {
+        if (ai) {
+            outputs();
+            status('AI running · latest size will be applied');
+            return;
+        }
         if (!source || exporting) return;
         halt();
         solution = null;
@@ -253,14 +263,15 @@
         }
         const [w, h] = grid(),
             amount = n('amount') / 100;
-        const tw = Math.min(2 * w - 1, Math.max(1, Math.round(w * (1 + amount * (W / source.width - 1)))));
-        const th = Math.min(2 * h - 1, Math.max(1, Math.round(h * (1 + amount * (H / source.height - 1)))));
+        const tw = w;
+        const th = h;
         $('target').textContent = W + ' × ' + H + ' px · ' + ((W * H) / 1e6).toFixed(2) + ' MP';
         $('saveInfo').textContent =
             'Full export · ' + W + ' × ' + H + ' px. Analysis grid ' + w + ' × ' + h + '.';
         $('progress').value = 0;
         solving = true;
         controls();
+        stageMessage('Planning background seams', 'Checking protected areas');
         status('Finding seams…');
         timer = setTimeout(() => {
             try {
@@ -275,6 +286,11 @@
                         tw,
                         th,
                         options: {
+                            locked: true,
+                            ratio: W / H / (source.width / source.height),
+                            sourceRatio: source.width / source.height,
+                            amount,
+                            padding: n('padding'),
                             energy: v('energy'),
                             edge: n('edge'),
                             order: v('order'),
@@ -284,6 +300,26 @@
                     [data.buffer, m.buffer],
                     ({ map }) => {
                         solution = map;
+                        const [fw, fh] = editor.fit(map, W, H);
+                        const fill = fw < W || fh < H;
+                        const label = map.box ? 'Subject locked' : 'No selection · proportional fit';
+                        $('protection').textContent = label + (fill ? ' · Soft edge fill' : '');
+                        $('saveInfo').textContent +=
+                            ' ' +
+                            label +
+                            '. ' +
+                            (fill
+                                ? 'Photo area ' +
+                                  fw +
+                                  ' × ' +
+                                  fh +
+                                  ' px. Soft edge fill preserves proportions.'
+                                : '');
+                        $('preview')
+                            .getAnimations()
+                            .forEach((a) => a.cancel());
+                        if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+                            $('preview').animate([{ opacity: 0.76 }, { opacity: 1 }], { duration: 220 });
                         solving = false;
                         $('timeline').max = map.total || 1;
                         $('timeline').value = map.total;
@@ -389,6 +425,19 @@
             p.globalAlpha = 0.54;
             p.drawImage(mask, 0, 0);
             p.globalAlpha = 1;
+            if (solution?.box && !drag) {
+                const b = solution.box,
+                    x = preview.width / solution.sw,
+                    y = preview.height / solution.sh;
+                p.save();
+                p.strokeStyle = '#fff';
+                p.shadowColor = '#122';
+                p.shadowBlur = 3;
+                p.lineWidth = Math.max(2, preview.width / 370);
+                p.setLineDash([p.lineWidth * 3, p.lineWidth * 2]);
+                p.strokeRect(b.left * x, b.top * y, (b.right - b.left + 1) * x, (b.bottom - b.top + 1) * y);
+                p.restore();
+            }
         } else if (view === 'Split' && regular) {
             const x = (preview.width * n('split')) / 100;
             p.save();
@@ -558,7 +607,7 @@
         draw();
     }
     preview.onpointerdown = (e) => {
-        if (!source || !['Mask', 'Split'].includes(view) || e.button !== 0 || drag || exporting) return;
+        if (ai || !source || !['Mask', 'Split'].includes(view) || e.button !== 0 || drag || exporting) return;
         const [x, y] = coordinates(e);
         drag = { x, y, pointer: e.pointerId };
         preview.setPointerCapture(e.pointerId);
@@ -617,98 +666,193 @@
     }
     $('grow').onclick = () => changeBorder(true);
     $('shrink').onclick = () => changeBorder(false);
-    function applyMask() {
-        if (!aiMask || !mask) return;
+    let detection = 0,
+        aiSummary = '',
+        timeoutAI;
+    function stageMessage(name, detail = '') {
+        $('workTitle').textContent = name;
+        $('workDetail').textContent = detail;
+    }
+    function activity() {
+        const phase = ai ? 'detect' : exporting ? 'export' : solving ? 'solve' : '';
+        $('processing').hidden = !phase;
+        root.dataset.processing = phase;
+        $('stage').setAttribute('aria-busy', String(!!phase));
+    }
+    function stopAI(text) {
+        detection++;
+        clearTimeout(timeoutAI);
+        if (ai?.terminate) ai.terminate();
+        ai = null;
+        $('detect').classList.remove('busy');
+        $('detect').textContent = 'Analyze again';
+        $('aiInfo').textContent = text;
+        controls();
+    }
+    function applyMask(automatic = false) {
+        if (!aiMask || !mask || ai || exporting) return;
         saveHistory();
         const d = pixels(aiMask),
             p = ctx(mask),
             out = p.createImageData(mask.width, mask.height);
+        let count = 0;
         for (let i = 0; i < d.length; i += 4)
-            if (d[i] >= n('threshold') * 2.55) out.data.set([0, 223, 135, 255], i);
+            if (d[i] >= n('threshold') * 2.55) {
+                out.data[i + 1] = 223;
+                out.data[i + 2] = 135;
+                out.data[i + 3] = 255;
+                count++;
+            }
         p.putImageData(out, 0, 0);
-        mode('Mask');
-        schedule();
+        $('aiInfo').textContent = count
+            ? aiSummary + ' Review the selection and the dashed safety boundary.'
+            : 'No subject above the threshold. Lower it or paint the subject.';
+        if (!automatic) mode('Mask');
+        else if (view !== 'Mask') mode('Result');
+        schedule(0);
     }
-    function stopAI(text) {
-        ai?.terminate();
-        ai = null;
-        $('detect').classList.remove('busy');
-        $('detect').textContent = 'Detect & protect subject';
-        $('aiInfo').textContent = text;
-        controls();
+    function modelInput(model) {
+        let w = 320,
+            h = 320;
+        if (model === 'modnet') {
+            const s = Math.min(
+                512 / Math.min(proxy.width, proxy.height),
+                768 / Math.max(proxy.width, proxy.height),
+            );
+            w = Math.max(32, Math.round((proxy.width * s) / 32) * 32);
+            h = Math.max(32, Math.round((proxy.height * s) / 32) * 32);
+        }
+        const c = resize(proxy, w, h),
+            p = ctx(c);
+        p.globalCompositeOperation = 'destination-over';
+        p.fillStyle = 'white';
+        p.fillRect(0, 0, w, h);
+        return { w, h, pixels: pixels(c), base: aiBase + 'vendor/', model };
     }
     async function detect() {
+        if (!source || exporting) return;
         if (ai) {
-            stopAI('Detection cancelled.');
+            cancelDetection();
             return;
         }
-        if (!source || exporting) return;
-        const subject = source,
-            portrait = $('model').selectedIndex === 1;
-        const info = 'First use downloads about ' + (portrait ? 17 : 15) + ' MB. Processing locally…';
-        $('aiInfo').textContent = info;
+        halt();
+        solution = null;
+        aiMask = null;
+        aiSummary = '';
+        result = regular = null;
+        const id = ++detection,
+            subject = source;
+        ai = {};
+        warn('');
+        draw();
+        $('progress').removeAttribute('value');
+        const names = { modnet: 'Portrait', u2netp: 'Object' };
+        const models = [['modnet', 'u2netp'], ['u2netp'], ['modnet']][$('model').selectedIndex];
+        let pass = 0,
+            merged = null,
+            used = [];
+        $('detect').classList.add('busy');
+        $('detect').textContent = 'Cancel detection';
+        stageMessage('Starting on-device AI', 'Preparing the source photo');
+        status('Analyzing subject before resizing…');
+        $('aiInfo').textContent = 'Processing locally. First use may download both models and the runtime.';
+        $('protection').textContent = 'Locating the subject…';
+        controls();
+        function done(error) {
+            if (id !== detection || source !== subject) return;
+            stopAI(error || 'Detection complete.');
+            if (merged) {
+                aiSummary =
+                    used.join(' + ') +
+                    ' detection.' +
+                    (used.length < models.length ? ' Single-model selection.' : '');
+                const tile = canvas(mask.width, mask.height);
+                put(tile, merged);
+                aiMask = tile;
+                applyMask(true);
+            } else {
+                $('aiInfo').textContent = error || 'No reliable subject detected. Paint a protection mask.';
+                schedule(0);
+            }
+        }
+        function deadline() {
+            clearTimeout(timeoutAI);
+            timeoutAI = setTimeout(() => done('AI timed out. Check the connection or draw a mask.'), 90000);
+        }
+        deadline();
         try {
             if (!window.photoZoneInference) {
                 scriptPromise ??= new Promise((resolve, reject) => {
                     const script = document.createElement('script');
                     script.src = aiBase + 'src/ai.js';
                     script.onload = resolve;
-                    script.onerror = () => reject(Error('AI loader unavailable. Use a manual mask.'));
+                    script.onerror = () => reject(Error('AI could not load. Draw a manual mask.'));
                     document.head.append(script);
                 });
                 await scriptPromise;
             }
-            if (subject !== source || ai || exporting) return;
-            let w = 320,
-                h = 320;
-            if (portrait) {
-                const s = Math.min(
-                    512 / Math.min(proxy.width, proxy.height),
-                    768 / Math.max(proxy.width, proxy.height),
+            if (id !== detection || subject !== source) return;
+            const runner = (ai = makeWorker(window.photoZoneInference));
+            function next() {
+                if (pass === models.length) {
+                    done();
+                    return;
+                }
+                deadline();
+                const input = modelInput(models[pass]);
+                stageMessage(
+                    names[input.model] + ' detection · ' + (pass + 1) + ' of ' + models.length,
+                    'Running on this device',
                 );
-                w = Math.max(32, Math.round((proxy.width * s) / 32) * 32);
-                h = Math.max(32, Math.round((proxy.height * s) / 32) * 32);
+                runner.postMessage(input, [input.pixels.buffer]);
             }
-            const c = resize(proxy, w, h),
-                p = ctx(c);
-            p.globalCompositeOperation = 'destination-over';
-            p.fillStyle = 'white';
-            p.fillRect(0, 0, w, h);
-            const data = pixels(c),
-                runner = (ai = makeWorker(window.photoZoneInference));
-            $('detect').classList.add('busy');
-            $('detect').textContent = 'Cancel detection';
-            controls();
-            runner.onerror = () => stopAI('AI worker failed. Use a manual selection.');
+            runner.onerror = () => done('AI worker unavailable. Check model files or paint a mask.');
             runner.onmessage = ({ data }) => {
-                if (runner !== ai || subject !== source) return;
+                if (id !== detection || subject !== source) return;
                 if (data.status) {
+                    $('workDetail').textContent = data.status;
                     $('aiInfo').textContent = data.status;
                     return;
                 }
-                if (data.error) {
-                    stopAI(data.error + ' Use manual selection.');
-                    return;
+                try {
+                    if (data.mask) {
+                        const tile = canvas(data.w, data.h),
+                            rgba = new Uint8ClampedArray(data.mask.length * 4);
+                        for (let i = 0; i < data.mask.length; i++) {
+                            rgba[4 * i] = data.mask[i];
+                            rgba[4 * i + 3] = 255;
+                        }
+                        put(tile, rgba);
+                        const values = pixels(resize(tile, mask.width, mask.height));
+                        let confident = 0;
+                        for (let i = 0; i < values.length; i += 4) if (values[i] >= 128) confident++;
+                        // Reject empty or almost flat predictions. Combining the two masks protects
+                        // subjects that either model missed, including clothing near the lower edge.
+                        if (confident >= Math.max(1, values.length * 0.00025)) {
+                            if (!merged) merged = values;
+                            else
+                                for (let i = 0; i < values.length; i += 4)
+                                    merged[i] = Math.max(merged[i], values[i]);
+                            used.push(names[models[pass]]);
+                        }
+                    }
+                    pass++;
+                    next();
+                } catch (e) {
+                    done(e.message);
                 }
-                const tile = canvas(data.w, data.h),
-                    d = new Uint8ClampedArray(data.mask.length * 4);
-                for (let i = 0; i < data.mask.length; i++) {
-                    d[i * 4] = data.mask[i];
-                    d[i * 4 + 3] = 255;
-                }
-                put(tile, d);
-                aiMask = resize(tile, mask.width, mask.height);
-                stopAI('Check the green selection. Reapplying the threshold replaces the current mask.');
-                applyMask();
             };
-            runner.postMessage(
-                { base: aiBase + 'vendor/', model: portrait ? 'modnet' : 'u2netp', w, h, pixels: data },
-                [data.buffer],
-            );
+            next();
         } catch (e) {
-            scriptPromise = null;
-            stopAI(e.message);
+            if (id === detection) {
+                scriptPromise = null;
+                done(e.message);
+            }
         }
+    }
+    function cancelDetection() {
+        stopAI('Detection cancelled. Review the mask before exporting.');
+        schedule(0);
     }
     function dimensions(axis, value) {
         if (!source) return;
@@ -754,7 +898,7 @@
     }
     function reset() {
         if (!source) return;
-        stopAI('Optional on-device AI. First use downloads about 15–18 MB.');
+        stopAI('Preparing AI detection.');
         for (const el of all('.editor select,.editor input:not([type=file])')) {
             if (el.tagName === 'SELECT') el.selectedIndex = 0;
             else if (el.type === 'checkbox') el.checked = el.defaultChecked;
@@ -775,9 +919,10 @@
         $('colors').replaceChildren();
         $('stats').textContent = '';
         $('hist').width = 600;
+        $('detail').selectedIndex = 2;
         panel('Resize');
         mode('Result');
-        schedule(0);
+        detect();
     }
     async function loadFile(file, ticket = ++loading) {
         if (!file || exporting) return;
@@ -859,6 +1004,7 @@
         stopMovie();
         lockExport(true);
         warn('');
+        stageMessage('Rendering full resolution', W + ' × ' + H + ' pixels');
         status('Rendering full resolution…');
         $('progress').removeAttribute('value');
         try {
@@ -878,9 +1024,11 @@
                         p.fillStyle = v('matte');
                         p.fillRect(0, 0, W, H);
                     }
+                    stageMessage('Encoding ' + format, 'Preparing the image');
                     const blob = await encode(c, type, n('quality') / 100);
                     c.width = 1;
                     if (ticket !== revision) return;
+                    stageMessage('Verifying dimensions', W + ' × ' + H + ' pixels');
                     const proof = await createImageBitmap(blob);
                     try {
                         if (proof.width !== W || proof.height !== H)
@@ -943,6 +1091,7 @@
         history = [];
         future = [];
         stopAI('AI selection cleared.');
+        $('protection').textContent = 'Open a photo for automatic AI protection.';
         $('colors').replaceChildren();
         $('hist').width = 600;
         for (const id of [
@@ -964,6 +1113,10 @@
     };
     $('reset').onclick = reset;
     $('cancel').onclick = () => {
+        if (ai) {
+            cancelDetection();
+            return;
+        }
         const saving = exporting;
         halt();
         status(saving ? 'Export cancelled.' : 'Calculation cancelled. Adjust a control to recalculate.');
@@ -1030,8 +1183,17 @@
         mode('Result');
         $('jump').click();
     };
-    $('detect').onclick = detect;
-    $('applyAI').onclick = applyMask;
+    $('detect').onclick = () => detect();
+    $('model').onchange = () => {
+        if (source && !ai) detect();
+    };
+    $('review').onclick = () => {
+        panel('Mask');
+        root.querySelector('.editor').scrollIntoView({ block: 'nearest' });
+    };
+    $('padding').oninput = () => schedule();
+
+    $('applyAI').onclick = () => applyMask(false);
     $('undo').onclick = () => move(history, future);
     $('redo').onclick = () => move(future, history);
     $('wipe').onclick = () => {
@@ -1049,7 +1211,7 @@
         try {
             if (file.size > 20000000) throw Error('Use a mask under 20 MB.');
             img = await createImageBitmap(file);
-            if (original !== source) return;
+            if (original !== source || ai || exporting) return;
             if (Math.abs(img.width / img.height / (source.width / source.height) - 1) > 0.03)
                 throw Error('Use a mask matching the original photo aspect ratio.');
             saveHistory();
