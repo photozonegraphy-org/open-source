@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Mesh Warping – Free Photo & Logo Warp Editor | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Warp photos and logos with a 3×3 to 50×50 control mesh, pins, local brushes and split comparison. Fit designs to mockups and export at original size in your browser."
+        />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/mesh-warping/" />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        <meta property="og:title" content="Mesh Warping – Free Photo & Logo Warp Editor | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Warp photos and logos with a 3×3 to 50×50 control mesh, pins, local brushes and split comparison. Fit designs to mockups and export at original size in your browser."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/mesh-warping/" />
+        <meta property="og:type" content="website" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <link rel="icon" href="data:," />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "Mesh Warping",
+                        "url": "https://opensource.photozonegraphy.com/mesh-warping/",
+                        "description": "Warp photos and logos with a 3×3 to 50×50 control mesh, pins, local brushes and split comparison. Fit designs to mockups and export at original size in your browser.",
+                        "operatingSystem": "Any",
+                        "applicationCategory": "MultimediaApplication",
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "PhotoZone Graphy Mesh Warping",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/mesh-warping",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/mesh-warping/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How can I straighten a curved horizon?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Enable straight guides, select a row near the horizon and move its points toward a guide. Use the Arc preset for a broad curve. Pin nearby details first."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I fit a logo to a shirt?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Open a product photo, then add a transparent PNG in Layers. Position the artwork, bend it with Cylinder and drag local points over the fabric. Try Multiply on light fabric."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I reshape faces or correct perspective?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Start with a dense grid, pin details you want to protect and use Push with a small radius. For buildings drag the four corners with Corners or use Keystone, then adjust the corners against straight guides. These are manual edits."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Where are my photos processed?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The browser renders the mesh locally. Downloads stay on your device. No account or server-side rendering is required."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/style.css" />
+        <script defer src="./src/engine.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="mw solo">
+            <div class="wrap">
+                <nav>
+                    <a href="../">PhotoZone Graphy Open Source</a
+                    ><a href="https://photozonegraphy.com/tools/mesh-warping">Website edition ↗</a>
+                </nav>
+                <header>
+                    <div>
+                        <h1>Mesh Warping</h1>
+                        <p>Reshape photos, correct curves and wrap artwork around a surface.</p>
+                    </div>
+                    <a href="#mw-about">Open source &amp; local use</a>
+                </header>
+                <input
+                    type="file"
+                    id="photo"
+                    hidden
+                    accept="image/png,image/jpeg,image/webp,image/avif"
+                /><input id="art" type="file" hidden accept="image/png,image/jpeg,image/webp" /><input
+                    type="file"
+                    id="json"
+                    hidden
+                    accept=".json"
+                />
+                <div class="bar">
+                    <button class="primary" id="open">Open photo</button><button id="demo">Example</button
+                    ><span id="fileinfo">Drop a photo here</span><button id="undo">Undo</button
+                    ><button id="redo">Redo</button><button id="reset">Reset</button
+                    ><button class="primary" id="download">Download PNG</button>
+                </div>
+                <div class="layout">
+                    <section class="viewer">
+                        <div class="row view">
+                            <div class="group">
+                                <button data-view="Edit">Edit</button
+                                ><button data-view="Result">Result</button
+                                ><button data-view="Compare">Compare</button
+                                ><button data-view="Original">Original</button>
+                            </div>
+                            <span class="spacer"></span><button id="play">▶ Animate</button
+                            ><select aria-label="Zoom" id="zoom">
+                                <option>Fit</option>
+                                <option>125%</option>
+                                <option>150%</option>
+                                <option>200%</option>
+                                <option>300%</option>
+                                <option>500%</option></select
+                            ><button id="expand">Expand</button>
+                        </div>
+                        <div id="stage">
+                            <div id="sheet">
+                                <canvas id="picture"></canvas
+                                ><canvas
+                                    id="overlay"
+                                    tabindex="0"
+                                    aria-label="Warp controls. Select a point and use arrow keys to move it."
+                                ></canvas>
+                            </div>
+                        </div>
+                        <div id="split" hidden>
+                            Original<input
+                                aria-label="Comparison divider"
+                                id="wipe"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                            />Warped
+                        </div>
+                        <div class="readout">
+                            <strong id="stats"></strong><span id="coords"></span
+                            ><span id="warning" role="alert"></span>
+                        </div>
+                        <div id="note" role="status">Loading example…</div>
+                        <div class="foot">
+                            <label class="tick"><input id="lines" type="checkbox" checked />Mesh</label
+                            ><label class="tick"><input id="guides" type="checkbox" />Straight guides</label
+                            ><label class="tick"><input id="thirds" type="checkbox" />Thirds</label
+                            ><label class="tick"><input id="heat" type="checkbox" />Stretch map</label
+                            ><label>Grid color <input type="color" id="ink" value="#ffffff" /></label>
+                        </div>
+                    </section>
+                    <aside>
+                        <div class="tabs">
+                            <button data-tab="Mesh">Mesh</button><button data-tab="Effects">Effects</button
+                            ><button data-tab="Layers">Layers</button
+                            ><button data-tab="Export">Export</button>
+                        </div>
+                        <section data-pane="Mesh">
+                            <h2>Control points</h2>
+                            <div class="tools">
+                                <button data-tool="Move">Move</button
+                                ><button data-tool="Box select">Box select</button
+                                ><button data-tool="Add point">Add point</button
+                                ><button data-tool="Pin">Pin</button><button data-tool="Push">Push</button
+                                ><button data-tool="Twist">Twist</button
+                                ><button data-tool="Inflate">Inflate</button
+                                ><button data-tool="Restore">Restore</button
+                                ><button data-tool="Pan">Pan</button
+                                ><button data-tool="Corners">Corners</button>
+                            </div>
+                            <p id="help"></p>
+                            <label
+                                >Influence radius (%)<output for="radius">22</output
+                                ><input type="range" id="radius" min="1" max="80" value="22" /></label
+                            ><label
+                                >Brush strength (%)<output for="strength">70</output
+                                ><input type="range" id="strength" min="1" max="100" value="70" /></label
+                            ><label class="tick"
+                                ><input id="soft" type="checkbox" />Move nearby points too</label
+                            ><label class="tick"><input id="edges" type="checkbox" />Lock outer points</label>
+                            <div class="row">
+                                <button id="pin">Pin selection</button><button id="free">Unpin all</button>
+                            </div>
+                            <h2>Grid density</h2>
+                            <div class="pair">
+                                <label
+                                    >Columns<input
+                                        type="number"
+                                        id="cols"
+                                        min="3"
+                                        max="50"
+                                        value="7" /></label
+                                ><label
+                                    >Rows<input type="number" id="rows" min="3" max="50" value="7"
+                                /></label>
+                            </div>
+                            <div class="row">
+                                <button id="density">Rebuild grid</button><button id="all">Select all</button
+                                ><button id="none">Clear selection</button>
+                            </div>
+                            <p>
+                                Rebuilding samples the current shape and clears pins. Add point splits a row
+                                and column at your click.
+                            </p>
+                            <label
+                                >Surface<select id="interp">
+                                    <option>Smooth cubic</option>
+                                    <option>Linear</option>
+                                </select></label
+                            >
+                            <h2>Precision</h2>
+                            <div class="pair">
+                                <label
+                                    >X (px)<input
+                                        type="number"
+                                        id="px"
+                                        min="-50000"
+                                        max="50000"
+                                        value="0" /></label
+                                ><label
+                                    >Y (px)<input type="number" id="py" min="-50000" max="50000" value="0"
+                                /></label>
+                            </div>
+                            <div class="row">
+                                <button id="set">Move to X/Y</button><button id="row">Select row</button
+                                ><button id="col">Select column</button><button id="alignX">Align X</button
+                                ><button id="alignY">Align Y</button><button id="back">Restore points</button>
+                            </div>
+                            <label
+                                >Movement<select id="axis">
+                                    <option>Free</option>
+                                    <option>Horizontal</option>
+                                    <option>Vertical</option>
+                                </select></label
+                            ><label class="tick"
+                                ><input id="snap" type="checkbox" />Snap to whole pixels</label
+                            >
+                        </section>
+                        <section data-pane="Effects" hidden>
+                            <h2>Warp presets</h2>
+                            <p>
+                                Choose a shape, then adjust its intensity. Switch presets to try alternatives.
+                                Keep the effect before stacking another.
+                            </p>
+                            <div class="tools">
+                                <button data-fx="Arc">Arc</button><button data-fx="Flag">Flag</button
+                                ><button data-fx="Wave">Wave</button
+                                ><button data-fx="Cylinder">Cylinder</button
+                                ><button data-fx="Bulge">Bulge</button><button data-fx="Pinch">Pinch</button
+                                ><button data-fx="Spiral">Spiral</button
+                                ><button data-fx="Keystone">Keystone</button
+                                ><button data-fx="Perspective">Perspective</button
+                                ><button data-fx="Skew">Skew</button><button data-fx="Ripple">Ripple</button
+                                ><button data-fx="Fisheye">Fisheye</button
+                                ><button data-fx="Taper">Taper</button
+                                ><button data-fx="Hourglass">Hourglass</button
+                                ><button data-fx="Fan">Fan</button>
+                            </div>
+                            <label
+                                >Intensity (%)<output for="amount">45</output
+                                ><input type="range" id="amount" min="-100" max="100" value="45" /></label
+                            ><label
+                                >Wave cycles<output for="freq">2</output
+                                ><input type="range" id="freq" min="1" max="6" value="2" /></label
+                            ><label class="tick"><input id="vertical" type="checkbox" />Swap axes</label>
+                            <div class="row">
+                                <button id="keep">Keep effect</button
+                                ><button id="cancel">Cancel effect</button>
+                            </div>
+                            <h2>Selection transform</h2>
+                            <p>Transform selected points, or all unlocked points if none are selected.</p>
+                            <div class="pair">
+                                <label
+                                    >Rotation (°)<input
+                                        type="number"
+                                        id="angle"
+                                        min="-360"
+                                        max="360"
+                                        value="0" /></label
+                                ><label
+                                    >Scale (%)<input type="number" id="scale" min="1" max="500" value="100"
+                                /></label>
+                            </div>
+                            <button id="transform">Apply transform</button>
+                            <h2>Playback</h2>
+                            <label
+                                >Cycle duration (s)<output for="seconds">4</output
+                                ><input type="range" id="seconds" min="1" max="12" value="4" /></label
+                            ><label class="tick"><input id="loop" type="checkbox" />Repeat animation</label>
+                        </section>
+                        <section data-pane="Layers" hidden>
+                            <h2>Product mockup</h2>
+                            <p>
+                                Open a background photo first. Adding artwork flattens the current view into
+                                the background. Undo returns to the previous layer.
+                            </p>
+                            <button id="add">Add artwork</button>
+                            <p id="layerName"></p>
+                            <label
+                                >Layer opacity (%)<output for="opacity">100</output
+                                ><input type="range" id="opacity" min="0" max="100" value="100" /></label
+                            ><label
+                                >Blend mode<select id="blend">
+                                    <option>Normal</option>
+                                    <option>Multiply</option>
+                                    <option>Screen</option>
+                                    <option>Overlay</option>
+                                    <option>Soft light</option>
+                                    <option>Darken</option>
+                                    <option>Lighten</option>
+                                </select></label
+                            >
+                            <div class="row">
+                                <button id="center">Center</button><button id="flatten">Flatten</button>
+                            </div>
+                            <p>
+                                Use Move with Select all to position the artwork. The canvas keeps the
+                                background dimensions. Anything outside the canvas is cropped.
+                            </p>
+                            <h2>Transfer a mesh</h2>
+                            <p>
+                                Save normalized control points and pins to reuse on another photo. Mesh files
+                                contain no image pixels.
+                            </p>
+                            <div class="row">
+                                <button id="saveMesh">Save mesh</button
+                                ><button id="loadMesh">Load mesh</button>
+                            </div>
+                        </section>
+                        <section data-pane="Export" hidden>
+                            <h2>Image output</h2>
+                            <p id="dims"></p>
+                            <label
+                                >File type<select id="format">
+                                    <option>PNG</option>
+                                    <option>JPG</option>
+                                    <option>WebP</option>
+                                </select></label
+                            ><label
+                                >Lossy quality (%)<output for="quality">94</output
+                                ><input type="range" id="quality" min="1" max="100" value="94" /></label
+                            ><label
+                                >Pixel sampling<select id="sample">
+                                    <option>Bilinear</option>
+                                    <option>Nearest pixel</option>
+                                </select></label
+                            ><label class="tick"><input id="matte" type="checkbox" />Solid background</label
+                            ><label>Background color <input id="paper" type="color" value="#ffffff" /></label>
+                            <p>
+                                PNG keeps transparency. JPEG uses the background color. Guides and points
+                                never appear in downloads. Export renders the current warp at the original
+                                canvas size.
+                            </p>
+                            <button id="export">Download image</button
+                            ><button id="meshPng">Download grid PNG</button>
+                        </section>
+                    </aside>
+                </div>
+                <article id="mw-about">
+                    <h2>Working with the mesh</h2>
+                    <p>
+                        Drop a PNG, JPG, WebP or supported AVIF up to 24 MP and 8192 pixels per side.
+                        Shift-click to select multiple handles. Nudge with the arrow keys or hold Shift for 10
+                        pixels. Hold Space to pan at higher zoom. Use Ctrl or ⌘ with Z to undo and Shift with
+                        Z to redo.
+                    </p>
+                    <p>
+                        Mint handles are selected. Amber handles stay fixed. Pins hold control points in
+                        place. Pin a group around an area to protect its shape. Red triangles indicate local
+                        folds. Undo or move the points apart to correct them. The stretch map marks
+                        compression in blue and expansion in orange.
+                    </p>
+                    <h2>Open source and offline editing</h2>
+                    <p>
+                        The
+                        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/mesh-warping"
+                            >Mesh Warping source</a
+                        >
+                        includes the editor, interpolation and pixel sampling code, a local server and tests.
+                        The
+                        <a href="https://opensource.photozonegraphy.com/mesh-warping/">standalone version</a>
+                        and <a href="https://photozonegraphy.com/tools/mesh-warping">website editor</a> use
+                        the same engine. Download the repository and run
+                        <code>node mesh-warping/bin/serve.mjs</code> for local use. No model downloads are
+                        required. The example is Earthrise by Bill Anders, NASA.
+                    </p>
+                    <p>
+                        Related tools · <a href="../seam-carving">Seam Carving</a> ·
+                        <a href="../content-aware-fill">Content-Aware Fill</a> ·
+                        <a href="../bg-remover">Background Remover</a>
+                    </p>
+                    <details>
+                        <summary>How can I straighten a curved horizon?</summary>
+                        <p>
+                            Enable straight guides, select a row near the horizon and move its points toward a
+                            guide. Use the Arc preset for a broad curve. Pin nearby details first.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I fit a logo to a shirt?</summary>
+                        <p>
+                            Open a product photo, then add a transparent PNG in Layers. Position the artwork,
+                            bend it with Cylinder and drag local points over the fabric. Try Multiply on light
+                            fabric.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I reshape faces or correct perspective?</summary>
+                        <p>
+                            Start with a dense grid, pin details you want to protect and use Push with a small
+                            radius. For buildings drag the four corners with Corners or use Keystone, then
+                            adjust the corners against straight guides. These are manual edits.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Where are my photos processed?</summary>
+                        <p>
+                            The browser renders the mesh locally. Downloads stay on your device. No account or
+                            server-side rendering is required.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

@@ -7,6 +7,8 @@ Added the local image editor, combined PDF and batch ZIP export, optional six-ho
 Notable changes to the PhotoZone Graphy open-source collection are documented here. Release tags use semantic versioning where applicable.
 
 ## [Unreleased]
+
+- Added [Mesh Warping](./mesh-warping/) with adjustable grids, local deformation brushes, artwork layers and reusable mesh files.
 - Added Content-Aware Fill with on-device LaMa inpainting, protected selections, texture matching and clone tools.
 - Seam Carving now runs local portrait and object detection automatically, locks subject geometry and falls back to proportional fit with edge fill. Added processing animations and reduced-motion support.
 - Added Seam Carving for content-aware shrinking and enlargement with optional on-device subject masks, live comparison, seam playback and color analysis.

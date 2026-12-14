@@ -1,0 +1,7 @@
+# PhotoZone Graphy Mesh Warping
+
+> Browser-based manual photo and logo warping with adjustable 3×3 to 50×50 control grids. Select points, pin handles, fit corners, reshape local areas, preview presets and export PNG, JPEG or WebP at canvas resolution. No AI model or photo upload is needed for editing.
+
+- [Standalone editor](https://opensource.photozonegraphy.com/mesh-warping/)
+- [Website with optional Cloud saving](https://photozonegraphy.com/tools/mesh-warping)
+- [Source, offline setup, limits and tests](https://github.com/photozonegraphy-org/open-source/tree/main/mesh-warping)
