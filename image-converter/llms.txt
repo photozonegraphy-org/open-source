@@ -1,0 +1,9 @@
+# PhotoZone Graphy Universal Image Converter
+
+> Browser image conversion with RAW development, HEIC and SVG input, integrated PDF page rendering, resizing and verified batch downloads.
+
+- [Website edition](https://photozonegraphy.com/tools/image-converter)
+- [Standalone editor](https://opensource.photozonegraphy.com/image-converter/)
+- [Source, supported formats and limitations](https://github.com/photozonegraphy-org/open-source/tree/main/image-converter)
+
+Choose an image output for PDF pages. Camera RAW is input only and depends on camera support. The editor makes still images and single-image PDFs. The original layers, animation, metadata and profiles are excluded. Standalone processing is local. Website Cloud saving is optional.

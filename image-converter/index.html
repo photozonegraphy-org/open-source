@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <link rel="icon" href="data:," />
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Open Source Universal Image Converter · Local Batch Conversion | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Convert camera RAW, CR2, HEIC, SVG, PSD and PDF pages to image formats in your browser. Batch resize, rotate, choose quality and download verified outputs."
+        />
+        <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/image-converter/" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="PhotoZone Graphy" />
+        <meta property="og:title" content="Universal Image Converter | PhotoZone Graphy" />
+        <meta
+            property="og:description"
+            content="Convert camera RAW, CR2, HEIC, SVG, PSD and PDF pages to image formats in your browser. Batch resize, rotate, choose quality and download verified outputs."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/image-converter/" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Universal Image Converter | PhotoZone Graphy" />
+        <meta
+            name="twitter:description"
+            content="Convert camera RAW, CR2, HEIC, SVG, PSD and PDF pages to image formats in your browser. Batch resize, rotate, choose quality and download verified outputs."
+        />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "PhotoZone Graphy Universal Image Converter",
+                        "url": "https://opensource.photozonegraphy.com/image-converter/",
+                        "description": "Convert camera RAW, CR2, HEIC, SVG, PSD and PDF pages to image formats in your browser. Batch resize, rotate, choose quality and download verified outputs.",
+                        "applicationCategory": "UtilitiesApplication",
+                        "operatingSystem": "Any",
+                        "featureList": [
+                            "Camera RAW development",
+                            "PDF to images",
+                            "HEIC and SVG conversion",
+                            "Batch resize and ZIP export"
+                        ],
+                        "offers": {
+                            "@type": "Offer",
+                            "price": 0,
+                            "priceCurrency": "USD"
+                        }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Universal Image Converter",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/image-converter",
+                        "url": "https://opensource.photozonegraphy.com/image-converter/",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/image-converter/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "Which images can I open?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Common inputs include JPEG, PNG, WebP, AVIF, BMP, GIF, HEIC, HEIF, TIFF, PSD composites, JPEG XL, JPEG 2000, TGA, ICO, QOI, PCX, DDS and binary PPM, PGM and PAM. Use self-contained static SVG without external resources or scripts. The file picker also accepts PDFs and camera files. Some codec variants may fail."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I convert RAW or CR2 files?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "A local LibRaw worker develops the sensor image to 8-bit sRGB. Canon CR2, Nikon NEF and Sony ARW samples were tested. Other camera extensions including DNG, CR3, RAF, RW2, ORF and PEF are offered for a decode check. Camera model and compression determine compatibility. Use half size to reduce memory pressure. RAW development may differ from the camera preview."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I convert PDF to images here?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Yes. Add a PDF and choose an image format. Select pages and DPI. Separate numbered downloads preserve the requested page order. Unlock encrypted documents first. For image inputs, PDF output creates one raster PDF per file."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Does the output keep animation, layers or vectors?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "No. This tool makes still images. Animated files use a single frame, PSD files use a flattened composite, and multipage TIFF uses one image. SVG is rasterized at your chosen scale. Source metadata and original color profiles are not copied. Use an original project file for further editing."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "How do you check the result?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The converter checks the encoded signature, reopens the result and compares dimensions. PDF output is checked for a readable page. These checks cannot guarantee color fidelity. Inspect important results before sharing, especially lossy, indexed and grayscale images."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What stays private?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Conversions run locally in your browser. The standalone tool has no upload endpoint, tracking or external codec CDN."
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Open source",
+                                "item": "https://opensource.photozonegraphy.com/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Universal Image Converter",
+                                "item": "https://opensource.photozonegraphy.com/image-converter/"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/studio.css" />
+        <script defer src="./vendor/jszip/jszip.min.js"></script>
+        <script defer src="./vendor/pdf-lib.min.js"></script>
+        <script defer src="./src/worker.js"></script>
+        <script defer src="./src/core.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pzconvert">
+            <div class="inner">
+                <nav><a href="../">PhotoZone Graphy Open Source</a> / Conversion</nav>
+                <div class="title">
+                    <div>
+                        <h1>Universal Image Converter</h1>
+                        <p>Convert photos, camera files, artwork and PDF pages in one batch.</p>
+                    </div>
+                    <a href="#open-source">About the open-source project</a>
+                </div>
+
+                <div class="work">
+                    <div class="stack">
+                        <section class="desk" id="inputs">
+                            <div class="pad row">
+                                <h2>Source files</h2>
+                                <span id="count"></span><button id="clear">Clear all</button>
+                            </div>
+                            <div id="drop">
+                                <div class="formats">
+                                    <span>CR2</span><span>SVG</span><span>HEIC</span><span>PDF</span>
+                                </div>
+                                <h2>Drop images or PDFs here</h2>
+                                <p>Paste an image or choose up to 24 files</p>
+                                <input type="file" id="files" multiple hidden /><button
+                                    class="primary"
+                                    id="choose"
+                                >
+                                    Choose files</button
+                                ><small>120 MB per file · 300 MB per batch · 40 MP per image</small>
+                            </div>
+                            <div id="queue"></div>
+                        </section>
+                        <section class="desk pad">
+                            <div class="row">
+                                <h2>Results</h2>
+                                <b id="summary" hidden></b><button disabled id="zip">Download ZIP</button>
+                            </div>
+                            <progress id="progress" hidden></progress>
+                            <p id="status" role="status">
+                                Choose files to begin. Downloads appear here after verification.
+                            </p>
+                            <button id="cancel" hidden>Cancel</button>
+                            <div id="viewer" hidden>
+                                <div class="preview"><img id="proof" alt="Converted image preview" /></div>
+                                <small id="proofTitle"></small>
+                            </div>
+                            <div id="outputs"></div>
+                        </section>
+                    </div>
+                    <form class="side" id="settings" onsubmit="return false;">
+                        <div class="row pad">
+                            <h2>Conversion settings</h2>
+                            <button type="button" id="reset">Reset</button>
+                        </div>
+                        <div class="stack pad">
+                            <label>Convert to<select id="format"></select></label
+                            ><small id="formatNote"></small>
+                            <label id="qualitySettings"
+                                >Quality <output id="q"></output
+                                ><input type="range" id="quality" min="1" max="100" value="90" data-number
+                            /></label>
+                            <label id="iconSettings"
+                                >Icon size<select id="icon" data-number>
+                                    <option>16</option>
+                                    <option>32</option>
+                                    <option>48</option>
+                                    <option>64</option>
+                                    <option>128</option>
+                                    <option selected>256</option>
+                                </select></label
+                            >
+                            <label id="outSettings"
+                                >PDF image density (DPI)<select id="outDpi" data-number>
+                                    <option>96</option>
+                                    <option selected>150</option>
+                                    <option>300</option>
+                                </select></label
+                            >
+                            <div id="pdfSettings" class="stack inset" hidden>
+                                <h3>PDF to image</h3>
+                                <label>Pages<input id="range" placeholder="All pages or 1-3, 5" /></label
+                                ><label
+                                    >Render DPI<select id="dpi" data-number>
+                                        <option>72</option>
+                                        <option>96</option>
+                                        <option selected>150</option>
+                                        <option>200</option>
+                                        <option>300</option>
+                                        <option>450</option>
+                                        <option>600</option>
+                                    </select></label
+                                ><label
+                                    ><input type="checkbox" id="transparent" /> Transparent page
+                                    background</label
+                                ><small>One output per page. Up to 100 outputs per batch.</small>
+                            </div>
+                            <label id="svgSettings" hidden
+                                >SVG render scale<select id="svg" data-number>
+                                    <option value="1">1×</option>
+                                    <option value="2">2×</option>
+                                    <option value="3">3×</option>
+                                    <option value="4">4×</option>
+                                    <option value="8">8×</option>
+                                </select></label
+                            >
+                            <div id="rawSettings" hidden class="stack inset">
+                                <h3>Camera RAW</h3>
+                                <label
+                                    >White balance<select id="wb">
+                                        <option value="camera">As shot</option>
+                                        <option value="auto">Automatic</option>
+                                        <option value="daylight">Daylight</option>
+                                    </select></label
+                                >
+                                <label
+                                    >Brightness <output id="exposure"></output
+                                    ><input
+                                        type="range"
+                                        min="25"
+                                        max="300"
+                                        value="100"
+                                        id="bright"
+                                        data-number /></label
+                                ><label><input type="checkbox" id="half" /> Half-size development</label
+                                ><small
+                                    >Camera and compression support varies. Other RAW files are checked on
+                                    import.</small
+                                >
+                            </div>
+                            <label id="fitSettings"
+                                >Dimensions<select id="fit">
+                                    <option value="original">Keep original size</option>
+                                    <option value="scale">Scale by percentage</option>
+                                    <option value="fit">Fit inside limits</option>
+                                    <option value="cover">Fill and center crop</option>
+                                    <option value="contain">Fit with padding</option>
+                                </select></label
+                            >
+                            <label id="scaleSettings"
+                                >Scale (%)<input
+                                    type="number"
+                                    min="1"
+                                    max="800"
+                                    value="50"
+                                    data-number
+                                    id="scale"
+                            /></label>
+                            <div id="boxSettings">
+                                <div class="pair">
+                                    <label
+                                        >Width (px)<input
+                                            type="number"
+                                            id="width"
+                                            min="1"
+                                            max="16384"
+                                            value="1920"
+                                            required
+                                            data-number /></label
+                                    ><label
+                                        >Height (px)<input
+                                            type="number"
+                                            id="height"
+                                            min="1"
+                                            max="16384"
+                                            value="1080"
+                                            required
+                                            data-number
+                                    /></label>
+                                </div>
+                                <label id="enlargeSettings"
+                                    ><input id="enlarge" type="checkbox" /> Allow upscaling</label
+                                >
+                            </div>
+                            <details>
+                                <summary>Orientation and effects</summary>
+                                <div class="stack">
+                                    <label
+                                        >Rotation<select id="turn" data-number>
+                                            <option value="0">None</option>
+                                            <option value="90">90° clockwise</option>
+                                            <option value="180">180°</option>
+                                            <option value="270">90° counterclockwise</option>
+                                        </select></label
+                                    >
+                                    <div class="pair">
+                                        <label><input type="checkbox" id="flipX" /> Flip horizontal</label
+                                        ><label><input type="checkbox" id="flipY" /> Flip vertical</label>
+                                    </div>
+                                    <label
+                                        >Effect<select id="effect">
+                                            <option value="none">Original</option>
+                                            <option value="grayscale(1)">Grayscale</option>
+                                            <option value="sepia(1)">Sepia</option>
+                                            <option value="saturate(1.35) contrast(1.08)">Vivid</option>
+                                            <option value="contrast(1.5)">High contrast</option>
+                                            <option value="invert(1)">Negative</option>
+                                            <option value="brightness(1.12)">Brighten</option>
+                                            <option value="grayscale(1) contrast(1.8)">Document</option>
+                                        </select></label
+                                    >
+                                    <label
+                                        ><input type="checkbox" id="pixel" /> Nearest-neighbor scaling for
+                                        pixel art</label
+                                    >
+                                </div>
+                            </details>
+                            <details>
+                                <summary>Transparency and naming</summary>
+                                <div class="stack">
+                                    <label
+                                        >Matte color <input type="color" id="matte" value="#ffffff" /></label
+                                    ><label
+                                        ><input type="checkbox" id="flatten" /> Flatten transparency on every
+                                        output</label
+                                    >
+                                    <label
+                                        >Filename suffix<input
+                                            id="suffix"
+                                            maxlength="32"
+                                            value="-converted"
+                                            pattern="[A-Za-z0-9_\-]*"
+                                    /></label>
+                                    <small
+                                        >Letters, numbers, underscore or hyphen. Files are numbered to prevent
+                                        collisions.</small
+                                    >
+                                </div>
+                            </details>
+                            <button class="primary" id="convert" type="button">Convert</button
+                            ><small
+                                >Static images only. Animation, extra frames, layers and original metadata are
+                                excluded.</small
+                            >
+                        </div>
+                    </form>
+                </div>
+                <article>
+                    <h2>Choose an output format</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>Photographs and websites</h3>
+                            <p>
+                                JPEG is widely supported. WebP and AVIF offer smaller web images in many
+                                cases. JPEG XL and JPEG 2000 require compatible viewers. Check fine details
+                                after adjusting quality.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Graphics and icons</h3>
+                            <p>
+                                PNG keeps sharp edges and transparency. ICO fits the artwork inside a square.
+                                GIF reduces the palette to 256 colors. Set a matte color for opaque formats.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Specialized workflows</h3>
+                            <p>
+                                Use TIFF for single-image interchange, QOI for lossless pixel storage or TGA
+                                for texture workflows. BMP, PCX, PPM, grayscale PGM and PAM are also
+                                available. The processing pipeline uses eight bits per channel.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Batch processing</h3>
+                            <p>
+                                Choose one destination format for every file. Fit preserves aspect ratio. Fill
+                                crops centrally. Padding retains the full image. The queue runs sequentially
+                                and stops accepting results above 350 MB. ZIP is available up to 250 MB.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article id="open-source">
+                    <h2>PhotoZone Graphy Open Source</h2>
+                    <div class="columns">
+                        <div>
+                            <h3>How conversion works</h3>
+                            <p>
+                                The
+                                <a href="https://photozonegraphy.com/tools/image-converter">website tool</a>
+                                and
+                                <a href="https://opensource.photozonegraphy.com/image-converter/"
+                                    >standalone converter</a
+                                >
+                                use browser codecs, ImageMagick WebAssembly and LibRaw. PDF.js renders
+                                selected pages, pdf-lib writes new PDFs and JSZip groups completed files.
+                                Specialized codecs load only when needed.
+                            </p>
+                        </div>
+                        <div>
+                            <h3>Use the converter offline</h3>
+                            <p>
+                                The
+                                <a
+                                    href="https://github.com/photozonegraphy-org/open-source/tree/main/image-converter"
+                                    >source, tests and setup instructions</a
+                                >
+                                include local dependencies and their licenses. Download the project and run
+                                <code>node image-converter/bin/serve.mjs</code> from the repository root.
+                                PhotoZone application code is MIT licensed. Dependencies retain their own
+                                terms.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+                <article>
+                    <h2>Common questions</h2>
+                    <details>
+                        <summary>Which images can I open?</summary>
+                        <p>
+                            Common inputs include JPEG, PNG, WebP, AVIF, BMP, GIF, HEIC, HEIF, TIFF, PSD
+                            composites, JPEG XL, JPEG 2000, TGA, ICO, QOI, PCX, DDS and binary PPM, PGM and
+                            PAM. Use self-contained static SVG without external resources or scripts. The file
+                            picker also accepts PDFs and camera files. Some codec variants may fail.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I convert RAW or CR2 files?</summary>
+                        <p>
+                            A local LibRaw worker develops the sensor image to 8-bit sRGB. Canon CR2, Nikon
+                            NEF and Sony ARW samples were tested. Other camera extensions including DNG, CR3,
+                            RAF, RW2, ORF and PEF are offered for a decode check. Camera model and compression
+                            determine compatibility. Use half size to reduce memory pressure. RAW development
+                            may differ from the camera preview.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I convert PDF to images here?</summary>
+                        <p>
+                            Yes. Add a PDF and choose an image format. Select pages and DPI. Separate numbered
+                            downloads preserve the requested page order. Unlock encrypted documents first. For
+                            image inputs, PDF output creates one raster PDF per file.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Does the output keep animation, layers or vectors?</summary>
+                        <p>
+                            No. This tool makes still images. Animated files use a single frame, PSD files use
+                            a flattened composite, and multipage TIFF uses one image. SVG is rasterized at
+                            your chosen scale. Source metadata and original color profiles are not copied. Use
+                            an original project file for further editing.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>How do you check the result?</summary>
+                        <p>
+                            The converter checks the encoded signature, reopens the result and compares
+                            dimensions. PDF output is checked for a readable page. These checks cannot
+                            guarantee color fidelity. Inspect important results before sharing, especially
+                            lossy, indexed and grayscale images.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What stays private?</summary>
+                        <p>
+                            Conversions run locally in your browser. The standalone tool has no upload
+                            endpoint, tracking or external codec CDN.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

@@ -7,6 +7,7 @@ Added the local image editor, combined PDF and batch ZIP export, optional six-ho
 Notable changes to the PhotoZone Graphy open-source collection are documented here. Release tags use semantic versioning where applicable.
 
 ## [Unreleased]
+- Added Universal Image Converter with camera RAW development, HEIC, SVG and PDF inputs, verified encoders and batch ZIP.
 - Added Color Palette Extractor with OKLab clustering, region selection, live recoloring, histograms and palette exports.
 - Added PDF Compressor with lossless and smart document optimization, image-only scan effects, target sizes, output checks and batch ZIP downloads.
 - Added Background Blur with shared on-device models, manual masks, focus zones, 12 effects, color adjustments and export.
