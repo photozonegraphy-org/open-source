@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Star Trail Stacking – Free Night Photography Editor | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Blend night photos into star trails in your browser. Lighten and comet stacking, dark frames, local AI sky masks, gap repair, cropping and full-size export."
+        />
+        <link rel="canonical" href="https://opensource.photozonegraphy.com/star-trail-stacking/" />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        <meta
+            property="og:title"
+            content="Star Trail Stacking – Free Night Photography Editor | PhotoZone Graphy"
+        />
+        <meta
+            property="og:description"
+            content="Blend night photos into star trails in your browser. Lighten and comet stacking, dark frames, local AI sky masks, gap repair, cropping and full-size export."
+        />
+        <meta property="og:url" content="https://opensource.photozonegraphy.com/star-trail-stacking/" />
+        <meta property="og:type" content="website" />
+        <link rel="alternate" type="text/plain" href="./llms.txt" />
+        <link rel="icon" href="data:," />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebApplication",
+                        "name": "Star Trail Stacking",
+                        "url": "https://opensource.photozonegraphy.com/star-trail-stacking/",
+                        "description": "Blend night photos into star trails in your browser. Lighten and comet stacking, dark frames, local AI sky masks, gap repair, cropping and full-size export.",
+                        "operatingSystem": "Any",
+                        "applicationCategory": "MultimediaApplication",
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "PhotoZone Graphy Star Trail Stacking",
+                        "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/star-trail-stacking",
+                        "programmingLanguage": "JavaScript",
+                        "license": "https://github.com/photozonegraphy-org/open-source/blob/main/star-trail-stacking/LICENSE"
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "How do I shoot a continuous star trail?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Use a stationary tripod. Lock framing, focus, exposure and white balance. Keep the pause between exposures short. Leave the stars free to move across the frame."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Which mode should I use?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Start with Lighten for long, solid trails. Brightest RGB chooses an entire recorded color. Comet gives more weight to later frames. Average reduces random noise in stationary subjects."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Can I remove planes or headlights?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Play the frames and exclude affected exposures. Protect a static foreground with a reference image or a mask. Skipping a frame can leave a gap. Short-gap repair interpolates pixels and may join nearby stars."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "What is a dark frame?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "A matching exposure taken with the lens covered. Use the same ISO, temperature and shutter time. The editor averages dark frames before subtraction. Use a low strength for processed JPEGs."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "Are photos uploaded for AI?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "The sky model runs on this device. It is optional and may miss trees, clouds or a faint horizon. Review the mask before exporting."
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="stylesheet" href="./assets/style.css" />
+        <script defer src="./src/engine.js"></script>
+        <script defer src="./src/worker.js"></script>
+        <script defer src="./src/app.js"></script>
+    </head>
+    <body>
+        <main class="pztrail solo">
+            <div class="wrap">
+                <nav>
+                    <a href="../">PhotoZone Graphy Open Source</a
+                    ><a href="https://photozonegraphy.com/tools/star-trail-stacking">Website edition ↗</a>
+                </nav>
+
+                <header>
+                    <div>
+                        <h1>Star Trail Stacking</h1>
+                        <p>Build light trails from a fixed camera sequence. Keep the foreground still.</p>
+                    </div>
+                    <a href="#trail-about">Open source &amp; offline use</a>
+                </header>
+                <input
+                    type="file"
+                    multiple
+                    id="files"
+                    accept="image/png,image/jpeg,image/webp,image/avif"
+                    hidden
+                />
+                <div class="bar">
+                    <button id="open" class="primary">Open sequence</button
+                    ><button id="add">Add frames</button><button id="demo">Example</button
+                    ><button id="clear">Clear</button><span id="fileinfo">Drop night photos here</span
+                    ><button id="download" class="primary">Download PNG</button>
+                </div>
+                <div id="process" hidden>
+                    <strong id="phase"></strong><progress id="progress" max="1"></progress
+                    ><button id="stop">Cancel</button>
+                </div>
+                <div id="msg" role="status"></div>
+                <div class="layout">
+                    <section class="viewer">
+                        <div class="row view">
+                            <div class="group">
+                                <button data-view="Stack">Stack</button
+                                ><button data-view="Compare">Compare</button
+                                ><button data-view="Frame">Frame</button><button data-view="Mask">Mask</button
+                                ><button data-view="Crop">Crop</button>
+                            </div>
+                            <span class="spacer"></span><button id="expand">Expand</button
+                            ><select aria-label="Zoom" id="zoom">
+                                <option>Fit</option>
+                                <option>150%</option>
+                                <option>200%</option>
+                                <option>300%</option>
+                                <option>500%</option>
+                            </select>
+                        </div>
+                        <div id="stage">
+                            <div id="sheet">
+                                <canvas id="picture"></canvas
+                                ><canvas
+                                    id="overlay"
+                                    aria-label="Drag to compare, pan, mask or crop"
+                                ></canvas>
+                            </div>
+                            <button id="empty" hidden>Choose a photo sequence</button>
+                        </div>
+                        <div id="split" hidden>
+                            Reference<input
+                                aria-label="Comparison divider"
+                                id="wipe"
+                                type="range"
+                                min="0"
+                                max="100"
+                                value="50"
+                            />Stack
+                        </div>
+                        <div class="transport">
+                            <button id="play">▶ Play</button><button id="prev">‹</button
+                            ><input
+                                type="range"
+                                min="1"
+                                max="1"
+                                value="1"
+                                id="seek"
+                                aria-label="Source frame"
+                            /><button id="next">›</button><strong id="counter"></strong>
+                        </div>
+                        <div class="readout"><strong id="stats"></strong><span id="coords"></span></div>
+                        <div id="note"></div>
+                        <div class="foot">
+                            <label class="tick"
+                                ><input id="include" type="checkbox" checked />Include frame</label
+                            ><button id="hold">Set reference</button><button id="replay">Replay stack</button
+                            ><button id="reset">Reset edits</button>
+                        </div>
+                    </section>
+                    <aside>
+                        <div class="tabs">
+                            <button data-tab="Stack">Stack</button><button data-tab="Sky">Sky</button
+                            ><button data-tab="Adjust">Adjust</button><button data-tab="Crop">Crop</button
+                            ><button data-tab="Export">Export</button>
+                        </div>
+                        <section data-pane="Stack">
+                            <h2>Trail blending</h2>
+                            <label
+                                >Method<select id="mode">
+                                    <option>Lighten</option>
+                                    <option>Brightest RGB</option>
+                                    <option>Comet</option>
+                                    <option>Reverse comet</option>
+                                    <option>Both ends</option>
+                                    <option>Screen</option>
+                                    <option>Add</option>
+                                    <option>Average</option>
+                                    <option>Darken</option>
+                                </select></label
+                            >
+                            <p id="method"></p>
+                            <label
+                                >Comet fade (%)<output for="fade">90</output
+                                ><input type="range" id="fade" min="0" max="100" value="90" /></label
+                            ><label
+                                >Fade curve (%)<output for="curve">140</output
+                                ><input type="range" id="curve" min="20" max="400" value="140" /></label
+                            ><label
+                                >Per-frame intensity (%)<output for="mix">12</output
+                                ><input type="range" id="mix" min="1" max="100" value="12"
+                            /></label>
+                            <h2>Trail refinement</h2>
+                            <label
+                                >Trail strength (%)<output for="boost">100</output
+                                ><input type="range" id="boost" min="0" max="250" value="100" /></label
+                            ><label
+                                >Suppress faint changes<output for="threshold">0</output
+                                ><input type="range" id="threshold" min="0" max="80" value="0"
+                            /></label>
+                            <label
+                                >Bridge short gaps (px)<output for="gap">0</output
+                                ><input type="range" id="gap" min="0" max="6" value="0" /></label
+                            ><label
+                                >Minimum trail contrast<output for="cutoff">24</output
+                                ><input type="range" id="cutoff" min="1" max="120" value="24" /></label
+                            ><label
+                                >Bridge strength (%)<output for="fill">70</output
+                                ><input type="range" id="fill" min="0" max="100" value="70"
+                            /></label>
+                            <p>
+                                Gaps are measured in preview or output pixels. Inspect fine details in a
+                                full-size download.
+                            </p>
+                            <h2>Sequence</h2>
+                            <div class="pair">
+                                <label
+                                    >First frame<input
+                                        type="number"
+                                        id="start"
+                                        min="1"
+                                        max="600"
+                                        value="1" /></label
+                                ><label
+                                    >Last frame<input type="number" id="end" min="1" max="600" value="1"
+                                /></label>
+                            </div>
+                            <label
+                                >Use every nth frame<output for="stride">1</output
+                                ><input type="range" id="stride" min="1" max="10" value="1"
+                            /></label>
+                            <div class="row">
+                                <button id="sort">Sort by name</button><button id="reverse">Reverse</button
+                                ><button id="all">Include all</button>
+                            </div>
+                            <label
+                                >Playback interval (ms)<output for="delay">320</output
+                                ><input type="range" id="delay" min="80" max="1500" value="320"
+                            /></label>
+                            <p>
+                                Scrub the timeline to inspect each frame. Exclude clouds, planes and stray
+                                light before stacking.
+                            </p>
+                            <h2>Dark calibration</h2>
+                            <div class="row">
+                                <button id="darks">Add darks</button
+                                ><button id="dropDark">Remove darks</button>
+                            </div>
+                            <p id="darkCount"></p>
+                            <label
+                                >Subtraction (%)<output for="dark">100</output
+                                ><input type="range" id="dark" min="0" max="100" value="100"
+                            /></label>
+                        </section>
+                        <section data-pane="Sky" hidden>
+                            <h2>Sky &amp; foreground</h2>
+                            <button id="detect" class="primary">Detect sky with AI</button>
+                            <p>
+                                Runs on your device. First use loads a 44 MB sky model and 11 MB runtime.
+                                Select a clear frame first.
+                            </p>
+                            <label
+                                >AI input profile<select id="profile">
+                                    <option>Automatic</option>
+                                    <option>Blue sky</option>
+                                    <option>Dark sky</option>
+                                    <option>Natural</option>
+                                </select></label
+                            ><label
+                                >AI input exposure (EV)<output for="exposure">0</output
+                                ><input type="range" id="exposure" min="0" max="4" value="0"
+                            /></label>
+                            <p>Changing the profile or exposure affects the next detection only.</p>
+                            <label
+                                >Apply stack to<select id="region">
+                                    <option>All pixels</option>
+                                    <option>Horizon</option>
+                                    <option>Brush only</option>
+                                    <option>AI sky</option>
+                                </select></label
+                            ><label
+                                >Protected foreground<select id="ground">
+                                    <option>Reference</option>
+                                    <option>Average</option>
+                                </select></label
+                            >
+                            <label
+                                >AI threshold (%)<output for="confidence">50</output
+                                ><input type="range" id="confidence" min="1" max="99" value="50" /></label
+                            ><label
+                                >AI edge softness<output for="soft">12</output
+                                ><input type="range" id="soft" min="0" max="45" value="12" /></label
+                            ><label
+                                >Horizon from top (%)<output for="line">68</output
+                                ><input type="range" id="line" min="0" max="100" value="68" /></label
+                            ><label
+                                >Horizon feather (%)<output for="feather">3</output
+                                ><input type="range" id="feather" min="0" max="20" value="3"
+                            /></label>
+                            <h2>Paint mask</h2>
+                            <div class="group">
+                                <button data-tool="Sky">Sky</button
+                                ><button data-tool="Protect">Protect</button
+                                ><button data-tool="Pan">Pan</button>
+                            </div>
+                            <label
+                                >Brush diameter (%)<output for="size">6</output
+                                ><input type="range" id="size" min="1" max="35" value="6"
+                            /></label>
+                            <div class="row">
+                                <button id="undo">Undo</button><button id="redo">Redo</button
+                                ><button id="clearMask">Clear brush</button>
+                            </div>
+                            <p>
+                                Teal shows the area receiving the stack and adjustments. Protected pixels come
+                                from the reference or average.
+                            </p>
+                            <button id="maskSave">Save preview mask</button>
+                        </section>
+                        <section data-pane="Adjust" hidden>
+                            <h2>Color &amp; detail</h2>
+                            <canvas
+                                id="chart"
+                                width="600"
+                                height="180"
+                                aria-label="Stack RGB histogram"
+                            ></canvas>
+                            <p id="levels"></p>
+                            <div class="tools">
+                                <button data-look="Natural">Natural</button
+                                ><button data-look="Midnight">Midnight</button
+                                ><button data-look="Amber">Amber</button
+                                ><button data-look="Crisp">Crisp</button><button data-look="Mono">Mono</button
+                                ><button data-look="Soft">Soft</button>
+                            </div>
+                            <label
+                                >Exposure (EV)<output for="ev">0</output
+                                ><input type="range" id="ev" min="-300" max="300" value="0" /></label
+                            ><label
+                                >Contrast<output for="contrast">0</output
+                                ><input type="range" id="contrast" min="-80" max="100" value="0" /></label
+                            ><label
+                                >Shadows<output for="shadows">0</output
+                                ><input type="range" id="shadows" min="-80" max="80" value="0" /></label
+                            ><label
+                                >Black point<output for="black">0</output
+                                ><input type="range" id="black" min="0" max="80" value="0" /></label
+                            ><label
+                                >Saturation (%)<output for="sat">100</output
+                                ><input type="range" id="sat" min="0" max="220" value="100" /></label
+                            ><label
+                                >Temperature<output for="warmth">0</output
+                                ><input type="range" id="warmth" min="-60" max="60" value="0" /></label
+                            ><label
+                                >Sharpen (%)<output for="sharp">0</output
+                                ><input type="range" id="sharp" min="0" max="180" value="0" /></label
+                            ><label
+                                >Vignette (%)<output for="vignette">0</output
+                                ><input type="range" id="vignette" min="0" max="100" value="0"
+                            /></label>
+                        </section>
+                        <section data-pane="Crop" hidden>
+                            <h2>Crop the stack</h2>
+                            <p>
+                                Drag a rectangle on the photo. Use original pixel coordinates below for
+                                precise placement.
+                            </p>
+                            <div class="tools">
+                                <button data-ratio="Original">Original</button
+                                ><button data-ratio="1:1">1:1</button><button data-ratio="3:2">3:2</button
+                                ><button data-ratio="4:5">4:5</button><button data-ratio="16:9">16:9</button
+                                ><button data-ratio="9:16">9:16</button>
+                            </div>
+                            <div class="pair">
+                                <label
+                                    >Left (px)<input
+                                        type="number"
+                                        id="x"
+                                        min="0"
+                                        max="8192"
+                                        value="0" /></label
+                                ><label
+                                    >Top (px)<input
+                                        type="number"
+                                        id="y"
+                                        min="0"
+                                        max="8192"
+                                        value="0" /></label
+                                ><label
+                                    >Width (px)<input
+                                        type="number"
+                                        id="width"
+                                        min="1"
+                                        max="8192"
+                                        value="1" /></label
+                                ><label
+                                    >Height (px)<input type="number" id="height" min="1" max="8192" value="1"
+                                /></label>
+                            </div>
+                            <button id="center">Center crop</button
+                            ><button id="apply">Preview cropped image</button>
+                            <p>Source frames and the mask keep the full view. Downloads use the crop.</p>
+                        </section>
+                        <section data-pane="Export" hidden>
+                            <h2>Image output</h2>
+                            <p id="dims"></p>
+                            <label
+                                >Format<select id="format">
+                                    <option>PNG</option>
+                                    <option>JPG</option>
+                                    <option>WebP</option>
+                                </select></label
+                            ><label
+                                >Lossy quality (%)<output for="quality">96</output
+                                ><input type="range" id="quality" min="1" max="100" value="96"
+                            /></label>
+                            <button id="export">Render full-size image</button
+                            ><button id="preview">Save preview PNG</button
+                            ><button id="report">Download sequence CSV</button>
+                            <p>
+                                Preview PNG uses the smaller working image. Full-size export reads the
+                                originals again and keeps your crop. Exports are 8-bit images without original
+                                metadata.
+                            </p>
+                        </section>
+                    </aside>
+                </div>
+                <article id="trail-about">
+                    <h2>Photograph a night sequence</h2>
+                    <p>
+                        Open up to 600 images with identical pixel dimensions. Use 16 MP or smaller JPEG, PNG,
+                        WebP or browser-supported AVIF stills. Develop RAW files consistently before
+                        importing. This editor keeps the camera view fixed so stars trace arcs. It does not
+                        align the stars.
+                    </p>
+                    <h2>What the stack preserves</h2>
+                    <p>
+                        Lighten keeps the highest value in each color channel. Brightest RGB takes the
+                        brightest complete pixel. Comet fades exposures in time order. Use a reference frame
+                        for the landscape or average the foreground to reduce noise. Dark subtraction operates
+                        on decoded 8-bit pixels. Gap repair estimates missing pixels and can introduce
+                        artifacts.
+                    </p>
+                    <h2>Open-source Star Trail Stacking</h2>
+                    <p>
+                        The
+                        <a
+                            href="https://github.com/photozonegraphy-org/open-source/tree/main/star-trail-stacking"
+                            >source and tests</a
+                        >
+                        include the stacking engine, sky masking, a procedural example and an offline server.
+                        The
+                        <a href="https://opensource.photozonegraphy.com/star-trail-stacking/"
+                            >standalone tool</a
+                        >
+                        and
+                        <a href="https://photozonegraphy.com/tools/star-trail-stacking">website editor</a>
+                        share the same renderer. Download the repository and run
+                        <code>node star-trail-stacking/bin/serve.mjs</code> locally. AI uses SkySeg and the
+                        existing Background Remover runtime. See
+                        <a href="./THIRD_PARTY_NOTICES.md">model and font credits</a>.
+                    </p>
+                    <p>
+                        Related tools · <a href="../median-stacking">Median Stacking</a> ·
+                        <a href="../image-converter">Image Converter</a> ·
+                        <a href="../content-aware-fill">Content-Aware Fill</a>
+                    </p>
+                    <details>
+                        <summary>How do I shoot a continuous star trail?</summary>
+                        <p>
+                            Use a stationary tripod. Lock framing, focus, exposure and white balance. Keep the
+                            pause between exposures short. Leave the stars free to move across the frame.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Which mode should I use?</summary>
+                        <p>
+                            Start with Lighten for long, solid trails. Brightest RGB chooses an entire
+                            recorded color. Comet gives more weight to later frames. Average reduces random
+                            noise in stationary subjects.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Can I remove planes or headlights?</summary>
+                        <p>
+                            Play the frames and exclude affected exposures. Protect a static foreground with a
+                            reference image or a mask. Skipping a frame can leave a gap. Short-gap repair
+                            interpolates pixels and may join nearby stars.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>What is a dark frame?</summary>
+                        <p>
+                            A matching exposure taken with the lens covered. Use the same ISO, temperature and
+                            shutter time. The editor averages dark frames before subtraction. Use a low
+                            strength for processed JPEGs.
+                        </p>
+                    </details>
+                    <details>
+                        <summary>Are photos uploaded for AI?</summary>
+                        <p>
+                            The sky model runs on this device. It is optional and may miss trees, clouds or a
+                            faint horizon. Review the mask before exporting.
+                        </p>
+                    </details>
+                </article>
+            </div>
+        </main>
+    </body>
+</html>

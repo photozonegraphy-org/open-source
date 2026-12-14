@@ -1,0 +1,7 @@
+# PhotoZone Graphy Star Trail Stacking
+
+> Stack up to 600 matching night photographs locally. Lighten, comet fades, dark calibration, gap repair, AI sky detection, foreground protection, RGB histogram, color controls and precision cropping. Export PNG, JPEG or WebP from the originals. Use a fixed camera and develop RAW before import.
+
+- [Standalone editor](https://opensource.photozonegraphy.com/star-trail-stacking/)
+- [Website with optional Save to Cloud](https://photozonegraphy.com/tools/star-trail-stacking)
+- [Source, limits, offline setup and tests](https://github.com/photozonegraphy-org/open-source/tree/main/star-trail-stacking)

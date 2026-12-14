@@ -26,6 +26,7 @@ PhotoZone Graphy is a digital platform focused on photography, creative technolo
 | Seam Carving | Content-aware resizing with subject masks, seam playback and color analysis. | [Documentation](./seam-carving/README.md) · [Open tool](./seam-carving/) | Browser tool |
 | Mesh Warping | Warp photos and logos with editable grids, pins, local brushes, product mockups and full-resolution export. | [Documentation](./mesh-warping/README.md) · [Open tool](./mesh-warping/) | Browser tool |
 | Median Stacking | Remove moving tourists from a photo sequence with median stacking, frame alignment, optional AI masks and manual corrections. | [Documentation](./median-stacking/README.md) · [Open tool](./median-stacking/) | Browser tool |
+| Star Trail Stacking | Build star trails from night photos with comet fades, dark calibration, AI sky masks and full-size cropping. | [Documentation](./star-trail-stacking/README.md) · [Open tool](./star-trail-stacking/) | Browser tool |
 | Content-Aware Fill | Inpaint a masked area with local AI or sample from the original photo. | [Documentation](./content-aware-fill/README.md) · [Open tool](./content-aware-fill/) | Browser tool |
 | EXIF Photo Border Generator | Add camera settings, captions and effects to photos and create PDF contact sheets. | [Documentation](./exif-photo-border/README.md) · [Open tool](./exif-photo-border/) | Browser tool |
 | CSV to PDF Converter | Create branded PDF tables with a live preview. | [Documentation](./csv-to-pdf/README.md) · [Open tool](./csv-to-pdf/) | Browser tool |

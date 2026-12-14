@@ -8,6 +8,8 @@ Notable changes to the PhotoZone Graphy open-source collection are documented he
 
 ## [Unreleased]
 
+- Added [Star Trail Stacking](./star-trail-stacking/) with nine blending modes, dark calibration, sky masks and full-resolution export.
+
 - Added [Median Stacking](./median-stacking/) with frame alignment, diagnostic maps, optional AI masks and manual corrections.
 
 - Added [Mesh Warping](./mesh-warping/) with adjustable grids, local deformation brushes, artwork layers and reusable mesh files.
