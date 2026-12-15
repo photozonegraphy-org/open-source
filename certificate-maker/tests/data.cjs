@@ -1,19 +1,17 @@
 const fs = require('node:fs'),
     path = require('node:path'),
-    vm = require('node:vm'),
     test = require('node:test'),
     assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..'),
     read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
-const env = vm.createContext({
-    Papa: require('../../csv-to-pdf/vendor/papaparse.min.js'),
-    crypto: require('node:crypto').webcrypto,
-    URL,
-});
-const [D, A] = vm.runInContext(
-    read('src/designs.js') + ';' + read('src/data.js') + ';[CertDesign,certData()]',
-    env,
-);
+// Run the catalogue in the test's realm. A VM proxy per geometry coordinate
+// makes validating the full collection unnecessarily expensive.
+const [D, A, art] = new Function(
+    'Papa',
+    'crypto',
+    ['symbols', 'designs', 'data', 'art'].map((file) => read('src/' + file + '.js')).join(';\n') +
+        ';return [CertDesign, certData(), certArt]',
+)(require('../../csv-to-pdf/vendor/papaparse.min.js'), require('node:crypto').webcrypto);
 const catalog = JSON.parse(read('fonts/catalog.json'));
 test('every font has an OFL notice and an outline for Latin text', () => {
     const opentype = require('../vendor/opentype.min.js');
@@ -27,11 +25,11 @@ test('every font has an OFL notice and an outline for Latin text', () => {
     }
 });
 test('every built-in design passes project validation', () => {
-    for (let i = 0; i < D.layouts.length; i++) A.validate({ ...A.fresh(), ...D.make(i) }, catalog);
+    const fresh = A.fresh();
+    for (let i = 0; i < D.layouts.length; i++) A.validate({ ...fresh, ...D.make(i) }, catalog);
 });
-test('182500 generated layouts and 150521 unique ornament geometries', () => {
-    const art = vm.runInContext(read('src/symbols.js') + ';' + read('src/art.js') + ';certArt', env);
-    assert.equal(D.layouts.length, 182532);
+test('432500 generated layouts and 150521 unique ornament geometries', () => {
+    assert.equal(D.layouts.length, 432532);
     assert.equal(D.elements.length, 150585);
     const paths = new Set(),
         layouts = new Set();
@@ -43,9 +41,10 @@ test('182500 generated layouts and 150521 unique ornament geometries', () => {
         paths.add(require('node:crypto').createHash('sha256').update(data).digest('hex'));
     }
     assert.equal(paths.size, 150521);
+    const fresh = A.fresh();
     for (let i = 32; i < D.layouts.length; i++) {
         const doc = D.make(i, undefined, undefined, undefined, { qr: true });
-        A.validate({ ...A.fresh(), ...doc }, catalog);
+        A.validate({ ...fresh, ...doc }, catalog);
         assert.equal(doc.items.filter((e) => e.type === 'qr').length, 1);
         assert.ok(doc.items.some((e) => e.txt === '{{name}}'));
         layouts.add(
@@ -55,7 +54,7 @@ test('182500 generated layouts and 150521 unique ornament geometries', () => {
                 .digest('hex'),
         );
     }
-    assert.equal(layouts.size, 182500);
+    assert.equal(layouts.size, 432500);
 });
 test('500 recipients get distinct stable 10-digit IDs', () => {
     const list = Array.from({ length: 500 }, (_, i) => 'Name ' + i),

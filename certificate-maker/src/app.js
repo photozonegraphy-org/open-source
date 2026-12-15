@@ -339,6 +339,10 @@
                 !(e.button === 1 || (e.button === 0 && (space || hand || e.target === viewport)))
             )
                 return;
+            if (interaction === 'Select' && e.button === 0 && !space && !hand && e.target === viewport) {
+                page.onpointerdown(e);
+                return;
+            }
             e.preventDefault();
             e.stopPropagation();
             page.focus({ preventScroll: true });
@@ -523,6 +527,7 @@
             const scene = await R.build(doc, row());
             if (token !== serial) return;
             $('drawing').innerHTML = R.svg(scene);
+            textBounds = new WeakMap();
             if (scene.items.some((x) => x.fallback))
                 msg(
                     'Some characters use the browser’s fallback font. Check their appearance before printing.',
@@ -1356,23 +1361,36 @@
         for (const w of words) if (!/^\d+$/.test(w)) vocabulary.add(w);
         return ' ' + words.join(' ') + ' ';
     }
+    // Share repeated metadata. Each word stores only its distinct field values.
+    const searchField = new Map();
+    function normField(value) {
+        if (!searchField.has(value)) searchField.set(value, tokenSet(value));
+        return searchField.get(value);
+    }
     const searchDocs = D.layouts.map(([label, title, , , theme, description], i) => {
         const m = D.library[i - 32],
             size =
                 m?.size || ([15, 30, 31].includes(i) ? 'Badge' : i === 12 || i === 17 ? 'A4 portrait' : 'A4');
         const [w, h] = D.sizes[size];
-        return tokenSet(
-            [
-                label,
-                title,
-                D.themes[theme][0],
-                D.themes[theme][4],
-                m?.topic,
-                m?.icon,
-                m ? (m.series == null ? D.occasions[m.b][3] : '') : description,
-                size,
-                w === h ? 'square' : w > h ? 'landscape horizontal' : 'portrait vertical',
-            ].join(' '),
+        const heading =
+            m?.series >= 60
+                ? normField(m.style) + normField(title) + normField(m.topic)
+                : tokenSet(
+                      [
+                          label,
+                          title,
+                          m?.topic,
+                          m?.icon,
+                          m ? (m.series == null ? D.occasions[m.b][3] : '') : description,
+                      ].join(' '),
+                  );
+        return (
+            heading +
+            normField(D.themes[theme][0] + ' ' + D.themes[theme][4]) +
+            normField(
+                size + ' ' + (w === h ? 'square' : w > h ? 'landscape horizontal' : 'portrait vertical'),
+            ) +
+            (m?.series >= 60 ? ' seal ' : '')
         );
     });
     const artDocs = D.elements.map((k) =>
@@ -1420,17 +1438,32 @@
             });
             if (j.cancelled) return;
             const words = query(prompt);
-            const priorities = new Map();
+            const priorities = new Float32Array(D.layouts.length);
+            // Explicit theme names and primary colors should outweigh a coincidental accent.
+            const primary = D.themes.map(([label, , , , description]) => {
+                if (words.includes(label.toLowerCase())) return 18;
+                const tones = tokens(description);
+                return words.includes(tones[0]) ? 9 : 0;
+            });
+            const rankMap = (labels, order) => new Map(order.map((v, i) => [labels[v], 1 / (1 + i)]));
+            const awardRank = rankMap(awardLabels, awards),
+                topicRank = rankMap(semanticLabels, topics),
+                themeRank = rankMap(
+                    D.themes.map((_, i) => i),
+                    colors,
+                );
             for (const [i, entry] of D.layouts.entries()) {
                 const meta = D.library[i - 32];
                 const wordScore = words.reduce(
                     (n, w) => n + (searchDocs[i].includes(' ' + w + ' ') ? 10 : 0),
                     0,
                 );
-                const a = awards.indexOf(awardLabels.indexOf(entry[1]));
-                const b = meta ? topics.indexOf(semanticLabels.indexOf(meta.topic)) : 99;
-                const c = colors.indexOf(entry[4]);
-                priorities.set(i, wordScore + 6 / (1 + a) + 8 / (1 + b) + 3 / (1 + c));
+                priorities[i] =
+                    wordScore +
+                    primary[entry[4]] +
+                    6 * (awardRank.get(entry[1]) || 0) +
+                    8 * (topicRank.get(meta?.topic) || 0) +
+                    3 * (themeRank.get(entry[4]) || 0);
             }
             state.neural = { priorities, graph };
             state.page = 0;
@@ -1444,31 +1477,36 @@
         left.scrollTop = 0;
         $('collection')?.focus({ preventScroll: true });
     }
+    let recentMatches;
     function relatives(i) {
+        const neural = galleryState.Templates.neural;
+        if (recentMatches?.i === i && recentMatches.neural === neural) return recentMatches.ids;
         const row = D.library[i - 32],
             words = new Set(tokens(searchDocs[i])),
             scores = [];
+        const sim = row && neural?.graph[semanticLabels.indexOf(row.topic)];
+        const boost = new Map(sim?.map((t, r) => [semanticLabels[t], 6 / (r + 1)]) || []);
+        const weighted = [...words].filter((w) => !ignored.has(w));
         for (let j = 0; j < searchDocs.length; j++) {
             if (i === j) continue;
             const other = D.library[j - 32];
             let score = D.layouts[i][4] === D.layouts[j][4] ? 4 : 0;
             if (row && other) {
-                const sim = galleryState.Templates.neural?.graph[semanticLabels.indexOf(row.topic)];
-                if (sim) {
-                    const rank = sim.indexOf(semanticLabels.indexOf(other.topic));
-                    if (rank >= 0) score += 6 / (1 + rank);
-                }
+                score += boost.get(other.topic) || 0;
                 if (row.a === other.a) score += 3;
                 if (row.topic === other.topic) score += 5;
                 if (row.size === other.size) score += 3;
             }
-            for (const w of words) if (!ignored.has(w) && searchDocs[j].includes(' ' + w + ' ')) score++;
-            scores.push([score, j]);
+            if (scores.length === 4 && score + weighted.length <= scores[3][0]) continue;
+            for (const w of weighted) if (searchDocs[j].includes(' ' + w + ' ')) score++;
+            if (scores.length < 4 || score > scores[3][0]) {
+                scores.push([score, j]);
+                scores.sort((a, b) => b[0] - a[0]);
+                if (scores.length > 4) scores.pop();
+            }
         }
-        return scores
-            .sort((a, b) => b[0] - a[0])
-            .slice(0, 4)
-            .map((a) => a[1]);
+        recentMatches = { i, neural, ids: scores.map((a) => a[1]) };
+        return recentMatches.ids;
     }
     const previews = new IntersectionObserver(
         (list) => {
@@ -1648,8 +1686,7 @@
                 if (isTemplate && state.award && state.award !== 'Any' && entry[1] !== state.award) return;
                 if (state.neural || !words.length || matches(words, i, isTemplate)) ids.push(i);
             });
-            if (state.neural)
-                ids.sort((a, b) => state.neural.priorities.get(b) - state.neural.priorities.get(a));
+            if (state.neural) ids.sort((a, b) => state.neural.priorities[b] - state.neural.priorities[a]);
             state.page = clamp(state.page, 0, Math.max(0, Math.ceil(ids.length / size) - 1));
             prev.disabled = state.page === 0;
             next.disabled = (state.page + 1) * size >= ids.length;
@@ -2014,7 +2051,30 @@
                 }),
             );
         } else if (tab === 'Layers') {
-            append(p('Drag a layer up to bring it forward, or down to send it back.'));
+            const matchMode = btn(
+                containOnly ? 'Box selection · fully inside' : 'Box selection · touching',
+                () => {
+                    containOnly = !containOnly;
+                    options();
+                },
+            );
+            matchMode.setAttribute('aria-pressed', containOnly);
+            append(
+                matchMode,
+                p(
+                    'Drag across layers in Select mode. Shift-click adds or removes a layer. Alt-click cycles through overlaps. Drag a row to reorder.',
+                ),
+            );
+            const pick = (label, key) => btn(label, () => applyCommands('Select ' + key, false, false));
+            append(
+                pair(pick('All text', 'all text'), pick('Heading', 'heading')),
+                pair(pick('Borders', 'borders'), pick('Lines', 'lines')),
+                pair(pick('Images', 'images'), pick('Shapes', 'shapes')),
+                pair(
+                    btn('All layers', selectAll),
+                    btn('Deselect', () => choose(-1)),
+                ),
+            );
             let moving = -1;
             for (let i = doc.items.length - 1; i >= 0; i--) {
                 let e = doc.items[i],
@@ -2027,6 +2087,10 @@
                         () => choose(i),
                         'layer',
                     );
+                b.onclick = (ev) => {
+                    if ((ev.shiftKey || ev.ctrlKey || ev.metaKey) && !e.locked && !e.hidden) toggleMember(e);
+                    else choose(i);
+                };
                 b.draggable = !e.locked;
                 b.ondragstart = (ev) => {
                     moving = i;
@@ -2053,10 +2117,20 @@
                     moving = -1;
                     move(i - selected);
                 };
-                b.setAttribute('aria-pressed', i === selected);
-                append(b);
+                const active = i === selected || extras.has(e);
+                b.setAttribute('aria-pressed', active);
+                const toggle = btn(active ? '−' : '+', () => toggleMember(e));
+                toggle.setAttribute(
+                    'aria-label',
+                    (active ? 'Deselect ' : 'Select ') + (e.txt || e.kind || e.type) + ' · ' + (i + 1),
+                );
+                toggle.disabled = !!(e.locked || e.hidden);
+                const layerRow = line(b, toggle);
+                layerRow.style.display = 'grid';
+                layerRow.style.gridTemplateColumns = 'minmax(0,1fr) auto';
+                append(layerRow);
             }
-            if (el())
+            if (el() && !extras.size)
                 append(
                     line(
                         btn('To back', () => move(-180)),
@@ -2536,7 +2610,10 @@
                     draft.values.some((t) => !original.toLowerCase().includes(t.toLowerCase()))
                 )
                     throw Error('Check the exact names and wording.');
-                if (draft.deleted && !/\b(delete|remove)\b/i.test(original))
+                if (
+                    draft.deleted &&
+                    !/\b(delete|remove|erase|clear|discard|get rid of|take out)\b/i.test(original)
+                )
                     throw Error('Unexpected removal.');
                 plan = draft;
                 break;
@@ -2894,7 +2971,8 @@
         if (!changed) throw Error('Try “add a gold circle top right” or “change the name to Alymo Laiba”.');
         return (insert ? 'Added ' : 'Updated ') + (e.kind || e.type);
     }
-    function applyCommands(prompt, dry = false) {
+    let intents;
+    function applyCommands(prompt, dry = false, history = true) {
         const work = snapshot(),
             state = { i: selected, group: members().map((o) => work.items[doc.items.indexOf(o)]) },
             parts = prompt.match(/(?:["“][^"”]*["”]|[^;"“\n])+/g) || [];
@@ -2906,10 +2984,16 @@
             commands = [];
         for (const part of parts) {
             const pieces = part.split(
-                /\s+(?:and then|then|and)\s+(?=(?:add|insert|change|set|move|rotate|make|draw|place)\b)(?=(?:[^"“”]*["“”][^"“”]*["“”])*[^"“”]*$)/i,
+                /\s+(?:and then|then|and)\s+(?=(?:add|insert|change|set|move|rotate|make|draw|place|delete|remove|erase|clear|select|group|ungroup|lock|unlock|show|hide|style|resize|scale|nudge|shrink|enlarge|replace|rewrite|write|color|paint|underline|bold|duplicate|center|align|distribute|bring|send|unlock|pick)\b)(?=(?:[^"“”]*["“”][^"“”]*["“”])*[^"“”]*$)/i,
             );
             for (const s of pieces)
                 if (s.trim()) {
+                    const direct = intents.run(s.trim(), work, state);
+                    if (direct) {
+                        commands.push(s.trim());
+                        logs.push(direct);
+                        continue;
+                    }
                     const { s: corrected, fixed } = cleanPhrase(s.trim());
                     commands.push(corrected);
                     logs.push(...fixed, commandStep(corrected, work, state));
@@ -2924,9 +3008,21 @@
                     values.push(work.rows[work.indexRow][key]);
             for (const e of work.items)
                 if (e.type === 'text' && !doc.items.some((t) => t.txt === e.txt)) values.push(e.txt);
-            return { work, values, deleted: work.items.length < doc.items.length, commands, logs };
+            return {
+                work,
+                values,
+                deleted: !!state.destructive || work.items.length < doc.items.length,
+                commands,
+                logs,
+            };
         }
-        saveCommand(prompt);
+        if (history) saveCommand(prompt);
+        if (state.selectedOnly && commands.length === 1) {
+            const layers = state.group.map((e) => doc.items[work.items.indexOf(e)]);
+            setSelection(layers);
+            msg(layers.length + ' layers selected. Shift-click to adjust.');
+            return;
+        }
         edit(
             () => {
                 doc = work;
@@ -3349,7 +3445,15 @@
     function commandLibrary() {
         const panel = node('details', '', 'catalogActions'),
             out = node('div');
-        panel.append(node('summary', 'Command library · 85,760 recipes'));
+        panel.append(node('summary', 'Command library · 1,085,760 recipes'));
+        const category = node('select');
+        category.setAttribute('aria-label', 'Recipe category');
+        for (const c of ['All', 'Typography', 'Artwork', 'Placement']) category.append(new Option(c, c));
+        category.onchange = () => {
+            pageNum = 0;
+            list();
+        };
+        panel.append(category);
         const positions = [
             'top left',
             'top center',
@@ -3365,28 +3469,33 @@
         let pageNum = 0,
             q = '';
         function list() {
-            const query = tokens(q).map((w) => commandWords(w));
-            const matches = [];
-            let total = 0;
+            const raw = tokens(q);
+            const query = raw.map((w) => commandWords(w));
+            const { results: matches, total: extra } = intents.recipes(category.value, raw, pageNum * 6, 6);
+            let total = extra;
             const record = (cmd) => {
                 if (query.every((w) => cmd.toLowerCase().includes(w))) {
                     if (total >= pageNum * 6 && total < pageNum * 6 + 6) matches.push(cmd);
                     total++;
                 }
             };
-            for (const shape of D.elements.slice(0, 64))
-                for (const color of colors)
-                    for (const location of positions) record('Add ' + color + ' ' + shape + ' ' + location);
-            for (const shape of D.elements.slice(0, 50))
-                for (const color of Object.keys(inks))
-                    for (const location of positions.filter((l) => l !== 'center'))
-                        for (let mm = 5; mm <= 50; mm += 5)
-                            record('Add ' + color + ' ' + shape + ' ' + mm + ' mm ' + location);
-            out.replaceChildren(p(total + ' options. Choose one to customize it.'));
+            if (category.value === 'Placement' || category.value === 'All') {
+                for (const shape of D.elements.slice(0, 64))
+                    for (const color of colors)
+                        for (const location of positions)
+                            record('Add ' + color + ' ' + shape + ' ' + location);
+                for (const shape of D.elements.slice(0, 50))
+                    for (const color of Object.keys(inks))
+                        for (const location of positions.filter((l) => l !== 'center'))
+                            for (let mm = 5; mm <= 50; mm += 5)
+                                record('Add ' + color + ' ' + shape + ' ' + mm + ' mm ' + location);
+            }
+            pageNum = clamp(pageNum, 0, Math.max(0, Math.ceil(total / 6) - 1));
+            out.replaceChildren(p(total.toLocaleString() + ' recipes. Choose one to customize it.'));
             for (const cmd of matches)
                 out.append(
                     btn(cmd, () => {
-                        memory.prompt = cmd;
+                        memory.prompt = quickInput.value = cmd;
                         saveBrief();
                         $('brief').value = cmd;
                         $('brief').focus();
@@ -3405,6 +3514,19 @@
             prev.disabled = !pageNum;
             next.disabled = (pageNum + 1) * 6 >= total;
             out.append(pair(prev, next));
+            if (total > 6) {
+                const jump = node('input');
+                jump.type = 'number';
+                jump.min = 1;
+                jump.max = Math.ceil(total / 6);
+                jump.value = pageNum + 1;
+                jump.setAttribute('aria-label', 'Recipe page');
+                jump.onchange = () => {
+                    pageNum = clamp(Math.floor(+jump.value || 1) - 1, 0, +jump.max - 1);
+                    list();
+                };
+                out.append(pair(jump, p('of ' + jump.max + ' pages')));
+            }
         }
         panel.append(
             field(
@@ -3562,7 +3684,9 @@
                 box.hidden = false;
                 box.replaceChildren(title('Proposed changes'), ...d.logs.map((t) => p(t)));
             }),
-            p('Edit the current page instantly. Separate commands with a semicolon.'),
+            p(
+                'Edit the current page instantly. Combine edits with “then” or a semicolon. Try “select heading and borders”, “make all text navy” or “remove the QR”.',
+            ),
             commandLibrary(),
             automation(),
             choice(
@@ -3570,7 +3694,7 @@
                 '',
                 (v) => {
                     if (v) {
-                        memory.prompt = v;
+                        memory.prompt = quickInput.value = v;
                         $('brief').value = v;
                         saveBrief();
                     }
@@ -3579,6 +3703,13 @@
                     ['', 'Choose an example…'],
                     'Add a round shape in the top right corner',
                     'Change the name to Alymo Laiba',
+                    'Select heading and main text and borders then group selection',
+                    'Make all text except name navy',
+                    'Move heading down 3 mm',
+                    'Style heading in navy with Cinzel at 32 pt bold',
+                    'Insert gold Gilded border 0007',
+                    'Remove the QR',
+                    'Make the certificate read Certificate of Participation, issued by North Hall',
                     'Add a gold star bottom left',
                     'Add text "With distinction" top center',
                     'Add QR bottom right',
@@ -3777,7 +3908,9 @@
             const lower = body.toLowerCase(),
                 words = lower.match(/[a-z]+/g) || [],
                 has = (v) => words.includes(v);
-            let exact = D.layouts.findIndex((t) => lower.includes(t[0].toLowerCase() + ' template'));
+            let exact = has('template')
+                ? D.layouts.findIndex((t) => lower.includes(t[0].toLowerCase() + ' template'))
+                : -1;
             const theme = D.themes.findIndex((x) => has(x[0].toLowerCase()));
             const colors = [
                 [0, 'navy'],
@@ -3839,16 +3972,19 @@
                         'issuer',
                     ].includes(w),
             );
-            const smart = D.layouts.map((_, i) => i).filter((i) => relevant.length && matches(relevant, i));
-            const picks = topics.flatMap((b) =>
-                D.library
-                    .map((r, i) =>
-                        r.b === b && (family < 0 || family === r.a) && (!format || r.size === format)
-                            ? i + 32
-                            : -1,
-                    )
-                    .filter((i) => i >= 0),
-            );
+            const smart = [],
+                picks = [];
+            if (relevant.length)
+                for (let i = 0; i < D.layouts.length && smart.length < 4; i++)
+                    if (matches(relevant, i)) smart.push(i);
+            for (const b of topics) {
+                if (picks.length >= 8) break;
+                for (let i = 0; i < D.library.length && picks.length < 8; i++) {
+                    const r = D.library[i];
+                    if (r.b === b && (family < 0 || family === r.a) && (!format || r.size === format))
+                        picks.push(i + 32);
+                }
+            }
             if (smart.length && exact < 0 && !has('badge')) {
                 exact = smart[0];
                 picks.unshift(...smart.slice(0, 4));
@@ -4673,22 +4809,75 @@
         const a = (-e.angle * Math.PI) / 180;
         return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
     }
-    function hit(x, y, includeLocked = false) {
-        for (let i = doc.items.length - 1; i >= 0; i--) {
-            let e = doc.items[i];
-            if (e.hidden || (e.locked && !includeLocked)) continue;
-            const [u, v] = local(e, x - e.x, y - e.y),
-                dx = e.w / 2 - Math.abs(u),
-                dy = e.h / 2 - Math.abs(v);
-            if (
-                dx >= -3 &&
-                dy >= -3 &&
-                ((e.kind !== 'Frame' && !D.ornaments.get(e.kind)?.frame) ||
-                    Math.min(dx, dy) < (D.ornaments.get(e.kind)?.frame ? Math.min(e.w, e.h) * 0.058 : 9))
-            )
-                return i;
+    // Use the painted text extents so unused space in a wide text box
+    // doesn't steal a click from the shapes beneath it.
+    let textBounds = new WeakMap();
+    function pickBox(e, i) {
+        if (e.type !== 'text') return e;
+        let b = textBounds.get(e);
+        if (!b) {
+            const g = $('drawing').querySelector('g[data-item="' + i + '"]');
+            b = g?.getBBox();
+            if (!b?.width || !b?.height) return e;
+            textBounds.set(e, b);
         }
-        return -1;
+        const [x, y] = local({ angle: -e.angle }, b.x + b.width / 2, b.y + b.height / 2);
+        return { ...e, x: e.x + x, y: e.y + y, w: b.width, h: b.height };
+    }
+    const isFrame = (e) => e.kind === 'Frame' || !!D.ornaments.get(e.kind)?.frame;
+    const isRule = (e) =>
+        /^(Line|Divider|Rule|Tiled divider \d+)$/i.test(e.kind) ||
+        (e.type === 'shape' && !isFrame(e) && Math.min(e.w, e.h) <= 5);
+    function edgeWidth(e) {
+        return D.ornaments.get(e.kind)?.frame ? Math.min(e.w, e.h) * 0.058 : Math.max(2, (e.stroke || 3) / 2);
+    }
+    function hits(x, y, includeLocked = false) {
+        const matches = [],
+            pad = (5 * 1200) / Math.max(page.clientWidth, 1);
+        for (let i = doc.items.length - 1; i >= 0; i--) {
+            const e = doc.items[i];
+            if (e.hidden || (!includeLocked && e.locked)) continue;
+            const box = pickBox(e, i);
+            const [u, v] = local(box, x - box.x, y - box.y),
+                dx = box.w / 2 - Math.abs(u),
+                dy = box.h / 2 - Math.abs(v),
+                d = Math.min(dx, dy);
+            const gap = isFrame(e) ? Math.max(-d, d - edgeWidth(e), 0) : Math.max(0, -d);
+            if (gap <= (isFrame(e) || isRule(e) ? pad : Math.min(3, pad))) matches.push({ i, gap });
+        }
+        return matches.sort((a, b) => a.gap - b.gap).map((m) => m.i);
+    }
+    function hit(x, y, includeLocked = false) {
+        return hits(x, y, includeLocked)[0] ?? -1;
+    }
+    // Separating axes for the page-aligned marquee and the rotated layer.
+    // An empty frame interior must not intercept a drag over the copy inside it.
+    function boxMatches(item, l, t, r, b, enclose) {
+        const a = (item.angle * Math.PI) / 180,
+            c = Math.abs(Math.cos(a)),
+            s = Math.abs(Math.sin(a)),
+            w = item.w / 2,
+            h = item.h / 2,
+            x = (l + r) / 2 - item.x,
+            y = (t + b) / 2 - item.y,
+            [u, v] = local(item, x, y),
+            rw = (r - l) / 2 + 1,
+            rh = (b - t) / 2 + 1;
+        if (enclose) return Math.abs(x) + w * c + h * s <= rw && Math.abs(y) + w * s + h * c <= rh;
+        const du = rw * c + rh * s,
+            dv = rw * s + rh * c;
+        if (
+            Math.abs(x) > rw + w * c + h * s ||
+            Math.abs(y) > rh + w * s + h * c ||
+            Math.abs(u) > w + du ||
+            Math.abs(v) > h + dv
+        )
+            return false;
+        return (
+            !isFrame(item) ||
+            Math.abs(u) + du >= w - edgeWidth(item) ||
+            Math.abs(v) + dv >= h - edgeWidth(item)
+        );
     }
     function groupAction(mode) {
         const layers = members();
@@ -4769,6 +4958,7 @@
         ['Edit', 'Select', 'Pan', 'View only'],
         'interaction',
     );
+    let containOnly = false;
     const controls = node('div', '', 'modeTools');
     controls.append(
         modes,
@@ -4864,12 +5054,20 @@
             true,
         );
     }
-    function selectAll() {
-        const list = doc.items.filter((t) => !t.locked && !t.hidden);
-        choose(doc.items.indexOf(list.at(-1)));
-        extras = new Set(list.slice(0, -1));
+    function setSelection(layers) {
+        const [first, ...rest] = layers;
+        selected = doc.items.indexOf(first);
+        extras = new Set(rest);
+        editing = null;
+        cropping = false;
         outline();
         properties();
+        if (tab === 'Layers' || tab === 'Signatures') options();
+        showAdvice();
+    }
+    function selectAll() {
+        const list = doc.items.filter((t) => !t.locked && !t.hidden);
+        setSelection(list.reverse());
     }
     const menu = node('div', '', 'editMenu');
     menu.hidden = true;
@@ -5084,19 +5282,9 @@
         );
         const chosen = new Set(drag.keep),
             groups = new Set();
-        for (const item of doc.items) {
+        for (const [index, item] of doc.items.entries()) {
             if (item.locked || item.hidden) continue;
-            const ang = (item.angle * Math.PI) / 180,
-                c = Math.abs(Math.cos(ang)),
-                s = Math.abs(Math.sin(ang)),
-                dx = (item.w * c + item.h * s) / 2,
-                dy = (item.h * c + item.w * s) / 2;
-            if (
-                item.x - dx >= l - 1 &&
-                item.x + dx <= r + 1 &&
-                item.y - dy >= t - 1 &&
-                item.y + dy <= b + 1
-            ) {
+            if (boxMatches(pickBox(item, index), l, t, r, b, drag.enclose)) {
                 chosen.add(item);
                 if (item.group) groups.add(item.group);
             }
@@ -5117,13 +5305,7 @@
         for (const v of group)
             if (remove) next.delete(v);
             else next.add(v);
-        const [first, ...rest] = next;
-        selected = doc.items.indexOf(first);
-        extras = new Set(rest);
-        cropping = false;
-        outline();
-        properties();
-        if (tab === 'Layers') options();
+        setSelection([...next]);
     }
     page.onpointerdown = (e) => {
         if (interaction === 'View only' || interaction === 'Pan') return;
@@ -5138,16 +5320,23 @@
             msg('QR added for every recipient. Keep the surrounding area light and clear.');
             return;
         }
-        const handle = e.target.dataset.handle;
+        const handle = e.shiftKey && interaction === 'Select' ? null : e.target.dataset.handle;
         if (!handle) {
-            const i = hit(x, y),
+            const stack = hits(x, y);
+            const i = (e.altKey ? stack[(stack.indexOf(selected) + 1) % stack.length] : stack[0]) ?? -1,
                 item = doc.items[i];
-            if (!item || (interaction === 'Select' && !members().includes(item))) {
+            if (e.altKey && item) {
+                if (e.shiftKey) toggleMember(item);
+                else choose(i);
+                return;
+            }
+            if (!item || interaction === 'Select') {
                 drag = {
                     id: e.pointerId,
                     x,
                     y,
                     box: true,
+                    enclose: containOnly !== e.altKey,
                     index: i,
                     add: e.shiftKey,
                     keep: e.shiftKey ? members() : [],
@@ -5161,7 +5350,7 @@
             }
             if (!item || !members().includes(item)) choose(i);
             if (!el() || el().locked) return;
-            if (interaction === 'Select' && !members().includes(item)) return;
+
             if ((e.ctrlKey || e.metaKey) && !handle) duplicate();
         }
         if (!el() || el().locked) return;
@@ -6167,17 +6356,12 @@
         if (pageNumber && pages()[+pageNumber[1] - 1]) return visit(pages(), +pageNumber[1] - 1);
         const zoomLevel = phrase.match(/^zoom (?:to )?(\d+)(?:%| percent)$/);
         if (zoomLevel) return zoomBy(+zoomLevel[1] / 100 / zoom);
-        const selectKind = phrase.match(
-            /^select (?:all )?(text|images?|photos?|shapes?|qr codes?)(?: layers?)?$/,
-        );
-        if (selectKind) {
-            const type = selectKind[1].replace(/s$/, '').replace('photo', 'image').replace('qr code', 'qr');
-            const [one, ...more] = doc.items.filter((t) => !t.hidden && !t.locked && t.type === type);
-            choose(doc.items.indexOf(one));
-            extras = new Set(more);
-            outline();
-            properties();
-            return;
+        if (phrase.startsWith('select ')) {
+            try {
+                return applyCommands(cmd);
+            } catch {
+                /* Fall through to the same review flow as typed commands. */
+            }
         }
         const align = phrase.match(
             /^(?:align|distribute) (?:selection )?(left|right|top|bottom|across|down|horizontally|vertically)$/,
@@ -6225,6 +6409,7 @@
         controls.inert = true;
         ui.querySelector('.top').inert = true;
         fonts = await (await fetch(root + 'fonts/catalog.json?v=13470')).json();
+        intents = certificateIntents({ D, fonts, inks, isRule, isFrame, dictionary, multiEdit });
         let current;
         try {
             current = await A.store('load');

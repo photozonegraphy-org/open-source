@@ -854,6 +854,247 @@ const CertDesign = (() => {
             topic + ' ' + size + ' ' + style,
         ]);
     }
+    // Stable catalog suffix. Each combination is rendered only when opened or previewed.
+    const pressStart = layouts.length;
+    const pressStyles =
+        'Copperplate|Northlight|Pilaster|Lakeshore|Stanza|Foundry|Nocturne|Observatory|Solstice|Riviera|Willow|Letterform|Eastwick|Jordan Hall|Lighthouse|Field Notes|Grand Tour|Crown Point|Fleet Street|Portland|Hampton|Briar|Brookfield|Contour|Inkwell|Sierra|Cedar Hill|Daybreak|Via Nova|Symphony|Walled Garden|West Wing|Concert Hall|Catamaran|Woodblock|Pastorale|Union House|Chapter One|Zenith|Town Hall|Copperfield|Alcove|Manuscript|Pinnacle|Arcadia|Fairmount|Compass Point|Skyline|Hillcrest|Peninsula'.split(
+            '|',
+        );
+    const pressTopics = [
+        ...folio_fields,
+        ...[
+            'Black and white photography|Underwater photography|Editorial photography|Architectural photography|Food photography|Fine art printing|Portrait lighting|Bird photography|Concert photography|Sport photography',
+            'Animation direction|Book cover design|Stage production|Folk music|Contemporary painting|Museum studies|Music education|Glass art|Dance performance|Audio production',
+            'Open source development|Data engineering|Interface design|Applied mathematics|Web accessibility|Computer science|Cloud computing|Statistical analysis|Technical writing|Scientific illustration',
+            'School journalism|Academic writing|Model parliament|Bilingual education|Youth leadership|Literature festival|Engineering design|Geography challenge|Team debate|Spelling competition',
+            'Social entrepreneurship|Service excellence|Innovation challenge|Staff recognition|Small business|Responsible tourism|Professional mentoring|Operations management|Team collaboration|Product design',
+            'Beach cleanup|Forest restoration|Rural education|Urban planning|Habitat restoration|Community outreach|Student volunteering|Environmental education|Water stewardship|Arts advocacy',
+            'Volleyball|Distance running|Youth football|Chess league|Track and field|Mountain biking|Rowing|Adaptive sports|Table tennis|Badminton',
+            'Heritage conservation|Furniture restoration|Fashion design|Coffee craft|Documentary storytelling|Landscape design|Oral history|Bookbinding|Museum photography|Cultural exchange',
+        ].flatMap((s) => s.split('|')),
+    ];
+    const pressAwards = [
+        ...folio_honors,
+        'Prize for Originality',
+        'Certificate of Merit',
+        'Award for Innovation',
+        'Special Recognition',
+        'Excellence in Practice',
+    ];
+    const pressSizes = [
+        ...atelier_formats,
+        'Instagram square',
+        'Instagram portrait',
+        'A2',
+        'Executive',
+        'A6',
+    ];
+    const pressHead = [
+        'cinzel',
+        'eb-garamond',
+        'montserrat',
+        'libre-baskerville',
+        'playfair-display',
+        'lora',
+        'inter',
+        'cormorant-garamond',
+        'oswald',
+        'bodoni-moda',
+    ];
+    const pressName = [
+        'great-vibes',
+        'lora',
+        'eb-garamond',
+        'cormorant-garamond',
+        'allura',
+        'playfair-display',
+        'libre-baskerville',
+        'montserrat',
+        'inter',
+        'cinzel',
+    ];
+    // The modular offsets permute each style's complete 200 × 25 set.
+    for (let awardIndex = 0; awardIndex < pressAwards.length; awardIndex++)
+        for (let field = 0; field < pressTopics.length; field++)
+            for (let a = 0; a < pressStyles.length; a++) {
+                const b = (field + 37 * a) % pressTopics.length,
+                    n = (awardIndex + 7 * a + field) % pressAwards.length;
+                const style = pressStyles[a],
+                    topic = pressTopics[b],
+                    award = pressAwards[n],
+                    size = pressSizes[(a * 7 + b * 11 + n) % pressSizes.length];
+                const theme = (a * 5 + b * 7 + n * 11) % themes.length;
+                library.push({ style, a, b, topic, size, series: 80 + n, icon: 'Seal' });
+                layouts.push([
+                    style + ' · ' + award + ' · ' + topic,
+                    award,
+                    pressHead[(a + 3 * b + n) % 10],
+                    pressName[(3 * a + b + n) % 10],
+                    theme,
+                    topic,
+                ]);
+            }
+    function press(index, theme, size, portrait, extra) {
+        const { a, b, topic, series } = library[index - 32],
+            n = series - 80,
+            pattern = a % 10,
+            finish = Math.floor(a / 10);
+        const [, award, head, script] = layouts[index],
+            [, paper, ink, accent] = themes[theme];
+        let [mw, mh] = sizes[size];
+        if (portrait !== undefined && portrait !== mh > mw) [mw, mh] = [mh, mw];
+        const W = 1200,
+            H = (W * mh) / mw,
+            S = Math.min(W, H),
+            items = [];
+        const art = (kind, x, y, w, h, c = ink, opts = {}) =>
+            items.push(shape(kind, x * W, y * H, w * W, h * H, c, opts));
+        const stamp = (k, x, y, d, c = accent, o) => art(k, x, y, (d * S) / W, (d * S) / H, c, o);
+        const rect = (...args) => art('Rectangle', ...args);
+        const line = (x, y, w, c = accent) => art('Line', x, y, w, 0.0018, c, { stroke: 1.35 });
+        const word = (role, s, x, y, w, h, font = 'inter', color = ink, gap = 0, align = 'Center') =>
+            items.push({ ...text(s, x * W, y * H, w * W, h * S, font, color, gap, align), role });
+        const mark = (k) => elements[elementStart + k * 10000 + ((b * 50 + a + n * 977) % 10000)];
+        const decoration = mark(6 + ((a + n) % 6)),
+            band = mark(4 + ((b + n) % 2));
+        if (finish < 4) art(mark(finish), 0.5, 0.5, 0.963, 0.951, ink, { secondary: accent });
+        else {
+            art('Frame', 0.5, 0.5, 0.94, 0.916, ink, { stroke: 4 });
+            art('Frame', 0.5, 0.5, 0.925, 0.895, accent, { stroke: 1.7 });
+            for (let x of [0.056, 0.944]) for (let y of [0.075, 0.925]) stamp('Diamond', x, y, 0.029);
+        }
+        const org = extra.org || 'THE AWARDS COUNCIL',
+            title = extra.title || award;
+        let center = 0.5,
+            width = 0.734,
+            align = ['Center', 'Left', 'Right', 'Center', 'Center'][n % 5],
+            nameY = 0.565,
+            subjectY = 0.392,
+            headlineY = 0.308;
+        const body = (role, s, y, h, font = 'inter', color = ink, gap = 0) =>
+            word(role, s, center, y, width, h, font, color, gap, align);
+        const issuer = (y, c = ink, x = center, w = width) =>
+            word('issuer', org, x, y, w, 0.022, 'inter', c, 2.4);
+        const column = pattern === 2 || pattern === 3;
+        if (column) {
+            const side = pattern === 2 ? 0.181 : 0.819;
+            center = 1 - (0.5 + (side - 0.5) * 0.31);
+            width = 0.525;
+            rect(side, 0.5, 0.177, 0.77, ink);
+            rect(side, 0.5, 0.158, 0.746, accent);
+            rect(side, 0.5, 0.151, 0.74, ink);
+            stamp(decoration, side, 0.25, 0.122, paper, { secondary: accent });
+            for (const y of [0.385, 0.44, 0.5, 0.56, 0.615])
+                stamp('Diamond', side, y, y === 0.5 ? 0.035 : 0.012);
+            issuer(0.166);
+            line(center, 0.221, width);
+        } else if (pattern === 0) {
+            stamp(decoration, 0.5, 0.142, 0.097, ink, { secondary: accent });
+            for (const x of [0.288, 0.712]) line(x, 0.142, 0.264);
+            issuer(0.222);
+        } else if (pattern === 1) {
+            rect(0.5, 0.168, 0.779, 0.111, ink);
+            issuer(0.168, paper);
+            for (const x of [0.151, 0.849]) stamp('Star', x, 0.168, 0.039);
+        } else if (pattern === 4) {
+            for (const side of [-1, 1]) {
+                const x = 0.5 + side * 0.388;
+                art('Pillar', x, 0.47, 0.044, 0.64, accent);
+                stamp('Diamond', x, 0.137, 0.032, ink);
+            }
+            width = 0.644;
+            issuer(0.153);
+            art(band, 0.5, 0.216, 0.561, 0.026, accent, { secondary: ink });
+        } else if (pattern === 5) {
+            rect(0.5, 0.265, 0.771, 0.306, ink);
+            issuer(0.165, paper);
+            line(0.5, 0.213, 0.647, accent);
+            subjectY = 0.384;
+            headlineY = 0.29;
+        } else if (pattern === 6) {
+            const x = n % 2 ? 0.195 : 0.805;
+            rect(x, 0.177, 0.13, 0.134, ink);
+            stamp('Laurel', x, 0.177, 0.088, accent);
+            stamp('Star', x, 0.177, 0.036, paper);
+            issuer(0.155, ink, n % 2 ? 0.573 : 0.427, 0.534);
+            line(n % 2 ? 0.573 : 0.427, 0.209, 0.535);
+        } else if (pattern === 7) {
+            issuer(0.156);
+            for (const x of [0.24, 0.76]) line(x, 0.224, 0.22);
+            stamp('Wings', 0.5, 0.224, 0.109, accent);
+        } else if (pattern === 8) {
+            rect(0.5, 0.13, 0.764, 0.018, ink);
+            rect(0.5, 0.146, 0.764, 0.005, accent);
+            issuer(0.206);
+            align = 'Left';
+        } else {
+            rect(0.5, 0.17, 0.286, 0.134, ink);
+            stamp(decoration, 0.5, 0.17, 0.112, paper, { secondary: accent });
+            for (const x of [0.226, 0.774]) art(band, x, 0.17, 0.225, 0.023, accent, { secondary: ink });
+            issuer(0.263);
+            headlineY = 0.338;
+            subjectY = 0.412;
+        }
+        const dark = pattern === 5;
+        body('title', title, headlineY, 0.079, head, dark ? paper : ink);
+        body('subject', topic.toUpperCase(), subjectY, 0.019, 'inter', dark ? paper : ink, 1.65);
+        const x = center;
+        if (n % 3 === 0) art('Divider', x, 0.447, width * 0.44, 0.015, accent);
+        else if (n % 3 === 1) line(x, 0.447, width * 0.95);
+        else {
+            for (const s of [-1, 1]) line(x + s * width * 0.265, 0.447, width * 0.405);
+            stamp('Diamond', x, 0.447, 0.021);
+        }
+        body(
+            'caption',
+            [
+                'PRESENTED TO',
+                'AWARDED TO',
+                'WITH APPRECIATION TO',
+                'IN RECOGNITION OF',
+                'PRESENTED IN HONOR OF',
+            ][Math.floor(n / 5)],
+            0.488,
+            0.016,
+            'inter',
+            ink,
+            2,
+        );
+        body('name', '{{name}}', nameY, 0.089, script);
+        body('course', '{{course}}', 0.667, 0.027, 'lora');
+        if (pattern === 8) line(center, 0.708, width, ink);
+        const mx = column ? (pattern === 2 ? 0.181 : 0.819) : center;
+        if (extra.qr) items.push({ ...qr(mx * W, 0.799 * H, 0.131 * S), qrSolid: true });
+        else {
+            stamp(mark(6 + ((n + 1) % 6)), mx, 0.799, 0.149, accent, { secondary: column ? paper : ink });
+            stamp('Oval', mx, 0.799, 0.079, column ? paper : ink);
+            stamp(
+                ['Star', 'Gem', 'Book', 'Trophy', 'Shutter'][n % 5],
+                mx,
+                0.799,
+                0.045,
+                column ? ink : paper,
+            );
+        }
+        for (const dir of [-1, 1]) {
+            const pos = x + dir * (column ? 0.14 : width * 0.346),
+                span = column ? 0.213 : width * 0.285;
+            word(dir < 0 ? 'date' : 'code', dir < 0 ? '{{date}}' : '{{code}}', pos, 0.782, span, 0.024);
+            line(pos, 0.813, span, ink);
+            word(
+                'label',
+                dir < 0 ? 'ISSUE DATE' : 'CERTIFICATE ID',
+                pos,
+                0.85,
+                span,
+                0.014,
+                'inter',
+                ink,
+                1.5,
+            );
+        }
+        return { index, theme, mw, mh, paper, items };
+    }
     function imprint(index, theme, size, portrait, extra) {
         const { a, b, topic, series } = library[index - 32],
             v = series - 60;
@@ -1550,6 +1791,7 @@ const CertDesign = (() => {
         portrait = index >= 32 ? undefined : index === 12 || index === 17,
         extra = {},
     ) {
+        if (index >= pressStart) return press(index, theme, size, portrait, extra);
         if (index >= 110532) return imprint(index, theme, size, portrait, extra);
         if (index >= 60532) return atelier(index, theme, size, portrait, extra);
         if (index >= 32) return collection(index, theme, size, portrait, extra);

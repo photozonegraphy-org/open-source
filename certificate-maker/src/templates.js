@@ -223,7 +223,7 @@
                 return b ? gcd(b, a % b) : a;
             }
             while (n && gcd(n, step) !== 1) step++;
-            results = results.map((_, i) => results[(i * step + Math.min(110532, n - 1)) % n]);
+            results = results.map((_, i) => results[(i * step + Math.min(182532, n - 1)) % n]);
         } else if (sort === 'Newest') results.reverse();
         else if (sort === 'Name A–Z') results.sort((a, b) => meta[a].name.localeCompare(meta[b].name));
         const pages = Math.max(1, Math.ceil(results.length / per));
