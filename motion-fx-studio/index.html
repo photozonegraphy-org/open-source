@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motion FX Studio • Crow transformation and gesture camera | PhotoZone Graphy</title>
+    <meta
+      name="description"
+      content="Create crow, feather, ember and particle transformations with a hand gesture or a captured frame. Edit the subject mask and export video or transparent PNG locally."
+    />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/motion-fx-studio/" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./studio.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header class="mast">
+        <div><a href="../" target="_blank">PhotoZone Graphy</a><span> / </span> Open Source</div>
+        <a
+          href="https://github.com/photozonegraphy-org/open-source/tree/main/motion-fx-studio"
+          target="_blank"
+          >Code &amp; guide ↗</a
+        >
+      </header>
+      <div class="title">
+        <div>
+          <h1>Motion FX Studio</h1>
+          <p>Capture a moment and turn it into motion.</p>
+        </div>
+        <div class="row">
+          <button id="sample">Demo</button><button id="import">Open file</button
+          ><input hidden type="file" accept="image/jpeg,image/png,image/webp,video/*" id="file" />
+          <button class="accent" id="camera">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="5" width="14" height="14" rx="3" />
+              <path d="M16 10l6-4v12l-6-4z" /></svg
+            >Start camera
+          </button>
+        </div>
+      </div>
+      <section class="bench">
+        <div class="left">
+          <div class="viewer" id="viewer">
+            <div class="info">
+              <span id="source">Illustrated demo</span>
+              <div class="row">
+                <span id="res"></span
+                ><button id="full" title="Full screen" aria-label="Toggle full screen">
+                  <svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="screen">
+              <canvas id="stage" width="1280" height="720" aria-label="Transformation preview"></canvas
+              ><span id="armed" hidden></span><span id="counter" hidden></span>
+            </div>
+            <div class="transport">
+              <button id="play" aria-label="Play effect" title="Play or pause (Space)">▶</button>
+              <output id="time"></output>
+              <input type="range" id="scrub" aria-label="Effect position" min="0" max="1000" value="360" />
+              <output id="total"></output>
+              <button id="loop" aria-pressed="false" title="Repeat preview">Loop</button>
+            </div>
+          </div>
+          <div class="bar" id="liveBar" hidden>
+            <button id="retake">Live view</button><button id="freeze">Freeze frame</button
+            ><button id="plate">Capture empty scene</button>
+            <button id="stop">Close camera</button>
+          </div>
+          <div class="bar" id="videoBar" hidden>
+            <button id="videoPlay">Play source</button
+            ><input
+              aria-label="Source video time"
+              id="seek"
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+            /><output id="videoTime"></output>
+          </div>
+          <div class="status" role="status" id="status">
+            Scrub the timeline or press play to explore the demo.
+          </div>
+          <div class="library">
+            <h2>Effects</h2>
+            <div id="effects"></div>
+          </div>
+        </div>
+        <aside>
+          <div class="tabs" aria-label="Studio controls">
+            <button data-panel="motion" aria-pressed="true">Motion</button
+            ><button data-panel="matte">Mask</button><button data-panel="trigger">Trigger</button
+            ><button data-panel="output">Export</button>
+          </div>
+          <section id="motion">
+            <div class="row between">
+              <h2 id="effect">Crow flight</h2>
+              <button id="reset" class="small">Reset</button>
+            </div>
+            <label
+              >Playback<select id="ending">
+                <option value="vanish">Disappear</option>
+                <option value="return">Disappear &amp; return</option>
+                <option value="reverse">Materialize</option>
+              </select></label
+            >
+            <label
+              >Release direction<select id="axis">
+                <option value="up">Bottom to top</option>
+                <option value="down">Top to bottom</option>
+                <option value="right">Left to right</option>
+                <option value="left">Right to left</option>
+                <option value="radial">From the center</option>
+              </select></label
+            >
+            <div id="sliders"></div>
+            <div class="row between">
+              <label id="inkLabel">Ink <input id="tint" type="color" value="#0e1421" /></label
+              ><button id="remix">New paths</button>
+            </div>
+            <label class="check"><input id="shake" type="checkbox" /> Camera drift</label>
+          </section>
+          <section id="matte" hidden>
+            <h2>Subject mask</h2>
+            <p>Freeze a frame to refine the silhouette. Paint over missed areas or erase the background.</p>
+            <button id="segment">Load AI cutout</button>
+            <label class="check"><input id="maskView" type="checkbox" /> Show mask overlay</label>
+            <div class="row" id="brushes">
+              <button data-brush="add">Add</button><button data-brush="erase">Erase</button
+              ><button id="undo">Undo</button>
+            </div>
+            <div id="maskSliders"></div>
+            <button id="clearMask">Clear brush edits</button>
+            <h3>After disappearance</h3>
+            <select id="back" aria-label="Background">
+              <option value="auto">Captured scene or midnight</option>
+              <option value="color">Solid color</option>
+              <option value="alpha">Transparent</option>
+              <option value="custom" disabled>Uploaded image</option>
+            </select>
+            <div class="row">
+              <input type="color" id="solid" aria-label="Background color" value="#192231" /><button
+                id="uploadBG"
+              >
+                Load backdrop</button
+              ><input hidden id="bgFile" type="file" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <p>Keep the camera fixed for an empty scene capture. Transparency is preserved in PNG only.</p>
+          </section>
+          <section id="trigger" hidden>
+            <h2>Gesture capture</h2>
+            <p>
+              Start a camera or video. Hold a sign until the meter fills. The matching frame becomes the start
+              of your effect.
+            </p>
+            <button id="detect">Enable hand tracking</button>
+            <label
+              >Trigger gesture<select id="gesture">
+                <option value="seal">Two raised index fingers together</option>
+                <option value="two">Two fingers raised</option>
+                <option value="palm">Open palm</option>
+                <option value="fist">Closed fist</option>
+                <option value="pinch">Thumb and index pinch</option>
+                <option value="custom">My sign</option>
+              </select></label
+            >
+            <div id="triggerSliders"></div>
+            <div class="row">
+              <button id="learn">Learn my sign</button><button id="forget">Forget</button>
+            </div>
+            <p id="signNote">
+              Custom signs use hand shape and finger spacing. Save one pose for this session.
+            </p>
+            <progress max="1" value="0" id="holdProgress" aria-label="Hold progress"></progress>
+            <div class="row"><button id="arm">Arm gesture</button><span id="hands">Tracking off</span></div>
+            <h3>Camera</h3>
+            <label class="check"><input type="checkbox" id="mirror" checked /> Mirror selfie camera</label>
+            <button id="flip">Switch camera</button>
+            <p>
+              Camera and hand tracking are optional. The two models and vision runtime download on demand,
+              about 18 MB total before compression.
+            </p>
+          </section>
+          <section id="output" hidden>
+            <h2>Save a take</h2>
+            <p>
+              Video export plays one full cycle from a captured frame in real time. Keep this tab visible.
+            </p>
+            <label
+              >Resolution<select id="size">
+                <option value="854">480p · light</option>
+                <option value="1280" selected>720p · balanced</option>
+                <option value="1920">1080p · high</option>
+              </select></label
+            >
+            <label
+              >Frame rate<select id="fps">
+                <option>24</option>
+                <option selected>30</option>
+                <option>60</option>
+              </select></label
+            >
+            <label>Video format<select id="format"></select></label>
+            <label
+              >Target bitrate<select id="rate">
+                <option value="4">4 Mbps</option>
+                <option selected value="8">8 Mbps</option>
+                <option value="16">16 Mbps</option>
+              </select></label
+            >
+            <button id="png">Save current PNG</button>
+            <p id="exportInfo">
+              Available codecs depend on your browser. Video is silent. Transparent areas render on black.
+            </p>
+            <a hidden download id="link">Download last clip</a>
+          </section>
+          <div class="actions">
+            <button id="run" class="accent">Play effect</button><button id="record">Save video</button>
+          </div>
+        </aside>
+      </section>
+      <details>
+        <summary>Camera setup, privacy and controls</summary>
+        <div class="guide">
+          <div>
+            <h3>1 · Lock your scene</h3>
+            Start the camera, set the phone or laptop down and choose Capture empty scene. Step out for the
+            countdown. Keep framing and lighting steady.
+          </div>
+          <div>
+            <h3>2 · Choose your pose</h3>
+            Step back in. Freeze a frame manually or use Trigger and arm a gesture. Keep both hands visible
+            and slightly apart. Use Mask to correct edges.
+          </div>
+          <div>
+            <h3>3 · Play and save</h3>
+            Adjust the motion and save a clip. Space captures a live pose or plays and pauses, arrows step
+            through the take. Export uses a still from your camera or file. It does not process an entire
+            source video.
+          </div>
+          <div>
+            <h3>Local processing</h3>
+            Frames stay in this tab. Models load from Google on request. Closing the camera stops its tracks.
+            <button id="purge">Clear model cache</button>
+          </div>
+        </div>
+      </details>
+      <video id="input" hidden muted playsinline></video>
+    </main>
+  </body>
+</html>

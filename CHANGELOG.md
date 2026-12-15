@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Motion FX Studio
+
+Added [gesture-triggered camera animations](./motion-fx-studio/) with seven effects, custom signs, local hand and subject tracking, empty scene capture, brush correction and PNG or silent video export.
+
 ## Unreleased — PhotoZone AI
 
 Added the [Windows voice assistant](./photozone-ai/) preview, downloadable per-user installer, local English speech models, opt-in PC check, pointer and dictation controls, manual approvals and automated checks.

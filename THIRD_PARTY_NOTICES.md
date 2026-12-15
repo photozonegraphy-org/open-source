@@ -2,6 +2,9 @@
 
 Original repository software is licensed under the MIT License unless otherwise specified. Third-party components remain subject to their own licenses.
 
+## Motion FX Studio
+The browser editor includes MediaPipe Tasks Vision 0.10.22-rc.20250304 from [Google AI Edge](https://github.com/google-ai-edge/mediapipe), distributed under the [Apache License 2.0](./motion-fx-studio/vendor/LICENSE). The runtime bundle is renamed from vision_bundle.cjs to vision_bundle.js for browser MIME handling. Google-hosted hand and selfie segmentation weights load separately on demand. See [the guide](./motion-fx-studio/README.md).
+
 ## PhotoZone AI
 The Windows preview redistributes the CPU runtime from [whisper.cpp v1.9.2](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.2) under its [MIT notice](./photozone-ai/licenses/whisper.cpp.txt). English [Whisper weights](https://github.com/openai/whisper) are separate optional downloads under the [Whisper MIT license](./photozone-ai/licenses/Whisper.txt). Model conversions and hashes are documented in the [tool directory](./photozone-ai/). Microsoft .NET Framework and Visual C++ runtimes are separate system prerequisites.
 
