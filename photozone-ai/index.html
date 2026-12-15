@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PhotoZone AI • Offline English voice control for Windows | PhotoZone Graphy Open Source</title>
+    <meta name="description" content="Download PhotoZone AI for Windows x64. Use English voice commands to move the mouse, open apps and dictate text on your PC. Choose from seven offline speech models.">
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photozone-ai/">
+    <link rel="stylesheet" href="./voice.css">
+    <script defer src="./voice.js"></script>
+    <style>body{margin:0;background:white}</style>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"SoftwareApplication","name":"PhotoZone AI","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10 or 11 x64","softwareVersion":"0.1.0 preview","inLanguage":"en","url":"https://opensource.photozonegraphy.com/photozone-ai/","downloadUrl":"https://opensource.photozonegraphy.com/photozone-ai/downloads/PhotoZoneAI-Setup.exe","author":{"@type":"Organization","name":"PhotoZone Graphy"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Windows desktop voice commands, mouse grid, local English speech recognition and dictation. Seven downloadable models. Manual review of sensitive actions."}
+    </script>
+</head>
+<body>
+<main class="pz-voice">
+    <nav aria-label="PhotoZone AI resources">
+        <b>PhotoZone Graphy Open Source</b>
+        <div><a href="#setup">Setup</a><a href="#models">Speech models</a><a href="#commands">Commands</a><a href="https://github.com/photozonegraphy-org/open-source/tree/main/photozone-ai">Source code ↗</a></div>
+    </nav>
+    <section class="intro" aria-labelledby="pz-name">
+        <div>
+            <span class="over">Windows x64 &nbsp; / &nbsp; English &nbsp; / &nbsp; Preview 0.1</span>
+            <h1 id="pz-name">PhotoZone AI</h1>
+            <p class="lead">Control your PC by voice. Open apps, point to controls and dictate notes with speech recognition that runs on your device.</p>
+            <a class="download" href="./downloads/PhotoZoneAI-Setup.exe" download>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M1 4L10 2.8V11H1ZM12 2.5L23 1V11H12ZM1 13H10V21.2L1 20ZM12 13H23V23L12 21.5Z"/></svg>
+                Download for Windows
+            </a>
+            <small>Free · 3.6 MB setup · Separate speech model from 32.2 MB</small>
+            <small class="note">Unsigned preview. Windows may block this build. Keep Windows protections enabled. <a href="./downloads/PhotoZoneAI-Setup.exe.sha256">SHA-256 checksum</a></small>
+        </div>
+        <div class="demo" aria-label="Interactive example of voice commands">
+            <div class="bar" aria-live="polite">
+                <svg width="32" height="32" viewBox="0 0 32 32" stroke="#83e4c5" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 10v12M28 13v6"/></svg>
+                <div><b>PhotoZone AI &nbsp; / &nbsp; Listening</b><span>Type remember the sunrise shoot</span></div>
+            </div>
+            <div class="paper"><header><b>Untitled – Notepad</b><span aria-hidden="true">− &nbsp; □ &nbsp; ×</span></header><p>Remember the sunrise shoot.</p></div>
+            <footer><button type="button" aria-pressed="false">Open app</button><button type="button" aria-pressed="true">Type</button><button type="button" aria-pressed="false">Dictate</button><button type="button" aria-pressed="false">Pause</button></footer>
+            <small>Interactive example only. This page never opens your microphone.</small>
+        </div>
+    </section>
+    <section id="setup">
+        <h2>Set up without a terminal</h2>
+        <div class="steps">
+            <article><h3><b>01</b>Install for your account</h3><p>Open PhotoZoneAI-Setup.exe from Downloads. Select <strong>Install for me</strong>. The installer adds a Start menu shortcut. Launch PhotoZone AI from there at any time.</p></article>
+            <article><h3><b>02</b>Choose a speech model</h3><p>In the Windows app, select <strong>Check this PC</strong> for a local recommendation. Choose speed or accuracy, then download a model once. You can also import one from the table below.</p></article>
+            <article><h3><b>03</b>Test your microphone</h3><p>Allow microphone use, keep desktop actions off and press <strong>Start listening</strong>. Say “open Notepad”. After checking the preview, go to Settings and enable desktop actions for this session.</p></article>
+        </div>
+        <p class="callout"><strong>Pause at any time.</strong> Say “pause listening”, use the bar or press <kbd>Ctrl + Alt + F9</kbd>. Use <kbd>Ctrl + Alt + Space</kbd> to toggle listening. Shortcut availability appears in the app.</p>
+    </section>
+    <section id="models">
+        <h2>Find a model that fits</h2>
+        <p>Choose based on memory available <em>while your usual apps are open</em>. For example, if 2.5 GiB of an 8 GiB PC is free, Small compact may fit with room to spare on a four-thread CPU. A faster CPU can handle larger models with less delay.</p>
+        <p>Check this PC reads free and total RAM, logical CPU count and free disk space only when requested in the Windows app. The recommendation leaves at least 900 MiB or 10% of RAM free, whichever is greater. This page does no hardware scan.</p>
+        <table class="models"><thead><tr><th scope="col">English model</th><th scope="col">Download</th><th scope="col">RAM estimate</th><th scope="col">CPU threads</th><th scope="col">Best for</th></tr></thead>
+        <tbody>
+            <tr><td>Tiny · compact</td><td data-tag="Download"><a href="https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en-q5_1.bin" aria-label="Download Tiny · compact English model">32.2 MB</a></td><td data-tag="RAM estimate">350–650 MiB</td><td data-tag="CPU threads">2</td><td>Quick commands on low-power PCs</td></tr>
+            <tr><td>Base · compact</td><td data-tag="Download"><a href="https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.en-q5_1.bin" aria-label="Download Base · compact English model">59.7 MB</a></td><td data-tag="RAM estimate">450–800 MiB</td><td data-tag="CPU threads">2</td><td>Lightweight everyday controls</td></tr>
+            <tr><td>Base</td><td data-tag="Download"><a href="https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.en.bin" aria-label="Download Base English model">148.0 MB</a></td><td data-tag="RAM estimate">550–950 MiB</td><td data-tag="CPU threads">4</td><td>Everyday commands and short notes</td></tr>
+            <tr><td>Small · compact</td><td data-tag="Download"><a href="https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.en-q5_1.bin" aria-label="Download Small · compact English model">190.1 MB</a></td><td data-tag="RAM estimate">800–1400 MiB</td><td data-tag="CPU threads">4</td><td>More speech detail with less storage</td></tr>
+            <tr><td>Small</td><td data-tag="Download"><a href="https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.en.bin" aria-label="Download Small English model">487.6 MB</a></td><td data-tag="RAM estimate">1100–1750 MiB</td><td data-tag="CPU threads">6</td><td>Dictation on a modern laptop</td></tr>
+            <tr><td>Medium · compact</td><td data-tag="Download"><a href="https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-medium.en-q5_0.bin" aria-label="Download Medium · compact English model">539.2 MB</a></td><td data-tag="RAM estimate">1500–2400 MiB</td><td data-tag="CPU threads">8</td><td>Longer phrases, slower responses</td></tr>
+            <tr><td>Medium</td><td data-tag="Download"><a href="https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-medium.en.bin" aria-label="Download Medium English model">1533.8 MB</a></td><td data-tag="RAM estimate">2500–3600 MiB</td><td data-tag="CPU threads">12</td><td>Accuracy-focused dictation on fast CPUs</td></tr>
+        </tbody></table>
+        <p class="note">RAM ranges are planning estimates for the assistant during recognition. Actual usage and speed vary. CPU counts are recommendations. No dedicated GPU required. The download links go to Hugging Face. For offline use, transfer the file and choose the matching model under <strong>Import .bin</strong>.</p>
+    </section>
+    <section id="commands">
+        <h2>Try these English commands</h2>
+        <div class="steps">
+            <article><h3>Point and click</h3><p>Say “show numbers” to label supported controls. Try “move to three” or “click Save”. When controls have no labels, say “show grid”, “zoom cell five”, then “move to twelve”.</p></article>
+            <article><h3>Write in a text field</h3><p>Place the caret in Notepad. Say “start dictation”, then speak in phrases. Try “hello comma world”. Say “stop dictation” before giving another command. For one phrase, say “type” followed by your text.</p></article>
+            <article><h3>Manage your workspace</h3><p>Try “open Calculator”, “switch to Notepad”, “snap left”, “scroll down four”, “next tab” or “volume down”. Say “show commands” for the guide and a text-only practice box.</p></article>
+        </div>
+        <p class="callout"><strong>Review before acting.</strong> Clicks, drags, closing windows, web searches, user-added app launches and sensitive shortcuts pause the microphone. Check the target and choose Allow once or Cancel within 20 seconds. A spoken yes cannot approve. Start listening again when ready.</p>
+    </section>
+    <section>
+        <h2>Help and privacy</h2>
+        <details open><summary>What stays on my PC?</summary><p>The desktop app processes microphone audio in memory. It keeps model files locally, with no transcript log or cloud speech service. Text goes to the destination app, which may sync it. Opening the browser or approving a search sends a request to Bing. Model downloads use Hugging Face. </p></details>
+        <details><summary>Which Windows PCs are supported?</summary><p>Targeted at Windows 10 and 11 x64 with .NET Framework 4.8, a working microphone and the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ x64 runtime</a>. If the engine reports a missing dependency, install the Microsoft runtime and relaunch. Use a supported, updated Windows release.</p></details>
+        <details><summary>Why does a command fail or sound wrong?</summary><p>Check Windows microphone privacy settings for desktop apps, select List inputs, and try a headset or the quiet speech setting. Speak one command per pause. Increase the silence interval if words get cut off. For fewer accidental triggers, require “PhotoZone” before commands. A smaller model can reduce lag.</p></details>
+        <details><summary>What are the limits?</summary><p>PhotoZone AI recognizes a defined set of commands. Some apps expose few controls. Elevated windows, many sensitive fields and system tools are restricted. No shell execution or arbitrary macros. Voice recognition and field detection can make mistakes. Keep private data out of dictation and pause in shared spaces.</p></details>
+        <details><summary>How do I remove it?</summary><p>Quit from the bar. Run the same setup again and choose Remove app. This keeps model files. To reclaim that space, delete the models you no longer need from %LOCALAPPDATA%&#92;PhotoZone AI&#92;Models in File Explorer.</p></details>
+        <details><summary>How does the open-source project work?</summary><p>PhotoZone AI uses a native Windows interface, Microsoft UI Automation, a local command parser and <a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> with English Whisper weights. Review the <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photozone-ai">source, tests, licenses and build guide</a> or visit the <a href="https://photozonegraphy.com/tools/photozone-ai">PhotoZone Graphy website</a>.</p></details>
+    </section>
+</main>
+</body>
+</html>

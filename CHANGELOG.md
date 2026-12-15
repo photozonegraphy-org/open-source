@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone AI
+
+Added the [Windows voice assistant](./photozone-ai/) preview, downloadable per-user installer, local English speech models, opt-in PC check, pointer and dictation controls, manual approvals and automated checks.
+
 ## Unreleased — Image to PDF
 
 Added the local image editor, combined PDF and batch ZIP export, optional six-hour export storage and single-script embed.

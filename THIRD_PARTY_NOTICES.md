@@ -2,6 +2,9 @@
 
 Original repository software is licensed under the MIT License unless otherwise specified. Third-party components remain subject to their own licenses.
 
+## PhotoZone AI
+The Windows preview redistributes the CPU runtime from [whisper.cpp v1.9.2](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.2) under its [MIT notice](./photozone-ai/licenses/whisper.cpp.txt). English [Whisper weights](https://github.com/openai/whisper) are separate optional downloads under the [Whisper MIT license](./photozone-ai/licenses/Whisper.txt). Model conversions and hashes are documented in the [tool directory](./photozone-ai/). Microsoft .NET Framework and Visual C++ runtimes are separate system prerequisites.
+
 ## Text Case Converter — 1.0.0
 The tool uses native browser and JavaScript functionality and has no external runtime software dependencies.
 
