@@ -1,6 +1,7 @@
 # PhotoZone Certificate Maker
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
+[![Listed on Open Source Alternative](https://opensourcealternative.dev/badges/listed.svg)](https://opensourcealternative.dev/)
 
 Create certificates, awards and circular badges in the browser. Start with 432,532 editable layouts, 26 color themes, 249,585 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
 
