@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..'),
 const [D, A, art] = new Function(
     'Papa',
     'crypto',
-    ['symbols', 'designs', 'data', 'art'].map((file) => read('src/' + file + '.js')).join(';\n') +
+    ['science', 'symbols', 'designs', 'data', 'art'].map((file) => read('src/' + file + '.js')).join(';\n') +
         ';return [CertDesign, certData(), certArt]',
 )(require('../../csv-to-pdf/vendor/papaparse.min.js'), require('node:crypto').webcrypto);
 const catalog = JSON.parse(read('fonts/catalog.json'));
@@ -28,9 +28,9 @@ test('every built-in design passes project validation', () => {
     const fresh = A.fresh();
     for (let i = 0; i < D.layouts.length; i++) A.validate({ ...fresh, ...D.make(i) }, catalog);
 });
-test('432500 generated layouts and 150521 unique ornament geometries', () => {
+test('432500 generated layouts and 249521 unique ornament geometries', () => {
     assert.equal(D.layouts.length, 432532);
-    assert.equal(D.elements.length, 150585);
+    assert.equal(D.elements.length, 249585);
     const paths = new Set(),
         layouts = new Set();
     for (const kind of D.elements.slice(64)) {
@@ -40,7 +40,7 @@ test('432500 generated layouts and 150521 unique ornament geometries', () => {
         assert.doesNotMatch(data, /NaN|Infinity/);
         paths.add(require('node:crypto').createHash('sha256').update(data).digest('hex'));
     }
-    assert.equal(paths.size, 150521);
+    assert.equal(paths.size, 249521);
     const fresh = A.fresh();
     for (let i = 32; i < D.layouts.length; i++) {
         const doc = D.make(i, undefined, undefined, undefined, { qr: true });

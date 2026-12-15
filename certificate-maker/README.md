@@ -2,9 +2,9 @@
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
 
-Create certificates, awards and circular badges in the browser. Start with 432,532 editable layouts, 26 color themes, 150,585 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+Create certificates, awards and circular badges in the browser. Start with 432,532 editable layouts, 26 color themes, 249,585 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
 
-The collection includes 32 starting layouts, 500 earlier variants and two more collections of 5,000 variants each, combining 25 families with 20 subjects and 10 award editions per collection, plus 50,000 variations of 25 families across 100 subjects and 20 awards. Another 50,000 designs pair 25 frame styles with 100 new topics and 20 distinctions. A further 72,000 combinations use 30 frame families, 120 topics and 20 distinctions. The newest 250,000 combinations pair 50 styles with 200 topics and 25 award types. These styles use ten compositions with five frame finishes. The variants share layout systems. The artwork library includes 64 core symbols, 150,500 procedural vectors and 21 brand elements. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
+The collection includes 32 starting layouts, 500 earlier variants and two more collections of 5,000 variants each, combining 25 families with 20 subjects and 10 award editions per collection, plus 50,000 variations of 25 families across 100 subjects and 20 awards. Another 50,000 designs pair 25 frame styles with 100 new topics and 20 distinctions. A further 72,000 combinations use 30 frame families, 120 topics and 20 distinctions. The newest 250,000 combinations pair 50 styles with 200 topics and 25 award types. These styles use ten compositions with five frame finishes. The variants share layout systems. The artwork library includes 64 core symbols, 150,500 procedural vectors, 21 brand elements and 99,000 science and geometry variants. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
 
 Use Ctrl/Cmd+K inside the editor for commands. Try “Add a round shape in the top right corner” or “Change the name to Alymo Laiba”. Separate edits with semicolons for a single undo step. Direct commands use English patterns. The optional embedding models rank candidate edits and symbols for review. They do not execute generated code.
 
@@ -51,7 +51,7 @@ See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 
 - 432,532 editable certificate templates with typo-tolerant topic, format and color search
-- 150,585 vector elements and 1,470 locally hosted font families
+- 249,585 vector elements and 1,470 locally hosted font families
 - A4, Letter, square, Instagram and custom dimensions
 - Optional on-device neural recommendations and command editing
 - Drag-and-drop layers, multi-select, photo masks, background removal and vector effects
@@ -87,7 +87,7 @@ Open View for higher contrast, larger controls, reduced motion and a plain canva
 - Object context menus, persistent groups, locking, cropping and keyboard shortcuts
 - 13,470 font faces in 1,470 families with weight and italic choices
 - Continuous local English voice commands with Whisper Tiny or Base and adjustable silence detection
-- Floating PhotoZone AI with configurable tips and 1,085,760 command recipes
+- Floating PhotoZone AI with configurable tips and 6,085,760 command recipes
 
 Can I edit an existing PDF or SVG certificate?
 Choose Import design for an original or licensed PDF or SVG. The editor can recover selectable horizontal PDF text and simple SVG text, rectangles and circles. It substitutes fonts and keeps complex artwork on a locked background. Review spacing, colors and layer order. Outlined letters and scans can remain part of the artwork. Under Pages, choose Keep design as one background if matching the source matters more than editing individual text. AI · match recipient text can suggest which text to turn into a merge field.
@@ -106,7 +106,7 @@ Choose Whisper Tiny or Base under View, select Speak and allow microphone access
 
 
 How can I personalize certificates in bulk?
-Upload a CSV with recipient details, add merge fields and generate a unique QR link for each person. Search 1,085,760 command recipes in Assistant, customize them and check a command across all project pages before applying. Text controls include a searchable font list with 13,470 faces from 1,470 families, bold, italic, underline, strikethrough, highlighting, tracking and a point-based height limit. Text automatically shrinks to fit its box.
+Upload a CSV with recipient details, add merge fields and generate a unique QR link for each person. Search 6,085,760 command recipes in Assistant, customize them and check a command across all project pages before applying. Text controls include a searchable font list with 13,470 faces from 1,470 families, bold, italic, underline, strikethrough, highlighting, tracking and a point-based height limit. Text automatically shrinks to fit its box.
 
 
 ## Template gallery and signature tools
@@ -127,7 +127,7 @@ Watch the microphone meter while speaking. If it stays empty, open View, then Ph
 
 These are editable layout variations and command combinations. The 13,470 font faces include intermediate weights from 1,470 source families. Search for a family, weight or style. Choose Borders or Social & logos in Elements to add frames and marks. Brand names and marks remain the property of their owners. Use them only where authorized.
 
-The command library combines 5,760 color, shape and position choices with 80,000 combinations that include a width, 400,000 typography combinations and 600,000 artwork combinations. Typography combines eight text targets, ten colors, 100 featured font families, ten point sizes and five styles. Artwork combines 120,000 numbered elements with five colors. Search a category and choose a recipe to edit its wording. These counts describe parameter combinations. Direct editing also accepts other values and compound instructions. Selection commands also support relative scaling, rotation, opacity, duplication and movement. In the full gallery use the left and right arrows to compare designs. Click the preview to enlarge or click the backdrop to close.
+The command library combines 5,760 color, shape and position choices with 80,000 combinations that include a width, 400,000 typography combinations, 600,000 artwork combinations and 5,000,000 science placement combinations. Typography combines eight text targets, ten colors, 100 featured font families, ten point sizes and five styles. Artwork combines 120,000 numbered elements with five colors. Search a category and choose a recipe to edit its wording. These counts describe parameter combinations. Direct editing also accepts other values and compound instructions. Selection commands also support relative scaling, rotation, opacity, duplication and movement. In the full gallery use the left and right arrows to compare designs. Click the preview to enlarge or click the backdrop to close.
 
 ## Targeting layers by command
 
@@ -136,3 +136,29 @@ Try “select heading and main text and borders then group selection”, “make
 Layer targeting uses merge fields, role tags and layout cues. For imported artwork or unusual layouts, use the layer number or select an object directly. A command that cannot resolve the requested layers stops the transaction. The optional local models assist with requests and transcription. Direct commands use local rules and support a limited editing vocabulary.
 
 Run `node certificate-maker/tests/intents.cjs` with the server on CERT_PORT (default 43829 for this test). Set CERT_FULL=1 to execute all one million additional recipes. Run tests/recipes.cjs for the 85,760 placement combinations.
+
+## Voice and page review
+
+What does the floating layout review check?
+
+After six seconds of inactivity, PhotoZone AI measures the current page. It checks slight tilts on lines and logos, overlaps involving text or QR codes, clipping at print edges, alignment and missing recipient names in batches. It describes the distance or angle it found. Select the layer, apply an available fix or dismiss the suggestion. Corrections are optional and undoable. Transparent space in image boxes and intentional overlaps can affect the measurements. You can turn off automatic reviews under View.
+
+
+
+
+How do I add a geometric figure or a science symbol?
+
+In Elements, open Geometry, science & signs. Search for a name, paste π or use a command such as “add a right triangle” or “add water bottom left”. The science collection offers 1,000 symbols and diagrams, each with a plain version and 98 border treatments. Change the border in the properties panel. Choose Science in the command library to set a color, size and position. “Open space” looks for a place with minimal overlap.
+
+
+
+
+How can I set the certificate title and issuer by voice?
+
+Say “Make the certificate a certificate of appreciation by North Hall” to place the award and issuer in separate text layers. Pause for the silence interval between commands. The voice detector filters steady noise, brief clicks and sound captions. In a noisy room, check the input meter, then choose the right microphone and sensitivity in View. Review names and wording before exporting.
+
+The five million Science recipes combine 1,000 designs with ten colors, ten treatments, five widths and ten placements. Each placement is calculated for the current page. The full Elements collection has more border choices. Formulas are editable as vector graphics.
+
+## Verification
+
+Use Node to run tests/assistant.cjs and tests/review.cjs. CERT_FULL=1 checks all five million additional parameter combinations. tests/speech.cjs uses two local speech samples from VOICE_ONE and VOICE_TWO. Use WAV recordings of “Add a blue circle at the top right” and “Add a red triangle at the bottom left”. Set VOICE_MODEL to tiny or base. The test supplies a synthetic microphone stream in Chrome. Run the browser tests against the local server with CERT_PORT set to its port. Rebuild src/science.js with node bin/science.cjs using Node and Python 3.13. The script takes outlines from the included Libertinus Math font and names from the Unicode database.

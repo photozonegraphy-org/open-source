@@ -1704,3 +1704,95 @@ body:has(.pzcert)::-webkit-scrollbar,
         outline-offset: -3px;
     }
 }
+
+.pzcert .helpPanel {
+    width: 286px;
+    max-height: min(390px, 56vh);
+    border: 1px solid #c3d1de;
+    color: #172938;
+    text-align: left;
+}
+.pzcert .helpPanel.idleReview {
+    width: 255px;
+}
+.pzcert .layoutFinding {
+    padding: 10px 0;
+    border-top: 1px solid #dfe6ee;
+}
+.pzcert .layoutFinding strong {
+    display: block;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.pzcert .layoutFinding p {
+    color: #455b6d;
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 5px 0 9px;
+}
+.pzcert .helpPanel .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    align-items: center;
+}
+.pzcert .helpPanel button {
+    font-size: 12px;
+    min-height: 30px;
+    padding: 5px 9px;
+    margin: 2px 0;
+}
+.pzcert .layoutFinding .main {
+    width: 100%;
+}
+
+.pzcert .studio .floatingAI .helpPanel {
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-shadow: 0 5px 18px #12263522;
+}
+.pzcert .studio .floatingAI .helpPanel .row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+.pzcert .studio .floatingAI .helpPanel .row h3 {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    flex: 1;
+    color: #184d4a;
+}
+.pzcert .studio .floatingAI .helpPanel .row button {
+    width: auto;
+    display: inline-flex;
+    justify-content: center;
+    flex: 0 1 auto;
+    min-height: 26px;
+    padding: 3px 7px;
+    border-radius: 4px;
+}
+.pzcert .studio .floatingAI .helpPanel .layoutFinding {
+    margin-top: 5px;
+    padding: 8px 0 0;
+}
+.pzcert .studio .floatingAI .helpPanel .layoutFinding button.main {
+    display: block;
+    background: #08654e;
+    color: white;
+    border-radius: 4px;
+    text-align: center;
+    padding: 6px;
+    min-height: 30px;
+}
+.pzcert .studio .floatingAI .helpPanel .layoutFinding button.main:hover {
+    background: #004b39;
+}
+.pzcert .studio .floatingAI .helpPanel .layoutFinding .row button {
+    flex: 1;
+}

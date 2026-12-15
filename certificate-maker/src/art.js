@@ -22,6 +22,52 @@ function certArt(kind, w, h) {
         ],
         loop = (r, t = 1.6) => stroke(ring(r, 96).concat([[0, -r]]), t);
     const spec = CertDesign.ornaments.get(kind);
+    if (spec?.science) {
+        const { science: mark, finish } = spec;
+        const unit = Math.min(w, h),
+            part = (finish - 1) % 14,
+            detail = Math.floor((finish - 1) / 14);
+        const zoom = finish ? (part === 2 ? 0.48 : part >= 8 ? 0.53 : 0.61) : 0.97;
+        for (const [d, fill] of mark.paths) {
+            let index = 0;
+            const path = d.replace(/-?\d+(?:\.\d+)?/g, (value) =>
+                String(n((+value * zoom * (index++ % 2 ? h : w)) / 100)),
+            );
+            paths.push([path, fill, fill ? 0 : Math.max(0.3, unit * 0.022 * zoom)]);
+        }
+        if (!finish) return paths;
+        const sides = [72, 4, 4, 5, 6, 8, 10, 12, 16, 24, 32, 40, 52, 64][part],
+            angle = part === 1 ? pi / 4 : part === 4 ? 0 : -pi / 2;
+        const inner = part === 12 ? 0.93 : part === 13 ? 0.74 : part >= 8 ? 0.82 : 1;
+        const width = Math.max(0.25, unit * 0.012);
+        const contour = (radius, weight = 1) => {
+            const r = radius * (part === 1 ? 1.38 : 1),
+                points = ring(r, sides, r * inner, angle);
+            stroke([...points, points[0]], width * weight);
+        };
+        contour(detail === 5 ? 0.407 : 0.477);
+        if (detail === 1) contour(0.437, 0.65);
+        if (detail >= 2) {
+            const amount = [0, 0, 4, 24, 8, 32, 4][detail];
+            for (let j = 0; j < amount; j++) {
+                const a = (T * j) / amount + pi / 4,
+                    rad = (r) => [r * Math.cos(a), r * Math.sin(a)];
+                if (detail === 2 || detail === 5) {
+                    const [x, y] = rad(detail === 5 ? 0.469 : 0.37);
+                    poly(ring(detail === 5 ? 0.009 : 0.017, 8, detail === 5 ? 0.009 : 0.017, 0, x, y));
+                } else if (detail === 6) {
+                    stroke(
+                        Array.from({ length: 11 }, (_, i) => [
+                            0.36 * Math.cos(a + (i - 5) * 0.074),
+                            0.36 * Math.sin(a + (i - 5) * 0.074),
+                        ]),
+                        width,
+                    );
+                } else stroke([rad(0.343), rad(detail === 4 && j % 2 ? 0.427 : 0.38)], width * 0.85);
+            }
+        }
+        return paths;
+    }
     if (spec?.symbol) {
         const square = kind === 'PhotoZone Graphy icon';
         const raw = certificateSymbols[square ? 'PhotoZone Graphy logo' : kind];

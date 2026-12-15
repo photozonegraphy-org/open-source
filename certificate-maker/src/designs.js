@@ -2086,7 +2086,42 @@ const CertDesign = (() => {
         }
         return { index, theme, paper, mw, mh, items };
     }
+    const science = typeof certificateScience === 'undefined' ? [] : certificateScience;
+    const contours = [
+        'Round',
+        'Square',
+        'Diamond',
+        'Pentagon',
+        'Hexagon',
+        'Octagon',
+        'Decagon',
+        'Dodecagon',
+        'Eight point',
+        'Twelve point',
+        'Sixteen point',
+        'Twenty point',
+        'Scallop',
+        'Sunray',
+    ];
+    const scienceStyles = [
+        'Plain',
+        ...['rim', 'double', 'pins', 'ticks', 'compass', 'halo', 'quarters'].flatMap((detail) =>
+            contours.map((name) => name + ' ' + detail),
+        ),
+    ];
+    const scienceTypes = [...new Set(science.map((s) => s.subject))];
+    // Append only, preserving element indices stored in earlier favorites and drafts.
+    for (const [style, finish] of scienceStyles.entries()) {
+        for (const entry of science) {
+            const kind = entry.title + ' · ' + finish;
+            elements.push(kind);
+            ornaments.set(kind, { k: entry.subject, science: entry, finish: style });
+        }
+    }
     return {
+        science,
+        scienceTypes,
+        scienceStyles,
         symbols: folio_symbols,
         seriesNames,
         subjects,

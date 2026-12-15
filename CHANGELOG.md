@@ -8,6 +8,8 @@ Notable changes to the PhotoZone Graphy open-source collection are documented he
 
 ## [Unreleased]
 
+- Certificate Maker adds six-second page checks and optional corrections, adaptive voice filtering, separate title and issuer commands, 99,000 science and geometry variants and five million science placement combinations.
+
 - Certificate Maker adds 250,000 editable template variants, one million typography and artwork command combinations, layer targeting, crossing selection and overlap cycling.
 
 - Certificate Maker adds proportional group scaling, shape replacement, voice input diagnostics, an enlarged gallery preview, 72,000 layout variants, 120,000 procedural ornaments, 21 marks, 9,000 font faces and 80,000 command combinations.

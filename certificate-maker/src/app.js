@@ -186,6 +186,7 @@
     function changed(refresh = false) {
         clean();
         saveLater();
+        scheduleReview();
         render();
         if (refresh) {
             properties();
@@ -1068,7 +1069,15 @@
                 btn('Edit recipients', () => open('Recipients')),
                 title('Quick actions'),
                 btn('Add text', () => newText('Edit this text')),
-                btn('Upload a logo', () => $('upload').click()),
+                btn('Upload a logo', () => {
+                    const file = node('input');
+                    file.type = 'file';
+                    file.accept = allowedImages;
+                    file.onchange = () => {
+                        if (file.files[0]) upload(file.files[0], null, false, true);
+                    };
+                    file.click();
+                }),
                 btn('Place QR code', () => open('QR codes')),
                 btn('Page & colors', () => open('Page')),
                 p('Use Layers to select fine details, move them forward or hide them.'),
@@ -1234,7 +1243,25 @@
             );
         if (!['qr', 'image'].includes(e.type))
             append(field('Color', e.ink, (v) => set('ink', v), { type: 'color' }));
-        if (D.ornaments.has(e.kind))
+        const mark = D.ornaments.get(e.kind);
+        if (mark?.science) {
+            append(
+                p(
+                    mark.k +
+                        ' · ' +
+                        mark.science.title +
+                        (mark.science.token ? ' · ' + mark.science.token : ''),
+                ),
+                choice(
+                    'Symbol border',
+                    D.scienceStyles[mark.finish],
+                    (v) => props(e, 'kind', mark.science.title + ' · ' + v, true),
+                    D.scienceStyles,
+                    'scienceStyle',
+                ),
+            );
+        }
+        if (mark && !mark.science)
             append(
                 field(
                     'Secondary color',
@@ -1393,8 +1420,27 @@
             (m?.series >= 60 ? ' seal ' : '')
         );
     });
-    const artDocs = D.elements.map((k) =>
-        tokenSet(
+    const artDocs = D.elements.map((k) => {
+        const s = D.ornaments.get(k);
+        if (s?.science)
+            return (
+                normField(
+                    s.science.title +
+                        ' ' +
+                        s.k +
+                        ' ' +
+                        s.science.token.normalize('NFKC') +
+                        (' ' +
+                            (s.k === 'Mathematics'
+                                ? 'math symbol'
+                                : s.k === 'Physics'
+                                  ? 'physics formula'
+                                  : s.k === 'Periodic table' || s.k === 'Atomic numbers'
+                                    ? 'chemistry periodic table'
+                                    : 'science')),
+                ) + normField(D.scienceStyles[s.finish])
+            );
+        return tokenSet(
             k +
                 (k === 'Oval'
                     ? ' circle round disc'
@@ -1403,8 +1449,8 @@
                       : D.ornaments.get(k)?.symbol
                         ? ' social brand logo icon'
                         : ''),
-        ),
-    );
+        );
+    });
     const correctSearch = dictionary([...vocabulary, ...ignored, ...Object.keys(aliases)]);
     function query(t) {
         return [
@@ -1533,7 +1579,15 @@
             size = isTemplate ? 60 : 48,
             group = isTemplate
                 ? ['All formats', 'Favorites', ...new Set(D.library.map((v) => v.size)), 'Originals']
-                : ['All collections', 'Favorites', 'Basics', 'Social & logos', ...D.seriesNames, ...D.sets];
+                : [
+                      'All collections',
+                      'Favorites',
+                      'Basics',
+                      ...D.scienceTypes,
+                      'Social & logos',
+                      ...D.seriesNames,
+                      ...D.sets,
+                  ];
         const results = node('div', '', 'catalog ' + (isTemplate ? 'layouts' : 'objects')),
             counter = node('span');
         const prev = btn('‹', () => {
@@ -1550,6 +1604,36 @@
             state.page = 0;
             draw();
         };
+        if (!isTemplate) {
+            const shortcuts = node('details', '', 'searchTools');
+            shortcuts.append(node('summary', 'Geometry, science & signs'));
+            const picks = pair();
+            for (const [label, kind] of [
+                ['Line', 'Line'],
+                ['Rectangle', 'Rectangle'],
+                ['Triangle', 'Triangle'],
+                ['Hexagon', 'Hexagon'],
+                ['Circle', 'Oval'],
+                ['Pentagon', 'Pentagon · Plain'],
+            ])
+                picks.append(btn(label, () => add(shapeFor(kind))));
+            shortcuts.append(
+                picks,
+                p(
+                    'Choose a collection or paste a symbol such as π. Select a symbol on the page to change its border.',
+                ),
+            );
+            const sets = pair();
+            for (const name of D.scienceTypes)
+                sets.append(
+                    btn(name, () => {
+                        Object.assign(state, { q: '', page: 0, filter: name });
+                        open('Elements');
+                    }),
+                );
+            shortcuts.append(sets);
+            append(shortcuts);
+        }
         append(
             field(
                 isTemplate ? 'Find a template' : 'Find an element',
@@ -1655,7 +1739,8 @@
         const entries = isTemplate ? D.layouts : D.elements;
         function draw() {
             previews.disconnect();
-            const words = query(state.q);
+            const literal = !isTemplate && /[^a-z0-9\s.-]/i.test(state.q) ? state.q.trim() : null;
+            const words = query(state.q.normalize('NFKC'));
             const wordsNote = state.neural ? 'AI · ' + state.q : words.join(' ');
             counter.title = wordsNote;
             searchNote.textContent = wordsNote ? 'Matching ' + wordsNote : '';
@@ -1684,7 +1769,9 @@
                 )
                     return;
                 if (isTemplate && state.award && state.award !== 'Any' && entry[1] !== state.award) return;
-                if (state.neural || !words.length || matches(words, i, isTemplate)) ids.push(i);
+                if (literal && (!words.length || /^[^a-z0-9]/i.test(literal))) {
+                    if (D.ornaments.get(entry)?.science?.token === literal) ids.push(i);
+                } else if (state.neural || !words.length || matches(words, i, isTemplate)) ids.push(i);
             });
             if (state.neural) ids.sort((a, b) => state.neural.priorities[b] - state.neural.priorities[a]);
             state.page = clamp(state.page, 0, Math.max(0, Math.ceil(ids.length / size) - 1));
@@ -1838,6 +1925,7 @@
     }
     function shapeFor(kind) {
         const spec = D.ornaments.get(kind);
+        if (spec?.science) return D.shape(kind, 600, H() / 2, 156, 156, D.themes[doc.theme][2]);
         if (spec?.frame)
             return D.shape(kind, 600, H() / 2, 1140, H() * 0.93, D.themes[doc.theme][2], {
                 secondary: D.themes[doc.theme][3],
@@ -3445,10 +3533,11 @@
     function commandLibrary() {
         const panel = node('details', '', 'catalogActions'),
             out = node('div');
-        panel.append(node('summary', 'Command library · 1,085,760 recipes'));
+        panel.append(node('summary', 'Command library · 6,085,760 recipes'));
         const category = node('select');
         category.setAttribute('aria-label', 'Recipe category');
-        for (const c of ['All', 'Typography', 'Artwork', 'Placement']) category.append(new Option(c, c));
+        for (const c of ['All', 'Science', 'Typography', 'Artwork', 'Placement'])
+            category.append(new Option(c, c));
         category.onchange = () => {
             pageNum = 0;
             list();
@@ -3710,6 +3799,9 @@
                     'Insert gold Gilded border 0007',
                     'Remove the QR',
                     'Make the certificate read Certificate of Participation, issued by North Hall',
+                    'Make the certificate a certificate of appreciation by North Hall',
+                    'Place navy Mass energy equivalence as round 20 mm at open space',
+                    'Add a blue hexagon top right',
                     'Add a gold star bottom left',
                     'Add text "With distinction" top center',
                     'Add QR bottom right',
@@ -4454,13 +4546,15 @@
             if (!j.cancelled) enhanceInk(e, c);
         });
     }
-    function insertImage(c, signature) {
+    function insertImage(c, signature, logoLayer = false) {
         const id = storeImage(c),
             size = Math.min((signature ? 260 : 375) / c.width, (H() * 0.35) / c.height);
         add({
             type: 'image',
             asset: id,
             original: id,
+            signature: !!signature,
+            logoLayer,
             x: signature ? 865 : 600,
             y: H() * (signature ? 0.75 : 0.5),
             w: c.width * size,
@@ -4478,7 +4572,7 @@
             gray: 0,
         });
     }
-    function upload(f, qrTarget, signature = false) {
+    function upload(f, qrTarget, signature = false, logo = false) {
         task('Reading image…', async (j) => {
             if (f.size > 25e6) throw Error('Choose an image up to 25 MB.');
             const b =
@@ -4503,7 +4597,7 @@
                         );
                     return;
                 }
-                insertImage(c, signature);
+                insertImage(c, signature, logo || (!signature && /logo|logotype|brandmark/i.test(f.name)));
             } finally {
                 b.close();
             }
@@ -4826,7 +4920,7 @@
     }
     const isFrame = (e) => e.kind === 'Frame' || !!D.ornaments.get(e.kind)?.frame;
     const isRule = (e) =>
-        /^(Line|Divider|Rule|Tiled divider \d+)$/i.test(e.kind) ||
+        /^(Line|Divider|Rule|Tiled divider \d+|Straight line · Plain|Vertical line · Plain)$/i.test(e.kind) ||
         (e.type === 'shape' && !isFrame(e) && Math.min(e.w, e.h) <= 5);
     function edgeWidth(e) {
         return D.ornaments.get(e.kind)?.frame ? Math.min(e.w, e.h) * 0.058 : Math.max(2, (e.stroke || 3) / 2);
@@ -5718,9 +5812,8 @@
         pop = node('div', '', 'helpPanel');
     const chip = glow(
         btn('PhotoZone AI', () => {
-            pop.hidden = !pop.hidden;
-            chip.setAttribute('aria-expanded', !pop.hidden);
-            if (!pop.hidden) showAdvice();
+            if (pop.hidden) openReview();
+            else hideAssistant();
         }),
     );
     chip.setAttribute('aria-expanded', 'false');
@@ -5732,12 +5825,14 @@
     helper.ondblclick = (e) => e.stopPropagation();
     helper.onwheel = (e) => e.stopPropagation();
     function hideAssistant() {
+        automatic = false;
         pop.hidden = true;
         chip.setAttribute('aria-expanded', 'false');
     }
     function syncHelper() {
         helper.hidden = !prefs.active || !prefs.visible || interaction === 'View only';
         if (helper.hidden) hideAssistant();
+        else scheduleReview();
     }
     function endSpeech() {
         speechWorker?.terminate();
@@ -5786,6 +5881,17 @@
                     storePrefs();
                     syncHelper();
                     fit();
+                },
+                { type: 'checkbox' },
+            ),
+            field(
+                'Review layout after 6 seconds idle',
+                prefs.review !== false,
+                (v) => {
+                    prefs.review = v;
+                    storePrefs();
+                    hideAssistant();
+                    scheduleReview();
                 },
                 { type: 'checkbox' },
             ),
@@ -5901,160 +6007,142 @@
         return panel;
     }
     view.append(settings());
-    function showAdvice() {
-        if (pop.hidden) return;
-        const e = el(),
-            actions = [];
-        const tip = (key, label, fn) => {
-            if (prefs.tips === 'All' || prefs.tips === key)
-                actions.push(
-                    btn(label, () => {
-                        hideAssistant();
-                        return fn();
-                    }),
-                );
-        };
-        if (members().length > 1) tip('Layout', 'Group selected layers', () => setGroup(true));
-        if (e && !e.locked) {
-            if (e.type === 'image') tip('Layout', 'Crop this image', () => startCrop(e));
-            if (e.type === 'text') tip('Layout', 'Change typeface', () => $('fontSearch')?.focus());
-            if (e.x - e.w / 2 < 0 || e.x + e.w / 2 > 1200 || e.y - e.h / 2 < 0 || e.y + e.h / 2 > H())
-                tip('Print', 'Fit this layer inside the page', () =>
-                    edit(
+    let reviewTimer,
+        automatic = false,
+        previousFinding = '',
+        reviewPage;
+    const ignoredFindings = new Set();
+    function reviewKey(r) {
+        const e = doc.items[r.i];
+        return JSON.stringify([r.key, r.message, e?.x, e?.y, e?.angle, e?.w, e?.h]);
+    }
+    function findings() {
+        if (reviewPage !== doc) {
+            ignoredFindings.clear();
+            reviewPage = doc;
+            previousFinding = '';
+        }
+        return certificateReview(doc, { box: pickBox, isFrame, isRule, selected }).filter(
+            (r) => prefs.tips === 'All' || prefs.tips === r.category,
+        );
+    }
+    function scheduleReview(ev) {
+        if (ev && helper.contains(ev.target)) return;
+        clearTimeout(reviewTimer);
+        if (automatic && !pop.hidden && ev?.type !== 'pointermove') hideAssistant();
+        if (!doc || helper.hidden || prefs.review === false || document.hidden) return;
+        reviewTimer = setTimeout(() => {
+            if (!doc || helper.hidden || document.hidden || !pop.hidden || interaction === 'View only')
+                return;
+            if (drag || job || mic?.busy || (meter.textContent === 'Hearing speech' && mic) || panning) {
+                scheduleReview();
+                return;
+            }
+            const finding = findings().find((v) => !ignoredFindings.has(reviewKey(v)));
+            if (!finding || reviewKey(finding) === previousFinding) return;
+            previousFinding = reviewKey(finding);
+            automatic = true;
+            pop.hidden = false;
+            chip.setAttribute('aria-expanded', 'true');
+            showAdvice([finding]);
+        }, 6000);
+    }
+    function openReview() {
+        if (helper.hidden) return;
+        automatic = false;
+        pop.hidden = false;
+        chip.setAttribute('aria-expanded', 'true');
+        showAdvice();
+    }
+    function showAdvice(list) {
+        if (pop.hidden || !doc) return;
+        const reports = list || findings(),
+            compact = automatic && !!list;
+        pop.classList.toggle('idleReview', compact);
+        pop.replaceChildren();
+        const top = line(title(compact ? 'Layout check' : 'PhotoZone AI'), btn('Close', hideAssistant));
+        pop.append(top);
+        if (!reports.length) pop.append(p('No issues found in the current checks.'));
+        for (const finding of reports.slice(0, compact ? 1 : 8)) {
+            const { i, label, key, message, action, patch } = finding,
+                card = node('div', '', 'layoutFinding');
+            const stamp = reviewKey(finding);
+            card.append(node('strong', label), p(message));
+            if (patch)
+                card.append(
+                    btn(
+                        action,
                         () => {
-                            const z = Math.min(1, 1152 / e.w, (H() - 48) / e.h);
-                            e.w *= z;
-                            e.h *= z;
-                            e.x = 600;
-                            e.y = H() / 2;
+                            const current = findings().find((r) => r.key === key && reviewKey(r) === stamp);
+                            if (
+                                !current?.patch ||
+                                doc.items[i].locked ||
+                                doc.items[i].group ||
+                                job ||
+                                drag ||
+                                interaction === 'View only'
+                            ) {
+                                msg('The layout changed. Check again before applying.');
+                                return openReview();
+                            }
+                            hideAssistant();
+                            choose(i);
+                            edit(() => Object.assign(doc.items[i], current.patch), null, true);
+                            msg(label + ' updated. Undo to restore the previous position.');
                         },
-                        null,
-                        true,
+                        'main',
                     ),
                 );
-            if (e.type === 'qr' && e.w * ratio() < 20)
-                tip('Print', 'Increase QR to 20 mm', () => props(e, 'w', 20 / ratio(), true));
+            const row = line();
+            if (i >= 0)
+                row.append(
+                    btn('Select', () => {
+                        hideAssistant();
+                        choose(i);
+                    }),
+                );
+            else
+                row.append(
+                    btn('Recipients', () => {
+                        hideAssistant();
+                        open('Recipients');
+                    }),
+                );
+            row.append(
+                btn('Dismiss', () => {
+                    ignoredFindings.add(stamp);
+                    hideAssistant();
+                    scheduleReview();
+                }),
+            );
+            card.append(row);
+            pop.append(card);
         }
-        if (!doc.items.some((t) => t.type === 'qr'))
-            tip('Print', 'Place a verification QR', () => open('QR codes'));
-        if (!doc.items.some((t) => t.txt?.includes('{{name}}')))
-            tip('Automation', 'Add a recipient name field', () => newText('{{name}}'));
-        tip('Automation', doc.rows.length > 1 ? 'Review batch export' : 'Import a list of names', () =>
-            open(doc.rows.length > 1 ? 'Export' : 'Recipients'),
-        );
-        tip('Layout', 'Find related designs', () => {
-            galleryState.Templates.last = doc.index;
-            open('Templates');
-        });
-        tip('Layout', 'Arrange layers', () => open('Layers'));
-        tip('Print', 'Check export settings', () => open('Export'));
-        pop.replaceChildren(
-            title('PhotoZone AI'),
-            p('Suggestions for this page'),
-            ...actions.slice(0, 5),
-            btn('Open AI workspace', () => {
-                hideAssistant();
-                open('Assistant');
-            }),
-            btn('Voice command', () => {
-                hideAssistant();
-                voiceToggle();
-            }),
-            btn('Hide assistant', () => {
-                prefs.visible = false;
-                storePrefs();
-                syncHelper();
-                msg('Restore PhotoZone AI under View.');
-            }),
-        );
+        if (!compact) {
+            pop.append(
+                btn('Open AI workspace', () => {
+                    hideAssistant();
+                    open('Assistant');
+                }),
+                btn(mic ? 'Stop listening' : 'Voice command', () => {
+                    hideAssistant();
+                    voiceToggle();
+                }),
+                btn('Hide assistant', () => {
+                    prefs.visible = false;
+                    storePrefs();
+                    syncHelper();
+                    msg('Restore PhotoZone AI under View.');
+                }),
+            );
+        }
     }
+    pop.setAttribute('aria-live', 'polite');
+    for (const type of ['pointerdown', 'pointerup', 'pointermove', 'keydown', 'input', 'wheel', 'scroll'])
+        ui.addEventListener(type, scheduleReview, { capture: true, passive: true });
+    document.addEventListener('visibilitychange', () => scheduleReview());
     syncHelper();
     // Segment on the audio thread so rendering a page cannot clip the next utterance.
-    function voiceGate() {
-        class LocalGate extends AudioWorkletProcessor {
-            constructor() {
-                super();
-                this.window = new Float32Array(Math.round(sampleRate / 50));
-                this.offset = 0;
-                this.lead = [];
-                this.frames = [];
-                this.voiced = 0;
-                this.quiet = 0;
-                this.noise = 0.00015;
-                this.clock = 0;
-                this.peak = 0;
-                this.last = 0;
-                this.pause = 165;
-                this.level = 0.0012;
-                this.port.onmessage = ({ data }) => {
-                    this.pause = data.pause;
-                    this.level = data.level;
-                };
-            }
-            process(inputs) {
-                const mono = inputs[0]?.[0];
-                if (!mono) return true;
-                for (const x of mono) {
-                    this.window[this.offset++] = x;
-                    if (this.offset === this.window.length) {
-                        this.frame(this.window);
-                        this.offset = 0;
-                        this.window = new Float32Array(this.window.length);
-                    }
-                }
-                return true;
-            }
-            frame(samples) {
-                let v = 0;
-                for (const x of samples) v += x * x;
-                const rms = Math.sqrt(v / samples.length);
-                this.peak = Math.max(this.peak, rms);
-                if (++this.clock % 8 === 0) {
-                    this.port.postMessage({ level: this.peak });
-                    this.peak = 0;
-                }
-                const loud =
-                    rms > Math.max(this.level, Math.min(0.045, this.noise * (this.voiced > 4 ? 1.75 : 2.7)));
-
-                if (!this.frames.length) {
-                    this.lead.push(samples);
-                    if (this.lead.length > 18) this.lead.shift();
-                    if (!loud) {
-                        this.noise = 0.93 * this.noise + 0.07 * rms;
-                        return;
-                    }
-                    this.frames = this.lead;
-                    this.lead = [];
-                } else this.frames.push(samples);
-                if (loud) {
-                    this.voiced++;
-                    this.last = this.frames.length;
-                    this.quiet = 0;
-                    if (this.voiced === 5) this.port.postMessage({ talk: true });
-                } else this.quiet++;
-                if (
-                    this.quiet >= this.pause ||
-                    this.frames.length >= 1250 ||
-                    (this.voiced < 5 && this.quiet > 20)
-                ) {
-                    if (this.voiced >= 5 && this.frames.length < 1250) {
-                        const count = Math.min(this.frames.length, this.last + 21);
-                        const audio = new Float32Array(count * samples.length);
-                        for (let i = 0; i < count; i++) audio.set(this.frames[i], i * samples.length);
-                        this.port.postMessage({ audio, rate: sampleRate }, [audio.buffer]);
-                    }
-                    if (this.frames.length >= 1250) {
-                        this.port.postMessage({ noisy: true });
-                        this.noise = Math.max(this.noise, rms * 0.92);
-                    }
-                    this.frames = [];
-                    this.voiced = 0;
-                    this.quiet = 0;
-                }
-            }
-        }
-        registerProcessor('pz-gate', LocalGate);
-    }
     function stopRecord() {
         const r = mic;
         mic = null;
@@ -6082,6 +6170,7 @@
         if (r !== mic || !r.ready || !r.queue.length || r.busy) return;
         const samples = r.queue.shift();
         r.busy = true;
+        meter.textContent = 'Listening · processing speech';
         speechWorker.postMessage({ root, model: prefs.voice, samples }, [samples.buffer]);
     }
     async function voiceToggle() {
@@ -6122,7 +6211,16 @@
                 r.stream.getTracks().forEach((t) => t.stop());
                 return;
             }
-            r.stream.getAudioTracks()[0].onended = () => failure(Error('Microphone disconnected.'));
+            const track = r.stream.getAudioTracks()[0];
+            track.onended = () => failure(Error('Microphone disconnected.'));
+            track.onmute = () => {
+                if (r === mic) meter.textContent = 'Microphone muted';
+            };
+            track.onunmute = () => {
+                if (r === mic) meter.textContent = 'Listening';
+            };
+            if (prefs.device && track.getSettings().deviceId !== prefs.device)
+                msg('Selected input unavailable. Using ' + (track.label || 'the system default') + '.', true);
             const module = URL.createObjectURL(
                 new Blob(['(' + voiceGate.toString() + ')()'], { type: 'text/javascript' }),
             );
@@ -6147,12 +6245,17 @@
                         );
                     return;
                 }
+                if (data.quiet) {
+                    meter.textContent = 'Listening';
+                    return;
+                }
                 if (data.noisy) {
                     msg('Long or noisy signal. Try Noisy sensitivity and pause between commands.', true);
                     meter.textContent = 'Listening';
                     return;
                 }
                 if (data.talk) {
+                    scheduleReview();
                     meter.textContent = 'Hearing speech';
                     return;
                 }
@@ -6161,26 +6264,8 @@
                     msg('Voice queue full. Wait for current commands before speaking.', true);
                     return;
                 }
-                const { audio, rate } = data;
-                const samples = new Float32Array(Math.floor((audio.length * 16000) / rate));
-                for (let i = 0; i < samples.length; i++) {
-                    const start = Math.floor((i * rate) / 16000),
-                        end = Math.max(start + 1, Math.floor(((i + 1) * rate) / 16000));
-                    let sum = 0;
-                    for (let j = start; j < end; j++) sum += audio[j];
-                    samples[i] = sum / (end - start);
-                }
-                let mean = 0,
-                    peak = 0;
-                for (const x of samples) mean += x;
-                mean /= samples.length;
-                for (let i = 0; i < samples.length; i++) {
-                    samples[i] -= mean;
-                    peak = Math.max(peak, Math.abs(samples[i]));
-                }
-                if (peak < 0.0004) return;
-                const gain = Math.min(120, 0.89 / peak);
-                for (let i = 0; i < samples.length; i++) samples[i] *= gain;
+                const samples = prepareSpeech(data.audio, data.rate);
+                if (!samples) return;
                 r.queue.push(samples);
                 dispatchVoice(r);
             };
@@ -6212,16 +6297,9 @@
                     return;
                 }
                 try {
-                    if (
-                        !data.text ||
-                        /^\s*[\[(]?(?:blank[ _-]?audio|music|silence|noise|inaudible|unintelligible|applause|no speech)[\])]?[.!?]*\s*$/i.test(
-                            data.text,
-                        )
-                    ) {
-                        msg(
-                            'No clear words detected. Check the level meter or select Whisper Base in View.',
-                            true,
-                        );
+                    const spoken = speechCommand(data.text);
+                    if (!spoken) {
+                        meter.textContent = 'Listening · noise ignored';
                         return;
                     }
                     while (mic === r && (job || drag)) await new Promise((res) => setTimeout(res, 100));
@@ -6232,11 +6310,13 @@
                         prefs.active &&
                         interaction !== 'View only'
                     )
-                        await voiceResult(data.text);
+                        await voiceResult(spoken);
                 } catch (e) {
                     fail(e);
                 } finally {
                     r.busy = false;
+                    if (mic === r && meter.textContent === 'Listening · processing speech')
+                        meter.textContent = 'Listening';
                     dispatchVoice(r);
                 }
             };
@@ -6277,36 +6357,8 @@
         true,
     );
     function voiceResult(text) {
-        const cmd = text
-            .trim()
-            .replace(/\bq\s*r\b/gi, 'qr')
-            .replace(/\b(millimeters?|millimetres?)\b/gi, 'mm')
-            .replace(/\bcentimeters?\b/gi, 'cm')
-            .replace(
-                /^(?:at|had|ad) (?:a |an )(?=(?:red|green|black|blue|circle|square|gold|shape|white|star)\b)/i,
-                'add a ',
-            )
-            .replace(
-                /\b(two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|one hundred)\b(?=\s+(?:degrees?|mm|cm|percent|stars?|circles?|boxes|rectangles?|copies))/gi,
-                (w) =>
-                    ({
-                        two: 2,
-                        three: 3,
-                        four: 4,
-                        five: 5,
-                        six: 6,
-                        seven: 7,
-                        eight: 8,
-                        nine: 9,
-                        ten: 10,
-                        twenty: 20,
-                        fifty: 50,
-                        'one hundred': 100,
-                    })[w.toLowerCase()],
-            )
-            .replace(/[.!?]+$/, '')
-            .replace(/^(?:please )?(?:photo ?zone(?: ai)?[, ]+)/i, '')
-            .replace(/,? and then /gi, '; ');
+        const cmd = text;
+        scheduleReview();
         const simple = {
             undo: () => $('undo').click(),
             redo: () => $('redo').click(),
@@ -6344,6 +6396,10 @@
             'previous recipient': () => $('prev').click(),
             'show templates': () => open('Templates'),
             'show elements': () => open('Elements'),
+            'review layout': () => openReview(),
+            'check layout': () => openReview(),
+            'straighten line': () => applyCommands('straighten line'),
+            'check design': () => openReview(),
             'select all': selectAll,
         };
         const phrase = cmd

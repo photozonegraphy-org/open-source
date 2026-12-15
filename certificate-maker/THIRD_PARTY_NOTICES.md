@@ -31,3 +31,7 @@ Optional BAAI BGE English v1.5 models (MIT) use the Xenova ONNX conversions for 
 ## Social and PhotoZone marks
 
 The social icon paths in src/symbols.js were converted from [Tabler Icons](https://github.com/tabler/tabler-icons) version 3.59.0. The original [MIT notice](assets/tabler-LICENSE.txt) is included. The PhotoZone Graphy wordmark comes from the [site logo](https://img.photozonegraphy.com/assets/photozonegraphy-logo.svg) and is used in both wide and square presentations. The names and marks belong to their respective owners. An artwork license does not grant a trademark license or imply endorsement. Use marks only where authorized.
+
+## Science symbols
+
+The prepared glyph outlines in src/science.js use the bundled Libertinus Math font. Its [SIL Open Font License](fonts/libertinus-math.txt) accompanies this project. Symbol names use the Unicode database supplied by Python, including [Mathematical Operators](https://www.unicode.org/charts/PDF/U2200.pdf). The [Commission on Isotopic Abundances and Atomic Weights](https://ciaaw.org/atomic-weights.htm) lists chemical element names, symbols and numbers. The line drawings and border treatments are generated in bin/science.cjs and src/art.js.
