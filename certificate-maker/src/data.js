@@ -212,9 +212,20 @@ function certData() {
                 (e.type !== 'qr' || typeof e.logo !== 'string' || !Object.hasOwn(o.assets, e.logo))
             )
                 bad();
+            for (const k of ['qrPaper', 'qrEnd', 'qrEye']) if (e[k] !== undefined) color(e[k]);
+            if (e.qrAngle !== undefined) num(e.qrAngle, -180, 180);
+            if (e.qrRound !== undefined) num(e.qrRound, 0, 40);
+            if (e.qrPad !== undefined) {
+                num(e.qrPad, 4, 12);
+                if (!Number.isInteger(e.qrPad)) bad();
+            }
             if (e.logoSize !== undefined) num(e.logoSize, 8, 18);
             if (e.type === 'qr' && !['L', 'M', 'Q', 'H'].includes(e.ecc)) bad();
             if (e.type === 'shape' && !knownElements.has(e.kind)) bad();
+            if (e.sourceWidth !== undefined || e.sourceHeight !== undefined) {
+                num(e.sourceWidth, 0.01, 10000);
+                num(e.sourceHeight, 0.01, 10000);
+            }
             if (e.type === 'image') {
                 if (
                     !Object.hasOwn(o.assets, e.asset) ||

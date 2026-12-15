@@ -45,43 +45,122 @@ function certificateRender(root) {
             throw Error('Enter a valid HTTP or HTTPS verification URL under 513 characters.');
         return u.href;
     }
+    function gradientAxis(e) {
+        const a = ((e.qrAngle ?? 45) * Math.PI) / 180,
+            dx = Math.cos(a),
+            dy = Math.sin(a),
+            r = (e.w / 2) * (Math.abs(dx) + Math.abs(dy));
+        return [-dx * r, -dy * r, dx * r, dy * r];
+    }
     function qrPath(e, url) {
         const m = QRCode.create(url, { errorCorrectionLevel: e.logo ? 'H' : e.ecc }).modules,
             n = m.size,
-            r = e.w / (n + 8);
-        let d = '';
+            pad = e.qrPad ?? 4,
+            r = e.w / (n + pad * 2),
+            offset = (-n * r) / 2;
+        const hole = e.logo && e.clearLogo ? Math.ceil(((e.logoSize ?? 14) * e.w) / 200 / r - 0.5) + 0.5 : 0;
+        const filled = (x, y) =>
+            m.get(y, x) && (!hole || Math.max(Math.abs(x + 0.5 - n / 2), Math.abs(y + 0.5 - n / 2)) >= hole);
+        const finder = (x, y) => (x < 7 && (y < 7 || y >= n - 7)) || (y < 7 && x >= n - 7);
+        let d = '',
+            eyes = '';
         for (let y = 0; y < n; y++)
-            for (let x = 0; x < n; x++)
-                if (m.get(y, x)) {
-                    let j = x;
-                    while (j < n && m.get(y, j)) j++;
-                    const a = (x + 4) * r - e.w / 2,
-                        b = (y + 4) * r - e.w / 2,
-                        c = (j + 4) * r - e.w / 2;
+            for (let x = 0; x < n; x++) {
+                if (!filled(x, y)) continue;
+                const u = offset + x * r,
+                    v = offset + y * r,
+                    eye = finder(x, y),
+                    radius = eye ? 0 : ((e.qrRound ?? 0) * r) / 100;
+                if (radius) {
+                    const s = radius,
+                        t = u + r,
+                        b = v + r;
                     d +=
                         'M' +
-                        a +
+                        (u + s) +
+                        ' ' +
+                        v +
+                        'L' +
+                        (t - s) +
+                        ' ' +
+                        v +
+                        'Q' +
+                        t +
+                        ' ' +
+                        v +
+                        ' ' +
+                        t +
+                        ' ' +
+                        (v + s) +
+                        'L' +
+                        t +
+                        ' ' +
+                        (b - s) +
+                        'Q' +
+                        t +
+                        ' ' +
+                        b +
+                        ' ' +
+                        (t - s) +
                         ' ' +
                         b +
                         'L' +
-                        c +
+                        (u + s) +
                         ' ' +
                         b +
-                        'L' +
-                        c +
+                        'Q' +
+                        u +
                         ' ' +
-                        (b + r) +
-                        'L' +
-                        a +
+                        b +
                         ' ' +
-                        (b + r) +
+                        u +
+                        ' ' +
+                        (b - s) +
+                        'L' +
+                        u +
+                        ' ' +
+                        (v + s) +
+                        'Q' +
+                        u +
+                        ' ' +
+                        v +
+                        ' ' +
+                        (u + s) +
+                        ' ' +
+                        v +
                         'Z';
+                } else {
+                    let j = x + 1;
+                    while (j < n && filled(j, y) && finder(j, y) === eye) j++;
+                    const t = offset + j * r,
+                        b = v + r,
+                        path =
+                            'M' +
+                            u +
+                            ' ' +
+                            v +
+                            'L' +
+                            t +
+                            ' ' +
+                            v +
+                            'L' +
+                            t +
+                            ' ' +
+                            b +
+                            'L' +
+                            u +
+                            ' ' +
+                            b +
+                            'Z';
+                    if (eye) eyes += path;
+                    else d += path;
                     x = j - 1;
                 }
-        return [
-            [certArt('Rectangle', e.w, e.w)[0][0], true, 0, '#ffffff'],
-            [d, true, 0, '#101820'],
-        ];
+            }
+        const paths = [];
+        if (e.qrSolid) paths.push([certArt('Rectangle', e.w, e.w)[0][0], true, 0, e.qrPaper || '#ffffff']);
+        paths.push([d, true, 0, e.ink, !!e.qrGradient], [eyes, true, 0, e.qrEye || e.ink]);
+        return paths;
     }
     function crop(e, i, scale = 1) {
         const ratio = Math.min(scale, 4096 / Math.max(e.w, e.h)),
@@ -313,7 +392,7 @@ function certificateRender(root) {
                     mark = canvas(256, 256),
                     ctx = mark.getContext('2d');
                 ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, 256, 256);
+                if (!e.clearLogo) ctx.fillRect(0, 0, 256, 256);
                 const scale = 218 / Math.max(img.width, img.height);
                 ctx.drawImage(
                     img,
@@ -397,8 +476,29 @@ function certificateRender(root) {
                     '" href="' +
                     bitmap.toDataURL() +
                     '"/>';
-            for (const [d, fill, t, color] of paths || []) {
-                const ink = color || e.ink;
+            for (const [d, fill, t, color, gradient] of paths || []) {
+                let ink = color || e.ink;
+                if (gradient) {
+                    const key = prefix + 'qr' + id,
+                        [x1, y1, x2, y2] = gradientAxis(e);
+                    s +=
+                        '<defs><linearGradient id="' +
+                        key +
+                        '" gradientUnits="userSpaceOnUse" x1="' +
+                        x1 +
+                        '" y1="' +
+                        y1 +
+                        '" x2="' +
+                        x2 +
+                        '" y2="' +
+                        y2 +
+                        '"><stop stop-color="' +
+                        e.ink +
+                        '"/><stop offset="1" stop-color="' +
+                        (e.qrEnd || '#00685b') +
+                        '"/></linearGradient></defs>';
+                    ink = 'url(#' + key + ')';
+                }
                 s +=
                     '<path d="' +
                     xml(d) +
@@ -409,7 +509,7 @@ function certificateRender(root) {
                     '" stroke-width="' +
                     (e.stroke || t || 1) +
                     '" stroke-linejoin="round" ' +
-                    (e.type === 'qr' ? 'shape-rendering="crispEdges"' : '') +
+                    (e.type === 'qr' && !e.qrRound ? 'shape-rendering="crispEdges"' : '') +
                     '/>';
             }
             if (trimmed(e)) s += '</g>';
@@ -435,9 +535,15 @@ function certificateRender(root) {
                 k.clip();
             }
             if (bitmap) k.drawImage(bitmap, -e.w / 2, -e.h / 2, e.w, e.h);
-            for (const [d, fill, t, color] of paths || []) {
+            for (const [d, fill, t, color, gradient] of paths || []) {
                 const path = new Path2D(d);
-                k.strokeStyle = k.fillStyle = color || e.ink;
+                let paint = color || e.ink;
+                if (gradient) {
+                    paint = k.createLinearGradient(...gradientAxis(e));
+                    paint.addColorStop(0, e.ink);
+                    paint.addColorStop(1, e.qrEnd || '#00685b');
+                }
+                k.strokeStyle = k.fillStyle = paint;
                 if (fill) k.fill(path);
                 if (!fill || (t && e.type === 'text')) {
                     k.lineWidth = e.stroke || t || 1;
@@ -532,9 +638,14 @@ function certificateRender(root) {
                         if (cmykMode) place(bitmap, e, id);
                         else doc.image(bitmap.toDataURL(), -e.w / 2, -e.h / 2, { width: e.w, height: e.h });
                     }
-                    for (const [d, fill, t, color] of paths || []) {
+                    for (const [d, fill, t, color, gradient] of paths || []) {
                         if (!d) continue;
-                        const col = ink(color || e.ink);
+                        const col = gradient
+                            ? doc
+                                  .linearGradient(...gradientAxis(e))
+                                  .stop(0, ink(e.ink))
+                                  .stop(1, ink(e.qrEnd || '#00685b'))
+                            : ink(color || e.ink);
                         doc.path(d).lineWidth(e.stroke || t || 1);
                         if (!fill) doc.stroke(col);
                         else if (t && e.type === 'text') doc.fillAndStroke(col, col);

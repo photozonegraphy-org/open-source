@@ -1203,3 +1203,114 @@ body:has(.pzcert) {
 .pzcert .catalogActions .twins button {
     text-align: center;
 }
+
+.pzcert .studio .editMenu {
+    position: fixed;
+    z-index: 2147483500;
+    width: min(252px, 94vw);
+    max-height: min(70dvh, 560px);
+    overscroll-behavior: contain;
+}
+.pzcert .marquee {
+    position: absolute;
+    pointer-events: none;
+    z-index: 12;
+    background: #007f7230;
+    border: 1.5px solid #007868;
+    outline: 1px solid #ffffff99;
+}
+.pzcert .marquee[hidden],
+.pzcert .voiceMeter[hidden] {
+    display: none;
+}
+.pzcert .signaturePad {
+    width: 100%;
+    display: block;
+    aspect-ratio: 1000/380;
+    border: 1px solid #a1b6c8;
+    border-radius: 8px;
+    background: linear-gradient(transparent 74%, #c3d1dd 74%, #c3d1dd 75%, transparent 75%), #fff;
+    touch-action: none;
+    cursor: crosshair;
+}
+.pzcert .studio button:is(.spark, .voiceControl, .aiAction),
+.pzcert #rail [data-tool='Assistant'] {
+    background: linear-gradient(115deg, #112239, #143849 68%, #11555c);
+    border: 1px solid #2a5969;
+    color: #f7feff;
+    box-shadow:
+        inset 0 1px #ffffff20,
+        0 2px 4px #102c4317;
+    font-weight: 610;
+    letter-spacing: 0.005em;
+    transition:
+        background 0.18s,
+        box-shadow 0.18s;
+}
+.pzcert .studio button:is(.spark, .voiceControl, .aiAction):hover,
+.pzcert #rail [data-tool='Assistant'][aria-pressed='true'] {
+    background: linear-gradient(120deg, #112d4c, #006358);
+    box-shadow: 0 0 0 2px #95e9da;
+    color: #fff;
+}
+.pzcert .studio .spark svg,
+.pzcert #rail [data-tool='Assistant'] svg {
+    color: #87f4d9;
+    stroke: currentColor;
+    filter: none;
+}
+.pzcert .floatingAI > .spark {
+    border-radius: 36px;
+    padding-inline: 14px;
+    box-shadow: 0 3px 12px #12283f25;
+}
+.pzcert .studio .commandBar {
+    background: #f3f8fb;
+    border-block: 1px solid #cddbe6;
+}
+.pzcert .studio .commandBar input:focus {
+    outline: 2px solid #008577;
+    outline-offset: 1px;
+}
+.pzcert .voiceControl::before {
+    content: '';
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #9bf4dd;
+    margin-right: 5px;
+}
+.pzcert .studio button.listening {
+    background: #7b2533;
+    border-color: #5b1121;
+}
+.pzcert .listening::before {
+    border-radius: 2px;
+    background: #fff;
+}
+.pzcert .voiceMeter {
+    color: #135346;
+    font-size: 12px;
+    font-weight: 650;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pzcert .voiceMeter:before {
+        content: '';
+        display: inline-block;
+        width: 3px;
+        height: 12px;
+        background: currentColor;
+        box-shadow:
+            5px 2px currentColor,
+            -5px -2px currentColor;
+        animation: pzVoice 0.7s alternate infinite;
+        margin: 0 12px 0 8px;
+        vertical-align: middle;
+    }
+    @keyframes pzVoice {
+        to {
+            transform: scaleY(0.36);
+        }
+    }
+}

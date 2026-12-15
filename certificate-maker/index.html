@@ -6,19 +6,19 @@
         <title>PhotoZone Certificate Maker | Free Certificate & Badge Designer</title>
         <meta
             name="description"
-            content="Free certificate maker with 60,532 editable templates, 4,470 font faces, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
+            content="Free certificate maker with 110,532 editable templates, 4,470 font faces, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
         />
         <link rel="canonical" href="https://opensource.photozonegraphy.com/certificate-maker/" />
         <meta name="robots" content="index,follow,max-image-preview:large" />
         <meta property="og:title" content="PhotoZone Certificate Maker" />
         <meta
             property="og:description"
-            content="Free certificate maker with 60,532 editable templates, 4,470 font faces, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
+            content="Free certificate maker with 110,532 editable templates, 4,470 font faces, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG."
         />
         <meta property="og:url" content="https://opensource.photozonegraphy.com/certificate-maker/" />
         <meta property="og:type" content="website" />
         <link rel="icon" href="data:," />
-        <link rel="stylesheet" href="./assets/style.css?v=60532" />
+        <link rel="stylesheet" href="./assets/style.css?v=110532" />
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -27,7 +27,7 @@
                         "@type": "WebApplication",
                         "name": "PhotoZone Certificate Maker",
                         "url": "https://opensource.photozonegraphy.com/certificate-maker/",
-                        "description": "Free certificate maker with 60,532 editable templates, 4,470 font faces, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG.",
+                        "description": "Free certificate maker with 110,532 editable templates, 4,470 font faces, logo QR codes, AI design suggestions and batch CSV names. Export PDF, SVG, PNG or JPEG.",
                         "applicationCategory": "MultimediaApplication",
                         "featureList": [
                             "Multiple designs in a project and CSV batch automation",
@@ -35,12 +35,16 @@
                             "PDF and SVG design import with editable text recovery",
                             "Object context menus, persistent groups, locking, cropping and keyboard shortcuts",
                             "4,470 font faces in 1,470 families with weight and italic choices",
-                            "Optional on-device English voice commands with Whisper Tiny or Base",
+                            "Continuous local English voice commands with Whisper Tiny or Base and adjustable silence detection",
                             "Floating PhotoZone AI with configurable tips and 5,760 command recipes",
                             "Search designs by meaning, color, format and award type",
                             "Preview edits, correct common spelling mistakes and plan English commands with optional local Qwen generation",
                             "Larger controls and previews, high contrast, reduced motion and keyboard stacking controls",
-                            "60,532 editable certificate templates with typo-tolerant topic, format and color search",
+                            "Dedicated template gallery with 200 designs per page and 40 similar suggestions",
+                            "Transparent and gradient QR codes with separate finder colors",
+                            "Draw or enhance signatures and remove paper locally",
+                            "Drag-select, group and arrange multiple layers",
+                            "110,532 editable certificate templates with typo-tolerant topic, format and color search",
                             "30,564 vector elements and 1,470 locally hosted font families",
                             "A4, Letter, square, Instagram and custom dimensions",
                             "Optional on-device neural recommendations and command editing",
@@ -126,13 +130,13 @@
         <script defer src="../qr-generator/vendor/qrcode.js"></script>
         <script defer src="../csv-to-pdf/vendor/papaparse.min.js"></script>
         <script defer src="./vendor/opentype.min.js"></script>
-        <script defer src="./src/designs.js?v=60532"></script>
-        <script defer src="./src/art.js?v=60532"></script>
-        <script defer src="./src/render.js?v=60532"></script>
+        <script defer src="./src/designs.js?v=110532"></script>
+        <script defer src="./src/art.js?v=110532"></script>
+        <script defer src="./src/render.js?v=110532"></script>
         <script defer src="./src/mask.js"></script>
-        <script defer src="./src/ai.js?v=60532"></script>
-        <script defer src="./src/data.js?v=60532"></script>
-        <script defer src="./src/app.js?v=60532"></script>
+        <script defer src="./src/ai.js?v=110532"></script>
+        <script defer src="./src/data.js?v=110532"></script>
+        <script defer src="./src/app.js?v=110532"></script>
     </head>
     <body>
         <main class="pzcert solo">
@@ -211,6 +215,34 @@
                     <div>
                         <h2>Using Certificate Maker</h2>
                         <details>
+                            <summary>Where can I compare certificate templates?</summary>
+                            <p>
+                                <a href="./templates.html">Open the certificate gallery</a>. The full gallery
+                                shows up to 200 templates per page. Search by topic and combine filters for
+                                theme, award type, size and orientation. Open a preview for dimensions, colors
+                                and 40 similar designs. Customize opens the editor and adds a page to an
+                                existing draft. The compact editor panel still shows 60 results at a time.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>How do I draw or clean a signature?</summary>
+                            <p>
+                                Open Signatures to draw with a mouse or pen, type a name or upload a scan. Set
+                                the ink color, paper threshold and stroke strength, then choose Remove paper
+                                &amp; enhance. For complex backgrounds, try optional on-device AI isolation
+                                and check fine strokes before export. Use only authorized signatures. A
+                                signature image does not provide digital identity verification.
+                            </p>
+                        </details>
+                        <details>
+                            <summary>How do I customize transparent QR codes?</summary>
+                            <p>
+                                QR backgrounds are transparent by default. Choose a solid fill for a dark or
+                                busy page. Adjust module colors, finder squares, gradient direction, rounding,
+                                logo plate and clear margin. Scan each final design at print size.
+                            </p>
+                        </details>
+                        <details>
                             <summary>Can I edit an existing PDF or SVG certificate?</summary>
                             <p>
                                 Choose Import design for an original or licensed PDF or SVG. The editor can
@@ -226,12 +258,13 @@
                             <summary>How do I crop, group and lock items?</summary>
                             <p>
                                 Right-click the canvas or press Shift+F10. Choose Crop image to drag a photo
-                                within its frame, or use Crop element to trim vector edges. Shift-click
-                                layers, then choose Group. Use Ctrl or Command with G to group, and add Shift
-                                to ungroup. Lock protects the object from accidental edits. Right-click a
-                                locked item to unlock it. The interaction selector switches between Edit,
-                                Select, Pan and View only. View only is a local editing preference, not access
-                                control.
+                                within its frame, or use Crop element to trim vector edges. Drag a box around
+                                layers or Shift-click them, then choose Group. In Select mode you can start
+                                the box on any item. Right-click outside the canvas for workspace commands.
+                                Use Ctrl or Command with G to group, and add Shift to ungroup. Lock protects
+                                the object from accidental edits. Right-click a locked item to unlock it. The
+                                interaction selector switches between Edit, Select, Pan and View only. View
+                                only is a local editing preference, not access control.
                             </p>
                         </details>
                         <details>
@@ -248,13 +281,13 @@
                         <details>
                             <summary>Can I use English voice commands without uploading audio?</summary>
                             <p>
-                                Choose a Whisper model in View, then select Speak and allow microphone access.
-                                Stop after a short phrase such as “Add a red circle in the top right corner”.
-                                The microphone stops after 20 seconds. Recognition runs in this browser. The
-                                first use downloads model files and a shared runtime. Review the transcript,
-                                correct any mistakes and apply it. Navigation phrases such as “zoom in” work
-                                directly. Use Plan with Qwen for more complex requests. Unsupported commands
-                                may need manual editing. Hide PhotoZone AI or turn off AI tools in View.
+                                Choose Whisper Tiny or Base under View, select Speak and allow microphone
+                                access. Pause for 3–4 seconds after each command. Recognition runs in the
+                                browser while the microphone keeps listening. Validated edits apply by
+                                default. Turn off automatic application to review them first. Commands that
+                                remove content need review. Select Stop listening, press Escape or hide the
+                                tab to stop capture. The first session downloads the selected model and
+                                runtime. English recognition can make mistakes. Use Undo to reverse an edit.
                             </p>
                         </details>
                         <details>
@@ -306,20 +339,20 @@
                             <p>
                                 Search Templates for “red photography certificate of appreciation”, “navy
                                 diploma” or “Instagram square”. Results use award wording, subject, colors and
-                                format. The search tolerates common misspellings. Browse up to 60 templates
-                                per page. Choose one to see four similar layouts, or star designs for your
-                                next session. Choosing a template replaces the current design and keeps your
-                                recipient list.
+                                format. The search tolerates common misspellings. The editor sidebar shows up
+                                to 60 templates per page. Choose one to see four similar layouts, or star
+                                designs for your next session. Choosing a template replaces the current design
+                                and keeps your recipient list.
                             </p>
                         </details>
                         <details>
                             <summary>Can I add my own logo to a QR code?</summary>
                             <p>
-                                Select the QR layer, choose Upload QR logo and use a SVG, PNG, JPEG, WebP,
+                                Select the QR layer, choose Upload QR logo and use an SVG, PNG, JPEG, WebP,
                                 AVIF, GIF or BMP image. Adjust the logo from 8% to 18% of the code width. Logo
-                                mode uses high error correction and a white backing. A small printed code,
-                                long address or large logo can still fail to scan. Test each exported link on
-                                a phone at the intended print size.
+                                mode uses high error correction and an optional white backing. A small printed
+                                code, long address or large logo can still fail to scan. Test each exported
+                                link on a phone at the intended print size.
                             </p>
                         </details>
                         <details>
@@ -362,7 +395,7 @@
                         <details>
                             <summary>Which layouts and elements are included?</summary>
                             <p>
-                                Explore 60,532 editable templates, 30,564 vector elements and 1,470 font
+                                Explore 110,532 editable templates, 30,564 vector elements and 1,470 font
                                 families. The library combines layout families, subjects, motifs, typography
                                 and award styles. Filter by print size or social format, and star favorites in
                                 this browser. Instagram square and portrait export at 1080 × 1080 and 1080 ×

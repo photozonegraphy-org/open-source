@@ -52,6 +52,7 @@
         Page: 'M5 3h10l4 4v14H5zM15 3v5h4M8 13h8M8 17h8',
         Text: 'M4 8V4h16v4M12 4v16M8 20h8',
         Elements: 'M3 3h7v7H3zM15 4l6 6h-8zM3 20l4-7 4 7zM21 17a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+        Signatures: 'M3 18l4-1L21 3l-4-1L3 16zM3 22h18M11 18c7-6 6 4 10-1',
         Uploads: 'M12 16V3M6 9l6-6 6 6M4 14v7h16v-7',
         Recipients: 'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2a7 5 0 0 1 14 0v2M17 5q6 3 0 6M19 15q3 2 2 6',
         'QR codes': 'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h4v4M14 21h2M21 13h-1',
@@ -67,6 +68,7 @@
     }
     function btn(text, fn, cls = '') {
         const b = node('button', text, cls);
+        if (/\b(AI|Qwen)\b|^(Object|Portrait) ·/.test(text)) b.classList.add('aiAction');
         b.onclick = () => {
             try {
                 Promise.resolve(fn()).catch(fail);
@@ -441,7 +443,7 @@
         editing = null;
         outline();
         properties();
-        if (tab === 'Layers') options();
+        if (tab === 'Layers' || tab === 'Signatures') options();
         showAdvice();
     }
     function add(e) {
@@ -461,6 +463,16 @@
     }
     function duplicate() {
         groupAction('copy');
+    }
+    const galleryUrl = host ? '/tools/certificate-templates' : './templates.html';
+    async function browse() {
+        if (expires) {
+            clearTimeout(saveTimer);
+            await persist();
+            if ($('status').classList.contains('error'))
+                throw Error('Download this project first. Browser storage is unavailable.');
+        }
+        location.assign(galleryUrl);
     }
     function open(k) {
         placement = false;
@@ -786,6 +798,117 @@
             ),
         );
     }
+    function scanPlacedCode(e) {
+        return task('Checking QR on this page…', async (job) => {
+            if (!window.jsQR) await script('../qr-generator/vendor/jsQR.js');
+            const scale = Math.min(3, 3200 / Math.max(1200, H())),
+                dpi = (25.4 * 1200 * scale) / doc.mw;
+            const scene = await R.build(doc, row(), scale);
+            if (job.cancelled) return;
+            const source = R.raster(scene, dpi);
+            const sample = R.canvas(680, 680),
+                ctx = sample.getContext('2d');
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, 680, 680);
+            ctx.translate(340, 340);
+            ctx.rotate((-e.angle * Math.PI) / 180);
+            const factor = 620 / e.w;
+            ctx.drawImage(source, -e.x * factor, -e.y * factor, 1200 * factor, H() * factor);
+            const code = window.jsQR(ctx.getImageData(0, 0, 680, 680).data, 680, 680);
+            if (code?.data === R.qrUrl(doc.link, row().code)) {
+                msg('QR matches this recipient. Check the final print with a phone, too.');
+            } else
+                msg(
+                    'Could not confirm this QR. Try a solid white background, stronger contrast, more space or a smaller logo.',
+                    true,
+                );
+        });
+    }
+    function qrControls(e, append) {
+        const change = (k, v, refresh = false) => props(e, k, v, refresh);
+        const pick = (label, k, def) => field(label, e[k] || def, (v) => change(k, v), { type: 'color' });
+        const toggle = (label, k) => field(label, !!e[k], (v) => change(k, v, true), { type: 'checkbox' });
+        const preset = (label, ink, end) =>
+            btn(label, () =>
+                edit(
+                    () =>
+                        Object.assign(e, {
+                            ink,
+                            qrEye: ink,
+                            qrEnd: end || ink,
+                            qrGradient: !!end,
+                            qrAngle: 45,
+                        }),
+                    null,
+                    true,
+                ),
+            );
+        append(
+            title('QR appearance'),
+            btn('Test QR on page', () => scanPlacedCode(e)),
+            pair(
+                preset('Black', '#101820'),
+                preset('Ocean', '#09205f', '#007060'),
+                preset('Plum', '#230643', '#a11d44'),
+                preset('Forest', '#042a28', '#066339'),
+            ),
+            pair(pick('Modules', 'ink', '#101820'), pick('Finder squares', 'qrEye', e.ink)),
+            toggle('Gradient', 'qrGradient'),
+        );
+        if (e.qrGradient)
+            append(
+                pick('End color', 'qrEnd', '#00685b'),
+                range('Gradient angle', e.qrAngle ?? 45, (v) => change('qrAngle', v), -180, 180),
+            );
+        append(toggle('Solid background', 'qrSolid'));
+        if (e.qrSolid) append(pick('Background', 'qrPaper', '#ffffff'));
+        else append(p('Transparent background. Use on a clear, light area or enable a solid background.'));
+        append(
+            range('Corner rounding', e.qrRound ?? 0, (v) => change('qrRound', v), 0, 40),
+            range('Quiet zone (modules)', e.qrPad ?? 4, (v) => change('qrPad', v), 4, 12),
+        );
+        if (e.logo) append(toggle('Transparent logo plate', 'clearLogo'));
+        append(
+            btn('Apply style to all unlocked QR codes', () => {
+                const keys = [
+                    'ink',
+                    'qrEye',
+                    'qrEnd',
+                    'qrAngle',
+                    'qrGradient',
+                    'qrSolid',
+                    'qrPaper',
+                    'qrRound',
+                    'qrPad',
+                    'clearLogo',
+                ];
+                edit(
+                    () => {
+                        for (const q of doc.items)
+                            if (q.type === 'qr' && !q.locked) for (const k of keys) q[k] = e[k];
+                    },
+                    null,
+                    true,
+                );
+            }),
+        );
+    }
+    function qrWarning(e) {
+        const lum = (c) =>
+            [1, 3, 5].reduce((n, k, i) => {
+                const s = parseInt(c.slice(k, k + 2), 16) / 255;
+                return (
+                    n +
+                    [0.2126, 0.7152, 0.0722][i] * (s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4)
+                );
+            }, 0);
+        const bg = lum(e.qrSolid ? e.qrPaper || '#ffffff' : doc.paper);
+        return (
+            [e.ink, e.qrEye || e.ink, ...(e.qrGradient ? [e.qrEnd || '#00685b'] : [])].some(
+                (c) => (bg + 0.05) / (lum(c) + 0.05) < 4.5,
+            ) || e.opacity < 95
+        );
+    }
     function properties() {
         right.replaceChildren();
         const e = el(),
@@ -821,7 +944,7 @@
             append(
                 node('h2', 'Document'),
                 p(
-                    'Scroll over the page to zoom. Hold Space or the middle button to pan. Shift-click layers to align or move them together.',
+                    'Scroll over the page to zoom. Hold Space or the middle button to pan. Drag a box on blank paper to select layers. Use Select mode to start anywhere. Shift-click to add or remove layers.',
                 ),
                 title('Certificate details'),
                 field('Program or recognition', doc.course, (v) => edit(() => (doc.course = v), 'course'), {
@@ -962,6 +1085,7 @@
                         true,
                     ),
                 ),
+                btn('Enhance signature', () => open('Signatures')),
                 title('Remove background'),
                 p('Runs locally. Shared runtime adds about 12 MB on first use.'),
                 btn('Object · 4.6 MB', () => mask(false)),
@@ -969,6 +1093,7 @@
                 btn('Restore original', () => props(e, 'asset', e.original, true)),
             );
         }
+        if (e.type === 'qr') qrControls(e, append);
         if (e.type === 'qr')
             append(
                 e.logo
@@ -991,7 +1116,7 @@
                       ]
                     : []),
                 btn('Edit verification link', () => open('QR codes')),
-                p('Keep the white margin unobstructed. Test a printed sample.'),
+                p('Keep the clear margin unobstructed. Test a printed sample.'),
             );
         if (!['qr', 'image'].includes(e.type))
             append(field('Color', e.ink, (v) => set('ink', v), { type: 'color' }));
@@ -1115,25 +1240,32 @@
             return best;
         };
     }
+    const vocabulary = new Map();
+    function tokenSet(text) {
+        const set = new Set();
+        for (const w of tokens(text)) {
+            if (!vocabulary.has(w)) vocabulary.set(w, w);
+            set.add(vocabulary.get(w));
+        }
+        return set;
+    }
     const searchDocs = D.layouts.map(([label, title, , , theme, description], i) => {
         const m = D.library[i - 32],
             size =
                 m?.size || ([15, 30, 31].includes(i) ? 'Badge' : i === 12 || i === 17 ? 'A4 portrait' : 'A4');
         const [w, h] = D.sizes[size];
-        return new Set(
-            tokens(
-                [
-                    label,
-                    title,
-                    D.themes[theme][0],
-                    D.themes[theme][4],
-                    m?.topic,
-                    m?.icon,
-                    m ? (m.series == null ? D.occasions[m.b][3] : '') : description,
-                    size,
-                    w === h ? 'square' : w > h ? 'landscape horizontal' : 'portrait vertical',
-                ].join(' '),
-            ),
+        return tokenSet(
+            [
+                label,
+                title,
+                D.themes[theme][0],
+                D.themes[theme][4],
+                m?.topic,
+                m?.icon,
+                m ? (m.series == null ? D.occasions[m.b][3] : '') : description,
+                size,
+                w === h ? 'square' : w > h ? 'landscape horizontal' : 'portrait vertical',
+            ].join(' '),
         );
     });
     const artDocs = D.elements.map(
@@ -1142,9 +1274,12 @@
                 tokens(k + (k === 'Oval' ? ' circle round disc' : k === 'Rectangle' ? ' square box' : '')),
             ),
     );
-    const correctSearch = dictionary(
-        [...searchDocs, ...artDocs].flatMap((s) => [...s]).concat([...ignored, ...Object.keys(aliases)]),
-    );
+    const correctSearch = dictionary([
+        ...vocabulary.keys(),
+        ...artDocs.flatMap((s) => [...s]),
+        ...ignored,
+        ...Object.keys(aliases),
+    ]);
     function query(t) {
         return [
             ...new Set(
@@ -1157,7 +1292,11 @@
     }
     function matches(words, i, isTemplate = true) {
         const set = (isTemplate ? searchDocs : artDocs)[i];
-        return words.every((w) => set.has(w) || [...set].some((s) => s.startsWith(w)));
+        return words.every((w) => {
+            if (set.has(w)) return true;
+            for (const t of set) if (t.startsWith(w)) return true;
+            return false;
+        });
     }
     const semanticLabels = [...new Set(D.library.map((v) => v.topic))],
         awardLabels = [...new Set(D.layouts.map((v) => v[1]))];
@@ -1546,6 +1685,7 @@
         const append = (...v) => left.append(...v);
         if (tab === 'Pages') pageList(append);
         else if (tab === 'Templates' || tab === 'Elements') {
+            if (tab === 'Templates') append(btn('Browse designs', browse, 'main'));
             gallery(append);
         } else if (tab === 'Page') {
             append(
@@ -1616,9 +1756,11 @@
                         ),
                     ),
                 );
-        } else if (tab === 'Uploads') {
+        } else if (tab === 'Signatures') signatureTools(append);
+        else if (tab === 'Uploads') {
             append(
                 btn('Upload image', () => $('upload').click(), 'main'),
+                btn('Draw or clean signature', () => open('Signatures')),
                 p(
                     'Drop a PNG, JPEG or WebP on the editor. Keep transparency for logos and signatures. Up to 25 MB and 32 MP. Working images are resized to 3200 px on the long edge.',
                 ),
@@ -3624,7 +3766,221 @@
         doc.assets[id] = c.toDataURL();
         return id;
     }
-    function upload(f, qrTarget) {
+    const pen = {
+        color: '#122749',
+        width: 5,
+        cutoff: 205,
+        strength: 155,
+        recolor: true,
+        trim: true,
+        reverse: false,
+        strokes: [],
+    };
+    function signatureTools(append) {
+        const canvas = R.canvas(1000, 380),
+            ctx = canvas.getContext('2d');
+        canvas.className = 'signaturePad';
+        canvas.setAttribute('aria-label', 'Draw signature with a pointer');
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const stroke of pen.strokes) {
+                ctx.lineCap = ctx.lineJoin = 'round';
+                ctx.strokeStyle = stroke.color;
+                ctx.lineWidth = stroke.width;
+                ctx.beginPath();
+                ctx.moveTo(...stroke.points[0]);
+                for (const pt of stroke.points) ctx.lineTo(...pt);
+                ctx.stroke();
+            }
+        }
+        let active;
+        function point(e) {
+            const box = canvas.getBoundingClientRect();
+            return [
+                ((e.clientX - box.left) * canvas.width) / box.width,
+                ((e.clientY - box.top) * canvas.height) / box.height,
+            ];
+        }
+        canvas.onpointerdown = (e) => {
+            if (e.button || active || pen.strokes.length >= 250) return;
+            canvas.setPointerCapture(e.pointerId);
+            active = { id: e.pointerId, color: pen.color, width: pen.width, points: [point(e)] };
+            pen.strokes.push(active);
+            draw();
+        };
+        canvas.onpointermove = (e) => {
+            if (active?.id !== e.pointerId) return;
+            const pts = active.points;
+            if (pts.length >= 8192) return;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = active.color;
+            ctx.lineWidth = active.width;
+            ctx.beginPath();
+            ctx.moveTo(...pts.at(-1));
+            pts.push(point(e));
+            ctx.lineTo(...pts.at(-1));
+            ctx.stroke();
+        };
+        canvas.onlostpointercapture = () => (active = null);
+        draw();
+        append(
+            p(
+                'Sign inside the box, import a scan, or add a typed signature. Use signatures you are authorized to place.',
+            ),
+            canvas,
+            pair(
+                btn('Undo stroke', () => {
+                    pen.strokes.pop();
+                    draw();
+                }),
+                btn('Clear pad', () => {
+                    pen.strokes = [];
+                    draw();
+                }),
+            ),
+            field('Ink color', pen.color, (v) => (pen.color = v), { type: 'color' }),
+            range('Pen width', pen.width, (v) => (pen.width = v), 2, 24),
+            btn(
+                'Place signature',
+                () => {
+                    const c = trimInk(canvas);
+                    pen.strokes = [];
+                    insertImage(c, true);
+                },
+                'main',
+            ),
+            btn('Type a signature', () => newText('Signature', 'great-vibes', 65)),
+            btn('Upload signature', () => {
+                const input = node('input');
+                input.type = 'file';
+                input.accept = allowedImages;
+                input.onchange = () => {
+                    if (input.files[0]) upload(input.files[0], null, true);
+                };
+                input.click();
+            }),
+            title('Clean up a scan'),
+        );
+        const e = el();
+        if (!e || e.type !== 'image' || e.locked || extras.size) {
+            append(
+                p('Select one unlocked image or upload a signature to remove paper and strengthen the ink.'),
+            );
+            return;
+        }
+        append(
+            range('Paper threshold', pen.cutoff, (v) => (pen.cutoff = v), 35, 255),
+            range('Ink strength (%)', pen.strength, (v) => (pen.strength = v), 25, 400),
+            field('Use pen color', pen.recolor, (v) => (pen.recolor = v), { type: 'checkbox' }),
+            field('Light ink on dark paper', pen.reverse, (v) => (pen.reverse = v), { type: 'checkbox' }),
+            field('Trim transparent edges', pen.trim, (v) => (pen.trim = v), { type: 'checkbox' }),
+            btn('Remove paper & enhance', () => cleanInk(e), 'main'),
+            glow(btn('AI isolate ink · 4.6 MB', () => mask(false, true))),
+            p(
+                'For fine handwriting try Remove paper first. AI isolation may miss delicate strokes. The shared AI runtime adds about 12 MB.',
+            ),
+            btn('Restore signature', () =>
+                edit(
+                    () => {
+                        e.asset = e.original;
+                        if (e.sourceWidth) {
+                            e.w = e.sourceWidth;
+                            e.h = e.sourceHeight;
+                        }
+                    },
+                    null,
+                    true,
+                ),
+            ),
+        );
+    }
+    function trimInk(c) {
+        const { width: w, height: h } = c,
+            data = c.getContext('2d').getImageData(0, 0, w, h).data;
+        let l = w,
+            r = -1,
+            t = h,
+            b = -1;
+        for (let y = 0; y < h; y++)
+            for (let x = 0; x < w; x++)
+                if (data[(y * w + x) * 4 + 3] > 12) {
+                    l = Math.min(l, x);
+                    r = Math.max(r, x);
+                    t = Math.min(t, y);
+                    b = Math.max(b, y);
+                }
+        if (r < l) throw Error('No visible ink. Draw a signature or adjust the paper threshold.');
+        const out = R.canvas(r - l + 9, b - t + 9);
+        out.getContext('2d').drawImage(c, 4 - l, 4 - t);
+        return out;
+    }
+    function enhanceInk(e, c) {
+        const ctx = c.getContext('2d'),
+            im = ctx.getImageData(0, 0, c.width, c.height),
+            d = im.data,
+            color = [1, 3, 5].map((k) => parseInt(pen.color.slice(k, k + 2), 16));
+        let count = 0;
+        for (let i = 0; i < d.length; i += 4) {
+            const light = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2],
+                v = pen.reverse ? 255 - light : light;
+            const alpha = Math.min(1, Math.max(0, (((pen.cutoff - v) / pen.cutoff) * pen.strength) / 100));
+            d[i + 3] *= alpha;
+            if (d[i + 3] > 12) count++;
+            if (pen.recolor) for (let j = 0; j < 3; j++) d[i + j] = color[j];
+        }
+        if (!count) throw Error('No ink isolated. Adjust the threshold or try without AI.');
+        ctx.putImageData(im, 0, 0);
+        const out = pen.trim ? trimInk(c) : c;
+        edit(
+            () => {
+                e.sourceWidth ??= e.w;
+                e.sourceHeight ??= e.h;
+                const scale = Math.min(e.sourceWidth / out.width, e.sourceHeight / out.height);
+                e.w = out.width * scale;
+                e.h = out.height * scale;
+                e.asset = storeImage(out);
+                e.cover = false;
+                e.mask = 'Rectangle';
+                e.zoom = 100;
+                e.panX = e.panY = 0;
+            },
+            null,
+            true,
+        );
+    }
+    function cleanInk(e) {
+        task('Separating ink…', async (j) => {
+            const img = await R.image(doc.assets[e.original]),
+                c = R.canvas(img.width, img.height);
+            c.getContext('2d').drawImage(img, 0, 0);
+            if (!j.cancelled) enhanceInk(e, c);
+        });
+    }
+    function insertImage(c, signature) {
+        const id = storeImage(c),
+            size = Math.min((signature ? 260 : 375) / c.width, (H() * 0.35) / c.height);
+        add({
+            type: 'image',
+            asset: id,
+            original: id,
+            x: signature ? 865 : 600,
+            y: H() * (signature ? 0.75 : 0.5),
+            w: c.width * size,
+            h: c.height * size,
+            opacity: 100,
+            angle: 0,
+            ink: '#111111',
+            cover: false,
+            mask: 'Rectangle',
+            panX: 0,
+            panY: 0,
+            zoom: 100,
+            brightness: 100,
+            contrast: 100,
+            gray: 0,
+        });
+    }
+    function upload(f, qrTarget, signature = false) {
         task('Reading image…', async (j) => {
             if (f.size > 25e6) throw Error('Choose an image up to 25 MB.');
             const b =
@@ -3649,34 +4005,13 @@
                         );
                     return;
                 }
-                const id = storeImage(c),
-                    size = Math.min(375 / c.width, (H() * 0.35) / c.height);
-                add({
-                    type: 'image',
-                    asset: id,
-                    original: id,
-                    x: 600,
-                    y: H() / 2,
-                    w: c.width * size,
-                    h: c.height * size,
-                    opacity: 100,
-                    angle: 0,
-                    ink: '#111111',
-                    cover: false,
-                    mask: 'Rectangle',
-                    panX: 0,
-                    panY: 0,
-                    zoom: 100,
-                    brightness: 100,
-                    contrast: 100,
-                    gray: 0,
-                });
+                insertImage(c, signature);
             } finally {
                 b.close();
             }
         });
     }
-    function mask(portrait) {
+    function mask(portrait, signature = false) {
         if (!prefs.active) throw Error('Enable AI tools in View first.');
         const e = el();
         task('Preparing background removal…', async (j) => {
@@ -3709,6 +4044,7 @@
             ctx.drawImage(b, 0, 0);
             ctx.globalCompositeOperation = 'destination-in';
             ctx.drawImage(c, 0, 0, b.width, b.height);
+            if (signature) return enhanceInk(e, output);
             edit(
                 () => {
                     e.asset = storeImage(output);
@@ -3723,6 +4059,8 @@
         const problems = new Set(),
             rows = formats.batch ? doc.rows.map((r, i) => row(i)) : [row()];
         for (const e of doc.items.filter((e) => !e.hidden)) {
+            if (e.type === 'qr' && qrWarning(e))
+                problems.add('QR contrast may be low. Use darker ink and a light background.');
             if (e.type === 'qr' && e.w * ratio() < 20)
                 problems.add('A QR is smaller than 20 mm. Test its print size.');
             if (
@@ -4206,7 +4544,8 @@
             ].focus();
         }
     };
-    function context(x, y) {
+    function context(x, y, outside = false, field = null) {
+        menu.setAttribute('aria-label', outside ? 'Workspace actions' : 'Canvas actions');
         menu.replaceChildren();
         function action(label, fn) {
             const b = btn(label, () => {
@@ -4216,21 +4555,55 @@
             b.setAttribute('role', 'menuitem');
             menu.append(b);
         }
-        const obj = el(),
+        const obj = outside ? null : el(),
             count = members().length;
         menu.append(
             node(
                 'strong',
                 interaction === 'View only'
                     ? 'View only'
-                    : count > 1
-                      ? count + ' layers'
-                      : obj?.kind || obj?.type || 'Page',
+                    : outside
+                      ? 'Workspace'
+                      : count > 1
+                        ? count + ' layers'
+                        : obj?.kind || obj?.type || 'Page',
             ),
         );
         if (interaction === 'View only') action('Return to editing', () => setMode('Edit'));
         else {
-            if (obj?.locked) action('Unlock', selectionLock);
+            if (outside) {
+                if (field) {
+                    action('Select field text', () => {
+                        field.focus();
+                        field.select();
+                    });
+                    action('Copy text', () =>
+                        navigator.clipboard.writeText(
+                            field.value.slice(field.selectionStart, field.selectionEnd) || field.value,
+                        ),
+                    );
+                    action('Paste text', async () => {
+                        if (!field.readOnly && !field.disabled) {
+                            const text = await navigator.clipboard.readText();
+                            field.focus();
+                            field.setRangeText(text, field.selectionStart, field.selectionEnd, 'end');
+                            field.dispatchEvent(new Event('input', { bubbles: true }));
+                        }
+                    });
+                }
+                action('Browse designs', browse);
+                action('Select multiple', () => setMode('Select'));
+                action('Edit mode', () => setMode('Edit'));
+                action('View only', () => setMode('View only'));
+                action('Pan mode', () => setMode('Pan'));
+                action('New page', () => sheetNew(false));
+                action('Duplicate page', () => sheetNew(true));
+                action('Signatures', () => open('Signatures'));
+                action('Import design', () => designFile.click());
+                action('Zoom in', () => zoomBy(1.25));
+                action('Zoom out', () => zoomBy(0.8));
+                action('Toggle grid', () => $('grid').click());
+            } else if (obj?.locked) action('Unlock', selectionLock);
             else if (obj) {
                 if (count > 1) {
                     action('Group selection', () => setGroup(true));
@@ -4238,8 +4611,12 @@
                     action('Align left', () => groupAction('minX'));
                     action('Align centers', () => groupAction('centerX'));
                     action('Distribute across', () => groupAction('spaceX'));
+                    action('Distribute down', () => groupAction('spaceY'));
+                    action('Align top', () => groupAction('minY'));
+                    action('Align bottom', () => groupAction('maxY'));
                 } else {
                     if (obj.type === 'text') action('Edit text', () => $('copy')?.select());
+                    if (obj.type === 'image') action('Enhance signature', () => open('Signatures'));
                     if (obj.type === 'image') action('Crop image', () => startCrop(obj));
                     if (obj.type === 'shape')
                         action('Crop element', () => {
@@ -4286,26 +4663,28 @@
         action('Fit page', resetCamera);
         action('Export', () => open('Export'));
         menu.hidden = false;
-        const host = ui.querySelector('.studio').getBoundingClientRect();
-        menu.style.left = clamp(x - host.left, 4, host.width - menu.offsetWidth - 4) + 'px';
-        menu.style.top =
-            clamp(
-                Math.min(y, innerHeight - menu.offsetHeight - 6) - host.top,
-                4,
-                host.height - menu.offsetHeight - 4,
-            ) + 'px';
+        menu.style.left = clamp(x, 4, innerWidth - menu.offsetWidth - 5) + 'px';
+        menu.style.top = clamp(y, 5, innerHeight - menu.offsetHeight - 5) + 'px';
         menu.querySelector('button').focus({ preventScroll: true });
     }
-    viewport.oncontextmenu = (e) => {
-        e.preventDefault();
-        if (job || !doc) return;
-        if (interaction !== 'View only') {
-            const i = hit(...point(e), true);
-            if (i < 0 || !members().includes(doc.items[i])) choose(i);
-        }
-        context(e.clientX, e.clientY);
-    };
-    menu.oncontextmenu = (e) => e.preventDefault();
+    document.addEventListener(
+        'contextmenu',
+        (e) => {
+            e.preventDefault();
+            if (job || drag || !doc || menu.contains(e.target)) return;
+            if (page.contains(e.target)) {
+                if (interaction !== 'View only') {
+                    const i = hit(...point(e), true);
+                    if (i < 0 || !members().includes(doc.items[i])) choose(i);
+                }
+                context(e.clientX, e.clientY);
+                return;
+            }
+            const field = e.target.closest('textarea,input[type="text"],input[type="search"]');
+            context(e.clientX, e.clientY, true, field);
+        },
+        true,
+    );
     function startCrop(e) {
         setMode('Edit');
         cropping = true;
@@ -4320,6 +4699,62 @@
             'Drag the picture inside its frame. Use Zoom and the frame handles to crop. Press Escape to finish.',
         );
     }
+    const marquee = node('div', '', 'marquee');
+    marquee.hidden = true;
+    page.append(marquee);
+    function selectBox(x, y) {
+        const l = Math.min(x, drag.x),
+            r = Math.max(x, drag.x),
+            t = Math.min(y, drag.y),
+            b = Math.max(y, drag.y);
+        marquee.hidden = false;
+        Object.assign(
+            marquee.style,
+            boxStyle({ x: (l + r) / 2, y: (b + t) / 2, w: r - l, h: b - t, angle: 0 }),
+        );
+        const chosen = new Set(drag.keep),
+            groups = new Set();
+        for (const item of doc.items) {
+            if (item.locked || item.hidden) continue;
+            const ang = (item.angle * Math.PI) / 180,
+                c = Math.abs(Math.cos(ang)),
+                s = Math.abs(Math.sin(ang)),
+                dx = (item.w * c + item.h * s) / 2,
+                dy = (item.h * c + item.w * s) / 2;
+            if (
+                item.x - dx >= l - 1 &&
+                item.x + dx <= r + 1 &&
+                item.y - dy >= t - 1 &&
+                item.y + dy <= b + 1
+            ) {
+                chosen.add(item);
+                if (item.group) groups.add(item.group);
+            }
+        }
+        for (const item of doc.items)
+            if (!item.locked && !item.hidden && groups.has(item.group)) chosen.add(item);
+        const [first, ...rest] = chosen;
+        selected = doc.items.indexOf(first);
+        extras = new Set(rest);
+        outline();
+    }
+    function toggleMember(item) {
+        const group = item.group
+                ? doc.items.filter((o) => o.group === item.group && !o.locked && !o.hidden)
+                : [item],
+            next = new Set(members()),
+            remove = next.has(item);
+        for (const v of group)
+            if (remove) next.delete(v);
+            else next.add(v);
+        const [first, ...rest] = next;
+        selected = doc.items.indexOf(first);
+        extras = new Set(rest);
+        cropping = false;
+        outline();
+        properties();
+        if (tab === 'Layers') options();
+    }
     page.onpointerdown = (e) => {
         if (interaction === 'View only' || interaction === 'Pan') return;
         if (e.button !== 0 || drag || job || !doc) return;
@@ -4330,23 +4765,28 @@
             cursor();
             const size = Math.min(1200, H()) * 0.16;
             add(D.qr(clamp(x, size / 2, 1200 - size / 2), clamp(y, size / 2, H() - size / 2), size));
-            msg('QR added for every recipient. Keep the white margin clear.');
+            msg('QR added for every recipient. Keep the surrounding area light and clear.');
             return;
         }
         const handle = e.target.dataset.handle;
         if (!handle) {
             const i = hit(x, y),
                 item = doc.items[i];
-            if (e.shiftKey && item && el() && !el().locked) {
-                if (item === el()) {
-                    if (extras.size) {
-                        selected = doc.items.indexOf([...extras].pop());
-                        extras.delete(el());
-                    }
-                } else if (extras.has(item)) extras.delete(item);
-                else extras.add(item);
-                outline();
-                properties();
+            if (!item || interaction === 'Select') {
+                drag = {
+                    id: e.pointerId,
+                    x,
+                    y,
+                    box: true,
+                    index: i,
+                    add: e.shiftKey,
+                    keep: e.shiftKey ? members() : [],
+                };
+                page.setPointerCapture(e.pointerId);
+                return;
+            }
+            if (e.shiftKey) {
+                toggleMember(item);
                 return;
             }
             if (!item || !members().includes(item)) choose(i);
@@ -4371,10 +4811,25 @@
         if (!doc) return;
         const [x, y] = point(e);
         if (!drag) {
-            if (!placement && !hand && !space) page.style.cursor = hit(x, y) >= 0 ? 'move' : 'default';
+            if (!placement && !hand && !space)
+                page.style.cursor =
+                    interaction === 'View only'
+                        ? 'default'
+                        : interaction === 'Select'
+                          ? 'crosshair'
+                          : hit(x, y) >= 0
+                            ? 'move'
+                            : 'crosshair';
             return;
         }
         if (e.pointerId !== drag.id) return;
+        if (drag.box) {
+            if (drag.moved || (Math.hypot(x - drag.x, y - drag.y) * page.clientWidth) / 1200 > 3) {
+                drag.moved = true;
+                selectBox(x, y);
+            }
+            return;
+        }
         const item = el(),
             d = drag.initial,
             dx = x - drag.x,
@@ -4456,6 +4911,25 @@
     };
     function finish(e) {
         if (!drag || drag.id !== e.pointerId) return;
+        if (drag.box) {
+            const d = drag;
+            drag = null;
+            marquee.hidden = true;
+            if (e.type === 'pointercancel') {
+                choose(-1);
+                return;
+            }
+            if (!d.moved) {
+                if (d.add && d.index >= 0) toggleMember(doc.items[d.index]);
+                else choose(d.index);
+            } else {
+                cropping = false;
+                properties();
+                if (tab === 'Layers') options();
+                msg(members().length + ' layers selected · Ctrl/Cmd+G to group');
+            }
+            return;
+        }
         const moved = drag.moved;
         drag = null;
         guides.forEach((g) => (g.hidden = true));
@@ -4633,6 +5107,7 @@
         if (f && doc && !job && interaction !== 'View only') upload(f);
     };
     async function clear() {
+        pen.strokes = [];
         eraseBriefs();
         clearTimeout(saveTimer);
         version++;
@@ -4649,15 +5124,21 @@
         if (confirm('Delete this browser’s draft, saved images, codes, names and AI commands?')) clear();
     };
     const voiceKey = 'pz-studio-help-v1';
-    const prefs = { visible: true, active: true, tips: 'All', voice: 'tiny', auto: false };
+    const prefs = {
+        visible: true,
+        active: true,
+        tips: 'All',
+        voice: 'tiny',
+        auto: true,
+        pause: 3.4,
+        gate: 'Normal',
+    };
     try {
         Object.assign(prefs, JSON.parse(localStorage.getItem(voiceKey)));
     } catch {}
+
     let mic = null,
-        speechWorker = null,
-        speechTimer,
-        recordTimer,
-        transcript = '';
+        speechWorker = null;
     function storePrefs() {
         try {
             localStorage.setItem(voiceKey, JSON.stringify(prefs));
@@ -4689,7 +5170,6 @@
         if (helper.hidden) hideAssistant();
     }
     function endSpeech() {
-        clearTimeout(speechTimer);
         speechWorker?.terminate();
         speechWorker = null;
     }
@@ -4769,7 +5249,33 @@
                 },
                 { type: 'checkbox' },
             ),
+            range(
+                'Silence between commands (seconds)',
+                prefs.pause,
+                (v) => {
+                    prefs.pause = v;
+                    tuning();
+                    storePrefs();
+                },
+                3,
+                4,
+                0.1,
+            ),
+            choice(
+                'Microphone sensitivity',
+                prefs.gate,
+                (v) => {
+                    prefs.gate = v;
+                    tuning();
+                    storePrefs();
+                },
+                ['Sensitive', 'Normal', 'Noisy'],
+            ),
+            p(
+                'Speak continuously with a short pause between edits. Stop listening or press Escape to release the microphone. Deletions require review.',
+            ),
             btn('Unload voice and text models', () => {
+                stopRecord();
                 endSpeech();
                 stopPlanner();
                 msg('Model workers released.');
@@ -4854,98 +5360,245 @@
         );
     }
     syncHelper();
-    function stopRecord(discard = false) {
-        if (!mic) return;
-        clearTimeout(recordTimer);
+    // Segment on the audio thread so rendering a page cannot clip the next utterance.
+    function voiceGate() {
+        class LocalGate extends AudioWorkletProcessor {
+            constructor() {
+                super();
+                this.window = new Float32Array(Math.round(sampleRate / 50));
+                this.offset = 0;
+                this.lead = [];
+                this.frames = [];
+                this.voiced = 0;
+                this.quiet = 0;
+                this.noise = 0.002;
+                this.pause = 165;
+                this.level = 0.012;
+                this.port.onmessage = ({ data }) => {
+                    this.pause = data.pause;
+                    this.level = data.level;
+                };
+            }
+            process(inputs) {
+                const mono = inputs[0]?.[0];
+                if (!mono) return true;
+                for (const x of mono) {
+                    this.window[this.offset++] = x;
+                    if (this.offset === this.window.length) {
+                        this.frame(this.window);
+                        this.offset = 0;
+                        this.window = new Float32Array(this.window.length);
+                    }
+                }
+                return true;
+            }
+            frame(samples) {
+                let v = 0;
+                for (const x of samples) v += x * x;
+                const rms = Math.sqrt(v / samples.length);
+                const loud = rms > Math.max(this.level, Math.min(0.055, this.noise * 3));
+                if (!this.frames.length) {
+                    this.lead.push(samples);
+                    if (this.lead.length > 18) this.lead.shift();
+                    if (!loud) {
+                        this.noise = 0.96 * this.noise + 0.04 * rms;
+                        return;
+                    }
+                    this.frames = this.lead;
+                    this.lead = [];
+                } else this.frames.push(samples);
+                if (loud) {
+                    this.voiced++;
+                    this.quiet = 0;
+                    if (this.voiced === 5) this.port.postMessage({ talk: true });
+                } else this.quiet++;
+                if (
+                    this.quiet >= this.pause ||
+                    this.frames.length >= 1250 ||
+                    (this.voiced < 5 && this.quiet > 20)
+                ) {
+                    if (this.voiced >= 5) {
+                        const count = this.frames.length - Math.max(0, this.quiet - 14);
+                        const audio = new Float32Array(count * samples.length);
+                        for (let i = 0; i < count; i++) audio.set(this.frames[i], i * samples.length);
+                        this.port.postMessage({ audio, rate: sampleRate }, [audio.buffer]);
+                    }
+                    this.frames = [];
+                    this.voiced = 0;
+                    this.quiet = 0;
+                }
+            }
+        }
+        registerProcessor('pz-gate', LocalGate);
+    }
+    function stopRecord() {
         const r = mic;
         mic = null;
-        r.discard = discard;
-        r.rec.stop();
-        r.stream.getTracks().forEach((t) => t.stop());
+        if (r) {
+            r.stream?.getTracks().forEach((t) => t.stop());
+            r.node?.disconnect();
+            r.ctx?.close().catch(() => {});
+            r.queue.length = 0;
+            endSpeech();
+        }
         voiceButton.textContent = 'Speak';
+        voiceButton.setAttribute('aria-pressed', 'false');
+        voiceButton.classList.remove('listening');
+        meter.hidden = true;
+    }
+    function tuning() {
+        mic?.node?.port.postMessage({
+            pause: Math.round((+prefs.pause || 3.4) * 50),
+            level: { Sensitive: 0.005, Normal: 0.012, Noisy: 0.029 }[prefs.gate] || 0.012,
+        });
+    }
+    function dispatchVoice(r) {
+        if (r !== mic || !r.ready || !r.queue.length || r.busy) return;
+        const samples = r.queue.shift();
+        r.busy = true;
+        speechWorker.postMessage({ root, model: prefs.voice, samples }, [samples.buffer]);
     }
     async function voiceToggle() {
         if (mic) {
             stopRecord();
             return;
         }
-        if (!prefs.active || job || interaction === 'View only')
+        if (!prefs.active || job || interaction === 'View only' || document.hidden)
             return msg('Enable AI tools in View and return to editing.', true);
-        if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
-            throw Error('Use an HTTPS browser with microphone recording support.');
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode)
+            throw Error('Use a secure HTTPS browser with audio worklet support.');
+        const r = (mic = { queue: [] });
+        const failure = (error) => {
+            if (r !== mic) return;
+            stopRecord();
+            fail(error);
+        };
         try {
-            const rec = new MediaRecorder(stream),
-                chunks = [],
-                r = { stream, rec };
-            mic = r;
-            rec.ondataavailable = (e) => {
-                if (e.data.size) chunks.push(e.data);
+            voiceButton.textContent = 'Stop listening';
+            voiceButton.setAttribute('aria-pressed', 'true');
+            voiceButton.classList.add('listening');
+            meter.hidden = false;
+            meter.textContent = 'Requesting microphone';
+            r.ctx = new AudioContext();
+            await r.ctx.resume();
+            if (mic !== r) return;
+            r.stream = await navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+            });
+            if (mic !== r) {
+                r.stream.getTracks().forEach((t) => t.stop());
+                return;
+            }
+            r.stream.getAudioTracks()[0].onended = () => failure(Error('Microphone disconnected.'));
+            const module = URL.createObjectURL(
+                new Blob(['(' + voiceGate.toString() + ')()'], { type: 'text/javascript' }),
+            );
+            try {
+                await r.ctx.audioWorklet.addModule(module);
+            } finally {
+                URL.revokeObjectURL(module);
+            }
+            if (r !== mic) return;
+            r.node = new AudioWorkletNode(r.ctx, 'pz-gate');
+            tuning();
+            r.node.onprocessorerror = () => failure(Error('Audio capture interrupted.'));
+            r.node.port.onmessage = ({ data }) => {
+                if (r !== mic) return;
+                if (data.talk) {
+                    meter.textContent = 'Hearing speech';
+                    return;
+                }
+                meter.textContent = r.ready ? 'Listening' : 'Preparing voice model';
+                if (r.queue.length >= 5) {
+                    msg('Voice queue full. Wait for current commands before speaking.', true);
+                    return;
+                }
+                const { audio, rate } = data;
+                const samples = new Float32Array(Math.floor((audio.length * 16000) / rate));
+                for (let i = 0; i < samples.length; i++) {
+                    const start = Math.floor((i * rate) / 16000),
+                        end = Math.max(start + 1, Math.floor(((i + 1) * rate) / 16000));
+                    let sum = 0;
+                    for (let j = start; j < end; j++) sum += audio[j];
+                    samples[i] = sum / (end - start);
+                }
+                r.queue.push(samples);
+                dispatchVoice(r);
             };
-            rec.onstop = () => {
-                if (!r.discard && chunks.length) transcribe(new Blob(chunks, { type: rec.mimeType }));
+            r.ctx.createMediaStreamSource(r.stream).connect(r.node);
+            r.node.connect(r.ctx.destination);
+            meter.textContent = 'Preparing voice model';
+            const url = URL.createObjectURL(
+                new Blob(['(' + certificateSpeech.toString() + ')()'], { type: 'text/javascript' }),
+            );
+            try {
+                speechWorker = new Worker(url, { type: 'module' });
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+            speechWorker.onerror = (e) => failure(Error(e.message || 'Voice worker unavailable.'));
+            speechWorker.onmessage = async ({ data }) => {
+                if (mic !== r) return;
+                if (data.error) return failure(Error(data.error));
+                if (data.status) {
+                    meter.textContent = data.status;
+                    return;
+                }
+                if (data.ready) {
+                    r.ready = true;
+                    meter.textContent = 'Listening';
+                    dispatchVoice(r);
+                    return;
+                }
+                try {
+                    while (mic === r && (job || drag)) await new Promise((res) => setTimeout(res, 100));
+                    if (
+                        mic === r &&
+                        !document.hidden &&
+                        data.text &&
+                        prefs.active &&
+                        interaction !== 'View only'
+                    )
+                        await voiceResult(data.text);
+                } catch (e) {
+                    fail(e);
+                } finally {
+                    r.busy = false;
+                    dispatchVoice(r);
+                }
             };
-            rec.start();
-            voiceButton.textContent = 'Stop recording';
-            msg('Listening locally. Click Stop recording when finished. Maximum 20 seconds.');
-            recordTimer = setTimeout(() => stopRecord(), 20000);
+            speechWorker.postMessage({ root, model: prefs.voice });
         } catch (e) {
-            stream.getTracks().forEach((t) => t.stop());
-            mic = null;
-            throw e;
+            failure(e);
         }
     }
-    const voiceButton = btn('Speak', voiceToggle);
-    voiceButton.title = 'Voice command · microphone access required';
-    controls.append(voiceButton);
+    const voiceButton = btn('Speak', voiceToggle, 'voiceControl'),
+        meter = node('span', '', 'voiceMeter');
+    voiceButton.setAttribute('aria-pressed', 'false');
+    meter.hidden = true;
+    meter.setAttribute('role', 'status');
+    voiceButton.title = 'Hands-free English commands · pause between edits · press Escape to stop';
+    controls.append(voiceButton, meter);
     window.addEventListener('pagehide', () => {
-        stopRecord(true);
-        endSpeech();
+        stopRecord();
         stopPlanner();
     });
     document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stopRecord(true);
+        if (document.hidden) stopRecord();
     });
-    function transcribe(blob) {
-        task('Preparing local voice recognition…', async (j) => {
-            const ctx = new OfflineAudioContext(1, 16000, 16000);
-            const samples = (await ctx.decodeAudioData(await blob.arrayBuffer())).getChannelData(0);
-            if (j.cancelled) return;
-            if (samples.length < 3200 || !samples.some((x) => Math.abs(x) > 0.006))
-                throw Error('No clear speech detected.');
-            clearTimeout(speechTimer);
-            if (!speechWorker) {
-                const url = URL.createObjectURL(
-                    new Blob(['(' + certificateSpeech.toString() + ')()'], { type: 'text/javascript' }),
-                );
-                speechWorker = new Worker(url, { type: 'module' });
-                URL.revokeObjectURL(url);
+    window.addEventListener(
+        'keydown',
+        (e) => {
+            if (e.key === 'Escape' && mic) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                stopRecord();
+                msg('Microphone off.');
             }
-            j.abort = { abort: endSpeech };
-            const text = await new Promise((res, rej) => {
-                j.reject = rej;
-                speechWorker.onerror = (e) => {
-                    endSpeech();
-                    rej(Error(e.message));
-                };
-                speechWorker.onmessage = ({ data }) => {
-                    if (data.status) info(data.status);
-                    else if (data.error) {
-                        endSpeech();
-                        rej(Error(data.error));
-                    } else res(data.text);
-                };
-                speechWorker.postMessage({ root, samples, model: prefs.voice });
-            });
-            speechTimer = setTimeout(endSpeech, 180000);
-            if (!text || j.cancelled) return;
-            setTimeout(() => {
-                if (prefs.active && interaction !== 'View only') voiceResult(text);
-            }, 0);
-        });
-    }
+        },
+        true,
+    );
     function voiceResult(text) {
-        transcript = text;
         const cmd = text
             .replace(/[.!?]+$/, '')
             .replace(/^(?:please )?(?:photo ?zone(?: ai)?[, ]+)/i, '')
@@ -4958,6 +5611,14 @@
                 if (members().length > 1) setGroup(true);
             },
             ungroup: () => setGroup(false),
+            'stop listening': stopRecord,
+            'stop recording': stopRecord,
+            group: () => setGroup(true),
+            'duplicate selection': duplicate,
+            'lock selection': selectionLock,
+            'new page': () => sheetNew(false),
+            'duplicate page': () => sheetNew(true),
+            'show signatures': () => open('Signatures'),
             'show qr codes': () => open('QR codes'),
             'show assistant': () => open('Assistant'),
             'show uploads': () => open('Uploads'),
@@ -4981,17 +5642,56 @@
             'show elements': () => open('Elements'),
             'select all': selectAll,
         };
-        if (Object.hasOwn(simple, cmd.toLowerCase())) return simple[cmd.toLowerCase()]();
+        const phrase = cmd
+            .toLowerCase()
+            .replace(/^please\s+/, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        if (Object.hasOwn(simple, phrase)) return simple[phrase]();
+        const pageNumber = phrase.match(/^(?:show|go to|switch to) page (\d+)$/);
+        if (pageNumber && pages()[+pageNumber[1] - 1]) return visit(pages(), +pageNumber[1] - 1);
+        const zoomLevel = phrase.match(/^zoom (?:to )?(\d+)(?:%| percent)$/);
+        if (zoomLevel) return zoomBy(+zoomLevel[1] / 100 / zoom);
+        const selectKind = phrase.match(
+            /^select (?:all )?(text|images?|photos?|shapes?|qr codes?)(?: layers?)?$/,
+        );
+        if (selectKind) {
+            const type = selectKind[1].replace(/s$/, '').replace('photo', 'image').replace('qr code', 'qr');
+            const [one, ...more] = doc.items.filter((t) => !t.hidden && !t.locked && t.type === type);
+            choose(doc.items.indexOf(one));
+            extras = new Set(more);
+            outline();
+            properties();
+            return;
+        }
+        const align = phrase.match(
+            /^(?:align|distribute) (?:selection )?(left|right|top|bottom|across|down|horizontally|vertically)$/,
+        );
+        if (align && members().length >= 2)
+            return groupAction(
+                {
+                    left: 'minX',
+                    right: 'maxX',
+                    top: 'minY',
+                    bottom: 'maxY',
+                    across: 'spaceX',
+                    down: 'spaceY',
+                    horizontally: 'spaceX',
+                    vertically: 'spaceY',
+                }[align[1]],
+            );
+
         memory.prompt = cmd;
         quickInput.value = cmd;
         saveBrief();
-        open('Assistant');
         try {
             const plan = applyCommands(cmd, true);
             if (prefs.auto && !plan.deleted && !/remove|delete|clear|replace/i.test(cmd)) {
                 applyCommands(cmd);
+                msg('Voice · ' + plan.commands.join('; '));
                 return;
             }
+            open('Assistant');
             memory.prompt = plan.commands.join('; ');
             $('brief').value = memory.prompt;
             const b = $('planReview');
@@ -4999,6 +5699,7 @@
             b.replaceChildren(title('Heard'), p(text), ...plan.logs.map((t) => p(t)));
             msg('Review the voice command and choose Apply edits.');
         } catch {
+            open('Assistant');
             if (prefs.planVoice) return writePlan(cmd);
             msg('Check the transcript in Assistant or choose Plan with Qwen for a free-form request.');
         }
@@ -5022,8 +5723,29 @@
             current = null;
             status('Draft unavailable · save a project', true);
         }
-        replace(current?.value || A.fresh());
         expires = current?.expires || 0;
+        replace(current?.value || A.fresh());
+        const params = new URL(location.href),
+            pick = params.searchParams.get('design');
+        if (pick !== null && /^\d+$/.test(pick) && D.layouts[+pick]) {
+            const i = Number(pick);
+            if (current && sheets.length >= 24)
+                status('Project full. Remove a page before adding this design.', true);
+            else {
+                if (current) sheetNew(true);
+                template(i);
+                doc.pageName = D.layouts[i][0].slice(0, 70);
+                if (!current && D.library[i - 32]?.topic)
+                    doc.course =
+                        'In recognition of outstanding work in ' + D.library[i - 32].topic.toLowerCase();
+                open('Templates');
+                saveLater();
+                render();
+                params.searchParams.delete('design');
+                history.replaceState(null, '', params);
+            }
+        }
+
         ui.querySelector('.work').inert = false;
         controls.inert = false;
         ui.querySelector('.top').inert = false;

@@ -64,7 +64,7 @@ const server = http.createServer(async (req, res) => {
             !/^content-aware-fill\/vendor\/ort(?:\.wasm\.min\.js|-wasm-simd-threaded\.(?:wasm|mjs))$/.test(
                 entry,
             ) &&
-            !/^certificate-maker\/(index\.html|llms\.txt|README\.md|LICENSE|THIRD_PARTY_NOTICES\.md|(?:assets|fonts|src|vendor)\/.+)$/.test(
+            !/^certificate-maker\/(index\.html|templates\.html|llms\.txt|README\.md|LICENSE|THIRD_PARTY_NOTICES\.md|(?:assets|fonts|src|vendor)\/.+)$/.test(
                 entry,
             )
         )

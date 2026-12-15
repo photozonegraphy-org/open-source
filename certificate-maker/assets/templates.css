@@ -1,0 +1,326 @@
+body.templateLibrary {
+    margin: 0;
+    background: #f8fafc;
+    color: #132839;
+}
+.tz,
+.tz * {
+    box-sizing: border-box;
+}
+.tz {
+    max-width: 1880px;
+    margin: auto;
+    padding: 36px clamp(18px, 4vw, 68px);
+    font:
+        15px/1.45 system-ui,
+        sans-serif;
+    color: #132839;
+}
+.tz.live {
+    padding-top: 115px;
+}
+.tz header,
+.tz .stats,
+.tz .pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.tz h1,
+.tz h2,
+.tz h3 {
+    font-weight: 650;
+    letter-spacing: -0.038em;
+    line-height: 1.12;
+    color: #112a3b;
+}
+.tz h1 {
+    font-size: clamp(30px, 3.1vw, 48px);
+    margin: 11px 0 18px;
+}
+.tz h2 {
+    font-size: clamp(24px, 2vw, 34px);
+    margin: 0.5em 0;
+}
+.tz h3 {
+    font-size: 24px;
+}
+.tz a {
+    font-weight: 600;
+    color: #02644e;
+    text-decoration: none;
+}
+.tz button,
+.tz input,
+.tz select,
+.tz .primary {
+    font: inherit;
+    font-size: 14px;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px 12px;
+    color: #173348;
+    background: #fff;
+    border: 1px solid #c5d3dc;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.tz button:hover,
+.tz button[aria-pressed='true'] {
+    border-color: #006b55;
+    color: #005343;
+    background: #eaf8f4;
+}
+.tz :focus-visible {
+    outline: 3px solid #027b70;
+    outline-offset: 2px;
+}
+.tz #filters {
+    display: grid;
+    align-items: end;
+    gap: 12px;
+    grid-template-columns: 2fr 1fr 1.25fr 1fr 1fr auto;
+    margin: 14px 0 22px;
+}
+.tz label {
+    min-width: 0;
+    font-weight: 600;
+    font-size: 13px;
+}
+.tz #filters :is(input, select) {
+    width: 100%;
+    display: block;
+    font-weight: 400;
+    margin-top: 6px;
+    cursor: auto;
+}
+.tz .stats {
+    margin-bottom: 16px;
+    color: #496175;
+}
+.tz .cards {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px 16px;
+}
+.tz .tile {
+    position: relative;
+    min-width: 0;
+}
+.tz .card {
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    border: 0;
+    background: none;
+    color: #132839;
+}
+.tz .card:hover {
+    background: none;
+    color: #02644e;
+}
+.tz .picture,
+.tz #hero {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.32;
+    background: #e8edf2;
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+}
+.tz .picture canvas,
+.tz #hero canvas {
+    position: absolute;
+    max-width: 91%;
+    max-height: 86%;
+    width: auto;
+    height: auto;
+    box-shadow: 0 2px 6px #192a3f30;
+    transition: transform 0.2s;
+}
+.tz .picture:hover canvas {
+    transform: scale(1.045);
+}
+.tz .card b,
+.tz .card small {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.tz .card b {
+    margin: 10px 0 3px;
+    font-weight: 620;
+}
+.tz small {
+    color: #506578;
+    font-size: 13px;
+}
+.tz .pin {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 0;
+    width: 32px;
+    min-height: 32px;
+    line-height: 1;
+    font-size: 21px;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px #102d4814;
+}
+.tz .pager {
+    justify-content: center;
+    margin: 36px auto;
+}
+.tz #number {
+    width: 78px;
+}
+.tz .about {
+    border-top: 1px solid #c5d3dc;
+    padding-top: 20px;
+    max-width: 790px;
+    color: #465c70;
+}
+.tz dialog {
+    width: min(1280px, 94vw);
+    max-height: 92dvh;
+    border: 0;
+    border-radius: 14px;
+    color: inherit;
+    padding: 0;
+    overscroll-behavior: contain;
+}
+.tz dialog::backdrop {
+    background: #0a1e31a8;
+}
+body:has(.tz dialog[open]) {
+    overflow: hidden;
+}
+.tz .dialogBody {
+    padding: clamp(18px, 3vw, 44px);
+}
+.tz #close {
+    float: right;
+    position: sticky;
+    top: 10px;
+    z-index: 4;
+    border-radius: 50%;
+    width: 42px;
+    font-size: 22px;
+    padding: 0;
+}
+.tz .details {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(225px, 1fr);
+    align-items: center;
+    gap: 28px;
+    clear: both;
+}
+.tz #palette {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 20px 0;
+    font-weight: 600;
+}
+.tz #palette i {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    border: 1px solid #0002;
+}
+.tz .primary {
+    display: block;
+    text-align: center;
+    font-weight: 650;
+    background: #00674f;
+    color: white;
+    margin: 16px 0;
+    border: 0;
+    padding: 14px;
+}
+.tz #save {
+    margin: 0 6px 5px 0;
+}
+.tz #related {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.tz #galleryMenu {
+    position: fixed;
+    z-index: 90000;
+    background: #fff;
+    padding: 6px;
+    border: 1px solid #d0dae2;
+    border-radius: 9px;
+    box-shadow: 0 5px 32px #11273935;
+}
+.tz #galleryMenu button {
+    display: block;
+    border: none;
+    width: 100%;
+    text-align: left;
+}
+@media (max-width: 1499px) {
+    .tz .cards {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+@media (max-width: 1100px) {
+    .tz #filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .tz .cards,
+    .tz #related {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+@media (max-width: 800px) {
+    .tz .details {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .tz .cards,
+    .tz #related {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .tz .dialogBody {
+        padding-top: 8px;
+    }
+}
+@media (max-width: 580px) {
+    .tz #filters,
+    .tz .cards,
+    .tz #related {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 8px;
+    }
+    .tz .search {
+        grid-column: 1/-1;
+    }
+    .tz .pin {
+        width: 27px;
+        min-height: 27px;
+        font-size: 17px;
+    }
+    .tz .stats {
+        margin-top: 15px;
+    }
+    .tz .pager {
+        gap: 5px;
+    }
+    .tz #number {
+        width: 60px;
+    }
+    .tz button {
+        padding: 7px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .tz .picture canvas {
+        transition: none;
+    }
+}

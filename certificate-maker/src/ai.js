@@ -295,7 +295,10 @@ function certificateSpeech() {
                     },
                 },
             );
-            postMessage({ status: 'Transcribing locally…' });
+            if (!samples) {
+                postMessage({ ready: true });
+                return;
+            }
             const result = await asr(samples, { max_new_tokens: 100, do_sample: false });
             postMessage({ text: result.text.trim() });
         } catch (e) {

@@ -713,6 +713,313 @@ const CertDesign = (() => {
             topic + ' ' + prizes[n] + ' ' + size,
         ]);
     }
+    // Keep historical catalog IDs and their palette assignments stable.
+    themes.push(
+        ['Lagoon', '#f4fcff', '#053b55', '#008e91', 'blue teal green white'],
+        ['Oxblood', '#360d22', '#fffafa', '#efb680', 'dark red maroon peach rose gold'],
+        ['Flint', '#eceff5', '#101932', '#5662ae', 'slate blue grey silver'],
+        ['Paprika', '#ffffff', '#6c1d0c', '#df5524', 'orange red rust'],
+        ['Iris', '#261749', '#f9f5ff', '#c5b1ff', 'dark purple lilac violet'],
+        ['Juniper', '#eaf5ef', '#0a3525', '#45866a', 'mint green forest'],
+        ['Ruby', '#fff6f8', '#731039', '#cb3650', 'pink red garnet'],
+        ['Inkstone', '#0b1820', '#e7f7ff', '#69daca', 'dark black cyan teal'],
+        ['Indigo', '#faf8ff', '#1c2365', '#7156a5', 'blue purple violet lavender'],
+        ['Malachite', '#023832', '#ffffff', '#e3c877', 'dark green gold'],
+        ['Graphite', '#15151a', '#ffffff', '#c0c5d0', 'black white silver'],
+        ['Cerulean', '#ffffff', '#0c2440', '#008cc7', 'blue sky azure'],
+    );
+    const atelier_editions =
+        'Opal Court|North Pier|Sundial|Arc Light|Grand Salon|Meridian|West Gate|Linden|Palazzo|Crescent|Halftone|Charter Hall|Orchard|Strata|Azimuth|Pavilion|Harbor|Atrium|Eclipse|Cliffside|Equinox|Rosette|Starlight|Tribune|Promenade'.split(
+            '|',
+        );
+    const atelier_disciplines = [
+        'Night photography|Fine art portraiture|Photojournalism|Macro photography|Aerial photography|Film editing|Travel photography|Visual storytelling|Fashion photography|Sports photography',
+        'Printmaking|Ceramic arts|Textile design|Architectural drawing|Botanical illustration|Motion graphics|Calligraphy|Art conservation|Furniture design|Industrial design',
+        'Youth orchestra|Jazz performance|Contemporary dance|Theatre production|Songwriting|Choral music|Spoken word|Sound recording|Classical piano|Festival production',
+        'Marine biology|Wildlife conservation|Urban forestry|Climate research|Geology|Space science|Sustainable farming|Wetland restoration|Bird observation|Water conservation',
+        'Financial literacy|Entrepreneurship|Customer experience|Public speaking|Project leadership|Innovation strategy|Business writing|Product management|Employee mentoring|Retail excellence',
+        'Machine learning|Accessibility design|Web development|Creative coding|Game design|Data visualization|Software engineering|Robotics|User research|Digital literacy',
+        'Community health|Youth mentoring|Charity fundraising|Food security|Disaster relief|Animal welfare|Public libraries|Civic leadership|Volunteer service|Community gardens',
+        'Academic research|Early education|Literary translation|Language learning|Mathematics olympiad|Debate society|Student leadership|Science fair|Reading challenge|Teaching practice',
+        'Trail running|Swimming|Team sports|Cycling|Chess tournament|Youth coaching|Athletics|Marathon|Basketball|Football',
+        'Culinary arts|Pastry making|Hospitality|Landscape architecture|Interior design|Jewelry making|Floral design|Travel writing|Poetry|Independent publishing',
+    ].flatMap((x) => x.split('|'));
+    const atelier_distinctions =
+        'Certificate of Appreciation|Certificate of Completion|Award of Distinction|Certificate of Achievement|Certificate of Participation|Jury Selection|Emerging Talent Award|Certificate of Recognition|Leadership Citation|Lifetime Achievement|Annual Fellowship|Mentor of the Year|Gold Medal|Outstanding Contribution|Certificate of Excellence|Special Commendation|Creative Merit Award|Professional Development|Community Impact Award|Honorary Membership'.split(
+            '|',
+        );
+    const atelier_formats = [
+        'A4',
+        'Letter',
+        'A4 portrait',
+        'Square',
+        'A3',
+        'Letter portrait',
+        'Wide',
+        'A5',
+        'Legal',
+        'B5',
+    ];
+    for (let k = 0; k < 50000; k++) {
+        const a = k % 25,
+            b = Math.floor(k / 25) % 100,
+            n = Math.floor(k / 2500);
+        const topic = atelier_disciplines[b],
+            size = atelier_formats[(a * 3 + b * 7 + n) % atelier_formats.length],
+            theme = (a * 7 + b * 3 + n * 11 + 14) % themes.length;
+        const icon = [
+            'Shutter',
+            'Nib',
+            'Music',
+            'Leaf',
+            'Compass',
+            'Orbit',
+            'Heart',
+            'Book',
+            'Trophy',
+            'Gem',
+        ][Math.floor(b / 10)];
+        library.push({ a, b, topic, size, icon, series: 40 + n, style: atelier_editions[a] });
+        layouts.push([
+            atelier_editions[a] + ' · ' + atelier_distinctions[n] + ' · ' + topic,
+            atelier_distinctions[n],
+            layouts[(a + 3 * n + 7) % 30][2],
+            layouts[(a + 2 * b + n + 9) % 30][3],
+            theme,
+            topic + ' ' + size + ' ' + atelier_editions[a],
+        ]);
+    }
+    function atelier(index, theme, size, portrait, extra) {
+        const { a, b, topic, series, icon } = library[index - 32],
+            v = series - 40;
+        const [, title, head, signature] = layouts[index],
+            [, paper, ink, foil] = themes[theme];
+        let [mw, mh] = sizes[size];
+        if (portrait !== undefined && portrait !== mh > mw) [mw, mh] = [mh, mw];
+        const W = 1200,
+            H = (W * mh) / mw,
+            S = Math.min(W, H),
+            items = [];
+        const art = (kind, x, y, w, h, c = foil, props = {}) =>
+            items.push(shape(kind, x * W, y * H, w * W, h * H, c, props));
+        const stamp = (k, x, y, d, c, props) => art(k, x, y, (d * S) / W, (d * S) / H, c, props);
+        const rect = (...args) => art('Rectangle', ...args);
+        const frame = (d, c, stroke) =>
+            art('Frame', 0.5, 0.5, 1 - (2 * d * S) / W, 1 - (2 * d * S) / H, c, { stroke });
+        const word = (copy, x, y, w, h, font = 'inter', c = ink, tracking = 0, align = 'Center') =>
+            items.push(text(copy, x * W, y * H, w * W, h * S, font, c, tracking, align));
+        const family = a % 5,
+            trim = Math.floor(a / 5),
+            detail = elements[10564 + ((a + 25 * b + 2500 * v) % 20000)];
+        const accent = [foil, ink, foil, ink, ink][trim];
+        if (family === 0) {
+            frame(0.018, ink, 9);
+            frame(0.032, foil, 1.8);
+            frame(0.056, ink, 1);
+            for (const y of [0.044, 0.956])
+                art(['Braid', 'Diamond chain', 'Divider', 'Line', 'Wave'][trim], 0.5, y, 0.7, 0.009);
+        } else if (family === 1) {
+            for (const side of [0, 1]) {
+                rect(side ? 0.969 : 0.031, 0.5, 0.062, 1, ink);
+                for (let j = 0; j < 3; j++)
+                    rect(side ? 0.936 - j * 0.006 : 0.064 + j * 0.006, 0.5, 0.002, 1, j === 1 ? ink : foil);
+                for (let j = 0; j < 9; j++)
+                    stamp(
+                        ['Diamond', 'Star', 'Gem', 'Quatrefoil', 'Oval'][trim],
+                        side ? 0.969 : 0.031,
+                        (j + 0.5) / 9,
+                        j % 2 ? 0.012 : 0.024,
+                        foil,
+                    );
+            }
+        } else if (family === 2) {
+            for (const y of [0, 1]) {
+                rect(0.5, y ? 0.968 : 0.032, 1, 0.064, ink);
+                art(
+                    ['Wave', 'Braid', 'Diamond chain', 'Divider', 'Line'][trim],
+                    0.5,
+                    y ? 0.969 : 0.031,
+                    0.76,
+                    0.017,
+                    foil,
+                );
+                rect(0.5, y ? 0.929 : 0.071, 0.98, 0.003, foil);
+            }
+            frame(0.014, foil, 1.5);
+        } else if (family === 3) {
+            for (let i = 0; i < 5; i++) frame(0.019 + i * 0.007, i === 2 ? ink : foil, i === 2 ? 4 : 1);
+            for (let s of [0.066, 0.934])
+                art(['Branch', 'Pillar', 'Leaf', 'Filigree', 'Oak sprig'][trim], s, 0.5, 0.049, 0.48, foil, {
+                    angle: s > 0.5 ? 180 : 0,
+                });
+        } else {
+            for (let u of [0, 1])
+                for (let j = 0; j < 5; j++)
+                    rect(
+                        u ? 0.956 + j * 0.008 : 0.044 - j * 0.008,
+                        0.5,
+                        0.005,
+                        0.76 + j * 0.045,
+                        j % 2 ? foil : ink,
+                    );
+            for (let y of [0.047, 0.953]) {
+                rect(0.5, y, 0.66, 0.003, ink);
+                stamp('Diamond', 0.5, y, 0.026, foil);
+            }
+        }
+        for (let j = 0; j < 4; j++) {
+            let x = j % 2 ? 0.916 : 0.084,
+                y = j > 1 ? 0.913 : 0.087;
+            if (trim === 0) stamp('Corner', x, y, 0.093, foil, { angle: [0, 90, 270, 180][j] });
+            if (trim === 1)
+                for (let r = 0; r < 3; r++)
+                    stamp(
+                        'Diamond',
+                        x + (j % 2 ? -1 : 1) * 0.018 * r,
+                        y,
+                        0.025 - r * 0.006,
+                        r % 2 ? ink : foil,
+                    );
+            if (trim === 2) {
+                stamp('Seal', x, y, 0.056, foil);
+                stamp('Star', x, y, 0.025, paper);
+            }
+            if (trim === 3) stamp(detail, x, y, 0.066, foil, { mono: true });
+            if (trim === 4) stamp('Deco', x, y, 0.074, foil, { angle: [0, 90, 270, 180][j] });
+        }
+        const align = ['Center', 'Left', 'Center', 'Right'][v % 4],
+            px = align === 'Left' ? 0.145 : align === 'Right' ? 0.855 : 0.5;
+        const main = (s, y, h, font, c, tracking = 0) => word(s, 0.5, y, 0.718, h, font, c, tracking, align);
+        const placement = Math.floor(v / 5);
+        if (placement === 1) {
+            // Split the title panel and the issuer's monogram with fine inset rules.
+            rect(0.5, 0.242, 0.736, 0.227, ink);
+            for (const y of [0.145, 0.34]) rect(0.5, y, 0.709, 0.0018, foil);
+            const edge = align === 'Right' ? 0.778 : 0.222;
+            stamp('Star ring', edge, 0.242, 0.128, foil);
+            stamp(icon, edge, 0.242, 0.068, paper);
+            const titleX = align === 'Right' ? 0.425 : 0.575;
+            word(extra.org || 'THE AWARDS COUNCIL', titleX, 0.185, 0.512, 0.017, 'inter', paper, 2.2);
+            word(extra.title || title, titleX, 0.262, 0.515, 0.069, head, paper);
+            word(topic.toUpperCase(), 0.5, 0.418, 0.694, 0.023, 'inter', ink, 2.8);
+            for (let s of [-1, 1]) rect(0.5 + s * 0.186, 0.466, 0.315, 0.002, foil);
+            stamp('Quatrefoil', 0.5, 0.466, 0.03, foil);
+            main('IN RECOGNITION OF', 0.513, 0.016, 'inter', ink, 2);
+            main('{{name}}', 0.591, 0.085, signature, ink);
+            main('{{course}}', 0.677, 0.028, 'lora', ink);
+        } else if (placement === 2) {
+            // Editorial folio with a separate vertical issue column.
+            const left = align !== 'Right',
+                col = left ? 0.208 : 0.792,
+                body = left ? 0.604 : 0.396;
+            rect(col, 0.5, 0.169, 0.735, ink);
+            for (const s of [-1, 1]) rect(col + s * 0.073, 0.5, 0.0015, 0.71, foil);
+            stamp('Engraving', col, 0.243, 0.118, foil);
+            stamp('Oval', col, 0.243, 0.092, ink);
+            stamp(icon, col, 0.243, 0.054, paper);
+            for (const y of [0.376, 0.62]) {
+                rect(col, y, 0.094, 0.002, foil);
+                stamp('Diamond', col, y, 0.017, foil);
+            }
+            word('ISSUED ON', col, 0.445, 0.124, 0.014, 'inter', paper, 1.2);
+            word('{{date}}', col, 0.499, 0.124, 0.024, 'inter', paper);
+            word('{{code}}', col, 0.555, 0.122, 0.017, 'inter', paper, 1.1);
+            if (extra.qr) items.push({ ...qr(col * W, H * 0.735, 0.118 * S), qrSolid: true });
+            else {
+                stamp('Star ring', col, 0.742, 0.106, foil);
+                stamp('Star', col, 0.742, 0.052, paper);
+            }
+            const colText = (s, y, h, f = 'inter', space = 0) =>
+                word(s, body, y, 0.504, h, f, ink, space, align);
+            colText(extra.org || 'THE AWARDS COUNCIL', 0.177, 0.02, 'inter', 2.5);
+            rect(body, 0.218, 0.512, 0.002, foil);
+            colText(extra.title || title, 0.31, 0.084, head);
+            colText(topic.toUpperCase(), 0.397, 0.024, 'inter', 1.4);
+            colText('PRESENTED WITH HONOR TO', 0.493, 0.016, 'inter', 1.3);
+            colText('{{name}}', 0.577, 0.084, signature);
+            colText('{{course}}', 0.683, 0.028, 'lora');
+            art('Divider', body, 0.778, 0.364, 0.018, foil);
+            colText('AWARDS COMMITTEE', 0.839, 0.015, 'inter', 2.3);
+            return { index, theme, paper, mw, mh, items };
+        } else if (placement === 3) {
+            // Symmetric crest, citation ribbon and a two-part name rule.
+            const crest = 0.187;
+            for (const side of [-1, 1]) {
+                for (const [i, dy] of [-0.006, 0.006].entries())
+                    rect(0.5 + side * 0.208, crest + dy, 0.277, i ? 0.002 : 0.004, i ? ink : foil);
+                stamp('Diamond', 0.5 + side * 0.351, crest, 0.022, ink);
+            }
+            stamp('Sunburst', 0.5, crest, 0.134, foil);
+            stamp('Oval', 0.5, crest, 0.103, ink);
+            stamp(icon, 0.5, crest, 0.064, paper);
+            word(extra.org || 'THE AWARDS COUNCIL', 0.5, 0.286, 0.65, 0.016, 'inter', ink, 3);
+            word(extra.title || title, 0.5, 0.359, 0.69, 0.075, head);
+            rect(0.5, 0.455, 0.51, 0.054, ink);
+            for (const s of [-1, 1]) stamp('Diamond', 0.5 + s * 0.269, 0.455, 0.031, foil);
+            word(topic.toUpperCase(), 0.5, 0.455, 0.473, 0.021, 'inter', paper, 2.4);
+            word('PRESENTED TO', 0.5, 0.519, 0.54, 0.016, 'inter', ink, 2);
+            word('{{name}}', 0.5, 0.59, 0.71, 0.085, signature);
+            rect(0.5, 0.651, 0.45, 0.002, foil);
+            word('{{course}}', 0.5, 0.684, 0.69, 0.025, 'lora');
+        } else {
+            const offset = ((b % 10) - 4.5) * 0.0015;
+            if (v % 4 === 0 || v % 4 === 2) {
+                stamp(icon, 0.5, 0.148, 0.079, foil);
+                word(extra.org || 'THE AWARDS COUNCIL', 0.5, 0.218, 0.65, 0.019, 'inter', ink, 3);
+            } else {
+                stamp(icon, px === 0.145 ? 0.812 : 0.188, 0.183, 0.083, foil);
+                word(
+                    extra.org || 'THE AWARDS COUNCIL',
+                    px === 0.145 ? 0.44 : 0.56,
+                    0.172,
+                    0.597,
+                    0.024,
+                    'inter',
+                    ink,
+                    2,
+                    align,
+                );
+                rect(px === 0.145 ? 0.44 : 0.56, 0.22, 0.597, 0.003, foil);
+            }
+            main(extra.title || title, 0.312 + offset, 0.082, head, ink);
+            main(topic.toUpperCase(), 0.389 + offset, 0.023, 'inter', ink, 2.1);
+            if (v % 5 === 0) art('Divider', 0.5, 0.439, 0.41, 0.012);
+            else if (v % 5 === 1) rect(0.5, 0.44, 0.72, 0.003);
+            else if (v % 5 === 2) art('Diamond chain', 0.5, 0.44, 0.35, 0.01);
+            else for (let s of [-1, 1]) rect(0.5 + s * 0.191, 0.44, 0.334, 0.002, accent);
+            main(
+                [
+                    'PRESENTED TO',
+                    'AWARDED TO',
+                    'WITH GRATITUDE TO',
+                    'IN RECOGNITION OF',
+                    'PRESENTED WITH HONOR TO',
+                ][v % 5],
+                0.482,
+                0.017,
+                'inter',
+                ink,
+                2,
+            );
+            main('{{name}}', 0.56, 0.089, signature, ink);
+            main('{{course}}', 0.652, 0.03, 'lora', ink);
+        }
+        for (const [x, t, cap] of [
+            [0.26, '{{date}}', 'ISSUED ON'],
+            [0.74, '{{code}}', 'CREDENTIAL ID'],
+        ]) {
+            word(t, x, 0.789, 0.219, 0.023);
+            rect(x, 0.818, 0.213, 0.0018, accent);
+            word(cap, x, 0.852, 0.22, 0.015, 'inter', ink, 1.6);
+        }
+        if (extra.qr) items.push(qr(0.5 * W, 0.809 * H, 0.14 * S));
+        else {
+            stamp(['Engraving', 'Seal', 'Star ring', 'Sunburst', 'Oval'][v % 5], 0.5, 0.808, 0.156, foil);
+            stamp('Oval', 0.5, 0.808, 0.111, ink);
+            stamp(detail, 0.5, 0.808, 0.078, paper, { mono: true });
+        }
+        return { index, theme, paper, mw, mh, items };
+    }
     function collection(index, theme, size, portrait, extra) {
         const { a, b, icon, series, topic } = library[index - 32],
             [, label, head, script] = layouts[index];
@@ -1082,6 +1389,7 @@ const CertDesign = (() => {
         portrait = index >= 32 ? undefined : index === 12 || index === 17,
         extra = {},
     ) {
+        if (index >= 60532) return atelier(index, theme, size, portrait, extra);
         if (index >= 32) return collection(index, theme, size, portrait, extra);
         const [, , head, script] = layouts[index],
             title = extra.title || layouts[index][1],

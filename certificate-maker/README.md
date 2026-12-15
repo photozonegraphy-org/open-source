@@ -2,9 +2,9 @@
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
 
-Create certificates, awards and circular badges in the browser. Start with 60,532 editable layouts, 14 color themes, 30,564 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+Create certificates, awards and circular badges in the browser. Start with 110,532 editable layouts, 26 color themes, 30,564 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
 
-The collection includes 32 starting layouts, 500 earlier variants and two more collections of 5,000 variants each, combining 25 families with 20 subjects and 10 award editions per collection, plus 50,000 variations of 25 families across 100 subjects and 20 awards. The artwork library includes 64 core symbols and 30,500 procedural vectors. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
+The collection includes 32 starting layouts, 500 earlier variants and two more collections of 5,000 variants each, combining 25 families with 20 subjects and 10 award editions per collection, plus 50,000 variations of 25 families across 100 subjects and 20 awards. Another 50,000 designs pair 25 frame styles with 100 new topics and 20 distinctions. The variants share layout systems. The artwork library includes 64 core symbols and 30,500 procedural vectors. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
 
 Use Ctrl/Cmd+K inside the editor for commands. Try “Add a round shape in the top right corner” or “Change the name to Alymo Laiba”. Separate edits with semicolons for a single undo step. Direct commands use English patterns. The optional embedding models rank candidate edits and symbols for review. They do not execute generated code.
 
@@ -29,7 +29,7 @@ Mina Patel,Photography,15 December 2026,Studio A,1234567890
 
 Use {{name}}, {{course}}, {{date}}, {{team}}, {{number}} and {{code}} in text layers. Codes are ten decimal digits. Missing IDs use Web Crypto with rejection sampling and a per-register uniqueness check. Supplied codes are validated. Matching names retain IDs in occurrence order when a list is reapplied. For duplicate names or repeated imports, supply the correct code column explicitly.
 
-Enter an issuer URL such as `https://example.org/verify/{code}`. A trailing ten-digit example ID is converted to the placeholder. Place the QR on the page. Each output uses the same layout with the current row's link. A four-module white margin is included. Check for other layers covering the QR. Print and scan a sample at its final size.
+Enter an issuer URL such as `https://example.org/verify/{code}`. A trailing ten-digit example ID is converted to the placeholder. Place the QR on the page. Each output uses the same layout with the current row's link. A four-module clear margin is included. Check for other layers covering the QR. Print and scan a sample at its final size.
 
 Download the register and import it into a verification system you administer. There is no database write, global ID reservation, revocation or digital signing. PhotoZone's public verification route only recognizes records previously registered with PhotoZone. A link alone does not authenticate a document. Only issue certificates on behalf of authorized organizations.
 
@@ -50,7 +50,7 @@ Run `node certificate-maker/tests/data.cjs` for font, project, URL and batch che
 See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 
-- 60,532 editable certificate templates with typo-tolerant topic, format and color search
+- 110,532 editable certificate templates with typo-tolerant topic, format and color search
 - 30,564 vector elements and 1,470 locally hosted font families
 - A4, Letter, square, Instagram and custom dimensions
 - Optional on-device neural recommendations and command editing
@@ -60,9 +60,9 @@ See [third-party notices](THIRD_PARTY_NOTICES.md).
 - 24-hour local drafts, command history and editable project files
 
 How do I find a specific certificate design?
-Search Templates for “red photography certificate of appreciation”, “navy diploma” or “Instagram square”. Results use award wording, subject, colors and format. The search tolerates common misspellings. Browse up to 60 templates per page. Choose one to see four similar layouts, or star designs for your next session. Choosing a template replaces the current design and keeps your recipient list.
+Search Templates for “red photography certificate of appreciation”, “navy diploma” or “Instagram square”. Results use award wording, subject, colors and format. The search tolerates common misspellings. The editor sidebar shows up to 60 templates per page. Choose one to see four similar layouts, or star designs for your next session. Choosing a template replaces the current design and keeps your recipient list.
 Can I add my own logo to a QR code?
-Select the QR layer, choose Upload QR logo and use a SVG, PNG, JPEG, WebP, AVIF, GIF or BMP image. Adjust the logo from 8% to 18% of the code width. Logo mode uses high error correction and a white backing. A small printed code, long address or large logo can still fail to scan. Test each exported link on a phone at the intended print size.
+Select the QR layer, choose Upload QR logo and use an SVG, PNG, JPEG, WebP, AVIF, GIF or BMP image. Adjust the logo from 8% to 18% of the code width. Logo mode uses high error correction and an optional white backing. A small printed code, long address or large logo can still fail to scan. Test each exported link on a phone at the intended print size.
 How do AI suggestions work?
 Suggest element with AI ranks artwork using a local neural model. Pick an element to add it to the page and see similar symbols. Previous suggestion sets remain in the Assistant for up to 24 hours in this browser, subject to available storage. Clear commands removes them. Plan custom edits uses a separate browser language model on supported devices. Review suggested commands before applying. Model support varies by browser and hardware.
 How do I arrange layers and prepare a print file?
@@ -86,7 +86,7 @@ Open View for higher contrast, larger controls, reduced motion and a plain canva
 - PDF and SVG design import with editable text recovery
 - Object context menus, persistent groups, locking, cropping and keyboard shortcuts
 - 4,470 font faces in 1,470 families with weight and italic choices
-- Optional on-device English voice commands with Whisper Tiny or Base
+- Continuous local English voice commands with Whisper Tiny or Base and adjustable silence detection
 - Floating PhotoZone AI with configurable tips and 5,760 command recipes
 
 Can I edit an existing PDF or SVG certificate?
@@ -94,7 +94,7 @@ Choose Import design for an original or licensed PDF or SVG. The editor can reco
 
 
 How do I crop, group and lock items?
-Right-click the canvas or press Shift+F10. Choose Crop image to drag a photo within its frame, or use Crop element to trim vector edges. Shift-click layers, then choose Group. Use Ctrl or Command with G to group, and add Shift to ungroup. Lock protects the object from accidental edits. Right-click a locked item to unlock it. The interaction selector switches between Edit, Select, Pan and View only. View only is a local editing preference, not access control.
+Right-click the canvas or press Shift+F10. Choose Crop image to drag a photo within its frame, or use Crop element to trim vector edges. Drag a box around layers or Shift-click them, then choose Group. In Select mode you can start the box on any item. Right-click outside the canvas for workspace commands. Use Ctrl or Command with G to group, and add Shift to ungroup. Lock protects the object from accidental edits. Right-click a locked item to unlock it. The interaction selector switches between Edit, Select, Pan and View only. View only is a local editing preference, not access control.
 
 
 Can I design several pages and password-protect a PDF?
@@ -102,8 +102,19 @@ Pages holds up to 24 designs per project. Share a recipient list across pages or
 
 
 Can I use English voice commands without uploading audio?
-Choose a Whisper model in View, then select Speak and allow microphone access. Stop after a short phrase such as “Add a red circle in the top right corner”. The microphone stops after 20 seconds. Recognition runs in this browser. The first use downloads model files and a shared runtime. Review the transcript, correct any mistakes and apply it. Navigation phrases such as “zoom in” work directly. Use Plan with Qwen for more complex requests. Unsupported commands may need manual editing. Hide PhotoZone AI or turn off AI tools in View.
+Choose Whisper Tiny or Base under View, select Speak and allow microphone access. Pause for 3–4 seconds after each command. Recognition runs in the browser while the microphone keeps listening. Validated edits apply by default. Turn off automatic application to review them first. Commands that remove content need review. Select Stop listening, press Escape or hide the tab to stop capture. The first session downloads the selected model and runtime. English recognition can make mistakes. Use Undo to reverse an edit.
 
 
 How can I personalize certificates in bulk?
 Upload a CSV with recipient details, add merge fields and generate a unique QR link for each person. Search 5,760 command recipes in Assistant, customize them and check a command across all project pages before applying. Text controls include a searchable font list with 4,470 faces from 1,470 families, bold, italic, underline, strikethrough, highlighting, tracking and a point-based height limit. Text automatically shrinks to fit its box.
+
+
+## Template gallery and signature tools
+
+[Browse certificate templates](https://opensource.photozonegraphy.com/certificate-maker/templates.html) · [Website gallery](https://photozonegraphy.com/tools/certificate-templates)
+
+The full gallery shows up to 200 templates per page. Search by topic and combine filters for theme, award type, size and orientation. Open a preview for dimensions, colors and 40 similar designs. Customize opens the editor and adds a page to an existing draft. The compact editor panel still shows 60 results at a time.
+
+Open Signatures to draw with a mouse or pen, type a name or upload a scan. Set the ink color, paper threshold and stroke strength, then choose Remove paper & enhance. For complex backgrounds, try optional on-device AI isolation and check fine strokes before export. Use only authorized signatures. A signature image does not provide digital identity verification.
+
+QR backgrounds are transparent by default. Choose a solid fill for a dark or busy page. Adjust module colors, finder squares, gradient direction, rounding, logo plate and clear margin. Scan each final design at print size.

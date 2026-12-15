@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" href="data:," />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Certificate Templates | PhotoZone Graphy</title>
+        <meta
+            name="description"
+            content="Browse 110,532 editable certificate designs by color, occasion, subject and size. Preview matching layouts and customize a certificate with names, signatures and QR codes."
+        />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        <link
+            rel="canonical"
+            href="https://opensource.photozonegraphy.com/certificate-maker/templates.html"
+        />
+        <link rel="stylesheet" href="./assets/templates.css?v=110532" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": "PhotoZone Certificate Templates",
+                "url": "https://opensource.photozonegraphy.com/certificate-maker/templates.html",
+                "inLanguage": "en",
+                "description": "Search editable certificate templates by subject, paper size, orientation, color palette and award type.",
+                "mainEntity": { "@type": "ItemList", "name": "Certificate layouts", "numberOfItems": 110532 }
+            }
+        </script>
+        <script defer src="../qr-generator/vendor/qrcode.js"></script>
+        <script defer src="./vendor/opentype.min.js"></script>
+        <script defer src="./src/designs.js?v=110532"></script>
+        <script defer src="./src/art.js?v=110532"></script>
+        <script defer src="./src/render.js?v=110532"></script>
+        <script defer src="./src/templates.js?v=110532"></script>
+    </head>
+    <body class="templateLibrary">
+        <main class="tz">
+            <header>
+                <div>
+                    <a id="editor" href="./">← Certificate Maker</a>
+                    <h1>Certificate templates</h1>
+                </div>
+                <button id="saved" aria-pressed="false">Saved designs</button>
+            </header>
+            <form id="filters" role="search">
+                <label class="search"
+                    >Search designs<input
+                        type="search"
+                        id="q"
+                        placeholder="Try red photography, graduation, leadership…"
+                        maxlength="140"
+                /></label>
+                <label>Theme<select id="theme"></select></label
+                ><label>Award type<select id="purpose"></select></label>
+                <label>Page size<select id="size"></select></label
+                ><label>Orientation<select id="shape"></select></label> <button type="reset">Reset</button>
+            </form>
+            <div class="stats">
+                <span id="count" role="status"></span
+                ><select id="sort" aria-label="Sort designs">
+                    <option>Featured</option>
+                    <option>Newest</option>
+                    <option>Originals first</option>
+                    <option>Name A–Z</option>
+                </select>
+            </div>
+            <div class="cards" id="cards"></div>
+            <nav class="pager" aria-label="Template pages">
+                <button id="previous">Previous</button
+                ><label>Page <input id="number" type="number" min="1" /></label><span id="total"></span
+                ><button id="next">Next</button>
+            </nav>
+            <section class="about">
+                <h2>From one award to a full class</h2>
+                <p>
+                    Choose a layout to preview its typography, size and colors. Each design opens in the
+                    editor. If you have a draft, the design becomes a new page. Personalize it with a roster,
+                    transparent verification QR codes or an authorized signature. Export as PDF, PNG, JPEG or
+                    SVG.
+                </p>
+                <p>
+                    These original layout families include programmatically arranged variations. Sample text
+                    and IDs are placeholders. Saved designs stay in this browser.
+                </p>
+            </section>
+            <dialog id="preview" aria-labelledby="selectionTitle">
+                <div class="dialogBody">
+                    <button id="close" aria-label="Close preview">×</button>
+                    <div class="details">
+                        <div id="hero"></div>
+                        <div>
+                            <small id="family"></small>
+                            <h2 id="selectionTitle"></h2>
+                            <p id="subject"></p>
+                            <p id="dimensions"></p>
+                            <div id="palette"></div>
+                            <a id="use" class="primary">Customize this design →</a
+                            ><button id="save">Save design</button
+                            ><button id="share">Copy preview link</button>
+                        </div>
+                    </div>
+                    <h3>Similar designs</h3>
+                    <div id="related" class="cards"></div>
+                </div>
+            </dialog>
+            <div id="galleryMenu" hidden></div>
+        </main>
+    </body>
+</html>
