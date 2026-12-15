@@ -110,7 +110,10 @@ const { chromium } = require('playwright-core'),
                         for (let time of [1, 6 + wav.duration]) {
                             const s = ctx.createBufferSource();
                             s.buffer = wav;
-                            s.connect(a);
+                            const gain = ctx.createGain();
+                            gain.gain.value = time === 1 ? 1 : 0.025;
+                            s.connect(gain);
+                            gain.connect(a);
                             s.start(ctx.currentTime + time);
                         }
                         return a.stream;

@@ -8,6 +8,8 @@ Notable changes to the PhotoZone Graphy open-source collection are documented he
 
 ## [Unreleased]
 
+- Certificate Maker adds proportional group scaling, shape replacement, voice input diagnostics, an enlarged gallery preview, 72,000 layout variants, 120,000 procedural ornaments, 21 marks, 9,000 font faces and 80,000 command combinations.
+
 - Certificate Maker gains a dedicated gallery with 50,000 additional layout variants and 12 new palettes, continuous voice editing, transparent gradient QR codes, signature cleanup, workspace menus and drag selection.
 
 - Certificate Maker adds 50,000 layout variants, 20,000 ornaments, 3,000 font faces, canvas context menus, grouping, voice commands, multi-page projects, PDF and SVG import, and optional password-protected PDF export.

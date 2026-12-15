@@ -223,7 +223,7 @@
                 return b ? gcd(b, a % b) : a;
             }
             while (n && gcd(n, step) !== 1) step++;
-            results = results.map((_, i) => results[(i * step + Math.min(60532, n - 1)) % n]);
+            results = results.map((_, i) => results[(i * step + Math.min(110532, n - 1)) % n]);
         } else if (sort === 'Newest') results.reverse();
         else if (sort === 'Name A–Z') results.sort((a, b) => meta[a].name.localeCompare(meta[b].name));
         const pages = Math.max(1, Math.ceil(results.length / per));
@@ -265,13 +265,76 @@
         }
         return buckets.reverse().flat().slice(0, 40);
     }
+    const detail = dialog.querySelector('.details'),
+        bar = node('div', '', 'previewBar'),
+        caption = node('strong', 'Design preview'),
+        back = node('button', '‹'),
+        forward = node('button', '›'),
+        zoom = node('button', '⤢');
+    for (const [button, name] of [
+        [back, 'Previous design'],
+        [forward, 'Next design'],
+        [zoom, 'Enlarge preview'],
+    ]) {
+        button.title = name;
+        button.setAttribute('aria-label', name);
+    }
+    bar.append(caption, back, forward, zoom, $('close'));
+    detail.before(bar);
+    const pair = node('p');
+    pair.id = 'fontPair';
+    $('dimensions').after(pair);
+    function zoomPreview() {
+        const on = detail.classList.toggle('zoom');
+        zoom.setAttribute('aria-pressed', String(on));
+        zoom.setAttribute('aria-label', on ? 'Reduce preview' : 'Enlarge preview');
+        dialog.scrollTop = 0;
+    }
+    $('hero').onclick = zoom.onclick = zoomPreview;
+    function adjacent(step) {
+        const idx = results.indexOf(current);
+        if (!results.length) return;
+        preview(results[(Math.max(0, idx) + step + results.length) % results.length]);
+    }
+    back.onclick = () => adjacent(-1);
+    forward.onclick = () => adjacent(1);
+    dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            adjacent(e.key === 'ArrowLeft' ? -1 : 1);
+        }
+    });
+    let outside = false;
+    function backdrop(e) {
+        const b = dialog.getBoundingClientRect();
+        return (
+            e.target === dialog &&
+            (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
+        );
+    }
+    dialog.addEventListener('pointerdown', (e) => {
+        outside = e.button === 0 && backdrop(e);
+    });
+    dialog.addEventListener('click', (e) => {
+        if (outside && backdrop(e)) dialog.close();
+        outside = false;
+    });
     function preview(i) {
         current = i;
+        detail.classList.remove('zoom');
+        zoom.setAttribute('aria-pressed', 'false');
+        zoom.setAttribute('aria-label', 'Enlarge preview');
         const m = meta[i],
             t = D.themes[m.theme];
         $('family').textContent = m.style + ' / ' + m.shape;
         $('selectionTitle').textContent = m.title;
         $('subject').textContent = m.topic || m.name;
+        pair.textContent =
+            'Fonts · ' +
+            [...new Set([m.head, m.script])]
+                .map((s) => s.replaceAll('-', ' ').replace(/\b\w/g, (c) => c.toUpperCase()))
+                .join(' / ');
+        back.disabled = forward.disabled = results.length < 2;
         $('dimensions').textContent =
             m.size + ' · ' + m.w + ' × ' + m.h + ' mm · ' + D.make(i).items.length + ' editable layers';
         $('palette').replaceChildren(
@@ -307,6 +370,7 @@
     };
     $('close').onclick = () => dialog.close();
     dialog.onclose = () => {
+        menu.hidden = true;
         clear('related');
         $('hero').replaceChildren();
         url();

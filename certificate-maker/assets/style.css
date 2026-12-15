@@ -1314,3 +1314,393 @@ body:has(.pzcert) {
         }
     }
 }
+
+/* Keep wheels, touch panning and keyboard scrolling available on all panels. */
+html:has(.pzcert),
+body:has(.pzcert),
+.pzcert * {
+    scrollbar-width: none;
+}
+html:has(.pzcert)::-webkit-scrollbar,
+body:has(.pzcert)::-webkit-scrollbar,
+.pzcert *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+.pzcert {
+    --ink: #152434;
+    --dim: #526172;
+    --line: #d6dee6;
+    --active: #00654c;
+    --soft: #e8f5ef;
+    background: #f6f8fa;
+}
+.pzcert .studio {
+    border-radius: 8px;
+    box-shadow: 0 1px 3px #23364c09;
+    isolation: isolate;
+}
+.pzcert .studio :is(h2, h3) {
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+.pzcert .studio button {
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.pzcert .top,
+.pzcert .modeTools,
+.pzcert .util,
+.pzcert .bottom,
+.pzcert .commandBar {
+    min-width: 0;
+    max-width: 100%;
+    gap: 6px;
+}
+.pzcert .studio .modeTools {
+    background: #fff;
+}
+.pzcert #rail {
+    background: #192937;
+    padding: 8px 5px;
+}
+.pzcert #rail button {
+    font-size: 11px;
+    min-height: 54px;
+    flex-shrink: 0;
+    gap: 4px;
+    padding: 7px 0;
+    color: #dce6ed;
+    border: 1px solid transparent;
+    box-shadow: none;
+    transition: background 0.14s;
+}
+.pzcert #rail button:hover,
+.pzcert #rail button[aria-pressed='true'] {
+    background: #324654;
+    color: #fff;
+    box-shadow: inset 3px 0 #74d8bb;
+}
+.pzcert .studio #rail svg {
+    filter: none;
+    stroke-width: 1.65;
+}
+.pzcert #options,
+.pzcert #properties,
+.pzcert .middle,
+.pzcert .work {
+    min-height: 0;
+    min-width: 0;
+}
+.pzcert #options,
+.pzcert #properties {
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 14px;
+}
+.pzcert :is(#properties, #options) :is(button, select, input, textarea, label, details, summary, p) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.pzcert :is(#options, #properties) .row {
+    flex-wrap: wrap;
+}
+.pzcert .studio .row select {
+    max-width: 100%;
+    text-overflow: ellipsis;
+}
+.pzcert :is(#options, #properties) .row button {
+    height: auto;
+    white-space: normal;
+}
+.pzcert .studio #viewport {
+    background: #e9edf1;
+}
+.pzcert #page {
+    box-shadow:
+        0 2px 5px #1f344626,
+        0 0 0 1px #20354616;
+}
+.pzcert .studio .commandBar {
+    background: white;
+    padding: 7px 10px;
+    border-block: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+}
+.pzcert .studio .commandBar input {
+    flex: 1 1 100px;
+    min-width: 0;
+    background: #f6f8fa;
+    border: 1px solid #dce2e9;
+}
+.pzcert .studio #rail [data-tool='Assistant'],
+.pzcert .studio button:is(.aiAction, .spark, .voiceControl) {
+    background: #243a49;
+    color: #fff;
+    border: 1px solid #334e61;
+    box-shadow: none;
+    letter-spacing: 0;
+    transition:
+        background-color 0.17s,
+        color 0.17s;
+}
+.pzcert .studio #rail [data-tool='Assistant'] {
+    background: none;
+    border-color: transparent;
+}
+.pzcert .studio #rail [data-tool='Assistant'][aria-pressed='true'],
+.pzcert .studio #rail [data-tool='Assistant']:hover {
+    background: #324654;
+    box-shadow: inset 3px 0 #74d8bb;
+}
+.pzcert .studio button:is(.aiAction, .spark, .voiceControl):hover {
+    background: #11574d;
+    color: white;
+    box-shadow: none;
+    border-color: #11574d;
+}
+.pzcert .studio .floatingAI button.spark {
+    border-radius: 6px;
+    background: white;
+    color: #213c4c;
+    box-shadow: 0 1px 3px #20334720;
+    border: 1px solid #bacbd6;
+}
+.pzcert .studio .floatingAI button.spark:hover {
+    background: #edf6f4;
+    color: #005745;
+}
+.pzcert .studio button.spark svg,
+.pzcert .studio #rail [data-tool='Assistant'] svg {
+    stroke: currentColor;
+    fill: none;
+    filter: none;
+    animation: none;
+    color: inherit;
+}
+.pzcert .studio button.spark svg {
+    color: #89ebc7;
+}
+.pzcert .studio .floatingAI button.spark svg {
+    color: #006750;
+}
+.pzcert .studio .voiceControl.listening {
+    background: #8c2b3b;
+    color: white;
+}
+.pzcert .micLevel {
+    width: 64px;
+    max-width: 18vw;
+    height: 14px;
+    accent-color: #037158;
+}
+.pzcert .studio .voiceMeter:before {
+    display: none;
+}
+.pzcert .studio .voiceMeter {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.pzcert .studio .modeTools label {
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+.pzcert .studio #selection [data-handle] {
+    touch-action: none;
+}
+.pzcert .studio .middle .util {
+    flex-wrap: wrap;
+}
+.pzcert .studio .bottom .row {
+    max-width: 100%;
+}
+.pzcert .studio #recipient {
+    min-width: 0;
+    max-width: min(240px, 48vw);
+}
+@media (min-width: 1251px) {
+    .pzcert .work {
+        grid-template-columns: 80px clamp(231px, 18vw, 290px) minmax(0, 1fr) clamp(250px, 17.9vw, 296px);
+    }
+    .pzcert.live .studio:not(:fullscreen) .top {
+        padding-left: max(14px, calc(94px - 2vw));
+    }
+}
+@media (min-width: 851px) {
+    .pzcert .studio:fullscreen {
+        display: flex;
+        flex-direction: column;
+    }
+    .pzcert .studio:fullscreen .work {
+        flex: 1;
+        height: auto;
+    }
+    .pzcert .studio:not(:fullscreen) .work {
+        height: clamp(595px, calc(100dvh - 215px), 1050px);
+    }
+    .pzcert .studio .middle {
+        overflow: hidden;
+    }
+    .pzcert .studio :is(.top, .modeTools, .util) button {
+        min-height: 32px;
+        padding: 6px 10px;
+    }
+}
+@media (max-width: 1020px) {
+    .pzcert #rail button {
+        padding: 5px 7px;
+        min-width: 69px;
+        min-height: 49px;
+    }
+    .pzcert .studio #rail {
+        max-width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        overscroll-behavior-x: contain;
+    }
+}
+@media (max-width: 600px) {
+    .pzcert .studio .commandBar {
+        flex-wrap: wrap;
+    }
+    .pzcert .studio .commandBar input {
+        flex-basis: 100%;
+        order: 3;
+        width: 100%;
+    }
+    .pzcert .studio .commandBar button {
+        flex: 1 1 auto;
+    }
+    .pzcert #options,
+    .pzcert #properties {
+        padding: 10px;
+    }
+    .pzcert .studio .modeTools {
+        padding: 7px 9px;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .pzcert .studio .top {
+        flex-wrap: wrap;
+    }
+    .pzcert .studio .top > .row {
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+    .pzcert .studio .top button {
+        padding-inline: 7px;
+    }
+    .pzcert .studio .util .row {
+        flex-wrap: wrap;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .pzcert .studio button.spark:is(:hover, :focus-visible) svg {
+        animation: pzBars 0.56s ease-out;
+    }
+    @keyframes pzBars {
+        0%,
+        100% {
+            transform: scaleY(1);
+        }
+        38% {
+            transform: scaleY(0.54);
+        }
+        70% {
+            transform: scaleY(1.12);
+        }
+    }
+}
+
+@media (max-width: 1020px) {
+    .pzcert .studio #rail button {
+        width: auto;
+        min-width: 63px;
+        flex: 1 0 auto;
+        font-size: 11px;
+        padding-inline: 8px;
+    }
+    .pzcert .studio #rail {
+        padding: 5px;
+        scroll-snap-type: x proximity;
+    }
+    .pzcert .studio #rail button {
+        scroll-snap-align: start;
+    }
+}
+@media (max-width: 850px) {
+    .pzcert .studio #rail {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 2px;
+        align-items: stretch;
+        height: auto;
+        overflow: visible;
+    }
+    .pzcert .studio #rail button {
+        min-width: 0;
+        padding: 5px 0;
+        min-height: 48px;
+        font-size: clamp(10px, 2.5vw, 11px);
+    }
+    .pzcert .studio .commandBar button.spark {
+        font-size: 12px;
+    }
+    .pzcert .studio .middle {
+        height: clamp(430px, 56dvh, 610px);
+    }
+}
+@media (max-width: 460px) {
+    .pzcert .studio #rail {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .pzcert .studio .util .row button {
+        min-width: 27px;
+    }
+    .pzcert .studio .util {
+        align-items: center;
+    }
+    .pzcert .studio #dims {
+        font-size: 11px;
+    }
+}
+@media (max-width: 380px) {
+    .pzcert .studio .util #dims {
+        display: none;
+    }
+    .pzcert .studio .util .row {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+@media (min-width: 1021px) and (max-width: 1250px) {
+    .pzcert.live .studio:not(:fullscreen) .top {
+        padding-left: 80px;
+    }
+}
+.pzcert .studio #options .row .libraryJump {
+    padding: 7px 5px;
+    font-size: 12px;
+}
+.pzcert .studio .commandBar .spark span {
+    font-size: 12px;
+}
+.pzcert .studio .commandBar button,
+.pzcert .modeTools button {
+    min-width: fit-content;
+}
+.pzcert .studio #selection [data-handle]:hover {
+    background: #d4f5ed;
+}
+.pzcert .studio #selection [data-handle]:active {
+    background: #0e705e;
+}
+@media (forced-colors: active) {
+    .pzcert #rail button[aria-pressed='true'] {
+        outline: 2px solid Highlight;
+        outline-offset: -3px;
+    }
+}

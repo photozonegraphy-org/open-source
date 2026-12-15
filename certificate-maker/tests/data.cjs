@@ -17,7 +17,7 @@ const [D, A] = vm.runInContext(
 const catalog = JSON.parse(read('fonts/catalog.json'));
 test('every font has an OFL notice and an outline for Latin text', () => {
     const opentype = require('../vendor/opentype.min.js');
-    assert.ok(catalog.length === 4470);
+    assert.ok(catalog.length === 13470);
     assert.equal(new Set(catalog.map((f) => f[0])).size, catalog.length);
     for (const [id, , , , license] of catalog) {
         assert.match(read('fonts/' + (license || id) + '.txt'), /Open Font License/i);
@@ -29,10 +29,10 @@ test('every font has an OFL notice and an outline for Latin text', () => {
 test('every built-in design passes project validation', () => {
     for (let i = 0; i < D.layouts.length; i++) A.validate({ ...A.fresh(), ...D.make(i) }, catalog);
 });
-test('110500 generated layouts and 30500 unique ornament geometries', () => {
-    const art = vm.runInContext(read('src/art.js') + ';certArt', env);
-    assert.equal(D.layouts.length, 110532);
-    assert.equal(D.elements.length, 30564);
+test('182500 generated layouts and 150521 unique ornament geometries', () => {
+    const art = vm.runInContext(read('src/symbols.js') + ';' + read('src/art.js') + ';certArt', env);
+    assert.equal(D.layouts.length, 182532);
+    assert.equal(D.elements.length, 150585);
     const paths = new Set(),
         layouts = new Set();
     for (const kind of D.elements.slice(64)) {
@@ -42,7 +42,7 @@ test('110500 generated layouts and 30500 unique ornament geometries', () => {
         assert.doesNotMatch(data, /NaN|Infinity/);
         paths.add(require('node:crypto').createHash('sha256').update(data).digest('hex'));
     }
-    assert.equal(paths.size, 30500);
+    assert.equal(paths.size, 150521);
     for (let i = 32; i < D.layouts.length; i++) {
         const doc = D.make(i, undefined, undefined, undefined, { qr: true });
         A.validate({ ...A.fresh(), ...doc }, catalog);
@@ -55,7 +55,7 @@ test('110500 generated layouts and 30500 unique ornament geometries', () => {
                 .digest('hex'),
         );
     }
-    assert.equal(layouts.size, 110500);
+    assert.equal(layouts.size, 182500);
 });
 test('500 recipients get distinct stable 10-digit IDs', () => {
     const list = Array.from({ length: 500 }, (_, i) => 'Name ' + i),

@@ -789,6 +789,167 @@ const CertDesign = (() => {
             topic + ' ' + size + ' ' + atelier_editions[a],
         ]);
     }
+    const folio_symbols = [
+        'PhotoZone Graphy logo',
+        'PhotoZone Graphy icon',
+        ...'Facebook Instagram LinkedIn YouTube WhatsApp Telegram Twitter X TikTok Pinterest Snapchat Discord GitHub Tumblr Dribbble Vimeo Messenger Spotify Weibo'
+            .split(' ')
+            .map((s) => s + ' icon'),
+    ];
+    const seriesNames = [
+        'Gilded border',
+        'Lattice border',
+        'Arch border',
+        'Inlaid border',
+        'Filigree band',
+        'Tiled divider',
+        'Compass medallion',
+        'Radial rosette',
+        'Festival bloom',
+        'Stellate crest',
+        'Silk ribbon',
+        'Spiral ornament',
+    ];
+    const elementStart = elements.length;
+    for (const [style, k] of seriesNames.entries()) {
+        for (let v = 0; v < 10000; v++) {
+            const name = k + ' ' + String(v + 1).padStart(4, '0');
+            elements.push(name);
+            ornaments.set(name, { v, k, style, frame: style < 4, band: style >= 4 && style < 6 });
+        }
+    }
+    for (const kind of folio_symbols) {
+        elements.push(kind);
+        ornaments.set(kind, { symbol: true, k: 'Social & logos' });
+    }
+    const folio_imprints =
+        'Westminster|Lantern Hall|Engraver|Papyrus|Guildhall|Cathedral|South Bank|Westerly|Rainfall|Doric|Almanac|Gallery North|Commons|Bell Tower|Summerhouse|Cypress|Amaranth|Alpine|Windsor|Corniche|Archive|Kingsway|Franklin|Westbrook|Royal Oak|Vellum|Fairfield|East Bay|Botanic|Hearth'.split(
+            '|',
+        );
+    const folio_fields = [
+        ...atelier_disciplines,
+        ...'Sustainable energy|Microbiology|Student journalism|Film photography|Stage lighting|Bread making|Editorial design|Youth sports|Astrophotography|Documentary film|Volunteering|Faculty development|Public policy|Debate championship|Theatre direction|Customer service|Wildlife rescue|Library science|Conservation photography|Street dance'.split(
+            '|',
+        ),
+    ];
+    const folio_honors =
+        'Certificate of Excellence|Certificate of Achievement|Letter of Appreciation|Best in Class|Award of Distinction|Jury Prize|Professional Certificate|Graduate Honors|Certificate of Participation|Certificate of Completion|Service Award|Merit Scholarship|Leadership Award|Award of Recognition|Invitation to Fellowship|Honorable Mention|Certificate of Appreciation|Creative Excellence|Distinguished Service|Annual Achievement Award'.split(
+            '|',
+        );
+    for (let i = 0; i < 72000; i++) {
+        const a = i % 30,
+            b = Math.floor(i / 30) % 120,
+            n = Math.floor(i / 3600),
+            style = folio_imprints[a],
+            topic = folio_fields[b],
+            size = atelier_formats[(a * 7 + b * 3 + n) % 10],
+            theme = (a + 7 * b + 11 * n) % themes.length;
+        library.push({ a, b, topic, size, icon: 'Seal', series: n + 60, style });
+        layouts.push([
+            style + ' · ' + folio_honors[n] + ' · ' + topic,
+            folio_honors[n],
+            layouts[(n + 3 * a + 4) % 30][2],
+            layouts[(a + b + 3) % 30][3],
+            theme,
+            topic + ' ' + size + ' ' + style,
+        ]);
+    }
+    function imprint(index, theme, size, portrait, extra) {
+        const { a, b, topic, series } = library[index - 32],
+            v = series - 60;
+        let [mw, mh] = sizes[size];
+        if (portrait !== undefined && portrait !== mh > mw) [mw, mh] = [mh, mw];
+        const [, title, heading, script] = layouts[index],
+            [, paper, ink, accent] = themes[theme],
+            W = 1200,
+            H = (W * mh) / mw,
+            S = Math.min(W, H),
+            items = [];
+        const art = (kind, x, y, w, h, c = ink, opts = {}) =>
+            items.push(shape(kind, W * x, H * y, w * W, h * H, c, opts));
+        const seal = (kind, x, y, d, c, opts = {}) => art(kind, x, y, (d * S) / W, (d * S) / H, c, opts);
+        const label = (t, x, y, w, h, font = 'inter', c = ink, spacing = 0, align = 'Center') =>
+            items.push(text(t, x * W, y * H, w * W, h * S, font, c, spacing, align));
+        const line = (x, y, w, c = accent) => art('Rectangle', x, y, w, 0.002, c);
+        const pick = (t, z = 0) =>
+            elements[elementStart + t * 10000 + ((a * 313 + b * 83 + v * 73 + z) % 10000)];
+        const band = pick((a % 2) + 4),
+            stamp = pick(6 + (v % 4));
+        const align = ['Center', 'Left', 'Right', 'Center', 'Center'][a % 5];
+        const tone = a % 3 === 0 ? accent : ink;
+        const org = extra.org || 'SOCIETY FOR EXCELLENCE';
+        art(pick(a % 4), 0.5, 0.5, 0.966, 0.958, ink, { secondary: accent });
+        if (a % 3 === 2) art('Frame', 0.5, 0.5, 0.88, 0.854, accent, { stroke: 1 });
+        const main = (t, y, h, f = 'inter', c = ink, gap = 0) => label(t, 0.5, y, 0.722, h, f, c, gap, align);
+        const body = v % 4;
+        if (body === 0) {
+            art('Rectangle', 0.5, 0.184, 0.72, 0.132, ink);
+            label(org, 0.5, 0.156, 0.61, 0.015, 'inter', paper, 2);
+            label(topic.toUpperCase(), 0.5, 0.203, 0.64, 0.03, 'inter', paper, 1.8);
+            main(extra.title || title, 0.347, 0.088, heading);
+            art(band, 0.5, 0.437, 0.56, 0.024, accent, { secondary: ink });
+        } else if (body === 1) {
+            seal(stamp, 0.5, 0.163, 0.11, tone, { secondary: accent });
+            for (const s of [-1, 1]) {
+                line(0.5 + 0.21 * s, 0.162, 0.257);
+                seal('Diamond', 0.5 + s * 0.341, 0.162, 0.016, ink);
+            }
+            label(org, 0.5, 0.251, 0.68, 0.021, 'inter', ink, 2);
+            main(extra.title || title, 0.339, 0.082, heading);
+            main(topic.toUpperCase(), 0.425, 0.019, 'inter', ink, 2);
+        } else if (body === 2) {
+            const edge = a % 2 ? 0.21 : 0.79,
+                x = a % 2 ? 0.586 : 0.414;
+            art('Rectangle', edge, 0.278, 0.141, 0.288, ink);
+            seal(stamp, edge, 0.234, 0.103, paper, { secondary: accent });
+            seal('Diamond', edge, 0.356, 0.026, accent);
+            label(org, x, 0.169, 0.51, 0.018, 'inter', ink, 2);
+            label(extra.title || title, x, 0.283, 0.516, 0.081, heading);
+            label(topic.toUpperCase(), x, 0.383, 0.518, 0.022, 'inter', ink, 1.5);
+            line(0.5, 0.445, 0.726);
+        } else {
+            main(org, 0.151, 0.023, 'inter', ink, 2.4);
+            art(band, 0.5, 0.212, 0.685, 0.026, accent, { secondary: ink });
+            main(extra.title || title, 0.309, 0.092, heading);
+            art('Rectangle', 0.5, 0.414, 0.609, 0.054, ink);
+            label(topic.toUpperCase(), 0.5, 0.414, 0.558, 0.021, 'inter', paper, 2.5);
+        }
+        main(
+            ['PRESENTED TO', 'WITH APPRECIATION TO', 'IN RECOGNITION OF', 'AWARDED TO', 'CONFERRED UPON'][
+                Math.floor(v / 4)
+            ],
+            0.496,
+            0.017,
+            'inter',
+            ink,
+            2,
+        );
+        main('{{name}}', 0.584, 0.092, script);
+        main('{{course}}', 0.68, 0.029, 'lora');
+        const center = [0.5, 0.21, 0.79, 0.5, 0.5][Math.floor(v / 4)],
+            columns = center === 0.5 ? [0.257, 0.743] : center < 0.5 ? [0.452, 0.731] : [0.269, 0.548];
+        for (const [j, x] of columns.entries()) {
+            label(j ? '{{code}}' : '{{date}}', x, 0.79, 0.21, 0.023);
+            line(x, 0.817, 0.222, tone);
+            label(j ? 'RECORD NUMBER' : 'DATE OF ISSUE', x, 0.851, 0.215, 0.015, 'inter', ink, 1.3);
+        }
+        if (extra.qr)
+            items.push({
+                ...qr(center * W, 0.809 * H, 0.133 * S),
+                qrSolid:
+                    paper === ink ||
+                    paper.startsWith('#0') ||
+                    paper.startsWith('#1') ||
+                    paper.startsWith('#2') ||
+                    paper.startsWith('#3'),
+            });
+        else {
+            seal(pick(6 + (a % 4), 7), center, 0.812, 0.154, accent, { secondary: ink });
+            seal('Oval', center, 0.812, 0.087, ink);
+            seal('Star', center, 0.812, 0.054, paper);
+        }
+        return { index, theme, paper, mw, mh, items };
+    }
     function atelier(index, theme, size, portrait, extra) {
         const { a, b, topic, series, icon } = library[index - 32],
             v = series - 40;
@@ -1389,6 +1550,7 @@ const CertDesign = (() => {
         portrait = index >= 32 ? undefined : index === 12 || index === 17,
         extra = {},
     ) {
+        if (index >= 110532) return imprint(index, theme, size, portrait, extra);
         if (index >= 60532) return atelier(index, theme, size, portrait, extra);
         if (index >= 32) return collection(index, theme, size, portrait, extra);
         const [, , head, script] = layouts[index],
@@ -1683,6 +1845,8 @@ const CertDesign = (() => {
         return { index, theme, paper, mw, mh, items };
     }
     return {
+        symbols: folio_symbols,
+        seriesNames,
         subjects,
         awards,
         library,

@@ -2,9 +2,9 @@
 
 [Open the standalone editor](https://opensource.photozonegraphy.com/certificate-maker/) · [Website edition](https://photozonegraphy.com/tools/certificate-maker)
 
-Create certificates, awards and circular badges in the browser. Start with 110,532 editable layouts, 26 color themes, 30,564 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
+Create certificates, awards and circular badges in the browser. Start with 182,532 editable layouts, 26 color themes, 150,585 vector elements and 1,470 Latin font families. This directory includes the editor, original geometry, templates, font files and notices.
 
-The collection includes 32 starting layouts, 500 earlier variants and two more collections of 5,000 variants each, combining 25 families with 20 subjects and 10 award editions per collection, plus 50,000 variations of 25 families across 100 subjects and 20 awards. Another 50,000 designs pair 25 frame styles with 100 new topics and 20 distinctions. The variants share layout systems. The artwork library includes 64 core symbols and 30,500 procedural vectors. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
+The collection includes 32 starting layouts, 500 earlier variants and two more collections of 5,000 variants each, combining 25 families with 20 subjects and 10 award editions per collection, plus 50,000 variations of 25 families across 100 subjects and 20 awards. Another 50,000 designs pair 25 frame styles with 100 new topics and 20 distinctions. A further 72,000 combinations use 30 frame families, 120 topics and 20 distinctions. The variants share layout systems. The artwork library includes 64 core symbols, 150,500 procedural vectors and 21 brand elements. Filter by size or collection and star favorites in local browser storage. At 150 dpi the Instagram square and portrait presets export at 1080 × 1080 and 1080 × 1350.
 
 Use Ctrl/Cmd+K inside the editor for commands. Try “Add a round shape in the top right corner” or “Change the name to Alymo Laiba”. Separate edits with semicolons for a single undo step. Direct commands use English patterns. The optional embedding models rank candidate edits and symbols for review. They do not execute generated code.
 
@@ -13,8 +13,8 @@ Includes local CSV merge, stable per-recipient QR links, a 24-hour local draft, 
 - [Source, workflow and limitations](https://github.com/photozonegraphy-org/open-source/tree/main/certificate-maker)
 
 
-- 110,532 editable certificate templates with typo-tolerant topic, format and color search
-- 30,564 vector elements and 1,470 locally hosted font families
+- 182,532 editable certificate templates with typo-tolerant topic, format and color search
+- 150,585 vector elements and 1,470 locally hosted font families
 - A4, Letter, square, Instagram and custom dimensions
 - Optional on-device neural recommendations and command editing
 - Drag-and-drop layers, multi-select, photo masks, background removal and vector effects
@@ -48,9 +48,9 @@ Open View for higher contrast, larger controls, reduced motion and a plain canva
 - Optional password-protected PDF export
 - PDF and SVG design import with editable text recovery
 - Object context menus, persistent groups, locking, cropping and keyboard shortcuts
-- 4,470 font faces in 1,470 families with weight and italic choices
+- 13,470 font faces in 1,470 families with weight and italic choices
 - Continuous local English voice commands with Whisper Tiny or Base and adjustable silence detection
-- Floating PhotoZone AI with configurable tips and 5,760 command recipes
+- Floating PhotoZone AI with configurable tips and 85,760 command recipes
 
 Can I edit an existing PDF or SVG certificate?
 Choose Import design for an original or licensed PDF or SVG. The editor can recover selectable horizontal PDF text and simple SVG text, rectangles and circles. It substitutes fonts and keeps complex artwork on a locked background. Review spacing, colors and layer order. Outlined letters and scans can remain part of the artwork. Under Pages, choose Keep design as one background if matching the source matters more than editing individual text. AI · match recipient text can suggest which text to turn into a merge field.
@@ -69,7 +69,7 @@ Choose Whisper Tiny or Base under View, select Speak and allow microphone access
 
 
 How can I personalize certificates in bulk?
-Upload a CSV with recipient details, add merge fields and generate a unique QR link for each person. Search 5,760 command recipes in Assistant, customize them and check a command across all project pages before applying. Text controls include a searchable font list with 4,470 faces from 1,470 families, bold, italic, underline, strikethrough, highlighting, tracking and a point-based height limit. Text automatically shrinks to fit its box.
+Upload a CSV with recipient details, add merge fields and generate a unique QR link for each person. Search 85,760 command recipes in Assistant, customize them and check a command across all project pages before applying. Text controls include a searchable font list with 13,470 faces from 1,470 families, bold, italic, underline, strikethrough, highlighting, tracking and a point-based height limit. Text automatically shrinks to fit its box.
 
 
 ## Template gallery and signature tools
@@ -81,3 +81,13 @@ The full gallery shows up to 200 templates per page. Search by topic and combine
 Open Signatures to draw with a mouse or pen, type a name or upload a scan. Set the ink color, paper threshold and stroke strength, then choose Remove paper & enhance. For complex backgrounds, try optional on-device AI isolation and check fine strokes before export. Use only authorized signatures. A signature image does not provide digital identity verification.
 
 QR backgrounds are transparent by default. Choose a solid fill for a dark or busy page. Adjust module colors, finder squares, gradient direction, rounding, logo plate and clear margin. Scan each final design at print size.
+
+## Scaling, artwork and voice input
+
+Drag a corner to resize one layer or a group proportionally. Hold Alt to scale around the center. On a single non-QR layer, drag a side or hold Shift at a corner to stretch. For precise changes use Scale selection or enter a group width in millimeters. Try “replace it with a rectangle” on a shape or “scale group to 75%” on a selection.
+
+Watch the microphone meter while speaking. If it stays empty, open View, then PhotoZone AI settings. Choose the input device, try Sensitive or unprocessed input, and select Speak again. The English models can miss words or accents. Turn off automatic application to review changes first.
+
+These are editable layout variations and command combinations. The 13,470 font faces include intermediate weights from 1,470 source families. Search for a family, weight or style. Choose Borders or Social & logos in Elements to add frames and marks. Brand names and marks remain the property of their owners. Use them only where authorized.
+
+The command library combines 5,760 color, shape and position choices with 80,000 combinations that include a width. Selection commands also support relative scaling, rotation, opacity, duplication and movement. In the full gallery use the left and right arrows to compare designs. Click the preview to enlarge or click the backdrop to close.

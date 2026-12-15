@@ -22,6 +22,150 @@ function certArt(kind, w, h) {
         ],
         loop = (r, t = 1.6) => stroke(ring(r, 96).concat([[0, -r]]), t);
     const spec = CertDesign.ornaments.get(kind);
+    if (spec?.symbol) {
+        const square = kind === 'PhotoZone Graphy icon';
+        const raw = certificateSymbols[square ? 'PhotoZone Graphy logo' : kind];
+        if (square) poly(box);
+        const d = raw
+            .map(
+                ([cmd, ...v]) =>
+                    cmd +
+                    v
+                        .map((p, j) => n(p * (j % 2 ? h * (square ? 0.235 : 1) : w * (square ? 0.87 : 1))))
+                        .join(' '),
+            )
+            .join('');
+        paths.push([
+            d,
+            kind !== 'Telegram icon',
+            kind === 'Telegram icon' ? Math.min(w, h) / 14 : 0,
+            square ? '#ffffff' : undefined,
+        ]);
+        return paths;
+    }
+    if (spec?.style !== undefined) {
+        const { style, v } = spec;
+        const no = v % 10,
+            depth = Math.floor(v / 10) % 10,
+            order = Math.floor(v / 100) % 10,
+            detail = Math.floor(v / 1000);
+        const count = 6 + 2 * no,
+            delta = 0.005 + depth * 0.00135,
+            inner = 0.23 + order * 0.016,
+            phase = detail * 0.052;
+        const accent = ['#ab7731', '#23689c', '#367364', '#974658', '#5c6282'][style % 5];
+        const trace = (pts, size = 1.1, color) => paths.push([line(pts), false, size, color]);
+        const close = (ps, size = 1.2, c) => trace([...ps, ps[0]], size, c);
+        const seq = (q, fn) => Array.from({ length: q }, (_, j) => fn(j));
+        const polar = (a, r) => [Math.cos(a) * r, Math.sin(a) * r];
+        if (style < 4) {
+            const inset = 0.013 + 0.0014 * order,
+                edge = 0.499 - inset;
+            const frame = (a, size, c) =>
+                close(
+                    box.map(([x, y]) => [x * a * 2, y * a * 2]),
+                    size,
+                    c,
+                );
+            frame(0.497, 1.2 + style * 0.45);
+            frame(edge - 0.018 - delta, 1, accent);
+            if (style % 2 === 0) frame(0.492, 0.9, accent);
+            for (let s = 0; s < 4; s++) {
+                const pos = (u, y) => {
+                    const x = (u - 0.5) * 1.85 * edge;
+                    return [
+                        [x, -y],
+                        [y, x],
+                        [-x, y],
+                        [-y, -x],
+                    ][s];
+                };
+                const y = edge - 0.007;
+                const length = style === 2 ? 10 : 4;
+                const points = seq(count * length + 1, (j) => {
+                    const t = (j % length) / length;
+                    const relief =
+                        style === 0
+                            ? Math.sin(T * t)
+                            : style === 1
+                              ? 1 - 4 * Math.abs(t - 0.5)
+                              : style === 2
+                                ? 2 * Math.sin(pi * t) - 1
+                                : t === 0
+                                  ? 1
+                                  : -0.65;
+                    return pos(j / (length * count), y + relief * delta * 0.74);
+                });
+                trace(points, 1.15, style === 3 ? accent : undefined);
+                if (style === 1 || style === 3)
+                    trace(
+                        points.map((p, j) =>
+                            pos(j / (length * count), y - delta * 0.58 * Math.cos((j * pi) / 2)),
+                        ),
+                        0.95,
+                        accent,
+                    );
+                const x = s < 2 ? 1 : -1,
+                    b = s === 1 || s === 2 ? 1 : -1,
+                    sz = 0.011 + 0.0014 * detail;
+                const corner = (u, v) => [x * (edge + u * sz), b * (edge + v * sz)];
+                close([corner(0, -1), corner(0.7, 0), corner(0, 0.7), corner(-1, 0)], 1.6, accent);
+            }
+        } else if (style < 6) {
+            const n = count + order + 1,
+                wide = 0.33 - 0.012 * order,
+                rise = 0.11 + 0.016 * depth;
+            for (let dir of [-1, 1])
+                trace(
+                    seq(n * 8 + 1, (j) => [
+                        j / (8 * n) - 0.5,
+                        dir * (wide + rise * 0.5 * Math.cos((T * j) / 8 + phase)),
+                    ]),
+                    1.3,
+                    dir === 1 ? accent : undefined,
+                );
+            for (let j = 0; j < n; j++) {
+                const x = (j + 0.5) / n - 0.5;
+                const pts = ring(rise, style === 4 ? 4 : 8, rise * 0.66, phase).map(([u, y]) => [
+                    x + u / n,
+                    y,
+                ]);
+                close(pts, 1, j % 2 ? accent : undefined);
+            }
+        } else {
+            const q = count + style - 6,
+                spin = phase + style * 0.078;
+            const r = 0.438 + depth * 0.005;
+            const wave = seq(q * 6, (j) => {
+                const a = (j * T) / (6 * q) + spin;
+                const rad = [
+                    j % 6 === 0 ? r : inner,
+                    j % 3 ? r : inner,
+                    inner + (r - inner) * Math.abs(Math.sin((pi * j) / 6)),
+                    j % 2 ? r : inner,
+                    inner + ((r - inner) * (j % 6)) / 5,
+                    inner + (r - inner) * (0.5 + 0.5 * Math.cos((T * j) / 6)),
+                ][style - 6];
+                return polar(a, rad);
+            });
+            close(wave, 1.36);
+            close(ring(inner * 0.82, 48, inner * 0.82, 0), 1.35, accent);
+            for (let i = 0; i < q; i++) {
+                const a = (T * i) / q + spin;
+                trace(
+                    [
+                        polar(a - 0.26 / q, 0.082),
+                        polar(a + phase, 0.122 + depth * 0.006),
+                        polar(a + 0.33 / q, inner * 0.75),
+                    ],
+                    1,
+                    i % 2 ? undefined : accent,
+                );
+            }
+            if (style === 6 || style === 9) close(ring(0.494, 64), 1.1);
+        }
+        return paths;
+    }
     if (spec) {
         const { family: f, v } = spec,
             m = v % 5,

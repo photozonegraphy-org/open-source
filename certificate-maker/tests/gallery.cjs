@@ -99,6 +99,17 @@ const { chromium } = require('playwright-core'),
             await p.locator('#cards .card').first().click();
             await p.waitForSelector('#hero canvas');
             assert.equal(await p.locator('#related .card').count(), 40);
+            await p.locator('#hero canvas').click();
+            assert.ok(await p.locator('.details.zoom').isVisible());
+            await p.mouse.click(6, 16);
+            assert.ok(await p.locator('#preview').isHidden());
+            await p.locator('#cards .card').first().click();
+            const before = p.url();
+            await p.keyboard.press('ArrowRight');
+            assert.notEqual(before, p.url());
+            await p.keyboard.press('ArrowLeft');
+            assert.equal(p.url(), before);
+
             await p.locator('#save').click();
             await p.locator('#related .card').first().click();
             await p.waitForSelector('#hero canvas');

@@ -4,7 +4,7 @@ The MIT license in this directory applies to PhotoZone's original source, templa
 
 ## Fonts
 
-The [catalog](fonts/catalog.json) contains 4,470 faces across 1,470 families. The base entry lists the Fontsource ID, family name, category and package version. Additional faces append a fifth field for the original family ID. The suffix after -- gives the weight, with i for italic. The WOFF files are unchanged Latin subsets. Each face shares its family license and copyright notice in fonts/FAMILY-ID.txt. Use the package ID and version to locate the source distribution from [Fontsource](https://fontsource.org/). Manrope for the interface is supplied under [its own notice](assets/manrope-LICENSE.txt).
+The [catalog](fonts/catalog.json) contains 13,470 faces from 1,470 source families. The base entry lists the Fontsource ID, family name, category and package version. Additional faces append a fifth field for the original family ID. The suffix after -- gives the weight, with i for italic. The 5,848 original static WOFF faces are unchanged Latin subsets. The 7,622 PZ Print faces are renamed static weight instances made from Latin WOFF2 files from @fontsource-variable using HarfBuzz and FontTools. A sixth field identifies the original variable package ID. The fourth field gives the package version. These instances retain the SIL Open Font License and family copyright notices. Each face shares its family license and copyright notice in fonts/FAMILY-ID.txt. Use the package ID and version to locate the source distribution from [Fontsource](https://fontsource.org/). Manrope for the interface is supplied under [its own notice](assets/manrope-LICENSE.txt).
 
 See the [SIL Open Font License FAQ](https://openfontlicense.org/ofl-faq/) on embedding and distributing fonts. Rights in user-uploaded logos, images, text and signatures remain the responsibility of the issuer. No external certificate templates or stock seals are included.
 
@@ -27,3 +27,7 @@ Optional BAAI BGE English v1.5 models (MIT) use the Xenova ONNX conversions for 
 
 - PDF.js browser and worker modules are copied from the [CSV to PDF distribution](../csv-to-pdf/vendor/pdfjs/) under Apache 2.0. See vendor/pdfjs-LICENSE.txt.
 - Optional English recognition uses Transformers.js and the [Whisper Tiny](https://huggingface.co/onnx-community/whisper-tiny.en/tree/794207fec2761281fe63a23a94b7e9f53a4efbc1) or [Whisper Base](https://huggingface.co/onnx-community/whisper-base.en/tree/51eefc0af78b103839eda9e7e4f4186acc6517fe) ONNX conversions. The models are downloaded from Hugging Face on request. They are not redistributed in this folder.
+
+## Social and PhotoZone marks
+
+The social icon paths in src/symbols.js were converted from [Tabler Icons](https://github.com/tabler/tabler-icons) version 3.59.0. The original [MIT notice](assets/tabler-LICENSE.txt) is included. The PhotoZone Graphy wordmark comes from the [site logo](https://img.photozonegraphy.com/assets/photozonegraphy-logo.svg) and is used in both wide and square presentations. The names and marks belong to their respective owners. An artwork license does not grant a trademark license or imply endorsement. Use marks only where authorized.

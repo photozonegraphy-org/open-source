@@ -57,7 +57,7 @@
         Recipients: 'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2a7 5 0 0 1 14 0v2M17 5q6 3 0 6M19 15q3 2 2 6',
         'QR codes': 'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h4v4M14 21h2M21 13h-1',
         Layers: 'M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
-        Assistant: 'M3 18l12-12 3 3-12 12H3zM11 10l3 3M4 4v6M1 7h6M19 14v6M16 17h6',
+        Assistant: 'M4 10v4M9 5v14M14 8v8M19 6v12',
         Export: 'M4 16v5h16v-5M12 3v13M7 11l5 5 5-5',
     };
     function node(tag, text = '', cls = '') {
@@ -252,7 +252,10 @@
             top: key === 'rotate' ? '-24px' : (y + 1) * 50 + '%',
             cursor: cursor === 'grab' ? cursor : cursor + '-resize',
         });
-        h.title = key === 'rotate' ? 'Rotate · Shift snaps to 15°' : 'Resize · Shift locks proportions';
+        h.title =
+            key === 'rotate'
+                ? 'Rotate · Shift snaps to 15°'
+                : 'Corners scale proportionally · Shift to stretch a single layer · Alt scales from center';
         handles.append(h);
     }
     const extrasBox = node('div', '', 'extras'),
@@ -391,6 +394,93 @@
             transform: 'rotate(' + e.angle + 'deg)',
         };
     }
+    function bounds(items) {
+        let l = Infinity,
+            t = Infinity,
+            r = -Infinity,
+            b = -Infinity;
+        for (const e of items) {
+            const a = (e.angle * Math.PI) / 180,
+                c = Math.abs(Math.cos(a)),
+                s = Math.abs(Math.sin(a)),
+                w = (c * e.w + s * e.h) / 2,
+                h = (c * e.h + s * e.w) / 2;
+            l = Math.min(l, e.x - w);
+            r = Math.max(r, e.x + w);
+            t = Math.min(t, e.y - h);
+            b = Math.max(b, e.y + h);
+        }
+        return { x: (l + r) / 2, y: (t + b) / 2, w: r - l, h: b - t, angle: 0 };
+    }
+    function scaledSources(list) {
+        return list.map((item) => ({ ...item, item }));
+    }
+    function transformLayers(sources, box, k, ox = box.x, oy = box.y, rotation = 0) {
+        const a = (rotation * Math.PI) / 180,
+            c = Math.cos(a),
+            s = Math.sin(a);
+        for (const src of sources) {
+            const dx = (src.x - ox) * k,
+                dy = (src.y - oy) * k,
+                e = src.item;
+            Object.assign(e, {
+                x: ox + c * dx - s * dy,
+                y: oy + s * dx + c * dy,
+                w: src.w * k,
+                h: src.h * k,
+                angle: ((src.angle + rotation + 540) % 360) - 180,
+            });
+            if (src.stroke) e.stroke = clamp(src.stroke * k, 0.1, 100);
+            if (src.weight) e.weight = clamp(src.weight * k, 0.1, 12);
+            if (src.depth) e.depth = clamp(src.depth * k, 0, 24);
+        }
+    }
+    function limitScale(items, box, k, h) {
+        const min = Math.max(
+                ...items.map((e) => Math.max(0.01 / e.w, 0.01 / e.h)),
+                Math.min(2 / box.w, 2 / box.h),
+            ),
+            max = Math.min(2400 / box.w, (h * 2) / box.h, ...items.map((e) => 10000 / Math.max(e.w, e.h)));
+        return clamp(k, Math.min(1, min), Math.max(1, max));
+    }
+    function scaleSelection(k) {
+        const list = members();
+        if (!list.length) return;
+        const box = bounds(list),
+            z = limitScale(list, box, k, H());
+        edit(() => transformLayers(scaledSources(list), box, z), null, true);
+    }
+    function sizePanel(append) {
+        const list = members(),
+            box = bounds(list);
+        append(
+            title('Scale selection'),
+            line(
+                btn('− 10%', () => scaleSelection(0.9)),
+                btn('+ 10%', () => scaleSelection(1.1)),
+            ),
+            num('Scale (%)', 100, (v) => scaleSelection(v / 100), 1, 2000),
+        );
+        if (list.length > 1)
+            append(
+                pair(
+                    num(
+                        'Group width (mm)',
+                        box.w * ratio(),
+                        (v) => scaleSelection(v / ratio() / box.w),
+                        0.1,
+                        doc.mw * 2,
+                    ),
+                    num(
+                        'Group height (mm)',
+                        box.h * ratio(),
+                        (v) => scaleSelection(v / ratio() / box.h),
+                        0.1,
+                        doc.mh * 2,
+                    ),
+                ),
+            );
+    }
     function outline() {
         const e = el();
         if (!e) extras.clear();
@@ -406,14 +496,22 @@
         }
         handles.hidden = !e || e.hidden || placement;
         if (handles.hidden) return;
-        Object.assign(handles.style, boxStyle(e));
+        const group = extras.size > 0;
+        const box = group ? bounds(members()) : e;
+        if (group) {
+            const b = node('i');
+            Object.assign(b.style, boxStyle(e));
+            extrasBox.append(b);
+        }
+        Object.assign(handles.style, boxStyle(box));
         for (const h of handles.children)
             h.hidden =
                 e.locked ||
-                extras.size > 0 ||
-                (e.type === 'qr' &&
+                (group && h.dataset.handle !== 'rotate' && (!+h.dataset.x || !+h.dataset.y)) ||
+                (!group &&
+                    e.type === 'qr' &&
                     (h.dataset.handle === 'rotate' || h.dataset.x === '0' || h.dataset.y === '0')) ||
-                ((e.h * page.clientWidth) / 1200 < 35 && h.dataset.y === '0');
+                ((box.h * page.clientWidth) / 1200 < 35 && h.dataset.y === '0');
     }
     async function render() {
         const token = ++serial;
@@ -721,21 +819,29 @@
             const options = fonts.filter(
                 (f) =>
                     (category === 'All' || category === f[2]) &&
-                    words.every((w) => f[1].toLowerCase().includes(w)),
+                    words.every((w) =>
+                        (f[1] + ' ' + (f[5] || '').replaceAll('-', ' ')).toLowerCase().includes(w),
+                    ),
             );
             const current = fonts.find((f) => f[0] === e.font);
             const visible = q || category !== 'All' ? options : fonts.filter((f) => f.length === 4);
             select.replaceChildren(
-                ...[...new Set([current, ...visible])].map(([id, n]) => new Option(n, id)),
+                ...[...new Set([current, ...visible])].map(
+                    ([id, n, , , license, source]) =>
+                        new Option(source ? n + ' · ' + source.replaceAll('-', ' ') : n, id),
+                ),
             );
             select.value = e.font;
-            matches.textContent = options.length + ' matches · choose below';
+            matches.textContent =
+                q || category !== 'All'
+                    ? options.length + ' matching faces'
+                    : '1,470 families · search by name, weight or italic';
         }
         const matches = p('');
         matches.setAttribute('role', 'status');
         append(
             field(
-                'Search 4,470 faces',
+                'Search 13,470 faces',
                 '',
                 (v) => {
                     q = v;
@@ -922,6 +1028,9 @@
                     btn('Ungroup', () => setGroup(false)),
                 ),
                 btn('Lock selection', selectionLock),
+            );
+            sizePanel(append);
+            append(
                 title('Align'),
                 pair(
                     ...['Left', 'Right', 'Top', 'Bottom', 'Center X', 'Center Y'].map((label, i) =>
@@ -1131,6 +1240,7 @@
                 field('Single ink', !!e.mono, (v) => set('mono', v), { type: 'checkbox' }),
             );
         if (e.kind === 'Frame') append(slider('Rule thickness', 'stroke', 0.5, 12));
+        sizePanel(append);
         const mm = (label, key, min, max) =>
             num(label, e[key] * ratio(), (v) => set(key, v / ratio()), min, max);
         append(
@@ -1240,14 +1350,11 @@
             return best;
         };
     }
-    const vocabulary = new Map();
+    const vocabulary = new Set();
     function tokenSet(text) {
-        const set = new Set();
-        for (const w of tokens(text)) {
-            if (!vocabulary.has(w)) vocabulary.set(w, w);
-            set.add(vocabulary.get(w));
-        }
-        return set;
+        const words = tokens(text);
+        for (const w of words) if (!/^\d+$/.test(w)) vocabulary.add(w);
+        return ' ' + words.join(' ') + ' ';
     }
     const searchDocs = D.layouts.map(([label, title, , , theme, description], i) => {
         const m = D.library[i - 32],
@@ -1268,18 +1375,19 @@
             ].join(' '),
         );
     });
-    const artDocs = D.elements.map(
-        (k) =>
-            new Set(
-                tokens(k + (k === 'Oval' ? ' circle round disc' : k === 'Rectangle' ? ' square box' : '')),
-            ),
+    const artDocs = D.elements.map((k) =>
+        tokenSet(
+            k +
+                (k === 'Oval'
+                    ? ' circle round disc'
+                    : k === 'Rectangle'
+                      ? ' square box'
+                      : D.ornaments.get(k)?.symbol
+                        ? ' social brand logo icon'
+                        : ''),
+        ),
     );
-    const correctSearch = dictionary([
-        ...vocabulary.keys(),
-        ...artDocs.flatMap((s) => [...s]),
-        ...ignored,
-        ...Object.keys(aliases),
-    ]);
+    const correctSearch = dictionary([...vocabulary, ...ignored, ...Object.keys(aliases)]);
     function query(t) {
         return [
             ...new Set(
@@ -1292,11 +1400,7 @@
     }
     function matches(words, i, isTemplate = true) {
         const set = (isTemplate ? searchDocs : artDocs)[i];
-        return words.every((w) => {
-            if (set.has(w)) return true;
-            for (const t of set) if (t.startsWith(w)) return true;
-            return false;
-        });
+        return words.every((w) => set.includes(' ' + w));
     }
     const semanticLabels = [...new Set(D.library.map((v) => v.topic))],
         awardLabels = [...new Set(D.layouts.map((v) => v[1]))];
@@ -1319,7 +1423,10 @@
             const priorities = new Map();
             for (const [i, entry] of D.layouts.entries()) {
                 const meta = D.library[i - 32];
-                const wordScore = words.reduce((n, w) => n + (searchDocs[i].has(w) ? 10 : 0), 0);
+                const wordScore = words.reduce(
+                    (n, w) => n + (searchDocs[i].includes(' ' + w + ' ') ? 10 : 0),
+                    0,
+                );
                 const a = awards.indexOf(awardLabels.indexOf(entry[1]));
                 const b = meta ? topics.indexOf(semanticLabels.indexOf(meta.topic)) : 99;
                 const c = colors.indexOf(entry[4]);
@@ -1339,7 +1446,7 @@
     }
     function relatives(i) {
         const row = D.library[i - 32],
-            words = searchDocs[i],
+            words = new Set(tokens(searchDocs[i])),
             scores = [];
         for (let j = 0; j < searchDocs.length; j++) {
             if (i === j) continue;
@@ -1355,7 +1462,7 @@
                 if (row.topic === other.topic) score += 5;
                 if (row.size === other.size) score += 3;
             }
-            for (const w of words) if (!ignored.has(w) && searchDocs[j].has(w)) score++;
+            for (const w of words) if (!ignored.has(w) && searchDocs[j].includes(' ' + w + ' ')) score++;
             scores.push([score, j]);
         }
         return scores
@@ -1388,7 +1495,7 @@
             size = isTemplate ? 60 : 48,
             group = isTemplate
                 ? ['All formats', 'Favorites', ...new Set(D.library.map((v) => v.size)), 'Originals']
-                : ['All collections', 'Favorites', 'Basics', ...D.sets];
+                : ['All collections', 'Favorites', 'Basics', 'Social & logos', ...D.seriesNames, ...D.sets];
         const results = node('div', '', 'catalog ' + (isTemplate ? 'layouts' : 'objects')),
             counter = node('span');
         const prev = btn('‹', () => {
@@ -1517,9 +1624,14 @@
             searchNote.hidden = !wordsNote;
             const ids = [];
             entries.forEach((entry, i) => {
-                const meta = isTemplate ? D.library[i - 32] : D.ornaments.get(entry);
+                const meta =
+                    state.filter === group[0]
+                        ? null
+                        : isTemplate
+                          ? D.library[i - 32]
+                          : D.ornaments.get(entry);
                 const cat = isTemplate ? meta?.size || 'Originals' : meta?.k || 'Basics';
-                const key = (isTemplate ? 'T' : 'E') + i;
+                const key = state.filter === 'Favorites' ? (isTemplate ? 'T' : 'E') + i : '';
                 if (
                     state.filter === 'Favorites'
                         ? !stars.has(key)
@@ -1534,7 +1646,7 @@
                 )
                     return;
                 if (isTemplate && state.award && state.award !== 'Any' && entry[1] !== state.award) return;
-                if (state.neural || matches(words, i, isTemplate)) ids.push(i);
+                if (state.neural || !words.length || matches(words, i, isTemplate)) ids.push(i);
             });
             if (state.neural)
                 ids.sort((a, b) => state.neural.priorities.get(b) - state.neural.priorities.get(a));
@@ -1640,11 +1752,31 @@
                     };
                     previews.observe(b);
                 } else {
-                    const b = btn(kind, () => add(shapeFor(kind)), 'shape');
+                    const b = btn(
+                        kind,
+                        () => {
+                            add(shapeFor(kind));
+                            if (D.ornaments.get(kind)?.symbol)
+                                msg(
+                                    'Brand marks belong to their owners. Use only with permission or where permitted.',
+                                );
+                        },
+                        'shape',
+                    );
                     b.insertAdjacentHTML(
                         'afterbegin',
                         '<svg viewBox="-55 -55 110 110">' +
-                            certArt(kind, 96, kind === 'Line' ? 5 : kind === 'Divider' ? 22 : 96)
+                            certArt(
+                                kind,
+                                96,
+                                kind === 'Line'
+                                    ? 5
+                                    : kind.endsWith('logo') ||
+                                        D.ornaments.get(kind)?.band ||
+                                        kind === 'Divider'
+                                      ? 25
+                                      : 96,
+                            )
                                 .map(
                                     ([d, f, t, c]) =>
                                         '<path d="' +
@@ -1668,6 +1800,21 @@
         draw();
     }
     function shapeFor(kind) {
+        const spec = D.ornaments.get(kind);
+        if (spec?.frame)
+            return D.shape(kind, 600, H() / 2, 1140, H() * 0.93, D.themes[doc.theme][2], {
+                secondary: D.themes[doc.theme][3],
+            });
+        if (spec?.band) return D.shape(kind, 600, H() / 2, 720, 36, D.themes[doc.theme][2]);
+        if (spec?.symbol)
+            return D.shape(
+                kind,
+                600,
+                H() / 2,
+                180,
+                kind.endsWith('logo') ? 48.7 : 180,
+                D.themes[doc.theme][2],
+            );
         return D.shape(
             kind,
             600,
@@ -1686,6 +1833,20 @@
         if (tab === 'Pages') pageList(append);
         else if (tab === 'Templates' || tab === 'Elements') {
             if (tab === 'Templates') append(btn('Browse designs', browse, 'main'));
+            else {
+                function jump(filter, q = '') {
+                    Object.assign(galleryState.Elements, { filter, q, page: 0 });
+                    options();
+                    left.scrollTop = 0;
+                }
+                append(
+                    line(
+                        btn('Borders', () => jump('All collections', 'border'), 'libraryJump'),
+                        btn('Social & logos', () => jump('Social & logos'), 'libraryJump'),
+                        btn('Dividers', () => jump('All collections', 'divider'), 'libraryJump'),
+                    ),
+                );
+            }
             gallery(append);
         } else if (tab === 'Page') {
             append(
@@ -2080,9 +2241,10 @@
         brown: '#855637',
         coral: '#ef645a',
     };
-    const names = [...D.elements].sort((a, b) =>
-        a === 'Corner' ? 1 : b === 'Corner' ? -1 : b.length - a.length,
-    );
+    const numbered = new Map(D.elements.slice(64).map((k) => [k.toLowerCase(), k]));
+    const names = D.elements
+        .slice(0, 64)
+        .sort((a, b) => (a === 'Corner' ? 1 : b === 'Corner' ? -1 : b.length - a.length));
     const withoutQuotes = (t) => t.trim().replace(/^["“]|["”]$/g, '');
 
     const commandWords = dictionary([
@@ -2090,10 +2252,151 @@
             'italic underline strike strikethrough highlight bold unbold letterpress trail stencil offset love like want desire use called golden navy primary coral cyan rectangle display logo word create new first last below above pin place right align grid transparent picture artwork double dark light text royal across horizontally vertically row column across down evenly spaced stars hearts circles boxes rectangles squares triangles diamonds copies margin move nudge horizontal vertical inches duotone relief misprint halo medium tiny add draw insert place put make set change edit update replace rename create move rotate turn shrink duplicate copy delete remove send bring size width height degrees angle opacity apply background page paper color colour name recipient student date course program text heading title issue organization issuer selected layer shape element top left right bottom center upper lower corner middle round circle square box QR font larger smaller bigger small large tiny front back with from where this that here now please can you could would need like want give the into side by and then outline shadow echo extrude engraved inline keyline horizontal vertical logo object image positioned position fade scale percent of for back behind above below use border larger transparent current new resize',
         ),
         ...Object.keys(inks),
-        ...D.elements.flatMap(tokens),
+        ...[...names, ...D.symbols, ...D.seriesNames, ...D.sets].flatMap(tokens),
+        ...tokens(
+            'shrink enlarge scaling group selection ungroup them convert transform swap instead object percent twice half increase reduce decrease expand selected shape another inches opacity transparency vertically horizontally replace switch into smaller top bottom image make set move long or social icon',
+        ),
     ]);
+    function kindFrom(s) {
+        const words = s.trim().replace(/\s+/g, ' '),
+            is = (k) => (' ' + words + ' ').includes(' ' + k + ' ');
+        if (is('circle') || is('round') || is('disc')) return 'Oval';
+        if (is('box') || is('square')) return 'Rectangle';
+        const series = D.seriesNames.find((k) => is(k.toLowerCase()));
+        if (series && !/\d{4}/.test(words)) return series + ' 0001';
+        if (is('border') && !/\d{4}/.test(words)) return 'Frame';
+        if (/\d/.test(words)) {
+            const parts = words.split(' ');
+            for (let j = 0; j < parts.length; j++)
+                if (/^\d+$/.test(parts[j]))
+                    for (let l = Math.max(0, j - 5); l < j; l++) {
+                        const found = numbered.get(parts.slice(l, j + 1).join(' '));
+                        if (found) return found;
+                    }
+        }
+        for (const k of D.symbols)
+            if (is(k.toLowerCase()) || (!k.startsWith('PhotoZone') && is(k.split(' ')[0].toLowerCase())))
+                return k;
+        if (is('photozone') || is('photo zone')) return 'PhotoZone Graphy logo';
+        return names.find((k) => is(k.toLowerCase()));
+    }
+    function resizeIntent(s) {
+        const amount = s.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)/);
+        if (/\bopacity|transparen/.test(s)) return;
+        if (/\b(double|twice)\b/.test(s)) return 2;
+        if (/\bhalf\b/.test(s)) return 0.5;
+        if (
+            !/\b(?:larger|smaller|bigger|grow|shrink|scale|size|increase|reduce|resize|enlarge|decrease|expand)\b/.test(
+                s,
+            )
+        )
+            return;
+        const shrink = /\b(?:smaller|reduce|decrease|shrink)\b/.test(s);
+        if (!amount) return shrink ? 0.8 : 1.25;
+        const a = +amount[1] / 100;
+        return /\bto\b/.test(s) || (!/\bby\b/.test(s) && /^(?:scale|resize)\b/.test(s))
+            ? a
+            : 1 + (shrink ? -a : a);
+    }
+    function multiEdit(text, work, state) {
+        const group = state.group,
+            box = bounds(group),
+            has = (w) => (' ' + text + ' ').includes(' ' + w + ' ');
+        const ink = text.match(/#[0-9a-f]{6}/)?.[0] || inks[Object.keys(inks).find(has)];
+        const movement = text.match(/(\d+(?:\.\d+)?)\s*(mm|cm|px|inches)\b/);
+        const h = (work.mh * 1200) / work.mw;
+        if (/^(?:group|ungroup)\b/.test(text)) {
+            const id = text.startsWith('ungroup') ? undefined : crypto.randomUUID();
+            group.forEach((x) => (x.group = id));
+            return 'Updated grouping';
+        }
+        if (/^duplicate\b/.test(text)) {
+            const id = crypto.randomUUID(),
+                copies = group.map((x) => ({ ...x, x: x.x + 18, y: x.y + 18, group: id }));
+            work.items.push(...copies);
+            state.group = copies;
+            state.i = work.items.length - 1;
+            return 'Duplicated selection';
+        }
+        if (/^(?:delete|remove) (?:group|selection|them|selected layers)$/.test(text)) {
+            work.items = work.items.filter((e) => !group.includes(e));
+            state.group = [];
+            state.i = -1;
+            return 'Removed selected layers';
+        }
+        let changed = false;
+        const scale = resizeIntent(text),
+            turn = text.match(/(?:turn|rotate).*?(-?\d+(?:\.\d+)?)/);
+        if (scale !== undefined || turn || (movement && /width|height|scale|size/.test(text))) {
+            const target = movement
+                ? (+movement[1] * { mm: 1, cm: 10, px: work.mw / 1200, inches: 25.4 }[movement[2]] * 1200) /
+                  work.mw
+                : null;
+            const z = target !== null ? target / (has('height') ? box.h : box.w) : (scale ?? 1);
+            transformLayers(
+                scaledSources(group),
+                box,
+                limitScale(group, box, z, h),
+                box.x,
+                box.y,
+                turn ? Number(turn[1]) % 360 : 0,
+            );
+            changed = true;
+        }
+        const opacity = text.match(/opacity\D*(\d+)/);
+        if (ink || opacity) {
+            for (const e of group) {
+                if (ink && e.type !== 'image') e.ink = ink;
+                if (opacity) e.opacity = clamp(+opacity[1], 0, 100);
+            }
+            changed = true;
+        }
+        if (/\b(?:left|right|top|bottom|center|middle|up|down)\b/.test(text)) {
+            const after = bounds(group),
+                n =
+                    movement && /move|nudge/.test(text)
+                        ? (+movement[1] *
+                              { mm: 1, cm: 10, px: work.mw / 1200, inches: 25.4 }[movement[2]] *
+                              1200) /
+                          work.mw
+                        : 0;
+            const dx = n
+                ? n * (has('left') ? -1 : has('right') ? 1 : 0)
+                : has('left')
+                  ? 24 + after.w / 2 - after.x
+                  : has('right')
+                    ? 1176 - after.w / 2 - after.x
+                    : has('center') || has('middle')
+                      ? 600 - after.x
+                      : 0;
+            const dy = n
+                ? n * (has('up') ? -1 : has('down') ? 1 : 0)
+                : has('top')
+                  ? 24 + after.h / 2 - after.y
+                  : has('bottom')
+                    ? h - 24 - after.h / 2 - after.y
+                    : has('middle') || has('center')
+                      ? h / 2 - after.y
+                      : 0;
+            for (const e of group) {
+                e.x += dx;
+                e.y += dy;
+            }
+            changed = true;
+        }
+        if (!changed)
+            throw Error('Try “scale group to 75%”, “rotate selection 10 degrees” or “move group left 3 mm”.');
+        return 'Edited ' + group.length + ' layers';
+    }
     function cleanPhrase(input) {
         input = input
+            .replace(/^please[ ,]+/i, '')
+            .replace(/^(?:can|could|would) you (?:please )?/i, '')
+            .replace(
+                /^make (?:it|this|the selection|the selected (?:object|shape|item)) (?:a|an) /i,
+                'replace it with a ',
+            )
+            .replace(/\b(top|bottom)[- ](right|left)\b/i, '$1 $2')
             .replace(
                 /^make (?:the )?(?:recipient(?:'s)? )?name (?!color|font|size|larger|smaller)(?:be |to )?/i,
                 'change name to ',
@@ -2398,18 +2701,35 @@
         }
         const insert = /^(?:add|insert|draw|put|place|create|make me)\b/i.test(lower);
         let e;
+        if (!insert && state.group?.length > 1) return multiEdit(lower, work, state);
+        const swap = lower.match(
+            /^(?:replace|swap|convert|transform|change|switch|turn)\s+(.+?)\s+(?:with|into|to|for)\s+(.+)$/,
+        );
+        if (swap) {
+            const next = kindFrom(swap[2]);
+            if (next) {
+                const prev = kindFrom(swap[1]);
+                if (prev && layers[state.i]?.kind !== prev)
+                    state.i = layers.findLastIndex((t) => t.kind === prev && !t.hidden);
+                const old = target();
+                if (old.type !== 'shape') throw Error('Select an unlocked shape to replace.');
+                old.kind = next;
+                delete old.stroke;
+                delete old.secondary;
+                if (color) old.ink = color;
+                if ((next === 'Oval' && /circle/.test(swap[2])) || /square/.test(swap[2]))
+                    old.h = old.w = Math.min(old.w, old.h);
+                return 'Replaced shape with ' + next;
+            }
+        }
         if (insert) {
+            state.group = [];
             const text = cmd.match(/["“]([^"”]+)["”]/)?.[1];
             if (text && (has('text') || has('heading') || has('title') || has('caption')))
                 e = D.text(text, 600, h / 2, 570, has('heading') ? 70 : 45, 'inter', D.themes[work.theme][2]);
             else if (has('qr')) e = D.qr(600, h / 2, 145);
             else {
-                const kind =
-                    has('round') || has('circle') || has('disc')
-                        ? 'Oval'
-                        : has('square') || has('box')
-                          ? 'Rectangle'
-                          : names.find((k) => has(k.toLowerCase()));
+                const kind = kindFrom(lower);
                 if (!kind) throw Error('Use an element name or choose Suggest element with AI.');
                 e = shapeFor(kind);
                 if (kind === 'Frame') {
@@ -2427,8 +2747,8 @@
             const key = ['name', 'date', 'course', 'code'].find(has);
             if (key) {
                 state.i = layers.findIndex((o) => o.txt?.includes('{{' + key + '}}'));
-            } else if (!has('selected')) {
-                const kind = has('circle') || has('round') ? 'Oval' : names.find((k) => has(k.toLowerCase()));
+            } else if (!has('selected') && !has('it') && !has('this')) {
+                const kind = kindFrom(lower);
                 if (kind || has('qr'))
                     state.i = layers.findLastIndex((o) => (kind ? o.kind === kind : o.type === 'qr'));
             }
@@ -2473,6 +2793,13 @@
             e.ink = color;
             changed = true;
         }
+        const textSize = lower.match(
+            /(?:font size|type size|text size|height)\s*(?:to |at |of )?(\d+(?:\.\d+)?)\s*(pt|points?)?\b/,
+        );
+        if (e.type === 'text' && textSize && !/\b(?:px|mm|cm|inches)\b/.test(lower)) {
+            e.h = clamp((((+textSize[1] * 25.4) / 72) * 1200) / work.mw, 0.5, h);
+            return 'Updated text height';
+        }
         const nudge = lower.match(/^(?:move|nudge)\b.*?(\d+(?:\.\d+)?)\s*(mm|cm|px|inches)\b/);
         if (nudge) {
             const amount =
@@ -2485,13 +2812,17 @@
                 throw Error('Move would take the center off the page.');
             return 'Moved layer';
         }
+        const factor = resizeIntent(lower);
         const size = lower.match(/(\d+(?:\.\d+)?)\s*(mm|px|cm|inches)\b/);
         if (size) {
             const w =
                 (+size[1] * { mm: 1, cm: 10, inches: 25.4, px: work.mw / 1200 }[size[2]] * 1200) / work.mw;
-            if (w < 1 || w > 1200 || (w * e.h) / e.w > h) throw Error('Choose a width that fits the page.');
-            e.h *= w / e.w;
-            e.w = w;
+            const k = w / (has('height') ? e.h : e.w);
+            if (w <= 0 || e.w * k > 1200 || e.h * k > h) throw Error('Choose a size that fits this page.');
+            transformLayers(scaledSources([e]), e, k);
+            changed = true;
+        } else if (factor !== undefined) {
+            transformLayers(scaledSources([e]), e, limitScale([e], e, factor, h));
             changed = true;
         } else if (['larger', 'bigger', 'smaller', 'small', 'large', 'tiny'].some(has)) {
             const k = has('tiny')
@@ -2528,7 +2859,7 @@
             e.fx = has('remove') ? 'None' : fx;
             changed = true;
         }
-        if (has('font') && e.type === 'text') {
+        if (has('font') && !has('font size') && e.type === 'text') {
             const font = fonts
                 .filter(([id, name]) => has(name.toLowerCase()) || has(id.replaceAll('-', ' ')))
                 .sort((a, b) => b[1].length - a[1].length)[0];
@@ -2565,12 +2896,12 @@
     }
     function applyCommands(prompt, dry = false) {
         const work = snapshot(),
-            state = { i: selected },
+            state = { i: selected, group: members().map((o) => work.items[doc.items.indexOf(o)]) },
             parts = prompt.match(/(?:["“][^"”]*["”]|[^;"“\n])+/g) || [];
         if (!parts.length || !prompt.trim() || prompt.length > 600) throw Error('Type a command first.');
         if ((prompt.match(/["“”]/g) || []).length % 2) throw Error('Close the quotation marks.');
         if (interaction === 'View only') throw Error('Switch to Edit to make changes.');
-        if (members().length > 1) throw Error('Deselect the group before editing with commands.');
+
         const logs = [],
             commands = [];
         for (const part of parts) {
@@ -2600,7 +2931,7 @@
             () => {
                 doc = work;
                 selected = state.i;
-                extras.clear();
+                extras = new Set((state.group?.length > 1 ? state.group : []).filter((e) => e !== el()));
             },
             null,
             true,
@@ -2726,13 +3057,22 @@
                         const used = new Set(memory.art.flatMap((a) => a.ids));
                         const ranked = row.near?.[i] || [];
                         const family = D.ornaments.get(kind);
-                        const alternate = family
-                            ? Array.from({ length: 24 }, (_, n) =>
-                                  artPool.indexOf(
-                                      family.k + ' ' + String(((family.v + n + 1) % 25) + 1).padStart(2, '0'),
-                                  ),
-                              ).filter((id) => id >= 0)
-                            : [];
+                        const alternate = family?.symbol
+                            ? D.symbols.map((k) => artPool.indexOf(k))
+                            : family?.style !== undefined
+                              ? Array.from(
+                                    { length: 6 },
+                                    (_, n) => i - (family.v % 10000) + ((family.v + n + 1) % 10000),
+                                )
+                              : family
+                                ? Array.from({ length: 24 }, (_, n) =>
+                                      artPool.indexOf(
+                                          family.k +
+                                              ' ' +
+                                              String(((family.v + n + 1) % 25) + 1).padStart(2, '0'),
+                                      ),
+                                  ).filter((id) => id >= 0)
+                                : [];
                         const ids = [
                             ...new Set([
                                 ...ranked.slice(0, 2),
@@ -2848,6 +3188,10 @@
                 .sort((a, b) => b[1] - a[1])
                 .slice(0, 180)
                 .map(([i]) => i);
+            for (const item of [...D.symbols, ...D.seriesNames.map((k) => k + ' 0001')]) {
+                const id = artPool.indexOf(item);
+                if (id >= 0) pool.push(id);
+            }
             const response = await run(j, certificateAssistant, {
                 root,
                 engine: memory.engine,
@@ -2867,7 +3211,16 @@
                     n -
                     picks.reduce((s, r) => {
                         const family = D.ornaments.get(artPool[r.pick]);
-                        const pos = graph[family ? 64 + D.sets.indexOf(family.k) : r.pick]?.indexOf(id) ?? -1;
+                        const pos =
+                            graph[
+                                family?.symbol
+                                    ? r.pick
+                                    : family?.style !== undefined
+                                      ? r.pick - family.v
+                                      : family
+                                        ? 64 + D.sets.indexOf(family.k)
+                                        : r.pick
+                            ]?.indexOf(id) ?? -1;
                         return s + (pos >= 0 ? Math.max(0, 4 - pos * 0.25) : 0);
                     }, 0),
             }));
@@ -2888,7 +3241,7 @@
         });
     }
     const sparkle =
-        '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10 2Q10 12 1 13Q10 14 10 23Q11 14 20 13Q11 12 10 2M19 0Q19 5 14 6Q19 7 19 12Q20 7 24 6Q20 5 19 0"/></svg>';
+        '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M9 5v14M14 8v8M19 6v12"/></svg>';
     function glow(b) {
         b.classList.add('spark');
         b.insertAdjacentHTML('afterbegin', sparkle);
@@ -2996,7 +3349,7 @@
     function commandLibrary() {
         const panel = node('details', '', 'catalogActions'),
             out = node('div');
-        panel.append(node('summary', 'Command library · 5,760 recipes'));
+        panel.append(node('summary', 'Command library · 85,760 recipes'));
         const positions = [
             'top left',
             'top center',
@@ -3014,14 +3367,23 @@
         function list() {
             const query = tokens(q).map((w) => commandWords(w));
             const matches = [];
+            let total = 0;
+            const record = (cmd) => {
+                if (query.every((w) => cmd.toLowerCase().includes(w))) {
+                    if (total >= pageNum * 6 && total < pageNum * 6 + 6) matches.push(cmd);
+                    total++;
+                }
+            };
             for (const shape of D.elements.slice(0, 64))
                 for (const color of colors)
-                    for (const location of positions) {
-                        const cmd = 'Add ' + color + ' ' + shape + ' ' + location;
-                        if (query.every((w) => cmd.toLowerCase().includes(w))) matches.push(cmd);
-                    }
-            out.replaceChildren(p(matches.length + ' options. Choose one to customize it.'));
-            for (const cmd of matches.slice(pageNum * 6, pageNum * 6 + 6))
+                    for (const location of positions) record('Add ' + color + ' ' + shape + ' ' + location);
+            for (const shape of D.elements.slice(0, 50))
+                for (const color of Object.keys(inks))
+                    for (const location of positions.filter((l) => l !== 'center'))
+                        for (let mm = 5; mm <= 50; mm += 5)
+                            record('Add ' + color + ' ' + shape + ' ' + mm + ' mm ' + location);
+            out.replaceChildren(p(total + ' options. Choose one to customize it.'));
+            for (const cmd of matches)
                 out.append(
                     btn(cmd, () => {
                         memory.prompt = cmd;
@@ -3041,7 +3403,7 @@
                     list();
                 });
             prev.disabled = !pageNum;
-            next.disabled = (pageNum + 1) * 6 >= matches.length;
+            next.disabled = (pageNum + 1) * 6 >= total;
             out.append(pair(prev, next));
         }
         panel.append(
@@ -4318,7 +4680,13 @@
             const [u, v] = local(e, x - e.x, y - e.y),
                 dx = e.w / 2 - Math.abs(u),
                 dy = e.h / 2 - Math.abs(v);
-            if (dx >= -3 && dy >= -3 && (e.kind !== 'Frame' || Math.min(dx, dy) < 9)) return i;
+            if (
+                dx >= -3 &&
+                dy >= -3 &&
+                ((e.kind !== 'Frame' && !D.ornaments.get(e.kind)?.frame) ||
+                    Math.min(dx, dy) < (D.ornaments.get(e.kind)?.frame ? Math.min(e.w, e.h) * 0.058 : 9))
+            )
+                return i;
         }
         return -1;
     }
@@ -4640,6 +5008,8 @@
                     );
                     action('Rotate 90°', () => props(obj, 'angle', (obj.angle + 90) % 360, true));
                 }
+                action('Increase size 10%', () => scaleSelection(1.1));
+                action('Decrease size 10%', () => scaleSelection(0.9));
                 action('Copy', copySelection);
                 action('Duplicate', duplicate);
                 action('Lock', selectionLock);
@@ -4772,7 +5142,7 @@
         if (!handle) {
             const i = hit(x, y),
                 item = doc.items[i];
-            if (!item || interaction === 'Select') {
+            if (!item || (interaction === 'Select' && !members().includes(item))) {
                 drag = {
                     id: e.pointerId,
                     x,
@@ -4791,7 +5161,7 @@
             }
             if (!item || !members().includes(item)) choose(i);
             if (!el() || el().locked) return;
-            if (interaction === 'Select') return;
+            if (interaction === 'Select' && !members().includes(item)) return;
             if ((e.ctrlKey || e.metaKey) && !handle) duplicate();
         }
         if (!el() || el().locked) return;
@@ -4799,11 +5169,11 @@
             id: e.pointerId,
             x,
             y,
-            initial: { ...el() },
+            initial: extras.size ? bounds(members()) : { ...el() },
             handle,
             sx: +e.target.dataset.x,
             sy: +e.target.dataset.y,
-            sources: members().map((item) => ({ item, x: item.x, y: item.y })),
+            sources: scaledSources(members()),
         };
         page.setPointerCapture(e.pointerId);
     };
@@ -4849,31 +5219,37 @@
         }
         if (drag.handle === 'rotate') {
             const ang =
-                d.angle +
                 ((Math.atan2(y - d.y, x - d.x) - Math.atan2(drag.y - d.y, drag.x - d.x)) * 180) / Math.PI;
-            const step = e.shiftKey ? 15 : 0.1;
-            item.angle = +(((Math.round(ang / step) * step + 540) % 360) - 180).toFixed(1);
-            msg('Rotation · ' + item.angle + '°');
+            const step = e.shiftKey ? 15 : 0.1,
+                rotation = Math.round((ang + d.angle) / step) * step - d.angle;
+            transformLayers(drag.sources, d, 1, d.x, d.y, rotation);
+            msg('Rotation · ' + (d.angle + rotation).toFixed(1) + '°');
         } else if (drag.handle) {
             const [a, b] = local(d, dx, dy),
                 { sx, sy } = drag,
                 mult = e.altKey ? 2 : 1;
-            let w = sx ? clamp(d.w + sx * a * mult, 2, 2400) : d.w,
-                h = sy ? clamp(d.h + sy * b * mult, 0.2, H() * 2) : d.h;
-            if (d.type === 'qr' || e.shiftKey) {
-                const z = Math.min(
-                    2400 / d.w,
-                    (H() * 2) / d.h,
-                    !sx || (sy && Math.abs(h / d.h - 1) > Math.abs(w / d.w - 1)) ? h / d.h : w / d.w,
+            let w = d.w,
+                h = d.h;
+            if (drag.sources.length > 1 || d.type === 'qr' || (sx && sy ? !e.shiftKey : e.shiftKey)) {
+                // Project the pointer onto the handle's diagonal in object coordinates.
+                const vx = sx * d.w,
+                    vy = sy * d.h;
+                const z = limitScale(
+                    drag.sources,
+                    d,
+                    1 + (mult * (vx * a + vy * b)) / (vx * vx + vy * vy),
+                    H(),
                 );
-                w = z * d.w;
-                h = z * d.h;
+                const [u, v] = local({ angle: -d.angle }, vx / 2, vy / 2);
+                transformLayers(drag.sources, d, z, d.x - (e.altKey ? 0 : u), d.y - (e.altKey ? 0 : v));
+                w *= z;
+                h *= z;
+            } else {
+                w = sx ? clamp(d.w + sx * a * mult, Math.min(d.w, 1), 2400) : d.w;
+                h = sy ? clamp(d.h + sy * b * mult, Math.min(d.h, 0.2), H() * 2) : d.h;
+                const [u, v] = local({ angle: -d.angle }, (sx * (w - d.w)) / 2, (sy * (h - d.h)) / 2);
+                Object.assign(item, { w, h, x: d.x + (e.altKey ? 0 : u), y: d.y + (e.altKey ? 0 : v) });
             }
-            const [u, v] = local({ angle: -d.angle }, (sx * (w - d.w)) / 2, (sy * (h - d.h)) / 2);
-            item.w = w;
-            item.h = h;
-            item.x = d.x + (e.altKey ? 0 : u);
-            item.y = d.y + (e.altKey ? 0 : v);
             msg('Size · ' + (w * ratio()).toFixed(1) + ' × ' + (h * ratio()).toFixed(1) + ' mm');
         } else {
             let mx = snapAxis('x', d.x + dx, 1200, d.w, e.altKey) - d.x,
@@ -4900,8 +5276,7 @@
         }
         outline();
         for (const { item } of drag.sources) {
-            const g = $('drawing').querySelector('[data-item="' + doc.items.indexOf(item) + '"]');
-            if (g)
+            for (const g of $('drawing').querySelectorAll('[data-item="' + doc.items.indexOf(item) + '"]'))
                 g.setAttribute(
                     'transform',
                     'translate(' + item.x + ' ' + item.y + ') rotate(' + item.angle + ')',
@@ -4928,6 +5303,12 @@
                 if (tab === 'Layers') options();
                 msg(members().length + ' layers selected · Ctrl/Cmd+G to group');
             }
+            return;
+        }
+        if (e.type === 'pointercancel' && drag.moved) {
+            drag = null;
+            restore(undo, redo);
+            guides.forEach((g) => (g.hidden = true));
             return;
         }
         const moved = drag.moved;
@@ -5173,7 +5554,22 @@
         speechWorker?.terminate();
         speechWorker = null;
     }
+    async function updateDevices() {
+        const select = $('voiceInput');
+        if (!select || !navigator.mediaDevices?.enumerateDevices) return;
+        try {
+            const devices = (await navigator.mediaDevices.enumerateDevices()).filter(
+                (d) => d.kind === 'audioinput' && d.deviceId,
+            );
+            select.replaceChildren(
+                new Option('Default microphone', ''),
+                ...devices.map((d, i) => new Option(d.label || 'Input ' + (i + 1), d.deviceId)),
+            );
+            select.value = devices.some((d) => d.deviceId === prefs.device) ? prefs.device : '';
+        } catch {}
+    }
     function settings() {
+        setTimeout(updateDevices);
         const panel = node('details', '', 'aiPreferences');
         panel.append(
             node('summary', 'PhotoZone AI settings'),
@@ -5230,6 +5626,30 @@
             ),
             p(
                 'English recognition runs locally after the model and a shared ~23 MB runtime download. Only the transcript can enter command history.',
+            ),
+            choice(
+                'Microphone',
+                prefs.device || '',
+                (v) => {
+                    stopRecord();
+                    prefs.device = v;
+                    storePrefs();
+                },
+                [['', 'Default microphone']],
+                'voiceInput',
+            ),
+            field(
+                'Use unprocessed input',
+                !!prefs.rawSound,
+                (v) => {
+                    stopRecord();
+                    prefs.rawSound = v;
+                    storePrefs();
+                },
+                { type: 'checkbox' },
+            ),
+            p(
+                'If speech sounds clipped, try unprocessed input. After changing the device or audio processing, click Speak again.',
             ),
             field(
                 'Use Qwen for unrecognized requests (~542 MB)',
@@ -5371,9 +5791,12 @@
                 this.frames = [];
                 this.voiced = 0;
                 this.quiet = 0;
-                this.noise = 0.002;
+                this.noise = 0.00015;
+                this.clock = 0;
+                this.peak = 0;
+                this.last = 0;
                 this.pause = 165;
-                this.level = 0.012;
+                this.level = 0.0012;
                 this.port.onmessage = ({ data }) => {
                     this.pause = data.pause;
                     this.level = data.level;
@@ -5396,12 +5819,19 @@
                 let v = 0;
                 for (const x of samples) v += x * x;
                 const rms = Math.sqrt(v / samples.length);
-                const loud = rms > Math.max(this.level, Math.min(0.055, this.noise * 3));
+                this.peak = Math.max(this.peak, rms);
+                if (++this.clock % 8 === 0) {
+                    this.port.postMessage({ level: this.peak });
+                    this.peak = 0;
+                }
+                const loud =
+                    rms > Math.max(this.level, Math.min(0.045, this.noise * (this.voiced > 4 ? 1.75 : 2.7)));
+
                 if (!this.frames.length) {
                     this.lead.push(samples);
                     if (this.lead.length > 18) this.lead.shift();
                     if (!loud) {
-                        this.noise = 0.96 * this.noise + 0.04 * rms;
+                        this.noise = 0.93 * this.noise + 0.07 * rms;
                         return;
                     }
                     this.frames = this.lead;
@@ -5409,6 +5839,7 @@
                 } else this.frames.push(samples);
                 if (loud) {
                     this.voiced++;
+                    this.last = this.frames.length;
                     this.quiet = 0;
                     if (this.voiced === 5) this.port.postMessage({ talk: true });
                 } else this.quiet++;
@@ -5417,11 +5848,15 @@
                     this.frames.length >= 1250 ||
                     (this.voiced < 5 && this.quiet > 20)
                 ) {
-                    if (this.voiced >= 5) {
-                        const count = this.frames.length - Math.max(0, this.quiet - 14);
+                    if (this.voiced >= 5 && this.frames.length < 1250) {
+                        const count = Math.min(this.frames.length, this.last + 21);
                         const audio = new Float32Array(count * samples.length);
                         for (let i = 0; i < count; i++) audio.set(this.frames[i], i * samples.length);
                         this.port.postMessage({ audio, rate: sampleRate }, [audio.buffer]);
+                    }
+                    if (this.frames.length >= 1250) {
+                        this.port.postMessage({ noisy: true });
+                        this.noise = Math.max(this.noise, rms * 0.92);
                     }
                     this.frames = [];
                     this.voiced = 0;
@@ -5445,11 +5880,13 @@
         voiceButton.setAttribute('aria-pressed', 'false');
         voiceButton.classList.remove('listening');
         meter.hidden = true;
+        level.hidden = true;
+        level.value = 0;
     }
     function tuning() {
         mic?.node?.port.postMessage({
             pause: Math.round((+prefs.pause || 3.4) * 50),
-            level: { Sensitive: 0.005, Normal: 0.012, Noisy: 0.029 }[prefs.gate] || 0.012,
+            level: { Sensitive: 0.00038, Normal: 0.0012, Noisy: 0.009 }[prefs.gate] || 0.0012,
         });
     }
     function dispatchVoice(r) {
@@ -5479,11 +5916,18 @@
             voiceButton.classList.add('listening');
             meter.hidden = false;
             meter.textContent = 'Requesting microphone';
+            level.hidden = false;
             r.ctx = new AudioContext();
             await r.ctx.resume();
             if (mic !== r) return;
             r.stream = await navigator.mediaDevices.getUserMedia({
-                audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+                audio: {
+                    echoCancellation: !prefs.rawSound,
+                    noiseSuppression: !prefs.rawSound,
+                    autoGainControl: !prefs.rawSound,
+                    channelCount: 1,
+                    ...(prefs.device ? { deviceId: { ideal: prefs.device } } : {}),
+                },
             });
             if (mic !== r) {
                 r.stream.getTracks().forEach((t) => t.stop());
@@ -5504,6 +5948,21 @@
             r.node.onprocessorerror = () => failure(Error('Audio capture interrupted.'));
             r.node.port.onmessage = ({ data }) => {
                 if (r !== mic) return;
+                if (data.level !== undefined) {
+                    level.value = Math.min(1, Math.sqrt(data.level * 14));
+                    r.silent = data.level < 0.00012 ? (r.silent || 0) + 1 : 0;
+                    if (r.silent === 32)
+                        msg(
+                            'No microphone level. Select a different input in View → PhotoZone AI settings.',
+                            true,
+                        );
+                    return;
+                }
+                if (data.noisy) {
+                    msg('Long or noisy signal. Try Noisy sensitivity and pause between commands.', true);
+                    meter.textContent = 'Listening';
+                    return;
+                }
                 if (data.talk) {
                     meter.textContent = 'Hearing speech';
                     return;
@@ -5522,10 +5981,23 @@
                     for (let j = start; j < end; j++) sum += audio[j];
                     samples[i] = sum / (end - start);
                 }
+                let mean = 0,
+                    peak = 0;
+                for (const x of samples) mean += x;
+                mean /= samples.length;
+                for (let i = 0; i < samples.length; i++) {
+                    samples[i] -= mean;
+                    peak = Math.max(peak, Math.abs(samples[i]));
+                }
+                if (peak < 0.0004) return;
+                const gain = Math.min(120, 0.89 / peak);
+                for (let i = 0; i < samples.length; i++) samples[i] *= gain;
                 r.queue.push(samples);
                 dispatchVoice(r);
             };
-            r.ctx.createMediaStreamSource(r.stream).connect(r.node);
+            r.source = r.ctx.createMediaStreamSource(r.stream);
+            r.source.connect(r.node);
+            updateDevices();
             r.node.connect(r.ctx.destination);
             meter.textContent = 'Preparing voice model';
             const url = URL.createObjectURL(
@@ -5551,6 +6023,18 @@
                     return;
                 }
                 try {
+                    if (
+                        !data.text ||
+                        /^\s*[\[(]?(?:blank[ _-]?audio|music|silence|noise|inaudible|unintelligible|applause|no speech)[\])]?[.!?]*\s*$/i.test(
+                            data.text,
+                        )
+                    ) {
+                        msg(
+                            'No clear words detected. Check the level meter or select Whisper Base in View.',
+                            true,
+                        );
+                        return;
+                    }
                     while (mic === r && (job || drag)) await new Promise((res) => setTimeout(res, 100));
                     if (
                         mic === r &&
@@ -5578,7 +6062,12 @@
     meter.hidden = true;
     meter.setAttribute('role', 'status');
     voiceButton.title = 'Hands-free English commands · pause between edits · press Escape to stop';
-    controls.append(voiceButton, meter);
+    const level = node('meter', '', 'micLevel');
+    level.setAttribute('aria-label', 'Microphone level');
+    level.min = 0;
+    level.max = 1;
+    level.hidden = true;
+    controls.append(voiceButton, level, meter);
     window.addEventListener('pagehide', () => {
         stopRecord();
         stopPlanner();
@@ -5600,6 +6089,32 @@
     );
     function voiceResult(text) {
         const cmd = text
+            .trim()
+            .replace(/\bq\s*r\b/gi, 'qr')
+            .replace(/\b(millimeters?|millimetres?)\b/gi, 'mm')
+            .replace(/\bcentimeters?\b/gi, 'cm')
+            .replace(
+                /^(?:at|had|ad) (?:a |an )(?=(?:red|green|black|blue|circle|square|gold|shape|white|star)\b)/i,
+                'add a ',
+            )
+            .replace(
+                /\b(two|three|four|five|six|seven|eight|nine|ten|twenty|fifty|one hundred)\b(?=\s+(?:degrees?|mm|cm|percent|stars?|circles?|boxes|rectangles?|copies))/gi,
+                (w) =>
+                    ({
+                        two: 2,
+                        three: 3,
+                        four: 4,
+                        five: 5,
+                        six: 6,
+                        seven: 7,
+                        eight: 8,
+                        nine: 9,
+                        ten: 10,
+                        twenty: 20,
+                        fifty: 50,
+                        'one hundred': 100,
+                    })[w.toLowerCase()],
+            )
             .replace(/[.!?]+$/, '')
             .replace(/^(?:please )?(?:photo ?zone(?: ai)?[, ]+)/i, '')
             .replace(/,? and then /gi, '; ');
@@ -5709,7 +6224,7 @@
         ui.querySelector('.work').inert = true;
         controls.inert = true;
         ui.querySelector('.top').inert = true;
-        fonts = await (await fetch(root + 'fonts/catalog.json?v=4470')).json();
+        fonts = await (await fetch(root + 'fonts/catalog.json?v=13470')).json();
         let current;
         try {
             current = await A.store('load');
