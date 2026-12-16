@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Flight deck | AeroZone GunnerShip</title>
     <meta name="robots" content="noindex" />
-    <link rel="stylesheet" href="game.css?v=flight3" />
+    <link rel="stylesheet" href="game.css?v=sectors4" />
   </head>
   <body>
     <canvas id="hud"></canvas>
     <div id="optic" aria-hidden="true"></div>
     <div id="hangar">
       <header>
-        <button id="home">← Home</button><strong>AeroZone <em>GunnerShip</em></strong
+        <button id="home">← Home</button><strong><i>◢</i> AeroZone <em>GunnerShip</em></strong
         ><button id="full">Fullscreen &nbsp; F</button>
       </header>
       <main>
@@ -21,14 +21,22 @@
             <small id="sector"></small>
             <h1 id="name"></h1>
           </div>
-          <label>01 &nbsp; / &nbsp; Select airframe</label>
+          <div class="recon">
+            <canvas id="chart" width="230" height="230"></canvas>
+            <div>
+              <small>Districts A · B · C</small>
+              <p id="scale"></p>
+              <span>Green / Defense &nbsp; Orange / Entry</span>
+            </div>
+          </div>
+          <label>Airframe</label>
           <div id="planes" class="row"></div>
         </section>
         <article>
-          <div class="eyebrow">02 &nbsp; / &nbsp; Flight briefing</div>
+          <div class="eyebrow">Flight operations</div>
           <nav class="row">
             <button data-tab="mission" class="on">Mission</button><button data-tab="kit">Loadout</button
-            ><button data-tab="options">Setup</button><button data-tab="record">Medals</button>
+            ><button data-tab="options">Settings</button><button data-tab="record">Medals</button>
           </nav>
           <div class="pane" id="mission">
             <label>Deployment area</label>
@@ -129,7 +137,7 @@
             </p>
           </div>
           <div class="pane" id="record" hidden></div>
-          <label>03 &nbsp; / &nbsp; Aircraft equipment &nbsp; · &nbsp; 1–6</label>
+          <label id="stations">Equipment</label>
           <div id="rack"></div>
           <p id="startup" role="status" hidden></p>
           <button id="deploy" class="primary" disabled>Loading flight deck…</button>
@@ -154,7 +162,7 @@
       // A URL on game.js alone doesn't invalidate its dependencies.
       const params = new URLSearchParams(location.search);
       const retry = params.get('refresh');
-      const version = retry || 'flight3';
+      const version = retry || 'sectors4';
       const imports = {};
       for (const file of [
         'game',
@@ -163,6 +171,7 @@
         'world',
         'effects',
         'hud',
+        'sound',
         'sim',
         'canvas-renderer',
         'vendor/three.module.min',

@@ -9,12 +9,12 @@
 }
 :root {
   color-scheme: dark;
-  --accent: #ffaf40;
+  --accent: #8ff4d1;
   scroll-behavior: smooth;
 }
 body {
   margin: 0;
-  background: #0d1012;
+  background: #070e17;
   color: #f7f5ee;
   font:
     16px/1.65 system-ui,
@@ -67,10 +67,10 @@ nav a,
 .hero {
   display: flex;
   align-items: center;
-  min-height: clamp(660px, 89vh, 1100px);
-  padding: 145px 0 94px;
+  min-height: clamp(660px, 84vh, 1100px);
+  padding: 125px 0 68px;
   background:
-    linear-gradient(0deg, #0d1012, transparent 30%),
+    linear-gradient(0deg, #070e17, transparent 30%),
     linear-gradient(90deg, #080c10ed, #080c1066 45%, transparent 72%),
     url(cover.webp) 62% center/cover;
 }
@@ -108,16 +108,15 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  width: 246px;
+  width: 265px;
   padding: 14px 23px;
   background: var(--accent);
   color: #141619;
   margin: 32px 0 15px;
   font-size: 15px;
-  clip-path: polygon(0 0, 100% 0, 100% 76%, 94% 100%, 0 100%);
 }
 .cta:hover {
-  background: #ffd289;
+  background: #fff;
   color: #111;
 }
 .cta b {
@@ -137,8 +136,44 @@ section {
   gap: 5vw;
   grid-template-columns: repeat(3, 1fr);
 }
+.manifest {
+  display: flex;
+  align-items: center;
+  gap: 6vw;
+  border-block: 1px solid #6a859055;
+  padding: 22px 0;
+}
+.manifest div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.manifest b {
+  font: bold 46px/1 Barlow;
+}
+.manifest span,
+.manifest a {
+  color: #b0c3d3;
+  font:
+    bold 12px/1.25 Consolas,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.manifest a {
+  margin-left: auto;
+  color: var(--accent);
+  text-decoration: none;
+}
+.roles article {
+  border-top: 2px solid #3c525e;
+  padding: 18px 0;
+}
+#brief kbd {
+  border-color: var(--accent);
+}
 h1 span {
-  color: #ffe0a4;
+  color: #e1edf1;
 }
 h2,
 h3 {
@@ -184,6 +219,25 @@ iframe {
   z-index: 10;
   background: #090d11;
 }
+@media (max-width: 910px) {
+  .manifest a {
+    display: none;
+  }
+  .manifest {
+    justify-content: space-between;
+    gap: 0;
+  }
+  .manifest div {
+    display: grid;
+    gap: 4px;
+  }
+  .manifest span {
+    font-size: 10px;
+  }
+  .manifest b {
+    font-size: 35px;
+  }
+}
 @media (max-width: 780px) {
   nav a:nth-child(2),
   nav a:nth-child(3) {
@@ -200,7 +254,7 @@ iframe {
   .hero {
     padding: 325px 0 65px;
     background:
-      linear-gradient(0deg, #0d1012 42%, transparent 72%),
+      linear-gradient(0deg, #070e17 42%, transparent 72%),
       url(cover.webp) 73% top/auto 450px no-repeat;
   }
   h1 {

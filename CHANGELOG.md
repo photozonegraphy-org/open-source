@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AeroZone GunnerShip district maps
+
+Rebuilt the nine sectors around three defended districts, connected streets and marked convoy entrances. Added aircraft-specific stations and cameras, armor rules, a street map, new fleet models, animated soldiers, recorded sound and animated smoke and fire. See the [game guide](./aerozone-gunnership/README.md) and [asset credits](./aerozone-gunnership/CREDITS.md).
+
 ## Unreleased — AeroZone GunnerShip startup recovery
 
 Versioned the game modules together, added a fresh-load retry and specific startup errors, and provided substitutes for unavailable models. Browsers without WebGL 2 can enter missions with simplified Canvas 2D graphics.

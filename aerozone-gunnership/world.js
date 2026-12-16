@@ -18,11 +18,11 @@ document.body.prepend(renderer.domElement);
 export const camera = new T.PerspectiveCamera(60, 1, 0.12, 2650);
 const sky = new T.HemisphereLight(0xfff5e6, 0x918fad, 1.55);
 const sun = new T.DirectionalLight(0xffe1ba, 2.25);
-sun.position.set(-370, 265, 170);
+sun.position.set(-680, 810, 423);
 sun.castShadow = true;
-Object.assign(sun.shadow.camera, { left: -235, right: 235, top: 235, bottom: -235, far: 1050 });
-sun.shadow.mapSize.set(1536, 1536);
-sun.shadow.bias = -0.0004;
+Object.assign(sun.shadow.camera, { left: -890, right: 890, top: 890, bottom: -890, far: 2500 });
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.00013;
 sun.shadow.normalBias = 0.21;
 renderer.shadowMap.type = T.PCFShadowMap;
 const dome = new T.Mesh(
@@ -31,6 +31,7 @@ const dome = new T.Mesh(
     side: T.BackSide,
     depthWrite: false,
     uniforms: {
+      drift: { value: 0 },
       haze: { value: new T.Color() },
       topColor: { value: new T.Color() },
       glow: { value: new T.Color() },
@@ -39,16 +40,29 @@ const dome = new T.Mesh(
       'varying vec3 ray; void main(){ ray=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `varying vec3 ray;
  uniform vec3 haze,topColor,glow;
+ uniform float drift;
+ float hash(vec2 p){vec3 t=fract(p.xyx*.1031);t+=dot(t,t.yzx+33.33);return fract((t.x+t.y)*t.z);}
+ float noise(vec2 p){
+   vec2 g=floor(p),f=fract(p);
+   f=f*f*(3.-2.*f);
+   return mix(mix(hash(g),hash(g+vec2(1,0)),f.x),mix(hash(g+vec2(0,1)),hash(g+vec2(1)),f.x),f.y);
+ }
  void main(){
  vec3 d=normalize(ray);
  float l=max(0.,dot(d,normalize(vec3(-1.,.16,.46))));
  vec3 col=mix(haze,topColor,smoothstep(.0,.65,d.y));
+ if(d.y>.015){
+  vec2 p=d.xz/(d.y+.09)*2.4+vec2(drift,0.);
+  float n=noise(p)*.53+noise(p*2.3)*.28+noise(p*5.8)*.13+noise(p*12.4)*.06;
+  float opacity=smoothstep(.43,.68,n)*smoothstep(.02,.24,d.y);
+  col=mix(col,mix(haze,glow,.34)*(.66+.45*n),opacity*.77);
+ }
  gl_FragColor=vec4(col+glow*(pow(l,19.)*.43+pow(l,340.)*.9+smoothstep(.9988,.999,l)),1.);
  #include <colorspace_fragment>
  }`,
   }),
 );
-const rim = new T.DirectionalLight(0xdceaff, 1.4);
+const rim = new T.DirectionalLight(0xdceaff, 1.9);
 rim.position.set(2, 1, -3);
 scene.add(sky, sun, dome, rim);
 export function previewMode(enabled) {
@@ -56,6 +70,7 @@ export function previewMode(enabled) {
 }
 export function draw() {
   dome.position.copy(camera.position);
+  dome.material.uniforms.drift.value = performance.now() * 0.000013;
   renderer.render(scene, camera);
 }
 const textures = new Map();
@@ -69,7 +84,7 @@ function surface(name, u, v = u) {
   }
   return textures.get(name);
 }
-surfaceMaps(surface('concrete_wall_007', 1), surface('asphalt_02', 1, 35));
+surfaceMaps(surface('concrete_wall_007', 1), surface('asphalt_02', 1, 6));
 let ground;
 function terrain(rand, id, sand, relief) {
   if (ground) {
@@ -87,10 +102,10 @@ function terrain(rand, id, sand, relief) {
       z = pos.getZ(i),
       r = Math.hypot(x, z);
     let y = 0;
-    if (x > 390) y = -6;
-    else if (r > 310)
+    if (x > 806) y = -6;
+    else if (Math.max(Math.abs(x), Math.abs(z)) > 785)
       y =
-        Math.min(1, (r - 310) / 220) *
+        Math.min(1, (Math.max(Math.abs(x), Math.abs(z)) - 785) / 310) *
         relief *
         (0.52 + 0.26 * Math.sin(x / 52 + id) + 0.22 * Math.cos(z / 45) + rand() * 0.33);
     pos.setY(i, y);
@@ -125,7 +140,7 @@ function landmark(id, a, t = 0, animate = false) {
     safety = 0xf09b32;
   for (let j = 0; j < 6; j++) {
     const yaw = a + Math.PI / 6 + j * 0.11;
-    const p = V(295 * Math.sin(yaw), 0, 295 * Math.cos(yaw));
+    const p = V(755, 0, 128 * (j - 2.5));
     origin(p, yaw);
     switch (id) {
       case 0: // Coastal refinery
@@ -196,11 +211,11 @@ export function world(id) {
   const dark = id === 3 || id === 8;
   lighting(dark);
   renderer.shadowMap.needsUpdate = true;
-  sky.intensity = dark ? 0.92 : 1.55;
+  sky.intensity = dark ? 0.92 : 1.86;
   sun.intensity = dark ? 0.79 : 2.25;
   sun.color.set(dark ? 0xaddcff : 0xffdfae);
   scene.background = new T.Color(haze);
-  scene.fog = new T.FogExp2(haze, 0.0012);
+  scene.fog = new T.FogExp2(haze, 0.00098);
   const u = dome.material.uniforms;
   u.haze.value.set(haze);
   u.topColor.value.set(dark ? 0x0a142e : 0x416a93);
@@ -209,110 +224,188 @@ export function world(id) {
   else terrain(rand, id, sand, relief);
   begin(true);
   const area = layout(id);
+  const street = seeded(id + 43);
   origin(V());
-  box(0x327184, 890, -2, 0, 1020, 1, 2700);
-  for (let i = 0; i < 390; i++)
-    box(0x79adb2, 414 + rand() * 500, -1.45, rand() * 1000 - 500, rand() * 15, 0.08, 0.5);
-  for (let i = 0; i < area.axes; i++) {
-    origin(V(), area.angle + (i * Math.PI) / area.axes);
-    box(0x8a8680, 0, 0.035 + i * 0.012, 0, 11, 0.04, 592, 8);
-    for (let side of [-1, 1]) {
-      box(0xb6ada0, 5.1 * side, 0.096, 0, 0.16, 0.018, 592);
-      box(0x4d4946, 2.5 * side, 0.102, 0, 0.87, 0.019, 592);
-    }
-    for (let j = -30; j <= 30; j++) {
-      if (Math.abs(j) > 1) box(0xd5c8aa, 0, 0.12, j * 10, 0.25, 0.03, 4);
-      if (j % 4 === 0 && Math.abs(j) > 2) {
-        box(0x585c5b, 6.5, 3, j * 10, 0.26, 6, 0.26);
-        box(dark ? 0xffce82 : 0xd8d2c7, 6.5, 6, j * 10, 0.5, 0.5, 0.5, 4);
+  box(0x285b72, 1180, -2, 0, 820, 1, 2800);
+  for (let n = 0; n < 420; n++)
+    box(0x84adb7, 817 + rand() * 500, -1.43, rand() * 1550 - 775, rand() * 13, 0.07, 0.4);
+  for (const { x, z, length: l, horizontal } of area.roads) {
+    origin(V(x, 0, z), horizontal ? Math.PI / 2 : 0);
+    box(0x70757a, 0, horizontal ? 0.08 : 0.055, 0, 14, 0.064, l + 14, 8);
+    if (renderer.software || l < 50) continue;
+    if (street() < 0.28 || Math.hypot(x, z) < 95) {
+      const side = street() < 0.5 ? 1 : -1;
+      for (let j = -1; j <= 1; j++) {
+        box(0x70563b, side * 7.65, 2.25, j * 13, 0.36, 4.7, 0.36, 1);
+        if (kind === 'palm' || kind === 'delta') {
+          for (let k = 0; k < 5; k++)
+            box(
+              k % 2 ? 0x536734 : 0x797e3f,
+              side * 7.65,
+              4.45,
+              j * 13,
+              5,
+              0.68,
+              1.3,
+              3,
+              k * 0.74,
+              (k - 2) * 0.22,
+            );
+        } else {
+          box(
+            kind === 'pine' ? 0x304d46 : 0x54653a,
+            side * 7.65,
+            5,
+            j * 13,
+            3.7,
+            5,
+            3.7,
+            kind === 'pine' ? 2 : 3,
+          );
+        }
       }
     }
+    for (let i = -1; i <= 1; i += 2) {
+      box(0xbbb7aa, i * 7.8, 0.1, 0, 1.8, 0.21, l - 16);
+      box(0xe5decf, i * 5.94, 0.132, 0, 0.18, 0.015, l - 14);
+      if (rand() < 0.23) {
+        box(0x586063, i * 7.4, 3.5, 2, 0.18, 7, 0.18);
+        box(0x454f51, i * 6.3, 7, 2, 2.4, 0.19, 0.2);
+        box(dark ? 0xffdc95 : 0xeae3ce, i * 5.2, 6.9, 2, 1, 0.26, 0.46, 4);
+      }
+    }
+    for (let n = -l / 2 + 12; n < l / 2 - 9; n += 9) box(0xd9c696, 0, 0.142, n, 0.17, 0.02, 4.3);
+    if (rand() < 0.24)
+      for (let n = -4; n <= 4; n++) box(0xe4e4dd, n * 1.23, 0.15, l / 2 - 9, 0.57, 0.02, 2.5);
   }
   origin(V());
-  for (const { x, z, h } of area.blocks) {
-    const wall = dark
-      ? 0x879097
-      : [0xe4d0ac, 0xcdad90, 0xd3c8b1, 0xa9a096, 0xd2b69c][Math.floor(rand() * 5)];
-    const roof = dark ? 0x65707c : 0xb2a289;
-    box(0x897f70, x, 0.066, z, 20, 0.1, 17.6, 7);
-    box(wall, x, h / 2, z, 16, h, 14, 9);
-    if (rand() > 0.5) {
-      box(roof, x + 4.3, h + 0.25, z + 3, 5.15, 0.28, 3.6);
-      for (let j = -1; j <= 1; j++)
-        box(0x26333b, x + 4.3 + j * 1.64, h + 0.58, z + 3, 1.57, 0.12, 3, 0, 0, 0, -0.14);
+  const palette = dark
+    ? [0x96a5bd, 0x717983, 0xab9989, 0x7594a3]
+    : [0xe6daca, 0x938f8a, 0xaf846d, 0xbaa78c, 0xc8cdcc, 0xa59a8b];
+  for (const { x, z, h, w, d, shed, core } of area.blocks) {
+    const wall = palette[Math.floor(rand() * palette.length)];
+    box(wall, x, h / 2, z, w, h, d, shed ? 7 : 9);
+    if (renderer.software) continue;
+    box(0x979189, x, 0.1, z, w + 2.2, 0.2, d + 2.2);
+    if (core && !shed) {
+      const trim = street() < 0.5 ? 0x374551 : 0xc2b49d;
+      box(trim, x, 2, z, w + 0.35, 3.8, d + 0.35);
+      for (const side of [-1, 1]) {
+        box(0x243741, x, 1.9, z + side * (d * 0.5 + 0.21), w * 0.86, 2.88, 0.12);
+        box(0x2a404c, x + side * (w * 0.5 + 0.21), 1.9, z, 0.12, 2.88, d * 0.83);
+      }
+      if (street() < 0.48) {
+        for (let i = 1; i < h / 4; i += 2) box(trim, x, i * 3.8, z, w + 0.63, 0.35, d + 0.63);
+      } else {
+        for (let side of [-1, 1]) box(trim, x + side * (w / 2 - 0.73), h * 0.5, z, 1.32, h, d + 0.64);
+      }
     }
-    if (rand() > 0.6) {
-      box(0x9b8d74, x - 1.5, 3.3, z - 7.84, 7.3, 0.17, 1.78, 0, 0, 0, -0.16);
-      for (let d of [-4.9, 1.92]) box(0x61594c, x + d, 1.55, z - 8.58, 0.12, 3.1, 0.12);
-    }
-    box(roof, x, h, z, 16.35, 0.36, 14.35, 7);
-    for (const side of [-1, 1]) {
-      box(wall, x + 7.86 * side, h + 0.54, z, 0.28, 1.1, 14, 7);
-      box(wall, x, h + 0.54, z + 6.86 * side, 16, 1.1, 0.28, 7);
-      box(0x383331, x + side * 3, 1.54, z + 7.05 * side, 2.1, 3.08, 0.13);
-      box(roof, x + side * 3, 3.35, z + 7.6 * side, 3, 0.28, 1.4);
-    }
-    box(wall, x + 3.6, h + 1.45, z - 2.2, 5, 2.9, 4.5, 7);
-    box(roof, x + 3.6, h + 3, z - 2.2, 5.4, 0.28, 4.9, 7);
-    if (rand() > 0.52) {
-      box(0x525555, x - 3, h + 1.4, z + 2, 2.3, 2.8, 2.3, 1);
-      box(0x777472, x - 3, h + 2.85, z + 2, 2.45, 0.16, 2.45, 1);
-    } else {
-      box(0xada799, x - 3, h + 0.66, z + 2, 2.5, 1.3, 2.5);
-      box(0x464749, x - 3, h + 1.36, z + 2, 1.9, 0.18, 1.9, 1);
-    }
-    if (rand() > 0.6) {
-      box(0x4c4843, x + 5, h + 5.1, z - 1, 0.13, 6, 0.13);
-      for (let j = 0; j < 3; j++) box(0x514d48, x + 5, h + 7 - j * 0.65, z - 1, 2.45, 0.08, 0.11);
-    }
-  }
-  for (let i = 0; i < (kind === 'forest' ? 560 : 280); i++) {
-    const a = rand() * tau,
-      r = 65 + rand() * 235,
-      x = Math.sin(a) * r,
-      z = Math.cos(a) * r;
-    if (
-      area.onRoad(x, z, 10) ||
-      area.blocks.some((b) => Math.abs(b.x - x) < 13 && Math.abs(b.z - z) < 11)
-    )
-      continue;
-    origin(V(x, 0, z), a, 0, 0, 0.55 + rand());
-    if (kind === 'pine' || kind === 'forest') {
-      box(0x44342f, 0, 2, 0, 0.6, 4, 0.6);
-      box(0x1e493b, 0, 5, 0, 4, 9, 4, 2);
-    } else if (kind === 'palm' || kind === 'delta') {
-      box(0x74513c, 0, 4, 0, 0.47, 8, 0.47, 6);
-      for (let j = 0; j < 12; j++) {
-        const angle = j * 2.4;
+    if (!core && !shed && h < 12) {
+      for (let side of [-1, 1])
         box(
-          j % 2 ? 0x5b632a : 0x343f20,
-          1.34 * Math.cos(angle),
-          8 + Math.sin(j) * 0.55,
-          -1.34 * Math.sin(angle),
-          3.95,
-          0.27,
-          0.93,
-          3,
-          angle,
-          Math.sin(j) * 0.6,
+          id === 1 ? 0xd9e4ed : 0x765143,
+          x,
+          h + 1.34,
+          z + side * d * 0.246,
+          w + 0.76,
+          0.44,
+          d * 0.58,
+          0,
+          0,
+          0,
+          side * Math.atan(4 / d),
         );
+    }
+    box(shed ? 0x707f85 : 0x948f89, x, h + 0.23, z, w + 0.42, 0.46, d + 0.42, 7);
+    if (shed) {
+      for (let i = -1; i <= 1; i++)
+        box(0x384148, x + i * w * 0.29, 2.6, z + d / 2 + 0.08, w * 0.22, 5.2, 0.2);
+      for (let i = -1; i <= 1; i++) box(0xa9ced1, x + i * w * 0.27, h + 0.49, z, 1.5, 0.16, d * 0.8);
+    } else {
+      box(0x373d3d, x, 1.7, z + d / 2 + 0.07, 2.46, 3.4, 0.2);
+      box(core ? 0x465762 : 0x765440, x, 3.48, z + d / 2 + 0.6, 4, 0.29, 1.5);
+      if (h > 14) {
+        box(wall, x - w * 0.18, h + 1.6, z, w * 0.4, 2.8, d * 0.5, 7);
+        box(0x6d7a7c, x + w * 0.23, h + 1, z, 2, 1.2, 3.5);
+        box(0x263337, x + w * 0.23, h + 1.66, z, 1.7, 0.15, 1.7, 1);
+        if (h > 38) {
+          box(0x5b6367, x - w * 0.18, h + 6, z, 0.29, 10, 0.29);
+          box(0xff5d38, x - w * 0.18, h + 11, z, 0.6, 0.67, 0.6, 4);
+        }
+      } else if (!core && h < 12) {
+        continue;
+      } else if (rand() < 0.48) {
+        box(0x344551, x, h + 0.63, z, w * 0.64, 0.24, d * 0.47, 0, 0, 0, -0.05);
+        for (let i = -1; i <= 1; i++)
+          box(0xa0afa9, x + i * w * 0.17, h + 0.77, z, 0.09, 0.11, d * 0.47, 0, 0, 0, -0.05);
+      } else {
+        box(0x827f76, x - w * 0.19, h + 1.5, z, 2.55, 2.2, 2.55, 1);
+        box(0x525659, x - w * 0.19, h + 2.66, z, 2.7, 0.18, 2.7, 1);
       }
-      box(0x866845, 1, 0.015, 0, 4, 0.02, 2, 3);
-    } else if (kind === 'mesa' && r > 236) box(0xbb6b43, 0, 12, 0, 24, 33, 24, 6);
-    else if (kind === 'salt') box(0xf3ebe1, 0, 0.1, 0, 10, 0.2, 8, 1);
-    else if (kind === 'city') box(0x3e5665, 0, 2, 0, 4, 4, 8);
-    else box(0x756960, 0, 0.5, 0, 4, 3, 4, 3);
+    }
+  }
+  for (const { x, z, w, d, canal } of area.parks) {
+    if (canal) {
+      box(0x245962, x, 0.03, z, w - 15, 0.04, d - 15);
+      for (let k of [-1, 1]) box(0x999c97, x + k * (w / 2 - 8), 0.46, z, 1, 1, d - 15);
+      continue;
+    }
+    const dry = ['mesa', 'salt', 'lava'].includes(kind);
+    if (!dry) box(id === 1 ? 0xb9cfd3 : 0x58694e, x, 0.035, z, w - 18, 0.06, d - 18);
+    for (let i = 0; i < (kind === 'forest' ? 17 : 7); i++) {
+      const px = x + (rand() - 0.5) * (w - 28),
+        pz = z + (rand() - 0.5) * (d - 28);
+      const h = 4 + rand() * 7;
+      if (dry) {
+        box(sand, px, 0.9, pz, 5, h * 0.4, 5, 3);
+        continue;
+      }
+      box(0x604230, px, h * 0.32, pz, 0.6, h * 0.64, 0.6);
+      if (kind === 'pine' || kind === 'forest') box(0x294e40, px, h * 0.8, pz, h * 0.64, h, h * 0.64, 2);
+      else if (kind === 'palm' || kind === 'delta') {
+        for (let k = 0; k < 6; k++)
+          box(
+            k % 2 ? 0x6b793b : 0x364d2e,
+            px,
+            h * 0.69,
+            pz,
+            h * 0.95,
+            0.82,
+            1.8,
+            3,
+            k * 0.55,
+            (k - 3) * 0.11,
+          );
+      } else box(0x3d6846, px, h * 0.64, pz, h * 0.77, h * 0.6, h * 0.7, 3);
+    }
+  }
+  for (const g of area.gates) {
+    const dir = g.links[0];
+    origin(V(g.x, 0, g.z), Math.atan2(dir.x - g.x, dir.z - g.z));
+    for (let side of [-1, 1]) {
+      box(0x454c50, side * 6, 3.6, 0, 1, 7.2, 22, 7);
+      box(0x6a736a, side * 14, 4.3, -2, 15, 8.6, 18, 7);
+      box(0x848889, side * 14, 8.76, -2, 15.7, 0.54, 19);
+      box(0x3a464e, side * 14, 3.15, 7.2, 9, 6, 0.3);
+      for (let j = -2; j <= 2; j++) box(0xf3a640, side * 6, 4 + j, 11.1, 1, 0.45, 0.2);
+    }
+    box(0x565e60, 0, 7.4, 0, 13, 0.75, 23, 7);
+    box(0xff9655, 0, 6.85, 11, 9, 0.34, 0.4, 4);
   }
   landmark(id, area.angle);
   origin(V());
-  box(0x41494b, 0, 0.09, 0, 28, 0.08, 28, 1);
+  for (const p of area.posts) {
+    box(0x364443, p.x, 0.18, p.z, 18, 0.12, 18, 1);
+    for (let i of [-1, 1]) box(0x76cfc3, p.x + i * 2.5, 0.252, p.z, 0.57, 0.02, 8);
+    box(0x76cfc3, p.x, 0.252, p.z, 5, 0.02, 0.7);
+  }
   for (const { x, z } of area.huts) {
     box(0x627369, x, 1.5, z, 6, 3, 4, renderer.software ? 7 : 0);
     box(0x40ffda, x, 3.2, z, 6, 0.3, 0.4, 4);
     box(0x343838, x, 5, z, 0.15, 7, 0.15);
     box(0x40ffda, x + 1, 8, z, 2, 1, 0.1, 4);
   }
-  for (const s of [-1, 1]) box(0x728278, 0, 0.17, s * 6, 9, 0.06, 0.5);
+  origin(V(520, 0, 0));
   box(0x495963, 500, 1, 0, 38, 8, 145, renderer.software ? 7 : 0);
   box(0x77828a, 500, 5, 0, 44, 1, 150, renderer.software ? 7 : 0);
   box(0x46505a, 514, 12, 14, 10, 16, 26);

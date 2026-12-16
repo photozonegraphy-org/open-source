@@ -4,23 +4,28 @@
   font-weight: 700;
   font-display: swap;
 }
+
 * {
   box-sizing: border-box;
 }
 :root {
   color-scheme: dark;
-  --accent: #ffba50;
-  --border: #dee5ce40;
-  --cream: #eeefe5;
+  --fg: #eff5f5;
+  --muted: #9eb3c1;
+  --accent: #8ff4d1;
+  --edge: #a9c9e634;
 }
 body {
   margin: 0;
-  background: #10120f;
-  color: var(--cream);
-  font: 15px/1.5 system-ui;
+  background: #0a111a;
+  color: var(--fg);
+  font: 14px/1.44 system-ui;
   overflow: hidden;
 }
-canvas,
+[hidden] {
+  display: none !important;
+}
+body > canvas,
 #hangar,
 #overlay,
 #optic {
@@ -34,313 +39,387 @@ canvas,
   z-index: 1;
 }
 #optic {
-  background:
-    radial-gradient(ellipse at center, transparent 40%, #0006 97%),
-    repeating-linear-gradient(transparent 0 2px, #0000000c 2px 3px);
   pointer-events: none;
+  display: none;
+  background: radial-gradient(ellipse at center, transparent 48%, #020b16a8 100%);
 }
-body:not(.sensor) #optic,
-#hud[hidden] + #optic,
-[hidden] {
-  display: none !important;
+.sensor #hud:not([hidden]) + #optic {
+  display: block;
 }
 #hangar {
   overflow: auto;
   background:
-    linear-gradient(90deg, transparent 25%, #10130ef5 87%),
-    linear-gradient(#070902d9, transparent 36%, transparent 50%, #0a0b09 98%);
+    linear-gradient(90deg, #03132447, transparent 34%, #06111f26 50%, #030c16eb 93%),
+    linear-gradient(#020911e8, #0c1b2b4a 26%, transparent 52%, #030b13ee 88%);
 }
 header,
 main,
 .row {
   display: flex;
-  gap: 8px;
   align-items: center;
+  gap: 10px;
 }
 header {
   justify-content: space-between;
-  height: 62px;
-  border-bottom: 1px solid var(--border);
-  background: #0c0e0cde;
-  padding: 0 3vw;
+  height: 64px;
+  padding: 0 3.5vw;
+  border-bottom: 1px solid var(--edge);
+  background: #08111ba8;
 }
-header button {
-  background: none;
-  border: none;
-  color: var(--accent);
-  letter-spacing: 0.14em;
-}
-strong,
-h1,
-h2,
-nav button,
-.primary,
-#planes button,
-#maps button {
-  font:
-    bold 21px/1 Barlow,
-    Impact,
-    sans-serif;
-  letter-spacing: 0.012em;
+strong {
+  font: bold 23px Barlow;
+  letter-spacing: 0.035em;
   text-transform: uppercase;
 }
-em,
-small,
-.eyebrow,
-#guide b {
-  color: var(--accent);
+strong em,
+strong i {
   font-style: normal;
+  color: var(--accent);
 }
 main {
-  min-height: calc(100% - 62px);
-  justify-content: space-between;
-  padding: 22px 4vw;
+  min-height: calc(100% - 64px);
+  padding: 3vh 4vw;
+  gap: 4vw;
   align-items: stretch;
 }
 section {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  width: 49%;
-  text-shadow: 0 2px 8px #000;
-  padding: 2vh 0;
+  min-width: 0;
+  padding: 1vh 0;
 }
 .title {
-  margin-bottom: auto;
-}
-h1 {
-  font-size: clamp(58px, 6.4vw, 112px);
-  margin: 6px 0 25vh;
-  line-height: 0.95;
-}
-h2 {
-  font-size: 42px;
-  margin: 12px 0;
-}
-article {
-  width: min(520px, 43vw);
-  align-self: center;
-  background: #11130ff2;
-  border: 1px solid var(--border);
-  padding: clamp(15px, 1.6vw, 30px);
-  box-shadow: 0 20px 70px #0005;
-}
-p,
-#guide {
-  color: #d2d6cc;
-  margin: 12px 0 0;
-  font-size: 14px;
+  flex: 1;
+  text-shadow: 0 3px 26px #071421a8;
 }
 small,
 label,
-button,
-select,
-#record,
 .eyebrow,
-#rack,
-#planes span {
+header button,
+.recon span {
   font:
-    bold 12px/1.4 Consolas,
+    600 12px/1.4 Consolas,
     monospace;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
 }
-label,
+small,
 .eyebrow {
-  display: block;
-  margin: 14px 0 6px;
-  flex: 1;
-  letter-spacing: 0.16em;
-  color: #aeb2a7;
-}
-.eyebrow,
-section label {
   color: var(--accent);
-  margin: 0 0 13px;
-  flex: none;
+}
+h1,
+h2 {
+  font: bold clamp(48px, 6vw, 104px) / 0.98 Barlow;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 6px 0 16vh;
+}
+h2 {
+  font-size: 54px;
+  margin: 10px 0;
 }
 button,
-select {
-  cursor: pointer;
-  border: 1px solid var(--border);
-  color: inherit;
-  padding: 10px;
-  background: #10120fcb;
-  border-radius: 0;
-}
-.row button {
-  flex: 1;
-}
-nav.row {
-  gap: 0;
-}
-nav button {
-  font-size: 17px;
-  padding: 10px 4px;
-}
 select,
 input {
-  display: block;
-  width: 100%;
-  margin-top: 5px;
-  color: var(--cream);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
   accent-color: var(--accent);
 }
+input,
 select {
-  background: #21231e;
+  width: 100%;
+  margin: 7px 0 0;
+}
+button,
+select {
+  background: #192734bc;
+  border: 1px solid var(--edge);
+  padding: 10px 12px;
+  text-align: left;
+}
+button {
+  font: bold 18px/1.1 Barlow;
+  text-transform: uppercase;
+  transition: border-color 0.15s;
 }
 button:hover,
 select:hover,
+button:focus-visible {
+  background: #324859;
+  color: white;
+  border-color: var(--accent);
+}
 button.on {
   border-color: var(--accent);
   color: var(--accent);
-  background: #292519;
+  background: #153834;
 }
-nav button.on {
-  background: var(--cream);
-  color: #10130f;
-  border-color: var(--cream);
+header button {
+  border: none;
+  background: none;
 }
-#maps,
-#planes,
-#rack {
+.row > * {
+  flex: 1;
+  min-width: 0;
+}
+.row button {
+  text-align: center;
+}
+#planes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
+  margin-top: 8px;
 }
-#maps button,
 #planes button {
+  padding: 12px;
   text-align: left;
-  font-size: 18px;
-  padding: 11px 8px;
-}
-#maps small {
-  color: var(--tone);
-  margin-right: 4px;
-  font-size: 11px;
-}
-#planes span {
-  display: block;
-  font-size: 10px;
-  color: #b3baad;
-  margin-bottom: 6px;
-}
-#planes button {
-  font-size: 22px;
-  padding: 13px;
-  background: #0f120fe0;
+  background: #08131dc9;
+  font-size: clamp(17px, 1.7vw, 26px);
 }
 #planes button.on {
-  background: #25251eee;
-  box-shadow: inset 0 3px var(--accent);
+  background: #143832d6;
+  box-shadow: inset 3px 0 var(--accent);
+}
+#planes button:hover {
+  background: #213747;
+}
+#planes span {
+  font:
+    11px/1.4 Consolas,
+    monospace;
+  display: block;
+  color: #bdd2da;
+  margin-bottom: 4px;
+}
+.recon {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0 10px;
+  width: fit-content;
+  background: #071421d6;
+  border-left: 2px solid var(--accent);
+  padding: 8px 18px 8px 8px;
+}
+#chart {
+  width: 80px;
+  height: 80px;
+}
+.recon p {
+  margin: 4px 0;
+  font-size: 16px;
+  color: white;
+}
+.recon span {
+  font-size: 10px;
+  color: var(--muted);
+}
+article {
+  width: clamp(370px, 33vw, 540px);
+  padding: clamp(18px, 2vw, 34px);
+  background: #07111af2;
+  border: 1px solid var(--edge);
+  box-shadow: 0 22px 70px #020b1366;
+  align-self: center;
+}
+.eyebrow {
+  margin-bottom: 15px;
+}
+nav.row {
+  gap: 0;
+  border-bottom: 1px solid var(--edge);
+}
+nav button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 12px 4px;
+}
+nav button.on {
+  border-bottom: 2px solid var(--accent);
+  background: none;
+}
+label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 16px;
+}
+select {
+  font: 500 14px system-ui;
+  letter-spacing: normal;
+  color: white;
+  background: #13202c;
+}
+#maps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 8px;
+}
+#maps button {
+  border: 0;
+  border-top: 2px solid var(--tone);
+  font-size: 16px;
+  padding: 9px 7px;
+  background: linear-gradient(125deg, color-mix(in srgb, var(--tone) 24%, #0f1c28), #111e29);
+}
+#maps button.on,
+#maps button:hover {
+  background: var(--accent);
+  color: #061820;
+}
+#maps small {
+  display: block;
+  color: inherit;
+  font-size: 10px;
+  opacity: 0.72;
+}
+#stations {
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
 }
 #rack {
-  grid-template-columns: 1fr 1fr;
-  gap: 4px 12px;
-  font-size: 11px;
-}
-#rack div {
-  border-top: 1px solid #ffffff24;
-  padding-top: 5px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 15px;
+  margin: 10px 0 18px;
+  font:
+    13px/1.6 Consolas,
+    monospace;
 }
 #rack b {
-  display: inline-block;
-  color: #111;
-  background: var(--cream);
-  padding: 0 4px;
+  color: var(--accent);
+  margin-right: 4px;
 }
 #rack span {
   float: right;
+  color: #aec6d8;
+}
+p {
+  font-size: 13px;
+  color: #b1c1ce;
+}
+#record div {
+  margin: 8px 0;
+}
+#record .on {
   color: var(--accent);
 }
 .primary {
-  background: var(--accent);
-  color: #151813;
-  font-size: 21px;
   width: 100%;
-  margin: 18px 0 0;
-  padding: 14px;
-  letter-spacing: 0.08em;
+  font-size: 22px;
+  letter-spacing: 0.045em;
+  background: var(--accent);
+  color: #081f22;
+  border: none;
+  text-align: center;
+  padding: 15px;
+}
+.primary:hover {
+  background: white;
+  color: #081f22;
 }
 .primary:disabled {
-  opacity: 0.6;
+  opacity: 0.65;
+  cursor: progress;
 }
-#record div {
-  padding: 5px 0;
-  border-bottom: 1px solid var(--border);
-  color: #9ea49b;
-}
-#record div.on {
-  color: var(--accent);
+#startup {
+  color: #ffc48b;
 }
 #overlay {
-  z-index: 3;
-  background: #050a10ba;
   display: grid;
   place-items: center;
+  z-index: 3;
+  background: #020812c9;
   overflow: auto;
+  padding: 20px;
 }
 #overlay article {
-  width: min(540px, 96%);
+  width: min(100%, 580px);
 }
-#overlay .row {
-  margin-top: 10px;
+#guide {
+  line-height: 1.8;
+  color: #b6ced6;
+  margin: 22px 0;
 }
-@media (max-width: 1100px), (max-height: 760px) {
+#guide b {
+  color: var(--accent);
+}
+#resume {
+  margin-bottom: 10px;
+}
+@media (min-width: 880px) and (max-height: 825px) {
   header {
     height: 48px;
   }
   main {
-    padding: 12px 2.8vw;
     min-height: calc(100% - 48px);
+    padding: 14px 3vw;
   }
   article {
-    padding: 13px;
-    width: 44vw;
+    padding: 18px 22px;
   }
   label {
-    margin: 9px 0 4px;
-    font-size: 11px;
+    margin-top: 11px;
   }
-  #maps button,
+  #rack {
+    margin-bottom: 12px;
+  }
+  #stations {
+    padding-top: 9px;
+  }
+  .eyebrow {
+    display: none;
+  }
+  select {
+    padding: 7px 8px;
+  }
+  #maps button {
+    padding: 6px 8px;
+  }
   #planes button {
+    padding: 9px;
+  }
+}
+@media (max-width: 879px) {
+  main {
+    display: block;
+    padding: 18px;
+  }
+  header {
+    height: 54px;
+    padding: 0 9px;
+  }
+  strong {
     font-size: 16px;
-    padding: 8px 6px;
+  }
+  header button {
+    font-size: 10px;
+    padding: 4px;
+  }
+  h1 {
+    font-size: 43px;
+    margin-bottom: 24vh;
+  }
+  article {
+    width: 100%;
+    padding: 16px;
   }
   #planes span {
     font-size: 9px;
   }
-  button,
-  select {
-    padding: 7px;
-    font-size: 11px;
-  }
-  .eyebrow {
-    margin-bottom: 8px;
-  }
-  .primary {
-    margin-top: 12px;
-    padding: 12px;
-  }
-}
-@media (max-width: 880px) {
-  main {
-    display: block;
-  }
-  section,
-  article {
-    width: 100%;
-  }
-  h1 {
-    font-size: 45px;
-    margin-bottom: 30vh;
-  }
-  header strong {
-    font-size: 17px;
-  }
   #planes button {
-    font-size: 15px;
+    font-size: 16px;
+    padding: 8px;
   }
-  #maps small {
+  .recon {
+    margin-top: 0;
+  }
+  .recon span {
     display: none;
   }
 }

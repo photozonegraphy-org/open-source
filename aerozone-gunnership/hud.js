@@ -3,7 +3,7 @@ import { V } from './models.js';
 import { camera } from './world.js';
 export const canvas = document.querySelector('#hud');
 const ctx = canvas.getContext('2d');
-const teal = '#92edff',
+const teal = '#82f5d4',
   gold = '#ffbc55',
   red = '#ff684e',
   white = '#f4fbff',
@@ -48,36 +48,61 @@ function bar(title, v, y) {
   rect(95, y - 9, clamp(v, 0, 100), 8, v > 25 ? teal : red);
   label(Math.ceil(Math.max(v, 0)) + '%', 240, y, white, 'right');
 }
-function radar(s) {
-  const x = w - 97,
-    y = h - 107;
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(x, y, 78, 0, tau);
-  ctx.clip();
-  rect(x - 80, y - 80, 160, 160);
-  for (let i = 0; i < s.area.axes; i++) {
-    const a = s.area.angle + (i * Math.PI) / s.area.axes;
-    line(
-      x - 80 * Math.sin(a),
-      y - 80 * Math.cos(a),
-      x + 80 * Math.sin(a),
-      y + 80 * Math.cos(a),
-      '#ffffff33',
-      2,
-    );
+const cache = new WeakMap();
+export function sectorChart(area, el) {
+  let chart = cache.get(area);
+  if (!chart) {
+    chart = document.createElement('canvas');
+    chart.width = chart.height = 520;
+    const pen = chart.getContext('2d');
+    pen.fillStyle = '#0b161f';
+    pen.fillRect(0, 0, 520, 520);
+    pen.translate(260, 260);
+    pen.scale(0.35, 0.35);
+    for (const b of area.blocks) {
+      pen.fillStyle = b.core ? '#456077' : '#243746';
+      pen.fillRect(b.x - b.w / 2, b.z - b.d / 2, b.w, b.d);
+    }
+    pen.fillStyle = '#718592';
+    for (const r of area.roads) {
+      let w = r.horizontal ? r.length : 4,
+        h = r.horizontal ? 4 : r.length;
+      pen.fillRect(r.x - w / 2, r.z - h / 2, w, h);
+    }
+    for (const g of area.gates) {
+      pen.fillStyle = '#ef9067';
+      pen.fillRect(g.x - 12, g.z - 12, 24, 24);
+    }
+    for (const p of area.posts) {
+      pen.fillStyle = '#77f3d0';
+      pen.fillRect(p.x - 51, p.z - 51, 102, 102);
+      pen.fillStyle = '#0a1d21';
+      pen.font = 'bold 77px monospace';
+      pen.fillText(p.label, p.x - 23, p.z + 27);
+    }
+    cache.set(area, chart);
   }
-  for (let r of [25, 51, 77]) circle(x, y, r, '#63eac644');
-  rect(x - 3, y - 3, 6, 6, teal);
-  for (const u of s.enemies) rect(x + u.p.x * 0.27 - 2, y + u.p.z * 0.27 - 2, 4, 4, red);
+  if (el) el.getContext('2d').drawImage(chart, 0, 0, el.width, el.height);
+  return chart;
+}
+function radar(s) {
+  const x = w - 114,
+    y = h - 116,
+    k = (190 * 0.35) / 520;
+  ctx.save();
+  ctx.shadowBlur = 0;
+  ctx.drawImage(sectorChart(s.area), x - 95, y - 95, 190, 190);
+  for (const u of s.enemies)
+    rect(x + clamp(u.p.x * k, -93, 93) - 2, y + clamp(u.p.z * k, -93, 93) - 2, 5, 5, red);
   const p = s.view === 2 ? s.soldier : s.p,
     a = s.view === 2 ? s.look : s.yaw;
-  const px = x + p.x * 0.27,
-    py = y + p.z * 0.27;
+  const px = x + clamp(p.x * k, -93, 93),
+    py = y + clamp(p.z * k, -93, 93);
   line(px, py, px - 11 * Math.sin(a), py - 11 * Math.cos(a), gold, 2);
   rect(px - 2, py - 2, 5, 5, gold);
+  if (s.view === 0) circle(x + s.pan.x * k, y + s.pan.z * k, 10, white);
   ctx.restore();
-  label('N', x, y - 82, white, 'center', 11);
+  label('N ↑', x + 86, y - 78, teal, 'right', 11);
 }
 const projected = V();
 function mark(u, s, focus) {
@@ -184,15 +209,50 @@ export function hud(s, focus, fps, medal) {
     const r = s.view === 0 ? 19 : 11;
     if (s.view === 0) {
       const col = focus ? gold : teal;
-      for (const a of [-1, 1]) {
-        for (const b of [-1, 1]) {
-          line(x + a * 38, y + b * 38, x + a * 18, y + b * 38, col, 1.6);
-          line(x + a * 38, y + b * 38, x + a * 38, y + b * 18, col, 1.6);
+      if (s.slot === 1) {
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2;
+          line(
+            x + Math.cos(a) * 41,
+            y + Math.sin(a) * 41,
+            x + Math.cos(a + Math.PI / 2) * 41,
+            y + Math.sin(a + Math.PI / 2) * 41,
+            col,
+            1.7,
+          );
         }
-        line(x + a * 10, y, x + a * 88, y, col, 1.3);
-        line(x, y + a * 10, x, y + a * 66, col, 1.3);
-        for (let i = 1; i <= 5; i++) line(x + a * (13 * i + 8), y - 3, x + a * (13 * i + 8), y + 3, col);
-      }
+        circle(x, y, focus ? 17 : 25, col);
+      } else if (s.o.plane === 1) {
+        circle(x, y, 54, col);
+        circle(x, y, 18, col);
+        for (let i = 0; i < 24; i++) {
+          let a = (i * tau) / 24,
+            d = i % 6 === 0 ? 72 : 60;
+          line(
+            x + Math.sin(a) * 54,
+            y + Math.cos(a) * 54,
+            x + Math.sin(a) * d,
+            y + Math.cos(a) * d,
+            col,
+          );
+        }
+      } else if (s.o.plane >= 2) {
+        for (let i of [-1, 1]) {
+          line(x, y + 12, x + i * 32, y - 9, col, 2);
+          line(x + i * 32, y - 9, x + i * 80, y - 9, col, 1.7);
+          for (let j = 1; j <= 5; j++) line(x - 8, y + i * j * 13, x + 8, y + i * j * 13, col);
+        }
+      } else
+        for (const a of [-1, 1]) {
+          for (const b of [-1, 1]) {
+            line(x + a * 38, y + b * 38, x + a * 18, y + b * 38, col, 1.6);
+            line(x + a * 38, y + b * 38, x + a * 38, y + b * 18, col, 1.6);
+          }
+          line(x + a * 10, y, x + a * 88, y, col, 1.3);
+          line(x, y + a * 10, x, y + a * 66, col, 1.3);
+          for (let i = 1; i <= 5; i++)
+            line(x + a * (13 * i + 8), y - 3, x + a * (13 * i + 8), y + 3, col);
+        }
       rect(x - 1.5, y - 1.5, 3, 3, col);
     } else circle(x, y, r, color);
     for (let a of [-1, 1]) {
@@ -204,6 +264,14 @@ export function hud(s, focus, fps, medal) {
       }
     }
     if (s.view === 0) {
+      label(
+        s.optic[0].toUpperCase() + '    /    ' + s.weapon[0].toUpperCase(),
+        x,
+        y + 97,
+        white,
+        'center',
+        11,
+      );
       label('×' + s.zoom.toFixed(1), x + 52, y + 26, white, 'left', 11);
       if (focus && !s.hideMarkers)
         label(focus.kind.toUpperCase() + '  ' + Math.ceil(focus.hp), x + 52, y - 18, gold);
@@ -219,7 +287,7 @@ export function hud(s, focus, fps, medal) {
   const compact = w < 900 || h < 580;
   const pad = compact ? 11 : 26;
   const ground = s.view === 2;
-  const n = ground ? 3 : 6;
+  const n = ground ? 3 : s.airSlots;
   for (const a of [-1, 1])
     for (const b of [-1, 1]) {
       const x = a === 1 ? pad / 2 : w - pad / 2,
@@ -230,7 +298,7 @@ export function hud(s, focus, fps, medal) {
   const bx = pad + 4;
   const row = compact ? 17 : 22;
   const start = pad + 42;
-  rect(pad - 2, pad - 2, 205, n * row + 43, '#030f1490');
+  rect(pad - 2, pad - 2, 205, n * row + 43, '#08131fce');
   label(
     ground
       ? 'GROUND TEAM'
@@ -240,7 +308,7 @@ export function hud(s, focus, fps, medal) {
     teal,
   );
   for (let j = 0; j < n; j++) {
-    const idx = ground ? j + 6 : j,
+    const idx = ground ? j + s.airSlots : j,
       active = idx === s.index;
     const y = start + j * row;
     if (active) rect(bx, y - row + 5, 193, row, '#bafaff42');
@@ -322,9 +390,9 @@ export function hud(s, focus, fps, medal) {
     const hint = away
       ? 'U Ground  /  Cover the squad'
       : [
-          'C Track   Z Center   H Markers   T Display',
+          'C Track   Z District   H Markers   T Display',
           'W/S Speed   A/D Turn   SPACE/SHIFT Alt',
-          'WASD Move   SHIFT Run   R Reload',
+          'WASD Move   Z Squad   SHIFT Run   R Reload',
         ][s.view];
     rect(w / 2 - 178, h - 47, 356, 33);
     label(hint, w / 2, h - 26, white, 'center', 12);

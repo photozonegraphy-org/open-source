@@ -32,7 +32,8 @@ export function surfaceMaps(wall, road) {
       shader.vertexShader.replace(
         '#include <begin_vertex>',
         `#include <begin_vertex>
-  wall=vec3(uv.x*5.,uv.y*floor(length(instanceMatrix[1].xyz)/3.4+.5),abs(normal.y));`,
+  float cols=length(abs(normal.z)>.5 ? instanceMatrix[0].xyz : instanceMatrix[2].xyz);
+  wall=vec3(uv.x*max(2.,floor(cols/3.65)),uv.y*floor(length(instanceMatrix[1].xyz)/3.4+.5),abs(normal.y));`,
       );
     shader.fragmentShader =
       'varying vec3 wall; uniform float night;\n' +
@@ -41,14 +42,14 @@ export function surfaceMaps(wall, road) {
         `#include <map_fragment>
   if(wall.z<.4){
    vec2 cell=abs(fract(wall.xy)-.5);
-   float hash=fract(sin(dot(floor(wall.xy),vec2(12.9898,78.233)))*4321.8);
+   float hash=fract(sin(dot(floor(wall.xy)+floor(vColor.rg*171.),vec2(12.9898,78.233)))*4321.8);
    diffuseColor.rgb*=.88+.12*smoothstep(.0,.07,fract(wall.y));
-   if(cell.x<.249&&cell.y<.263){
+   if(cell.x<.33&&cell.y<.303){
     diffuseColor.rgb*=.54;
-    if(cell.x<.205&&cell.y<.22){
-     diffuseColor.rgb=vec3(.022,.028,.032)*(.4+hash);
+    if(cell.x<.29&&cell.y<.265){
+     diffuseColor.rgb=mix(vec3(.015,.026,.035),vec3(.10,.17,.22),fract(wall.y))*(.42+hash);
      if(cell.x<.012||cell.y<.009)diffuseColor.rgb*=2.4;
-     totalEmissiveRadiance+=vec3(.93,.44,.11)*step(.51,hash)*night;
+     totalEmissiveRadiance+=mix(vec3(.21,.28,.33),vec3(.84,.47,.21),fract(hash*19.))*step(.58,hash)*night*smoothstep(.05,.32,fract(wall.y));
     }
    }
   }`,
@@ -59,7 +60,7 @@ export function surfaceMaps(wall, road) {
     [8, pavement],
     [9, facade],
   ]) {
-    const mesh = new T.InstancedMesh(shapes[0], material, i === 7 ? 1800 : 180);
+    const mesh = new T.InstancedMesh(shapes[0], material, i === 7 ? 3200 : i === 8 ? 720 : 1500);
     mesh.name = ['wall', 'road', 'building'][i - 7];
     mesh.frustumCulled = false;
     mesh.receiveShadow = true;
@@ -79,7 +80,7 @@ function batch(sizes, dynamic) {
     const m = new T.InstancedMesh(shapes[i] || shapes[0], i === 4 ? bright : matte, n);
     m.count = 0;
     m.frustumCulled = false;
-    m.castShadow = i !== 4;
+    m.castShadow = i !== 4 && (dynamic || i !== 0);
     m.receiveShadow = i !== 4;
     m.userData.mobile = dynamic;
     if (dynamic) m.instanceMatrix.setUsage(T.DynamicDrawUsage);
@@ -87,7 +88,7 @@ function batch(sizes, dynamic) {
     return m;
   });
 }
-const fixed = batch([4600, 700, 850, 2400, 510, 250, 250], false);
+const fixed = batch([26000, 3600, 2600, 6400, 1900, 250, 250], false);
 const moving = batch([2300, 550, 100, 540, 850, 260, 260], true);
 let pool = moving;
 export function origin(p, yaw = 0, pitch = 0, roll = 0, scale = 1) {
@@ -107,10 +108,12 @@ export function box(c, x, y, z, w, h, d, shape = 0, ry = 0, rz = 0, rx = 0) {
   m.setColorAt(m.count++, tint.set(c));
 }
 export function begin(staticMap = false) {
+  if (!staticMap) for (const r of rigs) r.root.visible = false;
   pool = staticMap ? fixed : moving;
   for (const m of pool) m.count = 0;
 }
 export function flush() {
+  if (pool === fixed) indexDetails();
   for (const m of pool)
     if (m.count) {
       for (const a of [m.instanceMatrix, m.instanceColor]) {
@@ -121,10 +124,99 @@ export function flush() {
     }
 }
 
+// Group details in short contiguous runs. Only repack a batch when the
+// visible set of cells changes. The skyline and road graph remain resident.
+const tiles = [],
+  projection = new T.Matrix4(),
+  frustum = new T.Frustum();
+function indexDetails() {
+  tiles.length = 0;
+  for (const m of fixed.slice(0, 7)) {
+    if (!m.count) continue;
+    const cells = new Map(),
+      a = m.instanceMatrix.array,
+      c = m.instanceColor.array;
+    for (let i = 0; i < m.count; i++) {
+      const x = a[i * 16 + 12],
+        z = a[i * 16 + 14];
+      const gx = Math.floor(x / 128),
+        gz = Math.floor(z / 128);
+      const large = Math.max(Math.abs(a[i * 16]), Math.abs(a[i * 16 + 10])) > 80;
+      const key = large ? 'global' : gx * 100 + gz;
+      if (!cells.has(key))
+        cells.set(key, {
+          bounds: large ? null : new T.Sphere(V(gx * 128 + 64, 26, gz * 128 + 64), 121),
+          indices: [],
+        });
+      cells.get(key).indices.push(i);
+    }
+    const matrices = new Float32Array(m.count * 16),
+      colors = new Float32Array(m.count * 3);
+    let offset = 0;
+    for (const cell of cells.values()) {
+      cell.start = offset;
+      for (const i of cell.indices) {
+        matrices.set(a.subarray(i * 16, i * 16 + 16), offset * 16);
+        colors.set(c.subarray(i * 3, i * 3 + 3), offset * 3);
+        offset++;
+      }
+      cell.end = offset;
+      delete cell.indices;
+    }
+    tiles.push({ m, cells: [...cells.values()], matrices, colors });
+  }
+}
+export function detailVisibility(camera, quality) {
+  camera.updateMatrixWorld();
+  frustum.setFromProjectionMatrix(
+    projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+  );
+  const distance =
+    [780, 475, 865, 1750][quality] *
+    Math.sqrt(camera.view?.enabled ? camera.view.fullWidth / camera.view.width : 1);
+  for (const { m, cells, matrices, colors } of tiles) {
+    let changed = false;
+    for (const cell of cells) {
+      const b = cell.bounds;
+      const show =
+        !b ||
+        (frustum.intersectsSphere(b) &&
+          b.center.distanceToSquared(camera.position) < distance * distance);
+      if (show !== cell.visible) {
+        cell.visible = show;
+        changed = true;
+      }
+    }
+    if (!changed) continue;
+    m.count = 0;
+    for (const cell of cells)
+      if (cell.visible) {
+        const { start, end } = cell;
+        m.instanceMatrix.array.set(matrices.subarray(start * 16, end * 16), m.count * 16);
+        m.instanceColor.array.set(colors.subarray(start * 3, end * 3), m.count * 3);
+        m.count += end - start;
+      }
+    for (const attr of [m.instanceMatrix, m.instanceColor]) {
+      attr.clearUpdateRanges();
+      if (m.count) attr.addUpdateRange(0, m.count * attr.itemSize);
+      attr.needsUpdate = true;
+    }
+  }
+}
 // Normalize imported meshes once. Shared geometry and instancing keep a convoy
 // of identical vehicles at one draw per surface, independent of unit count.
 const assets = new Map();
 const configs = {
+  soldier: [1.9, 0],
+  uh60: [18, -1],
+  burnt_car: [5, 0],
+  relief: [36, 0],
+  quad: [4, 0],
+  transport: [26, 0],
+  trainer: [19, 0],
+  sedan: [4.65, 0],
+  van: [5.5, 0],
+  bus: [11, 0],
   atlas: [21, 0],
   kite: [18, 2],
   swift: [19, 0],
@@ -185,7 +277,7 @@ function panelMap() {
 }
 function compile(name, root) {
   const [length, turn] = configs[name],
-    plane = fleet.includes(name) || name === 'tanker';
+    plane = fleet.includes(name) || ['tanker', 'transport', 'trainer'].includes(name);
   if (plane) root.getObjectByName('gear')?.removeFromParent();
   root.rotation.y += (turn * Math.PI) / 2;
   root.updateMatrixWorld(true);
@@ -197,6 +289,7 @@ function compile(name, root) {
   root.traverse((node) => {
     if (!node.isMesh) return;
     const { geometry: g, material: m } = node;
+    if (name === 'uh60' && m.name.includes('mainrotor')) return;
     const key = m.map || 'plain';
     if (!groups.has(key)) groups.set(key, { verts: [], colors: [], uv: [], idx: [] });
     const { verts, colors, uv, idx } = groups.get(key);
@@ -204,13 +297,20 @@ function compile(name, root) {
       normal = new T.Matrix3().getNormalMatrix(node.matrixWorld);
     const uv0 = g.attributes.uv;
     const c = m.color.clone();
+    if (name === 'uh60' && m.name.startsWith('transparent')) c.set(0x34444a);
+    if (name === 'uh60' && m.name.includes('texture.png')) c.multiplyScalar(1.46);
+    if (['tank', 'armor', 'rover', 'cargo', 'fuel'].includes(name)) c.lerp(new T.Color(0x485045), 0.24);
     if (plane && name !== 'kite' && Math.max(c.r, c.g, c.b) > 0.2) c.multiplyScalar(0.79);
     if (name === 'kite' && m.name === 'DarkGreen') c.set(0x6b7772);
     for (let i = 0; i < g.attributes.position.count; i++) {
       node.getVertexPosition(i, tmp).applyMatrix4(node.matrixWorld).sub(center).multiplyScalar(scale);
       verts.push(tmp.x, tmp.y, tmp.z);
-      colors.push(c.r, c.g, c.b);
-      if (plane) {
+      const rgb = g.attributes.color;
+      if (rgb && ['transport', 'trainer', 'sedan', 'van', 'bus'].includes(name)) {
+        const k = plane ? 1.36 : 1.08;
+        colors.push(rgb.getX(i) * k, rgb.getY(i) * k, rgb.getZ(i) * k);
+      } else colors.push(c.r, c.g, c.b);
+      if (plane || (['tank', 'armor', 'rover', 'cargo', 'fuel'].includes(name) && !m.map)) {
         const n = V().fromBufferAttribute(g.attributes.normal, i).applyMatrix3(normal).normalize();
         uv.push(
           (Math.abs(n.x) > 0.69 ? tmp.y : tmp.x) * 0.18,
@@ -224,6 +324,9 @@ function compile(name, root) {
         d = start + (g.index?.getX(i + 2) ?? i + 2);
       // Replace the static main rotor with a rotating assembly.
       if (name === 'kite' && m.name === 'Gray_Aircraft' && verts[3 * a + 1] > 1.55) continue;
+      const partId = g.attributes.__part?.getX(a - start);
+      if (name === 'transport' && (partId >= 13 || [4, 6, 10, 12].includes(partId))) continue;
+      if (name === 'trainer' && partId >= 7) continue;
       idx.push(a, b, d);
     }
   });
@@ -238,10 +341,35 @@ function compile(name, root) {
     const mat = new T.MeshStandardMaterial({
       vertexColors: true,
       side: T.DoubleSide,
-      map: plane ? skin : map === 'plain' ? null : map,
+      map:
+        plane || (['tank', 'armor', 'rover', 'cargo', 'fuel'].includes(name) && map === 'plain')
+          ? skin
+          : map === 'plain'
+            ? null
+            : map,
       metalness: plane ? 0.33 : 0.09,
       roughness: plane ? 0.47 : 0.78,
     });
+    if (['tank', 'armor', 'rover', 'cargo', 'fuel', 'uh60'].includes(name)) {
+      mat.onBeforeCompile = (shader) => {
+        shader.vertexShader =
+          'varying vec3 hull;\n' +
+          shader.vertexShader.replace(
+            '#include <begin_vertex>',
+            '#include <begin_vertex>\n hull=position;',
+          );
+        shader.fragmentShader =
+          'varying vec3 hull;\n' +
+          shader.fragmentShader.replace(
+            '#include <map_fragment>',
+            `#include <map_fragment>
+        float grit = fract(sin(dot(floor(hull*46.),vec3(14.21,7.32,46.23)))*4713.);
+        float pattern = .5+.5*sin(hull.z*5.+cos(hull.x*2.3+hull.y*8.)*2.+sin(hull.z*4.+hull.x*3.));
+        diffuseColor.rgb*=.84+grit*.25+smoothstep(.55,.58,pattern)*.16;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.103,.069),smoothstep(.35,1.3,-hull.y)*grit*.77);`,
+          );
+      };
+    }
     if (plane) {
       mat.onBeforeCompile = (shader) => {
         shader.vertexShader =
@@ -288,10 +416,67 @@ function compile(name, root) {
   }
   assets.set(name, { parts, half: size.y * scale * 0.5 });
 }
+// Pool skinned close-ups, keep one instanced silhouette for distant pedestrians.
+const rigs = [];
+let actor;
+function animated(u, t) {
+  let r = rigs.find((r) => r.owner === u);
+  if (!r) {
+    if (rigs.length < 8) {
+      const root = actor.clone(actor.scene);
+      root.scale.multiplyScalar(actor.scale);
+      root.traverse((n) => {
+        if (n.isMesh) {
+          n.frustumCulled = false;
+          n.castShadow = true;
+          n.receiveShadow = true;
+        }
+      });
+      const mixer = new T.AnimationMixer(root);
+      const actions = actor.clips.map((c) => mixer.clipAction(c));
+      let left, right;
+      root.traverse((node) => {
+        if (node.name.endsWith('LeftHandMiddle1')) left = node;
+        if (node.name.endsWith('RightHandMiddle1')) right = node;
+      });
+      r = { root, mixer, actions, left, right, mid: V(), axis: V() };
+      rigs.push(r);
+      scene.add(root);
+    } else r = rigs.find((r) => !r.root.visible);
+    if (!r) return false;
+    r.owner = u;
+    r.time = t;
+  }
+  const running = (u.pace || 0) > 4;
+  const action = r.actions[running ? 2 : u.pace > 0 ? 1 : 0];
+  if (r.action !== action) {
+    r.action?.fadeOut(0.17);
+    action.reset().fadeIn(0.17).play();
+    r.action = action;
+  }
+  r.root.visible = true;
+  r.root.rotation.y = u.yaw + Math.PI;
+  r.root.position.set(u.p.x, 0.16 + actor.lift, u.p.z);
+  r.mixer.update(Math.min(0.08, Math.max(0, t - r.time)) * (running ? 1.3 : 1.05));
+  r.time = t;
+  // Follow both animated hands, so the carried prop moves with each clip.
+  if (r.left && r.right && assets.has('scoutgun')) {
+    r.right.getWorldPosition(r.mid);
+    r.left.getWorldPosition(r.axis).sub(r.mid);
+    r.mid.addScaledVector(r.axis, 0.48);
+    const yaw = Math.atan2(-r.axis.x, -r.axis.z);
+    const pitch = Math.atan2(r.axis.y, Math.hypot(r.axis.x, r.axis.z));
+    instance('scoutgun', r.mid, yaw, pitch, 0, 1.08, 0xe5eaee);
+  }
+  return true;
+}
+export function wreck(w) {
+  if (assets.has('burnt_car')) instance('burnt_car', w.p, w.yaw, 0, 0, 1, 0xbdb4a7, 0.15);
+}
 const walk = { value: 0 };
 export async function loadFleet(progress) {
   skin = panelMap();
-  const { GLTFLoader } = await import('./vendor/gltf.js');
+  const { GLTFLoader, clone } = await import('./vendor/gltf.js');
   const loader = new GLTFLoader();
   const names = Object.keys(configs).reverse();
   const missing = [];
@@ -317,7 +502,16 @@ export async function loadFleet(progress) {
       const name = names.shift();
       try {
         const gl = await readModel(name, 0).catch(() => readModel(name, 1));
-        compile(name, gl.scene);
+        if (name === 'soldier') {
+          gl.scene.updateMatrixWorld(true);
+          const bounds = new T.Box3().setFromObject(gl.scene, true);
+          const scale = 1.9 / (bounds.max.y - bounds.min.y);
+          const clips = ['aim_idle', 'aim_walk', 'aim_run'].map((id) =>
+            T.AnimationClip.findByName(gl.animations, id),
+          );
+          if (!clips.every(Boolean) || !isFinite(scale)) throw Error('Invalid character');
+          actor = { scene: gl.scene, scale, clone, clips, lift: -bounds.min.y * scale };
+        } else compile(name, gl.scene);
       } catch (error) {
         console.warn('AeroZone could not load ' + name, error);
         missing.push(name);
@@ -363,15 +557,53 @@ function instance(name, p, yaw, pitch, roll, scale, color, base) {
     mesh.setColorAt(mesh.count++, tint.set(color));
   }
 }
+export function parked(area, eye, quality) {
+  let n = 0;
+  const limit = quality === 1 ? 15 : 40;
+  if (!area.sortEye || area.sortEye.distanceToSquared(eye) > 45 * 45) {
+    area.sortEye = eye.clone();
+    for (const v of area.parked) v.distance = (v.x - eye.x) ** 2 + (v.z - eye.z) ** 2;
+    area.parked.sort((a, b) => a.distance - b.distance);
+  }
+  for (const v of area.parked) {
+    if (!assets.has(v.kind) || Math.abs(v.x - eye.x) > 320 || Math.abs(v.z - eye.z) > 320) continue;
+    instance(v.kind, v, v.yaw, 0, 0, 1, v.tint, 0.14);
+    if (++n >= limit) break;
+  }
+}
 const finish = [0xd2dfed, 0xffd69b, 0x94b49b, 0xf0faff];
 export function aircraft(p, yaw, type, t, roll = 0, scale = 1, color = 0, pitch = 0) {
-  const name = fleet[type] || 'tanker';
+  const name =
+    type === 0 && assets.has('transport')
+      ? 'transport'
+      : type === 2 && assets.has('trainer')
+        ? 'trainer'
+        : type === 1 && assets.has('uh60')
+          ? 'uh60'
+          : fleet[type] || (assets.has('relief') ? 'relief' : 'tanker');
   instance(name, p, yaw, pitch, roll, scale, finish[color]);
-  if (name === 'kite') {
+  if (name === 'kite' || name === 'uh60') {
     origin(p, yaw, pitch, roll, scale);
-    box(0x252b2e, 0, 1.92, -1.24, 0.22, 1, 0.22, 1);
-    for (let j = 0; j < 3; j++)
-      box(0x252c2e, 0, 2.28, -1.24, 16, 0.047, 0.26, 0, t * 19 + (j * Math.PI) / 3);
+    box(0x252b2e, 0, 1.29, -1.42, 0.26, 1.84, 0.26, 1);
+    for (let j = 0; j < 2; j++)
+      box(0x252c2e, 0, 2.2, -1.42, 16, 0.047, 0.26, 0, t * 19 + (j * Math.PI) / 2);
+  } else if (name === 'transport') {
+    origin(p, yaw, pitch, roll, scale);
+    for (let side of [-1, 1]) {
+      for (const outer of [0, 1]) {
+        const x = side * (outer ? 6.5 : 3.28),
+          y = outer ? -0.63 : -0.69,
+          z = outer ? -4.02 : -4.13;
+        box(0x919699, x, y, z, 0.47, 0.68, 0.47, 1, 0, 0, Math.PI / 2);
+        for (let j = 0; j < 3; j++)
+          box(0x292d33, x, y, z, 2.68, 0.134, 0.094, 0, 0, t * 32 + (j * Math.PI) / 3);
+      }
+      box(side < 0 ? 0xff4f33 : 0x62ebc7, 12.91 * side, -0.43, -0.7, 0.17, 0.15, 0.25, 4);
+    }
+  } else if (name === 'trainer') {
+    origin(p, yaw, pitch, roll, scale);
+    for (let side of [-1, 1])
+      box(side < 0 ? 0xff5941 : 0x9dfcd4, side * 5.03, -1.25, 3.4, 0.12, 0.08, 0.26, 4);
   }
 }
 const vehicles = {
@@ -384,19 +616,21 @@ const vehicles = {
   Scout: 'scout',
   Drone: 'drone',
 };
-export function unit(u, t) {
+export function unit(u, t, eye, software) {
   const { kind: k, p, yaw } = u;
   if (k === 'Heli' || k === 'Jet' || k === 'Interceptor')
     return aircraft(p, yaw, k === 'Heli' ? 1 : k === 'Jet' ? 2 : 3, t, 0.11, 0.58, 1);
+  if (k === 'Scout' && actor && !software && p.distanceToSquared(eye) < 130 * 130 && animated(u, t))
+    return;
   walk.value = t * 10;
   instance(
-    vehicles[k],
+    k === 'Drone' && assets.has('quad') ? 'quad' : vehicles[k],
     p,
     yaw,
     0,
     0,
     1,
-    u.friend ? 0xacf3e1 : k === 'SAM' ? 0xb4a5a5 : 0xffffff,
+    u.friend ? 0xb1dbd3 : k === 'SAM' ? 0xb4a5a5 : 0xffffff,
     k === 'Drone' ? undefined : 0.14,
   );
   if (k === 'SAM') {

@@ -4,6 +4,8 @@ Original repository software is licensed under the MIT License unless otherwise 
 
 ## AeroZone GunnerShip
 
+The district update includes [Bilawal Sidhu's fleet models](./aerozone-gunnership/assets/FLEET-LICENSE.txt) under MIT, CC BY 4.0 models and animations, CC0 field recordings, audio effects and Unity Labs effects sheets. [Credits, source links and modification notes](./aerozone-gunnership/CREDITS.md) apply to the individual assets.
+
 The [game asset register](./aerozone-gunnership/CREDITS.md) lists Poly Pizza models under CC BY 3.0 and CC0, Zuujis aircraft and Poly Haven textures under CC0, and Barlow Condensed under the SIL Open Font License. Keep the register and bundled license files with redistributions.
 
 Includes the browser modules from [Three.js r180](https://github.com/mrdoob/three.js/tree/r180), distributed under the [MIT license](./aerozone-gunnership/vendor/LICENSE).
