@@ -42,10 +42,20 @@ for (const [map, config] of maps.entries()) {
 }
 for (const [plane] of craft.entries()) {
   const s = newGame({ plane });
+  for (let i = 0; i < 6; i++) {
+    s.action('Digit' + (i + 1));
+    assert.equal(s.index, i);
+    assert.equal(s.view, 0);
+    const count = s.ammo[i];
+    s.cool = 0;
+    s.fire(V(0, 1, 0));
+    assert.equal(s.ammo[i], count - 1);
+  }
+  assert.equal(new Set(s.weapons.slice(0, 6)).size, 6);
   advance(s, 8);
   assert(s.fuel < 100);
   assert(s.p.length() < 350);
-  s.action('Digit2');
+  s.action('KeyJ');
   advance(s, 1, { KeyA: true, KeyW: true, Space: true });
   assert(s.roll > 0 && s.p.y > 182);
   s.action('KeyR');
@@ -61,15 +71,36 @@ for (const [plane] of craft.entries()) {
   advance(s, 8);
   assert(!s.travel);
 }
+for (let support = 0; support < 5; support++) {
+  const team = newGame({ support, rifle: support % 3 });
+  team.action('KeyV');
+  assert.equal(team.view, 1);
+  team.action('Digit6');
+  team.action('KeyV');
+  assert.equal(team.view, 2);
+  for (let i = 1; i <= 3; i++) {
+    team.action('Digit' + i);
+    assert.equal(team.index, i + 5);
+    assert(team.weapon);
+  }
+  team.fire(V(10, 1, 0));
+  team.action('KeyR');
+  team.action('Digit1');
+  advance(team, 2);
+  assert.equal(team.clips, 5);
+  team.action('KeyV');
+  assert.equal(team.view, 0);
+  assert.equal(team.index, 5);
+}
 const s = newGame();
-s.action('Digit3');
+s.action('KeyU');
 s.fire(V(50, 1, 0));
-assert.equal(s.ammo[2], 29);
+assert.equal(s.ammo[6], 29);
 s.action('KeyR');
 advance(s, 1.5);
-assert.equal(s.ammo[2], 30);
+assert.equal(s.ammo[6], 30);
 assert.equal(s.clips, 5);
-s.action('Digit1');
+s.action('KeyG');
 s.action('KeyE');
 assert.equal(s.index, 1);
 s.threats.push({ p: V(), life: 2 });

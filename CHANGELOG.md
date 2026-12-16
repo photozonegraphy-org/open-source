@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AeroZone GunnerShip fleet update
+
+Expanded the flight deck to six aircraft, six airborne equipment slots and three ground options. Added local GLB models, new vehicle types, textured terrain, building façades, cached shadows, smoke effects and a redesigned optics display. See the [asset credits](./aerozone-gunnership/CREDITS.md) and [updated controls](./aerozone-gunnership/README.md).
+
 ## Unreleased — AeroZone GunnerShip
 
 Added [AeroZone GunnerShip](./aerozone-gunnership/), a standalone WebGL 2 game with three playable roles, nine maps, extraction and survival missions, local medals and four graphics presets.

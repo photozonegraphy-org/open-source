@@ -1,3 +1,9 @@
+@font-face {
+  font-family: Barlow;
+  src: url(assets/BarlowCondensed-Bold.ttf) format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
 * {
   box-sizing: border-box;
 }
@@ -86,9 +92,9 @@ p {
 }
 h1 {
   font:
-    italic 1000 clamp(50px, 6.35vw, 126px) / 0.9 Arial,
+    700 clamp(65px, 8.3vw, 144px) / 0.86 Barlow,
     sans-serif;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   margin: 25px 0;
 }
@@ -131,14 +137,22 @@ section {
   gap: 5vw;
   grid-template-columns: repeat(3, 1fr);
 }
+h1 span {
+  color: #ffe0a4;
+}
+h2,
+h3 {
+  font-family: Barlow, sans-serif;
+  text-transform: uppercase;
+}
 h2 {
   font-size: clamp(31px, 4vw, 58px);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.015em;
   margin: 7px 0 28px;
   line-height: 1.12;
 }
 h3 {
-  font-size: 21px;
+  font-size: 26px;
   margin-bottom: 12px;
 }
 kbd {
@@ -190,7 +204,7 @@ iframe {
       url(cover.webp) 73% top/auto 450px no-repeat;
   }
   h1 {
-    font-size: 10.8vw;
+    font-size: 16vw;
   }
   .roles {
     grid-template-columns: 1fr;

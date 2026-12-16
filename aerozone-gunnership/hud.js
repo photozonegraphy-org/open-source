@@ -3,11 +3,11 @@ import { V } from './models.js';
 import { camera } from './world.js';
 export const canvas = document.querySelector('#hud');
 const ctx = canvas.getContext('2d');
-const teal = '#69ffda',
+const teal = '#92edff',
   gold = '#ffbc55',
   red = '#ff684e',
   white = '#f4fbff',
-  panel = '#060f17d9';
+  panel = '#090e10a6';
 let w, h;
 export function resizeHud() {
   w = innerWidth;
@@ -81,6 +81,7 @@ function radar(s) {
 }
 const projected = V();
 function mark(u, s, focus) {
+  if (s.hideMarkers) return;
   projected.copy(u.p).project(camera);
   if (Math.abs(projected.x) > 1 || Math.abs(projected.y) > 1 || Math.abs(projected.z) > 1) return;
   const x = ((1 + projected.x) * w) / 2,
@@ -91,8 +92,17 @@ function mark(u, s, focus) {
   const r = clamp(900 / d, 5, 22);
   ctx.strokeStyle = c;
   ctx.lineWidth = 1.6;
-  ctx.strokeRect(x - r, y - r, 2 * r, 2 * r);
-  if (!u.friend && (u === focus || s.zoom > 1 || u.kind === 'SAM'))
+  if (u.friend) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.PI / 4);
+    ctx.strokeRect(-r * 0.63, -r * 0.63, r * 1.26, r * 1.26);
+    ctx.restore();
+  } else {
+    line(x - r, y - r - 3, x, y - 3, c, 2);
+    line(x, y - 3, x + r, y - r - 3, c, 2);
+  }
+  if (!u.friend && !(s.view === 0 && u === focus) && (u === focus || s.zoom > 1 || u.kind === 'SAM'))
     label(u.kind.toUpperCase(), x, y - r - 4, c, 'center', 11);
 }
 function gauge(x, y, r, value, name) {
@@ -172,18 +182,31 @@ export function hud(s, focus, fps, medal) {
       y = ((1 - s.mouse.y) * h) / 2;
     const color = s.hit > 0 ? gold : focus ? red : white;
     const r = s.view === 0 ? 19 : 11;
-    circle(x, y, r, color);
+    if (s.view === 0) {
+      const col = focus ? gold : teal;
+      for (const a of [-1, 1]) {
+        for (const b of [-1, 1]) {
+          line(x + a * 38, y + b * 38, x + a * 18, y + b * 38, col, 1.6);
+          line(x + a * 38, y + b * 38, x + a * 38, y + b * 18, col, 1.6);
+        }
+        line(x + a * 10, y, x + a * 88, y, col, 1.3);
+        line(x, y + a * 10, x, y + a * 66, col, 1.3);
+        for (let i = 1; i <= 5; i++) line(x + a * (13 * i + 8), y - 3, x + a * (13 * i + 8), y + 3, col);
+      }
+      rect(x - 1.5, y - 1.5, 3, 3, col);
+    } else circle(x, y, r, color);
     for (let a of [-1, 1]) {
-      line(x + a * 5, y, x + a * (r + 7), y, color, 1.5);
-      line(x, y + a * 5, x, y + a * (r + 7), color, 1.5);
+      if (s.view !== 0) line(x + a * 5, y, x + a * (r + 7), y, color, 1.5);
+      if (s.view !== 0) line(x, y + a * 5, x, y + a * (r + 7), color, 1.5);
       if (s.hit > 0) {
         line(x + 5 * a, y + 5, x + 12 * a, y + 12, gold, 3);
         line(x + 5 * a, y - 5, x + 12 * a, y - 12, gold, 3);
       }
     }
     if (s.view === 0) {
-      label('×' + s.zoom.toFixed(1), x + 28, y + 19, white, 'left', 11);
-      if (focus) label(focus.kind.toUpperCase() + '  ' + Math.ceil(focus.hp), x + 30, y - 14, gold);
+      label('×' + s.zoom.toFixed(1), x + 52, y + 26, white, 'left', 11);
+      if (focus && !s.hideMarkers)
+        label(focus.kind.toUpperCase() + '  ' + Math.ceil(focus.hp), x + 52, y - 18, gold);
     }
   }
   if (s.damageFlash > 0) {
@@ -192,50 +215,119 @@ export function hud(s, focus, fps, medal) {
     ctx.strokeRect(0, 0, w, h);
   }
   if (s.flash > 0) rect(0, 0, w, h, 'rgba(255,208,126,' + s.flash * 0.62 + ')');
-  rect(14, 14, 240, s.view === 2 ? 137 : 112);
-  if (s.view === 2) bar('HEALTH', s.health, 136);
+
+  const compact = w < 900 || h < 580;
+  const pad = compact ? 11 : 26;
+  const ground = s.view === 2;
+  const n = ground ? 3 : 6;
+  for (const a of [-1, 1])
+    for (const b of [-1, 1]) {
+      const x = a === 1 ? pad / 2 : w - pad / 2,
+        y = b === 1 ? pad / 2 : h - pad / 2;
+      line(x, y, x + a * 31, y, teal, 1.2);
+      line(x, y, x, y + b * 31, teal, 1.2);
+    }
+  const bx = pad + 4;
+  const row = compact ? 17 : 22;
+  const start = pad + 42;
+  rect(pad - 2, pad - 2, 205, n * row + 43, '#030f1490');
   label(
-    maps[s.o.map][0].toUpperCase() + '   /   ' + (fps ? Math.floor(fps) : '–') + ' FPS',
+    ground
+      ? 'GROUND TEAM'
+      : s.spec.name.toUpperCase() + '   /   ' + (s.view === 0 ? 'OPTICS' : 'FLIGHT'),
+    bx + 5,
+    pad + 17,
+    teal,
+  );
+  for (let j = 0; j < n; j++) {
+    const idx = ground ? j + 6 : j,
+      active = idx === s.index;
+    const y = start + j * row;
+    if (active) rect(bx, y - row + 5, 193, row, '#bafaff42');
+    label(String(j + 1), bx + 6, y, active ? gold : teal);
+    label(
+      gear[s.weapons[idx]][0].toUpperCase(),
+      bx + 25,
+      y,
+      active ? white : '#b5d0d1',
+      'left',
+      active ? 14 : 12,
+    );
+    label(
+      s.free ? '∞' : s.reload > 0 && idx === s.refill ? '…' : s.ammo[idx],
+      bx + 185,
+      y,
+      active ? gold : teal,
+      'right',
+    );
+  }
+  const x = w - pad - 5;
+  rect(x - 163, pad - 2, 170, 106, '#030f1480');
+  label(maps[s.o.map][0].toUpperCase(), x, pad + 16, white, 'right');
+  label('WAVE  ' + s.wave + (s.o.mode ? '  ∞' : ' / 5'), x, pad + 37, gold, 'right');
+  label('SCORE  ' + String(s.score).padStart(6, '0'), x, pad + 56, teal, 'right');
+  label('CONTACTS  ' + (s.left + s.enemies.length), x, pad + 75, teal, 'right');
+  label(
+    ['COLOR', 'MONO', 'NIGHT', 'AMBER'][s.display] + '  /  ×' + s.zoom.toFixed(1),
+    x,
+    pad + 94,
+    white,
+    'right',
+  );
+  if (w > 775) {
+    const dir = camera.getWorldDirection(projected);
+    const heading = ((Math.atan2(dir.x, -dir.z) * 180) / Math.PI + 360) % 360;
+    const mid = w / 2;
+    for (let i = -26; i <= 26; i++) {
+      const deg = Math.round(heading) + i,
+        tx = mid + (deg - heading) * 6;
+      if (deg % 2 === 0) line(tx, pad + 9, tx, pad + (deg % 10 === 0 ? 21 : 14), teal);
+      if (deg % 10 === 0)
+        label(String((deg + 360) % 360).padStart(3, '0'), tx, pad + 34, teal, 'center', 11);
+    }
+    label('▼', mid, pad + 6, gold, 'center');
+    label(
+      ['G   GUNNER', 'J   COCKPIT', 'U   GROUND'][s.view] + '    /    V   SWITCH',
+      mid,
+      pad + 55,
+      white,
+      'center',
+    );
+  }
+  rect(15, h - 130, 238, 115);
+  bar('SQUAD', s.base, h - 108);
+  bar(ground ? 'HEALTH' : 'HULL', ground ? s.health : (100 * s.hull) / s.spec.armor, h - 86);
+  bar('FUEL', s.fuel, h - 64);
+  label(
+    ground
+      ? 'RESERVE   ' + (s.free ? '∞' : s.clips)
+      : 'X FLARES  ' +
+          (s.free ? '∞' : s.flares) +
+          '    N NOVA ' +
+          (s.free || s.kills >= 12 ? 'RDY' : s.kills + '/12'),
     26,
-    36,
+    h - 42,
     gold,
   );
-  bar('SQUAD', s.base, 61);
-  bar('HULL', (100 * s.hull) / s.spec.armor, 86);
-  bar('FUEL', s.fuel, 111);
-  rect(w - 211, 14, 197, 78);
-  label('WAVE  ' + s.wave + (s.o.mode ? '  ∞' : ' / 5'), w - 197, 38, gold);
-  label('SCORE ' + s.score, w - 197, 60);
-  label('CONTACTS ' + (s.left + s.enemies.length), w - 197, 80);
-  if (w > 755) {
-    rect(w / 2 - 156, 14, 312, 34);
-    for (let i = 0; i < 3; i++)
-      label(
-        ['1 GUNNER', '2 COCKPIT', '3 GROUND'][i],
-        w / 2 + (i - 1) * 104,
-        36,
-        s.view === i ? gold : '#b5c4ce',
-        'center',
-      );
-  }
-  rect(14, h - 118, 254, 104);
-  label(s.weapon[0].toUpperCase(), 26, h - 94, gold);
-  const ammo = s.free ? '∞' : s.reload && s.view === 2 ? '...' : s.ammo[s.index];
-  label(ammo + (s.view === 2 && !s.free ? ' / ' + s.clips : ''), 254, h - 94, white, 'right', 17);
-  label('X  FLARES   ' + (s.free ? '∞' : s.flares), 26, h - 72);
-  label('N  NOVA     ' + (s.free || s.kills >= 12 ? 'READY' : s.kills + ' / 12'), 26, h - 50);
-  label('P  PAUSE & CONTROLS', 26, h - 28, teal);
-  if (w > 560) radar(s);
-  if (w > 865) {
+  label(
+    'P  CONTROLS   /   ' + (fps >= 1 ? Math.round(fps) + ' FPS' : '—'),
+    26,
+    h - 23,
+    teal,
+    'left',
+    11,
+  );
+  if (w > 580) radar(s);
+  if (w > 850) {
     const hint = away
-      ? '3 Ground   /   Squad needs cover'
+      ? 'U Ground  /  Cover the squad'
       : [
-          'C Track   Q/E Switch   WHEEL Zoom',
+          'C Track   Z Center   H Markers   T Display',
           'W/S Speed   A/D Turn   SPACE/SHIFT Alt',
           'WASD Move   SHIFT Run   R Reload',
         ][s.view];
-    rect(w / 2 - 175, h - 49, 350, 35);
-    label(hint, w / 2, h - 27, white, 'center', 12);
+    rect(w / 2 - 178, h - 47, 356, 33);
+    label(hint, w / 2, h - 26, white, 'center', 12);
   }
   let msg = s.msgTime > 0 ? s.message : '';
   if (s.fuel < 22 && !s.travel) msg = 'LOW FUEL   /   R  CALL TANKER';
@@ -248,10 +340,10 @@ export function hud(s, focus, fps, medal) {
           : 'TANKER RENDEZVOUS') +
       '   ' +
       Math.ceil(16 - s.travel.t) +
-      's  •  3 Ground';
+      's  •  U Ground';
   if (s.threats.length) msg = 'INCOMING  ' + Math.ceil(s.threats[0].life) + 's   /   X  FLARES';
   if (msg) {
-    const y = w > 755 ? 86 : 158;
+    const y = w > 815 ? 114 : 215;
     rect(w / 2 - 186, y - 24, 372, 36);
     label(msg, w / 2, y, s.threats.length ? red : gold, 'center', 14);
   }

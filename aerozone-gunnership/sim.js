@@ -1,5 +1,5 @@
 import { V } from './models.js';
-import { craft, units, gear, clamp, tau } from './data.js';
+import { craft, rack, units, gear, clamp, tau } from './data.js';
 
 const radial = (yaw, r, h = 0) => V(Math.sin(yaw) * r, h, Math.cos(yaw) * r);
 const approach = (a, b, f) => a + (b - a) * Math.min(1, f);
@@ -23,7 +23,9 @@ export class Sortie {
     this.display = options.display;
     this.message = '';
     this.msgTime = 0;
-    this.weapons = [options.primary, 2 + options.secondary, 4 + options.rifle];
+    this.weapons = rack(options);
+    this.groundSlot = 0;
+    this.pan = V(0, 4, 0);
     this.ammo = this.weapons.map((i) => gear[i][1]);
     this.slot = 0;
     this.clips = 6;
@@ -46,7 +48,7 @@ export class Sortie {
     this.shots = [];
     this.fx = [];
     this.threats = [];
-    this.support = ['Rover', 'Tank', 'Drone'][options.support];
+    this.support = ['Rover', 'Tank', 'Drone', 'Carrier', 'Hauler'][options.support];
     this.friends = [this.support, 'Scout', 'Scout', 'Scout'].map((kind, i) => ({
       kind,
       friend: true,
@@ -58,7 +60,7 @@ export class Sortie {
     this.nextWave();
   }
   get index() {
-    return this.view === 2 ? 2 : this.slot;
+    return this.view === 2 ? 6 + this.groundSlot : this.slot;
   }
   get weapon() {
     return gear[this.weapons[this.index]];
@@ -69,7 +71,7 @@ export class Sortie {
   }
   seat(i) {
     this.view = i;
-    this.zoom = 1;
+    this.zoom = i === 0 ? 1.55 : 1;
     this.mouse.x = this.mouse.y = 0;
     this.visits.add(i);
     if (this.visits.size === 3) this.award('triple');
@@ -86,9 +88,9 @@ export class Sortie {
   spawn() {
     const { angle, axes } = this.area;
     const a = angle + (Math.floor(Math.random() * axes * 2) * Math.PI) / axes;
-    const kinds = ['Scout', 'Rover', 'Scout', 'Fuel', 'SAM', 'Drone'];
+    const kinds = ['Scout', 'Rover', 'Scout', 'Fuel', 'SAM', 'Drone', 'Hauler', 'Carrier'];
     if (this.wave >= 2) kinds.push('Tank', 'Heli');
-    if (this.wave >= 3) kinds.push('Jet', 'Tank', 'SAM');
+    if (this.wave >= 3) kinds.push('Interceptor', 'Jet', 'Tank', 'SAM');
     const kind = this.left === 1 && this.wave === 1 ? 'SAM' : randomItem(kinds);
     const [hp, speed, h] = units[kind];
     const p = radial(a, 160 + Math.random() * 102, h).add(
@@ -218,15 +220,28 @@ export class Sortie {
     );
   }
   action(code) {
-    if (['Digit1', 'Digit2', 'Digit3'].includes(code)) this.seat(Number(code.at(-1)) - 1);
-    if (code === 'KeyT') this.display = (this.display + 1) % 3;
-    if (code === 'KeyQ' || code === 'KeyE') {
-      if (this.view !== 2) this.slot = 1 - this.slot;
+    if (code === 'KeyV') this.seat((this.view + 1) % 3);
+    const direct = ['KeyG', 'KeyJ', 'KeyU'].indexOf(code);
+    if (direct >= 0) this.seat(direct);
+    if (code === 'KeyT') this.display = (this.display + 1) % 4;
+    const ground = this.view === 2,
+      count = ground ? 3 : 6,
+      key = ground ? 'groundSlot' : 'slot';
+    if (/^Digit[1-6]$/.test(code) || code === 'KeyQ' || code === 'KeyE') {
+      const choice = code.startsWith('Digit')
+        ? Number(code.at(-1)) - 1
+        : (this[key] + (code === 'KeyQ' ? -1 : 1) + count) % count;
+      if (choice < count) {
+        this[key] = choice;
+        this.say(this.weapon[0], 0.75);
+      } else this.say('Ground gear 1–3', 1);
     }
     if (code === 'KeyR') {
       if (this.view !== 2) this.service('fuel');
-      else if (!this.reload && !this.free && this.clips && this.ammo[2] < this.weapon[1])
+      else if (!this.reload && !this.free && this.clips && this.ammo[this.index] < this.weapon[1]) {
+        this.refill = this.index;
         this.reload = 1.35;
+      }
     }
     if (code === 'KeyB') this.service('ship');
     if (code === 'KeyX' && this.flareTime <= 0 && (this.free || this.flares)) {
@@ -247,14 +262,16 @@ export class Sortie {
     if (this.fx.length < 240) this.fx.push({ p: p.clone(), v, life, max: life, c, size });
   }
   burst(p, size) {
+    this.effect(p, V(0, 3, 0), 0.27, 0xfff1b1, size * 1.8);
+    this.effect(p, V(0, 1, 0), 0.67, 0xef7623, size * 0.98);
     for (let i = 0; i < (this.o.quality === 1 ? 5 : 12); i++) {
       const smoke = i % 3 === 0;
       this.effect(
         p,
         radial(i * 2.4, Math.random() * size, Math.random() * size + 3),
-        smoke ? 1.9 : 0.35 + Math.random() * 0.45,
+        smoke ? 3.1 : 0.35 + Math.random() * 0.45,
         smoke ? 0x443f3b : i % 2 ? 0xff9025 : 0xffdb6c,
-        smoke ? size * 0.51 : size * 0.23,
+        smoke ? size * 0.97 : size * 0.45,
       );
     }
     this.tone(75, 0.27);
@@ -263,7 +280,7 @@ export class Sortie {
     if (this.cool > 0 || (this.view !== 2 && this.travel) || (this.view === 2 && this.reload)) return;
     const i = this.index;
     if (!this.free && !this.ammo[i]) {
-      this.say(i === 2 && this.clips ? 'R  /  Reload' : 'B  /  Resupply at ship', 1);
+      this.say(i >= 6 && this.clips ? 'R  /  Reload' : 'B  /  Resupply at ship', 1);
       return;
     }
     const [, , interval, speed, power, size] = this.weapon;
@@ -271,7 +288,7 @@ export class Sortie {
     if (!this.free) this.ammo[i]--;
     const weapon = this.weapons[i];
     this.shots.push({
-      p: (i === 2 ? this.soldier : this.p).clone(),
+      p: (i >= 6 ? this.soldier : this.p).clone(),
       goal: goal.clone(),
       target,
       weapon,
@@ -324,6 +341,20 @@ export class Sortie {
             this.damageFlash = 0.4;
           }
         } else this.strike(s.p, s.power, s.size, s.friend);
+        if (s.weapon === 7)
+          for (const u of this.enemies) {
+            if (u.p.distanceTo(s.p) < 34) {
+              u.chilled = this.time + 5;
+              this.effect(u.p, V(0, 4, 0), 0.8, 0x71deff, 3);
+            }
+          }
+        if (s.weapon === 8) {
+          const next = this.enemies.find((u) => u.hp > 0 && u.p.distanceTo(s.p) < 38);
+          if (next) {
+            this.strike(next.p, 45, 6);
+            this.effect(next.p, V(0, 8, 0), 0.6, 0xba8cff, 5);
+          }
+        }
         if (s.size > 6) this.burst(s.p, s.size * 0.54);
         else this.effect(s.p, V(0, 3, 0), 0.18, 0xffc773, 1.7);
         s.ttl = 0;
@@ -350,7 +381,7 @@ export class Sortie {
       u.cool -= dt;
       if (r > 12) {
         u.pace = approach(u.pace, u.speed, dt * (air ? 2 : 1.6));
-        const step = u.pace * dt;
+        const step = u.pace * dt * (u.chilled > this.time ? 0.28 : 1);
         u.p.x -= step * Math.sin(u.yaw);
         u.p.z -= step * Math.cos(u.yaw);
         if (air) u.p.y = units[u.kind][2] + Math.sin(this.time * 2 + u.phase) * 3;
@@ -383,7 +414,7 @@ export class Sortie {
       const a = this.time * (i ? 0.15 : 0.33) + i * 2;
       f.p.copy(radial(a, i ? 5 : 9, units[f.kind][2]));
       f.cool -= dt;
-      let near = i ? 47 : [85, 73, 100][this.o.support],
+      let near = i ? 47 : [85, 73, 100, 82, 93][this.o.support],
         target;
       for (const u of this.enemies) {
         const d = f.p.distanceTo(u.p);
@@ -399,12 +430,12 @@ export class Sortie {
             p: f.p.clone(),
             goal: target.p.clone(),
             speed: 210,
-            power: i ? 8 : [22, 55, 14][this.o.support],
+            power: i ? 8 : [22, 55, 14, 33, 18][this.o.support],
             size: i ? 3 : 6,
             friend: true,
             ttl: 2,
           });
-          f.cool = i ? 1.4 : [1.2, 2.25, 0.83][this.o.support];
+          f.cool = i ? 1.4 : [1.2, 2.25, 0.83, 1.65, 1.1][this.o.support];
         }
       } else f.yaw = a - Math.PI / 2;
     }
@@ -444,7 +475,7 @@ export class Sortie {
     if (this.reload > 0) {
       this.reload = Math.max(0, this.reload - dt);
       if (!this.reload) {
-        this.ammo[2] = this.weapons.map((i) => gear[i][1])[2];
+        this.ammo[this.refill] = gear[this.weapons[this.refill]][1];
         this.clips--;
       }
     }

@@ -9,6 +9,7 @@
   </head>
   <body>
     <canvas id="hud"></canvas>
+    <div id="optic" aria-hidden="true"></div>
     <div id="hangar">
       <header>
         <button id="home">← Home</button><strong>AeroZone <em>GunnerShip</em></strong
@@ -16,11 +17,15 @@
       </header>
       <main>
         <section>
-          <small id="sector"></small>
-          <h1 id="name"></h1>
+          <div class="title">
+            <small id="sector"></small>
+            <h1 id="name"></h1>
+          </div>
+          <label>01 &nbsp; / &nbsp; Select airframe</label>
           <div id="planes" class="row"></div>
         </section>
         <article>
+          <div class="eyebrow">02 &nbsp; / &nbsp; Flight briefing</div>
           <nav class="row">
             <button data-tab="mission" class="on">Mission</button><button data-tab="kit">Loadout</button
             ><button data-tab="options">Setup</button><button data-tab="record">Medals</button>
@@ -61,21 +66,22 @@
               </select></label
             >
             <label
-              >Primary gun<select id="primary">
+              >First slot<select id="primary">
                 <option>Pulse gun</option>
                 <option>Heavy cannon</option>
               </select></label
             >
             <label
-              >Secondary<select id="secondary">
+              >Second slot<select id="secondary">
                 <option>Seeker missile</option>
                 <option>Laser dart</option>
               </select></label
             >
             <label
-              >Ground weapon<select id="rifle">
+              >Starting ground weapon<select id="rifle">
                 <option>Scout rifle</option>
                 <option>Arc carbine</option>
+                <option>Timber 47</option>
               </select></label
             >
             <label
@@ -83,6 +89,8 @@
                 <option>Rover</option>
                 <option>Tank</option>
                 <option>Drone</option>
+                <option>Carrier</option>
+                <option>Hauler</option>
               </select></label
             >
             <p id="stats"></p>
@@ -112,6 +120,7 @@
                 <option>Standard</option>
                 <option>Monochrome</option>
                 <option>Night green</option>
+                <option>Amber scope</option>
               </select></label
             >
             <p>
@@ -120,6 +129,8 @@
             </p>
           </div>
           <div class="pane" id="record" hidden></div>
+          <label>03 &nbsp; / &nbsp; Aircraft equipment &nbsp; · &nbsp; 1–6</label>
+          <div id="rack"></div>
           <button id="deploy" class="primary" disabled>Loading flight deck…</button>
         </article>
       </main>

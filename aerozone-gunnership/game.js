@@ -1,7 +1,19 @@
-import { V, origin, box, begin, flush, unit, aircraft } from './models.js';
-import { maps, gear, craft, awards, clamp } from './data.js';
-import { camera, renderer, world, draw, windFarm } from './world.js';
+import {
+  V,
+  origin,
+  box,
+  begin,
+  flush,
+  unit,
+  aircraft,
+  handheld,
+  loadFleet,
+  movingShadows,
+} from './models.js';
+import { maps, gear, rack, craft, awards, clamp } from './data.js';
+import { camera, renderer, world, draw, windFarm, previewMode } from './world.js';
 import { canvas, resizeHud, hud } from './hud.js';
+import { particles } from './effects.js';
 import { Sortie } from './sim.js';
 
 const $ = (id) => document.getElementById(id);
@@ -10,6 +22,7 @@ try {
   save = JSON.parse(localStorage.getItem('aerozone.v1') || '{}') || {};
 } catch {}
 const o = save.options || {};
+if (o.display === undefined) o.display = 3;
 o.map = maps[o.map] ? Number(o.map) : 0;
 o.plane = craft[o.plane] ? Number(o.plane) : 0;
 const medals = new Set(save.medals || []),
@@ -26,7 +39,7 @@ let area,
   session,
   paused = false,
   keys = {},
-  autoScale = 0.91,
+  autoScale = 1.08,
   zoomAim = { x: 0, y: 0 },
   medal = '',
   medalEnd = 0;
@@ -49,18 +62,24 @@ for (const c of controls) {
   }
   c.oninput = () => {
     o[c.id] = c.type === 'range' ? Number(c.value) : c.selectedIndex;
-    if (c.id === 'quality') resize();
+    if (c.id === 'quality') {
+      autoScale = 1.08;
+      resize();
+    }
     menu();
   };
 }
 function resize() {
   const w = innerWidth,
     h = innerHeight;
-  const quality = [autoScale, 0.58, 0.88, 1.35][o.quality];
+  const quality = [autoScale, 0.58, 0.92, 1.35][o.quality];
   const limit = [2000000, 800000, 1600000, 3200000][o.quality];
   const scale = Math.min(quality, Math.sqrt(limit / (w * h)));
   renderer.setSize(Math.max(1, Math.round(w * scale)), Math.max(1, Math.round(h * scale)), false);
-  renderer.shadowMap.enabled = o.quality === 3;
+  renderer.shadowMap.enabled = o.quality !== 1;
+  renderer.shadowMap.autoUpdate = o.quality === 3;
+  movingShadows(o.quality === 3);
+  renderer.shadowMap.needsUpdate = true;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   resizeHud();
@@ -70,6 +89,9 @@ function choices(id, items, key) {
   items.forEach((item, i) => {
     const b = document.createElement('button');
     b.textContent = item;
+    if (key === 'plane') {
+      b.innerHTML = '<span>0' + (i + 1) + ' / ' + item + '</span>' + craft[i].name;
+    } else b.innerHTML = '<small>0' + (i + 1) + '</small> ' + item;
     if (key === 'map') b.style.setProperty('--tone', '#' + maps[i][2].toString(16).padStart(6, '0'));
     b.onclick = () => {
       o[key] = i;
@@ -91,6 +113,19 @@ choices(
 );
 function menu() {
   const c = craft[o.plane];
+  $('rack').innerHTML = rack(o)
+    .slice(0, 6)
+    .map(
+      (id, i) =>
+        '<div><b>' +
+        (i + 1) +
+        '</b> ' +
+        gear[id][0] +
+        '<span>' +
+        (o.rules ? '∞' : gear[id][1]) +
+        '</span></div>',
+    )
+    .join('');
   $('name').textContent = c.name;
   $('sector').textContent = '0' + (o.map + 1) + '  /  ' + maps[o.map][0] + '  •  ' + c.type;
   for (const [id, key] of [
@@ -192,6 +227,9 @@ function play() {
   lock();
 }
 function start() {
+  previewMode(false);
+  tracked = null;
+  zoomAim = { x: 0, y: 0 };
   session = new Sortie({ ...o }, area, award, tone);
   visited.add(o.map);
   if (visited.size === 9) award('explorer');
@@ -213,14 +251,18 @@ function stop() {
   $('result').textContent = maps[o.map][0] + '  /  ' + craft[o.plane].name;
   $('score').textContent = 'Wave ' + s.wave + '   •   Score ' + s.score + '   •   Best ' + save.best;
   $('guide').innerHTML =
-    '<b>1 Gunner</b>  Mouse or arrows to aim, C to track, wheel to zoom, Q/E to switch.<br><b>2 Cockpit</b>  W/S speed, A/D bank, Space/Shift altitude.<br><b>3 Ground</b>  WASD to move, Shift to sprint, R to reload.<br><b>All views</b>  Left click to fire, right click to zoom, T display, X flares, N Nova pulse after 12 eliminations.<br><b>Service</b>  R in flight for fuel, B for ship resupply. Switch to ground while away.<br><b>P</b> Pause &nbsp; <b>F</b> Fullscreen &nbsp; <b>M</b> Sound';
+    '<b>G Gunner</b>  Mouse or arrows to aim, C to track, wheel to zoom, 1–6 or Q/E to switch.<br><b>J Cockpit</b>  W/S speed, A/D bank, Space/Shift altitude.<br><b>U Ground</b>  WASD to move, Shift to sprint, R to reload, 1–3 gear.<br><b>All views</b>  V cycle seats, H markers, left click to fire, right click to zoom, T display, X flares, N Nova pulse after 12 eliminations.<br><b>Service</b>  R in flight for fuel, B for ship resupply. Switch to ground while away.<br><b>P</b> Pause &nbsp; <b>F</b> Fullscreen &nbsp; <b>M</b> Sound';
 }
 $('deploy').onclick = $('retry').onclick = start;
 $('resume').onclick = play;
 $('back').onclick = () => {
   session = null;
+  previewMode(true);
+  autoScale = 1.08;
+  resize();
   paused = false;
   renderer.domElement.style.filter = '';
+  document.body.classList.remove('sensor');
   $('overlay').hidden = true;
   canvas.hidden = true;
   $('hangar').hidden = false;
@@ -259,9 +301,18 @@ window.addEventListener('keydown', (e) => {
     tracked = list.length ? list[(list.indexOf(tracked) + 1) % list.length] : null;
     session.mouse.x = session.mouse.y = 0;
     zoomAim = { x: 0, y: 0 };
-    zoom(1);
+    zoom(Math.max(1.65, session.zoom));
   } else {
-    if (c.startsWith('Digit')) tracked = null;
+    if (['KeyG', 'KeyJ', 'KeyU', 'KeyV'].includes(c)) {
+      tracked = null;
+      zoomAim = { x: 0, y: 0 };
+    }
+    if (c === 'KeyH') session.hideMarkers = !session.hideMarkers;
+    if (c === 'KeyZ') {
+      tracked = null;
+      session.pan.set(0, 4, 0);
+      zoom(1.55);
+    }
     session.action(c);
   }
 });
@@ -270,7 +321,7 @@ canvas.oncontextmenu = (e) => e.preventDefault();
 function zoom(value) {
   const s = session;
   if (s.zoom === 1) zoomAim = { ...s.mouse };
-  s.zoom = clamp(value, 1, 4);
+  s.zoom = clamp(value, 1, s.view === 0 ? 8 : 3);
 }
 canvas.onmousedown = (e) => {
   if (!session || paused) return;
@@ -279,11 +330,14 @@ canvas.onmousedown = (e) => {
     queuedShot = true;
     if (!document.pointerLockElement) lock();
   }
-  if (e.button === 2) zoom(2.25);
+  if (e.button === 2) {
+    session.lastZoom = session.zoom;
+    zoom(session.zoom * 2.25);
+  }
 };
 window.addEventListener('mouseup', (e) => {
   if (e.button === 0) keys.fire = false;
-  if (session && !paused && e.button === 2) zoom(1);
+  if (session && !paused && e.button === 2) zoom(session.lastZoom || 1);
 });
 canvas.onwheel = (e) => {
   if (!session || paused) return;
@@ -292,7 +346,23 @@ canvas.onwheel = (e) => {
 };
 function nudge(dx, dy) {
   const s = session;
-  if (s.view === 2) {
+  if (s.view === 0) {
+    if ((!dx && !dy) || s.travel) return;
+    if (tracked) {
+      s.pan.copy(tracked.p);
+      tracked = null;
+    }
+    const delta = V(dx, -dy, 0).applyQuaternion(camera.quaternion);
+    const forward = camera.getWorldDirection(V());
+    if (forward.y < -0.04) delta.addScaledVector(forward, -delta.y / forward.y);
+    s.pan.addScaledVector(delta, (clamp(s.pan.distanceTo(s.p) / innerHeight, 0.15, 0.9) * 1.4) / s.zoom);
+    s.pan.y = 3;
+    const r = Math.hypot(s.pan.x, s.pan.z);
+    if (r > 278) {
+      s.pan.x *= 278 / r;
+      s.pan.z *= 278 / r;
+    }
+  } else if (s.view === 2) {
     s.look -= (dx * 0.0025) / s.zoom;
     s.tilt = clamp(s.tilt - (dy * 0.0025) / s.zoom, -1.42, 1.42);
   } else {
@@ -302,13 +372,12 @@ function nudge(dx, dy) {
 }
 document.addEventListener('mousemove', (e) => {
   if (!session || paused) return;
-  if (!document.pointerLockElement && session.view !== 2) {
+  if (!document.pointerLockElement && session.view === 1) {
     session.mouse.x = (e.clientX * 2) / innerWidth - 1;
     session.mouse.y = 1 - (e.clientY * 2) / innerHeight;
   } else nudge((e.movementX * o.sensitivity) / 100, (e.movementY * o.sensitivity) / 100);
 });
 const zero = V(),
-  center = V(0, 5, 0),
   point = V();
 let tracked = null;
 function lens(fov) {
@@ -326,14 +395,15 @@ function view(s) {
     camera.lookAt(s.p);
   } else if (s.view === 0) {
     if (!s.enemies.includes(tracked)) tracked = null;
-    camera.lookAt(tracked ? tracked.p : center);
+    if (tracked) s.pan.copy(tracked.p);
+    camera.lookAt(s.pan);
   } else if (s.view === 1) camera.rotation.set(s.pitch - 0.21, s.yaw, s.roll, 'YXZ');
   else {
     camera.position.copy(s.soldier);
     camera.rotation.set(s.tilt, s.look, 0, 'YXZ');
   }
   if (!away && s.zoom > 1) {
-    const a = s.view === 2 ? zero : zoomAim;
+    const a = s.view !== 1 ? zero : zoomAim;
     camera.setViewOffset(
       innerWidth * s.zoom,
       innerHeight * s.zoom,
@@ -379,7 +449,7 @@ function units(s) {
   for (const u of s.enemies) unit(u, s.time);
   if (s.view === 2 || s.travel) aircraft(s.p, s.yaw, o.plane, s.time, s.roll, 1, o.paint, s.pitch);
   if (s.travel?.type === 'fuel') {
-    aircraft(s.tanker, 0, 0, s.time, 0, 1.2, 3);
+    aircraft(s.tanker, 0, 6, s.time, 0, 1.2, 3);
     if (s.travel.t > 5.85 && s.travel.t < 10.15) {
       const link = s.p.clone().sub(s.tanker);
       origin(s.tanker, Math.atan2(link.x, link.z), -Math.atan2(link.y, Math.hypot(link.x, link.z)));
@@ -390,14 +460,17 @@ function units(s) {
     const kick = Math.max(0, s.cool) * 0.28;
     const bob =
       Math.sin(s.time * 11) * (keys.KeyW || keys.KeyS || keys.KeyA || keys.KeyD ? 0.012 : 0.002);
-    const pos = V(0.21 / s.zoom, -0.23 / s.zoom + bob, -0.47 + kick)
+    const pos = V(0.169 / s.zoom, -0.215 / s.zoom + bob, -0.56 + kick)
       .applyQuaternion(camera.quaternion)
       .add(camera.position);
-    origin(pos, s.look, s.tilt);
-    box(0x2b3137, 0, 0, 0, 0.115, 0.14, 0.59);
-    box(0x1c2127, 0, 0.03, -0.34, 0.06, 0.23, 0.06, 1, 0, 0, 1.57);
-    box(0x414e53, 0, 0.09, -0.08, 0.09, 0.055, 0.22);
-    box(0xffbf6e, 0, 0.125, -0.16, 0.016, 0.025, 0.02, 4);
+    handheld(s.weapons[s.index], pos, s.look + 0.145 / s.zoom, s.tilt + 0.06);
+    if (s.cool > s.weapon[2] * 0.8) {
+      const p = V(0.095 / s.zoom, -0.085 / s.zoom, -0.92)
+        .applyQuaternion(camera.quaternion)
+        .add(camera.position);
+      origin(p);
+      box(0xffac48, 0, 0, 0, 0.081, 0.065, 0.19, 3);
+    }
   }
   for (const m of s.threats) {
     origin(m.p);
@@ -418,30 +491,29 @@ function units(s) {
       4,
     );
   }
-  for (const f of s.fx) {
-    origin(f.p);
-    const d = f.size * Math.sin((Math.PI * f.life) / f.max);
-    box(f.c, 0, 0, 0, d, d, d, f.life > 1 || f.max > 1.6 ? 3 : 4);
-  }
+  particles(s.fx);
   flush();
 }
 function showroom(t) {
   begin();
+  particles([]);
   windFarm(o.map, t);
   const pos = V(0, 135 + Math.sin(t) * 0.7, 0);
   aircraft(pos, -0.1 + Math.sin(t * 0.32) * 0.32, o.plane, t, -0.12, 1, o.paint);
   flush();
-  const narrow = innerWidth < 730;
+  const narrow = innerWidth < 880;
   const distance =
-    [38, 27, 25][o.plane] * (narrow ? 1.38 : 1) * Math.max(1, (1.52 * innerHeight) / innerWidth);
-  camera.position.copy(pos).add(V(-0.61, 0.27, -0.79).multiplyScalar(distance));
+    [33, 27, 30, 28, 32, 30][o.plane] *
+    (narrow ? 1.38 : 1.05) *
+    Math.max(1, (1.52 * innerHeight) / innerWidth);
+  camera.position.copy(pos).add(V(-0.61, 0.43, -0.79).multiplyScalar(distance));
   camera.lookAt(pos);
   lens(46);
   camera.setViewOffset(
     innerWidth,
     innerHeight,
     narrow ? 0 : Math.min(260, innerWidth * 0.2),
-    innerHeight * (narrow ? 0.74 : 0.085),
+    innerHeight * (narrow ? 0.25 : 0.055),
     innerWidth,
     innerHeight,
   );
@@ -477,6 +549,11 @@ function frame(now) {
       }
     }
   }
+  if (s.view === 0)
+    nudge(
+      ((keys.KeyD || 0) - (keys.KeyA || 0)) * dt * 550,
+      ((keys.KeyS || 0) - (keys.KeyW || 0)) * dt * 550,
+    );
   nudge(
     ((keys.ArrowRight || 0) - (keys.ArrowLeft || 0)) * dt * 610,
     ((keys.ArrowDown || 0) - (keys.ArrowUp || 0)) * dt * 610,
@@ -492,10 +569,14 @@ function frame(now) {
   view(s);
   units(s);
   if (engine) engine.frequency.value = 36 + Math.abs(s.speed) * 0.61;
+  document.body.classList.toggle('sensor', s.view === 0);
   renderer.domElement.style.filter = [
     '',
     'grayscale(1) contrast(1.45)',
     'grayscale(1) sepia(1) hue-rotate(66deg) brightness(1.3)',
+    s.view === 0
+      ? 'grayscale(1) sepia(.94) saturate(1.8) hue-rotate(-13deg) contrast(1.36) brightness(.59)'
+      : 'contrast(1.12) saturate(.76)',
   ][s.display];
   draw();
   hud(s, target, fps, now < medalEnd ? medal : '');
@@ -504,6 +585,11 @@ function frame(now) {
 area = world(o.map);
 resize();
 menu();
+await loadFleet((n, total) => {
+  $('deploy').textContent = 'Loading models  ' + n + ' / ' + total;
+  if (n === 1) showroom(0);
+});
+resize();
 showroom(0);
 $('deploy').disabled = false;
 $('deploy').textContent = 'Deploy   →';

@@ -1,5 +1,5 @@
 import * as T from './vendor/three.module.min.js';
-import { paint } from './data.js';
+import { fleet, seeded } from './data.js';
 export const V = (...a) => new T.Vector3(...a);
 export const scene = new T.Scene();
 // One draw per primitive and material. Scenery is uploaded only on a map change.
@@ -12,6 +12,62 @@ const shapes = [
   new T.SphereGeometry(0.5, 18, 12),
   new T.CylinderGeometry(0.23, 0.5, 1, 12),
 ];
+const night = { value: 0 };
+export function lighting(isNight) {
+  night.value = isNight ? 1 : 0;
+}
+export function movingShadows(dynamic) {
+  for (const mesh of moving) mesh.castShadow = dynamic && mesh.material !== bright;
+}
+let masonry, pavement;
+export function surfaceMaps(wall, road) {
+  masonry = new T.MeshLambertMaterial({ map: wall });
+  pavement = new T.MeshLambertMaterial({ map: road });
+  const facade = masonry.clone();
+  // Windows, sills and grime use local coordinates so taller blocks get more floors.
+  facade.onBeforeCompile = (shader) => {
+    shader.uniforms.night = night;
+    shader.vertexShader =
+      'varying vec3 wall;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        `#include <begin_vertex>
+  wall=vec3(uv.x*5.,uv.y*floor(length(instanceMatrix[1].xyz)/3.4+.5),abs(normal.y));`,
+      );
+    shader.fragmentShader =
+      'varying vec3 wall; uniform float night;\n' +
+      shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `#include <map_fragment>
+  if(wall.z<.4){
+   vec2 cell=abs(fract(wall.xy)-.5);
+   float hash=fract(sin(dot(floor(wall.xy),vec2(12.9898,78.233)))*4321.8);
+   diffuseColor.rgb*=.88+.12*smoothstep(.0,.07,fract(wall.y));
+   if(cell.x<.249&&cell.y<.263){
+    diffuseColor.rgb*=.54;
+    if(cell.x<.205&&cell.y<.22){
+     diffuseColor.rgb=vec3(.022,.028,.032)*(.4+hash);
+     if(cell.x<.012||cell.y<.009)diffuseColor.rgb*=2.4;
+     totalEmissiveRadiance+=vec3(.93,.44,.11)*step(.51,hash)*night;
+    }
+   }
+  }`,
+      );
+  };
+  for (const [i, material] of [
+    [7, masonry],
+    [8, pavement],
+    [9, facade],
+  ]) {
+    const mesh = new T.InstancedMesh(shapes[0], material, i === 7 ? 1800 : 180);
+    mesh.frustumCulled = false;
+    mesh.receiveShadow = true;
+    mesh.castShadow = i !== 8;
+    mesh.count = 0;
+    scene.add(mesh);
+    fixed.push(mesh);
+  }
+}
 const matte = new T.MeshLambertMaterial();
 const bright = new T.MeshBasicMaterial();
 const part = new T.Object3D(),
@@ -29,7 +85,7 @@ function batch(sizes, dynamic) {
     return m;
   });
 }
-const fixed = batch([5700, 700, 850, 680, 2100, 250, 250], false);
+const fixed = batch([4600, 700, 850, 2400, 510, 250, 250], false);
 const moving = batch([2300, 550, 100, 540, 850, 260, 260], true);
 let pool = moving;
 export function origin(p, yaw = 0, pitch = 0, roll = 0, scale = 1) {
@@ -62,159 +118,254 @@ export function flush() {
       }
     }
 }
-const dark = 0x21272b,
-  glass = 0x122534,
-  steel = 0x80888a,
-  orange = 0xff9025;
-export function aircraft(p, yaw, type, time, roll = 0, scale = 1, color = 0, pitch = 0) {
-  origin(p, yaw, pitch, roll, scale);
-  const body = paint[color],
-    heli = type === 1,
-    jet = type === 2;
-  const nose = heli ? -2.4 : jet ? -6 : -7;
-  const width = heli ? 3 : jet ? 2.2 : 4;
-  // Rounded hull, canopy, tapering tail and stabilizers. Local forward is -Z.
-  box(body, 0, 0, 0, width, -nose * 2, width, 1, 0, 0, Math.PI / 2);
-  box(body, 0, 0, nose, width, width, -nose * 0.61 + 1, 5);
-  box(body, 0, 0.48, -nose + 2, width, 7, width, 6, 0, 0, 1.42);
-  box(body, 0, 2.6, -nose + 4, 0.26, 5, 2.3, 0, 0, 0, 0.4);
-  box(orange, 0, 4, -nose + 4.55, 0.29, 0.48, 2.25);
-  box(body, 0, 1.22, -nose + 4, heli ? 4 : jet ? 8 : 10, 0.25, 1.85);
-  box(glass, 0, width * 0.32, nose + 0.22, width * 0.92, width * 0.56, jet ? 6 : 3.4, 5);
-  box(body, 0, width * 0.36, nose + 0.1, 0.14, width * 0.52, jet ? 6.1 : 3.44, 5);
-  for (let i of [-1, 1]) {
-    box(
-      steel,
-      i * width * 0.28,
-      width * 0.34,
-      nose - 0.56,
-      0.09,
-      width * 0.45,
-      1.9,
-      0,
-      -i * 0.43,
-      i * 0.13,
-    );
-    if (!heli) box(dark, i * width * 0.44, -0.69, nose + 0.73, 0.25, 0.38, 1.35, 5);
+
+// Normalize imported meshes once. Shared geometry and instancing keep a convoy
+// of identical vehicles at one draw per surface, independent of unit count.
+const assets = new Map();
+const configs = {
+  atlas: [21, 0],
+  kite: [18, 2],
+  swift: [19, 0],
+  viper: [18, 0],
+  frost: [21, 0],
+  falcon: [19, 0],
+  tanker: [31, 0],
+  cargo: [7.1, -1],
+  rover: [5, -1],
+  armor: [6.3, -1],
+  tank: [6.1, -1],
+  fuel: [6.9, -1],
+  scout: [2.1, 2],
+  drone: [4, 2],
+  wood: [0.85, 1],
+  arc: [0.82, 0],
+  scoutgun: [0.82, 1],
+};
+const ref = new T.Object3D(),
+  tmp = V();
+let skin;
+function panelMap() {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 1024;
+  const ctx = cv.getContext('2d'),
+    rand = seeded(12);
+  ctx.fillStyle = '#eee';
+  ctx.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 8; i++)
+    for (let j = 0; j < 8; j++) {
+      const x = i * 128,
+        y = j * 128;
+      ctx.fillStyle = 'rgba(60,60,62,' + rand() * 0.17 + ')';
+      ctx.fillRect(x, y, 128, 128);
+      ctx.strokeStyle = '#515359';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, 128, 128);
+      for (let k = 0; k < 128; k += 12) {
+        ctx.fillStyle = '#999';
+        ctx.fillRect(x + 4, y + k, 2, 2);
+        ctx.fillRect(x + k, y + 4, 2, 2);
+      }
+      if (rand() < 0.16) {
+        ctx.strokeRect(x + 31, y + 29, 62, 68);
+        ctx.fillStyle = '#444';
+        for (let a = 0; a < 4; a++) ctx.fillRect(x + 46, y + 45 + a * 10, 30, 4);
+      }
+    }
+  for (let i = 0; i < 17000; i++) {
+    ctx.fillStyle = 'rgba(0,0,0,' + rand() * 0.24 + ')';
+    ctx.fillRect(rand() * 1024, rand() * 1024, 1 + rand() * 1.5, rand() * 6);
   }
-  box(dark, 0, -0.16, nose * 1.26, width * 0.73, width * 0.63, width * 0.47, 5);
-  for (let s of [-1, 1]) {
-    const span = heli ? 4 : jet ? 7 : 14;
-    const y = heli ? -0.1 : jet ? 0.15 : 1.18;
-    box(
-      body,
-      s * span * 0.49,
-      y,
-      jet ? 1 : 0,
-      span,
-      0.42,
-      heli ? 1.4 : jet ? 3.9 : 4.1,
-      0,
-      jet ? -s * 0.47 : -s * 0.07,
-      s * 0.035,
-    );
-    box(
-      steel,
-      s * span * 0.49,
-      y + 0.06,
-      jet ? -0.86 : -1.98,
-      span,
-      0.22,
-      0.19,
-      0,
-      jet ? -s * 0.47 : -s * 0.07,
-      s * 0.035,
-    );
-    box(s > 0 ? 0x66ffbb : 0xff5737, s * span * 0.975, y + 0.21, jet ? 3 : 0.98, 0.26, 0.22, 0.42, 4);
-    box(orange, s * width * 0.497, 0.12, 0, 0.055, 0.26, -nose * 1.84);
-    for (let z = nose + 0.3; z < -nose; z += 1.7) {
-      box(dark, s * width * 0.493, -0.12, z, 0.045, 0.61, 0.025);
+  const tex = new T.CanvasTexture(cv);
+  tex.wrapS = tex.wrapT = T.RepeatWrapping;
+  tex.colorSpace = T.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+function compile(name, root) {
+  const [length, turn] = configs[name],
+    plane = fleet.includes(name) || name === 'tanker';
+  if (plane) root.getObjectByName('gear')?.removeFromParent();
+  root.rotation.y += (turn * Math.PI) / 2;
+  root.updateMatrixWorld(true);
+  const bounds = new T.Box3().setFromObject(root, true);
+  const center = bounds.getCenter(V()),
+    size = bounds.getSize(V());
+  const scale = length / Math.max(...size.toArray());
+  const groups = new Map();
+  root.traverse((node) => {
+    if (!node.isMesh) return;
+    const { geometry: g, material: m } = node;
+    const key = m.map || 'plain';
+    if (!groups.has(key)) groups.set(key, { verts: [], colors: [], uv: [], idx: [] });
+    const { verts, colors, uv, idx } = groups.get(key);
+    const start = verts.length / 3,
+      normal = new T.Matrix3().getNormalMatrix(node.matrixWorld);
+    const uv0 = g.attributes.uv;
+    const c = m.color.clone();
+    if (plane && name !== 'kite' && Math.max(c.r, c.g, c.b) > 0.2) c.multiplyScalar(0.79);
+    if (name === 'kite' && m.name === 'DarkGreen') c.set(0x6b7772);
+    for (let i = 0; i < g.attributes.position.count; i++) {
+      node.getVertexPosition(i, tmp).applyMatrix4(node.matrixWorld).sub(center).multiplyScalar(scale);
+      verts.push(tmp.x, tmp.y, tmp.z);
+      colors.push(c.r, c.g, c.b);
+      if (plane) {
+        const n = V().fromBufferAttribute(g.attributes.normal, i).applyMatrix3(normal).normalize();
+        uv.push(
+          (Math.abs(n.x) > 0.69 ? tmp.y : tmp.x) * 0.18,
+          (Math.abs(n.z) > 0.69 ? tmp.y : tmp.z) * 0.18,
+        );
+      } else uv.push(uv0?.getX(i) || 0, uv0?.getY(i) || 0);
     }
-    if (!jet && !heli) {
-      box(steel, s * width * 0.497, 0.05, 4.7, 0.09, 1.52, 1.41);
-      box(body, s * width * 0.508, 0.05, 4.7, 0.09, 1.41, 1.28);
-      for (let j = 0; j < 4; j++) box(dark, s * width * 0.492, -0.42, -5 + j * 0.23, 0.08, 0.32, 0.11);
+    for (let i = 0; i < (g.index?.count || g.attributes.position.count); i += 3) {
+      const a = start + (g.index?.getX(i) ?? i),
+        b = start + (g.index?.getX(i + 1) ?? i + 1),
+        d = start + (g.index?.getX(i + 2) ?? i + 2);
+      // Replace the static main rotor with a rotating assembly.
+      if (name === 'kite' && m.name === 'Gray_Aircraft' && verts[3 * a + 1] > 1.55) continue;
+      idx.push(a, b, d);
     }
-    if (!heli)
-      for (let j = 0; j < 4; j++)
-        box(dark, s * span * (0.6 + j * 0.09), y + 0.277, jet ? 1.3 : 1.85, 0.03, 0.03, 1.21);
-    if (!jet) {
-      for (let j = 0; j < (heli ? 2 : 6); j++)
-        box(glass, s * width * 0.477, 0.53, nose + 1.4 + j * 1.9, 0.16, 0.56, 0.79, 5);
-      box(body, s * width * 0.46, -0.88, 0.2, 0.95, 1.15, heli ? 4 : 9, 5);
+  });
+  const parts = [];
+  for (const [map, { verts, colors, uv, idx }] of groups) {
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.Float32BufferAttribute(verts, 3));
+    geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+    geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+    geo.computeVertexNormals();
+    const mat = new T.MeshStandardMaterial({
+      vertexColors: true,
+      side: T.DoubleSide,
+      map: plane ? skin : map === 'plain' ? null : map,
+      metalness: plane ? 0.33 : 0.09,
+      roughness: plane ? 0.47 : 0.78,
+    });
+    if (plane) {
+      mat.onBeforeCompile = (shader) => {
+        shader.vertexShader =
+          'varying vec3 localHull;\n' +
+          shader.vertexShader.replace(
+            '#include <begin_vertex>',
+            '#include <begin_vertex>\n localHull=position;',
+          );
+        shader.fragmentShader =
+          'varying vec3 localHull;\n' +
+          shader.fragmentShader.replace(
+            '#include <map_fragment>',
+            `#include <map_fragment>
+    float x=abs(localHull.x);
+    if((x>5.36&&x<5.77)||(x>5.93&&x<6.03)){
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.94,.28,.027),.76);
     }
-    const engines = jet || heli ? 1 : 2;
-    for (let j = 0; j < engines; j++) {
-      const x = s * (heli ? 1.35 : jet ? 1.12 : 4.9 + j * 5.1),
-        cy = heli ? 1.05 : jet ? -0.22 : 0.36;
-      box(body, x, cy, 0, 1.54, heli ? 3 : jet ? 8 : 5, 1.54, 1, 0, 0, 1.57);
-      box(dark, x, cy, heli ? -1.54 : jet ? -4 : -2.53, 1.38, 0.16, 1.38, 1, 0, 0, 1.57);
-      if (!jet && !heli) {
-        box(steel, x, cy, -2.95, 0.87, 0.87, 1.41, 5);
-        for (let k = 0; k < 2; k++) {
-          const a = time * 23 + (k * Math.PI) / 2;
-          box(dark, x, cy, -2.82, 0.24, 4.7, 0.1, 0, 0, a);
-          for (let b of [-1, 1])
-            box(
-              orange,
-              x - b * 2.26 * Math.sin(a),
-              cy + b * 2.26 * Math.cos(a),
-              -2.82,
-              0.24,
-              0.17,
-              0.11,
-              0,
-              0,
-              a,
-            );
-        }
-      } else if (jet) box(0xffae42, x, cy, 4, 0.9, 0.92, 0.2, 4);
+    if(x<1.1&&localHull.z>.9&&localHull.z<1.14)diffuseColor.rgb*=.42;
+    if(x>3.6&&x<4.6&&abs(localHull.z-.4)<.12)diffuseColor.rgb=vec3(.65);
+    `,
+          );
+      };
     }
-    if (heli) {
-      box(dark, s * 1.32, -1.95, 0, 0.16, 0.18, 6);
-      for (let z of [-1.6, 1.6]) box(dark, s * 1.21, -1.18, z, 0.12, 1.6, 0.11, 0, 0, 0.22 * s);
+    if (name === 'scout') {
+      mat.onBeforeCompile = (shader) => {
+        shader.uniforms.walk = walk;
+        shader.vertexShader =
+          'uniform float walk;\n' +
+          shader.vertexShader.replace(
+            '#include <begin_vertex>',
+            '#include <begin_vertex>\n float stride = sin(walk + float(gl_InstanceID)*2.34)*sign(position.x); transformed.z += stride * .34 * smoothstep(.0,.91,-position.y); transformed.y += abs(stride)*.07*smoothstep(.0,.8,-position.y);',
+          );
+      };
+    }
+    const m = new T.InstancedMesh(geo, mat, 48);
+    m.count = 0;
+    m.frustumCulled = false;
+    m.castShadow = m.receiveShadow = true;
+    m.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    scene.add(m);
+    moving.push(m);
+    parts.push(m);
+  }
+  assets.set(name, { parts, half: size.y * scale * 0.5 });
+}
+const walk = { value: 0 };
+export async function loadFleet(progress) {
+  skin = panelMap();
+  const { GLTFLoader } = await import('./vendor/gltf.js');
+  const loader = new GLTFLoader();
+  const names = Object.keys(configs).reverse();
+  let done = 0;
+  async function worker() {
+    while (names.length) {
+      const name = names.shift();
+      const gl = await loader.loadAsync('./assets/' + name + '.glb');
+      compile(name, gl.scene);
+      progress(++done, Object.keys(configs).length);
     }
   }
-  if (heli) {
-    box(steel, 0, 2, 0, 0.43, 2, 0.43, 1);
-    for (let i = 0; i < 2; i++) {
-      box(dark, 0, 3, 0, 19, 0.14, 0.5, 0, time * 19 + i * 1.57);
-      box(dark, 0.45, 2.36, 6.4, 0.14, 3, 0.22, 0, 0, 0, time * 25 + i * 1.57);
-    }
+  await Promise.all(Array.from({ length: 4 }, worker));
+}
+function instance(name, p, yaw, pitch, roll, scale, color, base) {
+  const model = assets.get(name);
+  if (!model) return;
+  ref.position.copy(p);
+  if (base !== undefined) ref.position.y = base + model.half * scale;
+  ref.rotation.set(pitch, yaw, roll, 'YXZ');
+  ref.scale.setScalar(scale);
+  ref.updateMatrix();
+  for (const mesh of model.parts) {
+    mesh.setMatrixAt(mesh.count, ref.matrix);
+    mesh.setColorAt(mesh.count++, tint.set(color));
   }
 }
-export function unit(u, t) {
-  const { p, kind: k } = u;
-  if (k === 'Heli' || k === 'Jet') return aircraft(p, u.yaw, k === 'Heli' ? 1 : 2, t, 0.08, 0.49, 1);
-  origin(p, u.yaw);
-  const c = u.friend ? 0x32dfbf : 0xff6443;
-  if (k === 'Scout') {
-    box(0x374341, 0, 0.17, 0, 0.72, 0.84, 0.54);
-    box(0x595641, 0, 0.75, 0, 0.55, 0.52, 0.55, 5);
-    box(c, 0, 0.72, -0.19, 0.45, 0.14, 0.21);
-    for (let s of [-1, 1]) {
-      box(0x263038, s * 0.19, -0.56, 0, 0.32, 0.86, 0.38, 0, 0, 0, s * Math.sin(t * 10) * 0.42);
-      box(0x444a3d, s * 0.4, 0.24, -0.21, 0.22, 0.24, 0.78);
-    }
-    box(dark, 0.33, 0.26, -0.63, 0.18, 0.19, 1);
-  } else if (k === 'Drone') {
-    box(0x333a44, 0, 0, 0, 5, 0.6, 1);
-    for (let s of [-1, 1]) box(c, s * 2, 0.4, 0, 3, 0.1, 3, 1);
-  } else {
-    box(0x444947, 0, 0, 0, 4, 1.9, 6);
-    for (let s of [-1, 1]) {
-      if (k === 'Tank') box(dark, 2 * s, -0.55, 0, 0.78, 1.3, 6);
-      else for (let z of [-1.9, 1.9]) box(dark, s * 1.92, -0.52, z, 1.5, 0.56, 1.5, 1, 0, 1.57);
-      box(c, s * 1.3, 0.25, -3, 0.68, 0.36, 0.14, 4);
-    }
-    if (k === 'Tank') {
-      box(0x626a55, 0, 1.37, 0, 3.5, 1.44, 3.5, 6);
-      box(0x303332, 0, 1.6, -3, 0.35, 0.4, 5);
-    } else if (k === 'Fuel') box(0xde6836, 0, 1.6, 0, 3, 5, 3, 1, 0, 0, 1.57);
-    else if (k === 'SAM') for (let s of [-1, 1]) box(0xabaca0, s, 2, 0, 1, 4, 1, 1, 0, 0, -0.8);
-    else {
-      box(0x768392, 0, 1.3, -1, 3, 1.3, 3);
-      box(glass, 0, 1.54, -2.5, 2.86, 0.65, 0.11);
-    }
+const finish = [0xd2dfed, 0xffd69b, 0x94b49b, 0xf0faff];
+export function aircraft(p, yaw, type, t, roll = 0, scale = 1, color = 0, pitch = 0) {
+  const name = fleet[type] || 'tanker';
+  instance(name, p, yaw, pitch, roll, scale, finish[color]);
+  if (name === 'kite') {
+    origin(p, yaw, pitch, roll, scale);
+    box(0x252b2e, 0, 1.92, -1.24, 0.22, 1, 0.22, 1);
+    for (let j = 0; j < 3; j++)
+      box(0x252c2e, 0, 2.28, -1.24, 16, 0.047, 0.26, 0, t * 19 + (j * Math.PI) / 3);
   }
+}
+const vehicles = {
+  Tank: 'tank',
+  Carrier: 'armor',
+  SAM: 'cargo',
+  Hauler: 'cargo',
+  Rover: 'rover',
+  Fuel: 'fuel',
+  Scout: 'scout',
+  Drone: 'drone',
+};
+export function unit(u, t) {
+  const { kind: k, p, yaw } = u;
+  if (k === 'Heli' || k === 'Jet' || k === 'Interceptor')
+    return aircraft(p, yaw, k === 'Heli' ? 1 : k === 'Jet' ? 2 : 3, t, 0.11, 0.58, 1);
+  walk.value = t * 10;
+  instance(
+    vehicles[k],
+    p,
+    yaw,
+    0,
+    0,
+    1,
+    u.friend ? 0xacf3e1 : k === 'SAM' ? 0xb4a5a5 : 0xffffff,
+    k === 'Drone' ? undefined : 0.14,
+  );
+  if (k === 'SAM') {
+    origin(p, yaw);
+    box(0x4d504e, 0, 2.13, 1.2, 1.45, 0.4, 1.45, 1);
+    box(0xa3a498, 0, 2.8, 1.2, 2.1, 0.72, 0.31, 0, t);
+  }
+}
+export function handheld(id, pos, yaw, pitch) {
+  instance(id === 10 ? 'wood' : id === 5 ? 'arc' : 'scoutgun', pos, yaw, pitch, -0.055, 1, 0xffffff);
+  // Gloved support hand and sleeve follow the view model.
+  origin(pos, yaw, pitch, -0.055);
+  const y = id === 10 ? 0.018 : 0.005;
+  box(0x343931, -0.177, y - 0.22, 0.005, 0.115, 0.525, 0.115, 1, 0, -0.56, -0.745);
+  box(0x1d201b, -0.065, y - 0.09, -0.115, 0.108, 0.049, 0.108, 1, 0, -0.56, -0.745);
+  box(0x222824, -0.042, y - 0.033, -0.165, 0.102, 0.11, 0.155, 5, 0, -0.54);
+  for (let i = 0; i < 4; i++)
+    box(0x383c34, -0.014, y - 0.013, -0.22 + i * 0.028, 0.086, 0.043, 0.033, 5, 0, 0.24);
+  box(0x282c26, -0.043, y + 0.03, -0.168, 0.041, 0.052, 0.103, 5, 0, 0.08, -0.5);
 }

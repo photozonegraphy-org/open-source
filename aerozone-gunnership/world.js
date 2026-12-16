@@ -1,13 +1,13 @@
 import * as T from './vendor/three.module.min.js';
 import { maps, seeded, tau, layout } from './data.js';
-import { scene, V, begin, origin, box, flush } from './models.js';
+import { scene, V, surfaceMaps, lighting, begin, origin, box, flush } from './models.js';
 
 export const renderer = new T.WebGLRenderer({ powerPreference: 'high-performance' });
 document.body.prepend(renderer.domElement);
 export const camera = new T.PerspectiveCamera(60, 1, 0.12, 2650);
 const sky = new T.HemisphereLight(0xfff5e6, 0x918fad, 1.55);
 const sun = new T.DirectionalLight(0xffe1ba, 2.25);
-sun.position.set(-370, 390, 170);
+sun.position.set(-370, 265, 170);
 sun.castShadow = true;
 Object.assign(sun.shadow.camera, { left: -235, right: 235, top: 235, bottom: -235, far: 1050 });
 sun.shadow.mapSize.set(1536, 1536);
@@ -37,17 +37,34 @@ const dome = new T.Mesh(
  }`,
   }),
 );
-scene.add(sky, sun, dome);
+const rim = new T.DirectionalLight(0xdceaff, 1.4);
+rim.position.set(2, 1, -3);
+scene.add(sky, sun, dome, rim);
+export function previewMode(enabled) {
+  rim.visible = enabled;
+}
 export function draw() {
   dome.position.copy(camera.position);
   renderer.render(scene, camera);
 }
+const textures = new Map();
+function surface(name, u, v = u) {
+  if (!textures.has(name)) {
+    const tex = new T.TextureLoader().load('./assets/' + name + '.webp');
+    tex.wrapS = tex.wrapT = T.RepeatWrapping;
+    tex.repeat.set(u, v);
+    tex.anisotropy = 4;
+    textures.set(name, tex);
+  }
+  return textures.get(name);
+}
+surfaceMaps(surface('concrete_wall_007', 1), surface('asphalt_02', 1, 35));
 let ground;
 function terrain(rand, id, sand, relief) {
   if (ground) {
     scene.remove(ground);
     ground.geometry.dispose();
-    ground.material.map.dispose();
+
     ground.material.dispose();
   }
   const geo = new T.PlaneGeometry(2800, 2800, 108, 108).rotateX(-Math.PI / 2);
@@ -69,22 +86,22 @@ function terrain(rand, id, sand, relief) {
     const dry = Math.cos(0.03 * x + Math.sin(z * 0.072)) * 0.12 + Math.sin(0.067 * z + 0.015 * x) * 0.09;
     tint
       .set(y > relief * 0.85 && (id === 1 || id === 8) ? 0xdedbe0 : sand)
-      .multiplyScalar(0.85 + dry + rand() * 0.29);
+      .multiplyScalar(1.45 + dry + rand() * 0.4);
     colors.push(tint.r, tint.g, tint.b);
   }
   geo.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
-  const noise = new Uint8Array(256 * 256 * 4);
-  for (let i = 0; i < noise.length; i += 4) {
-    noise[i] = noise[i + 1] = noise[i + 2] = 182 + rand() * 73;
-    noise[i + 3] = 255;
-  }
-  const map = new T.DataTexture(noise, 256, 256);
-  map.wrapS = map.wrapT = T.RepeatWrapping;
-  map.repeat.set(54, 54);
-  map.generateMipmaps = true;
-  map.minFilter = T.LinearMipmapLinearFilter;
-  map.magFilter = T.LinearFilter;
-  map.needsUpdate = true;
+  const material = [
+    'sand_01',
+    'rocky_terrain_02',
+    'rocky_terrain_02',
+    'rocky_terrain_02',
+    'aerial_grass_rock',
+    'sand_01',
+    'rocky_terrain_02',
+    'aerial_grass_rock',
+    'rocky_terrain_02',
+  ][id];
+  const map = surface(material, 65);
   geo.computeVertexNormals();
   ground = new T.Mesh(geo, new T.MeshLambertMaterial({ map, vertexColors: true }));
   ground.receiveShadow = true;
@@ -166,11 +183,13 @@ export function world(id) {
   const rand = seeded(id);
   const [, sand, haze, , relief, , kind] = maps[id];
   const dark = id === 3 || id === 8;
+  lighting(dark);
+  renderer.shadowMap.needsUpdate = true;
   sky.intensity = dark ? 0.92 : 1.55;
   sun.intensity = dark ? 0.79 : 2.25;
   sun.color.set(dark ? 0xaddcff : 0xffdfae);
   scene.background = new T.Color(haze);
-  scene.fog = new T.FogExp2(haze, 0.00145);
+  scene.fog = new T.FogExp2(haze, 0.0012);
   const u = dome.material.uniforms;
   u.haze.value.set(haze);
   u.topColor.value.set(dark ? 0x0a142e : 0x416a93);
@@ -184,10 +203,10 @@ export function world(id) {
     box(0x79adb2, 414 + rand() * 500, -1.45, rand() * 1000 - 500, rand() * 15, 0.08, 0.5);
   for (let i = 0; i < area.axes; i++) {
     origin(V(), area.angle + (i * Math.PI) / area.axes);
-    box(0x555152, 0, 0.035 + i * 0.012, 0, 11, 0.04, 592);
+    box(0x8a8680, 0, 0.035 + i * 0.012, 0, 11, 0.04, 592, 8);
     for (let side of [-1, 1]) {
       box(0xb6ada0, 5.1 * side, 0.096, 0, 0.16, 0.018, 592);
-      box(0x4d4946, 2.5 * side, 0.1, 0, 0.87, 0.019, 592);
+      box(0x4d4946, 2.5 * side, 0.102, 0, 0.87, 0.019, 592);
     }
     for (let j = -30; j <= 30; j++) {
       if (Math.abs(j) > 1) box(0xd5c8aa, 0, 0.12, j * 10, 0.25, 0.03, 4);
@@ -199,19 +218,41 @@ export function world(id) {
   }
   origin(V());
   for (const { x, z, h } of area.blocks) {
-    box(dark ? 0x343c49 : 0x867566, x + 2, 0.017, z - 0.9, 19, 0.025, 16);
-    const wall = dark ? 0x526073 : [0xd4bd9e, 0xb39072, 0xd7d3bd, 0x90867c][Math.floor(rand() * 4)];
-    box(wall, x, h / 2, z, 16, h, 14);
-    box(0x403930, x + 3, 1.58, z + 7.2, 2.2, 3.16, 0.25);
-    for (let s of [-1, 1]) box(0xb1a89b, x + 8 * s, h + 0.4, z, 0.4, 0.84, 14.8);
-    box(0x656365, x, h, z, 17, 0.55, 15);
-    box(0x95918a, x + 3, h + 1, z, 4, 2, 3);
-    for (let j = 3; j < h; j += 4)
-      for (let s of [-1, 1]) {
-        box(dark ? 0xffbc70 : 0x394653, x, j, z + 7 * s, 12, 1.5, 0.18, dark ? 4 : 0);
-        if (!dark) for (let q of [-4, 0, 4]) box(wall, x + q, j, z + 7.1 * s, 0.6, 1.6, 0.16);
-        box(0x394653, x + 8 * s, j, z, 0.18, 1.5, 10);
-      }
+    const wall = dark
+      ? 0x879097
+      : [0xe4d0ac, 0xcdad90, 0xd3c8b1, 0xa9a096, 0xd2b69c][Math.floor(rand() * 5)];
+    const roof = dark ? 0x65707c : 0xb2a289;
+    box(0x897f70, x, 0.066, z, 20, 0.1, 17.6, 7);
+    box(wall, x, h / 2, z, 16, h, 14, 9);
+    if (rand() > 0.5) {
+      box(roof, x + 4.3, h + 0.25, z + 3, 5.15, 0.28, 3.6);
+      for (let j = -1; j <= 1; j++)
+        box(0x26333b, x + 4.3 + j * 1.64, h + 0.58, z + 3, 1.57, 0.12, 3, 0, 0, 0, -0.14);
+    }
+    if (rand() > 0.6) {
+      box(0x9b8d74, x - 1.5, 3.3, z - 7.84, 7.3, 0.17, 1.78, 0, 0, 0, -0.16);
+      for (let d of [-4.9, 1.92]) box(0x61594c, x + d, 1.55, z - 8.58, 0.12, 3.1, 0.12);
+    }
+    box(roof, x, h, z, 16.35, 0.36, 14.35, 7);
+    for (const side of [-1, 1]) {
+      box(wall, x + 7.86 * side, h + 0.54, z, 0.28, 1.1, 14, 7);
+      box(wall, x, h + 0.54, z + 6.86 * side, 16, 1.1, 0.28, 7);
+      box(0x383331, x + side * 3, 1.54, z + 7.05 * side, 2.1, 3.08, 0.13);
+      box(roof, x + side * 3, 3.35, z + 7.6 * side, 3, 0.28, 1.4);
+    }
+    box(wall, x + 3.6, h + 1.45, z - 2.2, 5, 2.9, 4.5, 7);
+    box(roof, x + 3.6, h + 3, z - 2.2, 5.4, 0.28, 4.9, 7);
+    if (rand() > 0.52) {
+      box(0x525555, x - 3, h + 1.4, z + 2, 2.3, 2.8, 2.3, 1);
+      box(0x777472, x - 3, h + 2.85, z + 2, 2.45, 0.16, 2.45, 1);
+    } else {
+      box(0xada799, x - 3, h + 0.66, z + 2, 2.5, 1.3, 2.5);
+      box(0x464749, x - 3, h + 1.36, z + 2, 1.9, 0.18, 1.9, 1);
+    }
+    if (rand() > 0.6) {
+      box(0x4c4843, x + 5, h + 5.1, z - 1, 0.13, 6, 0.13);
+      for (let j = 0; j < 3; j++) box(0x514d48, x + 5, h + 7 - j * 0.65, z - 1, 2.45, 0.08, 0.11);
+    }
   }
   for (let i = 0; i < (kind === 'forest' ? 560 : 280); i++) {
     const a = rand() * tau,
@@ -228,9 +269,22 @@ export function world(id) {
       box(0x44342f, 0, 2, 0, 0.6, 4, 0.6);
       box(0x1e493b, 0, 5, 0, 4, 9, 4, 2);
     } else if (kind === 'palm' || kind === 'delta') {
-      box(0x74513c, 0, 3, 0, 0.6, 6, 0.6, 1);
-      for (let j = 0; j < 5; j++)
-        box(j % 2 ? 0x606734 : 0x48572c, 0, 6, 0, 7, 0.36, 1.15, 0, j * 1.25, 0.28);
+      box(0x74513c, 0, 4, 0, 0.47, 8, 0.47, 6);
+      for (let j = 0; j < 12; j++) {
+        const angle = j * 2.4;
+        box(
+          j % 2 ? 0x5b632a : 0x343f20,
+          1.34 * Math.cos(angle),
+          8 + Math.sin(j) * 0.55,
+          -1.34 * Math.sin(angle),
+          3.95,
+          0.27,
+          0.93,
+          3,
+          angle,
+          Math.sin(j) * 0.6,
+        );
+      }
       box(0x866845, 1, 0.015, 0, 4, 0.02, 2, 3);
     } else if (kind === 'mesa' && r > 236) box(0xbb6b43, 0, 12, 0, 24, 33, 24, 6);
     else if (kind === 'salt') box(0xf3ebe1, 0, 0.1, 0, 10, 0.2, 8, 1);

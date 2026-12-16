@@ -22,11 +22,14 @@ Choose a map, aircraft, difficulty and resource rules in the hangar. Use Loadout
 
 | Input | Action |
 | --- | --- |
-| 1 / 2 / 3 | Gunner / Cockpit / Ground |
+| G / J / U | Gunner / Cockpit / Ground |
+| V | Cycle seats |
+| 1–6 | Select aircraft equipment. On foot use 1–3 |
+| H / Z | Toggle markers / center the gunner view |
 | Mouse or arrows | Aim or look around |
 | Left click / right click / wheel | Fire / temporary zoom / adjust zoom |
 | C in Gunner | Cycle camera focus through contacts |
-| Q or E in flight | Switch primary and secondary |
+| Q or E | Cycle equipment |
 | W / S, A / D in Cockpit | Adjust speed and turn. The helicopter can hover or reverse |
 | Space / Left Shift in Cockpit | Climb / descend |
 | WASD / Left Shift on foot | Move / sprint |
@@ -39,13 +42,13 @@ Choose a map, aircraft, difficulty and resource rules in the hangar. Use Loadout
 
 Saffron Bay, Frostline, Red Mesa, Neon Port, Pine Vale, Salt Flats, Black Ridge, Jade Delta and Lunar Pass use seeded layouts with different roads, landmarks, lighting and terrain. The outpost defense structure is shared. Buildings and huts block movement and projectiles. Some scenery is decorative.
 
-Optimized adapts render resolution to measured frame rate. Low reduces resolution and particles. Mid uses a larger fixed render buffer. High adds directional shadows and higher resolution. The renderer batches repeated geometry, caps active effects and enemies, and suspends play on focus loss. Performance depends on device, drivers and viewport.
+Optimized adapts render resolution to measured frame rate. Low reduces resolution and particles. Mid uses a larger fixed render buffer. Mid and Optimized cache the scenery shadows. High adds dynamic shadows and higher resolution. The renderer batches repeated geometry, caps active effects and enemies, and suspends play on focus loss. Performance depends on device, drivers and viewport.
 
 ## Development
 
 - `data.js` defines maps, road clearance, inventory and progression.
 - `sim.js` owns the mission state and advances in steps of at most 1/60 second.
-- `world.js` builds terrain, buildings and landmarks. `models.js` batches primitive meshes.
+- `world.js` builds terrain, buildings and landmarks. `models.js` loads the local GLBs, normalizes scale, groups materials and batches instances. `effects.js` renders smoke and flashes.
 - `game.js` manages controls, audio, the hangar and rendering. `hud.js` draws the instruments.
 - Run `node aerozone-gunnership/tests/simulation.mjs` from the repository root with Node.js 24. Tests cover all road layouts, spawning, flight, both service trips, supply limits, flare reuse, extraction and survival.
 
@@ -55,7 +58,7 @@ The public homepage includes a normal play link. `launch.js` opens the game in a
 
 The game loads its code, artwork and bundled Three.js modules from this static folder. There is no analytics service, account, server-side gameplay, remote font or runtime package CDN. Settings, best score, visited maps and medals use local storage under `aerozone.v1` when available. Browser or embedding policies may isolate or disable saved progress.
 
-Original game code uses the repository [MIT license](../LICENSE). Three.js r180 is bundled with its [MIT notice](./vendor/LICENSE). The generated cover illustration is promotional artwork. The game renders its own 3D models at runtime.
+Original game code uses the repository [MIT license](../LICENSE). Three.js r180 is bundled with its [MIT notice](./vendor/LICENSE). The generated cover illustration is promotional artwork. The runtime loads third-party models and textures. Keep the [asset credits and licenses](./CREDITS.md) with this folder when redistributing it.
 
 ## Design references
 
