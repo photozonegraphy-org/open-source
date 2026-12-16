@@ -2,6 +2,10 @@
 
 Original repository software is licensed under the MIT License unless otherwise specified. Third-party components remain subject to their own licenses.
 
+## AeroZone GunnerShip
+
+Includes the browser modules from [Three.js r180](https://github.com/mrdoob/three.js/tree/r180), distributed under the [MIT license](./aerozone-gunnership/vendor/LICENSE).
+
 ## Motion FX Studio
 The browser editor includes MediaPipe Tasks Vision 0.10.22-rc.20250304 from [Google AI Edge](https://github.com/google-ai-edge/mediapipe), distributed under the [Apache License 2.0](./motion-fx-studio/vendor/LICENSE). The runtime bundle is renamed from vision_bundle.cjs to vision_bundle.js for browser MIME handling. Google-hosted hand and selfie segmentation weights load separately on demand. See [the guide](./motion-fx-studio/README.md).
 

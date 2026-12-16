@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flight deck | AeroZone GunnerShip</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <canvas id="hud"></canvas>
+    <div id="hangar">
+      <header>
+        <button id="home">← Home</button><strong>AeroZone <em>GunnerShip</em></strong
+        ><button id="full">Fullscreen &nbsp; F</button>
+      </header>
+      <main>
+        <section>
+          <small id="sector"></small>
+          <h1 id="name"></h1>
+          <div id="planes" class="row"></div>
+        </section>
+        <article>
+          <nav class="row">
+            <button data-tab="mission" class="on">Mission</button><button data-tab="kit">Loadout</button
+            ><button data-tab="options">Setup</button><button data-tab="record">Medals</button>
+          </nav>
+          <div class="pane" id="mission">
+            <label>Deployment area</label>
+            <div id="maps"></div>
+            <div class="row">
+              <label
+                >Objective<select id="mode">
+                  <option>Extraction</option>
+                  <option>Survival</option>
+                </select></label
+              >
+              <label
+                >Resources<select id="rules">
+                  <option>Realistic</option>
+                  <option>Unlimited</option>
+                </select></label
+              >
+            </div>
+            <label
+              >Difficulty<select id="level">
+                <option>Recruit</option>
+                <option selected>Regular</option>
+                <option>Veteran</option>
+              </select></label
+            >
+            <p id="brief"></p>
+          </div>
+          <div class="pane" id="kit" hidden>
+            <label
+              >Hull finish<select id="paint">
+                <option>Graphite</option>
+                <option>Desert</option>
+                <option>Forest</option>
+                <option>Arctic</option>
+              </select></label
+            >
+            <label
+              >Primary gun<select id="primary">
+                <option>Pulse gun</option>
+                <option>Heavy cannon</option>
+              </select></label
+            >
+            <label
+              >Secondary<select id="secondary">
+                <option>Seeker missile</option>
+                <option>Laser dart</option>
+              </select></label
+            >
+            <label
+              >Ground weapon<select id="rifle">
+                <option>Scout rifle</option>
+                <option>Arc carbine</option>
+              </select></label
+            >
+            <label
+              >Squad support<select id="support">
+                <option>Rover</option>
+                <option>Tank</option>
+                <option>Drone</option>
+              </select></label
+            >
+            <p id="stats"></p>
+          </div>
+          <div class="pane" id="options" hidden>
+            <label
+              >Graphics<select id="quality">
+                <option>Optimized</option>
+                <option>Low</option>
+                <option>Mid</option>
+                <option>High</option>
+              </select></label
+            >
+            <label
+              >Mouse sensitivity<input type="range" id="sensitivity" min="20" max="200" value="100"
+            /></label>
+            <label>Audio level<input type="range" id="volume" min="0" max="100" value="35" /></label>
+            <label
+              >Starting view<select id="seat">
+                <option>Gunner</option>
+                <option>Cockpit</option>
+                <option>Ground</option>
+              </select></label
+            >
+            <label
+              >Display<select id="display">
+                <option>Standard</option>
+                <option>Monochrome</option>
+                <option>Night green</option>
+              </select></label
+            >
+            <p>
+              Optimized adjusts resolution during play. High enables dynamic shadows. Press P for
+              controls during a mission.
+            </p>
+          </div>
+          <div class="pane" id="record" hidden></div>
+          <button id="deploy" class="primary" disabled>Loading flight deck…</button>
+        </article>
+      </main>
+    </div>
+    <div id="overlay" hidden>
+      <article>
+        <small id="result"></small>
+        <h2 id="title"></h2>
+        <p id="score"></p>
+        <div id="guide"></div>
+        <button id="resume" class="primary">Resume</button>
+        <div class="row">
+          <button id="retry">Restart</button><button id="back">Hangar</button
+          ><button id="screen">Fullscreen</button>
+        </div>
+      </article>
+    </div>
+    <script type="module">
+      import('./game.js').catch((e) => {
+        console.error(e);
+        document.getElementById('deploy').textContent = 'Unable to start • Check WebGL 2 and game files';
+        document.getElementById('home').onclick = () => (location.href = './');
+      });
+    </script>
+  </body>
+</html>

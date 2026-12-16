@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AeroZone GunnerShip
+
+Added [AeroZone GunnerShip](./aerozone-gunnership/), a standalone WebGL 2 game with three playable roles, nine maps, extraction and survival missions, local medals and four graphics presets.
+
 ## Unreleased — Motion FX Studio
 
 Added [gesture-triggered camera animations](./motion-fx-studio/) with seven effects, custom signs, local hand and subject tracking, empty scene capture, brush correction and PNG or silent video export.

@@ -1,0 +1,63 @@
+# AeroZone GunnerShip
+
+A single-player, desktop WebGL 2 game from PhotoZone Graphy. Protect an outpost from incoming waves and switch between the aircraft and the squad at any time.
+
+[Play on PhotoZone](https://photozonegraphy.com/games/aerozone-gunnership/) · [Standalone version](https://opensource.photozonegraphy.com/aerozone-gunnership/) · [Source](https://github.com/photozonegraphy-org/open-source/tree/main/aerozone-gunnership)
+
+## Run locally
+
+Serve the repository root over HTTP with any static file server. For example, with Python 3 installed, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local game](http://127.0.0.1:8000/aerozone-gunnership/). Loading ES modules requires a web server. No build or package installation is needed.
+
+Use a current desktop browser with WebGL 2, keyboard and mouse. Hardware acceleration is recommended. The homepage works on smaller screens. Gameplay requires desktop controls.
+
+## How to play
+
+Choose a map, aircraft, difficulty and resource rules in the hangar. Use Loadout for paint, weapons and squad support. Setup controls the initial seat, graphics, display filter, volume and sensitivity. Medals shows unlocked achievements and the best score.
+
+- **Extraction** ends with a helicopter pickup after five waves. **Survival** continues until a loss.
+- **Realistic** limits fuel, ammunition, magazines and flares. **Unlimited** removes these supply limits. Damage, shot intervals and mission objectives still apply.
+- Keep contacts away from the outpost. Teal marks allies, red marks opponents and gold marks the current selection. Protect the squad, trooper and aircraft. The crew flies an automatic orbit outside cockpit view.
+- Ship and tanker service take the aircraft away for 16 game seconds. Switch to Ground during the trip. Supply transfer happens halfway through. The ship also repairs the hull.
+- Each player elimination adds 100 points. Nova is a fictional screen-wide pulse that costs 12 eliminations under limited rules. All equipment, movement, capacities, guidance and travel times use arcade game values.
+
+| Input | Action |
+| --- | --- |
+| 1 / 2 / 3 | Gunner / Cockpit / Ground |
+| Mouse or arrows | Aim or look around |
+| Left click / right click / wheel | Fire / temporary zoom / adjust zoom |
+| C in Gunner | Cycle camera focus through contacts |
+| Q or E in flight | Switch primary and secondary |
+| W / S, A / D in Cockpit | Adjust speed and turn. The helicopter can hover or reverse |
+| Space / Left Shift in Cockpit | Climb / descend |
+| WASD / Left Shift on foot | Move / sprint |
+| R | Tanker in flight, reload on foot |
+| B / X / N | Supply ship / flares / Nova |
+| T / M | Cycle display filter / toggle audio |
+| F / P | Fullscreen / pause, controls and restart |
+
+## Maps and rendering
+
+Saffron Bay, Frostline, Red Mesa, Neon Port, Pine Vale, Salt Flats, Black Ridge, Jade Delta and Lunar Pass use seeded layouts with different roads, landmarks, lighting and terrain. The outpost defense structure is shared. Buildings and huts block movement and projectiles. Some scenery is decorative.
+
+Optimized adapts render resolution to measured frame rate. Low reduces resolution and particles. Mid uses a larger fixed render buffer. High adds directional shadows and higher resolution. The renderer batches repeated geometry, caps active effects and enemies, and suspends play on focus loss. Performance depends on device, drivers and viewport.
+
+## Development
+
+- `data.js` defines maps, road clearance, inventory and progression.
+- `sim.js` owns the mission state and advances in steps of at most 1/60 second.
+- `world.js` builds terrain, buildings and landmarks. `models.js` batches primitive meshes.
+- `game.js` manages controls, audio, the hangar and rendering. `hud.js` draws the instruments.
+- Run `node aerozone-gunnership/tests/simulation.mjs` from the repository root with Node.js 24. Tests cover all road layouts, spawning, flight, both service trips, supply limits, flare reuse, extraction and survival.
+
+The public homepage includes a normal play link. `launch.js` opens the game in a fullscreen-capable iframe on demand. The main PhotoZone site uses a single copy of the homepage HTML with absolute references to this folder. Publish the open-source folder before the main-site HTML. Check that the host permits framing from PhotoZone and serves JavaScript modules with a JavaScript content type.
+
+## Privacy and license
+
+The game loads its code, artwork and bundled Three.js modules from this static folder. There is no analytics service, account, server-side gameplay, remote font or runtime package CDN. Settings, best score, visited maps and medals use local storage under `aerozone.v1` when available. Browser or embedding policies may isolate or disable saved progress.
+
+Original game code uses the repository [MIT license](../LICENSE). Three.js r180 is bundled with its [MIT notice](./vendor/LICENSE). The generated cover illustration is promotional artwork. The game renders its own 3D models at runtime.
+
+## Design references
+
+The flight model uses [NASA's explanation of banking turns](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/aircraft-motion-turns/) as a visual reference. Rendering and interaction follow [WebGL performance guidance](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices), [Three.js instancing](https://threejs.org/docs/pages/InstancedMesh.html) and [MDN's pointer lock guide](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_Lock_API).
+
