@@ -2,7 +2,18 @@ import * as T from './vendor/three.module.min.js';
 import { maps, seeded, tau, layout } from './data.js';
 import { scene, V, surfaceMaps, lighting, begin, origin, box, flush } from './models.js';
 
-export const renderer = new T.WebGLRenderer({ powerPreference: 'high-performance' });
+async function createRenderer() {
+  const canvas = document.createElement('canvas');
+  try {
+    const context = canvas.getContext('webgl2', { powerPreference: 'high-performance', alpha: false });
+    if (context) return new T.WebGLRenderer({ canvas, context });
+  } catch (error) {
+    console.warn('WebGL 2 initialization failed', error);
+  }
+  const { CanvasRenderer } = await import('./canvas-renderer.js');
+  return new CanvasRenderer();
+}
+export const renderer = await createRenderer();
 document.body.prepend(renderer.domElement);
 export const camera = new T.PerspectiveCamera(60, 1, 0.12, 2650);
 const sky = new T.HemisphereLight(0xfff5e6, 0x918fad, 1.55);
@@ -194,7 +205,8 @@ export function world(id) {
   u.haze.value.set(haze);
   u.topColor.value.set(dark ? 0x0a142e : 0x416a93);
   u.glow.value.set(dark ? 0x516695 : 0xffda94);
-  terrain(rand, id, sand, relief);
+  if (renderer.software) renderer.sand = new T.Color(sand).multiplyScalar(0.72).getStyle();
+  else terrain(rand, id, sand, relief);
   begin(true);
   const area = layout(id);
   origin(V());
@@ -295,14 +307,14 @@ export function world(id) {
   origin(V());
   box(0x41494b, 0, 0.09, 0, 28, 0.08, 28, 1);
   for (const { x, z } of area.huts) {
-    box(0x627369, x, 1.5, z, 6, 3, 4);
+    box(0x627369, x, 1.5, z, 6, 3, 4, renderer.software ? 7 : 0);
     box(0x40ffda, x, 3.2, z, 6, 0.3, 0.4, 4);
     box(0x343838, x, 5, z, 0.15, 7, 0.15);
     box(0x40ffda, x + 1, 8, z, 2, 1, 0.1, 4);
   }
   for (const s of [-1, 1]) box(0x728278, 0, 0.17, s * 6, 9, 0.06, 0.5);
-  box(0x495963, 500, 1, 0, 38, 8, 145);
-  box(0x77828a, 500, 5, 0, 44, 1, 150);
+  box(0x495963, 500, 1, 0, 38, 8, 145, renderer.software ? 7 : 0);
+  box(0x77828a, 500, 5, 0, 44, 1, 150, renderer.software ? 7 : 0);
   box(0x46505a, 514, 12, 14, 10, 16, 26);
   box(0xd3dcdc, 514, 24, 14, 1, 14, 1);
   box(0x5f6773, 514, 23, 14, 7, 2, 3);

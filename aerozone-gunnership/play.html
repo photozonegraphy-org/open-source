@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Flight deck | AeroZone GunnerShip</title>
     <meta name="robots" content="noindex" />
-    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="game.css?v=flight3" />
   </head>
   <body>
     <canvas id="hud"></canvas>
@@ -131,6 +131,7 @@
           <div class="pane" id="record" hidden></div>
           <label>03 &nbsp; / &nbsp; Aircraft equipment &nbsp; · &nbsp; 1–6</label>
           <div id="rack"></div>
+          <p id="startup" role="status" hidden></p>
           <button id="deploy" class="primary" disabled>Loading flight deck…</button>
         </article>
       </main>
@@ -148,11 +149,59 @@
         </div>
       </article>
     </div>
-    <script type="module">
-      import('./game.js').catch((e) => {
-        console.error(e);
-        document.getElementById('deploy').textContent = 'Unable to start • Check WebGL 2 and game files';
-        document.getElementById('home').onclick = () => (location.href = './');
+    <script>
+      // Give the entire module graph one release key, including nested imports.
+      // A URL on game.js alone doesn't invalidate its dependencies.
+      const params = new URLSearchParams(location.search);
+      const retry = params.get('refresh');
+      const version = retry || 'flight3';
+      const imports = {};
+      for (const file of [
+        'game',
+        'models',
+        'data',
+        'world',
+        'effects',
+        'hud',
+        'sim',
+        'canvas-renderer',
+        'vendor/three.module.min',
+        'vendor/three.core.min',
+        'vendor/gltf',
+      ]) {
+        const path = './' + file + '.js';
+        imports[path] = path + '?v=' + encodeURIComponent(version);
+      }
+      const map = document.createElement('script');
+      map.type = 'importmap';
+      map.textContent = JSON.stringify({ imports });
+      document.head.append(map);
+
+      const statusLine = document.getElementById('startup');
+      const button = document.getElementById('deploy');
+      function refreshGame() {
+        const url = new URL(location.href);
+        url.searchParams.set('refresh', Date.now());
+        location.replace(url.href);
+      }
+      document.getElementById('home').onclick = () => {
+        if (window.parent !== window) parent.postMessage('aerozone:home', '*');
+        else location.href = './';
+      };
+      import(imports['./game.js']).catch((error) => {
+        console.error('AeroZone startup failed', error);
+        if (!retry && navigator.onLine) {
+          refreshGame();
+          return;
+        }
+        statusLine.hidden = false;
+        statusLine.style.overflowWrap = 'anywhere';
+        statusLine.textContent = navigator.onLine
+          ? 'Startup failed — ' + (error.message || String(error))
+          : 'Connection lost. Reconnect, then retry.';
+        button.disabled = false;
+        button.textContent = 'Retry loading';
+        button.onclick = refreshGame;
       });
     </script>
   </body>

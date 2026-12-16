@@ -8,7 +8,7 @@ A single-player, desktop WebGL 2 game from PhotoZone Graphy. Protect an outpost 
 
 Serve the repository root over HTTP with any static file server. For example, with Python 3 installed, run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local game](http://127.0.0.1:8000/aerozone-gunnership/). Loading ES modules requires a web server. No build or package installation is needed.
 
-Use a current desktop browser with WebGL 2, keyboard and mouse. Hardware acceleration is recommended. The homepage works on smaller screens. Gameplay requires desktop controls.
+Use a current desktop browser with keyboard and mouse. WebGL 2 and hardware acceleration are recommended. When WebGL 2 cannot start, the game uses simplified Canvas 2D graphics with the same controls and simulation. The homepage works on smaller screens. Gameplay requires desktop controls.
 
 ## How to play
 
@@ -53,6 +53,10 @@ Optimized adapts render resolution to measured frame rate. Low reduces resolutio
 - Run `node aerozone-gunnership/tests/simulation.mjs` from the repository root with Node.js 24. Tests cover all road layouts, spawning, flight, both service trips, supply limits, flare reuse, extraction and survival.
 
 The public homepage includes a normal play link. `launch.js` opens the game in a fullscreen-capable iframe on demand. The main PhotoZone site uses a single copy of the homepage HTML with absolute references to this folder. Publish the open-source folder before the main-site HTML. Check that the host permits framing from PhotoZone and serves JavaScript modules with a JavaScript content type.
+
+## Startup and updates
+
+When publishing a new game build, change the release key in `play.html` and both homepage play links together. The import map applies it to every JavaScript module, including the nested Three.js modules. A failed startup retries once with fresh URLs. The hangar then shows the error and a manual retry option. A failed individual model download retries once before using a substitute. Saved progress stays in local storage.
 
 ## Privacy and license
 

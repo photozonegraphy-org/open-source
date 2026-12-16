@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AeroZone GunnerShip startup recovery
+
+Versioned the game modules together, added a fresh-load retry and specific startup errors, and provided substitutes for unavailable models. Browsers without WebGL 2 can enter missions with simplified Canvas 2D graphics.
+
 ## Unreleased — AeroZone GunnerShip fleet update
 
 Expanded the flight deck to six aircraft, six airborne equipment slots and three ground options. Added local GLB models, new vehicle types, textured terrain, building façades, cached shadows, smoke effects and a redesigned optics display. See the [asset credits](./aerozone-gunnership/CREDITS.md) and [updated controls](./aerozone-gunnership/README.md).

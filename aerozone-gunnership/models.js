@@ -60,6 +60,7 @@ export function surfaceMaps(wall, road) {
     [9, facade],
   ]) {
     const mesh = new T.InstancedMesh(shapes[0], material, i === 7 ? 1800 : 180);
+    mesh.name = ['wall', 'road', 'building'][i - 7];
     mesh.frustumCulled = false;
     mesh.receiveShadow = true;
     mesh.castShadow = i !== 8;
@@ -80,6 +81,7 @@ function batch(sizes, dynamic) {
     m.frustumCulled = false;
     m.castShadow = i !== 4;
     m.receiveShadow = i !== 4;
+    m.userData.mobile = dynamic;
     if (dynamic) m.instanceMatrix.setUsage(T.DynamicDrawUsage);
     scene.add(m);
     return m;
@@ -275,6 +277,7 @@ function compile(name, root) {
       };
     }
     const m = new T.InstancedMesh(geo, mat, 48);
+    m.name = name;
     m.count = 0;
     m.frustumCulled = false;
     m.castShadow = m.receiveShadow = true;
@@ -291,20 +294,65 @@ export async function loadFleet(progress) {
   const { GLTFLoader } = await import('./vendor/gltf.js');
   const loader = new GLTFLoader();
   const names = Object.keys(configs).reverse();
+  const missing = [];
+  async function readModel(name, attempt) {
+    const url = new URL('./assets/' + name + '.glb', import.meta.url);
+    if (attempt) url.searchParams.set('retry', Date.now());
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error('HTTP ' + response.status + ' for ' + url.pathname);
+      const data = await response.arrayBuffer();
+      if (new DataView(data).getUint32(0, true) !== 0x46546c67)
+        throw new Error('Invalid GLB ' + url.pathname);
+      return await loader.parseAsync(data, new URL('.', url).href);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
   let done = 0;
   async function worker() {
     while (names.length) {
       const name = names.shift();
-      const gl = await loader.loadAsync('./assets/' + name + '.glb');
-      compile(name, gl.scene);
+      try {
+        const gl = await readModel(name, 0).catch(() => readModel(name, 1));
+        compile(name, gl.scene);
+      } catch (error) {
+        console.warn('AeroZone could not load ' + name, error);
+        missing.push(name);
+      }
       progress(++done, Object.keys(configs).length);
     }
   }
   await Promise.all(Array.from({ length: 4 }, worker));
+  if (!assets.size)
+    throw new Error('No aircraft or vehicle models loaded. Check the assets folder and connection.');
+  return missing;
 }
 function instance(name, p, yaw, pitch, roll, scale, color, base) {
-  const model = assets.get(name);
-  if (!model) return;
+  let model = assets.get(name);
+  if (!model) {
+    const substitute = [fleet, ['cargo', 'fuel', 'rover', 'tank', 'armor'], ['wood', 'scoutgun', 'arc']]
+      .find((group) => group.includes(name))
+      ?.find((id) => assets.has(id));
+    if (substitute) {
+      model = assets.get(substitute);
+      scale *= configs[name][0] / configs[substitute][0];
+    } else {
+      const length = configs[name][0];
+      origin(p, yaw, pitch, roll, scale);
+      if (name === 'scout') {
+        box(0x516149, 0, 0, 0, 0.78, 1.7, 0.68);
+        box(0x948773, 0, 0.97, 0, 0.48, 0.48, 0.48, 5);
+      } else {
+        box(0x637179, 0, 0, 0, length * 0.38, length * 0.31, length);
+        if (fleet.includes(name) || name === 'tanker' || name === 'drone')
+          box(color, 0, 0, 0, length, 0.14 * length, 0.22 * length);
+      }
+      return;
+    }
+  }
   ref.position.copy(p);
   if (base !== undefined) ref.position.y = base + model.half * scale;
   ref.rotation.set(pitch, yaw, roll, 'YXZ');

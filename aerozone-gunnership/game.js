@@ -21,12 +21,15 @@ let save = {};
 try {
   save = JSON.parse(localStorage.getItem('aerozone.v1') || '{}') || {};
 } catch {}
-const o = save.options || {};
+if (typeof save !== 'object' || Array.isArray(save)) save = {};
+const o =
+  save.options && typeof save.options === 'object' && !Array.isArray(save.options) ? save.options : {};
+save.best = Number.isFinite(save.best) ? save.best : 0;
 if (o.display === undefined) o.display = 3;
-o.map = maps[o.map] ? Number(o.map) : 0;
-o.plane = craft[o.plane] ? Number(o.plane) : 0;
-const medals = new Set(save.medals || []),
-  visited = new Set(save.visited || []);
+o.map = Number.isInteger(o.map) && maps[o.map] ? o.map : 0;
+o.plane = Number.isInteger(o.plane) && craft[o.plane] ? o.plane : 0;
+const medals = new Set(Array.isArray(save.medals) ? save.medals : []),
+  visited = new Set(Array.isArray(save.visited) ? save.visited : []);
 function persist() {
   try {
     localStorage.setItem(
@@ -57,7 +60,7 @@ for (const c of controls) {
     if (Number.isFinite(o[c.id])) c.value = o[c.id];
     o[c.id] = Number(c.value);
   } else {
-    if (c.options[o[c.id]]) c.selectedIndex = o[c.id];
+    if (Number.isInteger(o[c.id]) && c.options[o[c.id]]) c.selectedIndex = o[c.id];
     o[c.id] = c.selectedIndex;
   }
   c.oninput = () => {
@@ -223,7 +226,12 @@ function play() {
   keys = {};
   prior = stamp = performance.now();
   frames = 0;
-  startAudio();
+  try {
+    startAudio();
+  } catch (error) {
+    console.warn('Audio unavailable', error);
+    muted = true;
+  }
   lock();
 }
 function start() {
@@ -585,12 +593,19 @@ function frame(now) {
 area = world(o.map);
 resize();
 menu();
-await loadFleet((n, total) => {
+const missing = await loadFleet((n, total) => {
   $('deploy').textContent = 'Loading models  ' + n + ' / ' + total;
   if (n === 1) showroom(0);
 });
 resize();
 showroom(0);
+const notices = [];
+if (renderer.software) notices.push('WebGL 2 unavailable. Simplified graphics are active.');
+if (missing.length) notices.push('Using substitute models for ' + missing.join(', ') + '.');
+if (notices.length) {
+  $('startup').hidden = false;
+  $('startup').textContent = notices.join(' ');
+}
 $('deploy').disabled = false;
 $('deploy').textContent = 'Deploy   →';
 requestAnimationFrame(frame);
