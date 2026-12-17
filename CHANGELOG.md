@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Saliency Map Generator
+
+Added four local contrast analysis modes, region comparisons, composition statistics, crop suggestions and PNG, CSV and JSON downloads. Added tests for transparency, flat images, isolated targets and crop optimality.
+
 ## Unreleased — AeroZone GunnerShip district maps
 
 Rebuilt the nine sectors around three defended districts, connected streets and marked convoy entrances. Added aircraft-specific stations and cameras, armor rules, a street map, new fleet models, animated soldiers, recorded sound and animated smoke and fire. See the [game guide](./aerozone-gunnership/README.md) and [asset credits](./aerozone-gunnership/CREDITS.md).

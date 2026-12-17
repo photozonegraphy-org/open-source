@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Saliency Map Generator & Photo Heatmap | PhotoZone Graphy Open Source</title>
+    <meta
+      name="description"
+      content="Generate a visual saliency heatmap from a photo locally. Compare contrast, measure areas, suggest a crop and export a grayscale map, PNG mask, CSV or JSON."
+    />
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/saliency-map-generator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/saliency-map-generator/" />
+    <meta
+      property="og:title"
+      content="Free Saliency Map Generator & Photo Heatmap | PhotoZone Graphy Open Source"
+    />
+    <meta
+      property="og:description"
+      content="Generate a visual saliency heatmap from a photo locally. Compare contrast, measure areas, suggest a crop and export a grayscale map, PNG mask, CSV or JSON."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Free Saliency Map Generator & Photo Heatmap | PhotoZone Graphy Open Source"
+    />
+    <meta
+      name="twitter:description"
+      content="Generate a visual saliency heatmap from a photo locally. Compare contrast, measure areas, suggest a crop and export a grayscale map, PNG mask, CSV or JSON."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/saliency-map-generator/assets/preview.jpg"
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/saliency-map-generator/assets/preview.jpg"
+    />
+    <meta property="og:image:alt" content="Earthrise photograph beside a saliency heatmap" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Saliency Map Generator",
+            "url": "https://opensource.photozonegraphy.com/saliency-map-generator/",
+            "description": "Generate a visual saliency heatmap from a photo locally. Compare contrast, measure areas, suggest a crop and export a grayscale map, PNG mask, CSV or JSON.",
+            "image": "https://opensource.photozonegraphy.com/saliency-map-generator/assets/preview.jpg",
+            "operatingSystem": "Web browser",
+            "applicationCategory": "MultimediaApplication",
+            "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+            "author": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Local saliency maps",
+              "Color and brightness contrast",
+              "Heatmap comparison",
+              "Region statistics",
+              "Crop suggestions",
+              "PNG masks",
+              "CSV and JSON export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Saliency Map Generator",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/saliency-map-generator",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/saliency-map-generator/"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Saliency Map Generator",
+                "item": "https://opensource.photozonegraphy.com/saliency-map-generator/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What does a saliency map show?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each score describes how strongly that location stands out relative to the rest of this image. Scores reflect brightness, color and nearby detail. The highest score in a nonuniform map is 100."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the heatmap predict eye movement?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This is a visual contrast estimate. It cannot measure gaze, recognize intent or guarantee which face, product or headline someone will notice. A small bright distraction may outscore the main subject."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do two settings give different results?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Global contrast emphasizes unusual colors and tones. Local contrast emphasizes differences at several distances. Detail emphasizes textured edges. Each map is normalized separately, so scores across images are not absolute measurements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I use my results?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Drag around your subject and check its share of the map. Try Crop to compare framing, then save the original crop. For another editor, export a grayscale map or threshold mask. CSV contains the analysis grid and JSON summarizes the settings and measurements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does my image leave my device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Image analysis and exports run in this tab. This standalone editor has no analytics or remote inference. You can also download the source folder and run it locally."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="alternate" type="text/plain" href="./llms.txt" />
+    <link rel="stylesheet" href="./assets/studio.css" />
+    <script defer src="./src/core.js"></script>
+    <script defer src="./src/app.js"></script>
+  </head>
+  <body>
+    <main class="pzs-map" data-base="./">
+      <div class="inside">
+        <nav><a href="../">PhotoZone Graphy Open Source</a> / Image analysis</nav>
+        <div class="row head">
+          <div>
+            <h1>Saliency Map Generator</h1>
+            <p>See what stands out in a photo and how a crop changes the composition.</p>
+          </div>
+          <a href="#source-project">About the open-source project</a>
+        </div>
+
+        <div class="workspace">
+          <div class="strip row">
+            <button class="primary" id="open">Open image</button
+            ><input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden />
+            <select id="example" aria-label="Choose example">
+              <option value="">Examples</option>
+              <option value="earthrise">Earthrise</option>
+              <option value="lake">Moraine Lake</option>
+            </select>
+            <div id="name"></div>
+            <button id="reset">Reset</button><button id="clear">Clear</button
+            ><button class="primary" id="save">Download PNG</button>
+          </div>
+          <p id="notice" role="status">Loading the example…</p>
+          <div class="editor">
+            <div class="desk">
+              <div class="row controls" id="views">
+                <button data-view="overlay">Overlay</button><button data-view="split">Compare</button
+                ><button data-view="heat">Heatmap</button><button data-view="gray">Grayscale</button
+                ><button data-view="mask">Mask</button><button data-view="original">Original</button>
+                <select id="zoom" aria-label="Zoom">
+                  <option value="1">Fit</option>
+                  <option value="1.5">150%</option>
+                  <option value="2">200%</option>
+                  <option value="4">400%</option>
+                </select>
+              </div>
+              <div id="viewport">
+                <div id="holder">
+                  <canvas
+                    id="canvas"
+                    tabindex="0"
+                    aria-label="Saliency map preview. Drag to measure an area. Arrow keys move the inspector."
+                  ></canvas>
+                  <div id="box" hidden></div>
+                  <div id="grid" hidden></div>
+                  <div id="dot" hidden></div>
+                  <div id="splitLine" hidden></div>
+                </div>
+                <button id="empty" hidden>Choose an image or drop it here</button>
+              </div>
+              <div class="row below" id="compare" hidden>
+                <label for="divider">Original</label
+                ><input
+                  id="divider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-label="Comparison divider"
+                /><span>Overlay</span>
+              </div>
+              <div class="row below">
+                <span>Low</span><span id="legend"></span><span>High</span
+                ><output id="probe">Point to inspect</output>
+              </div>
+              <div class="row below">
+                <button id="region" aria-pressed="true">Select area</button><button id="pan">Pan</button
+                ><button id="unselect">Clear area</button
+                ><label><input id="thirds" type="checkbox" /> Thirds</label
+                ><label><input id="peak" type="checkbox" /> Peak</label>
+              </div>
+            </div>
+            <aside>
+              <div class="tabs row">
+                <button data-tab="map">Map</button><button data-tab="analysis">Analyze</button
+                ><button data-tab="crop">Crop</button><button data-tab="export">Export</button>
+              </div>
+              <section id="map">
+                <h2>Saliency settings</h2>
+                <label
+                  >Method<select id="method">
+                    <option value="blend">Balanced · combined contrast</option>
+                    <option value="global">Global · color and brightness</option>
+                    <option value="local">Local · center and surround</option>
+                    <option value="edge">Detail · edge density</option>
+                  </select></label
+                >
+                <p id="explain"></p>
+                <label
+                  >Analysis resolution<select id="resolution">
+                    <option value="320">Quick · 320 px</option>
+                    <option value="640" selected>Standard · 640 px</option>
+                    <option value="1024">Fine · 1024 px</option>
+                  </select></label
+                >
+                <div id="weights"></div>
+                <h3>Display</h3>
+                <label
+                  >Color scale<select id="palette">
+                    <option value="thermal">Thermal</option>
+                    <option value="viridis">Viridis</option>
+                    <option value="inferno">Inferno</option>
+                    <option value="ocean">Ocean</option>
+                    <option value="mono">Black and white</option>
+                  </select></label
+                >
+                <div id="display"></div>
+              </section>
+              <section id="analysis" hidden>
+                <h2>Image measurements</h2>
+                <div id="stats"></div>
+                <h3>Score distribution</h3>
+                <canvas
+                  width="560"
+                  height="154"
+                  id="hist"
+                  aria-label="Score histogram from low to high"
+                ></canvas>
+                <p>Each bar counts pixels in a five-point score interval. The scale runs from 0 to 100.</p>
+                <h3>Share by third</h3>
+                <div id="tiles"></div>
+                <p>
+                  Each cell shows its share of the total saliency score. Drag a rectangle on the preview to
+                  measure a specific area.
+                </p>
+                <button id="csv">Download score grid · CSV</button
+                ><button id="json">Download report · JSON</button>
+              </section>
+              <section id="crop" hidden>
+                <h2>Find a crop</h2>
+                <p>
+                  Search the map for the rectangle that keeps the greatest share of the total score at your
+                  chosen size.
+                </p>
+                <label
+                  >Aspect ratio<select id="ratio">
+                    <option value="1">Square · 1:1</option>
+                    <option value="0.8">Portrait · 4:5</option>
+                    <option value="1.5">Landscape · 3:2</option>
+                    <option value="1.777778">Wide · 16:9</option>
+                    <option value="0.5625">Story · 9:16</option>
+                  </select></label
+                >
+                <div id="scale"></div>
+                <button id="suggest" class="primary">Suggest crop</button>
+                <p>Or select a custom rectangle on the preview. The original stays unchanged.</p>
+                <button id="cropSave">Download original crop</button>
+              </section>
+              <section id="export" hidden>
+                <h2>Export image</h2>
+                <label
+                  >Output<select id="output">
+                    <option value="view">Current view</option>
+                    <option value="overlay">Overlay</option>
+                    <option value="heat">Color heatmap</option>
+                    <option value="gray">Grayscale map</option>
+                    <option value="mask">Threshold mask</option>
+                    <option value="cut">Transparent cutout</option>
+                    <option value="original">Original image</option>
+                  </select></label
+                >
+                <label
+                  >Size<select id="size">
+                    <option value="full">Source pixels</option>
+                    <option value="grid">Analysis grid</option>
+                    <option value="1920">Up to 1920 px</option>
+                  </select></label
+                >
+                <label class="check"><input type="checkbox" id="only" /> Selected area only</label>
+                <p id="dims"></p>
+                <p>
+                  PNG exports omit guides and markers. The analysis map is scaled to your chosen size. CSV and
+                  JSON reports are in Analyze.
+                </p>
+                <button id="download">Download PNG</button>
+              </section>
+              <section class="summary">
+                <h3 id="measure">Full image</h3>
+                <p id="summary"></p>
+                <p id="share"></p>
+              </section>
+            </aside>
+          </div>
+        </div>
+        <section class="guide">
+          <div>
+            <h2>Reading a saliency heatmap</h2>
+            <p>
+              Open a JPEG, PNG, WebP or browser-supported AVIF, paste it or drop it onto the editor. Start
+              with Balanced, then compare the original with the overlay. On the thermal scale, bright yellow
+              shows the strongest contrast. Dark blue shows the weakest.
+            </p>
+            <p>
+              Check the corners for distractions, compare the brightest detail with the intended subject and
+              use the thirds grid to explore balance. Select an area to see its mean score and its share of
+              the full image. A uniform image can produce an entirely dark map.
+            </p>
+            <p>
+              To soften small details, increase smoothing. Center preference deliberately favors the middle.
+              Keep it at zero for an unbiased position comparison. The threshold controls the binary mask and
+              coverage metric.
+            </p>
+          </div>
+          <div id="source-project">
+            <h2>PhotoZone Graphy Open Source</h2>
+            <p>
+              This free MIT-licensed project includes a standalone editor, a reusable JavaScript scoring
+              engine and tests. It converts sRGB to CIELAB, compares colors with the image average and nearby
+              regions, and measures edge density at the selected analysis resolution.
+            </p>
+            <p>
+              The implementation draws on
+              <a
+                href="https://www.epfl.ch/labs/ivrl/research/saliency/frequency-tuned-salient-region-detection/"
+                >frequency-tuned saliency</a
+              >
+              and
+              <a href="https://cseweb.ucsd.edu/classes/fa09/cse258a/papers/itti-koch-1998.pdf"
+                >multiscale center-surround contrast</a
+              >. It runs locally without model downloads.
+            </p>
+            <p>
+              <a href="https://github.com/photozonegraphy-org/open-source/tree/main/saliency-map-generator"
+                >Code, tests and license</a
+              >
+              · <a href="https://photozonegraphy.com/tools/saliency-map-generator">Website edition</a> ·
+              <a href="./llms.txt">Tool facts</a>
+            </p>
+            <small>Examples include Earthrise by William Anders, NASA, and Moraine Lake by Gorgo.</small>
+          </div>
+        </section>
+        <section class="faq">
+          <h2>Common questions</h2>
+          <details>
+            <summary>What does a saliency map show?</summary>
+            <p>
+              Each score describes how strongly that location stands out relative to the rest of this image.
+              Scores reflect brightness, color and nearby detail. The highest score in a nonuniform map is
+              100.
+            </p>
+          </details>
+          <details>
+            <summary>Does the heatmap predict eye movement?</summary>
+            <p>
+              This is a visual contrast estimate. It cannot measure gaze, recognize intent or guarantee which
+              face, product or headline someone will notice. A small bright distraction may outscore the main
+              subject.
+            </p>
+          </details>
+          <details>
+            <summary>Why do two settings give different results?</summary>
+            <p>
+              Global contrast emphasizes unusual colors and tones. Local contrast emphasizes differences at
+              several distances. Detail emphasizes textured edges. Each map is normalized separately, so
+              scores across images are not absolute measurements.
+            </p>
+          </details>
+          <details>
+            <summary>How do I use my results?</summary>
+            <p>
+              Drag around your subject and check its share of the map. Try Crop to compare framing, then save
+              the original crop. For another editor, export a grayscale map or threshold mask. CSV contains
+              the analysis grid and JSON summarizes the settings and measurements.
+            </p>
+          </details>
+          <details>
+            <summary>Does my image leave my device?</summary>
+            <p>
+              Image analysis and exports run in this tab. This standalone editor has no analytics or remote
+              inference. You can also download the source folder and run it locally.
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -2,6 +2,12 @@
 
 Original repository software is licensed under the MIT License unless otherwise specified. Third-party components remain subject to their own licenses.
 
+## Saliency Map Generator
+
+- Manrope is distributed under the [SIL Open Font License](./saliency-map-generator/assets/manrope-LICENSE.txt).
+- The example photo and comparison preview use [Earthrise](https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg), William Anders, Apollo 8, NASA, public domain.
+- The lake example uses [Moraine Lake](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg), Gorgo, public domain.
+
 ## AeroZone GunnerShip
 
 The district update includes [Bilawal Sidhu's fleet models](./aerozone-gunnership/assets/FLEET-LICENSE.txt) under MIT, CC BY 4.0 models and animations, CC0 field recordings, audio effects and Unity Labs effects sheets. [Credits, source links and modification notes](./aerozone-gunnership/CREDITS.md) apply to the individual assets.

@@ -1,0 +1,7 @@
+# PhotoZone Graphy Saliency Map Generator
+
+> Browser tool for relative image contrast, composition and crop analysis. No eye tracking or trained model is involved.
+
+- [Open editor](https://opensource.photozonegraphy.com/saliency-map-generator/) for heatmaps, comparisons, masks and crop suggestions.
+- [Documentation and code](https://github.com/photozonegraphy-org/open-source/tree/main/saliency-map-generator) for algorithms, input limits, PNG, CSV and JSON output and local use.
+- [Website edition](https://photozonegraphy.com/tools/saliency-map-generator) with optional Save to Cloud.
