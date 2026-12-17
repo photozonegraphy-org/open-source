@@ -1,6 +1,6 @@
 # PhotoZone Graphy Open Source
 
-> Official collection of reusable browser utilities and Windows software published under the MIT License unless otherwise specified.
+> Official collection of reusable browser utilities published under the MIT License unless otherwise specified.
 
 Public source code and documentation are available for discovery, indexing, retrieval, analysis and reuse, including AI applications, subject to applicable licenses and platform terms.
 
@@ -16,8 +16,6 @@ Public source code and documentation are available for discovery, indexing, retr
 - [Mesh Warping](https://opensource.photozonegraphy.com/mesh-warping/): Warp photos and logos with editable grids, pins, local brushes, product mockups and full-resolution export. [Source and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/mesh-warping).
 - [Median Stacking](https://opensource.photozonegraphy.com/median-stacking/): Remove moving tourists from a photo sequence with median stacking, frame alignment, optional AI masks and manual corrections. [Source and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/median-stacking).
 - [Star Trail Stacking](https://opensource.photozonegraphy.com/star-trail-stacking/): Build star trails from night photos with comet fades, dark calibration, AI sky masks and full-size cropping. [Source and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/star-trail-stacking).
-- [Motion FX Studio](https://opensource.photozonegraphy.com/motion-fx-studio/): Animate a captured pose with crow flight, feathers, embers and more. Use local hand tracking, edit the subject mask and save a PNG or silent clip. Animation uses one frame from a camera, photo or video. Downloads MediaPipe models on demand.
-- [PhotoZone AI](https://opensource.photozonegraphy.com/photozone-ai/): Native Windows x64 preview with local English speech recognition, seven downloadable models, a mouse grid, numbered controls and dictation. Uses a fixed command grammar and asks for review of sensitive actions.
 - [PhotoZone Certificate Maker](https://opensource.photozonegraphy.com/certificate-maker/): Design certificates and badges with 13,470 font faces, 432,532 searchable templates, batch CSV names, QR links and CMYK PDF, SVG, PNG or JPEG exports. [Source and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/certificate-maker).
 - [PhotoZone Depth Studio](https://opensource.photozonegraphy.com/depth-map-generator/): Generate AI depth maps, paint corrections, preview 3D relief and lens effects, and export 16-bit PNG, printable STL or a parallax project. [Source and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/depth-map-generator).
 - [PhotoZone Depth Motion Studio](https://opensource.photozonegraphy.com/depth-motion-studio/): Create looping 2.5D parallax from one photo with local AI depth maps, manual depth painting, camera paths and MP4, WebM, GIF or interactive HTML export. [Source and offline setup](https://github.com/photozonegraphy-org/open-source/tree/main/depth-motion-studio).
@@ -35,8 +33,6 @@ Public source code and documentation are available for discovery, indexing, retr
 - [Text Case Converter source and documentation](https://github.com/photozonegraphy-org/open-source/tree/1.0.0/text-case-converter): Dependency-free text case conversion with a standalone UI and reusable JavaScript API.
 - [Live demo](https://opensource.photozonegraphy.com/text-case-converter/): Browser-based converter.
 - [Version 1.0.0](https://github.com/photozonegraphy-org/open-source/releases/tag/1.0.0): First stable release.
-- [SVG Capture source and documentation](https://github.com/photozonegraphy-org/open-source/tree/main/PhotoZone-SVG-Capture): Browser extension and library that capture web content as SVG and export PNG, JPG or WebP with exact size control.
-- [SVG Capture AI setup guide](https://github.com/photozonegraphy-org/open-source/blob/main/PhotoZone-SVG-Capture/AI-SETUP.md): Steps for AI assistants to install and use it.
 
 ## Documentation
 - [Repository README](https://github.com/photozonegraphy-org/open-source#readme)

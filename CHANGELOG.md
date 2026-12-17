@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Repository-only projects
+
+Removed Motion FX Studio, PhotoZone AI for Windows and SVG Capture from public listings and the Pages build. Their source remains in this repository.
+
 ## Unreleased — Saliency Map Generator
 
 Added four local contrast analysis modes, region comparisons, composition statistics, crop suggestions and PNG, CSV and JSON downloads. Added tests for transparency, flat images, isolated targets and crop optimality.

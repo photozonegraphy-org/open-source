@@ -1,0 +1,5 @@
+# Keep these projects in the repository only, outside the published Pages site.
+exclude:
+  - motion-fx-studio
+  - photozone-ai
+  - PhotoZone-SVG-Capture
