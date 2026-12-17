@@ -79,7 +79,7 @@ h3 a:hover { text-decoration: underline; }
 #count, .meta { color: var(--muted); font-size: 13px; }
 .catalog {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 312px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 362px), 1fr));
     gap: 12px;
     padding: 16px;
 }
@@ -104,8 +104,88 @@ footer span { margin-right: auto; }
     form { max-width: none; flex-wrap: wrap; }
     input { flex-basis: 100%; }
     select { flex: 1; }
-    .catalog { padding: 10px; gap: 10px; }
+    .catalog { padding: 6px; gap: 10px; }
     .launch { min-height: 36px; }
     .brand { font-size: 14px; }
     footer span { width: 100%; }
+}
+
+/* Local SVG project previews */
+.catalog .pzd-demo,
+.catalog .pzd-demo:hover {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: white;
+  color: #172f46;
+  touch-action: manipulation;
+}
+
+.pzd-demo>svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 292 / 190;
+  max-height: 328px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pzd-demo .pz-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 0 8px;
+  color: #415965;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.pzd-demo .pz-caption b {
+  padding: 2px 6px;
+  color: #005741;
+  background: #dcf6ed;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+}
+
+.pzd-demo[aria-pressed="true"] .pz-caption {
+  color: #075c49;
+}
+
+.pzd-demo .pz-track {
+  position: absolute;
+  height: 2px;
+  inset: auto 0 0;
+  background: #008868;
+  transform-origin: left;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .catalog article {
+    padding: 12px 10px;
+  }
+
+  .catalog .pzd-demo {
+    margin-inline: -5px;
+    width: calc(100% + 10px);
+  }
+
+  .catalog .pzd-demo:hover {
+    width: calc(100% + 10px);
+    margin-inline: -5px;
+  }
+
+  .pzd-demo .pz-caption {
+    font-size: 12px;
+  }
 }

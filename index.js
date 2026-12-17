@@ -5,6 +5,7 @@ const category = document.querySelector("#category");
 const cards = Array.from(document.querySelectorAll(".catalog article"), element => ({
     element,
     text: (element.textContent + " " + element.dataset.keywords).toLowerCase(),
+    hasAI: /\bai\b/i.test(element.dataset.keywords),
     category: element.dataset.kind
 }));
 
@@ -13,7 +14,7 @@ function filterTools() {
     let matches = 0;
     for (const card of cards) {
         const visible = (!category.value || category.value === card.category)
-            && terms.every(term => card.text.includes(term));
+            && terms.every(term => term === "ai" ? card.hasAI : card.text.includes(term));
         card.element.hidden = !visible;
         if (visible) matches++;
     }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Directory previews
+
+Added interactive SVG previews to all 28 project cards, including a flight preview for AeroZone GunnerShip. Search for AI to show projects with model-assisted features. Reduced-motion mode supports manual steps.
+
 ## Unreleased — Repository-only projects
 
 Removed Motion FX Studio, PhotoZone AI for Windows and SVG Capture from public listings and the Pages build. Their source remains in this repository.

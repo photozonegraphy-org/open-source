@@ -12,6 +12,8 @@ PhotoZone Graphy is a digital platform focused on photography, creative technolo
 
 ## Open-source tools
 
+Hover over a project on the [directory](https://opensource.photozonegraphy.com/) to see a short demonstration. Tap the illustration or press Enter while it has focus to toggle playback. With reduced motion enabled, each press advances one step. The previews use local SVG artwork and simulated data. They run without downloading AI models or opening the projects.
+
 | Tool | Description | Source | Status |
 | --- | --- | --- | --- |
 | AeroZone GunnerShip | Single-player 3D flight and squad defense across nine maps. | [Documentation](./aerozone-gunnership/README.md) · [Play](./aerozone-gunnership/) | Browser game |

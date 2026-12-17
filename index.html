@@ -16,8 +16,9 @@
         content="Browser tools for API keys, QR, PDF, image and text work, with source code and local installation instructions.">
     <meta name="twitter:card" content="summary">
     <link rel="icon" href="./shared/branding/logo.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./index.css?v=20261215">
-    <script defer src="./index.js"></script>
+    <link rel="stylesheet" href="./index.css?v=20261217a">
+    <script defer src="./index.js?v=20261217a"></script>
+    <script defer src="./tool-previews.js?v=20261217a"></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -159,7 +160,7 @@
                     href="https://photozonegraphy.com/">Main website ↗</a></nav>
         </div>
     </header>
-    <main class="shell">
+    <main class="shell" id="tool-directory">
         <section id="catalog" aria-labelledby="title">
             <div class="heading">
                 <div>
@@ -185,309 +186,337 @@
             <div class="directory">
                 <div class="bar"><h2>Tool directory</h2><span id="count" role="status"></span></div>
                 <div class="catalog">
-                    <article data-keywords="saliency map heatmap heat map visual attention contrast focus composition crop mask photography" data-kind="Image editing">
+                    <article data-preview="saliency-map-generator" data-keywords="saliency map heatmap heat map visual attention contrast focus composition crop mask photography" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./saliency-map-generator/">Saliency Map Generator</a></h3>
                             <a class="launch" href="./saliency-map-generator/" aria-label="Open Saliency Map Generator">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Find high-contrast regions, compare crop choices and export heatmaps, masks or raw scores.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/saliency-map-generator">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="aerozone gunnership gunship helicopter 3d flight browser webgl game" data-kind="Games">
+                    <article data-preview="aerozone-gunnership" data-keywords="aerozone gunnership gunship helicopter 3d flight browser webgl game" data-kind="Games">
                         <div class="row">
                             <h3><a href="./aerozone-gunnership/">AeroZone GunnerShip</a></h3>
                             <a class="launch" href="./aerozone-gunnership/" aria-label="Open AeroZone GunnerShip">Play</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Protect your squad across nine maps in a 3D browser game. Switch between gunner, cockpit and ground views.</p>
                         <div class="meta">
                             <span>Games</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/aerozone-gunnership">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="mesh warp distort reshape transform curves points perspective bend logo mockup liquify" data-kind="Image editing">
+                    <article data-preview="mesh-warping" data-keywords="mesh warp distort reshape transform curves points perspective bend logo mockup liquify" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./mesh-warping/">Mesh Warping</a></h3>
                             <a class="launch" href="./mesh-warping/" aria-label="Open Mesh Warping">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Warp photos and logos with editable grids, pins, local brushes, product mockups and full-resolution export.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/mesh-warping">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="median stacking tourist remover image stack align clean plate motion people AI" data-kind="Image editing">
+                    <article data-preview="median-stacking" data-keywords="median stacking tourist remover image stack align clean plate motion people AI" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./median-stacking/">Median Stacking</a></h3>
                             <a class="launch" href="./median-stacking/" aria-label="Open Median Stacking">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Remove moving tourists from a photo sequence with median stacking, frame alignment, optional AI masks and manual corrections.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/median-stacking">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="night photography astrophotography stars trails sky dark frames comet lighten AI masks" data-kind="Image editing">
+                    <article data-preview="star-trail-stacking" data-keywords="night photography astrophotography stars trails sky dark frames comet lighten AI masks" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./star-trail-stacking/">Star Trail Stacking</a></h3>
                             <a class="launch" href="./star-trail-stacking/" aria-label="Open Star Trail Stacking">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Build star trails from night photos with comet fades, dark calibration, AI sky masks and full-size cropping.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/star-trail-stacking">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="certificate maker award badge template print pdf cmyk names batch csv qr codes AI" data-kind="Image editing">
+                    <article data-preview="certificate-maker" data-keywords="certificate maker award badge template print pdf cmyk names batch csv qr codes AI" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./certificate-maker/">PhotoZone Certificate Maker</a></h3>
                             <a class="launch" href="./certificate-maker/" aria-label="Open PhotoZone Certificate Maker">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Design certificates and badges with 13,470 font faces, 432,532 searchable templates, batch CSV names, QR links and CMYK PDF, SVG, PNG or JPEG exports.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/certificate-maker">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="depth map generator bokeh 3D relief fog lens segmentation 16 bit PNG STL AI" data-kind="Image editing">
+                    <article data-preview="depth-map-generator" data-keywords="depth map generator bokeh 3D relief fog lens segmentation 16 bit PNG STL AI" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./depth-map-generator/">PhotoZone Depth Studio</a></h3>
                             <a class="launch" href="./depth-map-generator/" aria-label="Open PhotoZone Depth Studio">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Generate AI depth maps, paint corrections, preview 3D relief and lens effects, and export 16-bit PNG, printable STL or a parallax project.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/depth-map-generator">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="depth motion 2.5D parallax animated photo GIF video MP4 WebM AI background" data-kind="Image editing">
+                    <article data-preview="depth-motion-studio" data-keywords="depth motion 2.5D parallax animated photo GIF video MP4 WebM AI background" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./depth-motion-studio/">PhotoZone Depth Motion Studio</a></h3>
                             <a class="launch" href="./depth-motion-studio/" aria-label="Open PhotoZone Depth Motion Studio">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Create looping 2.5D parallax from one photo with local AI depth maps, manual depth painting, camera paths and MP4, WebM, GIF or interactive HTML export.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/depth-motion-studio">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="forensics evidence photo authentication ELA EXIF GPS C2PA noise clone JPEG ghost AI detection hash" data-kind="Image editing">
+                    <article data-preview="image-forensics" data-keywords="forensics evidence photo authentication ELA EXIF GPS C2PA noise clone JPEG ghost AI detection hash" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./image-forensics/">Image Forensics Studio</a></h3>
                             <a class="launch" href="./image-forensics/" aria-label="Open Image Forensics Studio">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Inspect JPEG compression, EXIF, repeated regions, image differences and C2PA signatures with optional local AI models.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-forensics">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="content aware fill AI inpainting object eraser remove distractions photo retouch repair clone healing texture" data-kind="Image editing">
+                    <article data-preview="content-aware-fill" data-keywords="content aware fill AI inpainting object eraser remove distractions photo retouch repair clone healing texture" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./content-aware-fill/">Content-Aware Fill</a></h3>
                             <a class="launch" href="./content-aware-fill/" aria-label="Open Content-Aware Fill">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Remove distractions with local AI inpainting, texture matching, smooth fill and clone sampling.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/content-aware-fill">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="resize seam carving content aware protect subject AI masks photo portrait histogram palette" data-kind="Image editing">
+                    <article data-preview="seam-carving" data-keywords="resize seam carving content aware protect subject AI masks photo portrait histogram palette" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./seam-carving/">Seam Carving</a></h3>
                             <a class="launch" href="./seam-carving/" aria-label="Open Seam Carving">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Resize photos around protected subjects, inspect seam paths and compare results with regular scaling.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/seam-carving">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="EXIF camera lens photo border frame settings metadata aperture film watermark PDF contact sheet" data-kind="Image editing">
+                    <article data-preview="exif-photo-border" data-keywords="EXIF camera lens photo border frame settings metadata aperture film watermark PDF contact sheet" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./exif-photo-border/">EXIF Photo Border Generator</a></h3>
                             <a class="launch" href="./exif-photo-border/" aria-label="Open EXIF Photo Border Generator">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Frame photos with camera settings, effects, custom logos and captions. Print contact sheets or export selected metadata.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/exif-photo-border">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="CSV TSV spreadsheet table PDF report business logo branding signature" data-kind="PDF export">
+                    <article data-preview="csv-to-pdf" data-keywords="CSV TSV spreadsheet table PDF report business logo branding signature" data-kind="PDF export">
                         <div class="row">
                             <h3><a href="./csv-to-pdf/">CSV to PDF Converter</a></h3>
                             <a class="launch" href="./csv-to-pdf/" aria-label="Open CSV to PDF Converter">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Format CSV files as branded PDF reports with embedded fonts, logos and signatures.</p>
                         <div class="meta">
                             <span>PDF export</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/csv-to-pdf">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="passport visa ID country photo size crop mm inches pixels private print jpeg" data-kind="ID photos">
+                    <article data-preview="passport-photo" data-keywords="passport visa ID country photo size crop mm inches pixels private print jpeg AI portrait isolation" data-kind="ID photos">
                         <div class="row">
                             <h3><a href="./passport-photo/">Passport Photo Maker</a></h3>
                             <a class="launch" href="./passport-photo/" aria-label="Open Passport Photo Maker">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Crop portraits locally, find passport and visa dimensions, compress photos and print a PDF sheet.</p>
                         <div class="meta">
                             <span>ID photos</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/passport-photo">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="image converter heic jpeg png webp svg raw cr2 pdf avif tiff jpg batch" data-kind="Image conversion">
+                    <article data-preview="image-converter" data-keywords="image converter heic jpeg png webp svg raw cr2 pdf avif tiff jpg batch" data-kind="Image conversion">
                         <div class="row">
                             <h3><a href="./image-converter/">Universal Image Converter</a></h3>
                             <a class="launch" href="./image-converter/" aria-label="Open Universal Image Converter">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Convert RAW, HEIC, SVG and PDF pages to verified image files in your browser.</p>
                         <div class="meta">
                             <span>Image conversion</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-converter">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="color palette extractor picker swatches hex rgb hsl harmony histogram recolor" data-kind="Color tools">
+                    <article data-preview="color-palette-extractor" data-keywords="color palette extractor picker swatches hex rgb hsl harmony histogram recolor" data-kind="Color tools">
                         <div class="row">
                             <h3><a href="./color-palette-extractor/">Color Palette Extractor</a></h3>
                             <a class="launch" href="./color-palette-extractor/" aria-label="Open Color Palette Extractor">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Sample image colors, inspect histograms and replace colors within selected areas.</p>
                         <div class="meta">
                             <span>Color tools</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/color-palette-extractor">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="compress pdf reduce kb mb shrink scan clean target file size lossless batch zip" data-kind="PDF export">
+                    <article data-preview="pdf-compressor" data-keywords="compress pdf reduce kb mb shrink scan clean target file size lossless batch zip" data-kind="PDF export">
                         <div class="row">
                             <h3><a href="./pdf-compressor/">PDF Compressor</a></h3>
                             <a class="launch" href="./pdf-compressor/" aria-label="Open PDF Compressor">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Reduce PDFs locally, optimize scanned pages and compare measured file sizes with a target in KB or MB.</p>
                         <div class="meta">
                             <span>PDF export</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-compressor">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="background blur AI portrait bokeh tilt shift brush focus masking motion lens mosaic" data-kind="Image editing">
+                    <article data-preview="bg-blur" data-keywords="background blur AI portrait bokeh tilt shift brush focus masking motion lens mosaic" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./bg-blur/">Background Blur</a></h3>
                             <a class="launch" href="./bg-blur/" aria-label="Open Background Blur">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Keep subjects in focus with on-device AI, manual masks, tilt-shift, bokeh and motion effects.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/bg-blur">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="watermark signature logo fonts copyright text AI background proof batch crop zip" data-kind="Image editing">
+                    <article data-preview="watermark" data-keywords="watermark signature logo fonts copyright text AI background proof batch crop zip" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./watermark/">Watermark Studio</a></h3>
                             <a class="launch" href="./watermark/" aria-label="Open Watermark Studio">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Sign batches with layered text and logos, 223 self-hosted font families and optional on-device logo cleanup.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/watermark">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="ai portrait background remover cutout transparency mask brush wand crop filters" data-kind="Image editing">
+                    <article data-preview="bg-remover" data-keywords="ai portrait background remover cutout transparency mask brush wand crop filters" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./bg-remover/">AI Background Remover</a></h3>
                             <a class="launch" href="./bg-remover/" aria-label="Open AI Background Remover">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Isolate portraits and products on your device. Refine masks by hand, replace backgrounds and export cutouts.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/bg-remover">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="exif metadata gps editor iptc xmp privacy thumbnail camera remove jpeg reports" data-kind="Image editing">
+                    <article data-preview="exif-extractor" data-keywords="exif metadata gps editor iptc xmp privacy thumbnail camera remove jpeg reports" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./exif-extractor/">EXIF Extractor &amp; Remover</a></h3>
                             <a class="launch" href="./exif-extractor/" aria-label="Open EXIF Extractor">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Inspect photo metadata, write JPEG tags, export selected fields and clean images in batches.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/exif-extractor">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="API token random secret uuid hex digits key batch Web Crypto" data-kind="Developer tools">
+                    <article data-preview="api-key-generator" data-keywords="API token random secret uuid hex digits key batch Web Crypto" data-kind="Developer tools">
                         <div class="row">
                             <h3><a href="./api-key-generator/">API Key Generator</a></h3>
                             <a class="launch" href="./api-key-generator/" aria-label="Open API Key Generator">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Generate random keys with custom alphabets, formatting, batch controls and a one-time display.</p>
                         <div class="meta">
                             <span>Developer tools</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/api-key-generator">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="barcode logo scan whatsapp telegram wifi vcard svg png gradient transparent photo" data-kind="QR codes">
+                    <article data-preview="qr-generator" data-keywords="barcode logo scan whatsapp telegram wifi vcard svg png gradient transparent photo" data-kind="QR codes">
                         <div class="row">
                             <h3><a href="./qr-generator/">QR Code Generator</a></h3>
                             <a class="launch" href="./qr-generator/" aria-label="Open QR Code Generator">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Create QR codes with gradients, photos and logos. Test scans and export SVG, PNG, WebP or JPG.</p>
                         <div class="meta">
                             <span>QR codes</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/qr-generator">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="compress kb mb jpg jpeg png webp resize batch zip photos" data-kind="Image editing">
+                    <article data-preview="image-compressor" data-keywords="compress kb mb jpg jpeg png webp resize batch zip photos" data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./image-compressor/">Image Compressor</a></h3>
                             <a class="launch" href="./image-compressor/" aria-label="Open Image Compressor">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Compress photos to a size limit, compare formats, crop and resize a batch for ZIP download.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-compressor">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="combine jpg png photos watermark grayscale crop resize zip" data-kind="PDF export">
+                    <article data-preview="image-to-pdf" data-keywords="combine jpg png photos watermark grayscale crop resize zip" data-kind="PDF export">
                         <div class="row">
                             <h3><a href="./image-to-pdf/">Image to PDF</a></h3>
                             <a class="launch" href="./image-to-pdf/" aria-label="Open Image to PDF">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Arrange images, crop and watermark each page, then export a PDF or ZIP.</p>
                         <div class="meta">
                             <span>PDF export</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-to-pdf">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="jpeg bitmap dpi raster batch local install npm" data-kind="PDF export">
+                    <article data-preview="pdf-to-image" data-keywords="jpeg jpg png webp zip bitmap dpi raster batch local install npm" data-kind="PDF export">
                         <div class="row">
                             <h3><a href="./pdf-to-image/">PDF to Image</a></h3>
                             <a class="launch" href="./pdf-to-image/" aria-label="Open PDF to Image">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Turn PDF pages into JPG, PNG or WebP images. Pick a page range, adjust resolution and download individual images or a ZIP.</p>
                         <div class="meta">
                             <span>PDF export</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-to-image">Source &amp; docs</a> <a href="https://www.npmjs.com/package/@photozonegraphy/pdf-to-image">npm package</a></div>
                         </div>
                     </article>
-                    <article data-keywords="image to pdf editor photos compress invert grayscale mirror"
+                    <article data-preview="pdf-image-studio" data-keywords="image to pdf editor photos compress invert grayscale mirror"
                     data-kind="Image editing">
                         <div class="row">
                             <h3><a href="./pdf-image-studio/">PhotoZone Open Source Studio</a></h3>
                             <a class="launch" href="./pdf-image-studio/" aria-label="Open PhotoZone Open Source Studio">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Crop, rotate and resize images or PDF pages. Export the edited pages as images, a ZIP or a combined PDF.</p>
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-image-studio">Source &amp; docs</a></div>
                         </div>
                     </article>
-                    <article data-keywords="string capitalise capitalize letters writing npm" data-kind="Text editing">
+                    <article data-preview="text-case-converter" data-keywords="string capitalise capitalize letters writing npm" data-kind="Text editing">
                         <div class="row">
                             <h3><a href="./text-case-converter/">Text Case Converter</a></h3>
                             <a class="launch" href="./text-case-converter/" aria-label="Open Text Case Converter">Open</a>
                         </div>
+                        <button class="pzd-demo" type="button" hidden></button>
                         <p>Switch between uppercase, lowercase, title case and sentence case. Count words and characters or use the JavaScript library in your own project.</p>
                         <div class="meta">
                             <span>Text editing</span>
