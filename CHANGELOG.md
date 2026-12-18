@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Night sky noise estimation and comparison
+
+Recheck low noise estimates on compressed photos, exclude black padding and keep the comparison divider in view while panning. Added Compressed sky, paired detail previews, changed-pixel counts and direct PNG preview regression tests.
+
 ## Unreleased — Astrophotography Noise Reducer
 
 Added single-photo wavelet and neural denoising, local star protection, full-resolution previews, limited unsigned FITS import, 16-bit PNG export, reproducible training and validation, and a directory preview.

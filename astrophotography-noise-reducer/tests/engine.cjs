@@ -97,3 +97,20 @@ test("Unsigned FITS row direction and supported range", async () => {
   await assert.rejects(() => codec.decode(new Blob([header.replace("= 16", "= 32"), data])));
   await assert.rejects(() => codec.decode(new Blob([header])));
 });
+
+test("low-noise calibration ignores black borders and detects block-correlated grain", () => {
+  const n = 128,
+    src = new Uint8ClampedArray(n * n * 4);
+  for (let i = 0; i < n * n; i++) src[4 * i + 3] = 255;
+  assert.deepEqual(A.estimate(src, n, n), [0, 0, 0]);
+  for (let y = 32; y < 96; y++)
+    for (let x = 32; x < 96; x++) {
+      const p = (y * n + x) * 4;
+      const v = 44 + ((x >> 1) % 2 ? 3 : -3) + ((y >> 1) % 2 ? 2 : -2);
+      src[p] = src[p + 1] = src[p + 2] = v;
+    }
+  assert(A.estimate(src, n, n)[0] > 0);
+  const out = A.process(src, n, n);
+  assert(out.some((v, i) => v !== src[i]));
+  assert.equal(out[0], 0);
+});

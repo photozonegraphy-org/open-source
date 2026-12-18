@@ -146,12 +146,21 @@ function astroWorker(root) {
     const rgba = display(out),
       protect = protection.slice();
     const hist = new Uint32Array(256);
-    let sum = 0,
+    let changed = 0,
+      visible = 0,
+      sum = 0,
       diff = 0,
       n = 0,
       clipped = 0;
     for (let i = 0; i < rgba.length; i += 4) {
       if (!rgba[i + 3]) continue;
+      if (src[i] !== out[i] || src[i + 1] !== out[i + 1] || src[i + 2] !== out[i + 2]) changed++;
+      if (
+        Math.round(src[i] / scale) !== rgba[i] ||
+        Math.round(src[i + 1] / scale) !== rgba[i + 1] ||
+        Math.round(src[i + 2] / scale) !== rgba[i + 2]
+      )
+        visible++;
       const l = (rgba[i] + 2 * rgba[i + 1] + rgba[i + 2]) >> 2;
       hist[l]++;
       sum += protect[i / 4];
@@ -170,6 +179,9 @@ function astroWorker(root) {
         protect,
         hist,
         after,
+        changed,
+        visible,
+        pixels: n,
         change: diff / (3 * (n || 1) * scale),
         held: sum / (255 * (n || 1)),
         clipped,

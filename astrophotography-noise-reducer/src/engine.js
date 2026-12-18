@@ -17,31 +17,69 @@ function buildAstro(accelerate) {
     black: 0,
   };
   function estimate(src, w, h, scale = 1) {
-    // Median absolute diagonal Haar coefficients. Exclude clipped and transparent blocks.
-    const hist = [new Uint32Array(4096), new Uint32Array(4096), new Uint32Array(4096)];
-    let count = 0;
+    // Diagonal Haar pairs can cancel almost perfectly on JPEGs and resampled skies.
+    // Recheck weak channels across a wider baseline. The second difference cancels
+    // linear gradients; a robust percentile and a cap limit the effect of structure.
     const step = Math.max(1, Math.floor(Math.sqrt((w * h) / 180000)));
-    for (let y = 0; y < h - 1; y += step)
-      for (let x = y % step; x < w - 1; x += step) {
-        let i = (y * w + x) * 4,
-          k = i + w * 4;
-        if (!src[i + 3] || !src[i + 7] || !src[k + 3] || !src[k + 7]) continue;
-        const r = (src[i] - src[i + 4] - src[k] + src[k + 4]) / (2 * scale);
-        const g = (src[i + 1] - src[i + 5] - src[k + 1] + src[k + 5]) / (2 * scale);
-        const b = (src[i + 2] - src[i + 6] - src[k + 2] + src[k + 6]) / (2 * scale);
-        const l = (r + 2 * g + b) * 0.25;
-        if (src[i] + src[i + 1] + src[i + 2] >= 762 * scale) continue;
-        hist[0][Math.min(4095, Math.round(Math.abs(l) * 32))]++;
-        hist[1][Math.min(4095, Math.round(Math.abs(r - l) * 32))]++;
-        hist[2][Math.min(4095, Math.round(Math.abs(b - l) * 32))]++;
-        count++;
-      }
-    return hist.map((a) => {
-      if (!count) return 0;
+    const hist = Array.from({ length: 3 }, () => new Uint32Array(4096));
+    let count = 0;
+    function sample(i, j, k, m, den) {
+      if (!src[i + 3] || !src[j + 3] || !src[k + 3] || !src[m + 3]) return;
+      if (src[i] + src[i + 1] + src[i + 2] >= 762 * scale) return;
+      // Black padding around a crop must not dominate the estimate.
+      if (
+        !src[i] &&
+        !src[i + 1] &&
+        !src[i + 2] &&
+        !src[j] &&
+        !src[j + 1] &&
+        !src[j + 2] &&
+        !src[k] &&
+        !src[k + 1] &&
+        !src[k + 2] &&
+        !src[m] &&
+        !src[m + 1] &&
+        !src[m + 2]
+      )
+        return;
+      const r = (src[i] - src[j] - src[k] + src[m]) / den,
+        g = (src[i + 1] - src[j + 1] - src[k + 1] + src[m + 1]) / den,
+        b = (src[i + 2] - src[j + 2] - src[k + 2] + src[m + 2]) / den;
+      const l = (r + 2 * g + b) * 0.25;
+      hist[0][Math.min(4095, Math.round(Math.abs(l) * 32))]++;
+      hist[1][Math.min(4095, Math.round(Math.abs(r - l) * 32))]++;
+      hist[2][Math.min(4095, Math.round(Math.abs(b - l) * 32))]++;
+      count++;
+    }
+    function percentile(a, q, normal) {
       let i = 0,
         n = 0;
-      while (i < a.length && (n += a[i]) < count * 0.5) i++;
-      return i / (32 * 0.67448975);
+      while (i < a.length && (n += a[i]) < count * q) i++;
+      return i / (32 * normal);
+    }
+    // Stagger both axes to avoid always measuring the same JPEG block phase.
+    for (let y = 0, row = 0; y < h - 1; y += step, row++) {
+      for (let x = row % step, col = 0; x < w - 1; x += step, col++) {
+        const i = (Math.min(h - 2, y + (col % step)) * w + x) * 4,
+          k = i + w * 4;
+        sample(i, i + 4, k, k + 4, 2 * scale);
+      }
+    }
+    const fine = hist.map((a) => percentile(a, 0.5, 0.67448975));
+    if (fine[0] >= 3) return fine;
+    hist.forEach((a) => a.fill(0));
+    count = 0;
+    const stride = Math.max(step, Math.floor(Math.sqrt((w * h) / 90000)));
+    for (let y = 3, row = 0; y < h - 3; y += stride, row++) {
+      for (let x = 3 + (row % stride); x < w - 3; x += stride) {
+        const i = (y * w + x) * 4;
+        sample(i - 12, i, i, i + 12, Math.sqrt(6) * scale);
+        sample(i - w * 12, i, i, i + w * 12, Math.sqrt(6) * scale);
+      }
+    }
+    return fine.map((value, k) => {
+      const broad = percentile(hist[k], 0.65, 0.93458929);
+      return Math.max(value, Math.min(3, broad * 0.84));
     });
   }
   function compile(model, kind) {

@@ -135,7 +135,7 @@
                 "name": "How do I reduce noise without losing faint stars?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Start with Balanced or Faint stars. Zoom to 100% and drag the comparison line across a dim star. Open Difference ×4 to see the amplified absolute change. If recognizable stars or filaments appear there, raise Star protection, reduce Luminance or brush over those regions in Protect."
+                  "text": "Start with Balanced or Faint stars. Compare the same patch at 2× below the image. For a subtle result on a JPEG, try Compressed sky. It sets noise σ to 3. Zoom to 100% and drag the comparison line across a dim star. Use Difference at 4×, 16× or 32× to inspect changes without amplifying the export. If recognizable stars or filaments appear there, raise Star protection, reduce Luminance or brush over those regions in Protect."
                 }
               },
               {
@@ -167,7 +167,7 @@
                 "name": "How do I read the noise estimate?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "The editor estimates luminance noise from diagonal pixel differences using median absolute deviation. Values use a 0–255 brightness scale. Texture can inflate the estimate. Automatic luminance σ is capped at 8. In Noise calibration, sample an even patch of sky up to 96 × 96 pixels or set σ manually. The histogram uses a logarithmic count scale. Protection is the average mask weight."
+                  "text": "The editor checks diagonal differences and rechecks low noise estimates over wider pixel spacing to handle compressed photos. Values use a 0–255 brightness scale. Texture can inflate the estimate. Automatic luminance σ is capped at 8. In Noise calibration, sample an even patch of sky up to 96 × 96 pixels or set σ manually. The histogram uses a logarithmic count scale. Protection is the average mask weight."
                 }
               },
               {
@@ -199,12 +199,12 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="./src/style.css" />
-    <script defer src="./src/engine.js"></script>
+    <link rel="stylesheet" href="./src/style.css?v=20261219b" />
+    <script defer src="./src/engine.js?v=20261219b"></script>
     <script defer src="./src/simd.js"></script>
     <script defer src="./src/codec.js"></script>
-    <script defer src="./src/worker.js"></script>
-    <script defer src="./src/app.js"></script>
+    <script defer src="./src/worker.js?v=20261219b"></script>
+    <script defer src="./src/app.js?v=20261219b"></script>
   </head>
   <body class="an-page">
     <main class="an-shell">
@@ -248,9 +248,7 @@
               <button data-view="split" aria-pressed="true">Compare</button>
               <button data-view="after">Result</button>
               <button data-view="before">Original</button>
-              <button data-view="delta" title="Absolute RGB change amplified four times">
-                Difference ×4
-              </button>
+              <button data-view="delta" title="Amplified RGB changes, preview only">Difference ×4</button>
               <button data-view="mask">Protection</button>
               <button id="expand" class="push" aria-pressed="false">Expand</button>
             </div>
@@ -462,9 +460,11 @@
         <div>
           <h2>How do I reduce noise without losing faint stars?</h2>
           <p>
-            Start with Balanced or Faint stars. Zoom to 100% and drag the comparison line across a dim star.
-            Open Difference ×4 to see the amplified absolute change. If recognizable stars or filaments appear
-            there, raise Star protection, reduce Luminance or brush over those regions in Protect.
+            Start with Balanced or Faint stars. Compare the same patch at 2× below the image. For a subtle
+            result on a JPEG, try Compressed sky. It sets noise σ to 3. Zoom to 100% and drag the comparison
+            line across a dim star. Use Difference at 4×, 16× or 32× to inspect changes without amplifying the
+            export. If recognizable stars or filaments appear there, raise Star protection, reduce Luminance
+            or brush over those regions in Protect.
           </p>
         </div>
         <div>
@@ -498,11 +498,11 @@
         <div>
           <h2>How do I read the noise estimate?</h2>
           <p>
-            The editor estimates luminance noise from diagonal pixel differences using median absolute
-            deviation. Values use a 0–255 brightness scale. Texture can inflate the estimate. Automatic
-            luminance σ is capped at 8. In Noise calibration, sample an even patch of sky up to 96 × 96 pixels
-            or set σ manually. The histogram uses a logarithmic count scale. Protection is the average mask
-            weight.
+            The editor checks diagonal differences and rechecks low noise estimates over wider pixel spacing
+            to handle compressed photos. Values use a 0–255 brightness scale. Texture can inflate the
+            estimate. Automatic luminance σ is capped at 8. In Noise calibration, sample an even patch of sky
+            up to 96 × 96 pixels or set σ manually. The histogram uses a logarithmic count scale. Protection
+            is the average mask weight.
           </p>
         </div>
         <div>

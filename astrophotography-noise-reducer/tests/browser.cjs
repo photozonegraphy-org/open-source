@@ -57,11 +57,66 @@ async function verify() {
     await ready();
     assert.equal(models.size, 0);
     if (process.env.ASTRO_PREVIEW) await p.screenshot({ path: process.env.ASTRO_PREVIEW });
+    // Compare an actual downloaded PNG to the on-screen 1:1 preview, pixel for pixel.
+    async function comparePng() {
+      await p.click("#one");
+      await p.click("[data-view=after]");
+      await p.waitForTimeout(100);
+      const png = await save();
+      const check = await p.evaluate(async (encoded) => {
+        const blob = await fetch("data:image/png;base64," + encoded).then((r) => r.blob());
+        const bitmap = await createImageBitmap(blob);
+        const canvas = document.querySelector("#view"),
+          { width: w, height: h } = canvas;
+        const scratch = document.createElement("canvas");
+        scratch.width = w;
+        scratch.height = h;
+        const c = scratch.getContext("2d");
+        c.drawImage(bitmap, Math.round((w - bitmap.width) / 2), Math.round((h - bitmap.height) / 2));
+        const expected = c.getImageData(0, 0, w, h).data;
+        const actual = canvas.getContext("2d").getImageData(0, 0, w, h).data;
+        const pixels = (id) => {
+          const el = document.getElementById(id);
+          return el.getContext("2d").getImageData(0, 0, el.width, el.height).data;
+        };
+        const a = pixels("originalPixels"),
+          b = pixels("resultPixels");
+        return { match: actual.every((v, i) => v === expected[i]), changed: a.some((v, i) => v !== b[i]) };
+      }, png.toString("base64"));
+      assert.deepEqual(check, { match: true, changed: true });
+      await p.click("[data-view=split]");
+      await p.click("#fit");
+    }
+    await comparePng();
+    await p.locator("[data-param=luma]").fill("0");
+    await p.locator("[data-param=color]").fill("0");
+    await ready();
+    assert.match(await p.innerText("#changed"), /^0 pixels/);
+    await p.click("#reset");
+    await ready();
+    await p.click("[data-view=delta]");
+    await p.selectOption("#diffGain", "16");
+    await p.click("[data-view=split]");
     const input = process.env.ASTRO_TEST;
     if (input) {
       await p.setInputFiles("#file", input);
       await ready();
-      console.log(await p.innerText("#filename"));
+      for (const preset of ["default", "compressed"]) {
+        if (preset !== "default") {
+          await p.selectOption("#preset", preset);
+          await ready();
+        }
+        console.log(
+          await p.innerText("#filename"),
+          preset,
+          await p.innerText("#noise"),
+          await p.innerText("#diff"),
+          await p.innerText("#changed"),
+        );
+        await comparePng();
+      }
+      await p.selectOption("#preset", "default");
+      await ready();
     }
     for (const m of ["small", "medium", "advanced"]) {
       await p.selectOption("#model", m);

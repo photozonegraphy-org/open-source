@@ -25,10 +25,15 @@
     faint: { stars: 100, threshold: 1.75, luma: 52, detail: 70 },
     milky: { luma: 76, shadows: 55, detail: 56, stars: 92 },
     nebula: { detail: 85, color: 54, luma: 58, threshold: 2.75 },
+    compressed: { luma: 92, color: 95, detail: 28, stars: 93, sigma: 3 },
     grain: { luma: 95, color: 95, detail: 22, stars: 90 },
     color: { luma: 0, color: 98 },
     mono: { luma: 85, color: 0 },
   };
+  $("preset").add(
+    new Option("Compressed sky · σ 3", "compressed"),
+    $("preset").querySelector("[value=custom]"),
+  );
   const advice = {
     classic: "Three spatial scales. No download. Start here to compare sky grain and faint detail.",
     small: "Quick local estimate from six brightness features. Downloads on selection.",
@@ -147,7 +152,7 @@
     $("advice").textContent = advice[opt.model];
     $("preset").value =
       Object.keys(presets).find((p) =>
-        ["luma", "color", "stars", "detail", "threshold", "shadows"].every(
+        ["luma", "color", "stars", "detail", "threshold", "shadows", "sigma"].every(
           (k) => opt[k] === (presets[p][k] ?? defaults[k]),
         ),
       ) || "custom";
@@ -159,6 +164,8 @@
     buttons();
     if (!worker) return;
     showProgress("Updating…");
+    inspection.setAttribute("aria-busy", "true");
+    $("changed").textContent = "Updating…";
     timer = setTimeout(() => {
       const data = { id, type: "render", opt };
       if (dirtyMask) {
@@ -176,7 +183,50 @@
   function layer(canvas, data) {
     canvas.getContext("2d").putImageData(new ImageData(data, w, h), 0, 0);
   }
+  // Matched regions stay at the same scale regardless of the fit preview.
+  const inspection = document.createElement("div");
+  inspection.id = "inspection";
+  inspection.hidden = true;
+  inspection.innerHTML = `<div class="an-detailhead"><strong>Same area · 2×</strong><span id="changed"></span></div>
+    <div class="an-pair"><div><canvas id="originalPixels" aria-label="Original detail"></canvas><span>Original</span></div>
+    <div><canvas id="resultPixels" aria-label="Result detail"></canvas><span>Result</span></div></div>`;
+  box.querySelector(".an-meter").before(inspection);
+  let patch = null,
+    patchFrame;
+  function inspectPair() {
+    if (patchFrame || !metrics || !w || inspection.hidden) return;
+    patchFrame = requestAnimationFrame(() => {
+      patchFrame = null;
+      if (!metrics || !w || inspection.hidden) return;
+      const width = Math.min(w, Math.max(1, Math.floor($("originalPixels").clientWidth / 2)));
+      const height = Math.min(h, 44);
+      const left = clamp(Math.round((patch?.x ?? cx) - width / 2), 0, w - width);
+      const top = clamp(Math.round((patch?.y ?? cy) - height / 2), 0, h - height);
+      for (const [canvas, source] of [
+        [$("originalPixels"), base],
+        [$("resultPixels"), result],
+      ]) {
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+        const context = canvas.getContext("2d");
+        context.clearRect(0, 0, width, height);
+        context.drawImage(source, left, top, width, height, 0, 0, width, height);
+      }
+    });
+  }
   function metricsView(d) {
+    inspection.hidden = false;
+    const percent = (100 * d.changed) / (d.pixels || 1);
+    $("changed").textContent =
+      d.changed == null
+        ? ""
+        : d.changed.toLocaleString("en-US") +
+          " pixels changed · " +
+          (percent > 0 && percent < 0.1 ? "<0.1" : percent.toFixed(1)) +
+          "%";
+    inspection.removeAttribute("aria-busy");
     metrics = d;
     $("noise").textContent = stats[0].toFixed(2) + " → " + d.after[0].toFixed(2);
     $("coverage").textContent = (d.held * 100).toFixed(1) + "%";
@@ -209,12 +259,24 @@
     }
     mark.getContext("2d").putImageData(im, 0, 0);
   }
+  $("divider").insertAdjacentHTML(
+    "afterend",
+    '<label class="push" id="diffLabel" hidden>Difference gain <select id="diffGain"><option value="4">4×</option><option value="16">16×</option><option value="32">32×</option></select></label>',
+  );
+  $("diffGain").onchange = () => {
+    box.querySelector('[data-view="delta"]').textContent = "Difference ×" + $("diffGain").value;
+    if (w) {
+      difference();
+      draw();
+    }
+  };
   function difference() {
+    const gain = +$("diffGain").value;
     allocate(special);
     const a = base.getContext("2d").getImageData(0, 0, w, h);
     const b = result.getContext("2d").getImageData(0, 0, w, h);
     for (let i = 0; i < a.data.length; i += 4) {
-      for (let j = 0; j < 3; j++) a.data[i + j] = Math.abs(a.data[i + j] - b.data[i + j]) * 4;
+      for (let j = 0; j < 3; j++) a.data[i + j] = Math.abs(a.data[i + j] - b.data[i + j]) * gain;
     }
     special.getContext("2d").putImageData(a, 0, 0);
   }
@@ -271,6 +333,7 @@
     busy = false;
     buttons();
     showProgress();
+    inspection.hidden = true;
     status(message || "Could not process this photo. Open a smaller file or try Wavelet.");
   }
   function open(file) {
@@ -356,6 +419,8 @@
         $("measurement").textContent = "";
         split(0.5);
         metrics = null;
+        inspection.hidden = true;
+        patch = null;
         opt = { ...defaults };
         fit = true;
         cx = w / 2;
@@ -404,18 +469,24 @@
         showProgress("", 100);
         draw();
         const warn =
-          stats[0] > 8 && !opt.sigma
-            ? "High texture or noise. Auto σ capped at 8. "
-            : stats[0] === 0 && !opt.sigma
-              ? "Very low estimated noise. Inspect at 100%. "
-              : "";
+          d.changed === 0
+            ? "No pixels changed. Check the strengths, mask or try Compressed sky. "
+            : d.visible === 0
+              ? "Changes are below 8-bit preview precision. Export 16-bit PNG to keep them. "
+              : d.change < 0.45
+                ? "Subtle change. Check the 2× detail or try Compressed sky. "
+                : stats[0] > 8 && !opt.sigma
+                  ? "High texture or noise. Auto σ capped at 8. "
+                  : stats[0] === 0 && !opt.sigma
+                    ? "Very low estimated noise. Inspect at 100%. "
+                    : "";
         status(
           warn +
             "Ready · " +
             d.elapsed +
             " ms · " +
             (mode === "pan"
-              ? "Wheel to zoom. Hold Space for original."
+              ? "Point at the image to compare details. Hold Space for original."
               : "Paint on the photo to adjust protection."),
         );
       }
@@ -442,7 +513,8 @@
       cy = clamp(cy, yedge, h - yedge);
       const x = Math.round(W / 2 - cx * z),
         y = Math.round(H / 2 - cy * z);
-      const line = x + pct * w * z;
+      const line = W / 2 + (pct - 0.5) * Math.min(W, w * z);
+      inspectPair();
       ctx.clearRect(0, 0, W, H);
       ctx.imageSmoothingEnabled = z < 1;
       ctx.imageSmoothingQuality = "high";
@@ -507,6 +579,7 @@
   new ResizeObserver(resize).observe(screen);
   function zoom(next, px = 0, py = 0) {
     if (!w) return;
+    patch = null;
     fit = false;
     next = clamp(next, Math.min(screen.width / w, screen.height / h, 0.1), 32);
     cx += px * (1 / z - 1 / next);
@@ -528,6 +601,7 @@
   function setPanel(key) {
     press("panel", key);
     for (const s of all(".an-options section")) s.hidden = s.id !== key;
+    if ((key === "reduce" || key === "tone") && view === "mask") setView("split");
     if (key !== "protect" || mode === "sample") setTool("pan");
   }
   function setView(key) {
@@ -535,6 +609,7 @@
     press("view", key);
     view = key;
     $("divider").hidden = key !== "split";
+    $("diffLabel").hidden = key !== "delta";
     if (w && key === "delta") difference();
     else if (special.width) special.width = 0;
     if (metrics && key === "mask") overlay(metrics.protect);
@@ -552,7 +627,15 @@
     const r = screen.getBoundingClientRect();
     const px = ((e.clientX - r.left) / r.width - 0.5) * screen.width,
       py = ((e.clientY - r.top) / r.height - 0.5) * screen.height;
-    return { px, py, x: cx + px / z, y: cy + py / z };
+    const span = Math.min(screen.width, w * z);
+    return {
+      px,
+      py,
+      x: cx + px / z,
+      y: cy + py / z,
+      ratio: 0.5 + px / span,
+      dividerDistance: Math.abs(px - (pct - 0.5) * span),
+    };
   }
   function stroke(s, i) {
     allocate(brush);
@@ -585,13 +668,15 @@
   screen.onpointerdown = (e) => {
     if (drag || !w || e.button > 1) return;
     const p = point(e);
+    patch = p;
+    inspectPair();
     if (mode === "sample") {
       if (p.x < 0 || p.y < 0 || p.x >= w || p.y >= h) return;
       worker.postMessage({ type: "sample", x: Math.floor(p.x), y: Math.floor(p.y) });
       setTool("pan");
       return;
     }
-    let kind = view === "split" && Math.abs(p.x - w * pct) * z < 20 * devicePixelRatio ? "split" : "pan";
+    let kind = view === "split" && p.dividerDistance < 20 * devicePixelRatio ? "split" : "pan";
     if (mode !== "pan" && !e.shiftKey && e.button === 0) {
       checkpoint();
       kind = "brush";
@@ -636,19 +721,24 @@
     }
     const p = point(e);
     if (!drag) {
+      if (w && p.x >= 0 && p.y >= 0 && p.x < w && p.y < h) {
+        patch = p;
+        inspectPair();
+      }
       if (mode === "pan")
         screen.style.cursor =
-          view === "split" && Math.abs(p.x - w * pct) * z < 20 * devicePixelRatio ? "ew-resize" : "grab";
+          view === "split" && p.dividerDistance < 20 * devicePixelRatio ? "ew-resize" : "grab";
       return;
     }
     if (e.pointerId !== drag.pid) return;
-    if (drag.kind === "split") split(p.x / w);
+    if (drag.kind === "split") split(p.ratio);
     else if (drag.kind === "brush") {
       const s = strokes.at(-1);
       s.points.push([p.x, p.y]);
       stroke(s, s.points.length - 1);
     } else {
       fit = false;
+      patch = null;
       cx += (drag.px - p.px) / z;
       cy += (drag.py - p.py) / z;
       drag.px = p.px;
@@ -675,6 +765,7 @@
     { passive: false },
   );
   $("fit").onclick = () => {
+    patch = null;
     fit = true;
     draw();
   };
@@ -744,6 +835,9 @@
     el.oninput = () => {
       const key = el.dataset.param;
       checkpoint(key);
+      if (key === "sigma") $("measurement").textContent = "";
+      if (view === "before" && mode !== "sample") setView("split");
+      if (view === "split" && pct === 1) split(0.5);
       opt[key] = key === "model" ? el.value : +el.value;
       sync();
       schedule(["detail", "threshold", "sigma", "hot"].includes(key) ? 230 : 65);
@@ -755,7 +849,10 @@
   $("preset").onchange = (e) => {
     checkpoint();
     const preset = presets[e.target.value];
-    for (const k of ["luma", "color", "stars", "detail", "threshold", "shadows"])
+    $("measurement").textContent = "";
+    if (view === "before" || view === "mask") setView("split");
+    if (pct === 1) split(0.5);
+    for (const k of ["luma", "color", "stars", "detail", "threshold", "shadows", "sigma"])
       opt[k] = preset[k] ?? defaults[k];
     sync();
     schedule();
@@ -824,6 +921,7 @@
       "height," + h,
       "estimated_y_before," + stats[0],
       "estimated_y_after," + metrics.after[0],
+      "changed_pixels," + metrics.changed,
       "mean_absolute_change," + metrics.change,
       "protection_fraction," + metrics.held,
       "white_preview_pixels," + metrics.clipped,
@@ -843,6 +941,8 @@
     worker = waiting = metrics = drag = null;
     busy = dirtyMask = false;
     w = h = 0;
+    inspection.hidden = true;
+    patch = null;
     name = "";
     strokes = [];
     history = [];
