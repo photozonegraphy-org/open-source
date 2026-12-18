@@ -931,18 +931,27 @@ body:has(#bcs.expanded) {
 }
 #bcs .samples {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 #bcs .samples button {
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  aspect-ratio: 1;
+  height: auto;
+  display: grid;
+  white-space: normal;
+  align-content: start;
+}
+#bcs .samples span {
+  padding: 6px 3px;
+  line-height: 1.35;
+  font-size: 12px;
 }
 #bcs .samples img {
+  aspect-ratio: 1;
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
 }
 #bcs .pairs {
@@ -1048,4 +1057,42 @@ body:has(#bcs.expanded) {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+#bcs button.tile[aria-pressed="true"] {
+  outline: 2px solid var(--accent, #00664f);
+  outline-offset: 1px;
+}
+#bcs button.tile:focus-visible,
+#bcs .samples button:focus-visible {
+  outline: 3px solid #105db1;
+  outline-offset: 1px;
+}
+#bcs #bc-list > [role="status"] {
+  display: block;
+  margin: 10px 0 5px;
+}
+#bcs .tile [data-preview]:empty {
+  display: block;
+  aspect-ratio: 1.75;
+}
+@media (prefers-reduced-motion: reduce) {
+  #bcs .tile:hover span {
+    transform: none;
+  }
+}
+
+#bcs .hit[data-empty="true"] {
+  outline: 1px dashed #527590;
+  background: rgba(236, 244, 248, 0.7);
+  overflow: visible;
+}
+#bcs .hit[data-empty="true"]::after {
+  content: "Replace photo";
+  color: #15364a;
+  background: #fff;
+  font-size: 12px;
+  padding: 3px;
+  white-space: normal;
+  pointer-events: none;
 }

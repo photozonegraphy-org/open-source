@@ -146,7 +146,7 @@
   const fields = ["company", "name", "role", "email", "phone", "website", "address", "tagline"];
   const initial = {
     company: "PhotoZone",
-    name: "Alex Morgan",
+    name: "Istiak Ahmed Mozumder",
     role: "Creative Director",
     phone: "+1 202 555 0148",
     email: "hello@example.com",

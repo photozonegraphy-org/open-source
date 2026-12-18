@@ -63,7 +63,9 @@ window.CardRender = function (root) {
     return e.vcard ? vcard(row) : resolve(e.value, row);
   }
   function qr(e, row) {
-    const { size: n, data } = QRCode.create(payload(e, row), { errorCorrectionLevel: e.level || "M" }).modules;
+    const { size: n, data } = QRCode.create(payload(e, row), {
+      errorCorrectionLevel: e.level || "M",
+    }).modules;
     let d = "";
     for (let y = 0; y < n; y++)
       for (let x = 0; x < n; x++)
@@ -77,7 +79,15 @@ window.CardRender = function (root) {
   const rect = (w, h) => `M0 0H${w}V${h}H0Z`;
   async function geometry(e, row, draft, warnings) {
     let { w, h, fill, weight = 0.35, outline = false, type } = e;
-    const part = (d, sx = 1, sy = 1, x = 0, y = 0) => ({ d, sx, sy, x, y, fill, stroke: outline ? weight : 0 });
+    const part = (d, sx = 1, sy = 1, x = 0, y = 0) => ({
+      d,
+      sx,
+      sy,
+      x,
+      y,
+      fill,
+      stroke: outline ? weight : 0,
+    });
     if (type === "image") return [{ src: await framed(e, draft === "thumb", warnings), w, h }];
     if (type === "qr") {
       const { d, n } = qr(e, row);
@@ -103,7 +113,9 @@ window.CardRender = function (root) {
       if (!aw || !ah) return [];
       const k = Math.min(w / aw, h / ah);
       if (k * 100 * unit < 6) warnings.add(`Small print • ${e.name} is under 6 pt`);
-      return [part(path.toPathData(3), k, k, (w - k * aw) * offset - k * box.x1, (h - ah * k) / 2 - k * box.y1)];
+      return [
+        part(path.toPathData(3), k, k, (w - k * aw) * offset - k * box.x1, (h - ah * k) / 2 - k * box.y1),
+      ];
     }
     if (type === "art") return [part(L.art(e.art), w / 100, h / 100)];
     if (type === "ellipse") {
@@ -135,7 +147,7 @@ window.CardRender = function (root) {
   const sources = new Map(),
     crops = new Map();
   async function source(e) {
-    const url = e.asset != null ? root + "assets/photos/" + e.asset + ".jpg" : e.src;
+    const url = e.asset != null ? root + L.portraits[e.asset].file : e.src;
     if (!sources.has(url)) {
       const im = new Image();
       im.crossOrigin = "anonymous";
@@ -155,7 +167,15 @@ window.CardRender = function (root) {
     return sources.get(url);
   }
   async function framed(e, small = false, warnings) {
-    const key = JSON.stringify([e.asset, e.round, e.zoom, e.focusX, e.focusY, +(e.w / e.h).toFixed(5), small]);
+    const key = JSON.stringify([
+      e.asset,
+      e.round,
+      e.zoom,
+      e.focusX,
+      e.focusY,
+      +(e.w / e.h).toFixed(5),
+      small,
+    ]);
     const im = await source(e),
       k = Math.min(im.width / e.w, im.height / e.h) / (e.zoom || 1);
     if (k * 25.4 < 250) warnings?.add("Low image resolution • " + e.name);
@@ -185,6 +205,10 @@ window.CardRender = function (root) {
     return data;
   }
 
+  function missingPortrait(e, row) {
+    const i = e.asset ?? e.sampleId;
+    return e.type === "image" && i != null && row.name !== L.portraits[i]?.name;
+  }
   async function scene(doc, side, row, draft = false) {
     const { w, h } = doc,
       { bg, layers } = doc.faces[side],
@@ -192,13 +216,22 @@ window.CardRender = function (root) {
     const items = await Promise.all(
       layers.map(async (e, i) => {
         if (e.hidden) return null;
+        if (missingPortrait(e, row)) {
+          warnings.add("Sample portrait hidden for this contact. Replace the image or remove its layer.");
+          return null;
+        }
         if (!draft && ["text", "qr", "image"].includes(e.type)) {
           const a = (e.angle * Math.PI) / 180,
             x = (Math.abs(Math.cos(a) * e.w) + Math.abs(Math.sin(a) * e.h)) / 2,
             y = (Math.abs(Math.cos(a) * e.h) + Math.abs(Math.sin(a) * e.w)) / 2;
-          if (!e.background && e.asset == null && Math.min(e.x - x, e.y - y, w - e.x - x, h - e.y - y) < 2.999)
+          if (
+            !e.background &&
+            e.asset == null &&
+            Math.min(e.x - x, e.y - y, w - e.x - x, h - e.y - y) < 2.999
+          )
             warnings.add(`Near trim edge • ${e.name}`);
-          if (e.type === "text" && L.contrast(bg, e.fill) < 3) warnings.add(`Low contrast with page • ${e.name}`);
+          if (e.type === "text" && L.contrast(bg, e.fill) < 3)
+            warnings.add(`Low contrast with page • ${e.name}`);
           if (e.type === "image" && Math.min(e.pw / e.w, e.ph / e.h) * 25.4 < 250)
             warnings.add(`Low image resolution • ${e.name}`);
         }
@@ -354,5 +387,23 @@ window.CardRender = function (root) {
     pdf.end();
     return done;
   }
-  return { source, framed, scene, svg, raster, file, pdf, image, canvas, vcard, payload, esc, resolve, lib, qr };
+  return {
+    profileVersion: 1,
+    missingPortrait,
+    source,
+    framed,
+    scene,
+    svg,
+    raster,
+    file,
+    pdf,
+    image,
+    canvas,
+    vcard,
+    payload,
+    esc,
+    resolve,
+    lib,
+    qr,
+  };
 };

@@ -4,7 +4,7 @@ The MIT license covers PhotoZone code and the original generated graphics. The A
 
 ## Fonts
 
-The [catalog](fonts/catalog.json) contains 3,000 unmodified Latin WOFF font files selected from PhotoZone Certificate Maker’s [Fontsource](https://fontsource.org/) collection. Each entry lists a file ID, display name, category, package version and optionally a base family ID. The suffix after two hyphens denotes a weight and an optional i for italic. The base ID identifies the Fontsource package and its corresponding copyright and OFL notice in fonts/FAMILY-ID.txt.
+The [catalog](fonts/catalog.json) contains 4,000 unmodified Latin WOFF font files selected from PhotoZone Certificate Maker’s [Fontsource](https://fontsource.org/) collection. Each entry lists a file ID, display name, category, package version and optionally a base family ID. The suffix after two hyphens denotes a weight and an optional i for italic. The base ID identifies the Fontsource package and its corresponding copyright and OFL notice in fonts/FAMILY-ID.txt.
 
 ## Browser libraries
 
@@ -25,7 +25,11 @@ The [catalog](fonts/catalog.json) contains 3,000 unmodified Latin WOFF font file
 
 The optional search worker reuses these files and adapts PhotoZone Certificate Maker’s MIT-licensed MiniLM code.
 
-## Sample photographs
+## Template portraits
+
+PhotoZone supplied `Istiak_Ahmed_Mozumder.webp` (Istiak Ahmed Mozumder) and `shifaty-tasmim-riya.webp` (Shifaty Tasmim Riya) as named examples. No separate reuse license is stated here for these portraits. Use your own photos for distribution. Sample roles are illustrative.
+
+## Legacy images unused by the current editor and gallery
 
 The following Wikimedia Commons file pages identify the images as [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The bundled JPEGs are resized for browser use. Names and businesses are sample data. The people shown do not endorse PhotoZone or its users.
 

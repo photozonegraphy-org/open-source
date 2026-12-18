@@ -118,10 +118,14 @@
     "Index",
     "Outline",
     "Medallion",
-    "Panorama",
-    "Cover",
-    "Wide angle",
-    "Contact sheet",
+    "Column",
+    "Side profile",
+    "Frame",
+    "Portfolio",
+    "Letterhead",
+    "Baseline",
+    "Register",
+    "Duotone",
   ];
   const stylesTags = [
     "split left editorial",
@@ -140,31 +144,50 @@
     "circle outlined",
     "round frame",
     "round portrait",
-    "banner top",
-    "background image full bleed",
-    "wide bottom",
-    "background photo split",
+    "panel left",
+    "panel right",
+    "split column",
+    "panel split",
+    "minimal type left bar",
+    "clean centered line",
+    "editorial badge rule",
+    "bold reversed stripe",
   ];
-  const photos = [
-    [0.45, 0.36],
-    [0.53, 0.35],
-    [0.38, 0.43],
-    [0.61, 0.37],
-    [0.46, 0.32],
-    [0.56, 0.36],
-    [0.46, 0.52],
-    [0.55, 0.5],
-    [0.56, 0.52],
-    [0.45, 0.46],
-    [0.47, 0.48],
-    [0.5, 0.43],
+
+  const portraits = [
+    { name: "Istiak Ahmed Mozumder", file: "Istiak_Ahmed_Mozumder.webp", focus: [0.5, 0.38] },
+    { name: "Shifaty Tasmim Riya", file: "shifaty-tasmim-riya.webp", focus: [0.43, 0.25] },
   ];
-  const names = ["Mira Ellis", "Alex Morgan", "Nadia Khan", "Lena Rivers", "Sara Chen", "Daniel West"];
-  const faces = ["dm-sans--700", "playfair-display", "space-grotesk--700", "lora", "archivo--700"];
-  const photoId = (l, t) => (l < 16 ? 0 : 6) + (t % 6);
-  const index = (l, t, p, s) => base + l + 20 * (t + 30 * (p + 100 * s));
+  const photos = portraits.map((x) => x.focus);
+  const names = portraits.map((x) => x.name);
+  const faces = [
+    "dm-sans--700",
+    "outfit--700",
+    "inter",
+    "playfair-display",
+    "cormorant-garamond--700",
+    "bodoni-moda",
+    "space-grotesk--700",
+    "montserrat--700",
+    "raleway",
+    "lora",
+    "merriweather",
+    "ibm-plex-mono",
+    "archivo--700",
+    "oswald",
+    "barlow",
+  ];
+  const photoId = (layout, t) => t % 2;
+  // Append the type-only block without renumbering saved projects.
+  const index = (l, t, p, s) =>
+    l >= 20 ? 2000000 + (l - 20) + 4 * (t + 30 * (p + 100 * s)) : base + l + 20 * (t + 30 * (p + 100 * s));
+
   function tuple(i) {
     if (i < base) return legacy.decode(i);
+    if (i >= 2000000) {
+      const j = i - 2000000;
+      return [20 + (j % 4), Math.floor(j / 4) % 30, Math.floor(j / 120) % 100, Math.floor(j / 12000)];
+    }
     const n = i - base;
     return [n % 20, Math.floor(n / 20) % 30, Math.floor(n / 600) % 100, Math.floor(n / 60000)];
   }
@@ -179,7 +202,7 @@
       s: 25 + s,
       title: styles[l] + " · " + palettes[p].name,
       sub: services[s][0],
-      photo: true,
+      photo: l < 20,
       portrait: l < 16,
     };
   }
@@ -193,7 +216,7 @@
   function sample(id) {
     const [l, t, , s] = tuple(id),
       [tagline, role] = services[id < base ? s % services.length : s];
-    return { ...initial, tagline, role, name: names[t % 6] };
+    return { ...initial, tagline, role, name: names[photoId(l, t)] };
   }
   function template(id, w = 88.9, h = 50.8) {
     if (id < base) return legacy.template(id, w, h);
@@ -201,7 +224,7 @@
       c = palettes[p],
       front = [],
       back = [],
-      font = faces[Math.floor(t / 6)],
+      font = faces[Math.floor(t / 2)],
       pic = photoId(layout, t);
     const tall = h >= w,
       unit = Math.min(w, h),
@@ -225,6 +248,7 @@
     const photo = (x, y, b, d, round = false) =>
       put(front, "image", round ? "Profile portrait" : "Photograph", x, y, b, d, c.a, {
         asset: pic,
+        portraitVersion: 1,
         round,
         focusX: photos[pic][0],
         focusY: photos[pic][1],
@@ -233,7 +257,27 @@
     const ink = L.contrast(c.a, c.b) >= 3.8 ? c.b : L.ink(c.a);
     const rev = L.contrast(c.a, c.b) >= 3.8 ? c.a : L.ink(c.b);
     const circle = layout >= 10 && layout < 16;
-    if (tall) {
+    if (layout >= 20) {
+      const edge = layout === 20,
+        middle = layout === 21,
+        panel = layout === 23;
+      const align = middle ? "center" : layout === 22 ? "right" : "left";
+      const x = edge ? 13 : 8,
+        width = edge ? 79 : 84;
+      if (edge) rule(front, 6, 11, 1.1, 78, ink);
+      if (middle) rule(front, 39, 51, 22, 0.65, ink);
+      if (layout === 22) {
+        rule(front, 8, 13, 84, 0.55, ink);
+        rule(front, 8, 87, 84, 0.55, ink);
+      }
+      if (panel) rule(front, 0, 0, 100, 47, c.b);
+      word(front, "company", x, 19, width, tall ? 9 : 12, panel ? rev : ink, font, align);
+      word(front, "tagline", x, 36, width, tall ? 3.6 : 5, panel ? rev : ink, "ibm-plex-mono", align, {
+        upper: true,
+      });
+      word(front, "name", x, 60, width, tall ? 6 : 10, ink, "dm-sans--700", align);
+      word(front, "role", x, 76, width, tall ? 4 : 5, ink, "dm-sans", align);
+    } else if (tall) {
       const bw = circle ? Math.min(60, (36 * h) / w) : layout % 4 === 0 ? 100 : 82,
         bh = circle ? (bw * w) / h : 39;
       photo((100 - bw) / 2, circle ? 7 : layout % 4 === 0 ? 0 : 6, bw, bh, circle);
@@ -244,16 +288,18 @@
       word(front, "company", 9, 77, 82, 5, ink, "dm-sans--700", align);
       word(front, "tagline", 9, 85, 82, 3.1, ink, "ibm-plex-mono", align, { upper: true });
     } else if (layout >= 16) {
-      const high = layout === 16 || layout === 17,
-        full = layout === 17 || layout === 19;
-      photo(0, full || high ? 0 : 47, 100, full ? 100 : 53);
-      if (full) put(front, "rect", "Caption panel", 5, high ? 53 : 6, 90, 41, c.a);
-      const x = full ? 9 : 6,
-        y = high ? 61 : 14;
-      word(front, "company", x, y, 40, 12, ink, font);
-      word(front, "tagline", x, y + 19, 42, 5, ink, "ibm-plex-mono", "left", { upper: true });
-      word(front, "name", 55, y + 1, 100 - x - 55, 8, ink, "dm-sans--700", "right");
-      word(front, "role", 55, y + 15, 100 - x - 55, 5, ink, "dm-sans", "right");
+      const right = layout % 2 === 1,
+        inset = layout >= 18;
+      const width = inset ? 36 : 46;
+      photo(right ? 100 - width : 0, 0, width, 100);
+      const x = right ? 6 : width + 6,
+        span = 88 - width;
+      if (inset) rule(front, right ? 61 : 39, 9, 0.25, 82, ink);
+      word(front, "name", x, 16, span, 10, ink, font);
+      word(front, "role", x, 31, span, 5, ink);
+      rule(front, x, 50, span, 0.35, ink);
+      word(front, "company", x, 62, span, 10, ink, "dm-sans--700");
+      word(front, "tagline", x, 78, span, 5, ink, "ibm-plex-mono");
     } else {
       const variant = Math.floor(layout / 2);
       const [pad, size, top, high] = [
@@ -297,7 +343,9 @@
         upper: variant === 2,
       });
       word(front, small, left, 65, wide, 8.3, ink, "dm-sans--700", align);
-      word(front, primary ? "role" : "tagline", left, 79, wide, 4.6, ink, "ibm-plex-mono", align, { upper: true });
+      word(front, primary ? "role" : "tagline", left, 79, wide, 4.6, ink, "ibm-plex-mono", align, {
+        upper: true,
+      });
     }
     const center = layout % 3 === 1 ? "center" : "left";
     word(back, "company", 8, 10, 84, 9, rev, font, center);
@@ -387,9 +435,11 @@
         o +
           " " +
           (d === 0
-            ? j < 20
-              ? "classic graphic abstract no picture vector"
-              : `${stylesTags[j - 20]} photo image ${j < 36 ? "profile portrait person" : "scenic background"}`
+            ? j >= 40
+              ? stylesTags[j - 20] + " typography graphic type only"
+              : j < 20
+                ? "classic graphic abstract no picture vector"
+                : `${stylesTags[j - 20]} photo image ${j < 36 ? "profile portrait person" : "portrait side panel"}`
             : d === 2
               ? L.ink(palettes[j].a) === "#ffffff"
                 ? "dark"
@@ -404,13 +454,29 @@
   function sequence({ q = "", filters = [-1, -1, -1, -1], kind = "", seed = 1, stars, rank } = {}) {
     const num = q.trim().match(/^#?(\d+)$/);
     const direct = (list) => ({ count: list.length, at: (j) => list[j] });
-    if (num) return direct(+num[1] > 0 && +num[1] <= 2000000 ? [+num[1] - 1] : []);
+    if (num) return direct(+num[1] > 0 && +num[1] <= 2300000 ? [+num[1] - 1] : []);
+    // Restrict name matches to designs actually showing that portrait.
+    const requested = portraits.findIndex(
+      (p) => kind === p.file || normalize(q).split(" ").includes(normalize(p.name).split(" ")[0]),
+    );
+    if (requested >= 0) {
+      const p = portraits[requested];
+      if (kind === p.file || !kind) kind = "photo";
+      q = normalize(q)
+        .split(" ")
+        .filter((w) => !normalize(p.name).split(" ").includes(w))
+        .join(" ");
+    }
+    if (!kind && /\b(without|no) (photos?|images?|pictures?)\b/i.test(q)) {
+      kind = "plain";
+      q = q.replace(/\b(without|no) (photos?|images?|pictures?)\b/gi, "");
+    }
     const terms = [
       ...new Set(
         normalize(q)
           .split(" ")
           .filter((w) => w && !generic.test(w))
-          .map((w) => Object.hasOwn(synonyms, w) ? synonyms[w] : spelling(w)),
+          .map((w) => (Object.hasOwn(synonyms, w) ? synonyms[w] : spelling(w))),
       ),
     ].slice(0, 12);
     const sets = [];
@@ -418,13 +484,21 @@
     for (const [first, last, mode] of [
       [0, 16, "portrait"],
       [16, 20, "scene"],
+      [20, 24, "type"],
       [0, 20, "classic"],
     ]) {
       const classic = mode === "classic";
-      if (kind && kind !== mode && !(kind === "photo" && !classic)) continue;
+      if (
+        kind &&
+        kind !== mode &&
+        !(kind === "photo" && !classic && mode !== "type") &&
+        !(kind === "plain" && (classic || mode === "type"))
+      )
+        continue;
+      if (requested >= 0 && (classic || mode === "type")) continue;
       const values = [
         range(last - first).map((i) => i + first),
-        range(classic ? 25 : 30),
+        range(classic ? 25 : 30).filter((t) => requested < 0 || photoId(first, t) === requested),
         range(classic ? 40 : 100),
         range(25),
       ];
@@ -504,17 +578,17 @@
       }
     }
     if (rank) sets.sort((a, b) => a.weight - b.weight);
-    if (!rank && count === 2000000 && sets.length === 3) {
+    if (!rank && count === 2300000 && sets.length === 4) {
+      // Interleave collections in their exact proportions, even across page boundaries.
+      const order = [0, 3, 0, 2, 1, 0, 3, 0, 0, 2, 0, 3, 0, 1, 0, 3, 0, 2, 0, 0, 3, 1, 0];
+      const sizes = [12, 3, 3, 5];
+      const offsets = order.map((v, i) => order.slice(0, i).filter((n) => n === v).length);
       return {
         count,
         at(n) {
-          const group = Math.floor(n / 20),
-            i = n % 20;
-          return i < 12
-            ? sets[0].at(group * 12 + i)
-            : i < 15
-              ? sets[1].at(group * 3 + i - 12)
-              : sets[2].at(group * 5 + i - 15);
+          const i = n % 23,
+            k = order[i];
+          return sets[k].at(Math.floor(n / 23) * sizes[k] + offsets[i]);
         },
       };
     }
@@ -532,7 +606,7 @@
     ...L,
     palettes,
     initial,
-    count: 2000000,
+    count: 2300000,
     info,
     template,
     options,
@@ -541,6 +615,7 @@
     sample,
     services,
     photos,
+    portraits,
     labels,
     photoId,
     index,

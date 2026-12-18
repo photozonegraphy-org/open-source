@@ -14,7 +14,7 @@
 
 Each page shows up to 300 designs with a front and back preview and 40 related designs. Search by ID, color, profession or style. Keyword filters work without a model. Optional on-device MiniLM ranks a design brief. Templates use 100 color pairs. Replace a portrait, set a background from your own image, align grouped objects or edit a single group member.
 
-Choose from 2 million generated design combinations including 1.5 million photo variations, 250,000 geometric vector variations and 3,000 Latin font faces in 1,470 families. Add company and contact fields, logos, URL codes and contact vCards. CSV import supports up to 100 people. Optional on-device background removal uses U²-Netp or MODNet. Export a PDF with bleed, trim marks or a password, PNG, JPG, SVG, ZIP, a contact file or a reusable project.
+Choose from 2.3 million generated design combinations including 1.5 million photo variations, 250,000 geometric vector variations and 4,000 Latin font faces in 1,470 families. Add company and contact fields, logos, URL codes and contact vCards. CSV import supports up to 100 people. Optional on-device background removal uses U²-Netp or MODNet. Export a PDF with bleed, trim marks or a password, PNG, JPG, SVG, ZIP, a contact file or a reusable project.
 
 ## Limits and privacy
 

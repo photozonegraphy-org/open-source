@@ -71,6 +71,10 @@
         b = document.createElement("button");
       b.type = "button";
       b.dataset.open = id;
+      b.setAttribute(
+        "aria-label",
+        [info.title, info.sub, info.photo ? L.sample(id).name : "Without photo", "#" + (id + 1)].join(", "),
+      );
       b.className = "cg-tile";
       const dims = dimensions();
       b.innerHTML = `<span class="cg-paper" data-id="${id}" style="aspect-ratio:${dims[0]}/${dims[1]}"></span><span class="cg-caption"><b>${R.esc(info.title)}</b><small>${R.esc(info.sub)}</small></span>`;
@@ -146,7 +150,7 @@
         else
           near.push(
             L.index(
-              n % 3 === 0 ? (l < 16 ? (l + n) % 16 : 16 + ((l + n) % 4)) : l,
+              n % 3 === 0 ? (l < 16 ? (l + n) % 16 : (l < 20 ? 16 : 20) + ((l + n) % 4)) : l,
               (m + n * 7) % 30,
               (p + Math.floor(n / 5) * 17) % 100,
               s,
@@ -207,7 +211,8 @@
   dialog.onclick = (e) => {
     if (e.target === dialog) {
       const r = dialog.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        dialog.close();
     }
   };
   document.querySelector(".cg").addEventListener("click", (e) => {

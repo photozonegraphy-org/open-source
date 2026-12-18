@@ -5,19 +5,21 @@
     root = new URL("../", document.currentScript.src).href;
 
   // Older website shells can remain cached after a standalone release.
-  const load = (file) => new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = root + "src/" + file + ".js?v=3";
-    script.onload = resolve;
-    script.onerror = () => reject(new Error("Unable to load " + file));
-    document.head.append(script);
-  });
+  const load = (file) =>
+    new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = root + "src/" + file + ".js?v=4";
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("Unable to load " + file));
+      document.head.append(script);
+    });
   try {
     if (!window.CardLibrary) await load("catalog");
-    if (!window.CardLibrary?.index || !window.CardLibrary?.sequence) await load("collections");
-    if (!window.CardRender || !window.CardRender(root).framed) await load("render");
+    if (!window.CardLibrary?.portraits || !window.CardLibrary?.sequence) await load("collections");
+    if (!window.CardRender || !window.CardRender(root).profileVersion) await load("render");
     if (!window.cardSearch) await load("search").catch(() => {});
-    if (!window.CardLibrary?.index || !window.CardRender(root).framed) throw Error("Incomplete release");
+    if (!window.CardLibrary?.portraits || !window.CardRender(root).profileVersion)
+      throw Error("Incomplete release");
   } catch (error) {
     console.error(error);
     box.textContent = "The editor files could not load. ";
@@ -108,6 +110,7 @@
     fontQuery = "",
     fontPage = 0,
     category = "",
+    fontStyle = "",
     favorites = [],
     savedOnly = false;
   const face = () => doc.faces[side],
@@ -259,7 +262,7 @@
       .map((e, i) =>
         e.hidden
           ? ""
-          : `<button type="button" data-hit="${i}" aria-label="${esc(e.name)}" class="hit ${e.outline && e.name === "Frame" ? "frame" : ""} ${chosen.includes(i) ? "picked" : ""} ${e.locked ? "locked" : ""}" style="left:${(e.x / doc.w) * 100}%;top:${(e.y / doc.h) * 100}%;width:${(e.w / doc.w) * 100}%;height:${(e.h / doc.h) * 100}%;transform:translate(-50%,-50%) rotate(${e.angle}deg)">${chosen.at(-1) === i && !e.locked ? '<i data-handle="scale"></i><i data-handle="turn"></i>' : ""}</button>`,
+          : `<button type="button" data-hit="${i}" aria-label="${R.missingPortrait(e, record()) ? "Replace sample photo" : esc(e.name)}" data-empty="${R.missingPortrait(e, record()) && !e.background}" class="hit ${e.outline && e.name === "Frame" ? "frame" : ""} ${chosen.includes(i) ? "picked" : ""} ${e.locked ? "locked" : ""}" style="left:${(e.x / doc.w) * 100}%;top:${(e.y / doc.h) * 100}%;width:${(e.w / doc.w) * 100}%;height:${(e.h / doc.h) * 100}%;transform:translate(-50%,-50%) rotate(${e.angle}deg)">${chosen.at(-1) === i && !e.locked ? '<i data-handle="scale"></i><i data-handle="turn"></i>' : ""}</button>`,
       )
       .join("");
   }
@@ -360,6 +363,23 @@
     kind = "",
     ranks = null,
     multi = false;
+  const pageSize = 60;
+  const previews = new IntersectionObserver(
+    async (entries, observer) => {
+      for (const { target: el, isIntersecting } of entries) {
+        if (!isIntersecting || !el.isConnected) continue;
+        observer.unobserve(el);
+        const i = Number(el.dataset.preview);
+        try {
+          const preview = await R.scene(L.template(i), 0, L.sample(i), "thumb");
+          if (el.isConnected) el.innerHTML = R.svg(preview);
+        } catch {
+          if (el.isConnected) el.textContent = "Preview unavailable";
+        }
+      }
+    },
+    { root: $("panel"), rootMargin: "240px" },
+  );
   function gallery(search = true) {
     if (search)
       found = L.sequence({
@@ -370,28 +390,49 @@
         stars: savedOnly ? favorites : null,
         rank: ranks,
       });
-    const count = found.count;
-    page = Math.min(page, Math.max(0, Math.ceil(count / 12) - 1));
-    const ids = Array.from({ length: Math.min(12, count - page * 12) }, (_, j) => found.at(page * 12 + j));
+    previews.disconnect();
+    const count = found.count,
+      pages = Math.ceil(count / pageSize);
+    page = clamp(page, 0, Math.max(0, pages - 1));
+    const start = page * pageSize,
+      ids = Array.from({ length: Math.min(pageSize, count - start) }, (_, j) => found.at(start + j));
+    const nav = pages > 1 ? pager("pg", page, pages) : "";
     $("list").innerHTML =
-      `<div class="between"><small>${count.toLocaleString("en-US")} designs</small>${pager("pg", page, Math.ceil(count / 12))}</div><div class="tiles">${ids.map((i) => btn("design:" + i, `<span id="bc-d${i}"></span>${L.info(i).title.split(" · ")[0]}`, "tile", `title="${L.info(i).sub} · #${i + 1}"`)).join("")}</div>` +
-      (count ? "" : "<p>Reset the filters, try another phrase or use AI search.</p>");
-    ids.forEach(async (i) => {
-      const el = $("d" + i);
-      try {
-        const preview = await R.scene(L.template(i), 0, L.sample(i), "thumb");
-        if (el.isConnected) el.innerHTML = R.svg(preview);
-      } catch {
-        if (el.isConnected) el.textContent = "Preview unavailable";
-      }
-    });
+      `<small role="status">${count ? (start + 1).toLocaleString("en-US") + "–" + (start + ids.length).toLocaleString("en-US") + " of " : ""}${count.toLocaleString("en-US")} designs</small>` +
+      nav +
+      '<div class="tiles">' +
+      ids
+        .map((i) => {
+          const info = L.info(i),
+            label = [
+              info.title,
+              info.sub,
+              info.photo ? L.sample(i).name : "Without photo",
+              "#" + (i + 1),
+            ].join(", ");
+          return btn(
+            "design:" + i,
+            `<span data-preview="${i}" aria-hidden="true"></span>${esc(info.title.split(" · ")[0])}`,
+            "tile",
+            `aria-label="${esc(label)}" title="${esc(label)}" aria-pressed="${doc.id === i}"`,
+          );
+        })
+        .join("") +
+      "</div>" +
+      (count ? nav : "<p>Reset the filters, try another phrase or use AI search.</p>");
+    $("list")
+      .querySelectorAll("[data-preview]")
+      .forEach((el) => previews.observe(el));
   }
   function applyDesign(id) {
     const prev = L.sample(doc.id),
       sample = L.sample(id);
-    const custom = doc.faces.flatMap((f) => f.layers).find((e) => e.type === "image" && e.profile && e.src);
+    const custom = doc.faces
+      .flatMap((f) => f.layers)
+      .find((e) => e.type === "image" && e.profile && e.src && e.sampleId == null);
     for (const key of fields) if (doc.record[key] === prev[key]) doc.record[key] = sample[key];
     Object.assign(doc, L.template(id, doc.w, doc.h));
+    syncPortraits();
     const next = doc.faces[0].layers.find((t) => t.type === "image");
     if (next && custom)
       Object.assign(next, {
@@ -408,14 +449,18 @@
   }
   const categories = [
     ["", "All designs"],
+    ["photo", "With photos"],
+    ...L.portraits.map((p) => [p.file, p.name]),
+    ["plain", "Without photos"],
+    ["type", "Typography"],
     ["portrait", "Headshots"],
-    ["scene", "Photo scenes"],
+    ["scene", "Side portraits"],
     ["classic", "Graphic only"],
   ];
   function designTools() {
     const url = site ? "/tools/business-card-templates" : "./templates.html";
     return (
-      `<a class="browse" href="${url}" target="_blank" rel="noopener">Browse 2 million designs ↗</a>` +
+      `<a class="browse" href="${url}" target="_blank" rel="noopener">Browse 2.3 million designs ↗</a>` +
       input(
         "query",
         "",
@@ -423,7 +468,7 @@
         "search",
         'maxlength="140" aria-label="Search templates" placeholder="Search style, service or #ID"',
       ) +
-      `<div class="duo">${btn("semantic", "AI search")}${btn("recipes", "Design recipes")}</div><div class="duo">${select("kind", "", categories, kind)}${[3, 2, 0, 1].map((i) => select("filter" + i, "", [[-1, ["All layouts", "Type & motif", "All colors", "All sectors"][i]], ...options[i].map((s, j) => [j, s])], filters[i])).join("")}${btn("shuffle", "Shuffle")}</div><div class="duo">${btn("reset", "Reset filters")}${btn("saved", "★ Favorites", savedOnly ? "active" : "")}</div><small>MiniLM · 90 MB + 10.6 MB runtime</small>`
+      `<div class="duo">${btn("semantic", "AI search")}${btn("recipes", "Design recipes")}</div><div class="duo">${select("kind", "Photo style", categories, kind)}${[3, 2, 0, 1].map((i) => select("filter" + i, ["Layout", "Motif", "Color", "Sector"][i], [[-1, ["All layouts", "Type & motif", "All colors", "All sectors"][i]], ...options[i].map((s, j) => [j, s])], filters[i])).join("")}${btn("shuffle", "Shuffle")}</div><div class="duo">${btn("reset", "Reset filters")}${btn("saved", "★ Favorites", savedOnly ? "active" : "")}</div><small>MiniLM · 90 MB + 10.6 MB runtime</small>`
     );
   }
   function imageTools(e) {
@@ -441,7 +486,8 @@
     const f = face();
     f.layers = f.layers.filter(
       (t) =>
-        !t.background && !(t.type === "image" && t.asset != null && t.w >= doc.w - 0.01 && t.h >= doc.h - 0.01),
+        !t.background &&
+        !(t.type === "image" && t.asset != null && t.w >= doc.w - 0.01 && t.h >= doc.h - 0.01),
     );
     f.layers.unshift({
       type: "image",
@@ -460,7 +506,24 @@
     chosen = [];
   }
   function sampleImages() {
-    return `<div class="samples">${L.photos.map(([x, y], i) => btn("stock:" + i, `<img loading="lazy" src="${root}assets/photos/${i}.jpg" style="object-position:${100 * x}% ${100 * y}%" alt="Sample ${i + 1}">`)).join("")}</div>`;
+    return `<div class="samples">${L.portraits.map(({ name, file, focus: [x, y] }, i) => btn("stock:" + i, `<img loading="lazy" src="${root}${file}" style="object-position:${100 * x}% ${100 * y}%" alt=""><span>${esc(name)}</span>`)).join("")}</div><p>Choosing a portrait also sets the sample name. To use your own photo, select its frame and choose Replace photo.</p>`;
+  }
+  function profile(i) {
+    const [focusX, focusY] = L.photos[i];
+    return { asset: i, portraitVersion: 1, focusX, focusY, zoom: 1 };
+  }
+  function syncPortraits() {
+    const i = L.portraits.findIndex((p) => p.name === record().name);
+    if (i < 0 || teamIndex >= 0) return;
+    for (const face of doc.faces)
+      for (const e of face.layers)
+        if (e.type === "image" && (e.asset ?? e.sampleId) != null && (e.asset ?? e.sampleId) !== i) {
+          delete e.sampleId;
+          delete e.src;
+          delete e.pw;
+          delete e.ph;
+          Object.assign(e, profile(i));
+        }
   }
   function groupTools() {
     const all = layers(),
@@ -506,7 +569,8 @@
         t[axis] = edge + span(t);
         edge += 2 * span(t) + gap;
       }
-    } else for (const t of items) t[axis] = +v >= 4 ? (low + high) / 2 : +v % 2 ? high - span(t) : low + span(t);
+    } else
+      for (const t of items) t[axis] = +v >= 4 ? (low + high) / 2 : +v % 2 ? high - span(t) : low + span(t);
     refresh(false);
   }
   const bundles = [
@@ -525,7 +589,8 @@
         "Photo treatment",
         [
           ["portrait", "Headshot"],
-          ["scene", "Photo scene"],
+          ["scene", "Side portrait"],
+          ["type", "Typography"],
           ["classic", "Graphic only"],
         ],
         "portrait",
@@ -564,10 +629,19 @@
 
   function fonts() {
     const list = fontList.filter(
-      (x) => (!category || x[2] === category) && x[1].toLowerCase().includes(fontQuery.toLowerCase()),
+      (x) =>
+        (!fontStyle ||
+          (fontStyle === "italic"
+            ? /i$/.test(x[0].split("--")[1] || "")
+            : fontStyle === "regular"
+              ? !x[4]
+              : x[0].includes("--" + fontStyle))) &&
+        (!category || x[2] === category) &&
+        x[1].toLowerCase().includes(fontQuery.toLowerCase()),
     );
     $("list").innerHTML =
-      pager("fp", fontPage, Math.ceil(list.length / 12)) +
+      `<small role="status">${list.length.toLocaleString("en-US")} matches</small>` +
+      (list.length > 12 ? pager("fp", fontPage, Math.ceil(list.length / 12)) : "") +
       list
         .slice(12 * fontPage, 12 * fontPage + 12)
         .map(([id, name]) => btn("font:" + id, esc(name), current()?.font === id ? "active" : ""))
@@ -588,6 +662,7 @@
       }).join("")}</div>`;
   }
   function panel() {
+    previews.disconnect();
     clearTimeout(searchTimer);
     tabs.forEach((t) => action("tab:" + t).classList.toggle("active", t === tab));
     const e = current(),
@@ -601,9 +676,31 @@
         t +=
           btn("text", "+ Add text", "primary") +
           select("field", "Insert contact field", ["Choose a field", ...fields], "Choose a field") +
-          "<h3>3,000 font faces</h3><p>1,470 families · select text to change its font.</p>" +
-          input("fq", "", fontQuery, "search", 'aria-label="Find a font" placeholder="Family, weight or italic"') +
-          select("category", "", [["", "All categories"], ...new Set(fontList.map((x) => x[2]))], category);
+          "<h3>4,000 font faces</h3><p>1,470 families · select text to change its font.</p>" +
+          input(
+            "fq",
+            "",
+            fontQuery,
+            "search",
+            'aria-label="Find a font" placeholder="Family, weight or italic"',
+          ) +
+          select(
+            "fontStyle",
+            "Style or weight",
+            [
+              ["", "All styles"],
+              ["regular", "Family default"],
+              ["italic", "Italic"],
+              ...Array.from({ length: 9 }, (_, i) => String(100 * (i + 1))),
+            ],
+            fontStyle,
+          ) +
+          select(
+            "category",
+            "Category",
+            [["", "All categories"], ...new Set(fontList.map((x) => x[2]))],
+            category,
+          );
         break;
       case "Contact":
         t +=
@@ -613,7 +710,15 @@
             [[-1, "Choose a PhotoZone service"], ...L.services.map(([n], i) => [i, n])],
             -1,
           ) +
-          "<p>Updates both sides and contact QR codes.</p>" +
+          (teamIndex < 0
+            ? select(
+                "profileName",
+                "Sample identity",
+                [["", "Choose name and portrait"], ...L.portraits.map((p, i) => [i, p.name])],
+                "",
+              )
+            : "") +
+          "<p>Updates both sides and contact QR codes. Sample portraits are hidden for other names. Select the frame to upload your own photo.</p>" +
           fields
             .map((k) =>
               input("record." + k, k[0].toUpperCase() + k.slice(1), record()[k], "text", 'maxlength="180"'),
@@ -787,8 +892,10 @@
         for (const id of ids) {
           const f = await R.file(await R.scene(doc, id, row), b, dpi, fmt);
           total += f.size;
-          if (total > 160000000) throw Error("Export exceeds 160 MB. Use a smaller batch or lower resolution.");
-          if (zip) zip.file(`${String(Math.floor(i / ids.length) + 1).padStart(3, "0")}-${sides[id]}.${fmt}`, f);
+          if (total > 160000000)
+            throw Error("Export exceeds 160 MB. Use a smaller batch or lower resolution.");
+          if (zip)
+            zip.file(`${String(Math.floor(i / ids.length) + 1).padStart(3, "0")}-${sides[id]}.${fmt}`, f);
           else blob = f;
           progress(++i);
         }
@@ -853,6 +960,7 @@
         const e = selectedImage();
         checkpoint();
         delete e.asset;
+        delete e.sampleId;
         Object.assign(e, props, { profile: true });
         refresh(false);
       } else if (mode === "background") {
@@ -878,8 +986,9 @@
     return e;
   }
   async function processImage(mode) {
-    const e = selectedImage(),
-      im = await R.source(e),
+    const e = selectedImage();
+    if (R.missingPortrait(e, record())) throw Error("Replace the hidden sample with your own photo first.");
+    const im = await R.source(e),
       w = im.width,
       h = im.height;
     if (mode === "extract") {
@@ -975,6 +1084,7 @@
       }
     }
     checkpoint();
+    if (e.asset != null) e.sampleId = e.asset;
     delete e.asset;
     e.src = c.toDataURL();
     e.w *= c.width / w;
@@ -989,6 +1099,27 @@
     const row = (r) => fields.every((k) => typeof r[k] === "string" && r[k].length <= 180);
     const color = (s) => typeof s === "string" && /^#[\da-f]{6}$/i.test(s);
     const id = (v, n) => Number.isInteger(v) && v >= 0 && v < n;
+    const legacyNames = [
+      "Mira Ellis",
+      "Alex Morgan",
+      "Nadia Khan",
+      "Lena Rivers",
+      "Sara Chen",
+      "Daniel West",
+    ];
+    if (
+      id(d.id, 2000000) &&
+      d.record?.email === "hello@example.com" &&
+      d.record.name === legacyNames[L.tuple(d.id)[1] % 6] &&
+      Array.isArray(d.faces) &&
+      d.faces.some(
+        (f) =>
+          Array.isArray(f.layers) &&
+          f.layers.some((e) => e.type === "image" && id(e.asset, 12) && !e.portraitVersion),
+      )
+    ) {
+      d.record.name = L.sample(d.id).name;
+    }
     function layer(e) {
       if (
         !["image", "text", "qr", "rect", "art", "ellipse", "polygon"].includes(e.type) ||
@@ -1005,7 +1136,13 @@
         !num(e.zoom ?? 1, 1, 4)
       )
         return false;
-      if (e.type === "image" && e.asset != null) return id(e.asset, L.photos.length) && !e.src;
+      if (e.type === "image" && e.asset != null) {
+        if (!e.portraitVersion && id(e.asset, 12)) {
+          const match = L.portraits.findIndex((p) => p.name === d.record.name);
+          Object.assign(e, profile(match < 0 ? e.asset % 2 : match));
+        }
+        return id(e.asset, L.photos.length) && !e.src;
+      }
       if (e.type === "image")
         return (
           typeof e.src === "string" &&
@@ -1015,7 +1152,8 @@
         );
       if (e.type === "art") return id(e.art, L.elements);
       if (e.type === "polygon") return id(e.sides, 49) && e.sides >= 3;
-      if (e.type === "text") return fontMap.has(e.font) && typeof e.value === "string" && e.value.length <= 250;
+      if (e.type === "text")
+        return fontMap.has(e.font) && typeof e.value === "string" && e.value.length <= 250;
       if (e.type === "qr")
         return (
           ["L", "M", "Q", "H"].includes(e.level) &&
@@ -1178,7 +1316,13 @@
       chosen = items.map((t) => {
         if (t.group && !groupMap.has(t.group)) groupMap.set(t.group, crypto.randomUUID());
         return (
-          all.push({ ...t, group: groupMap.get(t.group) || null, background: false, x: t.x + 2, y: t.y + 2 }) - 1
+          all.push({
+            ...t,
+            group: groupMap.get(t.group) || null,
+            background: false,
+            x: t.x + 2,
+            y: t.y + 2,
+          }) - 1
         );
       });
     }
@@ -1221,7 +1365,8 @@
           2;
       items.forEach((t) => (t[p] += shift));
     }
-    for (const t of layers()) if (t.group && !layers().some((o) => o !== t && o.group === t.group)) t.group = null;
+    for (const t of layers())
+      if (t.group && !layers().some((o) => o !== t && o.group === t.group)) t.group = null;
     refresh(["Layers", "Images", "QR"].includes(tab));
   }
   function preview(i) {
@@ -1262,6 +1407,7 @@
         page += i;
         gallery(false);
         $("panel").scrollTop = 0;
+        $("list").querySelector("input")?.focus({ preventScroll: true });
         break;
       case "fp":
         fontPage += i;
@@ -1288,7 +1434,9 @@
         panel();
         break;
       case "favorite":
-        favorites = favorites.includes(doc.id) ? favorites.filter((x) => x !== doc.id) : [doc.id, ...favorites];
+        favorites = favorites.includes(doc.id)
+          ? favorites.filter((x) => x !== doc.id)
+          : [doc.id, ...favorites];
         try {
           localStorage.setItem(draftKey + ".stars", JSON.stringify(favorites));
         } catch {}
@@ -1311,6 +1459,9 @@
       case "design":
         checkpoint();
         applyDesign(i);
+        box
+          .querySelectorAll(".tile")
+          .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.do === "design:" + i)));
         chosen = [];
         side = 0;
         refresh(false);
@@ -1430,7 +1581,11 @@
         });
         break;
       case "fitqr": {
-        const props = { value: val("qrvalue"), vcard: val("qrtype") === "Contact vCard", level: val("level") };
+        const props = {
+          value: val("qrvalue"),
+          vcard: val("qrtype") === "Contact vCard",
+          level: val("level"),
+        };
         R.qr(props, record());
         const back = doc.faces[1].layers;
         if (
@@ -1485,7 +1640,11 @@
       }
       case "qr":
       case "replace": {
-        const props = { value: val("qrvalue"), vcard: val("qrtype") === "Contact vCard", level: val("level") };
+        const props = {
+          value: val("qrvalue"),
+          vcard: val("qrtype") === "Contact vCard",
+          level: val("level"),
+        };
         R.qr(props, record());
         if (k === "replace" && e?.type === "qr" && !e.locked) {
           checkpoint();
@@ -1506,28 +1665,38 @@
         choose(
           "image/*",
           async (files) => {
+            if (k === "replacePhoto" && files.length !== 1) throw Error("Choose one replacement photo.");
             if (files.length > 12) throw Error("Choose up to 12 images.");
             for (const [j, file] of files.entries()) await importPhoto(file, k, j);
           },
-          true,
+          k !== "replacePhoto",
         );
         break;
       case "stock": {
-        const [focusX, focusY] = L.photos[i],
-          props = { asset: i, focusX, focusY, zoom: 1 };
-        if (val("stockMode") === "Background") {
+        if (teamIndex >= 0) throw Error("Choose the main contact before adding a sample portrait.");
+        const props = profile(i),
+          mode = val("stockMode");
+        const target = mode === "Replace selected" ? selectedImage() : null;
+        if (
+          !L.portraits.some((p) => p.name === doc.record.name) &&
+          !confirm("Change the contact name to " + L.portraits[i].name + " and use their portrait?")
+        )
+          return;
+        if (mode === "New layer") add("image", "Photograph", props);
+        else {
           checkpoint();
-          setBackground(props);
-          refresh();
-        } else if (val("stockMode") === "Replace selected") {
-          const target = selectedImage();
-          checkpoint();
-          delete target.src;
-          delete target.pw;
-          delete target.ph;
-          Object.assign(target, props);
-          refresh(false);
-        } else add("image", "Photograph", props);
+          if (mode === "Background") setBackground(props);
+          else {
+            delete target.sampleId;
+            delete target.src;
+            delete target.pw;
+            delete target.ph;
+            Object.assign(target, props);
+          }
+        }
+        doc.record.name = L.portraits[i].name;
+        syncPortraits();
+        refresh();
         break;
       }
       case "editBg": {
@@ -1687,6 +1856,15 @@
       }
       return;
     }
+    if (key === "profileName") {
+      if (v !== "" && teamIndex < 0) {
+        checkpoint();
+        doc.record.name = L.portraits[+v].name;
+        syncPortraits();
+        refresh();
+      }
+      return;
+    }
     if (key === "service") {
       if (+v >= 0) {
         checkpoint();
@@ -1711,8 +1889,9 @@
       page = 0;
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => gallery(), 115);
-    } else if (key === "fq" || key === "category") {
+    } else if (key === "fq" || key === "category" || key === "fontStyle") {
       if (key === "fq") fontQuery = v;
+      else if (key === "fontStyle") fontStyle = v;
       else category = v;
       fontPage = 0;
       fonts();
@@ -1721,7 +1900,13 @@
       artPage = 0;
       vectors();
     } else if (key === "field" && fields.includes(v)) {
-      add("text", v, { value: `{{${v}}}`, font: "dm-sans", align: "center", w: doc.w * 0.5, h: doc.h * 0.07 });
+      add("text", v, {
+        value: `{{${v}}}`,
+        font: "dm-sans",
+        align: "center",
+        w: doc.w * 0.5,
+        h: doc.h * 0.07,
+      });
       el.selectedIndex = 0;
     } else if (key === "member") {
       teamIndex = +v;
@@ -1739,8 +1924,10 @@
       checkpoint(key);
       const prop = key.split(".")[1];
       if (key === "bg") face().bg = v;
-      else if (key.startsWith("record.")) record()[prop] = v;
-      else
+      else if (key.startsWith("record.")) {
+        record()[prop] = v;
+        if (prop === "name") syncPortraits();
+      } else
         for (const j of chosen) {
           const e = layers()[j];
           if (e.locked) continue;
@@ -1768,6 +1955,7 @@
       if (pg === "pg") {
         page = v;
         gallery(false);
+        $("panel").scrollTop = 0;
       }
       if (pg === "fp") {
         fontPage = v;
@@ -1906,6 +2094,24 @@
   );
   box.addEventListener("keydown", (ev) => {
     if (working || drag || $("dialog").open || ev.target.matches("select,input,textarea")) return;
+    if (ev.target.matches(".tile")) {
+      const tiles = [...$("list").querySelectorAll(".tile")],
+        index = tiles.indexOf(ev.target);
+      const columns = tiles.filter((t) => t.offsetTop === tiles[0].offsetTop).length;
+      const next = {
+        ArrowDown: index + columns,
+        ArrowUp: index - columns,
+        ArrowLeft: index - 1,
+        ArrowRight: index + 1,
+        Home: 0,
+        End: tiles.length - 1,
+      }[ev.key];
+      if (next !== undefined) {
+        ev.preventDefault();
+        tiles[clamp(next, 0, tiles.length - 1)].focus();
+      }
+      return;
+    }
     const mod = ev.ctrlKey || ev.metaKey,
       k = ev.key.toLowerCase();
     if (k === "escape" && box.classList.contains("expanded")) {
@@ -1944,7 +2150,7 @@
   async function start() {
     box.tabIndex = -1;
     box.querySelector("[data-key=size]").setAttribute("aria-label", "Card size");
-    fontList = await fetch(root + "fonts/catalog.json").then((r) => r.json());
+    fontList = await fetch(root + "fonts/catalog.json?v=4").then((r) => r.json());
     fontMap = new Map(fontList.map((row) => [row[0], row]));
     let status = "Ready · edit your details in Contact";
     try {

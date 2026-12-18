@@ -16,9 +16,9 @@ for (const [id, name, genre, version, base] of fonts) {
   files.add(hash(data));
   assert(fs.existsSync("fonts/" + (base || id) + ".txt"), id);
 }
-assert.equal(names.size, 3000);
+assert.equal(names.size, 4000);
 assert.equal(new Set(fonts.map(([id, , , , family]) => family || id)).size, 1470);
-assert.equal(files.size, 3000);
+assert.equal(files.size, 4000);
 console.log(files.size, "distinct files with notices");
 for (let i = 0; i < 500000; i++) {
   assert.equal(L.encode(...L.decode(i)), i);

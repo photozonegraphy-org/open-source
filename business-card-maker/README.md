@@ -14,7 +14,7 @@ Copy this directory with its assets, fonts, vendor and src folders. Serve it ove
 
 The [gallery](https://opensource.photozonegraphy.com/business-card-maker/templates.html) shows up to 300 cards per page. The order changes on a fresh visit. The preview lets you switch sides, compare 40 related cards, star a design and copy an editor link. That link carries the public template ID and paper size only. Your edits stay in your project.
 
-Design recipes combine a photo treatment, service, color and typeface. Enter a brief to rank matches on the device with MiniLM, or use the regular filters without a model. The profile names and contact details are illustrative. Replace the sample portraits and contact details before printing. Photos do not imply employment or endorsement.
+Design recipes combine a photo treatment, service, color and typeface. Enter a brief to rank matches on the device with MiniLM, or use the regular filters without a model. The editor shows up to 60 mixed cards per page. Choose With photos, Without photos or Typography to narrow the list. The Contact panel can switch between the two named samples. A different contact name hides sample portraits, including on imported team rows. Upload your own image using Replace photo. Roles and contact details are illustrative. Replace the sample portraits and contact details before printing. Photos do not imply employment or endorsement.
 
 Use Images to add a background or upload up to 12 browser-readable images together. Backgrounds extend into bleed and lock automatically. Adjust their strength under Images. Select an image to replace it while keeping its position, move the focal point, change zoom or switch between a rectangle and an oval.
 
@@ -38,9 +38,9 @@ SVG retains outlined text and vector graphics. PNG and JPEG use the requested pi
 ## Catalog and implementation
 
 - `src/catalog.js` contains 20 front compositions, 25 motif collections, 40 color pairs and 25 sector variations. The first 500,000 template IDs are combinations generated from those dimensions. Each ID maps to a two-sided card. Variations share visual components. A sector influences the vector geometry and contact arrangement. The editor uses your own details for every industry.
-- `src/collections.js` preserves the original IDs and adds 1,500,000 combinations of 20 photo compositions, 30 photo and font treatments, 100 color pairs and 25 sample service profiles. The catalog generates card layers on demand. Some layouts converge at portrait and square sizes.
+- `src/collections.js` preserves the original IDs and adds 1,500,000 combinations of 20 photo compositions, 30 photo and font treatments, 100 color pairs and 25 sample service profiles. Four typography layouts add 300,000 more combinations. The catalog generates card layers on demand. Some layouts converge at portrait and square sizes.
 - Graphics generates 10,000 parameter combinations in each of the 25 geometric collections, for 250,000 SVG path variations.
-- `fonts/catalog.json` describes 3,000 distinct Latin WOFF faces across 1,470 families. Files load as needed.
+- `fonts/catalog.json` describes 4,000 distinct Latin WOFF faces across 1,470 families. Files load as needed.
 - `src/render.js` shares drawing geometry between preview, raster, SVG and PDF. Positions are in millimeters. `src/app.js` handles editor state and interactions. `src/ai.js` runs inference in a dedicated worker.
 
 ## Privacy and hosting
@@ -51,6 +51,6 @@ A local draft includes contact and team data and images. Larger photo projects u
 
 ## Tests
 
-Run `node tests/catalog.cjs` for ID round trips, vector path hashes, font parsing and license presence, and text placement checks across preset sizes. Run `node tests/collections.cjs` for the two million ID traversal and 120,000 size and geometry checks. Run `node tests/editor.cjs` with Playwright Core available to Node and Chrome installed. This test intercepts requests locally and writes test outputs into the ignored dev directory.
+Run `node tests/catalog.cjs` for ID round trips, vector path hashes, font parsing and license presence, and text placement checks across preset sizes. Run `node tests/collections.cjs` for the 2.3 million ID traversal and 144,000 size and geometry checks. Run `node tests/editor.cjs` with Playwright Core available to Node and Chrome installed. This test intercepts requests locally and writes test outputs into the ignored dev directory.
 
 PhotoZone code and original designs use the [MIT license](LICENSE). Fonts, models and libraries have separate [terms](THIRD_PARTY_NOTICES.md).
