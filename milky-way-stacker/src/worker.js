@@ -3,8 +3,8 @@ function milkyWorker(root) {
   const E = milkyEngine(),
     codec = milkyCodec(),
     phase = (phase) => postMessage({ phase });
-  let session, stored;
-  async function sky({ image, base, runtime, exposure }) {
+  let session;
+  async function sky({ image, base, runtime, exposure, index }) {
     if (!session) {
       postMessage({ phase: "Loading sky detector · 55 MB on first use" });
       importScripts(runtime + "ort.wasm.min.js");
@@ -40,7 +40,7 @@ function milkyWorker(root) {
       [session.outputNames[0]],
     );
     const mask = Uint8ClampedArray.from(outputs[session.outputNames[0]].data, (v) => 255 * v);
-    postMessage({ mask }, [mask.buffer]);
+    postMessage({ mask, ref: index }, [mask.buffer]);
   }
 
   let frames = [],
@@ -53,7 +53,8 @@ function milkyWorker(root) {
     result,
     mask,
     plane,
-    flags;
+    matching,
+    interrupted = false;
   async function camera(file) {
     const blob = URL.createObjectURL(
       new Blob(["import " + JSON.stringify(root + "image-converter/vendor/raw/worker.js")], {
@@ -236,7 +237,7 @@ function milkyWorker(root) {
   }
   async function load(o) {
     frames = [];
-    result = mask = plane = null;
+    result = mask = plane = matching = null;
     w = h = 0;
     format = "";
     if (o.demo) {
@@ -269,55 +270,124 @@ function milkyWorker(root) {
     const data = frames[index].data;
     return E.tone(data, w, h, mask, plane, o);
   }
-  function run(o) {
+  // Only changes to the source frames, star controls or sky mask invalidate
+  // registration. Excluded frames keep their fits so they can be restored.
+  async function run(o) {
+    interrupted = false;
     result = null;
     ref = o.ref;
-    mask = o.mask;
-    if (mask.length !== w * h) throw Error("Redraw the sky mask.");
+    if (o.mask) mask = o.mask;
+    if (!mask || mask.length !== w * h) throw Error("The sky mask needs to be redrawn.");
+    const key = [o.maskVersion, ref, o.threshold, o.minStars, o.affine].join("/");
+    if (matching?.key !== key) matching = { key, fits: [] };
+    const { fits } = matching;
     const order = [ref, ...frames.map((_, i) => i).filter((i) => i !== ref)],
       stats = [],
       accepted = [];
-    let anchors;
+    // Give the worker message loop time to receive a newer edit. Never publish
+    // a partially processed image or allow it to become the export source.
+    let last = performance.now();
+    async function checkpoint() {
+      if (performance.now() - last > 40) {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        last = performance.now();
+      }
+      if (interrupted) return true;
+    }
     for (const i of order) {
       const { data } = frames[i];
       if (o.off.includes(i) && i !== ref) {
         stats[i] = { reason: "Excluded" };
         continue;
       }
-      phase("Matching stars · " + (i + 1) + " / " + frames.length);
-      const stars = E.find(data, w, h, mask, o.threshold);
-      if (i === ref) anchors = stars;
-      const fit =
-        i === ref
-          ? { t: E.identity, n: stars.length, angle: 0, rms: 0, dx: 0, dy: 0, matched: stars }
-          : E.align(anchors, stars, w, h, o);
-      stats[i] = { ...fit, detected: stars.length, stars };
+      if (!fits[i]) {
+        if (await checkpoint()) return postMessage({ interrupted: true });
+        phase("Matching stars · " + (i + 1) + " / " + frames.length);
+        const stars = E.find(data, w, h, mask, o.threshold);
+        const fit =
+          i === ref
+            ? { t: E.identity, n: stars.length, angle: 0, rms: 0, dx: 0, dy: 0 }
+            : E.align(fits[ref].stars, stars, w, h, o);
+        fits[i] = { ...fit, detected: stars.length, stars };
+      }
+      const fit = (stats[i] = fits[i]);
       if (fit.t) accepted.push({ data, t: fit.t });
     }
-    plane = E.gradient(frames[ref].data, w, h, mask);
-    postMessage({ stats, reference: preview(ref, o) });
-    if (accepted.length < 2)
-      throw Error(
-        "No matching exposures. Inspect Stars, exclude landscape, lower the threshold or pick a clearer reference.",
+    if (accepted.length < 2) {
+      plane = E.gradient(frames[ref].data, w, h, mask);
+      const reference = preview(ref, o);
+      postMessage(
+        {
+          stats,
+          reference,
+          action: "run",
+          error:
+            "No matching exposures. Check the sky mask, lower the detection threshold or include more frames.",
+        },
+        [reference.buffer],
       );
-    result = E.stack(accepted, w, h, mask, o, (v) =>
-      phase("Stacking " + accepted.length + " frames · " + Math.round(v * 100) + "%"),
-    );
+      return;
+    }
+    const draft = o.action === "draft";
+    const step = draft ? Math.max(1, Math.ceil(Math.sqrt((w * h * accepted.length) / 900000))) : 1;
+    const rows = E.stackRows(accepted, w, h, mask, o, step);
+    for (;;) {
+      if (await checkpoint()) return postMessage({ interrupted: true });
+      const row = rows.next();
+      if (row.done) {
+        result = row.value;
+        break;
+      }
+      phase("Stacking " + accepted.length + " frames · " + Math.round(row.value * 100) + "%");
+    }
+    if (draft) {
+      const width = Math.ceil(w / step),
+        height = Math.ceil(h / step);
+      const sky = new Uint8Array(width * height);
+      for (let y = 0, k = 0; y < h; y += step) for (let x = 0; x < w; x += step) sky[k++] = mask[y * w + x];
+      const field = o.pollution
+        ? E.gradient(result.out, width, height, sky)
+        : [
+            [0, 0, 0],
+            [0, 0, 0],
+            [0, 0, 0],
+          ];
+      const pixels = E.tone(result.out, width, height, sky, field, o);
+      const { rejected, coverage } = result;
+      result = null;
+      postMessage(
+        {
+          draft: true,
+          width,
+          height,
+          pixels,
+          coverage,
+          rejected,
+          count: accepted.length,
+          stars: fits[ref].stars,
+          ref,
+        },
+        [pixels.buffer, coverage.buffer, rejected.buffer],
+      );
+      return;
+    }
     plane = E.gradient(result.out, w, h, mask);
-    postMessage({
+    render(o, {
+      stats,
       coverage: result.coverage,
       rejected: result.rejected,
       total: result.totalRejected,
       partial: result.partial,
       count: accepted.length,
     });
-    render(o);
   }
-  function render(o) {
-    if (!result) throw Error("Run alignment first.");
+  function render(o, analysis) {
+    if (!result) throw Error("No completed stack.");
     const after = E.tone(result.out, w, h, mask, plane, o),
       before = preview(ref, o);
-    postMessage({ after, before }, [after.buffer, before.buffer]);
+    const transfer = [after.buffer, before.buffer];
+    if (analysis) transfer.push(analysis.coverage.buffer, analysis.rejected.buffer);
+    postMessage({ after, before, analysis }, transfer);
   }
   async function save(o) {
     if (!result) throw Error("Stack frames first.");
@@ -336,8 +406,12 @@ function milkyWorker(root) {
         case "load":
           await load(o);
           break;
+        case "interrupt":
+          interrupted = true;
+          break;
+        case "draft":
         case "run":
-          run(o);
+          await run(o);
           break;
         case "render":
           render(o);
@@ -363,6 +437,7 @@ function milkyWorker(root) {
             base: root + "star-trail-stacking/",
             runtime: root + "bg-remover/vendor/",
             exposure: o.skyEV,
+            index: o.ref,
           });
           break;
         }

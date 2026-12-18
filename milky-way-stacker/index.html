@@ -66,6 +66,7 @@
             "featureList": [
               "Stack 2 to 60 images",
               "Automatic star registration",
+              "Live previews with automatic sky mask updates",
               "Tripod foreground protection",
               "Optional on-device AI sky segmentation",
               "Sky and foreground brushes",
@@ -95,7 +96,7 @@
                 "name": "How do I stack the Milky Way on a tripod?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Open 2–60 consecutive photos with the same framing, focus, dimensions and exposure. Choose a sharp middle frame. Set the sky boundary just above the landscape, then brush around trees and peaks. Align and stack again. Compare at 100% and check the report before exporting."
+                  "text": "Open 2–60 consecutive photos with the same framing, focus, dimensions and exposure. Choose a sharp middle frame. Set the sky boundary just above the landscape, then brush around trees and peaks. The stack updates automatically. Compare at 100% and check the report before exporting."
                 }
               },
               {
@@ -176,11 +177,11 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="./src/style.css?v=1" />
-    <script defer src="./src/engine.js?v=1"></script>
+    <link rel="stylesheet" href="./src/style.css?v=2" />
+    <script defer src="./src/engine.js?v=2"></script>
     <script defer src="./src/codec.js?v=1"></script>
-    <script defer src="./src/worker.js?v=1"></script>
-    <script defer src="./src/app.js?v=1"></script>
+    <script defer src="./src/worker.js?v=2"></script>
+    <script defer src="./src/app.js?v=2"></script>
   </head>
   <body class="mw-page">
     <main class="mw-shell">
@@ -313,15 +314,20 @@
               </details>
             </div>
             <div class="mw-options" id="sky" hidden>
-              <button id="detect">Detect sky with AI</button>
+              <button id="detect" aria-pressed="false">Enable AI sky mask</button>
               <p>
-                Optional local model and runtime · about 55 MB on first use. Review the teal overlay before
-                stacking.
+                Optional local model and runtime · about 55 MB on first use. Enable once to follow reference
+                and AI exposure changes automatically.
               </p>
               <label>
                 AI input exposure (EV)
                 <output id="skyEVOut" for="skyEV">1</output>
                 <input id="skyEV" type="range" min="0" max="4" step="0.25" value="1" />
+              </label>
+              <label>
+                Sky edge offset (%)
+                <output id="edgeOffsetOut" for="edgeOffset">0</output>
+                <input id="edgeOffset" type="range" min="-25" max="25" step="0.5" value="0" />
               </label>
               <label>
                 Sky above horizon (%)
@@ -355,12 +361,12 @@
                 </select>
               </label>
               <p>
-                Set the horizon to 100% for sky-only images. Moving it replaces the example or AI boundary.
-                Brush corrections take priority.
+                The teal overlay marks the sky over the live result. In manual mode use 100% for sky-only
+                images. Brush corrections stay in place when the AI boundary changes.
               </p>
             </div>
             <div class="mw-options" id="adjust" hidden>
-              <p>Applied equally to both comparison views. Exports use these settings.</p>
+              <p>Edits appear in both views. Download becomes available when the full preview is ready.</p>
               <label>
                 Sky gradient removal (%)
                 <output id="pollutionOut" for="pollution">0</output>
@@ -410,8 +416,8 @@
               </p>
               <h2>Optional calibration</h2>
               <p>
-                Use matching dimensions and settings. Load calibration frames before opening lights or reload
-                afterward.
+                Use matching dimensions and settings. Adding or clearing calibration files automatically
+                reprocesses your lights.
               </p>
               <div class="cal">
                 <input
@@ -449,11 +455,11 @@
                 <span id="biasCount"></span>
                 <button id="biasClear" aria-label="Clear bias">Clear</button>
               </div>
-              <button id="reload">Reload with file settings</button>
+              <button id="retry" hidden>Retry loading lights</button>
               <p id="sourceInfo"></p>
             </div>
             <div class="mw-bar run">
-              <button id="run" class="fill">Align &amp; stack</button>
+              <span id="live">Live preview</span>
               <button id="reset">Reset edits</button>
             </div>
           </aside>
@@ -483,8 +489,9 @@
             </table>
           </div>
           <p>
-            Choose an exposure to inspect its stars. Uncheck poor frames and stack again. Shifts map the
-            center of the reference to each exposure. RMS measures the fit of matched stars in working pixels.
+            Choose an exposure to inspect its stars. Uncheck poor frames to update the stack automatically.
+            Shifts map the center of the reference to each exposure. RMS measures the fit of matched stars in
+            working pixels.
           </p>
         </div>
       </section>
@@ -520,7 +527,7 @@
           <p>
             Open 2–60 consecutive photos with the same framing, focus, dimensions and exposure. Choose a sharp
             middle frame. Set the sky boundary just above the landscape, then brush around trees and peaks.
-            Align and stack again. Compare at 100% and check the report before exporting.
+            The stack updates automatically. Compare at 100% and check the report before exporting.
           </p>
         </div>
         <div>

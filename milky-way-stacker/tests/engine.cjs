@@ -70,6 +70,28 @@ for (const [method, expected] of [
   assert(r.out.every((v) => v === expected));
   assert.equal(r.totalRejected, method === "clip" ? m : 0);
 }
+// Draft pixels must agree exactly with the corresponding full-resolution
+// samples, including partial rows and masked ground.
+for (const stride of [2, 3, 5, 7]) {
+  const options = { method: "clip", ground: "mean" };
+  const cut = mask.slice();
+  cut.fill(0, Math.floor(m * 0.66));
+  const full = E.stack(frames, w, h, cut, options);
+  const iter = E.stackRows(frames, w, h, cut, options, stride);
+  let step;
+  do {
+    step = iter.next();
+  } while (!step.done);
+  const draft = step.value;
+  assert.equal(draft.coverage.length, Math.ceil(w / stride) * Math.ceil(h / stride));
+  for (let y = 0, k = 0; y < h; y += stride)
+    for (let x = 0; x < w; x += stride, k++) {
+      const i = y * w + x;
+      assert.equal(draft.coverage[k], full.coverage[i]);
+      assert.equal(draft.rejected[k], full.rejected[i]);
+      for (let j = 0; j < 3; j++) assert.equal(draft.out[k * 3 + j], full.out[i * 3 + j]);
+    }
+}
 const shifted = [
   { data: rgb(4000), t: E.identity },
   { data: rgb(6000), t: [1, 0, 1, 0, 1, 0] },

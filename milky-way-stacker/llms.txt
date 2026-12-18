@@ -8,6 +8,8 @@ Free open-source browser tool to align the stars in 2–60 short night exposures
 
 ## Capabilities
 
+- Automatic live preview for edits, frame selections, masks and calibration changes. Enable AI once to follow the reference and AI input exposure. Sampled drafts can appear during a drag. Only the finished working image can be exported.
+
 - Local matching of up to 160 detected points per frame, automatic shift, rotation and scale correction, optional affine alignment, selectable reference, manual exclusion and per-exposure CSV.
 - Fixed foreground by reference or tripod average. Horizon slider, sky brush, manual foreground protection and optional local AI sky detection. AI downloads about 55 MB including runtime on first use.
 - Mean, median and robust sigma-clipped average for transient trail reduction. Optional averaged dark, flat and bias masters. Matched linear data is preferable. Mask and calibration controls require review.

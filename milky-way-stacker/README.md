@@ -8,9 +8,15 @@ Stack a burst of still night photos on this device. The built-in example is gene
 
 1. Capture short consecutive exposures on a steady tripod with identical focus, dimensions and settings. Prefer five or more lights for outlier rejection. Add any matching calibration sets under Files first.
 2. Open 2–60 lights. The middle exposure is the initial reference. Choose another if its stars are sharper. Keep a copy of your source files.
-3. Review Stars and Sky. The first pass assumes a 72% sky boundary on imported images. Drag the horizon, paint corrections or request AI detection. Keep trees, lights and terrain out of the sky. Use 100% for sky-only frames. The AI boundary can miss dark features. Choosing a new reference resets AI detection.
-4. Stack again after a mask or method change. Use Reference for moving foregrounds and Average on tripod for a completely still landscape. Review the table for low pair counts or unusually large shifts. Exclude questionable exposures. The CSV records the latest run.
+3. Review Stars and Sky. The first pass assumes a 72% sky boundary on imported images. Drag the horizon, paint corrections or request AI detection. Keep trees, lights and terrain out of the sky. Use 100% for sky-only frames. The AI boundary can miss dark features. Enable AI once to refresh detection when the reference, AI exposure or source files change. The AI edge offset, feather and brush controls work on the detected boundary. Switch AI off to return to the manual horizon.
+4. The preview updates automatically after each edit. Use Reference for moving foregrounds and Average on tripod for a completely still landscape. Review the table for low pair counts or unusually large shifts. Uncheck questionable exposures to remove them from the stack. The CSV records the latest run.
 5. In Develop, lift faint tones with the asinh control and reduce gradients slowly. View Coverage for partial overlap and Rejections for discarded samples. Inspect corners and horizons at 100% before saving.
+
+## Live editing
+
+The editor queues the latest settings and keeps the current view, pan, zoom and comparison divider in place. Tone adjustments reuse the current stack. Blend changes reuse star fits. The sky model runs only when enabled and its inputs change. Updating calibration files or working resolution rereads the selected lights and scales existing brush strokes to the new dimensions.
+
+During continuous slider movement, the Preview label marks a sampled draft. Each draft pixel uses the same aligned samples and rejection rules as the corresponding working pixel. Sky gradients and display detail can differ at this scale. The full working image is recomputed when movement stops. Download and cloud export stay unavailable until the finished image matches the current settings.
 
 ## Processing
 

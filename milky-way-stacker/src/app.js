@@ -14,6 +14,7 @@
       "floor",
       "minStars",
       "skyEV",
+      "edgeOffset",
       "horizon",
       "radius",
       "feather",
@@ -21,15 +22,22 @@
     ],
     files = { lights: [], darks: [], flats: [], bias: [] };
   let worker,
-    busy = false,
     loaded = false,
     valid = false,
     demo = true,
-    dirty = false,
-    rendering = false,
-    pending = false,
+    autoSky = false,
     sampleMask = false,
+    active = "",
+    pending = "",
     timer,
+    draftTimer,
+    draft,
+    maskVersion = 0,
+    sentMask = -1,
+    nextAnalysis,
+    fallbackView,
+    skyWarning = "",
+    interrupted = false,
     upload = false,
     w = 0,
     h = 0,
@@ -63,21 +71,27 @@
     $("status").classList.toggle("problem", error);
   }
   function sync() {
+    const busy = !!(active || pending),
+      locked = active === "save";
     box.classList.toggle("busy", busy);
-    for (const el of all("button,input,select")) el.disabled = busy;
-    if (demo) {
-      $("open").disabled = false;
-      $("lights").disabled = false;
-    }
-    if (rendering) for (const id of colors) $(id).disabled = false;
-    for (const el of all("[data-tab],#expand,#cancel,#fit,#actual,#split")) el.disabled = false;
+    $("live").textContent = busy ? "Updating preview…" : valid ? "Live preview" : "Waiting for a stack";
+    $("live").classList.toggle("updating", busy);
     $("cancel").hidden = !busy;
-    for (const el of all("[data-view],#ref,#run,#detect,#reset,[data-brush]")) el.disabled = busy || !loaded;
-    for (const el of all("#save,#cloud")) el.disabled = busy || !valid || dirty;
-    $("csv").disabled = busy || !stats.length || dirty;
-    $("reload").disabled = busy || !files.lights.length;
-    $("undo").disabled = busy || !strokes.length;
-    $("run").textContent = dirty ? "Update stack" : "Align & stack";
+    for (const el of all(".mw-options input,.mw-options select,.mw-options button,[data-brush],#reset")) {
+      el.disabled = locked || (!loaded && !el.closest("#inputs"));
+    }
+    for (const el of all("#open,#lights,#clear,#demo,#format")) el.disabled = locked;
+    for (const el of all("[data-view]")) el.disabled = !loaded;
+    for (const el of all("#save,#cloud")) el.disabled = busy || !valid;
+    for (const el of all("#rows button")) el.disabled = busy || !loaded;
+    $("csv").disabled = busy || !stats.length || !loaded;
+    $("undo").disabled = locked || !strokes.length || !loaded;
+    $("detect").setAttribute("aria-pressed", autoSky);
+    $("detect").textContent = autoSky ? "AI sky mask on" : "Enable AI sky mask";
+    $("skyEV").disabled = !autoSky || !loaded || locked;
+    $("edgeOffset").closest("label").hidden = !autoSky;
+    $("horizon").closest("label").hidden = autoSky;
+    $("retry").hidden = !!(loaded || busy || demo || !files.lights.length);
     for (const el of all("[data-view]")) el.setAttribute("aria-pressed", el.dataset.view === view);
     for (const el of all("[data-brush]")) el.setAttribute("aria-pressed", el.dataset.brush === brush);
     $("clipControls").hidden = $("method").value !== "clip";
@@ -87,15 +101,26 @@
       median: "Suppress transient lights by taking the middle value in each channel.",
     }[$("method").value];
     for (const el of all("[data-skip]")) el.disabled = true;
-    for (const el of all("[data-off]")) el.disabled = busy || +el.dataset.off === ref;
+    for (const el of all("[data-off]")) {
+      const i = +el.dataset.off;
+      el.disabled = locked || !loaded || i === ref;
+      el.checked = !off.has(i);
+    }
     for (const id of ["bias", "flats", "darks"]) $(id + "Count").textContent = files[id].length + " files";
   }
-  function stop() {
+  function stop(keepWorker = false) {
     clearTimeout(timer);
-    rendering = pending = false;
-    worker?.terminate();
-    worker = null;
-    loaded = busy = dirty = valid = false;
+    clearTimeout(draftTimer);
+    draftTimer = draft = null;
+    timer = null;
+    if (!keepWorker || active) {
+      worker?.terminate();
+      worker = null;
+    }
+    active = pending = skyWarning = "";
+    nextAnalysis = fallbackView = null;
+    sentMask = -1;
+    loaded = valid = false;
     stats = [];
     names = [];
     off.clear();
@@ -151,11 +176,70 @@
       type: $("format").value,
     };
   }
-  function send(action, extra = {}, message = "Working…") {
-    if (!worker || busy) return;
-    rendering = action === "render";
+  // One active job and one coalesced request. Earlier pipeline stages include
+  // every later stage, so a tone edit can never replace a pending mask or load.
+  const priority = { load: 4, sky: 3, run: 2, render: 1 };
+  function queue(action, delay = 0) {
+    if (!worker) return;
+    if (!pending || priority[action] > priority[pending]) pending = action;
+    else if (priority[pending] > priority[action]) {
+      sync();
+      return;
+    }
+    if (active === "run" && priority[pending] >= priority.run && !interrupted) {
+      interrupted = true;
+      worker.postMessage({ action: "interrupt" });
+    }
     clearTimeout(timer);
-    busy = true;
+    timer = null;
+    if (delay)
+      timer = setTimeout(() => {
+        timer = null;
+        flush();
+      }, delay);
+    // A sustained drag gets intermediate samples. A single click goes
+    // straight to the full pass once the short input window has elapsed.
+    if (pending === "run" && delay && after && !draftTimer) {
+      draftTimer = setTimeout(() => {
+        draftTimer = null;
+        if (timer && pending === "run" && !active && drag?.mode !== "paint")
+          send("draft", maskOptions(), "Previewing adjustments…");
+      }, 190);
+    }
+    sync();
+    if (!active) status("Updating preview…");
+    flush();
+  }
+  function maskOptions() {
+    const update = sentMask !== maskVersion;
+    sentMask = maskVersion;
+    return { maskVersion, mask: update ? mask : undefined };
+  }
+  function flush() {
+    if (active || !pending || timer || !worker || drag?.mode === "paint") return;
+    clearTimeout(draftTimer);
+    draftTimer = null;
+    let action = pending;
+    pending = "";
+    if (action === "sky" && !autoSky) action = "run";
+    if (action === "render" && !valid && !nextAnalysis) action = "run";
+    if (action === "load") {
+      send(
+        "load",
+        { ...(demo ? {} : files), demo, limit: num("limit") },
+        demo ? "Simulating nine exposures…" : "Reading exposures…",
+      );
+    } else if (action === "sky") {
+      send("sky", {}, "Updating the AI sky mask…");
+    } else if (action === "run") {
+      nextAnalysis = null;
+      send("run", maskOptions(), "Updating the stack…");
+    } else send("render", {}, "Updating preview…");
+  }
+  function send(action, extra = {}, message = "Working…") {
+    if (!worker || active) return;
+    active = action;
+    interrupted = false;
     sync();
     status(message);
     worker.postMessage({ ...options(), action, ...extra });
@@ -165,32 +249,26 @@
       status("Choose between 2 and 60 light frames.", true);
       return;
     }
-    stop();
+    stop(true);
     demo = example;
     view = "Compare";
     brush = "pan";
+    const exposure = num("skyEV");
     resetSettings();
+    if (autoSky) $("skyEV").value = $("skyEVOut").value = exposure;
     sampleMask = demo;
     if (demo) $("ground").value = "mean";
-    launch();
-    send(
-      "load",
-      { ...(demo ? {} : files), demo, limit: num("limit") },
-      demo ? "Simulating nine exposures…" : "Opening sequence…",
-    );
+    if (!worker) launch();
+    queue("load");
   }
-  function run() {
-    if (!loaded || busy) return;
-    valid = false;
-    stats = [];
-    frame = inspection = after = reject = coverage = null;
-    dirty = false;
-    $("metrics").replaceChildren();
-    $("rows").replaceChildren();
-    $("quality").textContent = "";
-    view = "Compare";
-    send("run", { mask }, "Looking for stars…");
-    draw();
+  function fileChanged() {
+    sync();
+    if (demo || !files.lights.length) {
+      status("File settings will apply when you open your lights.");
+      return;
+    }
+    if (!worker) launch();
+    queue("load", 180);
   }
   function surface(width = w, height = h) {
     const c = document.createElement("canvas");
@@ -198,15 +276,15 @@
     c.height = height;
     return c;
   }
-  function paint(data) {
-    const c = surface();
-    c.getContext("2d").putImageData(new ImageData(data, w, h), 0, 0);
+  function paint(data, width = w, height = h) {
+    const c = surface(width, height);
+    c.getContext("2d").putImageData(new ImageData(data, width, height), 0, 0);
     return c;
   }
-  function mapSurface(values, heat) {
-    const data = new Uint8ClampedArray(w * h * 4);
+  function mapSurface(values, heat, width = w, height = h, numFrames = count) {
+    const data = new Uint8ClampedArray(width * height * 4);
     for (let i = 0; i < values.length; i++) {
-      const t = values[i] / count,
+      const t = values[i] / numFrames,
         k = 4 * i;
       if (heat && t) {
         data[k] = 255;
@@ -221,52 +299,60 @@
         data[k + 3] = t ? 255 : 0;
       }
     }
-    return paint(data);
+    return paint(data, width, height);
   }
   function receive(m) {
     if (m.phase) {
-      status(m.phase);
+      if (!pending) status(m.phase);
       return;
     }
-    if (m.stats) {
-      stats = m.stats;
-      before = paint(m.reference);
-      report();
-      draw();
-      return;
-    }
-    if (m.coverage) {
-      count = m.count;
-      partial = m.partial;
-      total = m.total;
-      reject = mapSurface(m.rejected, true);
-      coverage = mapSurface(m.coverage, false);
-      return;
-    }
-    busy = false;
-    rendering = false;
-    if (pending && m.after) {
-      pending = false;
-      send("render", {}, "Updating preview…");
-      return;
-    }
-    pending = false;
-    if (m.error) {
-      if (m.action === "run") {
-        dirty = false;
-        valid = false;
-        view = "Stars";
+    const finished = active;
+    active = "";
+    if (finished === "draft") {
+      if (m.draft && pending === "run" && ref === m.ref) {
+        draft = {
+          image: paint(m.pixels, m.width, m.height),
+          stars: m.stars,
+          reject: mapSurface(m.rejected, true, m.width, m.height, m.count),
+          coverage: mapSurface(m.coverage, false, m.width, m.height, m.count),
+        };
+        draw();
       }
-      if (m.action === "render") valid = false;
-      sync();
-      status(m.error, true);
+      flush();
+      return;
+    }
+    if (finished === "sky" && pending === "sky" && autoSky && m.mask && m.ref === ref) {
+      // While dragging AI exposure, show the latest available boundary.
+      // Only the final boundary can trigger the exportable stack.
+      ai = m.mask;
+      buildMask();
       draw();
+    }
+    if (pending === "load" || (finished === "sky" && (pending === "sky" || !autoSky)) || m.interrupted) {
+      flush();
       return;
     }
     if (m.loaded) {
+      // Resolution changes reuse the edit session, including coordinates of
+      // painted strokes, the reference, exclusions and the viewport.
+      if (w && h && (m.w !== w || m.h !== h)) {
+        const dx = m.w / w,
+          dy = m.h / h;
+        for (const stroke of strokes) {
+          stroke.radius *= dx;
+          for (const point of stroke.points) {
+            point[0] *= dx;
+            point[1] *= dy;
+          }
+        }
+      }
       ({ w, h, names, sourceW, sourceH } = m);
+      if (!loaded && !stats.length) ref = Math.floor(names.length / 2);
       loaded = true;
-      ref = Math.floor(names.length / 2);
+      valid = false;
+      nextAnalysis = null;
+      sentMask = -1;
+      $("ref").replaceChildren();
       names.forEach((name, i) => $("ref").add(new Option(i + 1 + " · " + name, i)));
       $("ref").value = ref;
       $("filename").textContent =
@@ -279,17 +365,69 @@
         (sourceW !== w ? " · reduced from " + sourceW + " × " + sourceH : "");
       $("sourceInfo").textContent =
         m.format + " · " + sourceW + " × " + sourceH + " → " + w + " × " + h + " px";
-      buildMask();
-      fit();
-      run();
+      ai = null;
+      if (!autoSky) buildMask();
+      queue(autoSky ? "sky" : "run");
       return;
     }
-    if (m.mask) {
-      ai = m.mask;
-      sampleMask = false;
+    if (finished === "sky") {
+      if (m.error) {
+        autoSky = false;
+        ai = null;
+        skyWarning = "AI unavailable. Using the manual mask. " + m.error;
+      } else {
+        ai = m.mask;
+        skyWarning = "";
+      }
       buildMask();
-      setView("Mask");
-      changed("AI boundary ready. Check the teal sky and update the stack.");
+      draw();
+      queue("run");
+      return;
+    }
+    if (m.analysis) nextAnalysis = m.analysis;
+    if (pending === "render" && m.after) {
+      // Paint intermediate tones during a drag. Keep export locked until
+      // the latest tone settings have been rendered.
+      draft = null;
+      after = paint(m.after);
+      before = paint(m.before);
+      draw();
+    }
+    if (pending && finished !== "load" && !m.blob) {
+      if (m.error && finished === "run") valid = false;
+      flush();
+      return;
+    }
+    draft = null;
+    if (m.error) {
+      if (finished === "load") {
+        // A failed re-read leaves the worker with an incomplete sequence.
+        // A corrected file setting will start a fresh load.
+        clearTimeout(timer);
+        clearTimeout(draftTimer);
+        timer = draftTimer = null;
+        pending = "";
+        loaded = valid = false;
+        nextAnalysis = null;
+      }
+      if (finished === "run" || finished === "render") {
+        valid = false;
+        nextAnalysis = null;
+        after = coverage = reject = frame = inspection = null;
+        $("metrics").replaceChildren();
+        if (m.stats) {
+          stats = m.stats;
+          before = paint(m.reference);
+          report();
+        }
+        if (view !== "Mask" && view !== "Stars") {
+          fallbackView = view;
+          view = "Stars";
+        }
+      }
+      sync();
+      status(m.error, true);
+      draw();
       return;
     }
     if (m.pixels) {
@@ -299,11 +437,25 @@
       fit();
       status("Inspecting " + names[m.index] + " · " + stats[m.index].detected + " detections");
     } else if (m.after) {
+      if (nextAnalysis) {
+        const data = nextAnalysis;
+        nextAnalysis = null;
+        count = data.count;
+        partial = data.partial;
+        total = data.total;
+        stats = data.stats;
+        reject = mapSurface(data.rejected, true);
+        coverage = mapSurface(data.coverage, false);
+        report();
+      }
       after = paint(m.after);
       before = paint(m.before);
       frame = inspection = null;
+      if (fallbackView) {
+        view = fallbackView;
+        fallbackView = null;
+      }
       valid = true;
-      dirty = false;
       const good = stats.filter((r, i) => r.t && i !== ref),
         rms = Math.sqrt(good.reduce((s, r) => s + r.rms ** 2, 0) / good.length);
       $("metrics").replaceChildren();
@@ -314,7 +466,7 @@
         ["Partial coverage", ((partial * 100) / (w * h)).toFixed(1) + "%"],
         [
           "Sky mask",
-          sampleMask ? "Example" : (ai ? "AI" : num("horizon") + "%") + (strokes.length ? " + brush" : ""),
+          (ai ? "AI" : sampleMask ? "Example" : num("horizon") + "%") + (strokes.length ? " + brush" : ""),
         ],
         ["Output", w + " × " + h],
       ]) {
@@ -325,11 +477,12 @@
         $("metrics").append(div);
       }
       status(
-        count < names.length
-          ? "Stack complete. Review omitted exposures in the report."
-          : count === 2 && $("method").value === "clip"
-            ? "Two frames averaged. Add more lights to reject trails."
-            : "Stack complete. Drag the divider or zoom in to inspect the stars.",
+        skyWarning ||
+          (count < names.length
+            ? "Stack complete. Review omitted exposures in the report."
+            : count === 2 && $("method").value === "clip"
+              ? "Two frames averaged. Add more lights to reject trails."
+              : "Preview up to date. Drag the divider or zoom in to inspect the stars."),
       );
     } else if (m.blob) deliver(m.blob);
     sync();
@@ -337,6 +490,9 @@
   }
   function report() {
     const rows = $("rows");
+    const focus = rows.contains(document.activeElement)
+      ? document.activeElement.closest("tr")?.sectionRowIndex
+      : null;
     rows.replaceChildren();
     const values = [];
     stats.forEach((r, i) => {
@@ -370,6 +526,7 @@
       record.forEach((s, j) => (tr.insertCell().textContent = s == null ? "—" : s + (j === 4 ? "°" : "")));
       values.push([names[i], ...record]);
     });
+    if (focus != null) rows.rows[focus]?.querySelector("input")?.focus({ preventScroll: true });
     $("quality").textContent = stats.filter((r) => r.t).length + " of " + names.length + " usable";
     $("csv").onclick = () => {
       const csv = [
@@ -412,6 +569,7 @@
     }
   }
   function buildMask() {
+    maskVersion++;
     const base = surface(),
       b = base.getContext("2d", { willReadFrequently: true });
     b.fillStyle = "black";
@@ -426,7 +584,9 @@
         d.data[4 * i + 3] = 255;
       }
       g.putImageData(d, 0, 0);
-      b.drawImage(small, 0, 0, w, h);
+      const offset = Math.round((h * num("edgeOffset")) / 100);
+      if (offset > 0) b.fillRect(0, 0, w, offset);
+      b.drawImage(small, 0, offset, w, h);
     } else if (sampleMask) {
       const { ridge } = milkyEngine();
       for (let x = 0; x < w; x++) b.fillRect(x, 0, 1, Math.ceil(ridge(x, h)));
@@ -493,7 +653,11 @@
     ctx.clearRect(0, 0, W, H);
     const split = view === "Compare" && !!after;
     $("rightBadge").hidden = $("splitRow").hidden = !split;
-    $("badge").textContent = loaded ? "Aligning…" : busy ? "Preparing…" : "Open lights or try the example";
+    $("badge").textContent = loaded
+      ? "Aligning…"
+      : active || pending
+        ? "Preparing…"
+        : "Open lights or try the example";
     if (!before) return;
     const { x, y, ratio } = bounds(),
       ww = w * ratio,
@@ -503,7 +667,8 @@
     const place = (img) => {
       if (img) ctx.drawImage(img, x, y, ww, hh);
     };
-    const base = frame || ((view === "Stack" || view === "Reject") && after ? after : before);
+    const current = draft?.image || after;
+    const base = frame || (["Stack", "Reject", "Mask"].includes(view) && current ? current : before);
     place(base);
     let label = view;
     if (split) {
@@ -511,7 +676,7 @@
       ctx.beginPath();
       ctx.rect(pos, 0, W, H);
       ctx.clip();
-      place(after);
+      place(current);
       ctx.restore();
       ctx.fillStyle = "#fff";
       ctx.fillRect(pos - 1, 0, 2, H);
@@ -537,16 +702,16 @@
       }
     }
     if (view === "Reject") {
-      place(reject);
+      place(draft?.reject || reject);
       label = "Orange · rejected samples";
     }
     if (view === "Coverage") {
-      place(coverage);
+      place(draft?.coverage || coverage);
       label = "Brighter teal · more lights";
     }
     if (view === "Stars") {
       const r = stats[inspection ?? ref],
-        stars = r?.stars || [];
+        stars = (inspection == null && draft?.stars) || r?.stars || [];
       ctx.lineWidth = 1.3;
       ctx.strokeStyle = "#68ffe0";
       ctx.beginPath();
@@ -560,6 +725,7 @@
       ctx.stroke();
       label = stars.length + " stars · " + names[inspection ?? ref];
     }
+    if (draft && !frame && view !== "Reference") label += " · Preview";
     $("badge").textContent = label + " · " + Math.round(ratio * 100) + "%";
     canvas.style.cursor = view === "Mask" && brush !== "pan" ? "crosshair" : split ? "ew-resize" : "grab";
   }
@@ -582,7 +748,9 @@
       status("Align at least two exposures to see this view.");
       return;
     }
+    fallbackView = null;
     view = v;
+    ring.hidden = true;
     frame = inspection = null;
     sync();
     draw();
@@ -594,12 +762,10 @@
       el.setAttribute("aria-pressed", active);
     }
     if (loaded && key === "sky") setView("Mask");
-    if (loaded && key === "adjust" && after) setView("Compare");
+    if (loaded && after && (key === "adjust" || key === "combine") && view === "Mask") setView("Compare");
   }
-  function changed(message = "Settings changed. Update the stack to apply them.") {
-    dirty = true;
-    sync();
-    status(message);
+  function changed() {
+    queue("run", 150);
     draw();
   }
   function resetSettings() {
@@ -612,45 +778,36 @@
     $("split").value = 50;
   }
   function develop() {
-    clearTimeout(timer);
-    if (dirty || !valid) {
-      status("Update the stack to apply these adjustments.");
-      return;
-    }
-    $("save").disabled = true;
-    if ($("cloud")) $("cloud").disabled = true;
-    timer = setTimeout(() => send("render", {}, "Updating preview…"), 135);
+    if (loaded) queue("render");
   }
   for (const id of settings)
     $(id).oninput = () => {
       $(id + "Out").value = $(id).value;
-      if (rendering && colors.includes(id)) {
-        pending = true;
-        return;
-      }
-      if (!loaded || busy) return;
+      if (!loaded) return;
       if (colors.includes(id)) {
         develop();
         return;
       }
-      if (["radius", "skyEV"].includes(id)) return;
-      if (id === "horizon" || id === "feather") {
-        if (id === "horizon") {
-          ai = null;
-          sampleMask = false;
-        }
+      if (id === "radius") {
+        showRadius(canvas.clientWidth / 2, canvas.clientHeight / 2);
+        return;
+      }
+      if (id === "skyEV") {
+        if (autoSky && pending !== "sky") queue("sky", 120);
+        return;
+      }
+      if (["horizon", "edgeOffset", "feather"].includes(id)) {
+        if (id === "horizon") sampleMask = false;
         buildMask();
-        setView("Mask");
       }
       changed();
     };
-  for (const id of ["method", "motion", "ground", "balance"]) $(id).onchange = () => changed();
+  for (const id of ["method", "motion", "ground", "balance"]) $(id).onchange = changed;
   $("ref").onchange = () => {
     ref = num("ref");
     off.delete(ref);
-    ai = null;
-    buildMask();
-    run();
+    frame = inspection = null;
+    queue(autoSky ? "sky" : "run", 80);
   };
   $("neutral").onclick = () => {
     for (const id of colors) {
@@ -661,18 +818,29 @@
   };
   $("reset").onclick = () => {
     resetSettings();
-    ai = null;
     sampleMask = demo;
     if (demo) $("ground").value = "mean";
     strokes = [];
     off.clear();
     ref = Math.floor(names.length / 2);
     $("ref").value = ref;
-    buildMask();
+    view = "Compare";
+    fallbackView = null;
     fit();
-    run();
+    if (!autoSky) buildMask();
+    queue(autoSky ? "sky" : "run");
   };
-  $("detect").onclick = () => send("sky", {}, "Loading sky detector…");
+  $("detect").onclick = () => {
+    autoSky = !autoSky;
+    skyWarning = "";
+    ai = null;
+    if (autoSky) queue("sky");
+    else {
+      buildMask();
+      queue("run");
+      draw();
+    }
+  };
   $("undo").onclick = () => {
     strokes.pop();
     buildMask();
@@ -680,14 +848,12 @@
   };
   $("resetMask").onclick = () => {
     strokes = [];
-    ai = null;
-    sampleMask = false;
-    $("horizon").value = $("horizonOut").value = 72;
+    sampleMask = demo;
+    for (const id of ["horizon", "edgeOffset", "feather"])
+      $(id).value = $(id + "Out").value = $(id).defaultValue;
     buildMask();
-    setView("Mask");
     changed();
   };
-  $("run").onclick = run;
   $("open").onclick = () => $("lights").click();
   function loadFiles(list) {
     if (list.length < 2 || list.length > 60) {
@@ -706,27 +872,26 @@
     $(id).onchange = (e) => {
       files[id] = [...e.target.files];
       e.target.value = "";
-      sync();
-      status("Open lights or reload to use these calibration files.");
+      fileChanged();
     };
     $(id + "Clear").onclick = () => {
       files[id] = [];
-      sync();
-      status("Reload lights to update calibration.");
+      fileChanged();
     };
   }
-  $("limit").onchange = () => status("Resolution applies when you open or reload the lights.");
-  $("reload").onclick = () => start(false);
+  $("limit").onchange = fileChanged;
+  $("retry").onclick = () => start(false);
   $("demo").onclick = () => start(true);
   $("clear").onclick = () => {
     for (const key in files) files[key] = [];
+    autoSky = false;
     stop();
     status("Files cleared.");
     tab("combine");
   };
   $("cancel").onclick = () => {
     stop();
-    status("Canceled. Open lights or reload from Files to restart.");
+    status("Canceled. Open lights or retry from Files.");
   };
   $("save").onclick = () => {
     upload = false;
@@ -775,12 +940,28 @@
       draw();
     }
   };
+  const ring = document.createElement("span");
+  ring.className = "mw-brush";
+  ring.hidden = true;
+  ring.setAttribute("aria-hidden", "true");
+  $("stage").append(ring);
+  let hideRing;
+  function showRadius(x, y) {
+    clearTimeout(hideRing);
+    if (view !== "Mask" || !loaded) return;
+    ring.style.width = ring.style.height = 2 * num("radius") * bounds().ratio + "px";
+    ring.style.left = x + "px";
+    ring.style.top = y + "px";
+    ring.hidden = false;
+    hideRing = setTimeout(() => (ring.hidden = true), 850);
+  }
+  canvas.onpointerleave = () => (ring.hidden = true);
   function point(e) {
     const b = bounds();
     return [(e.offsetX - b.x) / b.ratio, (e.offsetY - b.y) / b.ratio];
   }
   canvas.onpointerdown = (e) => {
-    if (!before || busy || drag) return;
+    if (!before || !loaded || active === "save" || drag) return;
     const x = e.offsetX,
       y = e.offsetY;
     canvas.setPointerCapture(e.pointerId);
@@ -798,6 +979,7 @@
     canvas.onpointermove(e);
   };
   canvas.onpointermove = (e) => {
+    if (view === "Mask" && brush !== "pan") showRadius(e.offsetX, e.offsetY);
     if (!drag || drag.id !== e.pointerId) return;
     if (drag.mode === "paint") strokes.at(-1).points.push(point(e));
     else if (drag.mode === "split") $("split").value = (e.offsetX * 100) / canvas.clientWidth;
@@ -821,7 +1003,7 @@
   box.ondragover = (e) => e.preventDefault();
   box.ondrop = (e) => {
     e.preventDefault();
-    if (!busy || demo) loadFiles([...e.dataTransfer.files]);
+    if (active !== "save") loadFiles([...e.dataTransfer.files]);
   };
   new ResizeObserver(draw).observe(canvas);
   start(true);

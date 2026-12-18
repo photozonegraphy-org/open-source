@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Live Milky Way previews
+
+Milky Way Stacker now updates as you edit, reuses registration and the optional sky model, keeps brush strokes and zoom in place, and waits for the final working image before allowing export.
+
 ## Unreleased — Milky Way Stacker
 
 Added on-device star registration, optional AI and manual sky masking, three stacking methods, calibration masters, gradient controls, alignment reports and high-depth PNG export. Included deterministic tests and optional real-image benchmarks.

@@ -350,9 +350,19 @@ function milkyEngine() {
     }
     return d.sort((a, b) => a - b)[d.length >> 1] / 0.954 || 0;
   }
+  // The browser can yield between strips to abandon obsolete edits. Keep the
+  // synchronous entry point for other callers and the numerical tests.
   function stack(frames, w, h, mask, opt = {}, progress = () => {}) {
+    const rows = stackRows(frames, w, h, mask, opt);
+    for (;;) {
+      const step = rows.next();
+      if (step.done) return step.value;
+      progress(step.value);
+    }
+  }
+  function* stackRows(frames, w, h, mask, opt = {}, step = 1) {
     const n = frames.length,
-      m = w * h,
+      m = Math.ceil(w / step) * Math.ceil(h / step),
       out = new Uint16Array(3 * m),
       rejected = new Uint8Array(m),
       coverage = new Uint8Array(m);
@@ -369,9 +379,12 @@ function milkyEngine() {
     );
     let totalRejected = 0,
       partial = 0;
-    for (let y = 0; y < h; y++) {
-      if (y % 64 === 0) progress(y / h);
-      for (let x = 0; x < w; x++) {
+    // Interactive drafts sample the same source coordinates and rejection
+    // rules as the full pass. Export always uses every pixel.
+    let dst = 0;
+    for (let y = 0; y < h; y += step) {
+      if ((y / step) % 32 === 0) yield y / h;
+      for (let x = 0; x < w; x += step, dst++) {
         const i = y * w + x,
           j = i * 3,
           sky = mask[i] / 255;
@@ -400,7 +413,7 @@ function milkyEngine() {
             }
             used++;
           }
-          coverage[i] = used;
+          coverage[dst] = used;
           if (used < n) partial++;
           bad.fill(0, 0, used);
           let cut = 0;
@@ -421,7 +434,7 @@ function milkyEngine() {
               bad.fill(0, 0, used);
               cut = 0;
             }
-            rejected[i] = cut;
+            rejected[dst] = cut;
             totalRejected += cut;
           }
           for (let c = 0; c < 3; c++) {
@@ -431,7 +444,7 @@ function milkyEngine() {
               for (let k = 0; k < used; k++) if (!bad[k]) value += vals[c][k];
               value /= used - cut;
             }
-            out[j + c] = clamp(Math.round(value));
+            out[3 * dst + c] = clamp(Math.round(value));
           }
         }
         if (sky < 1)
@@ -441,7 +454,7 @@ function milkyEngine() {
               for (let k = 1; k < n; k++) fixed += frames[k].data[j + c];
               fixed /= n;
             }
-            out[j + c] = Math.round(fixed * (1 - sky) + out[j + c] * sky);
+            out[3 * dst + c] = Math.round(fixed * (1 - sky) + out[3 * dst + c] * sky);
           }
       }
     }
@@ -607,6 +620,20 @@ function milkyEngine() {
     }
     return data;
   }
-  return { ridge, demo, find, align, fit, identity, stack, gradient, tone, normalizeFlat, calibrate, median };
+  return {
+    ridge,
+    demo,
+    find,
+    align,
+    fit,
+    identity,
+    stack,
+    stackRows,
+    gradient,
+    tone,
+    normalizeFlat,
+    calibrate,
+    median,
+  };
 }
 if (typeof module !== "undefined") module.exports = milkyEngine();

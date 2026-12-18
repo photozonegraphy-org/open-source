@@ -342,9 +342,28 @@ body:has(.mw-expanded) {
   border-top: 1px solid var(--line);
   margin-top: auto;
 }
-#milky #run {
+#milky #live {
   flex: 1;
-  min-height: 42px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+}
+#milky #live::before {
+  content: "";
+  display: inline-block;
+  background: currentColor;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+#milky #live.updating {
+  color: var(--sub);
+}
+#milky #detect[aria-pressed="true"] {
+  background: var(--wash);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 #milky aside {
   display: flex;
@@ -504,4 +523,13 @@ body:has(.mw-expanded) {
   #milky #metrics {
     gap: 9px;
   }
+}
+
+#milky .mw-brush {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #061b2899;
 }
