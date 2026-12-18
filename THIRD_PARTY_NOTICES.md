@@ -2,6 +2,10 @@
 
 Original repository software is licensed under the MIT License unless otherwise specified. Third-party components remain subject to their own licenses.
 
+## Business Card Studio
+
+See [Business Card Studio notices](business-card-maker/THIRD_PARTY_NOTICES.md) for local fonts, model weights, ONNX Runtime, QR, CSV, ZIP, PDF and typography libraries.
+
 ## Saliency Map Generator
 
 - Manrope is distributed under the [SIL Open Font License](./saliency-map-generator/assets/manrope-LICENSE.txt).

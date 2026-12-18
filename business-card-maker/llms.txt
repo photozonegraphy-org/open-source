@@ -1,0 +1,16 @@
+# PhotoZone Business Card Studio
+
+> Free, open-source front and back business card maker for individuals and teams.
+
+- [Standalone editor](https://opensource.photozonegraphy.com/business-card-maker/)
+- [Website editor](https://photozonegraphy.com/tools/business-card-maker)
+- [Source, setup and testing](https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker)
+- [Asset licenses](https://github.com/photozonegraphy-org/open-source/blob/main/business-card-maker/THIRD_PARTY_NOTICES.md)
+
+## Capabilities
+
+Choose from 500,000 generated design combinations, 250,000 geometric vector variations and 3,000 Latin font faces in 1,470 families. Add company and contact fields, logos, URL codes and contact vCards. CSV import supports up to 100 people. Optional on-device background removal uses U²-Netp or MODNet. Export a PDF with bleed, trim marks or a password, PNG, JPG, SVG, ZIP, a contact file or a reusable project.
+
+## Limits and privacy
+
+The browser processes edits locally. The standalone editor can run from a complete local copy. The website has an optional Save to Cloud action. Drafts may contain personal data and expire after 24 hours with cleanup on next open. Uploaded SVG artwork is rasterized. PDF text uses outlines. CMYK conversion covers vector colors only. Check a proof and test QR codes before printing.

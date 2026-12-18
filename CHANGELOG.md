@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Business Card Studio
+
+Added a standalone, two-sided business card editor, generated template and graphics catalogs, 3,000 font faces, QR contacts, local AI cutouts, team CSV import and print exports. Added the project to the directory, previews, sitemap and discovery files.
+
 ## Unreleased — Directory previews
 
 Added interactive SVG previews to all 28 project cards, including a flight preview for AeroZone GunnerShip. Search for AI to show projects with model-assisted features. Reduced-motion mode supports manual steps.

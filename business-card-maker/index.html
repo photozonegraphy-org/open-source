@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Open Source Business Card Maker | PhotoZone Business Card Studio</title>
+    <meta
+      name="description"
+      content="Create double-sided business cards with your logo, contact QR codes and CSV team lists. Export print PDFs with bleed, SVG, PNG or JPG in your browser."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/business-card-maker/" />
+    <link rel="alternate" type="text/plain" href="./llms.txt" title="Business Card Studio reference" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Open Source Business Card Maker | PhotoZone Business Card Studio" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/business-card-maker/" />
+    <meta
+      property="og:description"
+      content="Create double-sided business cards with your logo, contact QR codes and CSV team lists. Export print PDFs with bleed, SVG, PNG or JPG in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/business-card-maker/preview.png" />
+    <meta property="og:image:alt" content="Business Card Studio front and back card editor" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Open Source Business Card Maker | PhotoZone Business Card Studio" />
+    <meta
+      name="twitter:description"
+      content="Create double-sided business cards with your logo, contact QR codes and CSV team lists. Export print PDFs with bleed, SVG, PNG or JPG in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/business-card-maker/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/business-card-maker/#app",
+            "name": "PhotoZone Business Card Studio",
+            "alternateName": "Business Card Maker",
+            "url": "https://opensource.photozonegraphy.com/business-card-maker/",
+            "description": "Create double-sided business cards with your logo, contact QR codes and CSV team lists. Export print PDFs with bleed, SVG, PNG or JPG in your browser.",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "en",
+            "browserRequirements": "Modern browser with JavaScript and WebAssembly for optional AI",
+            "image": "https://opensource.photozonegraphy.com/business-card-maker/preview.png",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "500,000 template combinations",
+              "3,000 font faces across 1,470 families",
+              "250,000 procedural vector elements",
+              "Double-sided designs and custom print sizes",
+              "vCard and URL QR codes",
+              "Local background removal",
+              "CSV team batches",
+              "SVG, PNG, JPEG and print PDF with trim and bleed"
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "isBasedOn": {
+              "@id": "https://opensource.photozonegraphy.com/business-card-maker/#source"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://opensource.photozonegraphy.com/business-card-maker/#source",
+            "name": "PhotoZone Business Card Studio source",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker/LICENSE",
+            "url": "https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Business Card Maker",
+                "item": "https://opensource.photozonegraphy.com/business-card-maker/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a card for my team?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a template and enter your shared details in Contact. In Team, download the sample CSV, replace the sample with up to 100 contacts and import it. Review each row before exporting the batch."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I put a contact QR on the back?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Back, open QR and select Contact vCard. Add the code, position it on a clear area and use Check scan. Scan a printed proof on your phone before ordering copies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What should I send to a printer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ask for the finished size, bleed and color requirements. Use PDF with single card pages and the requested bleed. Text becomes vector outlines. The optional CMYK conversion covers vectors and paper colors. Imported images stay RGB. For home printing, choose a repeated A4 or Letter sheet."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my contact details stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Edits stay in this browser. A local draft expires 24 hours after the last edit and is discarded on the next visit. Large drafts may exceed browser storage. Use File to keep a project or delete a draft on a shared device. The standalone editor has no upload or sign-in step."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/studio.css" />
+    <script defer src="./vendor/opentype.min.js"></script>
+    <script defer src="./vendor/qrcode.js"></script>
+    <script defer src="./src/catalog.js"></script>
+    <script defer src="./src/render.js"></script>
+    <script defer src="./src/ai.js"></script>
+    <script defer src="./src/app.js"></script>
+  </head>
+  <body class="bc-page">
+    <main class="bc-page-wrap">
+      <div class="bc-brand">
+        <a href="https://opensource.photozonegraphy.com/">PhotoZone Graphy Open Source</a
+        ><a href="https://photozonegraphy.com/tools/business-card-maker">Website edition ↗</a
+        ><a href="https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker">GitHub ↗</a>
+      </div>
+      <section id="bcs" aria-label="Business card editor" data-site="open">
+        <h1>PhotoZone Business Card Studio</h1>
+        <p>Enable JavaScript to design your card in this browser.</p>
+      </section>
+      <section class="bc-copy" aria-label="Business card maker guide">
+        <div>
+          <h2>Make a business card for print or sharing</h2>
+          <p>
+            Start with a front and back, then enter your details once. Choose a regional card size or enter custom
+            dimensions in millimeters or inches. Switch sides to place your logo, a short introduction or a
+            scannable contact code.
+          </p>
+          <p>
+            Shift-click layers to group them. Drag the corner to scale or use the top handle to rotate. Arrow keys
+            nudge by 0.1 mm. Hold Shift for 1 mm. Use Ctrl or ⌘ with the wheel to zoom.
+          </p>
+          <p>
+            Images &amp; AI offers optional local cutouts with U²-Net for general subjects or MODNet for portraits.
+            Models download only when requested. Check the result and undo any unwanted changes.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Business Card Studio combines 20 layouts, 25 motif collections, 40 color pairs and 25 industry
+            variations into 500,000 editable template combinations. Search by industry, palette, motif or design
+            number. The graphics library generates 250,000 vector variations on demand. Font search covers 3,000
+            Latin font faces in 1,470 families.
+          </p>
+          <p>
+            Inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker"
+              >source and asset licenses</a
+            >, run the
+            <a href="https://opensource.photozonegraphy.com/business-card-maker/">standalone editor</a> or follow
+            the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker#readme"
+              >self-hosting instructions</a
+            >. Related tools include
+            <a href="https://opensource.photozonegraphy.com/qr-generator/">QR Code Generator</a> and
+            <a href="https://opensource.photozonegraphy.com/certificate-maker/">Certificate Maker</a>.
+          </p>
+        </div>
+        <div>
+          <h2>How do I make a card for my team?</h2>
+          <p>
+            Choose a template and enter your shared details in Contact. In Team, download the sample CSV, replace
+            the sample with up to 100 contacts and import it. Review each row before exporting the batch.
+          </p>
+        </div>
+        <div>
+          <h2>Can I put a contact QR on the back?</h2>
+          <p>
+            Choose Back, open QR and select Contact vCard. Add the code, position it on a clear area and use Check
+            scan. Scan a printed proof on your phone before ordering copies.
+          </p>
+        </div>
+        <div>
+          <h2>What should I send to a printer?</h2>
+          <p>
+            Ask for the finished size, bleed and color requirements. Use PDF with single card pages and the
+            requested bleed. Text becomes vector outlines. The optional CMYK conversion covers vectors and paper
+            colors. Imported images stay RGB. For home printing, choose a repeated A4 or Letter sheet.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my contact details stored?</h2>
+          <p>
+            Edits stay in this browser. A local draft expires 24 hours after the last edit and is discarded on the
+            next visit. Large drafts may exceed browser storage. Use File to keep a project or delete a draft on a
+            shared device. The standalone editor has no upload or sign-in step.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

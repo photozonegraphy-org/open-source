@@ -172,6 +172,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Switch to uppercase",
       "Switch to lowercase",
     ],
+    "business-card-maker": [
+      "Choose a color pair",
+      "Add a name",
+      "Flip the card",
+      "Place a contact QR",
+    ],
     "certificate-maker": [
       "*Signature isolation",
       "Personalize the name",
@@ -1301,6 +1307,33 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         text(162, 121, "Chair", 8)
       );
     }
+    features["business-card-maker"] = () => {
+      const name = () => choose("Aria Ellis", "Noah Lee", "Kai Patel");
+      const flip = () => f(4.9, 5.65);
+      const front =
+        rect(0, 0, 224, 128, ink, 5) +
+        text(18, 70, () => name().slice(0, Math.floor(11 * f(1.8, 4.2))), 21, white, "start") +
+        text(18, 89, "Design Studio", 10, white, "start") +
+        repeat(9, i =>
+          g(path("M-40 0C-40-18 40-18 40 0S-40 18-40 0Z", "#c6fa63", 1.5), at(172, 64, 1, i * 20))
+        );
+      const back =
+        rect(0, 0, 224, 128, "#c6fa63", 5) +
+        text(17, 54, name, 17, ink, "start") +
+        text(17, 73, "Creative director", 10, ink, "start") +
+        text(17, 96, "studio.example", 10, ink, "start") +
+        g(
+          rect(0, 0, 68, 68, white, 2) +
+            repeat(225, i => (i * 37 + i * i) % 13 < 6 ? rect(4 + (i % 15) * 4, 4 + Math.floor(i / 15) * 4, 4, 4, ink, 0) : "") +
+            [[4, 4], [44, 4], [4, 44]].map(([x, y]) => rect(x, y, 20, 20, ink, 0) + rect(x+4,y+4,12,12,white,0) + rect(x+8,y+8,4,4,ink,0)).join(""),
+          () => at(193 - 54 * f(6.2, 8.2), 94 - 64 * f(6.2, 8.2), 0.4 + 0.6 * f(6.2, 8.2)),
+          show(5.9)
+        );
+      scene = g(g(front, null, () => flip() < 0.5 ? 1 : 0) + g(back, null, () => flip() >= 0.5 ? 1 : 0),
+        () => 'translate(174 13) scale(' + Math.abs(1 - 2 * flip()) + ' 1) translate(-112 0)') +
+        chip(111, 150, 126, "Business card");
+      route = [[0, 45, 160], [1, 167, 161, 1], [2, 91, 78, 1], [4.5, 276, 137, 1], [6, 265, 117, 1], [8.2, 230, 77], [9, 167, 160, 1]];
+    };
     features["certificate-maker"] = () => {
       const name = () => choose("Maya Lee", "Alex Reed", "Sam Rivera");
       scene =
