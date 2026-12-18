@@ -1,9 +1,33 @@
-(() => {
+(async () => {
   "use strict";
   const box = document.getElementById("bcs"),
     site = box.dataset.site === "live",
-    root = new URL("../", document.currentScript.src).href,
-    L = CardLibrary,
+    root = new URL("../", document.currentScript.src).href;
+
+  // Older website shells can remain cached after a standalone release.
+  const load = (file) => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = root + "src/" + file + ".js?v=3";
+    script.onload = resolve;
+    script.onerror = () => reject(new Error("Unable to load " + file));
+    document.head.append(script);
+  });
+  try {
+    if (!window.CardLibrary) await load("catalog");
+    if (!window.CardLibrary?.index || !window.CardLibrary?.sequence) await load("collections");
+    if (!window.CardRender || !window.CardRender(root).framed) await load("render");
+    if (!window.cardSearch) await load("search").catch(() => {});
+    if (!window.CardLibrary?.index || !window.CardRender(root).framed) throw Error("Incomplete release");
+  } catch (error) {
+    console.error(error);
+    box.textContent = "The editor files could not load. ";
+    const link = document.createElement("a");
+    link.href = root;
+    link.textContent = "Open the standalone editor";
+    box.append(link);
+    return;
+  }
+  const L = CardLibrary,
     R = CardRender(root),
     esc = R.esc,
     $ = (id) => box.querySelector("#bc-" + id),
