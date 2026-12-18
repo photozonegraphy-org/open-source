@@ -140,6 +140,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "*Mask moving subjects",
       "Blend the clear areas",
     ],
+    "astrophotography-noise-reducer": [
+      "*Night sky denoise",
+      "*Measure sky grain",
+      "*Keep faint stars",
+      "Compare the cleaned sky",
+    ],
     "star-trail-stacking": [
       "*Sky detection",
       "*Isolate the sky",
@@ -1239,6 +1245,23 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         [9, 279, 85],
       ];
     };
+    features["astrophotography-noise-reducer"] = () => {
+      frame = 5.6;
+      const sweep = () => 44 + 260 * f(2.1, 8.4);
+      const stars = repeat(92, (i) =>
+        dot(42 + (i * 197 % 261), 8 + (i * i * 19 % 137), i % 7 ? 0.95 : 1.8, "#fcfcff")
+      );
+      const noise = repeat(320, (i) =>
+        dot(41 + (i * 83 % 266), 6 + (i * 41 % 141), 1.45, ["#74cef6","#9b90ff","#ff9fbe"][i%3])
+      );
+      scene = clip(
+        rect(39,5,270,143,"url(#pt-dark)") +
+        g(noise, null, .46) + rect(39,5,()=>sweep()-39,143,"url(#pt-dark)",0) + stars +
+        path(()=> "M" + sweep() + " 6v140",white,1.4) + dot(sweep,77,5,white),
+        rect(39,5,270,143,white,7)
+      ) + text(43,171,"Denoise",12,ink,"start") + range(112,167,192,()=>f(2.1,8.4),blue);
+      route = [[0,84,112],[1.4,112,167,1],[2.1,112,167],[8.4,304,167],[9,273,125]];
+    };
     features["star-trail-stacking"] = () => {
       frame = 5.2;
       const sweep = () => 0.02 + f(1.9, 8.5) * 2.5;
@@ -1497,6 +1520,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         "depth-map-generator": 32,
         "passport-photo": 17,
         "median-stacking": 15,
+        "astrophotography-noise-reducer": 24,
         "star-trail-stacking": 24,
         "pdf-to-image": 16,
         "image-to-pdf": 12,

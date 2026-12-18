@@ -1,0 +1,459 @@
+@font-face {
+  font-family: AstroManrope;
+  src: url(../assets/manrope-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+body.an-page {
+  margin: 0;
+  background: #f3f6f9;
+  color: #162538;
+}
+.an-shell {
+  --line: #d6dfe9;
+  --ink: #14263c;
+  --sub: #53667e;
+  --accent: #046653;
+  --wash: #e5f5f1;
+  max-width: 1540px;
+  margin: auto;
+  padding: 20px clamp(14px, 3vw, 46px) 50px;
+  font:
+    500 15px/1.55 AstroManrope,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  text-align: left;
+}
+.an-shell.site {
+  padding-top: 90px;
+}
+.an-shell * {
+  box-sizing: border-box;
+}
+.an-shell [hidden] {
+  display: none !important;
+}
+.an-shell a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  font-weight: 700;
+}
+.an-links,
+.an-head,
+.an-bar,
+.an-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.an-links {
+  gap: 18px;
+  font-size: 14px;
+}
+.an-links a:first-child {
+  margin-right: auto;
+}
+.an-head {
+  justify-content: space-between;
+  margin: 24px 0 20px;
+}
+.an-head h1 {
+  font:
+    800 clamp(26px, 3vw, 43px)/1.18 AstroManrope,
+    Arial,
+    sans-serif;
+  margin: 0;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.an-head p {
+  margin: 6px 0 0;
+  color: var(--sub);
+}
+.an-head small {
+  font-weight: 750;
+  color: var(--accent);
+}
+#astro {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #233c5005;
+  font-size: 14px;
+  isolation: isolate;
+}
+#astro.an-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  overflow: auto;
+  border-radius: 0;
+}
+body:has(.an-expanded) {
+  overflow: hidden;
+}
+#astro button,
+#astro select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 13px/1.25 AstroManrope,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #bdcddd;
+  border-radius: 6px;
+  min-height: 37px;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+#astro button:hover:not(:disabled),
+#astro button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--wash);
+}
+#astro .fill {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+#astro .fill:hover:not(:disabled) {
+  background: #064a41;
+  color: white;
+}
+#astro button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#astro :focus-visible {
+  outline: 3px solid #257ced;
+  outline-offset: 1px;
+}
+#astro .an-bar {
+  padding: 12px 16px;
+}
+#astro .an-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 26vw, 385px);
+  border-top: 1px solid var(--line);
+}
+#astro #filename {
+  margin: auto;
+  flex: 1 1 150px;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+#astro .an-left {
+  min-width: 0;
+}
+#astro aside {
+  background: white;
+  display: block;
+  position: static;
+  border-left: 1px solid var(--line);
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  border-radius: 0 0 12px 0;
+  padding: 0;
+  height: auto;
+  box-shadow: none;
+}
+#astro .an-tabs {
+  flex-wrap: nowrap;
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+}
+#astro .an-tabs button {
+  flex: 1;
+  border: none;
+  border-radius: 0;
+  min-height: 53px;
+  padding: 9px 5px;
+  border-bottom: 3px solid transparent;
+}
+#astro .an-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+}
+#astro .an-options {
+  padding: 18px;
+}
+#astro .an-options .an-bar {
+  padding: 0;
+  gap: 5px;
+}
+#astro .an-options .an-bar button {
+  padding: 8px 9px;
+}
+#astro label {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 0 0 17px;
+}
+#astro select {
+  display: block;
+  width: 100%;
+  font-weight: 600;
+  margin-top: 6px;
+  min-height: 40px;
+  padding-right: 25px;
+}
+#astro output {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 750;
+  float: right;
+}
+#astro input[type="range"] {
+  display: block;
+  accent-color: var(--accent);
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  margin: 6px 0 0;
+  cursor: pointer;
+}
+#astro p,
+#astro #clipInfo {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 9px 0 19px;
+}
+#astro #advice {
+  margin-top: -9px;
+}
+#astro summary {
+  cursor: pointer;
+  font-weight: 750;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+#astro h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 800;
+}
+#astro .an-options .an-bar + label {
+  margin-top: 16px;
+}
+#astro .push {
+  margin-left: auto;
+}
+#astro #stage {
+  height: clamp(340px, 51vh, 650px);
+  background: #0b1120;
+  position: relative;
+  overflow: hidden;
+}
+#astro.an-expanded #stage {
+  height: max(400px, calc(100dvh - 326px));
+}
+#astro #view {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline-offset: -3px;
+}
+#astro #busy {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  background: #0b182bed;
+  border: 1px solid #7895aa;
+  color: white;
+  padding: 7px 14px;
+  pointer-events: none;
+  font-size: 13px;
+  max-width: 95%;
+  text-align: center;
+}
+#astro #progress {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border: 0;
+  accent-color: var(--accent);
+  appearance: none;
+}
+#astro #progress::-webkit-progress-bar {
+  background: #c8d7de;
+}
+#astro #progress::-webkit-progress-value {
+  background: #18ae91;
+}
+#astro .nav button {
+  min-height: 32px;
+  padding: 5px 10px;
+}
+#astro .nav label {
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#astro #split {
+  max-width: 140px;
+  margin: 0;
+}
+#astro .an-meter {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(3, 1fr);
+  align-items: center;
+  padding: 13px 16px;
+  border-block: 1px solid var(--line);
+  gap: 14px;
+}
+#astro .an-meter small,
+#astro strong {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+#astro .an-meter small {
+  font-size: 12px;
+  color: var(--sub);
+}
+#astro strong {
+  font-size: 16px;
+}
+#astro #hist {
+  background: #f1f6f8;
+  height: 50px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 4px;
+}
+#astro #status {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+.an-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 46px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 22px;
+  padding: clamp(18px, 3vw, 40px);
+}
+.an-guide h2 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.an-guide p {
+  margin: 0 0 12px;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.68;
+}
+@media (max-width: 1080px) {
+  #astro .an-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  #astro .an-bar {
+    gap: 5px;
+    padding: 10px;
+  }
+  #astro .views button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  #astro .an-meter {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 860px) {
+  #astro .an-layout,
+  .an-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #astro aside {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  #astro #filename {
+    order: 3;
+    flex-basis: 100%;
+    text-align: left;
+  }
+  #astro #stage {
+    height: clamp(250px, 42vh, 480px);
+  }
+  .an-head {
+    margin: 16px 0;
+  }
+  .an-head p {
+    font-size: 13px;
+  }
+  .an-links {
+    gap: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 540px) {
+  .an-shell {
+    padding-inline: 8px;
+  }
+  #astro button {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+  #astro .an-meter {
+    padding: 10px;
+    gap: 6px;
+  }
+  #astro #split {
+    max-width: 95px;
+  }
+  #astro .nav label {
+    margin: 0;
+  }
+  #astro .nav {
+    gap: 6px;
+  }
+  #astro .views {
+    gap: 4px;
+  }
+  #astro #status {
+    font-size: 12px;
+  }
+  #astro .an-options {
+    padding: 14px;
+  }
+  #astro .an-tabs button {
+    font-size: 13px;
+  }
+}
+#astro #cursor {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid white;
+  box-shadow: 0 0 0 1px #08142b80;
+}
+#astro #sample[aria-pressed="true"] {
+  background: #e5f5f1;
+}

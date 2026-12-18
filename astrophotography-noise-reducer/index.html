@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Astrophotography Noise Reducer | PhotoZone Graphy</title>
+    <meta
+      name="description"
+      content="Reduce grain and color noise in night sky photos with 3 local AI models or wavelets. Protect faint stars, compare at 100% and export up to 16-bit PNG for free."
+    />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/astrophotography-noise-reducer/" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://opensource.photozonegraphy.com/astrophotography-noise-reducer/llms.txt"
+      title="Noise reducer technical reference"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Astrophotography Noise Reducer | PhotoZone Graphy" />
+    <meta
+      property="og:url"
+      content="https://opensource.photozonegraphy.com/astrophotography-noise-reducer/"
+    />
+    <meta
+      property="og:description"
+      content="Reduce grain and color noise in night sky photos with 3 local AI models or wavelets. Protect faint stars, compare at 100% and export up to 16-bit PNG for free."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/astrophotography-noise-reducer/preview.png"
+    />
+    <meta property="og:image:alt" content="Compare a simulated star field before and after noise reduction" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Astrophotography Noise Reducer | PhotoZone Graphy" />
+    <meta
+      name="twitter:description"
+      content="Reduce grain and color noise in night sky photos with 3 local AI models or wavelets. Protect faint stars, compare at 100% and export up to 16-bit PNG for free."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/astrophotography-noise-reducer/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/#page",
+            "url": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/",
+            "name": "Free Astrophotography Noise Reducer | PhotoZone Graphy",
+            "description": "Reduce grain and color noise in night sky photos with 3 local AI models or wavelets. Protect faint stars, compare at 100% and export up to 16-bit PNG for free.",
+            "mainEntity": {
+              "@id": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/#app"
+            },
+            "hasPart": {
+              "@id": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/#faq"
+            },
+            "relatedLink": [
+              "https://opensource.photozonegraphy.com/star-trail-stacking/",
+              "https://photozonegraphy.com/tools/astrophotography-noise-reducer",
+              "https://github.com/photozonegraphy-org/open-source/tree/main/astrophotography-noise-reducer"
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/#app",
+            "name": "Astrophotography Noise Reducer",
+            "alternateName": ["PhotoZone Astro Denoise", "Night Sky Noise Reduction"],
+            "url": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/",
+            "description": "Reduce grain and color noise in night sky photos with 3 local AI models or wavelets. Protect faint stars, compare at 100% and export up to 16-bit PNG for free.",
+            "image": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/preview.png",
+            "operatingSystem": "Any",
+            "browserRequirements": "JavaScript, Web Workers, OffscreenCanvas and Compression Streams",
+            "applicationCategory": "MultimediaApplication",
+            "inLanguage": "en",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "3 on-demand neural noise estimators trained on simulated skies",
+              "Three-scale wavelet filter",
+              "Star and texture protection with manual brush",
+              "Split view and amplified difference map",
+              "Luminance and color noise controls",
+              "16-bit PNG input and output, limited monochrome FITS import",
+              "Asinh stretch, black point, saturation and exposure",
+              "PNG, JPEG, WebP, protection mask, CSV report and reusable JSON settings"
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "isBasedOn": {
+              "@id": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/#source"
+            }
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/#source",
+            "name": "Astrophotography Noise Reducer source and model training",
+            "programmingLanguage": ["JavaScript", "Python"],
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/astrophotography-noise-reducer",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/astrophotography-noise-reducer/LICENSE"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "name": "PhotoZone Graphy Open Source",
+                "position": 1,
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "name": "Astrophotography Noise Reducer",
+                "position": 2,
+                "item": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://opensource.photozonegraphy.com/astrophotography-noise-reducer/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I reduce noise without losing faint stars?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with Balanced or Faint stars. Zoom to 100% and drag the comparison line across a dim star. Open Difference ×4 to see the amplified absolute change. If recognizable stars or filaments appear there, raise Star protection, reduce Luminance or brush over those regions in Protect."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which denoising method should I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Wavelet separates three scales without an AI download. Small (715 bytes), Medium (6.6 KB) and Advanced (32.7 KB) are compact neural networks trained on simulated star fields. They estimate brightness noise from 6, 12 or 20 local features. Color cleanup uses a separate filter. Advanced takes more processing time. Compare on your own image before choosing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What files can I open and export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open one JPEG, WebP, PNG or compatible FITS image up to 80 MB and 12 megapixels. For larger browser-decoded JPEG, WebP and 8-bit PNG images up to 64 MP, you can approve a smaller working copy up to 8 MP. Each side must be 16–12,000 pixels. WebP uses the first frame. For 16-bit PNG, use non-interlaced grayscale, RGB or their alpha variants. Export a PNG at the working size, 8-bit JPEG, 8-bit WebP or a grayscale protection map. JPEG flattens transparency onto black."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it keep 16-bit precision?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Supported 16-bit PNG and unsigned mono FITS inputs use 16-bit output samples when exporting PNG. The display is an 8-bit preview. FITS requires a two-dimensional primary image with BITPIX 16, BZERO 32768 and BSCALE 1. The first FITS row appears at the bottom. Color profiles, sky coordinates and other source metadata are omitted from exports."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I read the noise estimate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor estimates luminance noise from diagonal pixel differences using median absolute deviation. Values use a 0–255 brightness scale. Texture can inflate the estimate. Automatic luminance σ is capped at 8. In Noise calibration, sample an even patch of sky up to 96 × 96 pixels or set σ manually. The histogram uses a logarithmic count scale. Protection is the average mask weight."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can denoising change the stars in my photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. A single exposure cannot reliably distinguish every dim star from noise. Leave hot pixel repair off unless you see isolated defects. Keep the original file and use this tool for presentation images only. For scientific measurements, work with calibrated source data."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How was the editor tested?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On 55 held-out ESA/Hubble image crops, the four methods improved 636 of 660 controlled comparisons by RGB mean squared error. The tests added simulated noise to published reference images. All 24 regressions occurred with grayscale noise. Results on camera files can differ."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where do my photos go?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Processing runs locally in a browser worker. The editor requests a model file only when you select that model. Your photo and brush strokes remain in this session. This standalone edition has no analytics or cloud upload integration."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/style.css" />
+    <script defer src="./src/engine.js"></script>
+    <script defer src="./src/simd.js"></script>
+    <script defer src="./src/codec.js"></script>
+    <script defer src="./src/worker.js"></script>
+    <script defer src="./src/app.js"></script>
+  </head>
+  <body class="an-page">
+    <main class="an-shell">
+      <div class="an-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#faq">Guide</a>
+        <a href="https://photozonegraphy.com/tools/astrophotography-noise-reducer">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/astrophotography-noise-reducer">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="an-head">
+        <div>
+          <h1>Astrophotography Noise Reducer</h1>
+          <p>Reduce sky grain and color speckles while keeping control over faint stars.</p>
+        </div>
+        <small>Local processing · No account required</small>
+      </div>
+      <noscript>Enable JavaScript to process images on this device.</noscript>
+      <section id="astro" aria-label="Noise reduction editor">
+        <div class="an-bar">
+          <button class="fill" id="open">Open photo</button>
+          <input
+            id="file"
+            type="file"
+            hidden
+            accept=".fit,.fits,.fts,.jpg,.jpeg,.webp,.png,image/jpeg,image/png,image/webp"
+          />
+          <button id="demo">Example</button>
+          <button id="clearPhoto">Clear photo</button>
+          <div id="filename">Preparing sample…</div>
+          <button id="undo">Undo</button>
+          <button id="redo">Redo</button>
+          <button id="reset">Reset</button>
+
+          <button id="download" class="fill" disabled>Download PNG</button>
+        </div>
+        <div class="an-layout">
+          <div class="an-left">
+            <div class="an-bar views" aria-label="Inspection views">
+              <button data-view="split" aria-pressed="true">Compare</button>
+              <button data-view="after">Result</button>
+              <button data-view="before">Original</button>
+              <button data-view="delta" title="Absolute RGB change amplified four times">
+                Difference ×4
+              </button>
+              <button data-view="mask">Protection</button>
+              <button id="expand" class="push" aria-pressed="false">Expand</button>
+            </div>
+            <div id="stage">
+              <canvas
+                id="view"
+                tabindex="0"
+                aria-label="Image preview. Use arrow keys to pan, plus or minus to zoom and hold Space for the original."
+              ></canvas>
+              <div id="cursor" hidden></div>
+              <div id="busy" hidden>Preparing image</div>
+            </div>
+            <progress id="progress" max="100" value="0" aria-label="Processing"></progress>
+            <div class="an-bar nav">
+              <button id="fit">Fit</button>
+              <button id="minus" aria-label="Zoom out">−</button>
+              <button id="one" title="View at 100%">100%</button>
+              <button id="plus" aria-label="Zoom in">+</button>
+              <output id="scale"></output>
+              <label class="push" id="divider">
+                Split
+                <input type="range" id="split" min="0" max="100" value="50" />
+              </label>
+            </div>
+            <div class="an-meter">
+              <canvas
+                id="hist"
+                width="420"
+                height="100"
+                aria-label="Result brightness histogram, shadows on left"
+              ></canvas>
+              <div>
+                <small>Noise estimate · Y</small>
+                <strong id="noise">—</strong>
+              </div>
+              <div>
+                <small>Mean RGB change</small>
+                <strong id="diff">—</strong>
+              </div>
+              <div>
+                <small>Protection</small>
+                <strong id="coverage">—</strong>
+              </div>
+            </div>
+            <div id="status" role="status">Drop a photo here to begin.</div>
+          </div>
+          <aside>
+            <div class="an-tabs">
+              <button data-panel="reduce" aria-pressed="true">Denoise</button>
+              <button data-panel="protect">Protect</button>
+              <button data-panel="tone">Tone</button>
+              <button data-panel="export">Export</button>
+            </div>
+            <div class="an-options">
+              <section id="reduce">
+                <label>
+                  Processing method
+                  <select id="model" data-param="model">
+                    <option value="classic">Wavelet · no model</option>
+                    <option value="small">AI Small · 715 bytes</option>
+                    <option value="medium">AI Medium · 6.6 KB</option>
+                    <option value="advanced">AI Advanced · 32.7 KB</option>
+                  </select>
+                </label>
+                <p id="advice"></p>
+                <label>
+                  Starting point
+                  <select id="preset">
+                    <option value="default">Balanced</option>
+                    <option value="faint">Faint stars</option>
+                    <option value="milky">Milky Way</option>
+                    <option value="nebula">Fine nebulae</option>
+                    <option value="grain">Heavy grain</option>
+                    <option value="color">Color noise only</option>
+                    <option value="mono">Luminance only</option>
+                    <option value="custom" disabled>Custom</option>
+                  </select>
+                </label>
+                <div data-controls="luma color detail shadows"></div>
+                <details>
+                  <summary>Noise calibration</summary>
+                  <button id="sample" aria-pressed="false">Sample an even sky patch</button>
+                  <p id="measurement" role="status"></p>
+                  <div data-controls="sigma hot"></div>
+                  <p>
+                    Zero uses an automatic estimate. Manual σ uses 0–255 brightness units even on 16-bit
+                    photos. Hot pixel repair can erase isolated stars. Leave it off unless needed.
+                  </p>
+                </details>
+              </section>
+              <section id="protect" hidden>
+                <h2>Star protection</h2>
+                <div data-controls="stars threshold"></div>
+                <p>
+                  Lower the detection threshold to protect weaker peaks. Teal shows the combined protection
+                  weight. Inspect faint stars at 100%.
+                </p>
+                <h2>Local protection</h2>
+                <div class="an-bar">
+                  <button data-tool="pan" aria-pressed="true">Pan</button>
+                  <button data-tool="paint">Protect</button>
+                  <button data-tool="erase">Erase</button>
+                </div>
+                <label>
+                  Brush diameter · image pixels
+                  <input id="radius" type="range" min="2" max="400" value="65" />
+                </label>
+                <button id="clearMask">Clear brush strokes</button>
+                <p>
+                  Brush over a subject to exclude it from noise reduction. Tone controls still apply. Erase
+                  removes manual protection.
+                </p>
+              </section>
+              <section id="tone" hidden>
+                <h2>Finishing adjustments</h2>
+                <div data-controls="exposure black stretch saturation"></div>
+                <button id="neutral">Reset tone</button>
+                <p>
+                  Asinh stretch reveals dim regions and can also amplify remaining noise. These changes affect
+                  the export and difference view.
+                </p>
+                <div id="clipInfo"></div>
+              </section>
+              <section id="export" hidden>
+                <label>
+                  Format
+                  <select id="format">
+                    <option value="png">PNG · lossless</option>
+                    <option value="jpeg">JPEG · 8-bit</option>
+                    <option value="webp">WebP · 8-bit</option>
+                    <option value="mask">Protection map · PNG</option>
+                  </select>
+                </label>
+                <label id="qlabel" hidden>
+                  Quality
+                  <output id="qtext">95%</output>
+                  <input type="range" id="quality" min="35" max="100" value="95" />
+                </label>
+                <p id="fileinfo"></p>
+                <p>
+                  Downloads use the displayed working dimensions. Compare lines and preview labels are
+                  excluded. Export omits input metadata and color profiles. JPEG uses black behind transparent
+                  pixels.
+                </p>
+                <h2>Processing settings</h2>
+                <div class="an-bar">
+                  <button id="saveRecipe">Save settings</button>
+                  <button id="loadRecipe">Load settings</button>
+                </div>
+                <input id="recipe" type="file" hidden accept=".json" />
+                <p>
+                  JSON includes the processing method and slider values. Brush strokes and photos stay out of
+                  settings files.
+                </p>
+                <button id="report">Download analysis CSV</button>
+              </section>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="an-guide" id="faq" aria-label="Astrophotography editing guide">
+        <div>
+          <h2>Start with one exposure</h2>
+          <p>
+            Drop a photo, paste an image or explore the simulated example. For a sequence of exposures, use
+            <a href="https://opensource.photozonegraphy.com/star-trail-stacking/">Star Trail Stacking</a>
+            . After stacking, open the rendered image here to tune the sky.
+          </p>
+          <p>
+            Use the mouse wheel to zoom around the pointer, drag to pan or focus the preview and use the arrow
+            keys. Hold Space for the original. The brush protects local areas from denoising. Exposure and
+            stretch affect the entire image.
+          </p>
+        </div>
+        <div>
+          <h2>PhotoZone Graphy Open Source</h2>
+          <p>
+            Explore the
+            <a
+              href="https://github.com/photozonegraphy-org/open-source/tree/main/astrophotography-noise-reducer"
+            >
+              processing code and tests
+            </a>
+            ,
+            <a
+              href="https://github.com/photozonegraphy-org/open-source/tree/main/astrophotography-noise-reducer/training"
+            >
+              training scripts
+            </a>
+            and
+            <a href="https://opensource.photozonegraphy.com/astrophotography-noise-reducer/">
+              standalone editor
+            </a>
+            . The editor processes full-resolution tiles with overlapping edges. You can save settings as JSON
+            and compare noise measurements in a CSV report.
+          </p>
+          <p>
+            See the
+            <a
+              href="https://github.com/photozonegraphy-org/open-source/tree/main/astrophotography-noise-reducer#validation"
+            >
+              test procedure
+            </a>
+            and
+            <a href="https://esahubble.org/images/">ESA/Hubble image archive</a>
+            . No reference images are included in the application.
+          </p>
+        </div>
+        <div>
+          <h2>How do I reduce noise without losing faint stars?</h2>
+          <p>
+            Start with Balanced or Faint stars. Zoom to 100% and drag the comparison line across a dim star.
+            Open Difference ×4 to see the amplified absolute change. If recognizable stars or filaments appear
+            there, raise Star protection, reduce Luminance or brush over those regions in Protect.
+          </p>
+        </div>
+        <div>
+          <h2>Which denoising method should I use?</h2>
+          <p>
+            Wavelet separates three scales without an AI download. Small (715 bytes), Medium (6.6 KB) and
+            Advanced (32.7 KB) are compact neural networks trained on simulated star fields. They estimate
+            brightness noise from 6, 12 or 20 local features. Color cleanup uses a separate filter. Advanced
+            takes more processing time. Compare on your own image before choosing.
+          </p>
+        </div>
+        <div>
+          <h2>What files can I open and export?</h2>
+          <p>
+            Open one JPEG, WebP, PNG or compatible FITS image up to 80 MB and 12 megapixels. For larger
+            browser-decoded JPEG, WebP and 8-bit PNG images up to 64 MP, you can approve a smaller working
+            copy up to 8 MP. Each side must be 16–12,000 pixels. WebP uses the first frame. For 16-bit PNG,
+            use non-interlaced grayscale, RGB or their alpha variants. Export a PNG at the working size, 8-bit
+            JPEG, 8-bit WebP or a grayscale protection map. JPEG flattens transparency onto black.
+          </p>
+        </div>
+        <div>
+          <h2>Does it keep 16-bit precision?</h2>
+          <p>
+            Supported 16-bit PNG and unsigned mono FITS inputs use 16-bit output samples when exporting PNG.
+            The display is an 8-bit preview. FITS requires a two-dimensional primary image with BITPIX 16,
+            BZERO 32768 and BSCALE 1. The first FITS row appears at the bottom. Color profiles, sky
+            coordinates and other source metadata are omitted from exports.
+          </p>
+        </div>
+        <div>
+          <h2>How do I read the noise estimate?</h2>
+          <p>
+            The editor estimates luminance noise from diagonal pixel differences using median absolute
+            deviation. Values use a 0–255 brightness scale. Texture can inflate the estimate. Automatic
+            luminance σ is capped at 8. In Noise calibration, sample an even patch of sky up to 96 × 96 pixels
+            or set σ manually. The histogram uses a logarithmic count scale. Protection is the average mask
+            weight.
+          </p>
+        </div>
+        <div>
+          <h2>Can denoising change the stars in my photo?</h2>
+          <p>
+            Yes. A single exposure cannot reliably distinguish every dim star from noise. Leave hot pixel
+            repair off unless you see isolated defects. Keep the original file and use this tool for
+            presentation images only. For scientific measurements, work with calibrated source data.
+          </p>
+        </div>
+        <div>
+          <h2>How was the editor tested?</h2>
+          <p>
+            On 55 held-out ESA/Hubble image crops, the four methods improved 636 of 660 controlled comparisons
+            by RGB mean squared error. The tests added simulated noise to published reference images. All 24
+            regressions occurred with grayscale noise. Results on camera files can differ.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            Processing runs locally in a browser worker. The editor requests a model file only when you select
+            that model. Your photo and brush strokes remain in this session. This standalone edition has no
+            analytics or cloud upload integration.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

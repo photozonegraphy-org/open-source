@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Astrophotography Noise Reducer
+
+Added single-photo wavelet and neural denoising, local star protection, full-resolution previews, limited unsigned FITS import, 16-bit PNG export, reproducible training and validation, and a directory preview.
+
 ## Unreleased — Business Card Studio
 
 Added mixed 60-card editor pages, photo filters, two named sample portraits, four typography layouts with 300,000 combinations, and 1,000 extra font faces. Hidden sample portraits for unrelated contacts.

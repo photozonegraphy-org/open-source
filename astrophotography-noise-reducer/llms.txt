@@ -1,0 +1,11 @@
+# PhotoZone Astrophotography Noise Reducer
+
+[Website editor](https://photozonegraphy.com/tools/astrophotography-noise-reducer) · [Standalone editor](https://opensource.photozonegraphy.com/astrophotography-noise-reducer/) · [Source, training and tests](https://github.com/photozonegraphy-org/open-source/tree/main/astrophotography-noise-reducer)
+
+Free, open-source browser tool for reducing brightness grain and color speckles in a single night sky photograph. The default three-scale wavelet filter needs no model. Optional Small (715 bytes), Medium (6.6 KB) and Advanced (32.7 KB) neural networks were trained on simulated star fields. Model files are fetched on selection. Editing takes place on the user’s device. The website offers optional Cloud export.
+
+Start with Balanced or Faint stars. Compare the original and result at 100%. Inspect Difference ×4, adjust star protection and brush over sensitive regions. Sample an even patch of sky to set the noise estimate. View a brightness histogram, change exposure, apply asinh stretch, save JSON settings or export measurements as CSV.
+
+One file up to 80 MB. Full-size editing up to 12 megapixels. Larger browser-decoded 8-bit photos up to 64 MP can be opened as a smaller copy with approval. JPEG, WebP, PNG including supported non-interlaced 16-bit images, and unsigned 16-bit monochrome FITS primary images with BZERO 32768 and BSCALE 1. Download PNG, JPEG, WebP or a grayscale protection mask. PNG retains 16-bit depth for supported high-depth sources. Input metadata and color profiles are not exported.
+
+Intended for presentation, not photometry. Faint stars and texture may change. The [benchmark](https://github.com/photozonegraphy-org/open-source/tree/main/astrophotography-noise-reducer#validation) evaluates added noise on reference crops. For multi-exposure trails see [Star Trail Stacking](https://photozonegraphy.com/tools/star-trail-stacking).
