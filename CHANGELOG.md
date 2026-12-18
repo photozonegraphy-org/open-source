@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo business cards
+
+Added the 300-card template browser, 1.5 million additional combinations, 12 sample photos, 100 total palettes, optional MiniLM search and recipe controls. Added background images, image replacement, group member editing, alignment and distribution, and local QR verification improvements.
+
 ## Unreleased — Business Card Studio
 
 Added a standalone, two-sided business card editor, generated template and graphics catalogs, 3,000 font faces, QR contacts, local AI cutouts, team CSV import and print exports. Added the project to the directory, previews, sitemap and discovery files.

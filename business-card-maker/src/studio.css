@@ -918,3 +918,134 @@ body:has(#bcs.expanded) {
     font-size: 12px;
   }
 }
+
+#bcs .browse {
+  background: var(--accent);
+  padding: 11px 14px;
+  display: block;
+  color: white;
+  text-decoration: none;
+  font-weight: 750;
+  text-align: center;
+  border-radius: 7px;
+}
+#bcs .samples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#bcs .samples button {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 1;
+}
+#bcs .samples img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#bcs .pairs {
+  max-height: 178px;
+  overflow: auto;
+}
+#bcs .pairs button {
+  min-height: 29px;
+}
+#bcs .pairs:focus-within {
+  outline-offset: 2px;
+}
+#bcs .panel > .duo button[data-do="recipes"] {
+  font-size: 11px;
+  padding-inline: 3px;
+}
+#bcs .panel > .duo button[data-do="semantic"] {
+  color: var(--accent);
+  background: var(--soft);
+}
+#bcs #bc-panel:has([data-key="query"]) {
+  gap: 8px;
+}
+#bcs #bc-panel:has([data-key="query"]) small {
+  font-size: 11px;
+}
+#bcs .tiles button span {
+  background: #e9eff3;
+}
+#bcs .layer button:first-child {
+  justify-content: flex-start;
+  text-align: left;
+}
+#bcs #bc-panel:has([data-key="query"]) select {
+  font-size: 12px;
+}
+#bcs .status span {
+  flex: 1;
+}
+#bcs .panel input[type="range"] {
+  cursor: ew-resize;
+}
+#bcs .hit.picked {
+  outline: 2px solid #2487ef;
+  outline-offset: 1px;
+}
+#bcs .hit.locked {
+  pointer-events: none;
+}
+#bcs .hit.picked[data-wide] {
+  z-index: 0;
+}
+#bcs .hit.frame {
+  pointer-events: none;
+}
+#bcs .hit.frame i {
+  pointer-events: auto;
+}
+@media (max-width: 740px) {
+  .bc-page .bc-site .bc-brand {
+    padding: 6px 0;
+    gap: 4px 10px;
+    font-size: 11px;
+  }
+  .bc-site .bc-brand a:first-child {
+    margin-left: 40px;
+  }
+}
+
+#bcs .panel a.browse,
+#bcs .panel a.browse:hover {
+  color: #fff;
+}
+#bcs .browse:hover {
+  filter: brightness(0.94);
+}
+#bcs .panel .samples button img {
+  display: block;
+}
+#bcs .pairs {
+  scrollbar-width: thin;
+}
+#bcs .pairs::-webkit-scrollbar {
+  display: block;
+  width: 5px;
+}
+#bcs .pairs::-webkit-scrollbar-thumb {
+  background: #becada;
+}
+
+#bcs .box-select {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid #1763ec;
+  background: #2969f22b;
+  z-index: 8;
+}
+#bc-paper {
+  touch-action: none;
+}
+#bcs .panel a.browse {
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -45,7 +45,21 @@
   const sides = ["Front", "Back"],
     fields = L.fields,
     draftKey = "pz.business-card.v1";
-  let doc = { ...L.template(0), record: { ...L.initial }, team: [] },
+  const requested = new URLSearchParams(location.search);
+  const requestedId = Number(requested.get("design")) - 1;
+  const fromGallery = Number.isInteger(requestedId) && requestedId >= 0 && requestedId < L.count;
+  const opening = fromGallery
+    ? requestedId
+    : L.index(
+        crypto.getRandomValues(new Uint8Array(1))[0] % 16,
+        Math.floor(Math.random() * 6),
+        [45, 51, 75, 79, 0, 61, 42, 44][Math.floor(Math.random() * 8)],
+        Math.floor(Math.random() * 7),
+      );
+  const measure = Object.hasOwn(L.sizes, requested.get("size"))
+    ? L.sizes[requested.get("size")]
+    : L.sizes["US / Canada"];
+  let doc = { ...L.template(opening, ...measure), record: L.sample(opening), team: [] },
     side = 0,
     chosen = [],
     tab = "Designs",
@@ -110,14 +124,15 @@
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   }
-  function choose(accept, fn) {
+  function choose(accept, fn, multiple = false) {
     const file = $("upload");
+    file.multiple = multiple;
     file.accept = accept;
     file.value = "";
     file.onchange = () => {
       if (file.files[0])
         Promise.resolve()
-          .then(() => fn(file.files[0]))
+          .then(() => fn(multiple ? [...file.files] : file.files[0]))
           .catch(fail);
     };
     file.click();
@@ -127,17 +142,62 @@
     $("saved").textContent = "Saving…";
     timer = setTimeout(save, 450);
   }
-  function save() {
+
+  // Keep existing small drafts compatible. Image-heavy projects exceed localStorage quotas.
+  let dbPromise,
+    revisionSave = 0;
+  function draftDB() {
+    if (!dbPromise)
+      dbPromise = new Promise((ok, no) => {
+        const request = indexedDB.open("pz-card-drafts", 1);
+        request.onupgradeneeded = () => request.result.createObjectStore("work");
+        request.onsuccess = () => ok(request.result);
+        request.onerror = () => no(request.error);
+      });
+    return dbPromise;
+  }
+  async function stored(action, data) {
+    const db = await draftDB();
+    return new Promise((ok, no) => {
+      const tx = db.transaction("work", action === "get" ? "readonly" : "readwrite"),
+        store = tx.objectStore("work");
+      const req = action === "put" ? store.put(data, "draft") : store[action]("draft");
+      tx.oncomplete = () => ok(req.result);
+      tx.onabort = () => no(tx.error);
+    });
+  }
+  async function forgetDraft() {
+    revisionSave++;
+    const prior = localStorage.getItem(draftKey);
+    if (dbPromise || prior?.includes('"large":true')) await stored("delete");
+    localStorage.removeItem(draftKey);
+  }
+  async function save() {
     clearTimeout(timer);
     timer = null;
+    const serial = ++revisionSave,
+      expires = Date.now() + 86400000;
+    const status = (t) => {
+      if (serial === revisionSave) $("saved").textContent = t;
+    };
+    const heavy =
+      doc.faces.reduce((n, f) => n + f.layers.reduce((s, t) => s + (t.src?.length || 0), 0), 0) > 1800000;
     try {
-      localStorage.setItem(draftKey, JSON.stringify({ expires: Date.now() + 86400000, doc }));
-      $("saved").textContent = "Saved locally · 24h";
+      if (!heavy) {
+        localStorage.setItem(draftKey, JSON.stringify({ expires, doc }));
+        if (dbPromise) stored("delete").catch(() => {});
+        status("Saved locally · 24h");
+        return;
+      }
+    } catch {}
+    try {
+      const snapshot = clone(doc);
+      await stored("put", { expires, doc: snapshot });
+      if (serial !== revisionSave) return;
+      localStorage.setItem(draftKey, JSON.stringify({ large: true, expires }));
+      status("Saved locally · 24h");
     } catch {
-      $("saved").textContent = "Storage full · save a file";
-      try {
-        localStorage.removeItem(draftKey);
-      } catch {}
+      status("Draft unavailable · save a file");
     }
   }
   function checkpoint(key = "") {
@@ -175,7 +235,7 @@
       .map((e, i) =>
         e.hidden
           ? ""
-          : `<button type="button" data-hit="${i}" aria-label="${esc(e.name)}" class="hit ${chosen.includes(i) ? "picked" : ""} ${e.locked ? "locked" : ""}" style="left:${(e.x / doc.w) * 100}%;top:${(e.y / doc.h) * 100}%;width:${(e.w / doc.w) * 100}%;height:${(e.h / doc.h) * 100}%;transform:translate(-50%,-50%) rotate(${e.angle}deg)">${chosen.at(-1) === i && !e.locked ? '<i data-handle="scale"></i><i data-handle="turn"></i>' : ""}</button>`,
+          : `<button type="button" data-hit="${i}" aria-label="${esc(e.name)}" class="hit ${e.outline && e.name === "Frame" ? "frame" : ""} ${chosen.includes(i) ? "picked" : ""} ${e.locked ? "locked" : ""}" style="left:${(e.x / doc.w) * 100}%;top:${(e.y / doc.h) * 100}%;width:${(e.w / doc.w) * 100}%;height:${(e.h / doc.h) * 100}%;transform:translate(-50%,-50%) rotate(${e.angle}deg)">${chosen.at(-1) === i && !e.locked ? '<i data-handle="scale"></i><i data-handle="turn"></i>' : ""}</button>`,
       )
       .join("");
   }
@@ -234,7 +294,8 @@
     if (!e)
       html += `${input("bg", "Paper color", face().bg, "color")}<h3>Color pairs</h3><div class="pairs">${L.palettes.map((p, i) => btn("palette:" + i, `<span style="background:linear-gradient(120deg,${p.a} 55%,${p.b} 55%)"></span>`, "", `title="${p.name}" aria-label="${p.name}"`)).join("")}</div><h3>Current design</h3><p>${L.info(doc.id).title}<br>${L.info(doc.id).sub} · #${doc.id + 1}</p>${btn("match", "Similar designs")}${btn("favorite", favorites.includes(doc.id) ? "★ Saved design" : "☆ Save design")}<p>Click a layer to edit it. Shift-click to select more. Drag the corner to resize or the top handle to rotate.</p>${site ? '<h3>Brand tools</h3><a href="/tools/qr-generator" target="_blank" rel="noopener">Advanced QR generator ↗</a><a href="/tools/bg-remover" target="_blank" rel="noopener">Background remover ↗</a>' : ""}`;
     else {
-      html += `<div class="duo">${btn("lock", e.locked ? "Unlock" : "Lock")}${btn("clear", "Done")}</div>`;
+      html += `<div class="duo">${btn("lock", chosen.some((i) => layers()[i].locked) ? "Unlock" : "Lock")}${btn("clear", "Done")}</div>`;
+      html += groupTools();
       if (!chosen.some((i) => layers()[i].locked)) {
         if (one && e.type === "text")
           html +=
@@ -244,7 +305,7 @@
             input("e.tracking", "Tracking", e.tracking || 0, "range", 'min="-50" max="300"') +
             btn("case", e.upper ? "Use original case" : "Uppercase");
         if (one && e.type === "qr") html += btn("tab:QR", "Edit QR content") + btn("test", "Check scan");
-        if (one && e.type === "image") html += btn("crop", "Crop image") + btn("tab:Images", "AI & brand colors");
+        if (one && e.type === "image") html += imageTools(e);
         if (e.type !== "image") html += input("e.fill", "Color", e.fill, "color");
         if (one && ["rect", "art", "polygon", "ellipse"].includes(e.type))
           html +=
@@ -256,72 +317,227 @@
         if (one)
           html += `<h3>Position & size · mm</h3><div class="duo">${["x", "y", "w", "h"].map((k, i) => input("e." + k, ["Center X", "Center Y", "Width", "Height"][i], +e[k].toFixed(2), "number", 'step=".1"')).join("")}</div>${input("e.angle", "Rotation °", +e.angle.toFixed(1), "number", 'step="1"')}`;
         html += `<div class="duo">${btn("cx", "Center X")}${btn("cy", "Center Y")}${btn("raise", "Forward")}${btn("lower", "Back")}${btn("copy", "Duplicate")}${btn("remove", "Delete", "danger")}</div>`;
-        if (!one || e.group) html += btn("group", e.group ? "Ungroup" : "Group");
+        if (!one || e.group)
+          html += btn(
+            "group",
+            e.group && chosen.every((j) => layers()[j].group === e.group) ? "Ungroup" : "Group",
+          );
       } else html += "<p>Unlock selected layers to edit.</p>";
     }
     $("inspect").innerHTML = html;
   }
-  const options = [L.layouts.map((l) => l[0]), L.motifs, L.palettes.map((p) => p.name + " " + p.hue), L.sectors];
+  const options = L.options;
   const pager = (k, p, total) =>
     `<div class="pager">${btn(k + ":-1", "‹", "", 'aria-label="Previous page" ' + (!p ? "disabled" : ""))}<span><input type="number" aria-label="Page number" data-page="${k}" min="1" max="${Math.max(1, total)}" value="${p + 1}"> / ${total.toLocaleString("en-US")}</span>${btn(k + ":1", "›", "", 'aria-label="Next page" ' + (p + 1 >= total ? "disabled" : ""))}</div>`;
-  function results() {
-    let words = query.toLowerCase().trim().split(/\s+/);
-    if (/^#?\d+$/.test(query.trim())) {
-      let i = Number(query.trim().replace("#", "")) - 1;
-      return i >= 0 && i < L.count ? [i] : [];
-    }
-    if (!query && !savedOnly && filters.every((v) => v < 0)) return null;
-    const candidates = options.map((opts, i) =>
-      opts
-        .map((name, j) => ({ label: name.toLowerCase(), j }))
-        .filter((o) => filters[i] < 0 || filters[i] === o.j),
-    );
-    const match = (ids) => words.every((w) => ids.some((j, k) => options[k][j].toLowerCase().includes(w)));
-    if (savedOnly)
-      return favorites.filter((i) => {
-        let ids = L.decode(i);
-        return ids.every((j, k) => filters[k] < 0 || filters[k] === j) && match(ids);
-      });
-    // For each word, skip whole branches where no remaining attribute can match.
-    let out = [];
-    function visit(d, ids, left) {
-      if (left.some((w) => !candidates.slice(d).some((opts) => opts.some((x) => x.label.includes(w))))) return;
-      if (d === 4) {
-        out.push(L.encode(...ids));
-        return;
-      }
-      for (let x of candidates[d])
-        visit(
-          d + 1,
-          [...ids, x.j],
-          left.filter((w) => !x.label.includes(w)),
-        );
-    }
-    visit(0, [], words.filter(Boolean));
-    return out.sort((a, b) => a - b);
-  }
-  let found = null,
-    searchTimer;
+
+  let seed = crypto.getRandomValues(new Uint32Array(1))[0],
+    found = null,
+    searchTimer,
+    kind = "",
+    ranks = null,
+    multi = false;
   function gallery(search = true) {
-    if (search) found = results();
-    const count = found ? found.length : L.count;
-    const ids = Array.from({ length: Math.min(12, count - page * 12) }, (_, j) =>
-      found ? found[page * 12 + j] : page * 12 + j,
-    );
+    if (search)
+      found = L.sequence({
+        q: ranks ? "" : query,
+        filters,
+        kind,
+        seed,
+        stars: savedOnly ? favorites : null,
+        rank: ranks,
+      });
+    const count = found.count;
+    page = Math.min(page, Math.max(0, Math.ceil(count / 12) - 1));
+    const ids = Array.from({ length: Math.min(12, count - page * 12) }, (_, j) => found.at(page * 12 + j));
     $("list").innerHTML =
-      `<div class="between"><small>${count.toLocaleString("en-US")} designs</small>${pager("pg", page, Math.ceil(count / 12))}</div><div class="tiles">${ids.map((i) => btn("design:" + i, `<span id="bc-d${i}"></span>${L.layouts[i % 20][0]}`, "tile", `title="${L.info(i).sub} · #${i + 1}"`)).join("")}</div>` +
-      (count ? "" : "<p>Try another style or reset the filters.</p>");
+      `<div class="between"><small>${count.toLocaleString("en-US")} designs</small>${pager("pg", page, Math.ceil(count / 12))}</div><div class="tiles">${ids.map((i) => btn("design:" + i, `<span id="bc-d${i}"></span>${L.info(i).title.split(" · ")[0]}`, "tile", `title="${L.info(i).sub} · #${i + 1}"`)).join("")}</div>` +
+      (count ? "" : "<p>Reset the filters, try another phrase or use AI search.</p>");
     ids.forEach(async (i) => {
-      let el = $("d" + i);
-      el.innerHTML = R.svg(await R.scene(L.template(i), 0, L.initial, true));
-      if (el.isConnected)
-        R.scene(L.template(i), 0, L.initial)
-          .then((s) => {
-            if (el.isConnected) el.innerHTML = R.svg(s);
-          })
-          .catch(() => {});
+      const el = $("d" + i);
+      try {
+        const preview = await R.scene(L.template(i), 0, L.sample(i), "thumb");
+        if (el.isConnected) el.innerHTML = R.svg(preview);
+      } catch {
+        if (el.isConnected) el.textContent = "Preview unavailable";
+      }
     });
   }
+  function applyDesign(id) {
+    const prev = L.sample(doc.id),
+      sample = L.sample(id);
+    const custom = doc.faces.flatMap((f) => f.layers).find((e) => e.type === "image" && e.profile && e.src);
+    for (const key of fields) if (doc.record[key] === prev[key]) doc.record[key] = sample[key];
+    Object.assign(doc, L.template(id, doc.w, doc.h));
+    const next = doc.faces[0].layers.find((t) => t.type === "image");
+    if (next && custom)
+      Object.assign(next, {
+        src: custom.src,
+        asset: null,
+        pw: custom.pw,
+        ph: custom.ph,
+        profile: true,
+        focusX: 0.5,
+        focusY: 0.5,
+      });
+    side = 0;
+    chosen = [];
+  }
+  const categories = [
+    ["", "All designs"],
+    ["portrait", "Headshots"],
+    ["scene", "Photo scenes"],
+    ["classic", "Graphic only"],
+  ];
+  function designTools() {
+    const url = site ? "/tools/business-card-templates" : "./templates.html";
+    return (
+      `<a class="browse" href="${url}" target="_blank" rel="noopener">Browse 2 million designs ↗</a>` +
+      input(
+        "query",
+        "",
+        query,
+        "search",
+        'maxlength="140" aria-label="Search templates" placeholder="Search style, service or #ID"',
+      ) +
+      `<div class="duo">${btn("semantic", "AI search")}${btn("recipes", "Design recipes")}</div><div class="duo">${select("kind", "", categories, kind)}${[3, 2, 0, 1].map((i) => select("filter" + i, "", [[-1, ["All layouts", "Type & motif", "All colors", "All sectors"][i]], ...options[i].map((s, j) => [j, s])], filters[i])).join("")}${btn("shuffle", "Shuffle")}</div><div class="duo">${btn("reset", "Reset filters")}${btn("saved", "★ Favorites", savedOnly ? "active" : "")}</div><small>MiniLM · 90 MB + 10.6 MB runtime</small>`
+    );
+  }
+  function imageTools(e) {
+    return (
+      btn("replacePhoto", "Replace photo", "primary") +
+      btn("round", e.round ? "Rectangle frame" : "Oval frame") +
+      input("e.focusX", "Horizontal focus", e.focusX ?? 0.5, "range", 'min="0" max="1" step=".01"') +
+      input("e.focusY", "Vertical focus", e.focusY ?? 0.5, "range", 'min="0" max="1" step=".01"') +
+      input("e.zoom", "Crop zoom", e.zoom || 1, "range", 'min="1" max="4" step=".01"') +
+      btn("crop", "Crop image") +
+      btn("tab:Images", "AI & brand colors")
+    );
+  }
+  function setBackground(props) {
+    const f = face();
+    f.layers = f.layers.filter(
+      (t) =>
+        !t.background && !(t.type === "image" && t.asset != null && t.w >= doc.w - 0.01 && t.h >= doc.h - 0.01),
+    );
+    f.layers.unshift({
+      type: "image",
+      name: "Background",
+      locked: true,
+      background: true,
+      x: doc.w / 2,
+      y: doc.h / 2,
+      w: doc.w + 6.4,
+      h: doc.h + 6.4,
+      fill: "#ffffff",
+      opacity: 0.38,
+      angle: 0,
+      ...props,
+    });
+    chosen = [];
+  }
+  function sampleImages() {
+    return `<div class="samples">${L.photos.map(([x, y], i) => btn("stock:" + i, `<img loading="lazy" src="${root}assets/photos/${i}.jpg" style="object-position:${100 * x}% ${100 * y}%" alt="Sample ${i + 1}">`)).join("")}</div>`;
+  }
+  function groupTools() {
+    const all = layers(),
+      e = current();
+    const members = e?.group ? all.map((v, i) => (v.group === e.group ? i : -1)).filter((i) => i >= 0) : [];
+    let out = "";
+    if (members.length)
+      out +=
+        select(
+          "memberLayer",
+          "Edit inside group",
+          [[-1, "Choose a layer"], ...members.map((j) => [j, `${j + 1} · ${all[j].name}`])],
+          chosen.length === 1 ? chosen[0] : -1,
+        ) + btn("whole", "Select whole group");
+    if (chosen.length > 1 && !chosen.some((i) => all[i].locked)) {
+      out +=
+        `<h3>Align selection</h3><div class="duo">${["Left", "Right", "Top", "Bottom", "Middle X", "Middle Y"].map((v, i) => btn("align:" + i, v)).join("")}</div>` +
+        (chosen.length > 2
+          ? `<div class="duo">${btn("space:x", "Space X")}${btn("space:y", "Space Y")}</div>`
+          : "");
+    }
+    return out;
+  }
+  function alignItems(k, v) {
+    const items = chosen.map((j) => layers()[j]);
+    if (items.length < 2 || items.some((t) => t.locked)) return;
+    const axis = k === "space" ? v : [0, 1, 4].includes(+v) ? "x" : "y";
+    const span = (e) => {
+      const r = (e.angle * Math.PI) / 180;
+      return (
+        (axis === "x"
+          ? Math.abs(e.w * Math.cos(r)) + Math.abs(e.h * Math.sin(r))
+          : Math.abs(e.h * Math.cos(r)) + Math.abs(e.w * Math.sin(r))) / 2
+      );
+    };
+    const low = Math.min(...items.map((t) => t[axis] - span(t))),
+      high = Math.max(...items.map((t) => t[axis] + span(t)));
+    checkpoint();
+    if (k === "space") {
+      const gap = (high - low - items.reduce((sum, t) => sum + 2 * span(t), 0)) / (items.length - 1);
+      let edge = low;
+      for (const t of items.sort((a, b) => a[axis] - b[axis])) {
+        t[axis] = edge + span(t);
+        edge += 2 * span(t) + gap;
+      }
+    } else for (const t of items) t[axis] = +v >= 4 ? (low + high) / 2 : +v % 2 ? high - span(t) : low + span(t);
+    refresh(false);
+  }
+  const bundles = [
+    ["Studio headshot", "Professional photographer, clean editorial portrait", 1, 45, 0],
+    ["Software team", "Bold, modern developer with a blue profile card", 3, 70, 2],
+    ["Cloud operations", "Simple technical identity in blue and white", 2, 40, 0],
+    ["Gallery curator", "Art director, elegant serif and framed headshot", 19, 12, 1],
+    ["Client portfolios", "Warm editorial portrait and minimal typography", 6, 64, 3],
+    ["Hosting team", "Cobalt technology company with strong typography", 4, 71, 4],
+  ];
+  function recipeDialog() {
+    dialog(
+      "Design recipes",
+      `<p>Combine a brief with a service, photo treatment and palette. AI search ranks layouts, colors and service descriptions on this device. Choose a result to apply both sides. Undo restores your last design.</p>${select("bundle", "Starting point", [[-1, "Custom recipe"], ...bundles.map(([n], i) => [i, n])], -1)}${input("brief", "Design brief", query, "text", 'maxlength="140" placeholder="Clean editorial card for a cloud engineer"')}<div class="duo">${select(
+        "recipeStyle",
+        "Photo treatment",
+        [
+          ["portrait", "Headshot"],
+          ["scene", "Photo scene"],
+          ["classic", "Graphic only"],
+        ],
+        "portrait",
+      )}${select("recipeService", "Service", [[-1, "Any"], ...L.services.map((s, j) => [j, s[0]])], -1)}${select("recipeColor", "Color", [[-1, "Any"], ...options[2].map((s, j) => [j, s])], -1)}${select("recipeType", "Typography", [[-1, "Any"], ...options[1].slice(25).map((s, j) => [j, s])], -1)}</div>${btn("compose", "Show combinations")}${btn("composeAI", "Match brief with MiniLM · 90 MB", "primary")}<p>Graphic designs use the original industry and color collections. AI uses a shared 10.6 MB runtime.</p>`,
+    );
+  }
+  async function searchWithAI(k) {
+    const recipe = k !== "semantic",
+      brief = recipe ? val("brief") : query,
+      style = recipe ? val("recipeStyle") : kind;
+    const next = recipe
+      ? [
+          -1,
+          +val("recipeType") < 0 || style === "classic" ? -1 : 25 + +val("recipeType"),
+          +val("recipeColor"),
+          +val("recipeService") < 0 || style === "classic" ? -1 : 25 + +val("recipeService"),
+        ]
+      : filters.slice();
+    if (style === "classic" && next[2] >= 40) next[2] = -1;
+    const ai = k !== "compose";
+    const rank = ai ? await cardSearch(root, brief, note) : null;
+    if (!recipe && brief !== query) {
+      note("Search changed. Run AI search again.");
+      return;
+    }
+    kind = style;
+    ranks = rank;
+    filters = next;
+    page = 0;
+    savedOnly = false;
+    query = ai ? brief : recipe ? "" : brief;
+    if (recipe) $("dialog").close();
+    panel();
+    note(ai ? "AI ranked the matches. Choose a card to apply it." : "Choose a card to apply both sides.");
+  }
+
   function fonts() {
     const list = fontList.filter(
       (x) => (!category || x[2] === category) && x[1].toLowerCase().includes(fontQuery.toLowerCase()),
@@ -355,15 +571,7 @@
     let t = `<h2>${{ Designs: "Templates", QR: "QR codes", Images: "Images & AI", Team: "Team cards" }[tab] || tab}</h2>`;
     switch (tab) {
       case "Designs":
-        t +=
-          input(
-            "query",
-            "",
-            query,
-            "search",
-            'aria-label="Search templates" placeholder="Search style, industry or #ID"',
-          ) +
-          `<div class="duo">${[3, 2, 0, 1].map((i) => select("filter" + i, "", [[-1, ["All layouts", "All motifs", "All colors", "All industries"][i]], ...options[i].map((s, j) => [j, s])], filters[i])).join("")}${btn("reset", "Reset filters")}${btn("saved", "★ Favorites", savedOnly ? "active" : "")}</div>`;
+        t += designTools();
         break;
       case "Text":
         t +=
@@ -375,6 +583,12 @@
         break;
       case "Contact":
         t +=
+          select(
+            "service",
+            "Example service",
+            [[-1, "Choose a PhotoZone service"], ...L.services.map(([n], i) => [i, n])],
+            -1,
+          ) +
           "<p>Updates both sides and contact QR codes.</p>" +
           fields
             .map((k) =>
@@ -395,8 +609,27 @@
         break;
       case "Images":
         t +=
-          btn("upload", "+ Upload logo or image", "primary") +
-          "<p>PNG, JPEG, WebP or SVG. Artwork is converted to pixels on import.</p><h3>Local background removal</h3><p>Select an image. The first run downloads a shared 10.6 MB runtime plus the chosen model. Check edges before printing.</p>" +
+          btn("upload", "+ Upload images", "primary") +
+          btn("background", "Upload background") +
+          (face().layers.some((t) => t.background)
+            ? input(
+                "bgAlpha",
+                "Background strength",
+                face().layers.find((t) => t.background).opacity,
+                "range",
+                'min="0" max="1" step=".01"',
+              ) +
+              btn("editBg", "Adjust background crop") +
+              btn("removeBg", "Remove background image")
+            : "") +
+          select(
+            "stockMode",
+            "Use sample as",
+            ["Replace selected", "New layer", "Background"],
+            e?.type === "image" ? "Replace selected" : "New layer",
+          ) +
+          sampleImages() +
+          "<p>Up to 12 images. PNG, JPEG, WebP, GIF, AVIF, BMP or SVG when your browser can decode them. Animated files import as a still. Artwork is converted to pixels on import.</p><h3>Local background removal</h3><p>Select an image. The first run downloads a shared 10.6 MB runtime plus the chosen model. Check edges before printing.</p>" +
           select(
             "model",
             "Model",
@@ -433,11 +666,12 @@
         break;
       case "Layers":
         t +=
-          "<p>Top layers appear in front. Shift-click to select multiple layers.</p>" +
+          btn("multi", multi ? "Finish selecting" : "Select multiple", multi ? "active" : "") +
+          "<p>Shift-click to add layers. Drag on empty paper or Ctrl-drag around layer centers. Alt-click to edit inside a group.</p>" +
           layers()
             .map(
               (v, i) =>
-                `<div class="layer">${btn("layer:" + i, esc(v.name), chosen.includes(i) ? "active" : "")}${btn("hide:" + i, v.hidden ? "Show" : "Hide")}${btn("pin:" + i, v.locked ? "Free" : "Lock")}</div>`,
+                `<div class="layer">${btn("layer:" + i, (v.group ? "↳ " : "") + esc(v.name), chosen.includes(i) ? "active" : "")}${btn("hide:" + i, v.hidden ? "Show" : "Hide")}${btn("pin:" + i, v.locked ? "Free" : "Lock")}</div>`,
             )
             .reverse()
             .join("") +
@@ -548,14 +782,31 @@
     await R.lib("jsQR.js");
     const c = await R.raster(await R.scene(doc, side, record()), 0, 300),
       pixels = c.getContext("2d").getImageData(0, 0, c.width, c.height);
-    const code = jsQR(pixels.data, c.width, c.height);
+    // Inspect the actual composited pixels around this QR first. Nearby text and
+    // additional codes can otherwise cause the locator to pick the wrong region.
+    const theta = (e.angle * Math.PI) / 180,
+      uw = c.width / doc.w,
+      uh = c.height / doc.h;
+    const rx = (Math.abs(e.w * Math.cos(theta)) + Math.abs(e.h * Math.sin(theta))) / 2;
+    const ry = (Math.abs(e.h * Math.cos(theta)) + Math.abs(e.w * Math.sin(theta))) / 2;
+    const x = Math.max(0, Math.floor((e.x - rx) * uw)),
+      y = Math.max(0, Math.floor((e.y - ry) * uh));
+    const w = Math.min(c.width, Math.ceil((e.x + rx) * uw)) - x,
+      h = Math.min(c.height, Math.ceil((e.y + ry) * uh)) - y;
+    let code = null;
+    if (w > 8 && h > 8) {
+      const crop = c.getContext("2d").getImageData(x, y, w, h);
+      code = jsQR(crop.data, w, h);
+      if (!code && layers().filter((t) => t.type === "qr" && !t.hidden).length === 1)
+        code = jsQR(pixels.data, c.width, c.height);
+    }
     note(
       code?.data === R.payload(e, record())
         ? "QR verified on this side at 300 dpi."
         : "Could not verify selected QR. Enlarge it, check contrast and isolate other codes.",
     );
   }
-  async function importPhoto(file) {
+  async function importPhoto(file, mode = "upload", offset = 0) {
     if (file.size > 20000000) throw Error("Use an image smaller than 20 MB");
     const url = URL.createObjectURL(file);
     try {
@@ -566,7 +817,33 @@
       const c = R.canvas(im.width * s, im.height * s);
       c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
       const k = 0.55 * Math.min(doc.w / c.width, doc.h / c.height);
-      add("image", "Image", { src: c.toDataURL(), pw: c.width, ph: c.height, w: c.width * k, h: c.height * k });
+      const props = {
+        src: file.type === "image/jpeg" ? c.toDataURL("image/jpeg", 0.94) : c.toDataURL(),
+        pw: c.width,
+        ph: c.height,
+        focusX: 0.5,
+        focusY: 0.5,
+        zoom: 1,
+      };
+      if (mode === "replacePhoto") {
+        const e = selectedImage();
+        checkpoint();
+        delete e.asset;
+        Object.assign(e, props, { profile: true });
+        refresh(false);
+      } else if (mode === "background") {
+        checkpoint();
+        setBackground(props);
+        refresh();
+        note("Background locked. Edit it in Layers.");
+      } else
+        add("image", "Image", {
+          ...props,
+          w: c.width * k,
+          h: c.height * k,
+          x: doc.w * 0.5 + (offset % 4) * 2,
+          y: doc.h * 0.5 + (offset % 4) * 2,
+        });
     } finally {
       URL.revokeObjectURL(url);
     }
@@ -578,7 +855,7 @@
   }
   async function processImage(mode) {
     const e = selectedImage(),
-      im = await R.image(e.src),
+      im = await R.source(e),
       w = im.width,
       h = im.height;
     if (mode === "extract") {
@@ -618,7 +895,7 @@
     if (mode === "crop") {
       dialog(
         "Crop image",
-        `<img class="sample" src="${e.src}" alt="Current image"><div class="duo">${["Left", "Right", "Top", "Bottom"].map((k) => input(k, k + " (%)", 0, "number", 'min="0" max="95"')).join("")}</div>${btn("applycrop", "Apply crop", "primary")}`,
+        `<img class="sample" src="${im.src}" alt="Current image"><div class="duo">${["Left", "Right", "Top", "Bottom"].map((k) => input(k, k + " (%)", 0, "number", 'min="0" max="95"')).join("")}</div>${btn("applycrop", "Apply crop", "primary")}`,
       );
       return;
     }
@@ -674,6 +951,7 @@
       }
     }
     checkpoint();
+    delete e.asset;
     e.src = c.toDataURL();
     e.w *= c.width / w;
     e.h *= c.height / h;
@@ -697,13 +975,17 @@
         ![e.w, e.h].every((v) => num(v, 0.001, 5000)) ||
         ![e.x, e.y].every((v) => num(v, -5000, 5000)) ||
         !num(e.weight ?? 1, 0.01, 100) ||
-        !num(e.tracking ?? 0, -50, 300)
+        !num(e.tracking ?? 0, -50, 300) ||
+        !num(e.focusX ?? 0.5, 0, 1) ||
+        !num(e.focusY ?? 0.5, 0, 1) ||
+        !num(e.zoom ?? 1, 1, 4)
       )
         return false;
+      if (e.type === "image" && e.asset != null) return id(e.asset, L.photos.length) && !e.src;
       if (e.type === "image")
         return (
           typeof e.src === "string" &&
-          /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(e.src) &&
+          /^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(e.src) &&
           num(e.pw, 1, 1800) &&
           num(e.ph, 1, 1800)
         );
@@ -721,7 +1003,7 @@
     }
     if (
       !id(d.id, L.count) ||
-      !id(d.p, 40) ||
+      !id(d.p, L.palettes.length) ||
       !num(d.w, 20, 180) ||
       !num(d.h, 20, 180) ||
       !row(d.record) ||
@@ -770,7 +1052,12 @@
       for (const e of f.layers) {
         e.x *= sx;
         e.y *= sy;
-        if (["qr", "image", "art", "ellipse"].includes(e.type)) {
+        if (e.background) {
+          e.w = w + 6.4;
+          e.h = h + 6.4;
+          e.x = w / 2;
+          e.y = h / 2;
+        } else if (["qr", "art", "ellipse"].includes(e.type) || (e.type === "image" && e.round)) {
           e.w *= Math.min(sx, sy);
           e.h *= Math.min(sx, sy);
         } else {
@@ -784,13 +1071,67 @@
     refresh(false);
     note("Resized both sides. Select a template to reflow its layout.");
   }
-  function selectLayer(i, shift) {
+
+  function beginBox(ev) {
+    const r = $("paper").getBoundingClientRect();
+    if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
+    ev.preventDefault();
+    const shape = document.createElement("div");
+    shape.className = "box-select";
+    $("paper").append(shape);
+    const x = ev.clientX - r.x,
+      y = ev.clientY - r.y;
+    const surface = $("surface");
+    surface.setPointerCapture(ev.pointerId);
+    const move = (e) => {
+      const x2 = clamp(e.clientX - r.x, 0, r.width),
+        y2 = clamp(e.clientY - r.y, 0, r.height);
+      const lowX = Math.min(x, x2),
+        lowY = Math.min(y, y2),
+        highX = Math.max(x, x2),
+        highY = Math.max(y, y2);
+      Object.assign(shape.style, {
+        left: lowX + "px",
+        top: lowY + "px",
+        width: highX - lowX + "px",
+        height: highY - lowY + "px",
+      });
+      const selected = layers().filter(
+        (t) =>
+          !t.locked &&
+          !t.hidden &&
+          (t.x * r.width) / doc.w >= lowX &&
+          (t.x * r.width) / doc.w <= highX &&
+          (t.y * r.height) / doc.h >= lowY &&
+          (t.y * r.height) / doc.h <= highY,
+      );
+      const groups = new Set(selected.map((v) => v.group).filter(Boolean));
+      chosen = layers().flatMap((t, i) =>
+        !t.locked && !t.hidden && (selected.includes(t) || groups.has(t.group)) ? [i] : [],
+      );
+      hits();
+    };
+    surface.addEventListener("pointermove", move);
+    surface.addEventListener(
+      "lostpointercapture",
+      () => {
+        surface.removeEventListener("pointermove", move);
+        shape.remove();
+        inspect();
+        if (tab === "Layers") panel();
+      },
+      { once: true },
+    );
+  }
+
+  function selectLayer(i, shift, single = false) {
     const e = layers()[i],
-      ids = e.group
-        ? layers()
-            .map((v, j) => (v.group === e.group ? j : -1))
-            .filter((j) => j >= 0)
-        : [i];
+      ids =
+        e.group && !single
+          ? layers()
+              .map((v, j) => (v.group === e.group ? j : -1))
+              .filter((j) => j >= 0)
+          : [i];
     chosen = shift
       ? chosen.includes(i)
         ? chosen.filter((x) => !ids.includes(x))
@@ -809,16 +1150,28 @@
     checkpoint();
     if (k === "copy") {
       if (all.length + chosen.length > 150) throw Error("Layer limit reached");
-      const g = Date.now();
-      chosen = items.map((t) => all.push({ ...t, group: t.group ? g : null, x: t.x + 2, y: t.y + 2 }) - 1);
+      const groupMap = new Map();
+      chosen = items.map((t) => {
+        if (t.group && !groupMap.has(t.group)) groupMap.set(t.group, crypto.randomUUID());
+        return (
+          all.push({ ...t, group: groupMap.get(t.group) || null, background: false, x: t.x + 2, y: t.y + 2 }) - 1
+        );
+      });
     }
     if (k === "lock") {
-      const locked = !e.locked;
+      const locked = !items.some((t) => t.locked);
       items.forEach((t) => (t.locked = locked));
     }
     if (k === "group") {
-      const g = e.group ? null : Date.now();
-      items.forEach((t) => (t.group = g));
+      if (e.group && items.every((t) => t.group === e.group)) {
+        const g = e.group;
+        all.forEach((t) => {
+          if (t.group === g) t.group = null;
+        });
+      } else {
+        const g = Date.now();
+        items.forEach((t) => (t.group = g));
+      }
     }
     if (k === "case") e.upper = !e.upper;
     if (k === "outline") e.outline = !e.outline;
@@ -844,7 +1197,8 @@
           2;
       items.forEach((t) => (t[p] += shift));
     }
-    refresh(tab === "Layers");
+    for (const t of layers()) if (t.group && !layers().some((o) => o !== t && o.group === t.group)) t.group = null;
+    refresh(["Layers", "Images", "QR"].includes(tab));
   }
   function preview(i) {
     const f = scenes[i];
@@ -896,6 +1250,8 @@
       case "reset":
       case "match":
       case "saved":
+        kind = "";
+        ranks = null;
         savedOnly = k === "saved" && !savedOnly;
         query = "";
         filters = [-1, -1, -1, -1];
@@ -930,7 +1286,7 @@
       }
       case "design":
         checkpoint();
-        Object.assign(doc, L.template(i, doc.w, doc.h));
+        applyDesign(i);
         chosen = [];
         side = 0;
         refresh(false);
@@ -984,7 +1340,7 @@
       case "forget":
         clearTimeout(timer);
         timer = null;
-        localStorage.removeItem(draftKey);
+        await forgetDraft();
         $("saved").textContent = "Draft deleted";
         note("Next edit will start a new draft.");
         break;
@@ -1054,8 +1410,8 @@
         R.qr(props, record());
         const back = doc.faces[1].layers;
         if (
-          back.some((t) => t.locked) ||
-          back.length !== 9 ||
+          back.some((t) => t.locked && !t.background) ||
+          back.filter((e) => !e.background).length !== 9 ||
           !fields.slice(0, 7).every((key) => back.some((t) => t.name === key && t.type === "text"))
         )
           throw Error("This needs an intact template back. Use Add QR for custom designs.");
@@ -1065,6 +1421,7 @@
         const width = tall ? 0.86 : 0.49;
         const seq = ["company", "name", "role", "phone", "email", "website", "address"];
         for (const t of back) {
+          if (t.background) continue;
           const j = seq.indexOf(t.name);
           if (j < 0) {
             t.hidden = true;
@@ -1111,7 +1468,7 @@
           Object.assign(e, props);
           refresh();
         } else if (k === "qr") {
-          add("qr", "QR code", { ...props, fill: "#111820", w: sm * 0.49, h: sm * 0.49 });
+          add("qr", "QR code", { ...props, fill: "#111820", w: sm * 0.53, h: sm * 0.53 });
           panel();
         }
         break;
@@ -1120,7 +1477,75 @@
         if (e?.type === "qr") await scan(e);
         break;
       case "upload":
-        choose("image/png,image/jpeg,image/webp,image/svg+xml", importPhoto);
+      case "background":
+      case "replacePhoto":
+        choose(
+          "image/*",
+          async (files) => {
+            if (files.length > 12) throw Error("Choose up to 12 images.");
+            for (const [j, file] of files.entries()) await importPhoto(file, k, j);
+          },
+          true,
+        );
+        break;
+      case "stock": {
+        const [focusX, focusY] = L.photos[i],
+          props = { asset: i, focusX, focusY, zoom: 1 };
+        if (val("stockMode") === "Background") {
+          checkpoint();
+          setBackground(props);
+          refresh();
+        } else if (val("stockMode") === "Replace selected") {
+          const target = selectedImage();
+          checkpoint();
+          delete target.src;
+          delete target.pw;
+          delete target.ph;
+          Object.assign(target, props);
+          refresh(false);
+        } else add("image", "Photograph", props);
+        break;
+      }
+      case "editBg": {
+        const n = layers().findIndex((t) => t.background);
+        if (n < 0) return;
+        checkpoint();
+        layers()[n].locked = false;
+        chosen = [n];
+        refresh(false);
+        note("Set the crop and lock the background again when finished.");
+        break;
+      }
+      case "removeBg":
+        checkpoint();
+        face().layers = layers().filter((t) => !t.background);
+        chosen = [];
+        refresh();
+        break;
+      case "round":
+        if (!e.locked) {
+          checkpoint();
+          e.round = !e.round;
+          refresh(false);
+        }
+        break;
+      case "semantic":
+      case "compose":
+      case "composeAI":
+        await searchWithAI(k);
+        break;
+      case "recipes":
+        recipeDialog();
+        break;
+      case "shuffle":
+        seed = crypto.getRandomValues(new Uint32Array(1))[0];
+        ranks = null;
+        page = 0;
+        gallery();
+        break;
+      case "align":
+      case "space":
+        alignItems(k, v);
         break;
       case "crop":
       case "applycrop":
@@ -1154,7 +1579,14 @@
         refresh();
         break;
       case "layer":
-        selectLayer(i, shift);
+        selectLayer(i, shift || multi);
+        break;
+      case "whole":
+        selectLayer(chosen.at(-1), false);
+        break;
+      case "multi":
+        multi = !multi;
+        panel();
         break;
       case "all":
         chosen = layers()
@@ -1212,11 +1644,45 @@
       key = el.dataset.key,
       v = el.value;
     if (!key || working) return;
+    if (key === "bundle" && +v >= 0) {
+      const [, brief, service, color, type] = bundles[+v];
+      const fill = (k, x) => (box.querySelector('[data-key="' + k + '"]').value = x);
+      fill("brief", brief);
+      fill("recipeService", service);
+      fill("recipeColor", color);
+      fill("recipeType", type);
+      fill("recipeStyle", "portrait");
+      return;
+    }
+    if (key === "bgAlpha") {
+      const bg = layers().find((t) => t.background);
+      if (bg) {
+        checkpoint(key);
+        bg.opacity = +v;
+        paint().catch(fail);
+      }
+      return;
+    }
+    if (key === "service") {
+      if (+v >= 0) {
+        checkpoint();
+        const [tagline, role] = L.services[+v];
+        Object.assign(record(), { company: "PhotoZone", role, tagline });
+        refresh();
+      }
+      return;
+    }
+    if (key === "memberLayer") {
+      if (+v >= 0) selectLayer(+v, false, true);
+      return;
+    }
     if (key === "size") {
       if (L.sizes[v]) changeSize(...L.sizes[v]);
       else run("dimensions");
-    } else if (key === "query" || key.startsWith("filter")) {
-      if (key === "query") query = v;
+    } else if (key === "kind" || key === "query" || key.startsWith("filter")) {
+      ranks = null;
+      if (key === "kind") kind = v;
+      else if (key === "query") query = v;
       else filters[+key.at(-1)] = +v;
       page = 0;
       clearTimeout(searchTimer);
@@ -1315,6 +1781,15 @@
   $("surface").addEventListener("pointerdown", (ev) => {
     if (ev.button || working) return;
     const hit = ev.target.closest("[data-hit]");
+    if (ev.ctrlKey || ev.metaKey || (!hit && ev.target.closest("#bc-paper"))) {
+      if (!ev.shiftKey) {
+        chosen = [];
+        hits();
+        inspect();
+      }
+      beginBox(ev);
+      return;
+    }
     if (!hit) {
       chosen = [];
       refresh(tab === "Layers" || tab === "QR");
@@ -1323,8 +1798,9 @@
     ev.preventDefault();
     box.focus({ preventScroll: true });
     const id = +hit.dataset.hit;
-    if (ev.shiftKey || !chosen.includes(id)) selectLayer(id, ev.shiftKey);
-    if (ev.shiftKey || chosen.some((i) => layers()[i].locked)) return;
+    if (ev.altKey || ev.shiftKey || (multi && tab === "Layers") || !chosen.includes(id))
+      selectLayer(id, ev.shiftKey || (multi && tab === "Layers"), ev.altKey);
+    if ((multi && tab === "Layers") || ev.shiftKey || chosen.some((i) => layers()[i].locked)) return;
     const b = $("paper").getBoundingClientRect(),
       scale = doc.w / b.width,
       e = layers()[id];
@@ -1417,6 +1893,11 @@
       selectLayer(+ev.target.dataset.hit, ev.shiftKey);
       return;
     }
+    if (mod && k === "g") {
+      ev.preventDefault();
+      if (chosen.length > 1 || current()?.group) selectedAction("group");
+      return;
+    }
     if (mod && ["z", "y", "d", "a"].includes(k)) {
       ev.preventDefault();
       run(k === "d" ? "copy" : k === "a" ? "all" : k === "y" || ev.shiftKey ? "redo" : "undo").catch(fail);
@@ -1443,11 +1924,34 @@
     fontMap = new Map(fontList.map((row) => [row[0], row]));
     let status = "Ready · edit your details in Contact";
     try {
-      const saved = JSON.parse(localStorage.getItem(draftKey));
-      if (saved?.expires > Date.now()) {
+      let saved = JSON.parse(localStorage.getItem(draftKey));
+      if (saved?.large && !fromGallery) saved = await stored("get");
+      if (saved && saved.expires <= Date.now()) {
+        await forgetDraft();
+        saved = null;
+      }
+      if (fromGallery) {
+        status = "Template opened. Your existing draft stays until you edit.";
+        const url = new URL(location.href);
+        url.searchParams.delete("design");
+        url.searchParams.delete("size");
+        window.history.replaceState(null, "", url);
+      } else if (saved?.expires > Date.now()) {
         doc = validate(saved.doc);
+        if (
+          doc.record.company === "Forma" &&
+          doc.record.email === "alex@forma.example" &&
+          doc.record.website === "forma.example"
+        ) {
+          Object.assign(doc.record, {
+            company: L.initial.company,
+            website: L.initial.website,
+            email: L.initial.email,
+            tagline: L.initial.tagline,
+          });
+        }
         status = "Local draft restored";
-      } else if (saved) localStorage.removeItem(draftKey);
+      } else if (saved) await forgetDraft();
       favorites = (JSON.parse(localStorage.getItem(draftKey + ".stars")) || []).filter(
         (n) => Number.isInteger(n) && n >= 0 && n < L.count,
       );

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Business Card Templates with Photos & QR Codes | PhotoZone Graphy</title>
+    <meta
+      name="description"
+      content="Browse 2 million editable business card combinations. Filter by color, profession and card size, preview both sides and replace portraits with your own photos."
+    />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/business-card-maker/templates.html" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <meta property="og:title" content="Business Card Templates with Photos & QR Codes | PhotoZone Graphy" />
+    <meta
+      property="og:description"
+      content="Browse 2 million editable business card combinations. Filter by color, profession and card size, preview both sides and replace portraits with your own photos."
+    />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/business-card-maker/templates.html" />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/business-card-maker/gallery.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/plain" href="./llms.txt" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "CollectionPage",
+            "url": "https://opensource.photozonegraphy.com/business-card-maker/templates.html",
+            "name": "Business Card Templates with Photos & QR Codes | PhotoZone Graphy",
+            "description": "Browse 2 million editable business card combinations. Filter by color, profession and card size, preview both sides and replace portraits with your own photos.",
+            "inLanguage": "en",
+            "image": "https://opensource.photozonegraphy.com/business-card-maker/gallery.png",
+            "isAccessibleForFree": true,
+            "isPartOf": {
+              "@type": "WebApplication",
+              "name": "PhotoZone Business Card Studio",
+              "url": "https://opensource.photozonegraphy.com/business-card-maker/"
+            },
+            "about": ["Business card templates", "Editable profile cards", "Photo backgrounds", "vCard QR codes"]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Business Card Studio",
+                "item": "https://opensource.photozonegraphy.com/business-card-maker/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Templates",
+                "item": "https://opensource.photozonegraphy.com/business-card-maker/templates.html"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/gallery.css?v=2" />
+    <script defer src="./vendor/opentype.min.js?v=2"></script>
+    <script defer src="./vendor/qrcode.js?v=2"></script>
+    <script defer src="./src/catalog.js?v=2"></script>
+    <script defer src="./src/collections.js?v=2"></script>
+    <script defer src="./src/render.js?v=2"></script>
+    <script defer src="./src/search.js?v=2"></script>
+    <script defer src="./src/gallery.js?v=2"></script>
+  </head>
+  <body class="cg-page">
+    <main class="cg">
+      <div class="line top">
+        <a id="cg-editor" href="./">← Business Card Studio</a
+        ><a href="https://photozonegraphy.com/tools/business-card-templates">Website edition ↗</a>
+      </div>
+      <h1>Business card templates</h1>
+      <p>Preview both sides, then personalize a design with your own photo and contact details.</p>
+      <div class="filters">
+        <input
+          type="search"
+          id="cg-search"
+          aria-label="Search templates"
+          maxlength="160"
+          placeholder="Try blue photographer or #1200456"
+        /><button class="go" id="cg-model">AI search · 90 MB</button
+        ><button id="cg-saved" aria-pressed="false">☆ Favorites</button><button id="cg-shuffle">Shuffle</button>
+      </div>
+      <button id="cg-filterButton" aria-controls="cg-refine" aria-expanded="false">Filters &amp; card size</button>
+      <div class="filters" id="cg-refine">
+        <select id="cg-kind" aria-label="Photo style">
+          <option value="">All designs</option>
+          <option value="portrait">Profile photos</option>
+          <option value="scene">Photo backgrounds</option>
+          <option value="classic">Without photos</option>
+        </select>
+        <select id="cg-f3" aria-label="All sectors">
+          <option value="-1">All sectors</option></select
+        ><select id="cg-f2" aria-label="All colors">
+          <option value="-1">All colors</option></select
+        ><select id="cg-f0" aria-label="All layouts">
+          <option value="-1">All layouts</option></select
+        ><select id="cg-f1" aria-label="Type & motif">
+          <option value="-1">Type & motif</option>
+        </select>
+        <select aria-label="Card size" id="cg-size"></select
+        ><button id="cg-reset">Reset</button>
+      </div>
+      <p id="cg-status" role="status"></p>
+      <div class="line" id="cg-results">
+        <strong id="cg-count" aria-live="polite">2,000,000 combinations</strong>
+        <div class="pagination">
+          <button data-step="-1">Previous</button
+          ><input type="number" id="cg-page" aria-label="Go to page" min="1" value="1" /><span id="cg-total"></span
+          ><button data-step="1">Next</button>
+        </div>
+      </div>
+      <div id="cg-grid" class="cg-grid"></div>
+      <div class="line end">
+        <button data-step="-1">← Previous page</button><button data-step="1">Next page →</button>
+      </div>
+      <dialog id="cg-preview" aria-labelledby="cg-name">
+        <div class="modal-content">
+          <button id="cg-close" aria-label="Close preview">Close ×</button>
+          <div class="focus">
+            <div class="mat"><div id="cg-hero"></div></div>
+            <div class="actions">
+              <h2 id="cg-name"></h2>
+              <p id="cg-desc"></p>
+              <p id="cg-stats"></p>
+              <a id="cg-open" class="go" target="_blank" rel="noopener">Use this template ↗</a
+              ><button id="cg-face">View back</button>
+              <div class="line">
+                <button id="cg-star">Save template</button><button id="cg-share">Copy link</button>
+              </div>
+              <small>Editable layers · PDF, PNG, JPEG and SVG export</small>
+            </div>
+          </div>
+          <h3>40 similar designs</h3>
+          <div id="cg-more" class="cg-grid"></div>
+        </div>
+      </dialog>
+      <section class="foot">
+        <div>
+          <h3>Find a design</h3>
+          <p>
+            Browse up to 300 cards per page. Keyword search is immediate. For a description such as “an understated
+            card for someone who builds websites”, choose AI search. MiniLM downloads on request along with a
+            shared 10.6 MB runtime. Matching happens in your browser.
+          </p>
+        </div>
+        <div>
+          <h3>PhotoZone Graphy Open Source</h3>
+          <p>
+            The gallery combines 1.5 million photo variations with 500,000 graphic variations. Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker"
+              >layout generator and asset credits</a
+            >,
+            <a href="https://opensource.photozonegraphy.com/business-card-maker/">run the standalone editor</a> or
+            browse <a href="https://opensource.photozonegraphy.com/">all open-source tools</a>. Photos are
+            examples. People shown do not represent the sample names or companies.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

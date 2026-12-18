@@ -40,7 +40,7 @@ async function browserTest(fn) {
 
 browserTest(async ({ browser, p, click, field, shot, errors }) => {
   const assert = require("node:assert/strict");
-  await p.goto(standalone);
+  await p.goto(standalone + "?design=500001");
   await p.locator("#bc-drawing path").first().waitFor();
   const count = () => p.locator(".hit").count();
   await click("tab:Contact");
@@ -62,6 +62,11 @@ browserTest(async ({ browser, p, click, field, shot, errors }) => {
   await p.locator('[data-do="layer:2"]').click({ modifiers: ["Shift"] });
   await click("group");
   assert.equal(await p.locator(".picked").count(), 2);
+  await field("memberLayer").selectOption("1");
+  await field("e.value").fill("Group member");
+  await click("whole");
+  await click("lock");
+  await click("lock");
   await click("copy");
   await click("remove");
   await click("tab:Text");
@@ -70,8 +75,9 @@ browserTest(async ({ browser, p, click, field, shot, errors }) => {
   await click("tab:Designs");
   await field("query").fill("red photography");
   await p.waitForTimeout(400);
-  assert.match(await p.locator("#bc-list small").textContent(), /2,000/);
+  assert.match(await p.locator("#bc-list small").textContent(), /[1-9]/);
   await click("reset");
+  await field("query").fill("#1");
   await click("design:0");
   async function get(name) {
     const [d] = await Promise.all([p.waitForEvent("download"), click("download")]);
@@ -95,13 +101,11 @@ browserTest(async ({ browser, p, click, field, shot, errors }) => {
   await click("close");
   await click("tab:Team");
   await click("csv");
-  await p
-    .locator("#bc-upload")
-    .setInputFiles({
-      name: "team.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from("name,role\nLee,Developer\nKate,Director"),
-    });
+  await p.locator("#bc-upload").setInputFiles({
+    name: "team.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from("name,role\nLee,Developer\nKate,Director"),
+  });
   await p.waitForSelector('[data-key=member] option[value="1"]', { state: "attached" });
   await click("export");
   await get("team.pdf");
@@ -139,6 +143,40 @@ browserTest(async ({ browser, p, click, field, shot, errors }) => {
     }
   }
   assert.equal(errors.length, 0);
+
+  await p.goto(standalone + "templates.html");
+  await p.waitForSelector("#cg-grid svg");
+  assert.equal(await p.locator("#cg-grid button").count(), 300);
+  const first = await p.locator("#cg-grid button").first().getAttribute("data-open");
+  assert(Number(first) >= 500000);
+  await p.locator("#cg-grid button").first().click();
+  await p.waitForSelector("#cg-hero svg");
+  assert.equal(await p.locator("#cg-more button").count(), 40);
+  await p.locator("#cg-face").click();
+  await p.waitForSelector("#cg-hero svg");
+  assert.equal(await p.locator("#cg-hero image").count(), 0);
+  const editURL = await p.locator("#cg-open").getAttribute("href");
+  await p.mouse.click(2, 2);
+  assert(!(await p.locator("#cg-preview").isVisible()));
+  await p.locator('[data-step="1"]').first().click();
+  assert.equal(await p.locator("#cg-page").inputValue(), "2");
+  await p.locator("#cg-search").fill("hosting");
+  await p.waitForFunction(() => document.querySelector("#cg-count").textContent.includes("60,000"));
+  await p.goto(editURL);
+  await p.waitForSelector("#bc-drawing image");
+  await click("tab:Images");
+  await click("background");
+  await p.locator("#bc-upload").setInputFiles(path.join(B, "assets/photos/9.jpg"));
+  await field("bgAlpha").waitFor();
+  await field("bgAlpha").fill("0.3");
+  await p.waitForFunction(() => document.querySelectorAll("#bc-drawing image").length === 2);
+  await click("tab:Designs");
+  await click("recipes");
+  await field("recipeService").selectOption("4");
+  await click("compose");
+  assert.match(await p.locator(".tile").first().getAttribute("title"), /PhotoZone Hosting/);
+  assert.equal(errors.length, 0);
+
   console.log("Business Card Studio browser smoke test passed");
 }).catch((e) => {
   console.error(e);

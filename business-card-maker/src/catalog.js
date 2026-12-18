@@ -145,14 +145,14 @@
   ];
   const fields = ["company", "name", "role", "email", "phone", "website", "address", "tagline"];
   const initial = {
-    company: "Forma",
+    company: "PhotoZone",
     name: "Alex Morgan",
     role: "Creative Director",
     phone: "+1 202 555 0148",
-    email: "alex@forma.example",
-    website: "forma.example",
+    email: "hello@example.com",
+    website: "photozonegraphy.com",
     address: "Brooklyn, NY",
-    tagline: "Independent design studio",
+    tagline: "International SaaS Platform",
   };
   const count = 500000,
     elements = 250000;

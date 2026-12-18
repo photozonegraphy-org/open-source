@@ -18,3 +18,26 @@ The [catalog](fonts/catalog.json) contains 3,000 unmodified Latin WOFF font file
 - [MODNet](https://github.com/ZHKKKe/MODNet), Ke et al., Apache 2.0. [Quantized ONNX conversion by Xenova](https://huggingface.co/Xenova/modnet/blob/main/onnx/model_quantized.onnx) redistributed unchanged as vendor/modnet.onnx. See [license](vendor/modnet-LICENSE.txt).
 - [ONNX Runtime Web 1.17.3](https://www.npmjs.com/package/onnxruntime-web/v/1.17.3), Microsoft, MIT. Includes ort.wasm.min.js and ort-wasm-simd.wasm. See [license](vendor/ort-LICENSE.txt) and [third-party notices](vendor/ort-ThirdPartyNotices.txt).
 - [Manrope](https://github.com/googlefonts/manrope), Manrope Project Authors. Latin variable WOFF2 under the [SIL Open Font License 1.1](assets/manrope-LICENSE.txt).
+
+## Search model
+
+- [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) under Apache 2.0. The [Xenova ONNX conversion](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9) supplies ../certificate-maker/vendor/minilm.onnx (90,387,606 bytes) and ../certificate-maker/vendor/vocab.txt (231,508 bytes), unchanged. See ../certificate-maker/vendor/Apache-2.0.txt. src/search.js checks their SHA-256 values. The editor uses a compact English WordPiece tokenizer, mean pooling and normalized cosine similarity.
+
+The optional search worker reuses these files and adapts PhotoZone Certificate Maker’s MIT-licensed MiniLM code.
+
+## Sample photographs
+
+The following Wikimedia Commons file pages identify the images as [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The bundled JPEGs are resized for browser use. Names and businesses are sample data. The people shown do not endorse PhotoZone or its users.
+
+- `assets/photos/0.jpg` — [Smiling woman with a phone (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Smiling_woman_with_a_phone_%28Unsplash%29.jpg)
+- `assets/photos/1.jpg` — [Karl Fredrickson 2015-09-08 (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Karl_Fredrickson_2015-09-08_%28Unsplash%29.jpg)
+- `assets/photos/2.jpg` — [Adult-asian-business-businessman-businesswoman-caucasian-1629589.jpg](https://commons.wikimedia.org/wiki/File:Adult-asian-business-businessman-businesswoman-caucasian-1629589.jpg)
+- `assets/photos/3.jpg` — [Fashion-woman-model-portrait (24300464886).jpg](https://commons.wikimedia.org/wiki/File:Fashion-woman-model-portrait_%2824300464886%29.jpg)
+- `assets/photos/4.jpg` — [Women Portrait Creative Commons.jpg](https://commons.wikimedia.org/wiki/File:Women_Portrait_Creative_Commons.jpg)
+- `assets/photos/5.jpg` — [Photography-wallpaper-facial-hair-man-beard-chin-moustache-human-elder-portrait-1453095.jpg](https://commons.wikimedia.org/wiki/File:Photography-wallpaper-facial-hair-man-beard-chin-moustache-human-elder-portrait-1453095.jpg)
+- `assets/photos/6.jpg` — [Photographer-camera.jpg](https://commons.wikimedia.org/wiki/File:Photographer-camera.jpg)
+- `assets/photos/7.jpg` — [Business Professional (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Business_Professional_%28Unsplash%29.jpg)
+- `assets/photos/8.jpg` — [Businessman-fashion-man-person (24217920542).jpg](https://commons.wikimedia.org/wiki/File:Businessman-fashion-man-person_%2824217920542%29.jpg)
+- `assets/photos/9.jpg` — [Photographer's Equipment (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Photographer%27s_Equipment_%28Unsplash%29.jpg)
+- `assets/photos/10.jpg` — [Smiling businesspeople (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Smiling_businesspeople_%28Unsplash%29.jpg)
+- `assets/photos/11.jpg` — [Portrait (CreativeCommons).jpg](https://commons.wikimedia.org/wiki/File:Portrait_%28CreativeCommons%29.jpg)

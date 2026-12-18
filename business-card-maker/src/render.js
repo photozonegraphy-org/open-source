@@ -78,7 +78,7 @@ window.CardRender = function (root) {
   async function geometry(e, row, draft, warnings) {
     let { w, h, fill, weight = 0.35, outline = false, type } = e;
     const part = (d, sx = 1, sy = 1, x = 0, y = 0) => ({ d, sx, sy, x, y, fill, stroke: outline ? weight : 0 });
-    if (type === "image") return [{ src: e.src, w, h }];
+    if (type === "image") return [{ src: await framed(e, draft === "thumb", warnings), w, h }];
     if (type === "qr") {
       const { d, n } = qr(e, row);
       if (w / n < 0.3) warnings.add("Dense QR • enlarge and test a printed copy");
@@ -90,7 +90,7 @@ window.CardRender = function (root) {
       if (!t) return [];
       if (e.upper) t = t.toUpperCase();
       const offset = e.align === "center" ? 0.5 : e.align === "right" ? 1 : 0;
-      if (draft) {
+      if (draft === true) {
         const tw = Math.min(w, h * t.length * 0.7);
         return [{ label: t, tw, x: (w - tw) * offset, h, fill }];
       }
@@ -131,6 +131,60 @@ window.CardRender = function (root) {
     }
     return [part(rect(w, h))];
   }
+
+  const sources = new Map(),
+    crops = new Map();
+  async function source(e) {
+    const url = e.asset != null ? root + "assets/photos/" + e.asset + ".jpg" : e.src;
+    if (!sources.has(url)) {
+      const im = new Image();
+      im.crossOrigin = "anonymous";
+      im.src = url;
+      if (sources.size >= 16) sources.delete(sources.keys().next().value);
+      sources.set(
+        url,
+        im
+          .decode()
+          .then(() => im)
+          .catch(() => {
+            sources.delete(url);
+            throw Error("Photo unavailable. Check the image file and reopen this design.");
+          }),
+      );
+    }
+    return sources.get(url);
+  }
+  async function framed(e, small = false, warnings) {
+    const key = JSON.stringify([e.asset, e.round, e.zoom, e.focusX, e.focusY, +(e.w / e.h).toFixed(5), small]);
+    const im = await source(e),
+      k = Math.min(im.width / e.w, im.height / e.h) / (e.zoom || 1);
+    if (k * 25.4 < 250) warnings?.add("Low image resolution • " + e.name);
+    if (e.asset != null && crops.has(key)) return crops.get(key);
+    const sw = k * e.w,
+      sh = k * e.h;
+    const sx = Math.max(0, Math.min(im.width - sw, im.width * (e.focusX ?? 0.5) - sw / 2)),
+      sy = Math.max(0, Math.min(im.height - sh, im.height * (e.focusY ?? 0.5) - sh / 2));
+    const factor = Math.min(1, (small ? 340 : 1800) / Math.max(sw, sh));
+    const c = canvas(Math.max(1, sw * factor), Math.max(1, sh * factor)),
+      ctx = c.getContext("2d");
+    if (e.round) {
+      ctx.beginPath();
+      ctx.ellipse(c.width / 2, c.height / 2, c.width / 2, c.height / 2, 0, 0, 2 * Math.PI);
+      ctx.clip();
+    }
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    const data = c.toDataURL(
+      e.round || (e.asset == null && !e.src.startsWith("data:image/jpeg;")) ? "image/png" : "image/jpeg",
+      0.94,
+    );
+    if (e.asset != null) {
+      if (crops.size >= 42) crops.delete(crops.keys().next().value);
+      crops.set(key, data);
+    }
+    return data;
+  }
+
   async function scene(doc, side, row, draft = false) {
     const { w, h } = doc,
       { bg, layers } = doc.faces[side],
@@ -142,7 +196,7 @@ window.CardRender = function (root) {
           const a = (e.angle * Math.PI) / 180,
             x = (Math.abs(Math.cos(a) * e.w) + Math.abs(Math.sin(a) * e.h)) / 2,
             y = (Math.abs(Math.cos(a) * e.h) + Math.abs(Math.sin(a) * e.w)) / 2;
-          if (Math.min(e.x - x, e.y - y, w - e.x - x, h - e.y - y) < 2.999)
+          if (!e.background && e.asset == null && Math.min(e.x - x, e.y - y, w - e.x - x, h - e.y - y) < 2.999)
             warnings.add(`Near trim edge • ${e.name}`);
           if (e.type === "text" && L.contrast(bg, e.fill) < 3) warnings.add(`Low contrast with page • ${e.name}`);
           if (e.type === "image" && Math.min(e.pw / e.w, e.ph / e.h) * 25.4 < 250)
@@ -300,5 +354,5 @@ window.CardRender = function (root) {
     pdf.end();
     return done;
   }
-  return { scene, svg, raster, file, pdf, image, canvas, vcard, payload, esc, resolve, lib, qr };
+  return { source, framed, scene, svg, raster, file, pdf, image, canvas, vcard, payload, esc, resolve, lib, qr };
 };

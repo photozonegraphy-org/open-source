@@ -50,9 +50,12 @@
               "priceCurrency": "USD"
             },
             "featureList": [
-              "500,000 template combinations",
+              "2,000,000 template combinations including 1,500,000 photo designs",
               "3,000 font faces across 1,470 families",
               "250,000 procedural vector elements",
+              "Photo backgrounds and profile frames",
+              "Local MiniLM search and design recipes",
+              "100 color pairs",
               "Double-sided designs and custom print sizes",
               "vCard and URL QR codes",
               "Local background removal",
@@ -134,20 +137,23 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="./src/studio.css" />
+    <link rel="stylesheet" href="./src/studio.css?v=2" />
     <script defer src="./vendor/opentype.min.js"></script>
     <script defer src="./vendor/qrcode.js"></script>
-    <script defer src="./src/catalog.js"></script>
-    <script defer src="./src/render.js"></script>
+    <script defer src="./src/catalog.js?v=2"></script>
+    <script defer src="./src/collections.js?v=2"></script>
+    <script defer src="./src/search.js?v=2"></script>
+    <script defer src="./src/render.js?v=2"></script>
     <script defer src="./src/ai.js"></script>
-    <script defer src="./src/app.js"></script>
+    <script defer src="./src/app.js?v=2"></script>
   </head>
   <body class="bc-page">
     <main class="bc-page-wrap">
       <div class="bc-brand">
         <a href="https://opensource.photozonegraphy.com/">PhotoZone Graphy Open Source</a
         ><a href="https://photozonegraphy.com/tools/business-card-maker">Website edition ↗</a
-        ><a href="https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker">GitHub ↗</a>
+        ><a href="https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker">GitHub ↗</a
+        ><a href="./templates.html">Browse templates</a>
       </div>
       <section id="bcs" aria-label="Business card editor" data-site="open">
         <h1>PhotoZone Business Card Studio</h1>
@@ -173,13 +179,18 @@
         <div>
           <h2>Open source by PhotoZone Graphy</h2>
           <p>
-            Business Card Studio combines 20 layouts, 25 motif collections, 40 color pairs and 25 industry
-            variations into 500,000 editable template combinations. Search by industry, palette, motif or design
-            number. The graphics library generates 250,000 vector variations on demand. Font search covers 3,000
-            Latin font faces in 1,470 families.
+            Browse
+            <a href="https://opensource.photozonegraphy.com/business-card-maker/templates.html"
+              >two million card combinations</a
+            >, including 1.5 million photo layouts and variations. Start with a portrait, add your own background,
+            adjust the crop, group layers and preview both sides. Explore 100 color pairs and use optional local
+            MiniLM search to match a design brief. The graphics library generates 250,000 vector variations on
+            demand. Font search covers 3,000 Latin font faces in 1,470 families.
           </p>
           <p>
-            Inspect the
+            PhotoZone publishes the editor, template generator and print engine for inspection and self-hosting.
+            The project shares local model technology with Certificate Maker and Background Remover. Sample photos
+            illustrate fictional contacts. Replace them with images you have permission to use. Inspect the
             <a href="https://github.com/photozonegraphy-org/open-source/tree/main/business-card-maker"
               >source and asset licenses</a
             >, run the
