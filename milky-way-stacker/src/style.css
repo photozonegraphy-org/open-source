@@ -1,0 +1,507 @@
+@font-face {
+  font-family: MilkyManrope;
+  src: url(../assets/manrope-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+body.mw-page {
+  margin: 0;
+  background: #f3f6f9;
+  color: #162538;
+}
+.mw-shell {
+  --line: #d6dfe9;
+  --ink: #14263c;
+  --sub: #53667e;
+  --accent: #046653;
+  --wash: #e5f5f1;
+  max-width: 1540px;
+  margin: auto;
+  padding: 20px clamp(14px, 3vw, 46px) 50px;
+  font:
+    500 15px/1.55 MilkyManrope,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  text-align: left;
+}
+.mw-shell.site {
+  padding-top: 90px;
+}
+.mw-shell * {
+  box-sizing: border-box;
+}
+.mw-shell [hidden] {
+  display: none !important;
+}
+.mw-shell a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  font-weight: 700;
+}
+.mw-links,
+.mw-head,
+.mw-bar,
+.mw-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mw-links {
+  gap: 18px;
+  font-size: 14px;
+}
+.mw-links a:first-child {
+  margin-right: auto;
+}
+.mw-head {
+  justify-content: space-between;
+  margin: 24px 0 20px;
+}
+.mw-head h1 {
+  font:
+    800 clamp(26px, 3vw, 43px)/1.18 MilkyManrope,
+    Arial,
+    sans-serif;
+  margin: 0;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.mw-head p {
+  margin: 6px 0 0;
+  color: var(--sub);
+}
+.mw-head small {
+  font-weight: 750;
+  color: var(--accent);
+}
+#milky {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #233c5005;
+  font-size: 14px;
+  isolation: isolate;
+}
+#milky.mw-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  overflow: auto;
+  border-radius: 0;
+}
+body:has(.mw-expanded) {
+  overflow: hidden;
+}
+#milky button,
+#milky select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 13px/1.25 MilkyManrope,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #bdcddd;
+  border-radius: 6px;
+  min-height: 37px;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+#milky button:hover:not(:disabled),
+#milky button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--wash);
+}
+#milky .fill {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+#milky .fill:hover:not(:disabled) {
+  background: #064a41;
+  color: white;
+}
+#milky button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#milky :focus-visible {
+  outline: 3px solid #257ced;
+  outline-offset: 1px;
+}
+#milky .mw-bar {
+  padding: 12px 16px;
+}
+#milky .mw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 26vw, 385px);
+  border-top: 1px solid var(--line);
+}
+#milky #filename {
+  margin: auto;
+  flex: 1 1 150px;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+#milky .mw-left {
+  min-width: 0;
+}
+#milky aside {
+  background: white;
+  display: block;
+  position: static;
+  border-left: 1px solid var(--line);
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  border-radius: 0 0 12px 0;
+  padding: 0;
+  height: auto;
+  box-shadow: none;
+}
+#milky .mw-tabs {
+  flex-wrap: nowrap;
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+}
+#milky .mw-tabs button {
+  flex: 1;
+  border: none;
+  border-radius: 0;
+  min-height: 53px;
+  padding: 9px 5px;
+  border-bottom: 3px solid transparent;
+}
+#milky .mw-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+}
+#milky .mw-options {
+  padding: 18px;
+}
+#milky .mw-options .mw-bar {
+  padding: 0;
+  gap: 5px;
+}
+#milky .mw-options .mw-bar button {
+  padding: 8px 9px;
+}
+#milky label {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 0 0 17px;
+}
+#milky select {
+  display: block;
+  width: 100%;
+  font-weight: 600;
+  margin-top: 6px;
+  min-height: 40px;
+  padding-right: 25px;
+}
+#milky output {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 750;
+  float: right;
+}
+#milky input[type="range"] {
+  display: block;
+  accent-color: var(--accent);
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  margin: 6px 0 0;
+  cursor: pointer;
+}
+#milky p,
+.mw-guide p {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.58;
+  margin: 0 0 15px;
+}
+#milky h2,
+.mw-guide h2 {
+  font:
+    750 17px/1.35 MilkyManrope,
+    Arial,
+    sans-serif;
+  margin: 0 0 10px;
+}
+#milky .mw-bar h2,
+.mw-bar label {
+  margin: 0;
+}
+#milky button:disabled,
+#milky :disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+#milky .push,
+#milky #quality {
+  flex: 1;
+}
+#milky #format {
+  width: auto;
+  margin: 0;
+}
+#milky .views {
+  gap: 5px;
+  padding: 10px 12px;
+}
+#milky .views button {
+  padding: 7px 9px;
+  min-height: 34px;
+}
+#milky #stage {
+  position: relative;
+  width: 100%;
+  height: clamp(345px, 49vh, 640px);
+  background: #101929;
+  overflow: hidden;
+}
+#milky.mw-expanded #stage {
+  height: 68vh;
+}
+#milky #viewport {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#milky #badge,
+#milky #rightBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #071528ce;
+  color: white;
+  border: 1px solid #ffffff2a;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 5px;
+  pointer-events: none;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#milky #rightBadge {
+  left: auto;
+  right: 14px;
+}
+#milky #splitRow {
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+#milky #splitRow label {
+  margin: 0;
+}
+#milky #split {
+  flex: 1;
+  margin: 0;
+  min-width: 55px;
+}
+#milky .readout {
+  color: var(--accent);
+  font-weight: 700;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+#milky #status.problem {
+  color: #a43a23;
+}
+#milky #metrics {
+  gap: 16px;
+  color: var(--sub);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0;
+}
+#milky #metrics strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+#milky .run {
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+#milky #run {
+  flex: 1;
+  min-height: 42px;
+}
+#milky aside {
+  display: flex;
+  flex-direction: column;
+}
+#milky #log {
+  border-top: 1px solid var(--line);
+}
+#milky #log p {
+  margin: 12px 16px;
+}
+#milky .scroll {
+  overflow: auto;
+  max-height: 330px;
+}
+#milky table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#milky th,
+#milky td {
+  padding: 7px 15px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+#milky th {
+  position: sticky;
+  top: 0;
+  background: #f4f7fa;
+  color: var(--sub);
+  z-index: 1;
+}
+#milky td button {
+  max-width: 250px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 30px;
+  padding: 4px 9px;
+}
+#milky input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+#milky #detect {
+  color: #fff;
+  background: #153850;
+  border-color: #153850;
+  margin-bottom: 10px;
+}
+#milky .mw-options .mw-bar {
+  margin: 0 0 15px;
+}
+#milky summary {
+  font-weight: 700;
+  margin: 0 0 10px;
+  cursor: pointer;
+}
+#milky .cal {
+  margin-bottom: 14px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#milky .cal span {
+  margin-left: auto;
+}
+#milky #quality {
+  color: var(--sub);
+  font-size: 13px;
+}
+#milky.busy #stage:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35%;
+  height: 3px;
+  background: #5ee9cb;
+  animation: mw-progress 1.6s ease-in-out infinite alternate;
+}
+@keyframes mw-progress {
+  to {
+    transform: translateX(187%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #milky.busy #stage:after {
+    animation: none;
+    width: 100%;
+  }
+}
+.mw-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+  margin-top: 24px;
+  padding: 30px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.mw-guide p {
+  font-size: 15px;
+}
+@media (max-width: 1000px) {
+  #milky .mw-layout,
+  .mw-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #milky aside {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  #milky #filename {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .mw-guide {
+    padding: 18px;
+    gap: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .mw-shell {
+    padding-inline: 8px;
+  }
+  #milky .mw-bar {
+    padding: 10px;
+    gap: 6px;
+  }
+  #milky #stage {
+    height: 54vw;
+    min-height: 240px;
+  }
+  #milky button,
+  #milky .views button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  #milky .push {
+    display: none;
+  }
+  #milky #format {
+    max-width: 118px;
+  }
+  .mw-head h1 {
+    font-size: 28px;
+  }
+  #milky #metrics {
+    gap: 9px;
+  }
+}

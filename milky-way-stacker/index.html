@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Milky Way Stacker for Astrophotography | PhotoZone Graphy</title>
+    <meta
+      name="description"
+      content="Align stars and stack 2–60 night photos in your browser. Mask the foreground, reject trails, calibrate exposures and download a 16-bit PNG for free."
+    />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/milky-way-stacker/" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://opensource.photozonegraphy.com/milky-way-stacker/llms.txt"
+      title="Milky Way Stacker technical reference"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Milky Way Stacker for Astrophotography | PhotoZone Graphy" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/milky-way-stacker/" />
+    <meta
+      property="og:description"
+      content="Align stars and stack 2–60 night photos in your browser. Mask the foreground, reject trails, calibrate exposures and download a 16-bit PNG for free."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/milky-way-stacker/preview.png"
+    />
+    <meta property="og:image:alt" content="Comparing nine simulated night exposures in Milky Way Stacker" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Milky Way Stacker for Astrophotography | PhotoZone Graphy" />
+    <meta
+      name="twitter:description"
+      content="Align stars and stack 2–60 night photos in your browser. Mask the foreground, reject trails, calibrate exposures and download a 16-bit PNG for free."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/milky-way-stacker/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/milky-way-stacker/#app",
+            "name": "PhotoZone Milky Way Stacker",
+            "description": "Align stars and stack 2–60 night photos in your browser. Mask the foreground, reject trails, calibrate exposures and download a 16-bit PNG for free.",
+            "url": "https://opensource.photozonegraphy.com/milky-way-stacker/",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Modern browser with Web Workers, OffscreenCanvas and WebAssembly",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Stack 2 to 60 images",
+              "Automatic star registration",
+              "Tripod foreground protection",
+              "Optional on-device AI sky segmentation",
+              "Sky and foreground brushes",
+              "Mean, median and sigma-clipped stacking",
+              "Dark, flat and bias calibration",
+              "Sky gradient removal",
+              "Coverage and rejection maps",
+              "Per-frame alignment CSV",
+              "16-bit PNG export"
+            ],
+            "image": "https://opensource.photozonegraphy.com/milky-way-stacker/preview.png",
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/milky-way-stacker"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Milky Way Stacker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/milky-way-stacker",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/milky-way-stacker/LICENSE",
+            "runtimePlatform": "Web browser"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I stack the Milky Way on a tripod?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open 2–60 consecutive photos with the same framing, focus, dimensions and exposure. Choose a sharp middle frame. Set the sky boundary just above the landscape, then brush around trees and peaks. Align and stack again. Compare at 100% and check the report before exporting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does star alignment work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor detects up to 160 bright points per frame and matches patterns of stars to compensate for sky rotation, shift and small scale differences. Use affine alignment for small changes in shape. A single transform can leave residual motion near wide-angle corners. The foreground stays in tripod coordinates."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which stacking method should I choose?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mean reduces random noise in clean sequences. Median resists short-lived lights. Sigma clipping uses median absolute deviation to flag outlying samples, including bright trails. Start with five or more lights. Two samples are averaged. Persistent trails can remain. Darker areas of Coverage have fewer contributing frames."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which RAW, FITS and 16-bit files work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JPEG, WebP, PNG, non-interlaced 16-bit PNG or unsigned 16-bit monochrome FITS primary images with BZERO 32768 and BSCALE 1. LibRaw tries supported cameras including CR2, CR3, DNG, NEF and ARW. Camera support varies. Use one input family throughout. FITS mosaics and missing samples are unsupported."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I use dark, flat and bias frames?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Files, add up to 24 of each type. Match the lights’ exposure, temperature and gain for darks. Use evenly lit flats and a matching bias. A dark already includes bias, so bias alone is subtracted from lights only without a dark. Flats are bias-corrected and normalized per channel. Calibration follows decoding and any resizing. Prefer linear data for reliable results."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I reduce light pollution?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Develop estimates a smooth color gradient from dim sky samples. Increase removal gradually and compare the faint dust lanes. Asinh stretch lifts faint tones. Gradients from the Milky Way itself can also be reduced. Keep your originals for scientific work."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What size can I export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Auto fits the batch within 36 million working light pixels, 8 megapixels per exposure and a 6,000 px long edge. Original mode refuses oversized batches. The displayed working size is the export size. Save 16-bit PNG, 8-bit PNG or high-quality JPEG. Higher output depth preserves intermediate precision but cannot recover lost detail."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my photographs processed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Alignment, stacking and editing run locally in a browser worker. AI sky detection downloads an optional model and runtime of about 55 MB. RAW files load a camera decoder on demand. This standalone edition has no cloud upload or analytics."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Milky Way Stacker",
+                "item": "https://opensource.photozonegraphy.com/milky-way-stacker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/style.css?v=1" />
+    <script defer src="./src/engine.js?v=1"></script>
+    <script defer src="./src/codec.js?v=1"></script>
+    <script defer src="./src/worker.js?v=1"></script>
+    <script defer src="./src/app.js?v=1"></script>
+  </head>
+  <body class="mw-page">
+    <main class="mw-shell">
+      <div class="mw-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/milky-way-stacker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/milky-way-stacker">GitHub ↗</a>
+      </div>
+      <div class="mw-head">
+        <div>
+          <h1>Milky Way Stacker</h1>
+          <p>Align the stars, reduce noise and keep the landscape still.</p>
+        </div>
+        <small>Local processing · Open source</small>
+      </div>
+      <noscript>Enable JavaScript to process photos on your device.</noscript>
+      <section id="milky" aria-label="Milky Way editor">
+        <div class="mw-bar">
+          <button id="open" class="fill">Open lights</button>
+          <input
+            id="lights"
+            type="file"
+            multiple
+            hidden
+            accept=".jpg,.jpeg,.webp,.png,.fit,.fits,.fts,.cr2,.cr3,.dng,.nef,.arw,.raf,.rw2,.orf,.pef,.srw"
+          />
+          <button id="demo">Example</button>
+          <button id="clear">Clear</button>
+          <span id="filename">Choose 2–60 night exposures</span>
+          <select id="format" aria-label="Download format">
+            <option value="png16">16-bit PNG</option>
+            <option value="png">8-bit PNG</option>
+            <option value="jpg">JPEG · 98%</option>
+          </select>
+          <button class="fill" id="save" disabled>Download</button>
+        </div>
+        <div class="mw-layout">
+          <div class="mw-left">
+            <div class="mw-bar views">
+              <button data-view="Compare" aria-pressed="true">Compare</button>
+              <button data-view="Stack">Stack</button>
+              <button data-view="Reference">Reference</button>
+              <button data-view="Stars">Stars</button>
+              <button data-view="Mask">Sky</button>
+              <button data-view="Reject">Rejections</button>
+              <button data-view="Coverage">Coverage</button>
+              <span class="push"></span>
+              <button id="fit">Fit</button>
+              <button id="actual">100%</button>
+              <button id="expand">Expand</button>
+            </div>
+            <div id="stage">
+              <canvas
+                id="viewport"
+                tabindex="0"
+                aria-label="Image comparison. Use the split slider below, or drag the divider. Arrow keys pan when zoomed."
+              ></canvas>
+              <span id="badge">Preparing the example…</span>
+              <span id="rightBadge" hidden>Stack</span>
+            </div>
+            <div class="mw-bar" id="splitRow">
+              <label for="split">Reference</label>
+              <input id="split" aria-label="Comparison divider" type="range" min="0" max="100" value="50" />
+              <label for="split">Stack</label>
+            </div>
+            <div class="mw-bar readout">
+              <span id="status" role="status" aria-live="polite">Opening sample frames…</span>
+              <button id="cancel" hidden>Cancel</button>
+            </div>
+            <div class="mw-bar" id="metrics"></div>
+          </div>
+          <aside>
+            <div class="mw-tabs">
+              <button data-tab="combine" aria-pressed="true">Stack</button>
+              <button data-tab="sky">Sky mask</button>
+              <button data-tab="adjust">Develop</button>
+              <button data-tab="inputs">Files</button>
+            </div>
+            <div class="mw-options" id="combine">
+              <label>
+                Reference exposure
+                <select id="ref"></select>
+              </label>
+              <label>
+                Stacking method
+                <select id="method">
+                  <option value="clip">Sigma-clipped mean</option>
+                  <option value="mean">Mean</option>
+                  <option value="median">Median</option>
+                </select>
+              </label>
+              <p id="methodNote"></p>
+              <div id="clipControls">
+                <label>
+                  Rejection threshold (σ)
+                  <output id="sigmaOut" for="sigma">3.2</output>
+                  <input id="sigma" type="range" min="1.5" max="6" step="0.1" value="3.2" />
+                </label>
+                <label>
+                  Noise floor, above auto (16-bit levels)
+                  <output id="floorOut" for="floor">350</output>
+                  <input id="floor" type="range" min="5" max="1600" step="5" value="350" />
+                </label>
+              </div>
+              <label>
+                Star alignment
+                <select id="motion">
+                  <option value="similarity">Rotation, scale and shift</option>
+                  <option value="affine">Affine · allow small shear</option>
+                </select>
+              </label>
+              <label>
+                Detection threshold (σ)
+                <output id="thresholdOut" for="threshold">5</output>
+                <input id="threshold" type="range" min="2" max="12" step="0.25" value="5" />
+              </label>
+              <details>
+                <summary>Matching and exposure</summary>
+                <label>
+                  Minimum matching pairs
+                  <output id="minStarsOut" for="minStars">6</output>
+                  <input id="minStars" type="range" min="6" max="50" step="1" value="6" />
+                </label>
+                <label>
+                  <input id="balance" type="checkbox" />
+                  Match median sky levels
+                </label>
+                <p>Use with small exposure differences. Review the sky and colors after stacking.</p>
+              </details>
+            </div>
+            <div class="mw-options" id="sky" hidden>
+              <button id="detect">Detect sky with AI</button>
+              <p>
+                Optional local model and runtime · about 55 MB on first use. Review the teal overlay before
+                stacking.
+              </p>
+              <label>
+                AI input exposure (EV)
+                <output id="skyEVOut" for="skyEV">1</output>
+                <input id="skyEV" type="range" min="0" max="4" step="0.25" value="1" />
+              </label>
+              <label>
+                Sky above horizon (%)
+                <output id="horizonOut" for="horizon">72</output>
+                <input id="horizon" type="range" min="5" max="100" step="1" value="72" />
+              </label>
+              <label>
+                Edge feather (px)
+                <output id="featherOut" for="feather">4</output>
+                <input id="feather" type="range" min="0" max="30" step="1" value="4" />
+              </label>
+              <div class="mw-bar">
+                <button data-brush="pan" aria-pressed="true">Pan</button>
+                <button data-brush="sky">Add sky</button>
+                <button data-brush="land">Protect land</button>
+              </div>
+              <label>
+                Brush radius (px)
+                <output id="radiusOut" for="radius">34</output>
+                <input id="radius" type="range" min="2" max="180" step="1" value="34" />
+              </label>
+              <div class="mw-bar">
+                <button id="undo">Undo stroke</button>
+                <button id="resetMask">Reset mask</button>
+              </div>
+              <label>
+                Fixed foreground
+                <select id="ground">
+                  <option value="reference">Keep reference</option>
+                  <option value="mean">Average on tripod</option>
+                </select>
+              </label>
+              <p>
+                Set the horizon to 100% for sky-only images. Moving it replaces the example or AI boundary.
+                Brush corrections take priority.
+              </p>
+            </div>
+            <div class="mw-options" id="adjust" hidden>
+              <p>Applied equally to both comparison views. Exports use these settings.</p>
+              <label>
+                Sky gradient removal (%)
+                <output id="pollutionOut" for="pollution">0</output>
+                <input id="pollution" type="range" min="0" max="100" step="1" value="0" />
+              </label>
+              <label>
+                Exposure (EV)
+                <output id="evOut" for="ev">0</output>
+                <input id="ev" type="range" min="-3" max="5" step="0.05" value="0" />
+              </label>
+              <label>
+                Asinh stretch
+                <output id="stretchOut" for="stretch">0</output>
+                <input id="stretch" type="range" min="0" max="80" step="0.5" value="0" />
+              </label>
+              <label>
+                Black point (8-bit levels)
+                <output id="blackOut" for="black">0</output>
+                <input id="black" type="range" min="0" max="60" step="0.25" value="0" />
+              </label>
+              <label>
+                Saturation (%)
+                <output id="satOut" for="sat">100</output>
+                <input id="sat" type="range" min="0" max="200" step="1" value="100" />
+              </label>
+              <label>
+                Warmth
+                <output id="tempOut" for="temp">0</output>
+                <input id="temp" type="range" min="-75" max="75" step="1" value="0" />
+              </label>
+              <button id="neutral">Reset adjustments</button>
+            </div>
+            <div class="mw-options" id="inputs" hidden>
+              <label>
+                Working resolution
+                <select id="limit">
+                  <option value="0">Auto · largest safe size</option>
+                  <option value="-1">Original within limits</option>
+                  <option value="2400">Up to 2,400 px</option>
+                  <option value="1600">Up to 1,600 px</option>
+                  <option value="900">Up to 900 px</option>
+                </select>
+              </label>
+              <p>
+                Up to 8 MP per working frame and 36 MP across lights. Auto can downsize. Export uses the
+                working dimensions shown below the preview.
+              </p>
+              <h2>Optional calibration</h2>
+              <p>
+                Use matching dimensions and settings. Load calibration frames before opening lights or reload
+                afterward.
+              </p>
+              <div class="cal">
+                <input
+                  type="file"
+                  id="darks"
+                  hidden
+                  multiple
+                  accept=".jpg,.jpeg,.webp,.png,.fit,.fits,.fts,.cr2,.cr3,.dng,.nef,.arw,.raf,.rw2,.orf,.pef,.srw"
+                />
+                <button id="darksOpen">Add darks</button>
+                <span id="darksCount"></span>
+                <button id="darksClear" aria-label="Clear darks">Clear</button>
+              </div>
+              <div class="cal">
+                <input
+                  type="file"
+                  id="flats"
+                  hidden
+                  multiple
+                  accept=".jpg,.jpeg,.webp,.png,.fit,.fits,.fts,.cr2,.cr3,.dng,.nef,.arw,.raf,.rw2,.orf,.pef,.srw"
+                />
+                <button id="flatsOpen">Add flats</button>
+                <span id="flatsCount"></span>
+                <button id="flatsClear" aria-label="Clear flats">Clear</button>
+              </div>
+              <div class="cal">
+                <input
+                  type="file"
+                  id="bias"
+                  hidden
+                  multiple
+                  accept=".jpg,.jpeg,.webp,.png,.fit,.fits,.fts,.cr2,.cr3,.dng,.nef,.arw,.raf,.rw2,.orf,.pef,.srw"
+                />
+                <button id="biasOpen">Add bias</button>
+                <span id="biasCount"></span>
+                <button id="biasClear" aria-label="Clear bias">Clear</button>
+              </div>
+              <button id="reload">Reload with file settings</button>
+              <p id="sourceInfo"></p>
+            </div>
+            <div class="mw-bar run">
+              <button id="run" class="fill">Align &amp; stack</button>
+              <button id="reset">Reset edits</button>
+            </div>
+          </aside>
+        </div>
+        <div id="log">
+          <div class="mw-bar">
+            <h2>Alignment report</h2>
+            <span id="quality"></span>
+            <button id="csv">Download CSV</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Use</th>
+                  <th>Exposure</th>
+                  <th>Stars</th>
+                  <th>Pairs</th>
+                  <th>Shift X</th>
+                  <th>Shift Y</th>
+                  <th>Rotation</th>
+                  <th>RMS error</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <p>
+            Choose an exposure to inspect its stars. Uncheck poor frames and stack again. Shifts map the
+            center of the reference to each exposure. RMS measures the fit of matched stars in working pixels.
+          </p>
+        </div>
+      </section>
+      <section id="guide" class="mw-guide">
+        <div>
+          <h2>Try the nine-frame example</h2>
+          <p>
+            Drag the divider across the simulated satellite trail. Switch to Rejections to see exactly which
+            pixels lost a sample. For your own sequence, drop the light frames onto the editor. Use Files to
+            add calibration frames or change the working resolution.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/milky-way-stacker">
+              alignment engine, tests and documentation
+            </a>
+            or run the
+            <a href="https://opensource.photozonegraphy.com/milky-way-stacker/">standalone editor</a>
+            . For a single exposure try
+            <a href="https://opensource.photozonegraphy.com/astrophotography-noise-reducer">
+              Astrophotography Noise Reducer
+            </a>
+            . To preserve star motion try
+            <a href="https://opensource.photozonegraphy.com/star-trail-stacking">Star Trail Stacking</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>How do I stack the Milky Way on a tripod?</h2>
+          <p>
+            Open 2–60 consecutive photos with the same framing, focus, dimensions and exposure. Choose a sharp
+            middle frame. Set the sky boundary just above the landscape, then brush around trees and peaks.
+            Align and stack again. Compare at 100% and check the report before exporting.
+          </p>
+        </div>
+        <div>
+          <h2>How does star alignment work?</h2>
+          <p>
+            The editor detects up to 160 bright points per frame and matches patterns of stars to compensate
+            for sky rotation, shift and small scale differences. Use affine alignment for small changes in
+            shape. A single transform can leave residual motion near wide-angle corners. The foreground stays
+            in tripod coordinates.
+          </p>
+        </div>
+        <div>
+          <h2>Which stacking method should I choose?</h2>
+          <p>
+            Mean reduces random noise in clean sequences. Median resists short-lived lights. Sigma clipping
+            uses median absolute deviation to flag outlying samples, including bright trails. Start with five
+            or more lights. Two samples are averaged. Persistent trails can remain. Darker areas of Coverage
+            have fewer contributing frames.
+          </p>
+        </div>
+        <div>
+          <h2>Which RAW, FITS and 16-bit files work?</h2>
+          <p>
+            Use JPEG, WebP, PNG, non-interlaced 16-bit PNG or unsigned 16-bit monochrome FITS primary images
+            with BZERO 32768 and BSCALE 1. LibRaw tries supported cameras including CR2, CR3, DNG, NEF and
+            ARW. Camera support varies. Use one input family throughout. FITS mosaics and missing samples are
+            unsupported.
+          </p>
+        </div>
+        <div>
+          <h2>How do I use dark, flat and bias frames?</h2>
+          <p>
+            In Files, add up to 24 of each type. Match the lights’ exposure, temperature and gain for darks.
+            Use evenly lit flats and a matching bias. A dark already includes bias, so bias alone is
+            subtracted from lights only without a dark. Flats are bias-corrected and normalized per channel.
+            Calibration follows decoding and any resizing. Prefer linear data for reliable results.
+          </p>
+        </div>
+        <div>
+          <h2>Can I reduce light pollution?</h2>
+          <p>
+            Develop estimates a smooth color gradient from dim sky samples. Increase removal gradually and
+            compare the faint dust lanes. Asinh stretch lifts faint tones. Gradients from the Milky Way itself
+            can also be reduced. Keep your originals for scientific work.
+          </p>
+        </div>
+        <div>
+          <h2>What size can I export?</h2>
+          <p>
+            Auto fits the batch within 36 million working light pixels, 8 megapixels per exposure and a 6,000
+            px long edge. Original mode refuses oversized batches. The displayed working size is the export
+            size. Save 16-bit PNG, 8-bit PNG or high-quality JPEG. Higher output depth preserves intermediate
+            precision but cannot recover lost detail.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my photographs processed?</h2>
+          <p>
+            Alignment, stacking and editing run locally in a browser worker. AI sky detection downloads an
+            optional model and runtime of about 55 MB. RAW files load a camera decoder on demand. This
+            standalone edition has no cloud upload or analytics.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

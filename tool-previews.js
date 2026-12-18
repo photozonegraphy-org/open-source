@@ -146,6 +146,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "*Keep faint stars",
       "Compare the cleaned sky",
     ],
+    "milky-way-stacker": [
+      "Choose night frames",
+      "*Mask foreground",
+      "Align stars",
+      "Stack exposures",
+    ],
     "star-trail-stacking": [
       "*Sky detection",
       "*Isolate the sky",
@@ -1262,6 +1268,23 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       ) + text(43,171,"Denoise",12,ink,"start") + range(112,167,192,()=>f(2.1,8.4),blue);
       route = [[0,84,112],[1.4,112,167,1],[2.1,112,167],[8.4,304,167],[9,273,125]];
     };
+    features["milky-way-stacker"] = () => {
+      frame = 5.6;
+      const align = () => 1 - f(3.5, 6.5);
+      const stars = repeat(46, (i) => {
+        const x = 44 + i * 197 % 253, y = 15 + i * i * 19 % 103;
+        return dot(x, y, i%3 ? 1 : 1.7, white)
+          + dot(() => x + 16 * align(), () => y - 7 * align(), 1.4, "#79e9f6")
+          + dot(() => x - 16 * align(), () => y + 7 * align(), 1.4, "#ffc988");
+      });
+      scene = clip(rect(39,5,270,142,"url(#pt-dark)") + stars +
+        g(rect(39,5,270,140,"#15c9af",0),null,()=>.25*(f(1.4,2.6)-f(3,4))) +
+        path("M40 129 L110 96 L154 127 L221 88 L309 133",white,1.3) +
+        g(path("M63 36L272 91","#ffe2c0",1.1),null,()=>1-f(6.4,7.6)),
+        rect(39,5,270,143,white,7)
+      ) + text(42,171,"Align",12,ink,"start") + range(97,167,202,()=>f(3.5,6.5),blue);
+      route = [[0,89,118],[1.3,120,84,1],[3,97,167],[3.5,97,167,1],[6.5,299,167],[8.7,238,79]];
+    };
     features["star-trail-stacking"] = () => {
       frame = 5.2;
       const sweep = () => 0.02 + f(1.9, 8.5) * 2.5;
@@ -1521,6 +1544,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         "passport-photo": 17,
         "median-stacking": 15,
         "astrophotography-noise-reducer": 24,
+        "milky-way-stacker": 24,
         "star-trail-stacking": 24,
         "pdf-to-image": 16,
         "image-to-pdf": 12,

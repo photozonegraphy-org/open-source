@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Milky Way Stacker
+
+Added on-device star registration, optional AI and manual sky masking, three stacking methods, calibration masters, gradient controls, alignment reports and high-depth PNG export. Included deterministic tests and optional real-image benchmarks.
+
 ## Unreleased — Night sky noise estimation and comparison
 
 Recheck low noise estimates on compressed photos, exclude black padding and keep the comparison divider in view while panning. Added Compressed sky, paired detail previews, changed-pixel counts and direct PNG preview regression tests.

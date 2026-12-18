@@ -1,0 +1,16 @@
+# PhotoZone Milky Way Stacker
+
+Free open-source browser tool to align the stars in 2–60 short night exposures, reduce noise and preserve a stationary landscape. Use a tripod and matching settings. A single photo can be processed in [Astrophotography Noise Reducer](https://photozonegraphy.com/tools/astrophotography-noise-reducer). For visible trails use [Star Trail Stacking](https://photozonegraphy.com/tools/star-trail-stacking).
+
+- [Website edition](https://photozonegraphy.com/tools/milky-way-stacker) with optional PhotoZone Cloud export.
+- [Standalone editor](https://opensource.photozonegraphy.com/milky-way-stacker/) with no analytics or uploads.
+- [Source, limitations, licenses and tests](https://github.com/photozonegraphy-org/open-source/tree/main/milky-way-stacker)
+
+## Capabilities
+
+- Local matching of up to 160 detected points per frame, automatic shift, rotation and scale correction, optional affine alignment, selectable reference, manual exclusion and per-exposure CSV.
+- Fixed foreground by reference or tripod average. Horizon slider, sky brush, manual foreground protection and optional local AI sky detection. AI downloads about 55 MB including runtime on first use.
+- Mean, median and robust sigma-clipped average for transient trail reduction. Optional averaged dark, flat and bias masters. Matched linear data is preferable. Mask and calibration controls require review.
+- Gradient reduction, black point, warmth, exposure, asinh stretch, saturation, zoom and before/after comparison. See sky mask, stars, rejection and coverage views.
+- Browser RGB images, supported camera RAW files via on-demand LibRaw, non-interlaced 16-bit PNG and unsigned 16-bit mono FITS with BZERO 32768. Output 8-bit or 16-bit PNG and JPEG.
+- Auto working resolution can downsample. Maximum 8 MP per working frame, 36 MP total and 6000 pixels per side. Camera support varies. Meant for photographic editing. Weak star matches can be rejected. No scientific accuracy guarantee.
