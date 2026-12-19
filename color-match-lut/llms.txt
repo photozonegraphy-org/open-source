@@ -1,0 +1,11 @@
+# PhotoZone Color Match & LUT Studio
+
+> Browser-based color grading for photographers who want to match the palette and tone of a reference image or export a reusable 3D LUT.
+
+- [Editor](https://photozonegraphy.com/tools/color-match-lut)
+- [Standalone edition](https://opensource.photozonegraphy.com/color-match-lut/)
+- [Source and documentation](https://github.com/photozonegraphy-org/open-source/tree/main/color-match-lut)
+
+The editor estimates a global color transform from a source photograph and a reference. Select representative areas, adjust the match and compare the result before saving. A 3D .cube file stores a color mapping. It cannot transfer objects, lighting direction, masks or local edits. Match the input color space and exposure when reusing a look.
+
+The standalone edition runs locally. Files are read by the browser and are not sent to a conversion service. The website edition also offers optional Save to Cloud for the exported image.

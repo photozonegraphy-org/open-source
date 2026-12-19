@@ -176,6 +176,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Convert to a positive",
       "Save a 16-bit image",
     ],
+    "color-match-lut": [
+      "Choose a reference",
+      "Sample the palette",
+      "Match the colors",
+      "Export a 3D LUT",
+    ],
     "focus-stacking": [
       "Open a focus bracket",
       "Align three frames",
@@ -1386,6 +1392,25 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         rect(112, 160, 16, 14, "#eda573", 3) +
         range(143, 167, 154, () => f(2.4, 7.4), blue);
       route = [[0, 90, 60], [1.4, 120, 167, 1], [2.4, 85, 77, 1], [4.9, 186, 77], [7.4, 290, 77, 1], [9, 266, 165]];
+    };
+    features["color-match-lut"] = () => {
+      frame = 5.1;
+      const split = () => 39 + 263 * (.08 + .92 * f(2.1, 7.6));
+      const light = ["#ffdc9d", "#f39365", "#ae5066", "#483854", "#242541"];
+      const cold = ["#b6d5ed", "#a4c9d1", "#6b9caf", "#39657b", "#224356"];
+      const landscape = (colors) =>
+        rect(39, 6, 263, 138, colors[0], 6) +
+        dot(223, 45, 23, white) +
+        path("M39 80L102 34L151 78L188 46L238 91L302 52V140H39Z", "none", 0, colors[1]) +
+        path("M39 74L77 53L149 108L213 67L302 83V144H39Z", "none", 0, colors[2]) +
+        path("M39 97Q97 71 152 107T302 88V144H39Z", "none", 0, colors[3]) +
+        path("M39 130Q112 109 165 127T302 112V144H39Z", "none", 0, colors[4]);
+      scene = landscape(cold) +
+        clip(landscape(light), rect(39, 6, () => split()-39, 138, white, 0)) +
+        rect(() => split()-1, 6, 2, 138, white, 0) + dot(split, 78, 6, white, ink) +
+        repeat(5, i => rect(39+36*i, 155, 33, 16, () => f(1+i*.6,2+i*.6) > .5 ? light[i] : cold[i], 3)) +
+        text(259, 168, ".CUBE", 13, ink);
+      route = [[0, 71, 71],[1.5, 99, 162, 1],[2.1, 60, 78, 1],[7.6, 302, 78],[8.7, 259, 165, 1]];
     };
     features["focus-stacking"] = () => {
       frame = 5.6;

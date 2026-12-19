@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Color Match & LUT Studio
+
+Added on-device reference matching, paired color grading, 3D .cube import and export, tone samples, JPG, PNG and WebP processing, and batch ZIP export. Includes an animated directory preview, browser checks and reproducible color tests.
+
 ## Unreleased — Film Negative Lab
 
 Added browser conversion of film scans with automatic and sampled calibration, live RGB analysis, strip splitting, dust repair, roll presets, 36-frame batch processing and high-depth TIFF and PNG export. Includes image tests and an animated preview.

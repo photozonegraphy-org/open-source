@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Photo Color Match and 3D LUT Generator | PhotoZone</title>
+    <meta
+      name="description"
+      content="Match colors from a reference photo or learn a grade from a before and after pair. Export a .cube LUT or apply it to up to 30 photos in your browser."
+    />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/color-match-lut/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://opensource.photozonegraphy.com/color-match-lut/llms.txt"
+      title="Color match technical reference"
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/color-match-lut/" />
+    <meta property="og:title" content="Free Photo Color Match and 3D LUT Generator | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Match colors from a reference photo or learn a grade from a before and after pair. Export a .cube LUT or apply it to up to 30 photos in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/color-match-lut/preview.png" />
+    <meta property="og:image:alt" content="Original and graded versions of the butterfly example" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/color-match-lut/preview.png" />
+    <meta name="twitter:title" content="Free Photo Color Match and 3D LUT Generator | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Match colors from a reference photo or learn a grade from a before and after pair. Export a .cube LUT or apply it to up to 30 photos in your browser."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Color Match & LUT Studio",
+            "url": "https://opensource.photozonegraphy.com/color-match-lut/",
+            "description": "Match colors from a reference photo or learn a grade from a before and after pair. Export a .cube LUT or apply it to up to 30 photos in your browser.",
+            "screenshot": "https://opensource.photozonegraphy.com/color-match-lut/preview.png",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "browserRequirements": "Modern browser with Web Workers and Canvas",
+            "featureList": [
+              "Oklab color matching by tone or overall palette",
+              "Before and after 3D LUT estimation",
+              "Separate reference and source sampling",
+              "Live comparison, RGB histogram and color swatches",
+              "3D .cube import and 17, 33 or 65 point export",
+              "JPEG, PNG and WebP output",
+              "Batch ZIP for up to 30 photos"
+            ],
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/color-match-lut"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Color Match & LUT Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/color-match-lut",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I match the colors of two photos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the photo you want to change and add a reference. Tone range matching compares colors at similar brightness levels. Overall palette uses one color distribution for the whole image. If the sky or a large background dominates either shot, select a representative region in each."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make a LUT from a before and after pair?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Use two versions of the same shot at identical dimensions and framing. Choose Learn from before & after. The editor estimates color changes from corresponding pixels. Colors missing from the pair are approximate. Crops, lighting changes, masks, retouching and grain cannot be reproduced by a global LUT."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do the sample boxes change?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "They choose which pixels describe the look. The result still covers the whole photo. Paired mode uses the same box on both images. In reference modes the boxes are independent. Use Full images to reset them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I grade photos without a reference?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Choose Manual grading for a new look or Import LUT to apply an existing 3D .cube file. The Changes view amplifies RGB differences. Compare the final colors in Result before saving."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which LUTs are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Import a single 3D .cube with 2 to 65 points per axis, up to 20 MB. One-dimensional shapers are unsupported. Export 17, 33 or 65 points per axis with red varying fastest. Imported LUTs are resampled to the chosen grid and clipped to display range."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to photo quality?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open JPEG, PNG or WebP files up to 24 MP and 80 MB each. The preview uses a reduced copy. Save photo and batch export process the original dimensions at 8 bits per channel in sRGB. Output excludes original metadata. Keep your original files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my images sent to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sampling and grading run on your device. The editor holds the current session in memory. Download a LUT to reuse it later. The standalone edition has no analytics or cloud upload. The example and shared assets load from this project."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Color Match & LUT Studio",
+                "item": "https://opensource.photozonegraphy.com/color-match-lut/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/studio.css?v=1" />
+    <script defer src="./../film-negative-converter/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./src/engine.js?v=1"></script>
+    <script defer src="./src/worker.js?v=1"></script>
+    <script defer src="./src/app.js?v=1"></script>
+  </head>
+  <body class="cm-page">
+    <main class="cm-shell">
+      <div class="cm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/color-match-lut">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/color-match-lut">GitHub ↗</a>
+      </div>
+      <header class="cm-heading">
+        <h1>Color Match &amp; LUT Studio</h1>
+        <p>Match a reference, learn an edit, or create a look for a whole shoot.</p>
+      </header>
+      <noscript>Enable JavaScript to process photos on your device.</noscript>
+      <section id="cm-studio" aria-label="Color match workspace" aria-busy="true">
+        <div class="cm-tools">
+          <input id="cm-file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <input id="cm-ref" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <input id="cm-cube" type="file" accept=".cube" hidden />
+          <input id="cm-batch" type="file" multiple accept="image/png,image/jpeg,image/webp" hidden />
+          <button id="cm-open" class="primary">Open photo</button>
+          <button id="cm-choose">Add reference</button>
+          <button id="cm-import">Import LUT</button>
+          <button id="cm-example">Example</button>
+          <span class="cm-space"></span>
+          <button id="cm-undo" disabled>Undo</button>
+          <button id="cm-redo" disabled>Redo</button>
+          <button id="cm-reset">Reset</button>
+          <button id="cm-clear">Clear</button>
+        </div>
+        <div class="cm-layout">
+          <div class="cm-left">
+            <div class="cm-tools compact">
+              <button data-view="compare" aria-pressed="true">Compare</button>
+              <button data-view="result">Result</button>
+              <button data-view="original">Original</button>
+              <button data-view="reference">Reference</button>
+              <button data-view="delta">Changes</button>
+              <span class="cm-space"></span>
+              <button id="cm-less" aria-label="Zoom out">−</button>
+              <button id="cm-fit">Fit</button>
+              <button id="cm-more" aria-label="Zoom in">+</button>
+              <button id="cm-expand">Expand</button>
+            </div>
+            <div class="cm-stage">
+              <canvas
+                tabindex="0"
+                id="cm-canvas"
+                aria-label="Photo preview. Drag the split or pan a zoomed image. Arrow keys pan."
+              ></canvas>
+              <span id="cm-badge">Original</span>
+              <span id="cm-after">Matched</span>
+            </div>
+            <div class="cm-tools" id="cm-compare">
+              <label for="cm-split">Before</label>
+              <input
+                id="cm-split"
+                type="range"
+                min="0"
+                max="100"
+                value="46"
+                aria-label="Comparison position"
+              />
+              <b>After</b>
+            </div>
+            <div class="cm-tools status">
+              <span id="cm-status" role="status" aria-live="polite">Preparing the example…</span>
+              <button id="cm-cancel" hidden>Cancel</button>
+            </div>
+            <div class="cm-inputs">
+              <button class="cm-thumb" id="cm-sourceCard">
+                <canvas id="cm-sourceThumb" width="200" height="132"></canvas>
+                <span>
+                  <b>Source photo</b>
+                  <small id="cm-filename">Choose photo</small>
+                  <small id="cm-size"></small>
+                </span>
+              </button>
+              <button id="cm-swap" aria-label="Swap source and reference" title="Swap source and reference">
+                ⇄
+              </button>
+              <button class="cm-thumb" id="cm-refCard">
+                <canvas id="cm-refThumb" width="200" height="132"></canvas>
+                <span>
+                  <b>Reference</b>
+                  <small id="cm-refname">Choose reference</small>
+                  <small id="cm-refsize"></small>
+                </span>
+              </button>
+            </div>
+            <div class="cm-analysis">
+              <div>
+                <h3>RGB histogram</h3>
+                <canvas
+                  id="cm-hist"
+                  width="620"
+                  height="125"
+                  aria-label="RGB histogram of graded photo"
+                ></canvas>
+              </div>
+              <div id="cm-palettes">
+                <h3>Tone samples</h3>
+                <div>
+                  Source
+                  <span id="cm-swSource"></span>
+                </div>
+                <div>
+                  Result
+                  <span id="cm-swResult"></span>
+                </div>
+                <div>
+                  Reference
+                  <span id="cm-swRef"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cm-right">
+            <nav aria-label="Adjustment panels">
+              <button data-tab="match" aria-pressed="true">Match</button>
+              <button data-tab="tune">Fine-tune</button>
+              <button data-tab="export">Export</button>
+            </nav>
+            <div data-panel="match">
+              <h2>Build a look</h2>
+              <label>
+                Method
+                <select id="cm-mode">
+                  <option value="zones">Reference · by tone range</option>
+                  <option value="global">Reference · overall palette</option>
+                  <option value="pair">Learn from before &amp; after</option>
+                  <option value="lut">Imported 3D LUT</option>
+                  <option value="manual">Manual grading</option>
+                </select>
+              </label>
+              <p id="cm-help"></p>
+              <div id="cm-samples">
+                <div class="cm-buttons">
+                  <button id="cm-sampleSource">Sample source</button>
+                  <button id="cm-sampleRef">Sample reference</button>
+                  <button id="cm-sampleReset">Full images</button>
+                </div>
+                <p id="cm-area"></p>
+              </div>
+              <div id="cm-lutInfo" hidden>
+                <button id="cm-chooseLut">Choose .cube</button>
+                <p id="cm-lutName"></p>
+              </div>
+              <div id="cm-transfer" data-controls="strength color light"></div>
+              <div id="cm-protect">
+                <h3>Protect colors</h3>
+                <div data-controls="neutral skin"></div>
+                <p>
+                  Protection reduces transferred color in low saturation or warm hues. These controls also
+                  affect objects with similar colors.
+                </p>
+              </div>
+            </div>
+            <div data-panel="tune" hidden>
+              <h2>Finish the grade</h2>
+              <div class="cm-buttons">
+                <button data-preset="clean">Clean</button>
+                <button data-preset="warm">Warm</button>
+                <button data-preset="cool">Cool</button>
+                <button data-preset="matte">Matte</button>
+                <button data-preset="bw">Mono</button>
+              </div>
+              <div data-controls="exposure contrast saturation warmth tint fade"></div>
+              <div id="cm-ranges">
+                <h3>Match by brightness</h3>
+                <p>Adjust how much of the transfer reaches each tonal range.</p>
+                <div data-controls="shadows mids highlights"></div>
+              </div>
+            </div>
+            <div data-panel="export" hidden>
+              <h2>Reusable 3D LUT</h2>
+              <label>
+                Grid resolution
+                <select id="cm-grid">
+                  <option value="17">17³ · small</option>
+                  <option value="33" selected>33³ · standard</option>
+                  <option value="65">65³ · fine</option>
+                </select>
+              </label>
+              <p id="cm-gridNote"></p>
+              <p>
+                Input and output use display sRGB, full range. Convert log footage to the matching display
+                space first. Other editors may interpolate between grid points differently.
+              </p>
+              <h2>Photo export</h2>
+              <label>
+                File format
+                <select id="cm-format">
+                  <option value="png">PNG · lossless</option>
+                  <option value="jpg">JPEG · white background</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label id="cm-qualityBox" hidden>
+                Quality
+                <output id="cm-qualityOut">95%</output>
+                <input type="range" id="cm-quality" min="5" max="100" value="95" />
+              </label>
+              <p id="cm-fileNote"></p>
+
+              <h2>Apply to a shoot</h2>
+              <p>
+                Use this exact LUT on up to 30 photos. The reference stays fixed across the batch. Keep the
+                encoded ZIP contents under 192 MB.
+              </p>
+              <button id="cm-applyBatch" data-needs-grade>Choose photos for ZIP</button>
+            </div>
+            <div class="cm-footer">
+              <button id="cm-save" data-needs-grade disabled>Save photo</button>
+              <button class="primary" id="cm-lut" data-needs-grade disabled>Export .cube</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="guide" class="cm-guide">
+        <div>
+          <h2>Try the before and after example</h2>
+          <p>
+            Drag the divider across the butterfly. The reference is a warm grade generated locally from
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Orange_butterfly_on_violet_flowers_(Unsplash).jpg"
+            >
+              Dominik Scythe’s CC0 photograph
+            </a>
+            . Paired mode estimates the effect using the two sets of pixels. Try your own pair or open two
+            different photographs to match a palette.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/color-match-lut">
+              matching engine, tests and setup guide
+            </a>
+            or run the
+            <a href="https://opensource.photozonegraphy.com/color-match-lut/">standalone edition</a>
+            . For related work, try
+            <a href="https://opensource.photozonegraphy.com/color-palette-extractor">
+              Color Palette Extractor
+            </a>
+            and
+            <a href="https://opensource.photozonegraphy.com/film-negative-converter">Film Negative Lab</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>How do I match the colors of two photos?</h2>
+          <p>
+            Open the photo you want to change and add a reference. Tone range matching compares colors at
+            similar brightness levels. Overall palette uses one color distribution for the whole image. If the
+            sky or a large background dominates either shot, select a representative region in each.
+          </p>
+        </div>
+        <div>
+          <h2>Can I make a LUT from a before and after pair?</h2>
+          <p>
+            Yes. Use two versions of the same shot at identical dimensions and framing. Choose Learn from
+            before &amp; after. The editor estimates color changes from corresponding pixels. Colors missing
+            from the pair are approximate. Crops, lighting changes, masks, retouching and grain cannot be
+            reproduced by a global LUT.
+          </p>
+        </div>
+        <div>
+          <h2>What do the sample boxes change?</h2>
+          <p>
+            They choose which pixels describe the look. The result still covers the whole photo. Paired mode
+            uses the same box on both images. In reference modes the boxes are independent. Use Full images to
+            reset them.
+          </p>
+        </div>
+        <div>
+          <h2>Can I grade photos without a reference?</h2>
+          <p>
+            Yes. Choose Manual grading for a new look or Import LUT to apply an existing 3D .cube file. The
+            Changes view amplifies RGB differences. Compare the final colors in Result before saving.
+          </p>
+        </div>
+        <div>
+          <h2>Which LUTs are supported?</h2>
+          <p>
+            Import a single 3D .cube with 2 to 65 points per axis, up to 20 MB. One-dimensional shapers are
+            unsupported. Export 17, 33 or 65 points per axis with red varying fastest. Imported LUTs are
+            resampled to the chosen grid and clipped to display range.
+          </p>
+        </div>
+        <div>
+          <h2>What happens to photo quality?</h2>
+          <p>
+            Open JPEG, PNG or WebP files up to 24 MP and 80 MB each. The preview uses a reduced copy. Save
+            photo and batch export process the original dimensions at 8 bits per channel in sRGB. Output
+            excludes original metadata. Keep your original files.
+          </p>
+        </div>
+        <div>
+          <h2>Are my images sent to a server?</h2>
+          <p>
+            Sampling and grading run on your device. The editor holds the current session in memory. Download
+            a LUT to reuse it later. The standalone edition has no analytics or cloud upload. The example and
+            shared assets load from this project.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
