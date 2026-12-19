@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Focus Stacking Studio
+
+Added local stacking of 2–24 focus-bracketed frames with automatic alignment, exposure matching, live comparison, source retouching, crop, resize, focus and confidence maps, and 16-bit PNG export. Includes browser tests, image benchmarks and an animated directory preview.
+
 ## Unreleased — AI Motion Blur Remover
 
 Added directional motion estimation, interactive streak tracing, local neural detail recovery, subject masks, crop, resize, live previews and high-depth export. Includes reproducible training, browser and image tests, and an animated directory preview.

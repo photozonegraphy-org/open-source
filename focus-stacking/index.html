@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Focus Stacking Online for Macro & Landscape Photos | PhotoZone</title>
+    <meta
+      name="description"
+      content="Combine 2–24 focus-bracketed photos in your browser. Align frames, blend sharp detail, retouch edges and export 16-bit PNG with PhotoZone Focus Stacking Studio."
+    />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/focus-stacking/" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://opensource.photozonegraphy.com/focus-stacking/llms.txt"
+      title="Focus stacking technical reference"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Focus Stacking Online for Macro & Landscape Photos | PhotoZone" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/focus-stacking/" />
+    <meta
+      property="og:description"
+      content="Combine 2–24 focus-bracketed photos in your browser. Align frames, blend sharp detail, retouch edges and export 16-bit PNG with PhotoZone Focus Stacking Studio."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/focus-stacking/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="A simulated butterfly focus bracket compared with the merged result"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Free Focus Stacking Online for Macro & Landscape Photos | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Combine 2–24 focus-bracketed photos in your browser. Align frames, blend sharp detail, retouch edges and export 16-bit PNG with PhotoZone Focus Stacking Studio."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/focus-stacking/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/focus-stacking/#editor",
+            "name": "PhotoZone Focus Stacking Studio",
+            "description": "Combine 2–24 focus-bracketed photos in your browser. Align frames, blend sharp detail, retouch edges and export 16-bit PNG with PhotoZone Focus Stacking Studio.",
+            "url": "https://opensource.photozonegraphy.com/focus-stacking/",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Modern browser with Web Workers, OffscreenCanvas and WebAssembly",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Local focus stacking for 2–24 photos",
+              "Automatic shift, rotation and scale alignment",
+              "Four focus measures and live before and after preview",
+              "Exposure matching and manual subpixel corrections",
+              "Brush retouching from any enabled frame",
+              "Color focus map and confidence map",
+              "Native pixel inspection and histogram",
+              "Crop to shared area and resize",
+              "JPEG, WebP, 8-bit or 16-bit PNG and JSON report"
+            ],
+            "screenshot": "https://opensource.photozonegraphy.com/focus-stacking/preview.png",
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/focus-stacking"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Focus Stacking Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/focus-stacking",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/focus-stacking/LICENSE",
+            "runtimePlatform": "Web browser"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I shoot a focus stack?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Keep the camera and subject steady. Fix the exposure, white balance and focal length. Take a sequence from near to far, shifting focus in small overlapping steps. Select 2–24 equal-size images in one operation. The editor starts aligning and blending automatically."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does focus stacking increase depth of field?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each frame records a different plane of sharp detail. The editor measures fine edges and local contrast and blends the strongest parts. Try Macro for close work or Landscape for larger features. Lower Sharpness priority for a gentler transition. Strongest frame with zero feather makes hard selections."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I correct focus breathing and alignment?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Frames can compensate for small shifts, rotation and magnification changes. Select the sharpest stable frame as the reference. Inspect the result at 100% and adjust sampling offsets, scale, angle or exposure by frame. Crop to shared area removes uncovered borders using a centered rectangle. Inspect transparent edges separately."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do Focus map and Confidence show?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The color map identifies the dominant frame at each pixel. Confidence measures separation between the two largest blend weights. Dark areas may contain equally good detail or no clear winner. These are editing aids. They do not measure physical distance or guarantee sharpness. The legend and histogram describe the current preview."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I fix halos, moving leaves or double edges?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Compare the stack with each frame using the thumbnails. Open Brush, select the frame with the cleanest edge and paint from it. Erase restores automatic blending. A disabled frame contributes no brush strokes until included again. Movement, changing reflections and differences in viewpoint can still cause artifacts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What files and sizes are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JPEG, WebP, PNG including supported 16-bit PNG, unsigned 16-bit monochrome FITS or supported camera RAW files. Each frame must have the same dimensions, up to 24 MP and 16,000 pixels per side. The decoded stack limit is 384 MB. If memory is tight, use fewer frames or smaller copies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I save a high-resolution result?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Export, choose dimensions and a format. Downloads render from the decoded full-size frames. Fit previews may use smaller working copies. The 100% view inspects native crop pixels before resizing and encoding. JPEG and WebP compression previews are approximate. PNG preserves transparency. The two optional map downloads use PNG. The JSON report includes filenames and settings."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my files uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stacking, alignment, retouching and rendering run on this device. RAW decoding requests a decoder on demand. The standalone edition includes no analytics or Cloud upload. Closing the page discards the session."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Focus Stacking Studio",
+                "item": "https://opensource.photozonegraphy.com/focus-stacking/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/style.css?v=1" />
+    <script defer src="./src/engine.js?v=1"></script>
+    <script defer src="./src/codec.js?v=1"></script>
+    <script defer src="./src/worker.js?v=1"></script>
+    <script defer src="./src/app.js?v=1"></script>
+  </head>
+  <body class="lg-page">
+    <main class="lg-shell">
+      <div class="lg-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/focus-stacking">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/focus-stacking">GitHub ↗</a>
+      </div>
+      <div class="lg-head">
+        <div>
+          <h1>Focus Stacking Studio</h1>
+          <p>Bring near and far details into focus from one sequence.</p>
+        </div>
+        <small>On-device processing · Open source</small>
+      </div>
+      <noscript>Enable JavaScript to process photos on your device.</noscript>
+      <section id="focusStudio" aria-label="Focus stacking editor">
+        <div class="lg-bar">
+          <button class="fill" id="open">Open photos</button>
+          <input
+            id="file"
+            type="file"
+            multiple
+            hidden
+            accept=".jpg,.jpeg,.webp,.png,.fits,.fit,.fts,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.raf,.pef,.srw"
+          />
+          <button id="example">Example</button>
+          <button id="clear">Clear</button>
+          <span id="filename">Choose 2–24 matching frames</span>
+          <button id="undo" title="Undo (Ctrl or Command + Z)">Undo</button>
+          <button id="redo">Redo</button>
+          <button id="reset">Reset</button>
+          <button id="download" class="fill" disabled>Download PNG</button>
+        </div>
+        <div class="lg-layout">
+          <div class="lg-left">
+            <div class="lg-bar views">
+              <button data-view="Compare" aria-pressed="true">Compare</button>
+              <button data-view="Result">Result</button>
+              <button data-view="Source">Frame</button>
+              <button data-view="Map">Focus map</button>
+              <button data-view="Confidence">Confidence</button>
+              <span class="push"></span>
+              <button id="minus" aria-label="Zoom out">−</button>
+              <button id="fit">Fit</button>
+              <button id="plus" aria-label="Zoom in">+</button>
+              <button id="actual">100%</button>
+              <button id="expand">Expand</button>
+            </div>
+            <div id="stage">
+              <canvas
+                id="viewport"
+                tabindex="0"
+                aria-label="Live comparison. Drag the divider or use the comparison slider. Zoom with plus or minus. Use arrow keys to pan."
+              ></canvas>
+              <span id="badge">Loading example…</span>
+              <span id="rightBadge" hidden>Stack</span>
+              <span class="lg-brush" id="ring" hidden></span>
+            </div>
+            <div id="splitRow" class="lg-bar">
+              <label for="split">Frame</label>
+              <input id="split" type="range" aria-label="Comparison divider" min="0" max="100" value="50" />
+              <label for="split">Stack</label>
+            </div>
+            <div class="lg-bar readout">
+              <span id="status" role="status">Preparing the editor…</span>
+              <button id="cancel" hidden>Cancel</button>
+            </div>
+            <div id="strip" role="group" aria-label="Choose a frame for comparison"></div>
+            <div id="legend" aria-label="Dominant frame share"></div>
+            <div class="lg-bar" id="metrics"></div>
+            <div class="lp-hist">
+              <div>
+                <strong>Luminance</strong>
+                <small>
+                  Gray · frame
+                  <br />
+                  Teal · preview
+                </small>
+              </div>
+              <canvas id="hist" aria-label="Luminance histogram of the visible crop"></canvas>
+            </div>
+          </div>
+          <aside>
+            <div class="lg-tabs">
+              <button data-tab="stack" aria-pressed="true">Stack</button>
+              <button data-tab="frames">Frames</button>
+              <button data-tab="retouch">Brush</button>
+              <button data-tab="crop">Crop</button>
+              <button data-tab="export">Export</button>
+            </div>
+            <div class="lg-options" id="stack">
+              <h2>Focus blending</h2>
+              <p id="how">
+                Select 2–24 photos of the same scene taken at different focus distances. All frames must match
+                in size.
+              </p>
+              <div class="lg-bar presets">
+                <button data-preset="balanced">Balanced</button>
+                <button data-preset="macro">Macro</button>
+                <button data-preset="landscape">Landscape</button>
+                <button data-preset="noisy">Low light</button>
+              </div>
+              <label>
+                Focus measure
+                <select id="method">
+                  <option value="hybrid">Multi-scale detail</option>
+                  <option value="laplace">Fine edges · Laplacian</option>
+                  <option value="gradient">Gradient strength</option>
+                  <option value="hard">Strongest frame</option>
+                </select>
+              </label>
+              <div data-controls="radius selectivity feather"></div>
+              <details>
+                <summary>Noise and flat areas</summary>
+                <div data-controls="noise anchor"></div>
+                <button data-preset="crisp">Hard edges</button>
+              </details>
+              <details>
+                <summary>Color and sharpness</summary>
+                <div data-controls="ev contrast sat warmth sharp"></div>
+                <button id="neutral">Reset color and detail</button>
+              </details>
+            </div>
+            <div class="lg-options" id="frames" hidden>
+              <h2>Align the stack</h2>
+              <label>
+                Alignment
+                <select id="align">
+                  <option value="similarity">Shift, rotation and scale</option>
+                  <option value="shift">Shift only</option>
+                  <option value="off">Off · already aligned</option>
+                </select>
+              </label>
+              <label>
+                <input type="checkbox" id="normalize" />
+                Match brightness to reference
+              </label>
+              <label>
+                Selected frame
+                <select id="source"></select>
+              </label>
+              <label>
+                <input type="checkbox" id="include" />
+                Include in stack
+              </label>
+              <button id="reference">Set as reference</button>
+              <p id="selected"></p>
+              <p id="alignment"></p>
+              <h2>Manual correction</h2>
+              <p>Sample offsets are added to the measured transform. The reference stays fixed.</p>
+              <div class="lp-grid">
+                <label>
+                  Sample X (px)
+                  <input id="fx" data-shift="x" type="number" min="-300" max="300" step=".1" />
+                </label>
+                <label>
+                  Sample Y (px)
+                  <input id="fy" data-shift="y" type="number" min="-300" max="300" step=".1" />
+                </label>
+                <label>
+                  Scale (%)
+                  <input id="fs" data-shift="scale" type="number" min="85" max="115" step=".05" />
+                </label>
+                <label>
+                  Angle (°)
+                  <input id="fa" data-shift="angle" type="number" min="-10" max="10" step=".05" />
+                </label>
+                <label>
+                  Exposure (EV)
+                  <input id="fe" data-shift="ev" type="number" min="-2" max="2" step=".05" />
+                </label>
+              </div>
+              <button id="resetFrame">Reset frame corrections</button>
+            </div>
+            <div class="lg-options" id="retouch" hidden>
+              <h2>Repair a transition</h2>
+              <p id="brushSource"></p>
+              <p>
+                Choose a thumbnail to change the source. Paint an edge, hair or moving detail into the stack.
+                Erase returns an area to automatic blending.
+              </p>
+              <div class="lg-bar">
+                <button data-tool="paint">Paint</button>
+                <button data-tool="erase">Erase</button>
+                <button data-tool="pan">Pan</button>
+              </div>
+              <div data-controls="brush"></div>
+              <button id="clearBrush">Clear strokes</button>
+              <p>
+                Use Undo to reverse the last stroke. Brush mode shows the full frame. The saved image uses
+                your crop.
+              </p>
+            </div>
+            <div class="lg-options" id="crop" hidden>
+              <h2>Crop the photograph</h2>
+              <p>
+                Drag the corners to trim, or drag inside to reposition. Use the fields for exact pixel bounds.
+              </p>
+              <label>
+                Aspect ratio
+                <select id="ratio">
+                  <option value="free">Free</option>
+                  <option value="source">Original ratio</option>
+                  <option>1:1</option>
+                  <option>3:2</option>
+                  <option>2:3</option>
+                  <option>4:5</option>
+                  <option>5:4</option>
+                  <option>4:3</option>
+                  <option>3:4</option>
+                  <option>16:9</option>
+                  <option>9:16</option>
+                  <option>21:9</option>
+                  <option>9:21</option>
+                </select>
+              </label>
+              <div class="lp-grid">
+                <label>
+                  Left
+                  <input id="left" type="number" min="0" />
+                </label>
+                <label>
+                  Top
+                  <input id="top" type="number" min="0" />
+                </label>
+                <label>
+                  Width
+                  <input id="cw" type="number" min="1" />
+                </label>
+                <label>
+                  Height
+                  <input id="ch" type="number" min="1" />
+                </label>
+              </div>
+              <div class="lg-bar">
+                <button id="full">Full frame</button>
+                <button id="center">Center crop</button>
+              </div>
+              <button id="common">Crop to shared area</button>
+              <p>Fit a centered crop inside all enabled frames. A new crop resets the output size.</p>
+              <button id="toExport">Resize and export →</button>
+            </div>
+            <div class="lg-options" id="export" hidden>
+              <h2>Output size</h2>
+              <div class="lp-grid">
+                <label>
+                  Width (px)
+                  <input id="ow" type="number" min="1" max="16000" />
+                </label>
+                <label>
+                  Height (px)
+                  <input id="oh" type="number" min="1" max="16000" />
+                </label>
+              </div>
+              <label>
+                <input type="checkbox" id="lock" checked />
+                Keep crop proportions
+              </label>
+              <div class="lg-bar presets">
+                <button data-size="1">Original crop</button>
+                <button data-size="0.5">50%</button>
+                <button data-size="2">2×</button>
+                <button data-size="4">4×</button>
+                <button data-size="2048">2,048 px</button>
+              </div>
+              <p id="outInfo"></p>
+              <label>
+                Format
+                <select id="format">
+                  <option value="png16">PNG · 16-bit</option>
+                  <option value="png">PNG · 8-bit</option>
+                  <option value="jpg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <div data-controls="quality"></div>
+              <p id="exportNote"></p>
+              <h2>Additional files</h2>
+              <p>
+                Maps use the current crop and dimensions, saved as PNG. The JSON report includes input
+                filenames and adjustments.
+              </p>
+              <div class="lg-bar">
+                <button id="saveMap">Focus map</button>
+                <button id="saveConfidence">Confidence</button>
+                <button id="report">Report</button>
+              </div>
+            </div>
+            <div class="lg-bar run">
+              <span id="live">Live preview</span>
+              <button id="compare">Compare</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lg-guide">
+        <div>
+          <h2>Try the butterfly example</h2>
+          <p>
+            Three simulated focus planes use a photograph by Dominik Scythe. Compare the butterfly with the
+            flowers, then select each frame below the photo. Try the Focus map to see which areas each frame
+            supplied. Select 100% to inspect the original pixels.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/focus-stacking">
+              alignment and blending code, setup guide and tests
+            </a>
+            or open the
+            <a href="https://opensource.photozonegraphy.com/focus-stacking/">standalone editor</a>
+            . For other multi-photo workflows, try
+            <a href="https://opensource.photozonegraphy.com/median-stacking">Median Stacking</a>
+            ,
+            <a href="https://opensource.photozonegraphy.com/star-trail-stacking">Star Trail Stacking</a>
+            or
+            <a href="https://opensource.photozonegraphy.com/milky-way-stacker">Milky Way Stacker</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>How do I shoot a focus stack?</h2>
+          <p>
+            Keep the camera and subject steady. Fix the exposure, white balance and focal length. Take a
+            sequence from near to far, shifting focus in small overlapping steps. Select 2–24 equal-size
+            images in one operation. The editor starts aligning and blending automatically.
+          </p>
+        </div>
+        <div>
+          <h2>How does focus stacking increase depth of field?</h2>
+          <p>
+            Each frame records a different plane of sharp detail. The editor measures fine edges and local
+            contrast and blends the strongest parts. Try Macro for close work or Landscape for larger
+            features. Lower Sharpness priority for a gentler transition. Strongest frame with zero feather
+            makes hard selections.
+          </p>
+        </div>
+        <div>
+          <h2>How can I correct focus breathing and alignment?</h2>
+          <p>
+            Frames can compensate for small shifts, rotation and magnification changes. Select the sharpest
+            stable frame as the reference. Inspect the result at 100% and adjust sampling offsets, scale,
+            angle or exposure by frame. Crop to shared area removes uncovered borders using a centered
+            rectangle. Inspect transparent edges separately.
+          </p>
+        </div>
+        <div>
+          <h2>What do Focus map and Confidence show?</h2>
+          <p>
+            The color map identifies the dominant frame at each pixel. Confidence measures separation between
+            the two largest blend weights. Dark areas may contain equally good detail or no clear winner.
+            These are editing aids. They do not measure physical distance or guarantee sharpness. The legend
+            and histogram describe the current preview.
+          </p>
+        </div>
+        <div>
+          <h2>How can I fix halos, moving leaves or double edges?</h2>
+          <p>
+            Compare the stack with each frame using the thumbnails. Open Brush, select the frame with the
+            cleanest edge and paint from it. Erase restores automatic blending. A disabled frame contributes
+            no brush strokes until included again. Movement, changing reflections and differences in viewpoint
+            can still cause artifacts.
+          </p>
+        </div>
+        <div>
+          <h2>What files and sizes are supported?</h2>
+          <p>
+            Use JPEG, WebP, PNG including supported 16-bit PNG, unsigned 16-bit monochrome FITS or supported
+            camera RAW files. Each frame must have the same dimensions, up to 24 MP and 16,000 pixels per
+            side. The decoded stack limit is 384 MB. If memory is tight, use fewer frames or smaller copies.
+          </p>
+        </div>
+        <div>
+          <h2>How do I save a high-resolution result?</h2>
+          <p>
+            In Export, choose dimensions and a format. Downloads render from the decoded full-size frames. Fit
+            previews may use smaller working copies. The 100% view inspects native crop pixels before resizing
+            and encoding. JPEG and WebP compression previews are approximate. PNG preserves transparency. The
+            two optional map downloads use PNG. The JSON report includes filenames and settings.
+          </p>
+        </div>
+        <div>
+          <h2>Are my files uploaded?</h2>
+          <p>
+            Stacking, alignment, retouching and rendering run on this device. RAW decoding requests a decoder
+            on demand. The standalone edition includes no analytics or Cloud upload. Closing the page discards
+            the session.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

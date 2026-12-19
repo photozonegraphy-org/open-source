@@ -170,6 +170,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "*Restore edges",
       "Compare at 100%",
     ],
+    "focus-stacking": [
+      "Open a focus bracket",
+      "Align three frames",
+      "Blend sharp detail",
+      "Inspect the focus map",
+    ],
     "star-trail-stacking": [
       "*Sky detection",
       "*Isolate the sky",
@@ -1355,6 +1361,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       ) + text(43,171,"Repair",12,ink,"start") + range(100,167,201,()=>f(2.1,8.4),blue);
       route = [[0,84,112],[1.4,100,167,1],[2.1,100,167],[8.4,301,167],[9,273,125]];
     };
+    features["focus-stacking"] = () => {
+      frame = 5.6;
+      const sweep = () => 42 + 260 * f(2.1, 8.4);
+      const petals = (cx,cy,r,color) => repeat(8, i =>
+        dot(cx + Math.cos(i*Math.PI/4)*r,cy + Math.sin(i*Math.PI/4)*r,r*.53,color)
+      ) + dot(cx,cy,r*.73,"#efbb42");
+      const garden = petals(96,82,21,"#f3a1b7") + petals(177,59,25,"#98b4e2") + petals(250,94,19,"#d3aeec");
+      scene = rect(38,6,272,140,"#e9f3f1",8) +
+        path("M96 82V145 M177 59V145 M250 94V145","#42987c",3) +
+        repeat(3, i => g(garden, () => at((i-1)*9*(1-f(1.5,4)),(i-1)*4*(1-f(1.5,4))),
+          () => i===1 ? .40+.6*f(3,5) : .28*(1-f(3,5)))) +
+        repeat(3, i => g(rect([55,131,213][i],[41,13,57][i],[82,92,74][i],[82,92,74][i],"none",7,blue),
+          null, () => f(3+i,4+i) * (1-f(7,8)))) +
+        text(42,168,"Stack",12,ink,"start") + range(100,164,195,()=>f(2,7),blue);
+      route = [[0,88,88],[2,101,164,1],[4,177,57],[6,248,98],[7,294,164,1],[9,184,74]];
+    };
     features["star-trail-stacking"] = () => {
       frame = 5.2;
       const sweep = () => 0.02 + f(1.9, 8.5) * 2.5;
@@ -1618,6 +1640,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         "ai-light-pollution-remover": 24,
         "ai-image-enhancer": 24,
         "ai-motion-blur-remover": 24,
+        "focus-stacking": 24,
         "star-trail-stacking": 24,
         "pdf-to-image": 16,
         "image-to-pdf": 12,

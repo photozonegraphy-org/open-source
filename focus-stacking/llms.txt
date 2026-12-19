@@ -1,0 +1,17 @@
+# PhotoZone Focus Stacking Studio
+
+> Free browser editor for combining 2–24 focus-bracketed photographs of one stationary scene. Intended for macro, product, still life and landscape photography.
+
+- [Standalone editor](https://opensource.photozonegraphy.com/focus-stacking/)
+- [Website edition](https://photozonegraphy.com/tools/focus-stacking)
+- [Source, license, setup and tests](https://github.com/photozonegraphy-org/open-source/tree/main/focus-stacking)
+
+## Workflow
+
+Open equal-size photographs shot at different focus distances. The editor aligns small shifts, rotations and scale changes, optionally matches exposure and blends areas of high local detail. Compare the result to any frame, zoom to 100%, inspect source and confidence maps, adjust offsets and brush in a chosen frame. Controls update the preview automatically. Crop to overlap, adjust color, resize and export JPEG, WebP, 8-bit or 16-bit PNG. Optional downloads include two PNG maps and a JSON report.
+
+## Limits and privacy
+
+Inputs include JPEG, WebP, PNG, supported RAW and unsigned 16-bit monochrome FITS. Each input must be 32–16,000 pixels per side and at most 24 megapixels. The combined decoded limit is 384 MB. Motion, parallax and missing focus planes can cause artifacts. The focus map shows frame ownership. It does not estimate distance. The butterfly example simulates three focus planes.
+
+Processing runs on the user's device. The standalone edition uses no analytics or upload service. RAW files load a decoder on demand. The website includes PhotoZone account and analytics features. Only a deliberate Save to Cloud action sends the rendered file to PhotoZone Cloud.
