@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Film Negative Converter for Color &amp; B&amp;W Scans | PhotoZone</title>
+    <meta
+      name="description"
+      content="Convert film negatives to positives online for free. Remove the orange mask, split strips, repair dust and export up to 36 frames as PNG, TIFF, JPEG or WebP."
+    />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/film-negative-converter/" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://opensource.photozonegraphy.com/film-negative-converter/llms.txt"
+      title="Film negative technical reference"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta
+      property="og:title"
+      content="Free Film Negative Converter for Color &amp; B&amp;W Scans | PhotoZone"
+    />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/film-negative-converter/" />
+    <meta
+      property="og:description"
+      content="Convert film negatives to positives online for free. Remove the orange mask, split strips, repair dust and export up to 36 frames as PNG, TIFF, JPEG or WebP."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/film-negative-converter/preview.png"
+    />
+    <meta property="og:image:alt" content="An iris film negative compared with a converted positive" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Free Film Negative Converter for Color &amp; B&amp;W Scans | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Convert film negatives to positives online for free. Remove the orange mask, split strips, repair dust and export up to 36 frames as PNG, TIFF, JPEG or WebP."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/film-negative-converter/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/film-negative-converter/#editor",
+            "name": "PhotoZone Film Negative Lab",
+            "description": "Convert film negatives to positives online for free. Remove the orange mask, split strips, repair dust and export up to 36 frames as PNG, TIFF, JPEG or WebP.",
+            "url": "https://opensource.photozonegraphy.com/film-negative-converter/",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Modern browser with Web Workers, OffscreenCanvas and WebAssembly",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Local film negative to positive conversion",
+              "Color and black-and-white negatives, positive slides and faded prints",
+              "Automatic color mask correction and manual film base sampling",
+              "Compare scans and positives with a live split preview",
+              "RGB histogram and channel clipping warnings",
+              "Dust spot retouching",
+              "Split film strips into 2–12 frames",
+              "Reusable calibration and up to 36 frames per roll",
+              "16-bit TIFF and PNG export, JPEG, WebP and batch ZIP"
+            ],
+            "screenshot": "https://opensource.photozonegraphy.com/film-negative-converter/preview.png",
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/film-negative-converter"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Film Negative Lab",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/film-negative-converter",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/film-negative-converter/LICENSE",
+            "runtimePlatform": "Web browser"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I convert old film negatives with a phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Place the negative flat on an even, diffuse light source. Keep the phone parallel to the film, focus on the grain and avoid glare. Leave some clear film visible without clipping the bright areas. Open the photo here, choose Color negative or Black & white negative and crop to the frame. The preview updates as you edit."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does my scan look orange?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Color negatives often have an orange mask. Film Negative Lab estimates separate red, green and blue endpoints and converts transmission into relative density. Simple invert only reverses channel values. To correct an unusual cast, sample clear film between frames before cropping. Then sample a neutral midtone in the image."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I process a roll of 35mm or medium format film?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open up to 36 image files at once. For several frames in one scan, use Crop to enclose an evenly spaced strip, choose the direction, count and gap, then split. Inspect each frame. Lock levels on a representative exposure and apply the settings to the roll if your scans share lighting and exposure. Use Export to download a ZIP."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I recover the original colors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This tool estimates color and tone. Film stocks, aging, backlighting, scanner processing and clipping all affect the result. Strongly colored scenes can confuse automatic levels. Keep the original scan. For already positive scans, choose Positive slide or Faded print. Check clipping, adjust the channel response and avoid overcorrecting colors you want to keep."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I remove dust and scratches?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select Dust and click small specks at 100% zoom. The tool interpolates from a ring around each mark. Keep the radius small near edges. For larger defects, try the Content-Aware Fill tool after conversion."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open JPEG, PNG, WebP, uncompressed upright RGB or grayscale TIFF and compatible camera RAW files. Maximum 24 MP per frame, with 16 to 16,000 pixels per side. Use 160 MB or less per scan and 120 MB or less for RAW. For TIFF, only the first image is used. Convert compressed or tiled TIFF files to a supported format first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I save high bit depth images?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Non-interlaced 16-bit PNG, compatible 16-bit TIFF and supported RAW input can be processed at high precision. Choose PNG 16 or uncompressed RGB TIFF 16 for output. The screen preview is 8-bit. Source profiles and metadata are omitted. Conversion cannot recreate precision lost in an 8-bit scan."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are family photos kept private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Scans and conversion settings stay in browser memory during editing. Download the result or a settings file before closing. Camera RAW uses a decoder loaded on demand. This standalone edition has no analytics or Cloud uploads."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Film Negative Lab",
+                "item": "https://opensource.photozonegraphy.com/film-negative-converter/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/style.css?v=1" />
+    <script defer src="./vendor/jszip/jszip.min.js"></script>
+    <script defer src="./src/engine.js?v=1"></script>
+    <script defer src="./src/codec.js?v=1"></script>
+    <script defer src="./src/worker.js?v=1"></script>
+    <script defer src="./src/app.js?v=1"></script>
+  </head>
+  <body class="lg-page">
+    <main class="lg-shell">
+      <div class="lg-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/film-negative-converter">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/film-negative-converter">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lg-head">
+        <div>
+          <h1>Film Negative Lab</h1>
+          <p>Convert color and black-and-white negatives into photographs.</p>
+        </div>
+        <small>On-device processing · Open source</small>
+      </div>
+      <noscript>Enable JavaScript to process photos on your device.</noscript>
+      <section id="filmLab" aria-label="Film negative editor">
+        <div class="lg-bar">
+          <input
+            id="file"
+            type="file"
+            accept=".png,.jpg,.jpeg,.webp,.tiff,.tif,.cr2,.cr3,.arw,.nef,.raf,.rw2,.orf,.dng,.pef,.srw"
+            multiple
+            hidden
+          />
+          <button class="fill" id="open">Open scans</button>
+          <button id="demo">Example</button>
+          <button id="clear">Clear</button>
+          <span id="filename">Loading the iris example…</span>
+          <button id="undo" disabled>Undo</button>
+          <button id="redo" disabled>Redo</button>
+          <button id="reset" disabled>Reset</button>
+          <button class="fill" id="download" disabled>Download PNG</button>
+        </div>
+        <div class="lg-layout">
+          <div class="lg-left">
+            <div class="lg-bar views">
+              <button data-view="compare">Compare</button>
+              <button data-view="positive">Positive</button>
+              <button data-view="scan">Scan</button>
+              <button data-view="clip">Clipping</button>
+              <span class="push"></span>
+              <button id="minus" aria-label="Zoom out">−</button>
+              <button id="fit">Fit</button>
+              <button id="plus" aria-label="Zoom in">+</button>
+              <button id="actual">100%</button>
+              <button id="expand">Expand</button>
+            </div>
+            <div id="stage">
+              <canvas
+                id="viewport"
+                tabindex="0"
+                aria-label="Scan preview. Drag the divider to compare. Use plus and minus to zoom and arrow keys to pan."
+              ></canvas>
+              <span id="badge"></span>
+              <span id="rightBadge">Positive</span>
+              <div hidden class="lg-brush" id="ring"></div>
+            </div>
+            <div class="lg-bar" id="splitRow">
+              <label for="split">Scan</label>
+              <input type="range" id="split" min="0" max="100" value="45" aria-label="Comparison position" />
+              <strong>Positive</strong>
+            </div>
+            <div class="lg-bar readout">
+              <span id="status" role="status" aria-live="polite">Preparing the scan…</span>
+              <button id="cancel" hidden>Cancel</button>
+            </div>
+            <div class="lp-hist">
+              <canvas
+                id="hist"
+                width="800"
+                height="108"
+                aria-label="RGB histogram of the current preview"
+              ></canvas>
+              <div>
+                <strong>Channel clipping</strong>
+                <small id="levels"></small>
+              </div>
+            </div>
+            <div class="lg-bar" id="rollbar">
+              <strong id="count">Film roll</strong>
+              <span class="push"></span>
+              <button id="prev" aria-label="Previous frame">←</button>
+              <button id="next" aria-label="Next frame">→</button>
+              <button id="remove">Remove frame</button>
+            </div>
+            <div id="strip" aria-label="Frames in roll"></div>
+          </div>
+          <aside>
+            <div class="lg-tabs">
+              <button data-tab="film">Film</button>
+              <button data-tab="tone">Color</button>
+              <button data-tab="frame">Crop</button>
+              <button data-tab="dust">Dust</button>
+              <button data-tab="export">Export</button>
+            </div>
+            <div class="lg-options">
+              <div data-panel="film">
+                <h2>Convert a negative</h2>
+                <p>
+                  Open a scan or a uniformly backlit photo of your film. The clear base and dense areas are
+                  estimated from the crop.
+                </p>
+                <label>
+                  Process
+                  <select id="mode">
+                    <option value="color">Color negative · remove mask</option>
+                    <option value="mono">Black &amp; white negative</option>
+                    <option value="simple">Simple invert</option>
+                    <option value="slide">Positive slide · keep polarity</option>
+                    <option value="print">Faded print · restore levels</option>
+                  </select>
+                </label>
+                <div id="endpoints">
+                  <h2>Film calibration</h2>
+                  <div class="swatch">
+                    <i id="baseColor"></i>
+                    <span id="baseValue"></span>
+                    <button data-picker="base">Pick clear film</button>
+                  </div>
+                  <div class="swatch">
+                    <i id="denseColor"></i>
+                    <span id="denseValue"></span>
+                    <button data-picker="dense">Pick dense area</button>
+                  </div>
+                  <p>
+                    Sample clear film between frames, away from sprocket holes. For the dense point, choose a
+                    dark part of the negative that should print white.
+                  </p>
+                  <div class="lg-bar">
+                    <button id="auto">Auto levels</button>
+                    <button id="lock">Lock levels</button>
+                  </div>
+                  <details>
+                    <summary>Analysis area</summary>
+                    <div data-controls="trim tail"></div>
+                    <p>
+                      Edges are ignored on all four sides of the crop. Tail clipping excludes a percentage at
+                      each end of each channel.
+                    </p>
+                  </details>
+                </div>
+                <div data-controls="curve"></div>
+                <div class="lg-bar">
+                  <button data-picker="neutral">Pick neutral gray</button>
+                  <button id="wbReset">Reset gray</button>
+                </div>
+                <details>
+                  <summary>Roll settings</summary>
+                  <p>
+                    Lock levels for consistent scans of one roll. Leave them automatic for individual exposure
+                    estimates. Crops and dust marks stay with each frame.
+                  </p>
+                  <div class="lg-bar">
+                    <button id="sync">Apply to roll</button>
+                    <button id="saveProfile">Save settings</button>
+                    <button id="readProfile">Load settings</button>
+                    <input id="profile" type="file" accept=".json" hidden />
+                  </div>
+                </details>
+              </div>
+              <div data-panel="tone" hidden>
+                <h2>Print adjustments</h2>
+                <div class="presets">
+                  <button data-look="natural">Natural</button>
+                  <button data-look="soft">Soft print</button>
+                  <button data-look="warm">Warm paper</button>
+                  <button data-look="bold">High contrast</button>
+                </div>
+                <div data-controls="lift contrast shadow high fade sat warmth tint"></div>
+                <details>
+                  <summary>Channel response</summary>
+                  <div data-controls="red green blue"></div>
+                </details>
+              </div>
+              <div data-panel="frame" hidden>
+                <h2>Frame the scan</h2>
+                <p>Drag a box on the full scan. Coordinates use the original scan orientation.</p>
+                <div class="lg-bar">
+                  <button id="left">Rotate left</button>
+                  <button id="right">Rotate right</button>
+                  <button id="mirror">Mirror</button>
+                </div>
+                <div class="lp-grid">
+                  <label>
+                    Left (px)
+                    <input type="number" id="cx" min="0" />
+                  </label>
+                  <label>
+                    Top (px)
+                    <input type="number" id="cy" min="0" />
+                  </label>
+                  <label>
+                    Width (px)
+                    <input type="number" id="cw" min="16" />
+                  </label>
+                  <label>
+                    Height (px)
+                    <input type="number" id="ch" min="16" />
+                  </label>
+                </div>
+                <div class="lg-bar">
+                  <button id="uncrop">Full frame</button>
+                  <button id="doneCrop" class="fill">View crop</button>
+                </div>
+                <h2>Split a film strip</h2>
+                <p>
+                  Crop to the frames first. Equal sections become separate entries in the roll. The gap is
+                  measured between frames.
+                </p>
+                <label>
+                  Direction
+                  <select id="axis">
+                    <option value="x">Left to right</option>
+                    <option value="y">Top to bottom</option>
+                  </select>
+                </label>
+                <div class="lp-grid">
+                  <label>
+                    Frames
+                    <input id="parts" type="number" min="2" max="12" value="3" />
+                  </label>
+                  <label>
+                    Gap (px)
+                    <input id="gap" type="number" min="0" value="0" />
+                  </label>
+                </div>
+                <label>
+                  <input type="checkbox" id="guides" />
+                  Preview frame boundaries
+                </label>
+                <div class="lg-bar">
+                  <button id="divide">Split into frames</button>
+                  <button id="duplicate">Copy this frame</button>
+                </div>
+              </div>
+              <div data-panel="dust" hidden>
+                <h2>Repair dust spots</h2>
+                <p>
+                  Click a fleck to fill it from the surrounding pixels. Inspect at 100% before saving. Drag to
+                  pan while zoomed in.
+                </p>
+                <label>
+                  Spot radius
+                  <output id="sizeText">6 px</output>
+                  <input id="radius" type="range" min="1" max="36" value="6" />
+                </label>
+                <div class="lg-bar">
+                  <button id="clearDust">Clear repairs</button>
+                  <button id="doneDust">Finish retouching</button>
+                </div>
+                <p id="dustCount"></p>
+              </div>
+              <div data-panel="export" hidden>
+                <h2>Export a positive</h2>
+                <label>
+                  Format
+                  <select id="format">
+                    <option value="png">PNG · 8-bit</option>
+                    <option value="png16">PNG · 16-bit</option>
+                    <option value="tif">TIFF · 16-bit RGB</option>
+                    <option value="jpg">JPEG</option>
+                    <option value="webp">WebP</option>
+                  </select>
+                </label>
+                <label id="qualRow">
+                  Quality
+                  <output id="qualityText">95%</output>
+                  <input id="quality" type="range" min="1" max="100" value="95" />
+                </label>
+                <label>
+                  Resize
+                  <select id="resize">
+                    <option value="original">Original crop size</option>
+                    <option value="long">Limit longest side</option>
+                    <option value="custom">Custom dimensions</option>
+                  </select>
+                </label>
+                <div class="lp-grid">
+                  <label id="widthLabel">
+                    <span>Width (px)</span>
+                    <input id="ow" type="number" min="16" max="16000" />
+                  </label>
+                  <label id="heightLabel">
+                    Height (px)
+                    <input id="oh" type="number" min="16" max="16000" />
+                  </label>
+                </div>
+                <p id="outInfo"></p>
+                <p>
+                  Export renders the positive from the original scan, without the comparison or clipping
+                  overlay. Output omits source metadata. JPEG and TIFF flatten transparency onto black.
+                </p>
+                <button id="saveOne" class="fill">Download frame</button>
+                <h2>Batch conversion</h2>
+                <p>
+                  Export up to 36 frames with their individual settings and the current output options. Custom
+                  dimensions stretch every frame. ZIP holds up to 192 MB of encoded images.
+                </p>
+                <div class="lg-bar">
+                  <button id="rollSettings">Apply look to roll</button>
+                  <button id="zip">Download ZIP</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lg-guide">
+        <div>
+          <h2>Try a real film scan</h2>
+          <p>
+            Drag the divider across the iris, then try Simple invert and switch back to Color negative. This
+            example reads the negative panel of a
+            <a href="https://commons.wikimedia.org/wiki/File:Negative_Positive-Picture.jpg">
+              public-domain photograph on Wikimedia Commons
+            </a>
+            . The editor computes the positive from that panel alone.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/film-negative-converter">
+              conversion code, setup guide and test results
+            </a>
+            or open the
+            <a href="https://opensource.photozonegraphy.com/film-negative-converter/">standalone editor</a>
+            . For further restoration, use
+            <a href="https://opensource.photozonegraphy.com/content-aware-fill">Content-Aware Fill</a>
+            or
+            <a href="https://opensource.photozonegraphy.com/ai-image-enhancer">AI Image Enhancer</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>How do I convert old film negatives with a phone?</h2>
+          <p>
+            Place the negative flat on an even, diffuse light source. Keep the phone parallel to the film,
+            focus on the grain and avoid glare. Leave some clear film visible without clipping the bright
+            areas. Open the photo here, choose Color negative or Black & white negative and crop to the frame.
+            The preview updates as you edit.
+          </p>
+        </div>
+        <div>
+          <h2>Why does my scan look orange?</h2>
+          <p>
+            Color negatives often have an orange mask. Film Negative Lab estimates separate red, green and
+            blue endpoints and converts transmission into relative density. Simple invert only reverses
+            channel values. To correct an unusual cast, sample clear film between frames before cropping. Then
+            sample a neutral midtone in the image.
+          </p>
+        </div>
+        <div>
+          <h2>Can I process a roll of 35mm or medium format film?</h2>
+          <p>
+            Open up to 36 image files at once. For several frames in one scan, use Crop to enclose an evenly
+            spaced strip, choose the direction, count and gap, then split. Inspect each frame. Lock levels on
+            a representative exposure and apply the settings to the roll if your scans share lighting and
+            exposure. Use Export to download a ZIP.
+          </p>
+        </div>
+        <div>
+          <h2>Can I recover the original colors?</h2>
+          <p>
+            This tool estimates color and tone. Film stocks, aging, backlighting, scanner processing and
+            clipping all affect the result. Strongly colored scenes can confuse automatic levels. Keep the
+            original scan. For already positive scans, choose Positive slide or Faded print. Check clipping,
+            adjust the channel response and avoid overcorrecting colors you want to keep.
+          </p>
+        </div>
+        <div>
+          <h2>How can I remove dust and scratches?</h2>
+          <p>
+            Select Dust and click small specks at 100% zoom. The tool interpolates from a ring around each
+            mark. Keep the radius small near edges. For larger defects, try the Content-Aware Fill tool after
+            conversion.
+          </p>
+        </div>
+        <div>
+          <h2>Which files work?</h2>
+          <p>
+            Open JPEG, PNG, WebP, uncompressed upright RGB or grayscale TIFF and compatible camera RAW files.
+            Maximum 24 MP per frame, with 16 to 16,000 pixels per side. Use 160 MB or less per scan and 120 MB
+            or less for RAW. For TIFF, only the first image is used. Convert compressed or tiled TIFF files to
+            a supported format first.
+          </p>
+        </div>
+        <div>
+          <h2>Can I save high bit depth images?</h2>
+          <p>
+            Yes. Non-interlaced 16-bit PNG, compatible 16-bit TIFF and supported RAW input can be processed at
+            high precision. Choose PNG 16 or uncompressed RGB TIFF 16 for output. The screen preview is 8-bit.
+            Source profiles and metadata are omitted. Conversion cannot recreate precision lost in an 8-bit
+            scan.
+          </p>
+        </div>
+        <div>
+          <h2>Are family photos kept private?</h2>
+          <p>
+            Scans and conversion settings stay in browser memory during editing. Download the result or a
+            settings file before closing. Camera RAW uses a decoder loaded on demand. This standalone edition
+            has no analytics or Cloud uploads.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

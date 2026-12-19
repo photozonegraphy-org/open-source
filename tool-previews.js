@@ -170,6 +170,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "*Restore edges",
       "Compare at 100%",
     ],
+    "film-negative-converter": [
+      "Open the film scan",
+      "Sample the film base",
+      "Convert to a positive",
+      "Save a 16-bit image",
+    ],
     "focus-stacking": [
       "Open a focus bracket",
       "Align three frames",
@@ -1360,6 +1366,26 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         rect(39,5,270,143,white,7)
       ) + text(43,171,"Repair",12,ink,"start") + range(100,167,201,()=>f(2.1,8.4),blue);
       route = [[0,84,112],[1.4,100,167,1],[2.1,100,167],[8.4,301,167],[9,273,125]];
+    };
+    features["film-negative-converter"] = () => {
+      frame = 5.2;
+      const edge = () => 57 + 234 * (.12 + .88 * f(2.4, 7.4));
+      const hills = (sky, far, near, sun) =>
+        rect(57, 24, 234, 109, sky, 1) +
+        dot(229, 60, 21, sun) +
+        path("M57 98L118 51L164 89L203 74L291 108V133H57Z", "none", 0, far) +
+        path("M57 112Q107 84 167 109T291 91V133H57Z", "none", 0, near);
+      const perforations = y => repeat(14, i => rect(61 + 16.8 * i, y, 8, 6, white, 1));
+      scene = rect(43, 6, 262, 145, "#362a28", 6) + perforations(12) + perforations(139) +
+        hills("#73300f", "#b67042", "#eda573", "#411b15") +
+        clip(hills("#b7dcf0", "#5988a7", "#125c52", "#f9c958"),
+          rect(57, 24, () => edge() - 57, 109, white, 0)) +
+        rect(() => edge() - 1, 24, 2, 109, white, 0) +
+        dot(edge, 77, 7, white, ink) +
+        text(44, 171, "Film base", 12, ink, "start") +
+        rect(112, 160, 16, 14, "#eda573", 3) +
+        range(143, 167, 154, () => f(2.4, 7.4), blue);
+      route = [[0, 90, 60], [1.4, 120, 167, 1], [2.4, 85, 77, 1], [4.9, 186, 77], [7.4, 290, 77, 1], [9, 266, 165]];
     };
     features["focus-stacking"] = () => {
       frame = 5.6;

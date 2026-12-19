@@ -1,0 +1,19 @@
+# PhotoZone Film Negative Lab
+
+> A free open-source browser editor that converts scanned color and black-and-white film negatives into positive photos. Suitable for 35mm, medium-format and family archive scans.
+
+- [Website edition](https://photozonegraphy.com/tools/film-negative-converter)
+- [Standalone edition](https://opensource.photozonegraphy.com/film-negative-converter/)
+- [Source, technical notes and tests](https://github.com/photozonegraphy-org/open-source/tree/main/film-negative-converter)
+
+## Workflow
+
+Open a scan or a uniformly backlit photograph of film. Automatic correction estimates the orange mask per channel. Sample the clear film margin, dense image area and neutral gray for manual calibration. Inspect a live comparison, RGB histogram and channel clipping. Crop, rotate, mirror, split an evenly spaced strip into 2–12 frames, adjust print tones, repair dust and resize. Save a reusable calibration profile or apply it to up to 36 entries. Positive slides and faded prints have separate modes.
+
+## Limits and output
+
+JPEG, PNG, WebP, supported uncompressed TIFF and compatible camera RAW inputs. Each scan and export is limited to 24 MP. Export JPEG, WebP, 8-bit PNG, 16-bit PNG or uncompressed 16-bit RGB TIFF. The ZIP limit is 192 MB of encoded images. Color estimates vary with exposure, film stock and damage. The editor cannot recover clipped detail.
+
+## Privacy
+
+Conversion runs on the device. The standalone editor has no analytics or upload service. RAW import loads a decoder on demand. The website includes PhotoZone account services and analytics. Save to Cloud sends the selected positive to PhotoZone Cloud on request.

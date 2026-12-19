@@ -1,0 +1,795 @@
+@font-face {
+  font-family: FilmManrope;
+  src: url(../assets/manrope-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+body.lg-page {
+  margin: 0;
+  background: #f3f6f9;
+  color: #162538;
+}
+.lg-shell {
+  --line: #d6dfe9;
+  --ink: #14263c;
+  --sub: #53667e;
+  --accent: #046653;
+  --wash: #e5f5f1;
+  max-width: 1540px;
+  margin: auto;
+  padding: 20px clamp(14px, 3vw, 46px) 50px;
+  font:
+    500 15px/1.55 FilmManrope,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  text-align: left;
+}
+.lg-shell.site {
+  padding-top: 90px;
+}
+.lg-shell * {
+  box-sizing: border-box;
+}
+.lg-shell [hidden] {
+  display: none !important;
+}
+.lg-shell a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  font-weight: 700;
+}
+.lg-links,
+.lg-head,
+.lg-bar,
+.lg-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lg-links {
+  gap: 18px;
+  font-size: 14px;
+}
+.lg-links a:first-child {
+  margin-right: auto;
+}
+.lg-head {
+  justify-content: space-between;
+  margin: 24px 0 20px;
+}
+.lg-head h1 {
+  font:
+    800 clamp(26px, 3vw, 43px)/1.18 FilmManrope,
+    Arial,
+    sans-serif;
+  margin: 0;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.lg-head p {
+  margin: 6px 0 0;
+  color: var(--sub);
+}
+.lg-head small {
+  font-weight: 750;
+  color: var(--accent);
+}
+#filmLab {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #233c5005;
+  font-size: 14px;
+  isolation: isolate;
+}
+#filmLab.lg-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  overflow: auto;
+  border-radius: 0;
+}
+body:has(.lg-expanded) {
+  overflow: hidden;
+}
+#filmLab button,
+#filmLab select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 13px/1.25 FilmManrope,
+    Arial,
+    sans-serif;
+  letter-spacing: 0;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #bdcddd;
+  border-radius: 6px;
+  min-height: 37px;
+  padding: 8px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+#filmLab button:hover:not(:disabled),
+#filmLab button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--wash);
+}
+#filmLab .fill {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+#filmLab .fill:hover:not(:disabled) {
+  background: #064a41;
+  color: white;
+}
+#filmLab button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+#filmLab :focus-visible {
+  outline: 3px solid #257ced;
+  outline-offset: 1px;
+}
+#filmLab .lg-bar {
+  padding: 12px 16px;
+}
+#filmLab .lg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 26vw, 385px);
+  border-top: 1px solid var(--line);
+}
+#filmLab #filename {
+  margin: auto;
+  flex: 1 1 150px;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+#filmLab .lg-left {
+  min-width: 0;
+}
+#filmLab aside {
+  background: white;
+  display: block;
+  position: static;
+  border-left: 1px solid var(--line);
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  border-radius: 0 0 12px 0;
+  padding: 0;
+  height: auto;
+  box-shadow: none;
+}
+#filmLab .lg-tabs {
+  flex-wrap: nowrap;
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+}
+#filmLab .lg-tabs button {
+  flex: 1;
+  border: none;
+  border-radius: 0;
+  min-height: 53px;
+  padding: 9px 5px;
+  border-bottom: 3px solid transparent;
+}
+#filmLab .lg-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+}
+#filmLab .lg-options {
+  padding: 18px;
+}
+#filmLab .lg-options .lg-bar {
+  padding: 0;
+  gap: 5px;
+}
+#filmLab .lg-options .lg-bar button {
+  padding: 8px 9px;
+}
+#filmLab label {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 0 0 17px;
+}
+#filmLab select {
+  display: block;
+  width: 100%;
+  font-weight: 600;
+  margin-top: 6px;
+  min-height: 40px;
+  padding-right: 25px;
+}
+#filmLab output {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-weight: 750;
+  float: right;
+}
+#filmLab input[type="range"] {
+  display: block;
+  accent-color: var(--accent);
+  width: 100%;
+  height: 22px;
+  padding: 0;
+  margin: 6px 0 0;
+  cursor: pointer;
+}
+#filmLab p,
+.lg-guide p {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.58;
+  margin: 0 0 15px;
+}
+#filmLab h2,
+.lg-guide h2 {
+  font:
+    750 17px/1.35 FilmManrope,
+    Arial,
+    sans-serif;
+  margin: 0 0 10px;
+}
+#filmLab .lg-bar h2,
+.lg-bar label {
+  margin: 0;
+}
+#filmLab button:disabled,
+#filmLab :disabled {
+  cursor: default;
+  opacity: 0.52;
+}
+#filmLab .push,
+#filmLab #quality {
+  flex: 1;
+}
+#filmLab #format {
+  width: auto;
+  margin: 0;
+}
+#filmLab .views {
+  gap: 5px;
+  padding: 10px 12px;
+}
+#filmLab .views button {
+  padding: 7px 9px;
+  min-height: 34px;
+}
+#filmLab #stage {
+  position: relative;
+  width: 100%;
+  height: clamp(345px, 49vh, 640px);
+  background: #101929;
+  overflow: hidden;
+}
+#filmLab.lg-expanded #stage {
+  height: 68vh;
+}
+#filmLab #viewport {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#filmLab #badge,
+#filmLab #rightBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #071528ce;
+  color: white;
+  border: 1px solid #ffffff2a;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 5px;
+  pointer-events: none;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#filmLab #rightBadge {
+  left: auto;
+  right: 14px;
+}
+#filmLab #splitRow {
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+#filmLab #splitRow label {
+  margin: 0;
+}
+#filmLab #split {
+  flex: 1;
+  margin: 0;
+  min-width: 55px;
+}
+#filmLab .readout {
+  color: var(--accent);
+  font-weight: 700;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+#filmLab #status.problem {
+  color: #a43a23;
+}
+#filmLab #metrics {
+  gap: 16px;
+  color: var(--sub);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0;
+}
+#filmLab #metrics strong {
+  display: block;
+  color: var(--ink);
+  font-size: 15px;
+}
+#filmLab .run {
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+}
+#filmLab #live {
+  flex: 1;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+}
+#filmLab #live::before {
+  content: "";
+  display: inline-block;
+  background: currentColor;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+}
+#filmLab #live.updating {
+  color: var(--sub);
+}
+
+#filmLab aside {
+  display: flex;
+  flex-direction: column;
+}
+#filmLab input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+#filmLab .lg-options .lg-bar {
+  margin: 0 0 15px;
+}
+#filmLab summary {
+  font-weight: 700;
+  margin: 0 0 10px;
+  cursor: pointer;
+}
+#filmLab.busy #stage:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 35%;
+  height: 3px;
+  background: #5ee9cb;
+  animation: lg-progress 1.6s ease-in-out infinite alternate;
+}
+@keyframes lg-progress {
+  to {
+    transform: translateX(187%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #filmLab.busy #stage:after {
+    animation: none;
+    width: 100%;
+  }
+}
+.lg-guide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+  margin-top: 24px;
+  padding: 30px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.lg-guide p {
+  font-size: 15px;
+}
+@media (max-width: 1000px) {
+  #filmLab .lg-layout,
+  .lg-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #filmLab aside {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  #filmLab #filename {
+    order: 5;
+    flex-basis: 100%;
+  }
+  .lg-guide {
+    padding: 18px;
+    gap: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .lg-shell {
+    padding-inline: 8px;
+  }
+  #filmLab .lg-bar {
+    padding: 10px;
+    gap: 6px;
+  }
+  #filmLab #stage {
+    height: 54vw;
+    min-height: 240px;
+  }
+  #filmLab button,
+  #filmLab .views button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  #filmLab .push {
+    display: none;
+  }
+  #filmLab #format {
+    max-width: 118px;
+  }
+  .lg-head h1 {
+    font-size: 28px;
+  }
+  #filmLab #metrics {
+    gap: 9px;
+  }
+}
+
+#filmLab .lg-brush {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #061b2899;
+}
+#filmLab .lp-hist {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+#filmLab .lp-hist small {
+  display: block;
+  white-space: nowrap;
+  color: var(--sub);
+  margin-top: 3px;
+}
+#filmLab #hist {
+  display: block;
+  width: 70%;
+  min-width: 0;
+  flex: 1;
+  height: 62px;
+}
+#filmLab .lp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+}
+#filmLab input[type="number"] {
+  box-sizing: border-box;
+  font: inherit;
+  display: block;
+  color: var(--ink);
+  margin-top: 5px;
+  border: 1px solid #bdcddd;
+  background: white;
+  border-radius: 6px;
+  width: 100%;
+  padding: 9px 10px;
+}
+#filmLab .presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+#filmLab .presets button {
+  width: 100%;
+  white-space: normal;
+}
+#filmLab .lg-options {
+  padding: 18px 20px 10px;
+}
+#filmLab #status {
+  flex: 1;
+  min-width: 110px;
+}
+#filmLab #stage {
+  height: clamp(345px, 52vh, 675px);
+}
+#filmLab .lg-tabs button {
+  font-size: 13px;
+}
+#filmLab #metrics {
+  justify-content: space-between;
+  max-width: 730px;
+}
+#filmLab .lg-left {
+  align-self: start;
+  position: sticky;
+  top: 0;
+}
+.site #filmLab .lg-left {
+  top: 78px;
+}
+#filmLab.lg-expanded .lg-left {
+  top: 0;
+}
+
+#filmLab .lg-bar button {
+  touch-action: manipulation;
+}
+#filmLab #filename {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1000px) {
+  #filmLab .lg-left {
+    position: static;
+  }
+  #filmLab #stage {
+    height: clamp(240px, 57vw, 450px);
+  }
+}
+@media (max-width: 500px) {
+  #filmLab .lg-tabs button {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  #filmLab .lp-hist {
+    padding: 9px 10px;
+  }
+  #filmLab .lg-options {
+    padding: 14px 12px;
+  }
+  #filmLab #metrics {
+    justify-content: flex-start;
+  }
+  #filmLab .presets {
+    gap: 5px;
+  }
+}
+
+#filmLab .lg-tabs button {
+  padding-inline: 5px;
+  white-space: nowrap;
+}
+#filmLab .presets button {
+  min-width: 28%;
+}
+
+#filmLab #outInfo {
+  font-variant-numeric: tabular-nums;
+}
+#filmLab details summary {
+  cursor: pointer;
+  font-weight: 750;
+  margin-bottom: 10px;
+}
+#filmLab [data-controls] label {
+  display: block;
+}
+#filmLab #status {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 440px) {
+  #filmLab .lg-tabs button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+}
+#filmLab #strip {
+  display: flex;
+  overflow: auto;
+  gap: 10px;
+  padding: 12px 15px 8px;
+  scrollbar-width: thin;
+}
+#filmLab #strip button {
+  padding: 3px;
+  border-radius: 6px;
+  display: grid;
+  gap: 4px;
+  flex: 0 0 88px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 18px;
+}
+#filmLab #strip button[aria-pressed="true"] {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+#filmLab #strip canvas {
+  width: 100%;
+  height: 51px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #172537;
+}
+
+#filmLab .lg-options h2 {
+  margin: 2px 0 8px;
+}
+#filmLab .lg-options p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#filmLab .lg-options > .lg-bar {
+  margin-bottom: 16px;
+}
+#filmLab details {
+  border-top: 1px solid var(--line);
+  padding: 13px 0 4px;
+}
+#filmLab .lg-options select {
+  width: 100%;
+  max-width: 100%;
+}
+
+#filmLab #metrics {
+  max-width: 100%;
+}
+#filmLab #how {
+  margin-top: 0;
+}
+#filmLab .lg-tabs button {
+  min-width: 0;
+}
+@media (max-width: 540px) {
+  #filmLab #strip button {
+    flex-basis: 74px;
+    font-size: 11px;
+  }
+  #filmLab #strip canvas {
+    height: 41px;
+  }
+}
+#filmLab .swatch {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  margin-bottom: 11px;
+}
+#filmLab .swatch i {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #17273725;
+  border-radius: 5px;
+}
+#filmLab .swatch span {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#filmLab .swatch button {
+  font-size: 12px;
+  padding: 7px;
+}
+#filmLab .presets {
+  margin-bottom: 18px;
+}
+#filmLab [data-panel="export"] h2:nth-of-type(2) {
+  margin-top: 26px;
+}
+#filmLab #format {
+  width: 100%;
+  max-width: none;
+  margin-top: 6px;
+}
+#filmLab #levels {
+  white-space: normal;
+}
+#filmLab #rollbar {
+  border-top: 1px solid var(--line);
+  padding-bottom: 0;
+}
+#filmLab #strip button {
+  width: 90px;
+  min-width: 0;
+  overflow: hidden;
+  display: block;
+}
+#filmLab #strip span {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: 0 3px;
+}
+#filmLab #strip canvas {
+  display: block;
+  width: 80px;
+  margin: auto auto 3px;
+}
+#filmLab .lg-options {
+  min-width: 0;
+}
+#filmLab #strip {
+  scrollbar-width: thin;
+}
+#filmLab .lp-grid > * {
+  min-width: 0;
+}
+#filmLab .lg-bar :is(strong, label) {
+  font-size: 13px;
+}
+#filmLab .lg-bar#splitRow {
+  flex-wrap: nowrap;
+}
+#filmLab .lp-hist > div {
+  max-width: 43%;
+  font-variant-numeric: tabular-nums;
+}
+#filmLab #outInfo {
+  overflow-wrap: anywhere;
+}
+#filmLab #stage {
+  height: clamp(352px, 55vh, 708px);
+}
+#filmLab.lg-expanded #stage {
+  height: 70vh;
+}
+@media (max-width: 1000px) {
+  #filmLab #stage {
+    height: clamp(252px, 72vw, 500px);
+  }
+}
+@media (max-width: 540px) {
+  #filmLab #strip canvas {
+    width: 66px;
+  }
+  #filmLab #strip button {
+    width: 74px;
+  }
+  #filmLab .lg-tabs button {
+    font-size: 12px;
+    min-height: 44px;
+  }
+  #filmLab #rollbar {
+    gap: 4px;
+  }
+  #filmLab #rollbar button {
+    padding: 6px;
+  }
+  #filmLab #count {
+    margin-right: auto;
+  }
+  #filmLab .lp-hist {
+    gap: 8px;
+  }
+  #filmLab #splitRow {
+    gap: 6px;
+  }
+  #filmLab .swatch button {
+    padding: 6px;
+  }
+}

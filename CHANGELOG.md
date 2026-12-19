@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Film Negative Lab
+
+Added browser conversion of film scans with automatic and sampled calibration, live RGB analysis, strip splitting, dust repair, roll presets, 36-frame batch processing and high-depth TIFF and PNG export. Includes image tests and an animated preview.
+
 ## Unreleased — Focus Stacking Studio
 
 Added local stacking of 2–24 focus-bracketed frames with automatic alignment, exposure matching, live comparison, source retouching, crop, resize, focus and confidence maps, and 16-bit PNG export. Includes browser tests, image benchmarks and an animated directory preview.
