@@ -158,6 +158,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "*Protect the skyline",
       "Reveal the stars",
     ],
+    "ai-image-enhancer": [
+      "Open a photo",
+      "*Reduce noise",
+      "*Restore detail",
+      "Enlarge 2×",
+    ],
     "star-trail-stacking": [
       "*Sky detection",
       "*Isolate the sky",
@@ -1308,6 +1314,23 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       ) + text(43,171,"Glow",12,ink,"start") + range(100,167,201,()=>f(2.1,8.4),blue);
       route = [[0,84,112],[1.4,100,167,1],[2.1,100,167],[8.4,301,167],[9,273,125]];
     };
+    features["ai-image-enhancer"] = () => {
+      frame = 5.6;
+      const sweep = () => 42 + 260 * f(2.1, 8.4);
+      const mountain = path("M39 116L90 77L126 104L196 46L237 92L264 72L309 116",white,2);
+      const grain = repeat(152, (i) =>
+        g(dot(44 + i * 151 % 256, 10 + i * i * 19 % 135, i % 6 ? 1 : 2, i%3?white:ink),
+          null, () => 44 + i * 151 % 256 > sweep() ? .65 : 0)
+      );
+      scene = clip(
+        rect(39,5,270,143,"#55a1b6",0) + dot(107,49,21,"#ffdc90") +
+        mountain + path("M39 128H309M58 135H132M193 140H274",white,1.4) +
+        g(rect(sweep,5,()=>309-sweep(),143,ink,0),null,.53) + grain +
+        path(() => "M" + sweep() + " 6v140",white,1.4) + dot(sweep,77,5,white),
+        rect(39,5,270,143,white,7)
+      ) + text(43,171,"Detail",12,ink,"start") + range(100,167,201,()=>f(2.1,8.4),blue);
+      route = [[0,84,112],[1.4,100,167,1],[2.1,100,167],[8.4,301,167],[9,273,125]];
+    };
     features["star-trail-stacking"] = () => {
       frame = 5.2;
       const sweep = () => 0.02 + f(1.9, 8.5) * 2.5;
@@ -1569,6 +1592,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         "astrophotography-noise-reducer": 24,
         "milky-way-stacker": 24,
         "ai-light-pollution-remover": 24,
+        "ai-image-enhancer": 24,
         "star-trail-stacking": 24,
         "pdf-to-image": 16,
         "image-to-pdf": 12,

@@ -1,0 +1,11 @@
+# PhotoZone AI Image Enhancer
+
+- [Website editor](https://photozonegraphy.com/tools/ai-image-enhancer)
+- [Standalone browser editor](https://opensource.photozonegraphy.com/ai-image-enhancer/)
+- [Code, MIT license, local setup and test results](https://github.com/photozonegraphy-org/open-source/tree/main/ai-image-enhancer)
+
+Free on-device photo enhancement for reducing noise, correcting low light, sharpening detail and doubling pixel dimensions. Open one photograph, adjust the split preview and select 100% to inspect individual output pixels. Six enhancement presets, two color looks and a reusable browser preset. A compact local neural network handles luminance restoration and optional 2× detail. Optional subject and portrait masks load U²-Netp or MODNet and ONNX Runtime on request. Manual brushes protect or include areas.
+
+Rotate, mirror, crop and resize. Compare a difference map, clipping overlay and luminance histogram. Open JPEG, PNG, WebP, supported camera RAW and limited monochrome 16-bit FITS. Export PNG at 8 or 16 bits, JPEG or WebP. Output limit 24 MP and 16,000 pixels per side. Exact 2× enlargement requires a crop of at most 6 MP and 8,000 pixels per side. Other scales use conventional resampling. Reconstructed detail is an estimate. Keep the original photograph.
+
+Processing runs locally. Standalone use has no cloud save or analytics. The PhotoZone website includes standard site services and offers an explicit Save to Cloud action.

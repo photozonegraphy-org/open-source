@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI Image Enhancer
+
+Added local neural restoration and 2× enlargement, automatic lighting, optional subject masks, manual brushes, live output inspection, orientation, crop, resize and high-depth export. Includes reproducible training, browser checks, a 300-photo benchmark and a directory preview.
+
 ## Unreleased — AI Light Pollution Remover
 
 Added local neural and statistical skyglow estimation, optional sky segmentation, live comparison, sample and mask brushes, cropping, resizing and high-depth export. Includes training code, browser checks and archive benchmarks.
