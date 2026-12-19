@@ -1,0 +1,15 @@
+# PhotoZone Culling Studio
+
+Website https://photozonegraphy.com/tools/photo-culling
+Standalone https://opensource.photozonegraphy.com/photo-culling/
+Source https://github.com/photozonegraphy-org/open-source/tree/main/photo-culling
+Documentation https://github.com/photozonegraphy-org/open-source/blob/main/photo-culling/README.md
+
+Free local photo selection for photographers reviewing bursts, event galleries and contact sheets. Use the standalone editor without signing in. Select up to 500 photos in a modern browser over HTTPS.
+
+- JPEG, PNG, WebP and compatible CR2, CR3, NEF, ARW, DNG, RAF, RW2, ORF, PEF and SRW files. Up to 120 MB each. Rendered input up to 48 MP. RAW uses half-size LibRaw previews. Viewer maximum 24 MP.
+- Find identical copies by file fingerprint. Group visually similar frames with adjustable thresholds and a camera-time filter. Review a proposed target-size shortlist before applying it.
+- Compare two linked previews with zoom, pan, focus peaking, clipping alerts, histogram and camera metadata. Mark picks, rejections, stars, labels and notes. No automatic deletion.
+- Optional local face detection downloads a 1.27 MB model and about 10.7 MB of runtime files. Use face location and region detail as review aids. There is no identity matching, expression assessment or eye-state recognition. Focus and similarity scores are estimates.
+- Export original files or JPEG proofs as ZIP, A4 PDF contact sheets with 12, 20 or 30 photos per page, CSV reports, filename lists, JSON review projects and XMP ratings for supported proprietary RAW files. Back up existing sidecars before importing ratings.
+- Original files remain on the device. The website edition offers an explicit Save proofs to Cloud action. Standalone processing has no upload service. Reviews stay in memory until saved as JSON.

@@ -182,6 +182,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Match the colors",
       "Export a 3D LUT",
     ],
+    "photo-culling": [
+      "Group similar photos",
+      "Find faces on device",
+      "Compare sharpness",
+      "Export your picks",
+    ],
     "focus-stacking": [
       "Open a focus bracket",
       "Align three frames",
@@ -1411,6 +1417,25 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         repeat(5, i => rect(39+36*i, 155, 33, 16, () => f(1+i*.6,2+i*.6) > .5 ? light[i] : cold[i], 3)) +
         text(259, 168, ".CUBE", 13, ink);
       route = [[0, 71, 71],[1.5, 99, 162, 1],[2.1, 60, 78, 1],[7.6, 302, 78],[8.7, 259, 165, 1]];
+    };
+    features["photo-culling"] = () => {
+      frame = 5.1;
+      const burst = (x, offset) =>
+        rect(x, 16, 148, 117, "#b7dce9", 5) +
+        dot(x + 108, 42, 15, "#fffedf") +
+        path(`M${x} 82l48 -50 38 39 24 -13 38 28v41h-148Z`, "none", 0, "#7fa3ba") +
+        path(`M${x} 96q41 -31 76 -11t72 -1v49h-148Z`, "none", 0, "#156573") +
+        dot(x + 65 + offset, 66, 14, "#f2b470") +
+        path(`M${x+51+offset} 66q-1 -19 15 -18t13 16l-16 -7Z`, "none", 0, ink) +
+        path(`M${x+33+offset} 133v-22q0 -26 32 -26t32 26v22Z`, "none", 0, "#e68639") +
+        g(rect(x+43+offset, 40, 44, 47, "none", 3, white), null, () => f(2,3)) +
+        scanner(x+29, 28, 90, 91, 2.1, 4.4);
+      scene = burst(16, 0) + burst(176, 6) +
+        g(text(89, 154, "Detail 48", 13, ink) + text(249, 154, "Detail 82", 13, ink), null, () => f(3,4.4)) +
+        g(rect(173, 13, 154, 123, "none", 6, "#00765a") +
+          repeat(5, i => dot(226+i*12, 168, 4, "#cc8e27")), null, () => f(5.2,6)) +
+        complete(303, 34, 6.4);
+      route = [[0, 26, 118],[1.5, 75, 59, 1],[3.2, 252, 65, 1],[4.7, 86, 149],[5.6, 252, 149, 1],[7.2, 303, 39, 1],[9, 304, 108]];
     };
     features["focus-stacking"] = () => {
       frame = 5.6;

@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Photo Culling and Duplicate Finder | PhotoZone</title>
+    <meta
+      name="description"
+      content="Compare bursts, find duplicate photos and pick the sharpest frames locally. Review up to 500 photos, zoom into faces and export your picks or RAW ratings."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-culling/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://opensource.photozonegraphy.com/photo-culling/llms.txt"
+      title="Photo culling reference"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo Culling and Duplicate Finder | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Compare bursts, find duplicate photos and pick the sharpest frames locally. Review up to 500 photos, zoom into faces and export your picks or RAW ratings."
+    />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-culling/" />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/photo-culling/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Culling Studio showing two frames from a burst" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Culling and Duplicate Finder | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Compare bursts, find duplicate photos and pick the sharpest frames locally. Review up to 500 photos, zoom into faces and export your picks or RAW ratings."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/photo-culling/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Culling Studio",
+            "url": "https://opensource.photozonegraphy.com/photo-culling/",
+            "description": "Compare bursts, find duplicate photos and pick the sharpest frames locally. Review up to 500 photos, zoom into faces and export your picks or RAW ratings.",
+            "operatingSystem": "Any",
+            "applicationCategory": "MultimediaApplication",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "screenshot": "https://opensource.photozonegraphy.com/photo-culling/preview.png",
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "browserRequirements": "HTTPS, modern browser with Web Workers, OffscreenCanvas and Web Crypto",
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-culling",
+            "featureList": [
+              "Local photo culling for up to 500 photos",
+              "Exact file fingerprints and adjustable burst grouping",
+              "Synchronized zoom and focus peaking",
+              "Optional on-device face detection",
+              "Target-size shortlist with manual approval",
+              "Pick, reject, star, label and annotate",
+              "Originals and proof ZIP, CSV and RAW XMP ratings",
+              "A4 PDF contact sheets with optional ratings",
+              "Local JSON review file"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Culling Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-culling",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I cull a shoot?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open up to 500 photos together or choose a folder. Drop more files to add them to your shoot. In Compare, the selected frame is on the left. Pin another photograph and move through the filmstrip to compare the same area. Press P to pick, X to reject and U to unmark. No action deletes or changes an original."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does PhotoZone group duplicates?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Exact copies share a SHA-256 file fingerprint. Similar groups use brightness patterns, color, aspect ratio and small shifts in framing. Adjust the threshold and optional EXIF time window under Groups. Visually similar photos may show different expressions or people. Review the group before choosing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the ranking work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor measures local edge detail, brightness and clipping on previews. Optional face checks can give more weight to detail near faces. Textured backgrounds, grain and high contrast may affect the scores. Use focus peaking and linked zoom to decide which photo tells the story."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I select a target number?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Groups, set the total number wanted and preview a shortlist. Your existing picks stay. Suggestions skip rejected photos and identical files, favor highly rated images and spread picks across scenes. Accept only after review. Undo reverses the action."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which camera files are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JPEG, PNG and WebP up to 48 MP and 16,000 pixels per side. Compatible CR2, CR3, NEF, ARW, DNG, RAF, RW2, ORF, PEF and SRW files use LibRaw at half resolution, up to 24 MP for the preview. Maximum file size is 120 MB. Camera and browser support vary. Frames flagged with a RAW decode warning stay out of automatic suggestions. The 100% view refers to the decoded preview, capped at 24 MP."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download selected originals, smaller JPEG proofs, a PDF contact sheet with 12, 20 or 30 photos per page, a CSV decision report, filenames or a review project. Export XMP ratings for supported proprietary RAW formats. DNG and rendered images are excluded from sidecar export. Test sidecars on copies and protect existing editing metadata."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I have to download the face model?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The optional Faces panel uses a local detector to locate faces and compare detail. It downloads a 1.27 MB model and roughly 10.7 MB of runtime files when requested. It does not identify people, assess emotions or verify whether eyes are open."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my photos private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Decoding, comparison and ranking run in the browser. Review decisions remain in memory until you save a review file. Use HTTPS or localhost for file fingerprints. The standalone edition has no analytics or cloud upload service."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Culling Studio",
+                "item": "https://opensource.photozonegraphy.com/photo-culling/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/style.css?v=1" />
+    <script defer src="../film-negative-converter/vendor/jszip/jszip.min.js"></script>
+    <script defer src="../passport-photo/src/face.js"></script>
+    <script defer src="./src/engine.js?v=1"></script>
+    <script defer src="./src/worker.js?v=1"></script>
+    <script defer src="./src/app.js?v=1"></script>
+  </head>
+  <body class="pq-page">
+    <main class="pq-shell">
+      <div class="pq-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-culling">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-culling">GitHub ↗</a>
+      </div>
+      <div class="pq-heading">
+        <div>
+          <h1>PhotoZone Culling Studio</h1>
+          <p>Compare similar shots, inspect focus and select the keepers.</p>
+        </div>
+        <small>Local review · Originals stay untouched</small>
+      </div>
+      <noscript>Enable JavaScript to review photos locally.</noscript>
+      <section id="qc" aria-label="Photo culling workspace" aria-busy="true">
+        <input
+          id="qc-files"
+          hidden
+          type="file"
+          multiple
+          accept=".jpeg,.jpg,.png,.webp,.cr2,.cr3,.arw,.nef,.raf,.rw2,.orf,.dng,.pef,.srw"
+        />
+        <input id="qc-folder" hidden type="file" multiple webkitdirectory />
+        <input id="qc-session" type="file" hidden accept=".json" />
+        <div class="qc-bar qc-top">
+          <button id="qc-open" class="fill">Open photos</button>
+          <button id="qc-openFolder">Folder</button>
+          <button id="qc-add">Add photos</button>
+          <button id="qc-demo">Example</button>
+          <span id="qc-origin">Loading examples…</span>
+          <button id="qc-undo" disabled>Undo</button>
+          <button id="qc-redo" disabled>Redo</button>
+          <button id="qc-clear">Clear</button>
+          <button id="qc-export" class="fill">Export picks</button>
+        </div>
+        <div class="qc-bar qc-summary">
+          <div id="qc-metrics"></div>
+          <div id="qc-live" role="status" aria-live="polite">Starting the review…</div>
+          <button id="qc-stop" hidden>Cancel</button>
+          <progress id="qc-progress" hidden></progress>
+        </div>
+        <div class="qc-layout">
+          <div class="qc-work">
+            <div class="qc-bar qc-views">
+              <button data-view="compare" aria-pressed="true">Compare</button>
+              <button data-view="single">Single</button>
+              <button data-view="grid">Grid</button>
+              <span class="spacer"></span>
+              <select aria-label="Inspection overlay" id="qc-overlay">
+                <option value="normal">Original</option>
+                <option value="focus">Focus peaking</option>
+                <option value="clip">Clipping</option>
+              </select>
+              <button id="qc-minus" aria-label="Zoom out">−</button>
+              <button id="qc-fit">Fit</button>
+              <button id="qc-plus" aria-label="Zoom in">+</button>
+              <button id="qc-native">100%</button>
+              <button id="qc-expand">Expand</button>
+            </div>
+            <div class="qc-stage" id="qc-stage">
+              <div class="qc-pane" id="qc-paneA">
+                <canvas
+                  id="qc-a"
+                  tabindex="0"
+                  aria-label="Selected photograph. Drag to pan or double-click to zoom."
+                ></canvas>
+                <span class="qc-badge" id="qc-titleA">Selected</span>
+                <div class="qc-tag" id="qc-captionA"></div>
+              </div>
+              <div class="qc-pane" id="qc-paneB">
+                <canvas
+                  id="qc-b"
+                  tabindex="0"
+                  aria-label="Comparison photograph. Zoom and pan are linked."
+                ></canvas>
+                <span class="qc-badge" id="qc-titleB">Compare</span>
+                <div class="qc-tag" id="qc-captionB"></div>
+              </div>
+            </div>
+            <div id="qc-grid" hidden></div>
+            <div class="qc-bar qc-actions">
+              <button id="qc-prev" title="Previous (Left arrow)" aria-label="Previous photo">←</button>
+              <button id="qc-next" title="Next (Right arrow)" aria-label="Next photo">→</button>
+              <button data-mark="pick" title="Keep this photograph (P)">Pick</button>
+              <button data-mark="reject" title="Mark as rejected (X)">Reject</button>
+              <button data-mark="open" title="Remove the decision (U)">Unmark</button>
+              <div id="qc-stars" role="group" aria-label="Rating"></div>
+              <span class="spacer"></span>
+              <button id="qc-pin" title="Keep the selected image in the comparison pane">
+                Pin for comparison
+              </button>
+              <button id="qc-swap" aria-label="Swap selected and comparison photos" title="Swap (S)">
+                ⇄
+              </button>
+            </div>
+            <div class="qc-bar qc-filter">
+              <input
+                id="qc-search"
+                type="search"
+                aria-label="Search files, notes or cameras"
+                placeholder="Search photos"
+              />
+              <select id="qc-filter" aria-label="Filter photos">
+                <option value="all">All photos</option>
+                <option value="open">Undecided</option>
+                <option value="pick">Picks</option>
+                <option value="reject">Rejected</option>
+                <option value="suggest">Suggested</option>
+                <option value="exact">Exact duplicates</option>
+                <option value="similar">Similar groups</option>
+                <option value="soft">Lower detail</option>
+                <option value="clip">Strong clipping</option>
+                <option value="faces">Faces found</option>
+                <option value="raw">Camera RAW</option>
+              </select>
+              <select id="qc-sort" aria-label="Sort photos">
+                <option value="groups">By group</option>
+                <option value="name">Filename</option>
+                <option value="time">Capture time</option>
+                <option value="detail">Most detail</option>
+                <option value="rating">Highest rated</option>
+                <option value="order">Import order</option>
+              </select>
+              <select id="qc-min" aria-label="Minimum stars">
+                <option value="0">All stars</option>
+                <option value="1">1+ stars</option>
+                <option value="2">2+ stars</option>
+                <option value="3">3+ stars</option>
+                <option value="4">4+ stars</option>
+                <option value="5">5 stars</option>
+              </select>
+              <button id="qc-resetFilter">Reset</button>
+            </div>
+            <div id="qc-strip" aria-label="Filmstrip"></div>
+            <div class="qc-bar qc-foot">
+              <span id="qc-position"></span>
+              <button id="qc-backPage">Previous page</button>
+              <button id="qc-nextPage">Next page</button>
+            </div>
+          </div>
+          <div class="qc-right">
+            <div class="qc-tabs">
+              <button data-tab="review" aria-pressed="true">Review</button>
+              <button data-tab="groups">Groups</button>
+              <button data-tab="ai">Faces</button>
+              <button data-tab="save">Export</button>
+            </div>
+            <div class="qc-panel" data-panel="review">
+              <h2 id="qc-current">Photo details</h2>
+              <p id="qc-info"></p>
+              <div class="qc-bar" id="qc-suggestion"></div>
+              <dl id="qc-values"></dl>
+              <canvas
+                width="520"
+                height="105"
+                id="qc-hist"
+                aria-label="Preview brightness histogram"
+              ></canvas>
+              <p id="qc-meta"></p>
+              <label>
+                Color label
+                <select id="qc-label">
+                  <option value="">None</option>
+                  <option>Red</option>
+                  <option>Yellow</option>
+                  <option>Green</option>
+                  <option>Blue</option>
+                  <option>Purple</option>
+                </select>
+              </label>
+              <label>
+                Review note
+                <textarea
+                  id="qc-note"
+                  maxlength="500"
+                  rows="2"
+                  placeholder="Expression, retouching or delivery notes"
+                ></textarea>
+              </label>
+              <label>
+                <input type="checkbox" id="qc-auto" />
+                Advance after marking
+              </label>
+              <details>
+                <summary>Keyboard shortcuts</summary>
+                <p>
+                  P picks, X rejects and U clears a decision. Use 0–5 for ratings. Arrow keys navigate. Press
+                  C for compare, G for grid, F for fit and Z for 100%. Press S to swap. Use Ctrl or ⌘ Z to
+                  undo.
+                </p>
+              </details>
+            </div>
+            <div class="qc-panel" data-panel="groups" hidden>
+              <h2>Group similar photos</h2>
+              <p>
+                Compare composition and color. Exact copies stay together even when visual grouping is off.
+              </p>
+              <label>
+                Similarity
+                <select id="qc-threshold">
+                  <option value="1">Exact copies only</option>
+                  <option value=".96">Strict</option>
+                  <option selected value=".875">Balanced</option>
+                  <option value=".765">Loose</option>
+                </select>
+              </label>
+              <label>
+                Capture interval
+                <select id="qc-gap">
+                  <option value="0">Any time</option>
+                  <option value="1">Within 1 second</option>
+                  <option value="3">Within 3 seconds</option>
+                  <option value="10">Within 10 seconds</option>
+                  <option value="60">Within a minute</option>
+                </select>
+              </label>
+              <p>
+                Time limits use camera EXIF timestamps. Photos without timestamps remain separate unless
+                identical.
+              </p>
+              <h3 id="qc-groupTitle">Current group</h3>
+              <div id="qc-groupList"></div>
+              <div class="qc-bar">
+                <button id="qc-only">Show this group</button>
+                <button id="qc-nextGroup">Next group</button>
+              </div>
+              <button id="qc-winner">Pick top undecided frame</button>
+              <h3>Build a shortlist</h3>
+              <label>
+                Total picks wanted
+                <input id="qc-target" type="number" min="1" max="500" value="3" />
+              </label>
+              <p>
+                Starts with your picks, skips rejections and repeated files, then spreads suggestions across
+                groups. Existing stars take priority within the same round.
+              </p>
+              <div class="qc-bar">
+                <button id="qc-plan">Preview shortlist</button>
+                <button id="qc-accept" hidden class="fill">Accept suggestions</button>
+              </div>
+              <button id="qc-cancelPlan" hidden>Leave preview</button>
+              <p id="qc-planInfo"></p>
+            </div>
+            <div class="qc-panel" data-panel="ai" hidden>
+              <h2>Face close-ups</h2>
+              <p>
+                Optional local face detection downloads a 1.27 MB model and about 10.7 MB of runtime files on
+                first use. Images stay on this device.
+              </p>
+              <div class="qc-bar">
+                <button class="fill" id="qc-find">Check group</button>
+                <button id="qc-allFaces">Check all</button>
+              </div>
+              <p id="qc-faceInfo">Find faces, then choose a close-up to inspect that part of both photos.</p>
+              <div id="qc-faceList"></div>
+              <label>
+                <input id="qc-boxes" type="checkbox" checked />
+                Show face boxes
+              </label>
+              <label>
+                <input id="qc-weight" type="checkbox" checked />
+                Favor detail around faces
+              </label>
+              <p>
+                The model detects face locations only. It can miss small or turned faces. It does not
+                recognize people or judge expressions. Close-ups use the same coordinates in each pane.
+              </p>
+              <button id="qc-unload">Unload model</button>
+            </div>
+            <div class="qc-panel" data-panel="save" hidden>
+              <h2>Export the selection</h2>
+              <p id="qc-selected"></p>
+              <label>
+                Include
+                <select id="qc-scope">
+                  <option value="pick">Picks only</option>
+                  <option value="visible">Current filter</option>
+                  <option value="all">All loaded photos</option>
+                </select>
+              </label>
+              <div class="qc-bar">
+                <button id="qc-download" class="fill">Originals ZIP</button>
+                <button id="qc-proofs">JPEG proofs</button>
+              </div>
+              <p>
+                Originals retain all embedded data, including GPS if present. Proofs are JPEG copies up to
+                1,920 px on the long edge, without original metadata. ZIP contents are limited to 256 MB.
+              </p>
+
+              <div class="qc-bar">
+                <button id="qc-csv">CSV report</button>
+                <button id="qc-list">Filename list</button>
+                <button id="qc-xmp">RAW ratings ZIP</button>
+              </div>
+              <p>
+                RAW ratings include separate XMP files for supported proprietary camera originals. Unrated
+                picks get one star and rejects get −1. Back up existing sidecars before merging. These files
+                contain ratings and color labels only.
+              </p>
+              <h3>Contact sheet</h3>
+              <label>
+                PDF title
+                <input type="text" maxlength="85" id="qc-sheetTitle" placeholder="Photo selection" />
+              </label>
+              <label>
+                Photos per A4 page
+                <select id="qc-columns">
+                  <option value="3">12 · Larger previews</option>
+                  <option value="4" selected>20 · Standard</option>
+                  <option value="5">30 · Compact</option>
+                </select>
+              </label>
+              <label>
+                <input type="checkbox" id="qc-sheetRatings" />
+                Include marks, stars and color labels
+              </label>
+              <button id="qc-sheet">Download contact sheet PDF</button>
+              <p>
+                Includes thumbnails and filenames for the selection above. Private notes stay out of the PDF.
+              </p>
+              <h3>Resume a review</h3>
+              <div class="qc-bar">
+                <button id="qc-project">Save review</button>
+                <button id="qc-restore">Load review</button>
+              </div>
+              <p>
+                The JSON review holds filenames, file fingerprints, marks, stars, labels and notes for every
+                loaded photo. Reopen the same photos before loading it.
+              </p>
+              <details id="qc-errors" hidden>
+                <summary>Skipped files</summary>
+                <ul id="qc-failed"></ul>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="guide" class="pq-guide">
+        <div>
+          <h2>Try the sample shoot</h2>
+          <p>
+            Compare simulated bursts made from three photographs. The set includes a duplicate, deliberately
+            softened frames and changes in brightness. Start with the butterfly, switch on Focus peaking and
+            zoom into the wings. The green overlay marks strong edges. Clipping shows near-white pixels in red
+            and near-black pixels in blue.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-culling">
+              grouping code, model notices and tests
+            </a>
+            or run the
+            <a href="https://opensource.photozonegraphy.com/photo-culling/">standalone editor</a>
+            . After selecting frames, try
+            <a href="https://opensource.photozonegraphy.com/color-match-lut">Color Match &amp; LUT Studio</a>
+            for a consistent grade or
+            <a href="https://opensource.photozonegraphy.com/focus-stacking">Focus Stacking Studio</a>
+            for focus brackets.
+          </p>
+        </div>
+        <div>
+          <h2>How do I cull a shoot?</h2>
+          <p>
+            Open up to 500 photos together or choose a folder. Drop more files to add them to your shoot. In
+            Compare, the selected frame is on the left. Pin another photograph and move through the filmstrip
+            to compare the same area. Press P to pick, X to reject and U to unmark. No action deletes or
+            changes an original.
+          </p>
+        </div>
+        <div>
+          <h2>How does PhotoZone group duplicates?</h2>
+          <p>
+            Exact copies share a SHA-256 file fingerprint. Similar groups use brightness patterns, color,
+            aspect ratio and small shifts in framing. Adjust the threshold and optional EXIF time window under
+            Groups. Visually similar photos may show different expressions or people. Review the group before
+            choosing.
+          </p>
+        </div>
+        <div>
+          <h2>How does the ranking work?</h2>
+          <p>
+            The editor measures local edge detail, brightness and clipping on previews. Optional face checks
+            can give more weight to detail near faces. Textured backgrounds, grain and high contrast may
+            affect the scores. Use focus peaking and linked zoom to decide which photo tells the story.
+          </p>
+        </div>
+        <div>
+          <h2>Can I select a target number?</h2>
+          <p>
+            In Groups, set the total number wanted and preview a shortlist. Your existing picks stay.
+            Suggestions skip rejected photos and identical files, favor highly rated images and spread picks
+            across scenes. Accept only after review. Undo reverses the action.
+          </p>
+        </div>
+        <div>
+          <h2>Which camera files are supported?</h2>
+          <p>
+            Use JPEG, PNG and WebP up to 48 MP and 16,000 pixels per side. Compatible CR2, CR3, NEF, ARW, DNG,
+            RAF, RW2, ORF, PEF and SRW files use LibRaw at half resolution, up to 24 MP for the preview.
+            Maximum file size is 120 MB. Camera and browser support vary. Frames flagged with a RAW decode
+            warning stay out of automatic suggestions. The 100% view refers to the decoded preview, capped at
+            24 MP.
+          </p>
+        </div>
+        <div>
+          <h2>What can I export?</h2>
+          <p>
+            Download selected originals, smaller JPEG proofs, a PDF contact sheet with 12, 20 or 30 photos per
+            page, a CSV decision report, filenames or a review project. Export XMP ratings for supported
+            proprietary RAW formats. DNG and rendered images are excluded from sidecar export. Test sidecars
+            on copies and protect existing editing metadata.
+          </p>
+        </div>
+        <div>
+          <h2>Do I have to download the face model?</h2>
+          <p>
+            No. The optional Faces panel uses a local detector to locate faces and compare detail. It
+            downloads a 1.27 MB model and roughly 10.7 MB of runtime files when requested. It does not
+            identify people, assess emotions or verify whether eyes are open.
+          </p>
+        </div>
+        <div>
+          <h2>Are my photos private?</h2>
+          <p>
+            Decoding, comparison and ranking run in the browser. Review decisions remain in memory until you
+            save a review file. Use HTTPS or localhost for file fingerprints. The standalone edition has no
+            analytics or cloud upload service.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

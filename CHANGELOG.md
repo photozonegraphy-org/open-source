@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Culling Studio
+
+Added local review of up to 500 frames with exact duplicate checks, burst grouping, synchronized comparison, optional face close-ups and target-size shortlists. Export originals, JPEG proofs, PDF contact sheets, CSV reports, review files and RAW sidecar ratings. Includes a sample shoot, directory animation and browser and image benchmarks.
+
 ## Unreleased — Color Match & LUT Studio
 
 Added on-device reference matching, paired color grading, 3D .cube import and export, tone samples, JPG, PNG and WebP processing, and batch ZIP export. Includes an animated directory preview, browser checks and reproducible color tests.
