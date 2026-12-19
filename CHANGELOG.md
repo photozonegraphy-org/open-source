@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI Motion Blur Remover
+
+Added directional motion estimation, interactive streak tracing, local neural detail recovery, subject masks, crop, resize, live previews and high-depth export. Includes reproducible training, browser and image tests, and an animated directory preview.
+
 ## Unreleased — AI Image Enhancer
 
 Added local neural restoration and 2× enlargement, automatic lighting, optional subject masks, manual brushes, live output inspection, orientation, crop, resize and high-depth export. Includes reproducible training, browser checks, a 300-photo benchmark and a directory preview.

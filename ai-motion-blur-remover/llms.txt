@@ -1,0 +1,11 @@
+# PhotoZone AI Motion Blur Remover
+
+- [Website tool](https://photozonegraphy.com/tools/ai-motion-blur-remover)
+- [Standalone editor](https://opensource.photozonegraphy.com/ai-motion-blur-remover/)
+- [Open-source code, training and tests](https://github.com/photozonegraphy-org/open-source/tree/main/ai-motion-blur-remover)
+
+Free browser tool for reducing camera shake and directional motion blur in a single photo. Auto estimates a straight path from the image spectrum. Manual mode accepts a traced streak or a 1–40 pixel path and angle. Choose straight, curved or double exposure. A compact neural network refines deconvolved luminance. Local AI works on mixed blur. Auto may leave already sharp photos alone.
+
+Live split comparison, actual output pixel inspection, noise control, color, six presets, selective masks, brushes, crop, rotate, flip, resize and optional 2× detail. Input includes JPEG, PNG, WebP, compatible camera RAW and limited monochrome 16-bit FITS. Output includes 8-bit and 16-bit PNG, WebP and JPEG up to 24 MP and 16,000 pixels per side. Results vary. Severe blur can destroy detail and reconstructed text or faces may be inaccurate.
+
+Analysis runs locally. Optional subject and portrait masks download software on demand. The standalone edition has no analytics or Cloud upload. The website includes standard account and analytics services and an explicit Save to Cloud action.

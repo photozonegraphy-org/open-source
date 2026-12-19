@@ -164,6 +164,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "*Restore detail",
       "Enlarge 2×",
     ],
+    "ai-motion-blur-remover": [
+      "Open a blurred photo",
+      "Measure motion",
+      "*Restore edges",
+      "Compare at 100%",
+    ],
     "star-trail-stacking": [
       "*Sky detection",
       "*Isolate the sky",
@@ -1331,6 +1337,24 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       ) + text(43,171,"Detail",12,ink,"start") + range(100,167,201,()=>f(2.1,8.4),blue);
       route = [[0,84,112],[1.4,100,167,1],[2.1,100,167],[8.4,301,167],[9,273,125]];
     };
+    features["ai-motion-blur-remover"] = () => {
+      frame = 5.6;
+      const sweep = () => 42 + 260 * f(2.1, 8.4);
+      const blur = () => 1 - f(2.1, 8.4);
+      const wheel = (x) => dot(x, 105, 17, ink) + dot(x,105,8,white);
+      const car = rect(94,74,164,32,blue,10) + rect(129,50,90,31,blue,12) +
+        rect(139,57,30,17,white,4) + rect(176,57,33,17,white,4) +
+        wheel(132) + wheel(221) + dot(249,86,5,white);
+      scene = clip(
+        rect(39,5,270,143,"#e7f2f5",5) +
+        path("M40 123H308","#90b1c2",2) +
+        repeat(9,(i)=>g(car,()=> "translate("+(i-4)*5*blur()+" 0)", () => i===4?1-.81*blur():.115*blur())) +
+        path("M80 32H150M80 26V38M150 26V38",ink,1.4) +
+        text(168,32,"14 px",12,ink,"start"),
+        rect(39,5,270,143,white,7)
+      ) + text(43,171,"Repair",12,ink,"start") + range(100,167,201,()=>f(2.1,8.4),blue);
+      route = [[0,84,112],[1.4,100,167,1],[2.1,100,167],[8.4,301,167],[9,273,125]];
+    };
     features["star-trail-stacking"] = () => {
       frame = 5.2;
       const sweep = () => 0.02 + f(1.9, 8.5) * 2.5;
@@ -1593,6 +1617,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         "milky-way-stacker": 24,
         "ai-light-pollution-remover": 24,
         "ai-image-enhancer": 24,
+        "ai-motion-blur-remover": 24,
         "star-trail-stacking": 24,
         "pdf-to-image": 16,
         "image-to-pdf": 12,

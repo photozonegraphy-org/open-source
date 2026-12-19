@@ -18,7 +18,7 @@
     <link rel="icon" href="./shared/branding/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./index.css?v=20261217a">
     <script defer src="./index.js?v=20261217a"></script>
-    <script defer src="./tool-previews.js?v=20261219enh"></script>
+    <script defer src="./tool-previews.js?v=20261219mb"></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -56,20 +56,21 @@
       "@type": "ItemList",
       "@id": "https://opensource.photozonegraphy.com/#catalog",
       "name": "Open-source tools",
-      "numberOfItems": 33,
+      "numberOfItems": 34,
       "itemListElement": [
-        {"@type":"ListItem","position":33,"name":"PhotoZone Business Card Studio","url":"https://opensource.photozonegraphy.com/business-card-maker/"},
-        {"@type":"ListItem","position":32,"name":"Saliency Map Generator","url":"https://opensource.photozonegraphy.com/saliency-map-generator/"},
-        {"@type":"ListItem","position":31,"name":"AeroZone GunnerShip","url":"https://opensource.photozonegraphy.com/aerozone-gunnership/"},
-        {"@type":"ListItem","position":30,"name":"PhotoZone Certificate Maker","url":"https://opensource.photozonegraphy.com/certificate-maker/"},
-        {"@type":"ListItem","position":29,"name":"PhotoZone Depth Studio","url":"https://opensource.photozonegraphy.com/depth-map-generator/"},
-        {"@type":"ListItem","position":28,"name":"PhotoZone Depth Motion Studio","url":"https://opensource.photozonegraphy.com/depth-motion-studio/"},
-        {"@type":"ListItem","position":27,"name":"Image Forensics Studio","url":"https://opensource.photozonegraphy.com/image-forensics/"},
+        {"@type":"ListItem","position":34,"name":"PhotoZone Business Card Studio","url":"https://opensource.photozonegraphy.com/business-card-maker/"},
+        {"@type":"ListItem","position":33,"name":"Saliency Map Generator","url":"https://opensource.photozonegraphy.com/saliency-map-generator/"},
+        {"@type":"ListItem","position":32,"name":"AeroZone GunnerShip","url":"https://opensource.photozonegraphy.com/aerozone-gunnership/"},
+        {"@type":"ListItem","position":31,"name":"PhotoZone Certificate Maker","url":"https://opensource.photozonegraphy.com/certificate-maker/"},
+        {"@type":"ListItem","position":30,"name":"PhotoZone Depth Studio","url":"https://opensource.photozonegraphy.com/depth-map-generator/"},
+        {"@type":"ListItem","position":29,"name":"PhotoZone Depth Motion Studio","url":"https://opensource.photozonegraphy.com/depth-motion-studio/"},
+        {"@type":"ListItem","position":28,"name":"Image Forensics Studio","url":"https://opensource.photozonegraphy.com/image-forensics/"},
         {"@type":"ListItem","position":22,"name":"Star Trail Stacking","url":"https://opensource.photozonegraphy.com/star-trail-stacking/"},
-        {"@type":"ListItem","position":23,"name":"AI Image Enhancer","url":"https://opensource.photozonegraphy.com/ai-image-enhancer/"},
-        {"@type":"ListItem","position":24,"name":"AI Light Pollution Remover","url":"https://opensource.photozonegraphy.com/ai-light-pollution-remover/"},
-        {"@type":"ListItem","position":25,"name":"Milky Way Stacker","url":"https://opensource.photozonegraphy.com/milky-way-stacker/"},
-        {"@type":"ListItem","position":26,"name":"Astrophotography Noise Reducer","url":"https://opensource.photozonegraphy.com/astrophotography-noise-reducer/"},
+        {"@type":"ListItem","position":23,"name":"AI Motion Blur Remover","url":"https://opensource.photozonegraphy.com/ai-motion-blur-remover/"},
+        {"@type":"ListItem","position":24,"name":"AI Image Enhancer","url":"https://opensource.photozonegraphy.com/ai-image-enhancer/"},
+        {"@type":"ListItem","position":25,"name":"AI Light Pollution Remover","url":"https://opensource.photozonegraphy.com/ai-light-pollution-remover/"},
+        {"@type":"ListItem","position":26,"name":"Milky Way Stacker","url":"https://opensource.photozonegraphy.com/milky-way-stacker/"},
+        {"@type":"ListItem","position":27,"name":"Astrophotography Noise Reducer","url":"https://opensource.photozonegraphy.com/astrophotography-noise-reducer/"},
         {"@type":"ListItem","position":21,"name":"Median Stacking","url":"https://opensource.photozonegraphy.com/median-stacking/"},
         {"@type":"ListItem","position":20,"name":"Mesh Warping","url":"https://opensource.photozonegraphy.com/mesh-warping/"},
         {"@type":"ListItem","position":19,"name":"Content-Aware Fill","url":"https://opensource.photozonegraphy.com/content-aware-fill/"},
@@ -249,6 +250,18 @@
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/star-trail-stacking">Source &amp; docs</a></div>
+                        </div>
+                    </article>
+                    <article data-preview="ai-motion-blur-remover" data-keywords="AI motion blur remover camera shake unblur deblur wiener streak direction distance trail motion recovery photo restoration sharpening portrait mask raw" data-kind="Image editing">
+                        <div class="row">
+                            <h3><a href="./ai-motion-blur-remover/">AI Motion Blur Remover</a></h3>
+                            <a class="launch" href="./ai-motion-blur-remover/" aria-label="Open AI Motion Blur Remover">Open</a>
+                        </div>
+                        <button class="pzd-demo" type="button" hidden></button>
+                        <p>Reduce camera shake with motion detection, streak tracing and local AI edge restoration.</p>
+                        <div class="meta">
+                            <span>Image editing</span>
+                            <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-motion-blur-remover">Source &amp; docs</a></div>
                         </div>
                     </article>
                     <article data-preview="ai-image-enhancer" data-keywords="AI photo enhancement image upscaler 2x enlarge improve quality sharpen clarity denoise low light portrait color exposure subject mask raw 16-bit png crop resize" data-kind="Image editing">

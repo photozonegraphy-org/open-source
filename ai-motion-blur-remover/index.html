@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free AI Motion Blur Remover for Photos | PhotoZone Graphy</title>
+    <meta
+      name="description"
+      content="Reduce motion blur and camera shake in your browser. Detect direction and distance, trace streaks, refine edges with local AI and compare full-size details."
+    />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/ai-motion-blur-remover/" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://opensource.photozonegraphy.com/ai-motion-blur-remover/llms.txt"
+      title="Motion blur removal technical reference"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free AI Motion Blur Remover for Photos | PhotoZone Graphy" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/ai-motion-blur-remover/" />
+    <meta
+      property="og:description"
+      content="Reduce motion blur and camera shake in your browser. Detect direction and distance, trace streaks, refine edges with local AI and compare full-size details."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/ai-motion-blur-remover/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Comparison of a photograph before and after motion blur restoration"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free AI Motion Blur Remover for Photos | PhotoZone Graphy" />
+    <meta
+      name="twitter:description"
+      content="Reduce motion blur and camera shake in your browser. Detect direction and distance, trace streaks, refine edges with local AI and compare full-size details."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/ai-motion-blur-remover/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/ai-motion-blur-remover/#editor",
+            "name": "PhotoZone AI Motion Blur Remover",
+            "description": "Reduce motion blur and camera shake in your browser. Detect direction and distance, trace streaks, refine edges with local AI and compare full-size details.",
+            "url": "https://opensource.photozonegraphy.com/ai-motion-blur-remover/",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Modern browser with Web Workers, OffscreenCanvas and WebAssembly",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Automatic linear motion estimation",
+              "Manual streak tracing from 1 to 40 pixels",
+              "Straight, curved and double exposure paths",
+              "Tiled Wiener deconvolution with learned edge refinement",
+              "Adjustable noise stabilization and ringing control",
+              "Full photo or crop analysis",
+              "Adaptive local AI for mixed blur",
+              "Six presets and live before-and-after preview",
+              "Optional subject and portrait masks",
+              "Protection and inclusion brushes",
+              "100% output inspection, difference and clipping maps",
+              "Rotate, flip, crop, resize and optional 2× neural enlargement",
+              "JPEG, WebP and 8-bit or 16-bit PNG export"
+            ],
+            "screenshot": "https://opensource.photozonegraphy.com/ai-motion-blur-remover/preview.png",
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-motion-blur-remover"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "AI Motion Blur Remover",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-motion-blur-remover",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-motion-blur-remover/LICENSE",
+            "runtimePlatform": "Web browser"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I remove motion blur from a photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, paste or drop an image. Auto checks for a consistent straight trail. Compare the two sides, then choose 100% to inspect edges. For a moving subject against a sharp background, crop to the subject and enable Estimate motion inside the crop. Use Mask to limit the restoration."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if the tool finds no clear trail?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "When the trail is unclear, Auto uses a second neural network on soft photos. It analyzes neighborhoods at four distances. If the image already looks sharp, Auto pauses recovery. Choose Local AI to try that network manually. Zoom in on a bright point or high-contrast edge and select Trace streak. Drag along one streak from end to end. Alternatively choose Manual and set a distance from 1 to 40 source pixels and a clockwise angle from horizontal. For a double outline, try the Double image path."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the AI do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor measures repeated patterns in the photo spectrum to estimate direction and distance. It reverses part of the blur with a regularized Wiener filter. A small neural network trained on synthetic motion examples then adjusts local detail to limit artifacts. Both run on your device. Move AI refinement to zero to compare a motion path with the filter alone, or to turn off Local AI."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I reduce bright outlines and ripples?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Check the angle and distance first. Try more Stabilization or Ringing control, or lower Motion recovery. Use Difference to inspect channel changes magnified four times. Use Clipping to check for channel extremes. Adjustments update the preview automatically."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I fix every kind of blur?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The tool works best with one dominant motion path. Try Curved shake for a shallow arc. Complex camera motion, moving objects at different speeds, heavy defocus and severe compression may need separate edits. Restored detail is an estimate. Keep the original, especially for faces and text."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I protect the background?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open Mask and enable subject detection. General uses about 4.6 MB and Portrait about 6.6 MB plus a shared runtime of about 11 MB. Use Protect and Include to refine the teal area. Invert swaps the base selection. Cropping, resizing and compression affect the entire output."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I crop, resize and save?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Rotate or mirror the photo in Crop. Drag the crop corners or enter exact pixel bounds. Set an aspect ratio or use free cropping. In Export, enter the dimensions, set the file type and choose Download. Fit view can use a smaller working copy. Use 100% in Result or Compare to inspect full-resolution corrections. Neural enlargement requires exactly twice the crop dimensions, up to 6 MP before enlargement. JPEG and WebP previews simulate compression at the preview dimensions. The export reprocesses the crop from the decoded source at the selected dimensions, up to 24 MP and 16,000 pixels per side."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I edit RAW or FITS images?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JPEG, WebP, PNG including non-interlaced 16-bit PNG, supported LibRaw camera files or unsigned monochrome 16-bit FITS with BZERO 32768 and BSCALE 1. Camera and compression support varies. Check the working dimensions shown beside the filename. Very large browser images may be reduced on import. PNG preserves intermediate levels and transparency. JPEG flattens transparency onto black."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the editor upload my photographs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enhancement runs on this device. Optional subject masks and RAW decoding request software assets on demand. A saved preset keeps only numeric settings and switches in browser storage. The standalone page has no cloud upload or analytics. Closing it discards the editing session."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "AI Motion Blur Remover",
+                "item": "https://opensource.photozonegraphy.com/ai-motion-blur-remover/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/style.css?v=1" />
+    <script defer src="./src/model.js?v=1"></script>
+    <script defer src="./src/motion-weights.js?v=1"></script>
+    <script defer src="./src/local-weights.js?v=1"></script>
+    <script defer src="./src/motion.js?v=1"></script>
+    <script defer src="./src/engine.js?v=1"></script>
+    <script defer src="./src/codec.js?v=1"></script>
+    <script defer src="./src/worker.js?v=1"></script>
+    <script defer src="./src/app.js?v=1"></script>
+  </head>
+  <body class="lg-page">
+    <main class="lg-shell">
+      <div class="lg-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/ai-motion-blur-remover">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-motion-blur-remover">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lg-head">
+        <div>
+          <h1>AI Motion Blur Remover</h1>
+          <p>Measure the streak, recover edge detail and compare the result.</p>
+        </div>
+        <small>On-device processing · Open source</small>
+      </div>
+      <noscript>Enable JavaScript to process photos on your device.</noscript>
+      <section id="motionStudio" aria-label="AI motion blur remover">
+        <div class="lg-bar">
+          <button class="fill" id="open">Open photo</button>
+          <input
+            id="file"
+            type="file"
+            hidden
+            accept=".jpg,.jpeg,.webp,.png,.fits,.fit,.fts,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.raf,.pef,.srw"
+          />
+          <button id="example">Example</button>
+          <button id="clear">Clear</button>
+          <span id="filename">Drop a photo here</span>
+          <button id="undo" title="Undo (Ctrl or Command + Z)">Undo</button>
+          <button id="redo">Redo</button>
+          <button id="reset">Reset</button>
+          <button id="download" class="fill" disabled>Download PNG</button>
+        </div>
+        <div class="lg-layout">
+          <div class="lg-left">
+            <div class="lg-bar views">
+              <button data-view="Compare" aria-pressed="true">Compare</button>
+              <button data-view="Result">Result</button>
+              <button data-view="Original">Original</button>
+              <button data-view="Difference">Difference</button>
+              <button data-view="Mask">Mask</button>
+              <button data-view="Clipping">Clipping</button>
+              <span class="push"></span>
+              <button id="minus" aria-label="Zoom out">−</button>
+              <button id="fit">Fit</button>
+              <button id="plus" aria-label="Zoom in">+</button>
+              <button id="actual">100%</button>
+              <button id="expand">Expand</button>
+            </div>
+            <div id="stage">
+              <canvas
+                id="viewport"
+                tabindex="0"
+                aria-label="Live comparison. Drag the divider or use the comparison slider. Zoom with plus or minus. Use arrow keys to pan."
+              ></canvas>
+              <span id="badge">Loading example…</span>
+              <span id="rightBadge" hidden>Restored</span>
+              <span class="lg-brush" id="ring" hidden></span>
+            </div>
+            <div id="splitRow" class="lg-bar">
+              <label for="split">Original</label>
+              <input id="split" type="range" aria-label="Comparison divider" min="0" max="100" value="50" />
+              <label for="split">Restored</label>
+            </div>
+            <div class="lg-bar readout">
+              <span id="status" role="status">Preparing the editor…</span>
+              <button id="cancel" hidden>Cancel</button>
+            </div>
+            <div class="lg-bar" id="metrics"></div>
+            <div class="lp-hist">
+              <div>
+                <strong>Luminance</strong>
+                <small>
+                  Gray · original
+                  <br />
+                  Teal · preview
+                </small>
+              </div>
+              <canvas id="hist" aria-label="Luminance histogram of the visible crop"></canvas>
+            </div>
+          </div>
+          <aside>
+            <div class="lg-tabs">
+              <button data-tab="enhance" aria-pressed="true">Motion</button>
+              <button data-tab="color">Color</button>
+              <button data-tab="mask">Mask</button>
+              <button data-tab="crop">Crop</button>
+              <button data-tab="export">Export</button>
+            </div>
+            <div class="lg-options" id="enhance">
+              <div class="mb-detection">
+                <canvas id="trajectory" width="160" height="160" aria-hidden="true"></canvas>
+                <div>
+                  <strong id="found">Analyzing motion…</strong>
+                  <span id="evidence" aria-live="polite"></span>
+                </div>
+              </div>
+              <div class="lg-bar mb-mode">
+                <button id="automatic" aria-pressed="true">Auto</button>
+                <button id="blind" aria-pressed="false">Local AI</button>
+                <button id="manual" aria-pressed="false">Manual</button>
+                <button id="trace" aria-pressed="false">Trace streak</button>
+              </div>
+              <p id="modelNote">
+                Trace a streak end to end at 100%. For mixed shake, try Local AI. Moving either path slider
+                selects Manual.
+              </p>
+              <div data-controls="angle length"></div>
+              <div data-controls="deblur refine damping"></div>
+              <label>
+                <input id="region" type="checkbox" />
+                Estimate motion inside the crop
+              </label>
+              <details>
+                <summary>Motion path and artifacts</summary>
+                <label>
+                  Path
+                  <select id="shape">
+                    <option value="line">Straight motion</option>
+                    <option value="arc">Curved shake</option>
+                    <option value="double">Double image</option>
+                  </select>
+                </label>
+                <div data-controls="bend ringing"></div>
+                <p>
+                  Angle runs clockwise from horizontal. Distance is measured in source pixels. Choose a curved
+                  or double path for manual correction. Raise stabilization if you see ripples.
+                </p>
+              </details>
+              <h2>Restoration presets</h2>
+              <div class="lg-bar presets">
+                <button data-preset="auto">Balanced</button>
+                <button data-preset="detail">Fine detail</button>
+                <button data-preset="portrait">Portrait</button>
+                <button data-preset="dim">Low light</button>
+                <button data-preset="print">Strong</button>
+                <button data-preset="neutral">Denoise only</button>
+              </div>
+              <div data-controls="strength"></div>
+              <details>
+                <summary>Noise, sharpness and texture</summary>
+                <label>
+                  <input id="autoNoise" type="checkbox" />
+                  Estimate noise automatically
+                </label>
+                <div data-controls="noise repair chroma sharp clarity threshold halo"></div>
+              </details>
+              <button id="upscale">Enlarge 2× with AI</button>
+              <details>
+                <summary>My preset</summary>
+                <p>Keep these restoration and color settings in this browser for other photos.</p>
+                <div class="lg-bar">
+                  <button id="keep">Save preset</button>
+                  <button id="reuse">Apply saved</button>
+                  <button id="forget">Forget</button>
+                </div>
+              </details>
+            </div>
+            <div class="lg-options" id="mask" hidden>
+              <h2>Selective restoration</h2>
+              <label>
+                Subject model
+                <select id="model">
+                  <option value="u2netp">General · U²-Netp · 4.6 MB</option>
+                  <option value="modnet">Portrait · MODNet · 6.6 MB</option>
+                </select>
+              </label>
+              <button id="detect" aria-pressed="false">Enable AI subject mask</button>
+              <p>
+                Optional download plus a shared runtime of about 11 MB. Once enabled, detection follows new
+                photos and model changes.
+              </p>
+              <label>
+                <input type="checkbox" id="invert" />
+                Invert base mask
+              </label>
+              <div data-controls="edge feather"></div>
+              <h2>Refine selection</h2>
+              <div class="lg-bar presets">
+                <button data-tool="pan" aria-pressed="true">Pan</button>
+                <button data-tool="protect">Protect</button>
+                <button data-tool="include">Include</button>
+              </div>
+              <p id="tip"></p>
+              <div data-controls="radius"></div>
+              <div class="lg-bar">
+                <button id="clearBrush">Clear strokes</button>
+                <button id="clearMask">Select all</button>
+              </div>
+            </div>
+            <div class="lg-options" id="color" hidden>
+              <h2>Light and contrast</h2>
+              <div data-controls="light ev shadows highlights contrast black white"></div>
+              <h2>Color balance</h2>
+              <label>
+                <input type="checkbox" id="mono" />
+                Monochrome
+              </label>
+              <div data-controls="sat vibrance temp tint"></div>
+              <div class="lg-bar">
+                <button id="neutral">Reset color</button>
+                <button data-preset="film">Warm film</button>
+                <button data-preset="bw">Silver</button>
+              </div>
+            </div>
+            <div class="lg-options" id="crop" hidden>
+              <h2>Orientation</h2>
+              <div class="lg-bar">
+                <button data-orient="left">Rotate left</button>
+                <button data-orient="right">Rotate right</button>
+                <button data-orient="horizontal">Flip horizontal</button>
+                <button data-orient="vertical">Flip vertical</button>
+              </div>
+              <h2>Crop the photograph</h2>
+              <p>
+                Drag the corners to trim, or drag inside to reposition. Use the fields for exact pixel bounds.
+              </p>
+              <label>
+                Aspect ratio
+                <select id="ratio">
+                  <option value="free">Free</option>
+                  <option value="source">Original ratio</option>
+                  <option>1:1</option>
+                  <option>3:2</option>
+                  <option>2:3</option>
+                  <option>4:5</option>
+                  <option>5:4</option>
+                  <option>4:3</option>
+                  <option>3:4</option>
+                  <option>16:9</option>
+                  <option>9:16</option>
+                  <option>21:9</option>
+                  <option>9:21</option>
+                </select>
+              </label>
+              <div class="lp-grid">
+                <label>
+                  Left
+                  <input id="left" type="number" min="0" />
+                </label>
+                <label>
+                  Top
+                  <input id="top" type="number" min="0" />
+                </label>
+                <label>
+                  Width
+                  <input id="cw" type="number" min="1" />
+                </label>
+                <label>
+                  Height
+                  <input id="ch" type="number" min="1" />
+                </label>
+              </div>
+              <div class="lg-bar">
+                <button id="full">Full frame</button>
+                <button id="center">Center crop</button>
+              </div>
+              <p>Exposure and noise estimates use the full source. A new crop resets the output size.</p>
+              <button id="toExport">Resize and export →</button>
+            </div>
+            <div class="lg-options" id="export" hidden>
+              <h2>Output size</h2>
+              <div class="lp-grid">
+                <label>
+                  Width (px)
+                  <input id="ow" type="number" min="1" max="16000" />
+                </label>
+                <label>
+                  Height (px)
+                  <input id="oh" type="number" min="1" max="16000" />
+                </label>
+              </div>
+              <label>
+                <input type="checkbox" id="lock" checked />
+                Keep crop proportions
+              </label>
+              <div class="lg-bar presets">
+                <button data-size="1">Original crop</button>
+                <button data-size="0.5">50%</button>
+                <button data-size="2">2×</button>
+                <button data-size="4">4×</button>
+                <button data-size="2048">2,048 px</button>
+              </div>
+              <label>
+                <input type="checkbox" id="neural" />
+                Neural detail at exactly 2×
+              </label>
+              <p id="outInfo"></p>
+              <label>
+                Format
+                <select id="format">
+                  <option value="png16">PNG · 16-bit</option>
+                  <option value="png">PNG · 8-bit</option>
+                  <option value="jpg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <div data-controls="quality"></div>
+              <p id="exportNote"></p>
+              <h2>Additional files</h2>
+              <p>
+                Maps use the current crop, dimensions and format. The main download always saves the restored
+                photo.
+              </p>
+              <div class="lg-bar">
+                <button id="saveDiff">Save difference</button>
+                <button id="saveMask">Save mask</button>
+              </div>
+            </div>
+            <div class="lg-bar run">
+              <span id="live">Live preview</span>
+              <button id="compare">Compare</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lg-guide">
+        <div>
+          <h2>Check the result</h2>
+          <p>
+            The example adds a simulated 12-pixel trail at 17 degrees to a photograph of Chelsea the cat by
+            Stefan van der Walt. Try the split view over the eyes and whiskers. Compare the motion estimate
+            with the simulated trail. Ctrl or Command + Z undoes an edit. Hold Shift with the same shortcut to
+            redo.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-motion-blur-remover">
+              deblurring engine, network training scripts and test suite
+            </a>
+            , or use the
+            <a href="https://opensource.photozonegraphy.com/ai-motion-blur-remover/">standalone editor</a>
+            . The project includes trained weights and instructions for running your own copy. For other
+            workflows, try
+            <a href="https://opensource.photozonegraphy.com/image-converter">Image Converter</a>
+            ,
+            <a href="https://opensource.photozonegraphy.com/image-compressor">Image Compressor</a>
+            or
+            <a href="https://opensource.photozonegraphy.com/ai-image-enhancer">AI Image Enhancer</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>How do I remove motion blur from a photo?</h2>
+          <p>
+            Open, paste or drop an image. Auto checks for a consistent straight trail. Compare the two sides,
+            then choose 100% to inspect edges. For a moving subject against a sharp background, crop to the
+            subject and enable Estimate motion inside the crop. Use Mask to limit the restoration.
+          </p>
+        </div>
+        <div>
+          <h2>What if the tool finds no clear trail?</h2>
+          <p>
+            When the trail is unclear, Auto uses a second neural network on soft photos. It analyzes
+            neighborhoods at four distances. If the image already looks sharp, Auto pauses recovery. Choose
+            Local AI to try that network manually. Zoom in on a bright point or high-contrast edge and select
+            Trace streak. Drag along one streak from end to end. Alternatively choose Manual and set a
+            distance from 1 to 40 source pixels and a clockwise angle from horizontal. For a double outline,
+            try the Double image path.
+          </p>
+        </div>
+        <div>
+          <h2>What does the AI do?</h2>
+          <p>
+            The editor measures repeated patterns in the photo spectrum to estimate direction and distance. It
+            reverses part of the blur with a regularized Wiener filter. A small neural network trained on
+            synthetic motion examples then adjusts local detail to limit artifacts. Both run on your device.
+            Move AI refinement to zero to compare a motion path with the filter alone, or to turn off Local
+            AI.
+          </p>
+        </div>
+        <div>
+          <h2>How do I reduce bright outlines and ripples?</h2>
+          <p>
+            Check the angle and distance first. Try more Stabilization or Ringing control, or lower Motion
+            recovery. Use Difference to inspect channel changes magnified four times. Use Clipping to check
+            for channel extremes. Adjustments update the preview automatically.
+          </p>
+        </div>
+        <div>
+          <h2>Can I fix every kind of blur?</h2>
+          <p>
+            The tool works best with one dominant motion path. Try Curved shake for a shallow arc. Complex
+            camera motion, moving objects at different speeds, heavy defocus and severe compression may need
+            separate edits. Restored detail is an estimate. Keep the original, especially for faces and text.
+          </p>
+        </div>
+        <div>
+          <h2>How do I protect the background?</h2>
+          <p>
+            Open Mask and enable subject detection. General uses about 4.6 MB and Portrait about 6.6 MB plus a
+            shared runtime of about 11 MB. Use Protect and Include to refine the teal area. Invert swaps the
+            base selection. Cropping, resizing and compression affect the entire output.
+          </p>
+        </div>
+        <div>
+          <h2>How do I crop, resize and save?</h2>
+          <p>
+            Rotate or mirror the photo in Crop. Drag the crop corners or enter exact pixel bounds. Set an
+            aspect ratio or use free cropping. In Export, enter the dimensions, set the file type and choose
+            Download. Fit view can use a smaller working copy. Use 100% in Result or Compare to inspect
+            full-resolution corrections. Neural enlargement requires exactly twice the crop dimensions, up to
+            6 MP before enlargement. JPEG and WebP previews simulate compression at the preview dimensions.
+            The export reprocesses the crop from the decoded source at the selected dimensions, up to 24 MP
+            and 16,000 pixels per side.
+          </p>
+        </div>
+        <div>
+          <h2>Can I edit RAW or FITS images?</h2>
+          <p>
+            Use JPEG, WebP, PNG including non-interlaced 16-bit PNG, supported LibRaw camera files or unsigned
+            monochrome 16-bit FITS with BZERO 32768 and BSCALE 1. Camera and compression support varies. Check
+            the working dimensions shown beside the filename. Very large browser images may be reduced on
+            import. PNG preserves intermediate levels and transparency. JPEG flattens transparency onto black.
+          </p>
+        </div>
+        <div>
+          <h2>Does the editor upload my photographs?</h2>
+          <p>
+            Enhancement runs on this device. Optional subject masks and RAW decoding request software assets
+            on demand. A saved preset keeps only numeric settings and switches in browser storage. The
+            standalone page has no cloud upload or analytics. Closing it discards the editing session.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
