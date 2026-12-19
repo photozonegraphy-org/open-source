@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Perspective Correction &amp; Photo Straightening | PhotoZone</title>
+    <meta
+      name="description"
+      content="Fix keystone distortion, level tilted photos and flatten angled documents with live four-point perspective correction. Export JPEG, PNG or WebP on your device."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/perspective-correction/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Perspective Studio technical summary"
+      href="https://opensource.photozonegraphy.com/perspective-correction/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Perspective Correction &amp; Photo Straightening | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Fix keystone distortion, level tilted photos and flatten angled documents with live four-point perspective correction. Export JPEG, PNG or WebP on your device."
+    />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/perspective-correction/" />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/perspective-correction/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Perspective Studio showing an original photo and its adjusted result"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Perspective Correction &amp; Photo Straightening | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Fix keystone distortion, level tilted photos and flatten angled documents with live four-point perspective correction. Export JPEG, PNG or WebP on your device."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/perspective-correction/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Perspective Studio",
+            "url": "https://opensource.photozonegraphy.com/perspective-correction/",
+            "description": "Fix keystone distortion, level tilted photos and flatten angled documents with live four-point perspective correction. Export JPEG, PNG or WebP on your device.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Modern browser with Web Workers and OffscreenCanvas",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "screenshot": "https://opensource.photozonegraphy.com/perspective-correction/preview.png",
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/perspective-correction",
+            "featureList": [
+              "Projective four-corner correction",
+              "Automatic page detection on contrasting backgrounds",
+              "Level using a horizontal or vertical reference line",
+              "Print ratios, custom proportions and black and white document cleanup",
+              "Local edge snapping",
+              "Local preview and export",
+              "Downloadable JSON layouts",
+              "PNG, JPEG and WebP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Perspective Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/perspective-correction",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I fix perspective in a photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Place the four corners on a rectangular subject, starting at the top left. The selected top and bottom edges become horizontal and the sides vertical. Set the true width-to-height ratio when you know it. Check the live result before export."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I straighten a building or a tilted horizon?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For a façade, follow two vertical edges and two horizontal edges with the selection. For a tilted skyline, choose Level line and drag along a horizon or vertical reference. This resets the crop to a centered, rotated rectangle inside the photo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I flatten a document?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Photograph the entire flat page on a contrasting background, choose Find page and refine the corners with the loupe. Choose A4 or US Letter if appropriate. The Document preset turns the page into black and white. Adjust the ink threshold to keep fine strokes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the limits of the correction?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A four-point projective transform straightens a flat region. It cannot recover hidden surfaces, remove lens curvature or flatten bent book pages. Dimensions estimated from the edges are approximate. Strong corrections can stretch detail."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files can I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open JPEG, PNG or WebP up to 120 MB, 40 megapixels and 16,000 pixels per side. Save JPEG, PNG or WebP where the browser supports encoding. Preview uses fewer pixels than export. Output is limited to 40 megapixels. Large images need additional memory."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I save my adjustments?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save a small JSON plan with corners, output proportions and finish. Load it on the same photo or a new sheet to reuse the layout. Photos are separate from the plan."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you upload the photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor decodes and processes the image locally in a browser worker. The standalone version has no account, analytics or cloud upload service."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Perspective Studio",
+                "item": "https://opensource.photozonegraphy.com/perspective-correction/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../shared/photo-geometry/studio.css?v=1" />
+    <script defer src="../shared/photo-geometry/geometry.js?v=1"></script>
+    <script defer src="../shared/photo-geometry/worker.js?v=1"></script>
+    <script defer src="../shared/photo-geometry/studio.js?v=1"></script>
+  </head>
+  <body class="pg-page">
+    <main class="pg-shell">
+      <div class="pg-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/perspective-correction">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/perspective-correction">
+          GitHub ↗
+        </a>
+      </div>
+      <header class="pg-heading">
+        <div>
+          <h1>Perspective Studio</h1>
+          <p>Square up a building, print or page with four corners.</p>
+        </div>
+        <small>On-device processing · No sign-in required</small>
+      </header>
+      <noscript>Enable JavaScript to use this editor.</noscript>
+      <section id="pg" data-tool="rectify" aria-label="Photo editor" aria-busy="true">
+        <input
+          type="file"
+          hidden
+          id="pg-file"
+          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+        />
+        <input type="file" hidden id="pg-plan" accept=".json" />
+        <div class="pg-row pg-filebar">
+          <button type="button" id="pg-open" class="primary">Open photo</button>
+          <button type="button" id="pg-demo" class="">Example</button>
+          <button type="button" id="pg-clear" class="">Clear</button>
+          <span id="pg-fileinfo">Preparing example…</span>
+          <button type="button" id="pg-undo" class="">Undo</button>
+          <button type="button" id="pg-redo" class="">Redo</button>
+          <button type="button" id="pg-reset" class="">Reset</button>
+
+          <button type="button" id="pg-export" class="primary">Download image</button>
+        </div>
+        <div class="pg-body">
+          <div class="pg-work">
+            <div class="pg-row pg-view">
+              <button type="button" id="pg-both" class="">Side by side</button>
+              <button type="button" id="pg-in" class="">Source</button>
+              <button type="button" id="pg-out" class="">Result</button>
+              <span class="pg-flex"></span>
+              <button type="button" id="pg-minus" class="" aria-label="Zoom out">−</button>
+              <button type="button" id="pg-fit" class="">Fit</button>
+              <button type="button" id="pg-plus" class="" aria-label="Zoom in">+</button>
+              <button type="button" id="pg-pan" class="">Pan</button>
+              <button type="button" id="pg-expand" class="">Expand</button>
+            </div>
+            <div class="pg-stage" id="pg-stage">
+              <div class="pg-frame" id="pg-before">
+                <div class="pg-caption">
+                  <b>Source</b>
+                  <span id="pg-z1"></span>
+                </div>
+                <canvas
+                  id="pg-source"
+                  aria-label="Source image. Drag corners or select a point and use the arrow keys."
+                  tabindex="0"
+                ></canvas>
+                <canvas id="pg-loupe" width="160" height="160" hidden aria-label="Magnified corner"></canvas>
+              </div>
+              <div class="pg-frame" id="pg-after">
+                <div class="pg-caption">
+                  <b>Corrected</b>
+                  <span id="pg-z2"></span>
+                </div>
+                <canvas
+                  id="pg-result"
+                  aria-label="Live result. Scroll to zoom or drag to pan."
+                  tabindex="0"
+                ></canvas>
+              </div>
+            </div>
+            <div class="pg-row pg-toolrow">
+              <button type="button" id="pg-draw" class="">Draw crop</button>
+              <button type="button" id="pg-level" class="">Level line</button>
+              <button type="button" id="pg-left" class="" aria-label="Rotate left 90 degrees">↶ 90°</button>
+              <button type="button" id="pg-right" class="" aria-label="Rotate right 90 degrees">↷ 90°</button>
+              <button type="button" id="pg-flip" class="">Mirror</button>
+              <span class="pg-flex"></span>
+              <label class="pg-check">
+                <input type="checkbox" id="pg-guides" checked />
+                Grid
+              </label>
+              <label class="pg-check">
+                <input type="checkbox" id="pg-magnify" checked />
+                Loupe
+              </label>
+            </div>
+            <div class="pg-row pg-tools">
+              <button type="button" id="pg-full" class="">Full image</button>
+              <button type="button" id="pg-inset" class="">Inset 5%</button>
+              <button type="button" id="pg-wide" class="">Widen top</button>
+              <button type="button" id="pg-narrow" class="">Narrow top</button>
+              <button type="button" id="pg-square" class="">Square corners</button>
+            </div>
+            <div class="pg-feedback">
+              <div role="status" id="pg-status" aria-live="polite">Loading tools…</div>
+              <progress id="pg-progress" hidden></progress>
+              <button type="button" id="pg-cancel" class="" hidden>Cancel</button>
+            </div>
+          </div>
+          <aside class="pg-settings" aria-label="Adjustments">
+            <div class="pg-tabs">
+              <button data-tab="geometry" aria-pressed="true">Geometry</button>
+              <button data-tab="look">Finish</button>
+              <button data-tab="save">Export</button>
+            </div>
+            <div class="pg-panel" data-panel="geometry">
+              <h2>Align the edges</h2>
+              <p>
+                Drag each corner onto the subject. The top edge will become horizontal and the sides vertical.
+              </p>
+              <div class="pg-row">
+                <button type="button" id="pg-detect" class="accent">Find page</button>
+                <button type="button" id="pg-snap" class="">Snap edges</button>
+                <button type="button" id="pg-bounds" class="">Reset corners</button>
+              </div>
+              <details>
+                <summary>Detection settings</summary>
+                <label>
+                  Background
+                  <select id="pg-bed">
+                    <option value="auto">Sample outer edges</option>
+                    <option value="#ffffff">White</option>
+                    <option value="#000000">Black</option>
+                    <option value="custom">Pick a color</option>
+                  </select>
+                </label>
+                <label id="pg-colorLabel" hidden>
+                  Background color
+                  <input type="color" id="pg-bg" value="#ffffff" />
+                </label>
+                <label class="pg-range">
+                  Color tolerance
+                  <output for="pg-threshold" id="pg-thresholdVal">12</output>
+                  <input type="range" id="pg-threshold" min="3" max="140" step="1" value="12" />
+                </label>
+                <label class="pg-range">
+                  Minimum area (%)
+                  <output for="pg-minimum" id="pg-minimumVal">8</output>
+                  <input type="range" id="pg-minimum" min="0.2" max="20" step="0.2" value="8" />
+                </label>
+                <label class="pg-check">
+                  <input type="checkbox" id="pg-skew" checked />
+                  Allow perspective
+                </label>
+                <label class="pg-check">
+                  <input type="checkbox" id="pg-live" checked />
+                  Live detection
+                </label>
+                <p>
+                  Increase tolerance to ignore shadows. Live detection pauses when you edit a frame. Snap
+                  edges searches near your selection. Undo restores the previous frame.
+                </p>
+              </details>
+              <p>
+                Use Level line to trace a horizon or vertical edge. This levels the full photo and crops the
+                edges.
+              </p>
+              <details>
+                <summary>Precision controls</summary>
+                <label>
+                  Corner
+                  <select id="pg-corner">
+                    <option value="0">Top left</option>
+                    <option value="1">Top right</option>
+                    <option value="2">Bottom right</option>
+                    <option value="3">Bottom left</option>
+                  </select>
+                </label>
+                <div class="pg-pair">
+                  <label>
+                    X (px)
+                    <input id="pg-x" type="number" min="0" max="16000" step="0.1" value="0" />
+                  </label>
+                  <label>
+                    Y (px)
+                    <input id="pg-y" type="number" min="0" max="16000" step="0.1" value="0" />
+                  </label>
+                </div>
+                <p>
+                  Focus the source and use arrow keys to nudge the selected corner by one pixel. Hold Shift
+                  for ten.
+                </p>
+              </details>
+              <label class="pg-range">
+                Trim edges (%)
+                <output for="pg-trim" id="pg-trimVal">0</output>
+                <input type="range" id="pg-trim" min="0" max="20" step="0.1" value="0" />
+              </label>
+              <label>
+                Result proportions
+                <select id="pg-aspect">
+                  <option value="0">Estimate from edges</option>
+                  <option value="1">Square · 1 × 1</option>
+                  <option value="1.5">Landscape · 3 × 2</option>
+                  <option value="0.6666666666666666">Portrait · 2 × 3</option>
+                  <option value="1.3333333333333333">Landscape · 4 × 3</option>
+                  <option value="0.75">Portrait · 3 × 4</option>
+                  <option value="0.8">Portrait · 4 × 5</option>
+                  <option value="1.7777777777777777">Widescreen · 16 × 9</option>
+                  <option value="0.7070707070707071">A4 · Portrait</option>
+                  <option value="1.4142857142857144">A4 · Landscape</option>
+                  <option value="0.7727272727272727">US Letter · Portrait</option>
+                  <option value="custom">Custom ratio</option>
+                </select>
+              </label>
+              <div class="pg-pair" id="pg-ratio" hidden>
+                <label>
+                  Width units
+                  <input id="pg-rw" type="number" min="0.1" max="16000" step="0.01" value="3" />
+                </label>
+                <label>
+                  Height units
+                  <input id="pg-rh" type="number" min="0.1" max="16000" step="0.01" value="2" />
+                </label>
+              </div>
+              <p>
+                Choose the original print's proportions for accurate shape. Ratios stretch the selection to
+                fit.
+              </p>
+            </div>
+            <div class="pg-panel" data-panel="look" hidden>
+              <h2>Color &amp; detail</h2>
+              <div class="pg-row">
+                <button type="button" id="pg-clean" class="">Natural</button>
+                <button type="button" id="pg-restore" class="">Faded print</button>
+                <button type="button" id="pg-paper" class="">Document</button>
+              </div>
+              <label>
+                Treatment
+                <select id="pg-mode">
+                  <option value="color">Full color</option>
+                  <option value="mono">Grayscale</option>
+                  <option value="ink">Black ink</option>
+                </select>
+              </label>
+              <label class="pg-check">
+                <input type="checkbox" id="pg-auto" />
+                Auto levels by channel
+              </label>
+              <label class="pg-range">
+                Ink threshold
+                <output for="pg-cutoff" id="pg-cutoffVal">160</output>
+                <input type="range" id="pg-cutoff" min="0" max="255" step="1" value="160" />
+              </label>
+              <label class="pg-range">
+                Brightness
+                <output for="pg-light" id="pg-lightVal">0</output>
+                <input type="range" id="pg-light" min="-60" max="60" step="1" value="0" />
+              </label>
+              <label class="pg-range">
+                Contrast
+                <output for="pg-contrast" id="pg-contrastVal">0</output>
+                <input type="range" id="pg-contrast" min="-100" max="100" step="1" value="0" />
+              </label>
+              <label class="pg-range">
+                Saturation
+                <output for="pg-color" id="pg-colorVal">0</output>
+                <input type="range" id="pg-color" min="-100" max="100" step="1" value="0" />
+              </label>
+              <label class="pg-range">
+                Warmth
+                <output for="pg-warm" id="pg-warmVal">0</output>
+                <input type="range" id="pg-warm" min="-60" max="60" step="1" value="0" />
+              </label>
+              <label class="pg-range">
+                Sharpen
+                <output for="pg-sharp" id="pg-sharpVal">0</output>
+                <input type="range" id="pg-sharp" min="0" max="100" step="1" value="0" />
+              </label>
+            </div>
+            <div class="pg-panel" data-panel="save" hidden>
+              <h2>Output settings</h2>
+              <strong id="pg-dims"></strong>
+              <label>
+                File format
+                <select id="pg-format">
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG · Lossless</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label class="pg-range">
+                Quality (%)
+                <output for="pg-quality" id="pg-qualityVal">94</output>
+                <input type="range" id="pg-quality" min="10" max="100" step="1" value="94" />
+              </label>
+              <label>
+                Maximum long edge (px)
+                <input id="pg-size" type="number" min="0" max="16000" step="1" value="0" />
+              </label>
+              <p>
+                Use 0 for the calculated size. JPEG flattens transparency onto white. Exports omit original
+                metadata.
+              </p>
+              <label>
+                File prefix
+                <input type="text" id="pg-prefix" maxlength="60" placeholder="photo" />
+              </label>
+
+              <button type="button" id="pg-single" class="primary">Download image</button>
+
+              <h3>Reusable layout</h3>
+              <p>
+                Save the corners, orientation and finish for another image. Loading a plan scales the corners
+                to the current photo.
+              </p>
+              <div class="pg-row">
+                <button type="button" id="pg-savePlan" class="">Save plan</button>
+                <button type="button" id="pg-loadPlan" class="">Load plan</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="pg-guide" id="guide">
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/perspective-correction/">standalone editor</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/perspective-correction">
+              source code, tests and credits
+            </a>
+            . Both versions use the same
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/shared/photo-geometry">
+              image geometry library
+            </a>
+            . Host the tools on your own server with the included setup instructions.
+          </p>
+        </div>
+        <div>
+          <h2>How do I fix perspective in a photo?</h2>
+          <p>
+            Place the four corners on a rectangular subject, starting at the top left. The selected top and
+            bottom edges become horizontal and the sides vertical. Set the true width-to-height ratio when you
+            know it. Check the live result before export.
+          </p>
+        </div>
+        <div>
+          <h2>Can I straighten a building or a tilted horizon?</h2>
+          <p>
+            For a façade, follow two vertical edges and two horizontal edges with the selection. For a tilted
+            skyline, choose Level line and drag along a horizon or vertical reference. This resets the crop to
+            a centered, rotated rectangle inside the photo.
+          </p>
+        </div>
+        <div>
+          <h2>How do I flatten a document?</h2>
+          <p>
+            Photograph the entire flat page on a contrasting background, choose Find page and refine the
+            corners with the loupe. Choose A4 or US Letter if appropriate. The Document preset turns the page
+            into black and white. Adjust the ink threshold to keep fine strokes.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits of the correction?</h2>
+          <p>
+            A four-point projective transform straightens a flat region. It cannot recover hidden surfaces,
+            remove lens curvature or flatten bent book pages. Dimensions estimated from the edges are
+            approximate. Strong corrections can stretch detail.
+          </p>
+        </div>
+        <div>
+          <h2>Which files can I use?</h2>
+          <p>
+            Open JPEG, PNG or WebP up to 120 MB, 40 megapixels and 16,000 pixels per side. Save JPEG, PNG or
+            WebP where the browser supports encoding. Preview uses fewer pixels than export. Output is limited
+            to 40 megapixels. Large images need additional memory.
+          </p>
+        </div>
+        <div>
+          <h2>Can I save my adjustments?</h2>
+          <p>
+            Save a small JSON plan with corners, output proportions and finish. Load it on the same photo or a
+            new sheet to reuse the layout. Photos are separate from the plan.
+          </p>
+        </div>
+        <div>
+          <h2>Do you upload the photo?</h2>
+          <p>
+            The editor decodes and processes the image locally in a browser worker. The standalone version has
+            no account, analytics or cloud upload service.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Separate an album sheet with
+            <a href="https://opensource.photozonegraphy.com/photo-scan-splitter/">Photo Scan Splitter</a>
+            or combine corrected pages with
+            <a href="https://opensource.photozonegraphy.com/image-to-pdf/">Image to PDF</a>
+            . Compare versions and build a shortlist in
+            <a href="https://opensource.photozonegraphy.com/photo-culling/">PhotoZone Culling Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

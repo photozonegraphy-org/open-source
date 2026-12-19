@@ -1,0 +1,18 @@
+# PhotoZone Perspective Studio
+
+Website https://photozonegraphy.com/tools/perspective-correction
+Standalone https://opensource.photozonegraphy.com/perspective-correction/
+Source https://github.com/photozonegraphy-org/open-source/tree/main/perspective-correction
+
+Fix keystone distortion, level tilted photos and flatten angled documents with live four-point perspective correction. Export JPEG, PNG or WebP on your device.
+
+- Projective four-corner correction
+- Automatic page detection on contrasting backgrounds
+- Level using a horizontal or vertical reference line
+- Print ratios, custom proportions and black and white document cleanup
+- On-device edge snapping, corner magnification, undo, redo, keyboard nudges and JSON layout plans.
+- Trim, rotate, mirror, auto levels, adjust contrast and saturation, and choose grayscale or thresholded black ink.
+- One JPEG, PNG or WebP source up to 120 MB, 40 MP and 16,000 px per side. JPEG, PNG and supported WebP exports omit original metadata.
+- The standalone version has no upload service. The website version includes optional Save to Cloud. No sign-in is required to edit or download.
+
+Use flat surfaces and known proportions for accurate shape. The tool cannot remove lens curvature or recover hidden areas.

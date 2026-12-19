@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Photo Scan Splitter | Auto Crop Multiple Photos</title>
+    <meta
+      name="description"
+      content="Split a scan into up to 60 photos. Detect print edges, straighten each frame, restore faded colors and download separate images or a ZIP, all in your browser."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-scan-splitter/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo Scan Splitter technical summary"
+      href="https://opensource.photozonegraphy.com/photo-scan-splitter/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo Scan Splitter | Auto Crop Multiple Photos" />
+    <meta
+      property="og:description"
+      content="Split a scan into up to 60 photos. Detect print edges, straighten each frame, restore faded colors and download separate images or a ZIP, all in your browser."
+    />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-scan-splitter/" />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-scan-splitter/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Photo Scan Splitter showing an original photo and its adjusted result"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Scan Splitter | Auto Crop Multiple Photos" />
+    <meta
+      name="twitter:description"
+      content="Split a scan into up to 60 photos. Detect print edges, straighten each frame, restore faded colors and download separate images or a ZIP, all in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-scan-splitter/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Photo Scan Splitter",
+            "url": "https://opensource.photozonegraphy.com/photo-scan-splitter/",
+            "description": "Split a scan into up to 60 photos. Detect print edges, straighten each frame, restore faded colors and download separate images or a ZIP, all in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Modern browser with Web Workers and OffscreenCanvas",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "screenshot": "https://opensource.photozonegraphy.com/photo-scan-splitter/preview.png",
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-scan-splitter",
+            "featureList": [
+              "Detect up to 60 prints on a sheet",
+              "Automatic deskew and four-corner editing",
+              "Cut a contact sheet by rows, columns, margins and gutters",
+              "Batch ZIP export in custom order",
+              "Local edge snapping",
+              "Local preview and export",
+              "Downloadable JSON layouts",
+              "PNG, JPEG and WebP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Scan Splitter",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-scan-splitter",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I separate photos scanned together?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Place the prints apart on a plain surface and leave a visible border around them. Open one scan. PhotoZone samples the background, finds separate regions and estimates a straight rectangle for each. Inspect the numbered outlines and adjust the corners before downloading."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if detection misses a print?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Lower the color tolerance for faint edges or set the background color manually. Raise the minimum area to filter dust. Use Draw frame for touching or overlapping photos. A grid with margins and gaps works well for a regular contact sheet."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I adjust photos separately?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select a thumbnail, rotate or mirror it, adjust the crop and choose a finish. Use Copy finish to all frames for consistent color. Reorder the strip to set the filenames in your ZIP."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many pictures can I export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Create up to 60 frames from one image. Download the selected print or the entire sequence in a ZIP. ZIP contents are limited to 256 MB. Download individual prints for larger jobs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files can I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open JPEG, PNG or WebP up to 120 MB, 40 megapixels and 16,000 pixels per side. Save JPEG, PNG or WebP where the browser supports encoding. Preview uses fewer pixels than export. Output is limited to 40 megapixels. Large images need additional memory."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I save my adjustments?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save a small JSON plan with corners, output proportions and finish. Load it on the same photo or a new sheet to reuse the layout. Photos are separate from the plan."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you upload the photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor decodes and processes the image locally in a browser worker. The standalone version has no account, analytics or cloud upload service."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Scan Splitter",
+                "item": "https://opensource.photozonegraphy.com/photo-scan-splitter/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../shared/photo-geometry/studio.css?v=1" />
+    <script defer src="../film-negative-converter/vendor/jszip/jszip.min.js"></script>
+    <script defer src="../shared/photo-geometry/geometry.js?v=1"></script>
+    <script defer src="../shared/photo-geometry/worker.js?v=1"></script>
+    <script defer src="../shared/photo-geometry/studio.js?v=1"></script>
+  </head>
+  <body class="pg-page">
+    <main class="pg-shell">
+      <div class="pg-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-scan-splitter">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-scan-splitter">
+          GitHub ↗
+        </a>
+      </div>
+      <header class="pg-heading">
+        <div>
+          <h1>Photo Scan Splitter</h1>
+          <p>Separate a sheet of prints into individual photos.</p>
+        </div>
+        <small>On-device processing · No sign-in required</small>
+      </header>
+      <noscript>Enable JavaScript to use this editor.</noscript>
+      <section id="pg" data-tool="split" aria-label="Photo editor" aria-busy="true">
+        <input
+          type="file"
+          hidden
+          id="pg-file"
+          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+        />
+        <input type="file" hidden id="pg-plan" accept=".json" />
+        <div class="pg-row pg-filebar">
+          <button type="button" id="pg-open" class="primary">Open scan</button>
+          <button type="button" id="pg-demo" class="">Example</button>
+          <button type="button" id="pg-clear" class="">Clear</button>
+          <span id="pg-fileinfo">Preparing example…</span>
+          <button type="button" id="pg-undo" class="">Undo</button>
+          <button type="button" id="pg-redo" class="">Redo</button>
+          <button type="button" id="pg-reset" class="">Reset</button>
+
+          <button type="button" id="pg-export" class="primary">Download ZIP</button>
+        </div>
+        <div class="pg-body">
+          <div class="pg-work">
+            <div class="pg-row pg-view">
+              <button type="button" id="pg-both" class="">Side by side</button>
+              <button type="button" id="pg-in" class="">Source</button>
+              <button type="button" id="pg-out" class="">Result</button>
+              <span class="pg-flex"></span>
+              <button type="button" id="pg-minus" class="" aria-label="Zoom out">−</button>
+              <button type="button" id="pg-fit" class="">Fit</button>
+              <button type="button" id="pg-plus" class="" aria-label="Zoom in">+</button>
+              <button type="button" id="pg-pan" class="">Pan</button>
+              <button type="button" id="pg-expand" class="">Expand</button>
+            </div>
+            <div class="pg-stage" id="pg-stage">
+              <div class="pg-frame" id="pg-before">
+                <div class="pg-caption">
+                  <b>Scan</b>
+                  <span id="pg-z1"></span>
+                </div>
+                <canvas
+                  id="pg-source"
+                  aria-label="Source image. Drag corners or select a point and use the arrow keys."
+                  tabindex="0"
+                ></canvas>
+                <canvas id="pg-loupe" width="160" height="160" hidden aria-label="Magnified corner"></canvas>
+              </div>
+              <div class="pg-frame" id="pg-after">
+                <div class="pg-caption">
+                  <b>Selected print</b>
+                  <span id="pg-z2"></span>
+                </div>
+                <canvas
+                  id="pg-result"
+                  aria-label="Live result. Scroll to zoom or drag to pan."
+                  tabindex="0"
+                ></canvas>
+              </div>
+            </div>
+            <div class="pg-row pg-toolrow">
+              <button type="button" id="pg-draw" class="">Draw frame</button>
+              <button type="button" id="pg-delete" class="">Remove</button>
+              <button type="button" id="pg-left" class="" aria-label="Rotate left 90 degrees">↶ 90°</button>
+              <button type="button" id="pg-right" class="" aria-label="Rotate right 90 degrees">↷ 90°</button>
+              <button type="button" id="pg-flip" class="">Mirror</button>
+              <span class="pg-flex"></span>
+              <label class="pg-check">
+                <input type="checkbox" id="pg-guides" />
+                Grid
+              </label>
+              <label class="pg-check">
+                <input type="checkbox" id="pg-magnify" checked />
+                Loupe
+              </label>
+            </div>
+            <div class="pg-row pg-order">
+              <button type="button" id="pg-prev" class="" aria-label="Previous frame">←</button>
+              <strong id="pg-count">Frames</strong>
+              <button type="button" id="pg-next" class="" aria-label="Next frame">→</button>
+              <span class="pg-flex"></span>
+              <button type="button" id="pg-earlier" class="">Move earlier</button>
+              <button type="button" id="pg-later" class="">Move later</button>
+            </div>
+            <div id="pg-strip" aria-label="Detected prints"></div>
+            <div class="pg-feedback">
+              <div role="status" id="pg-status" aria-live="polite">Loading tools…</div>
+              <progress id="pg-progress" hidden></progress>
+              <button type="button" id="pg-cancel" class="" hidden>Cancel</button>
+            </div>
+          </div>
+          <aside class="pg-settings" aria-label="Adjustments">
+            <div class="pg-tabs">
+              <button data-tab="geometry" aria-pressed="true">Frames</button>
+              <button data-tab="look">Finish</button>
+              <button data-tab="save">Export</button>
+            </div>
+            <div class="pg-panel" data-panel="geometry">
+              <h2>Find prints</h2>
+              <p>
+                Leave space between prints. Drag a corner to refine the selection, or drag inside to move it.
+              </p>
+              <div class="pg-row">
+                <button type="button" id="pg-detect" class="accent">Detect prints</button>
+                <button type="button" id="pg-snap" class="">Snap edges</button>
+              </div>
+              <details open>
+                <summary>Detection settings</summary>
+                <label>
+                  Background
+                  <select id="pg-bed">
+                    <option value="auto">Sample outer edges</option>
+                    <option value="#ffffff">White</option>
+                    <option value="#000000">Black</option>
+                    <option value="custom">Pick a color</option>
+                  </select>
+                </label>
+                <label id="pg-colorLabel" hidden>
+                  Background color
+                  <input type="color" id="pg-bg" value="#ffffff" />
+                </label>
+                <label class="pg-range">
+                  Color tolerance
+                  <output for="pg-threshold" id="pg-thresholdVal">12</output>
+                  <input type="range" id="pg-threshold" min="3" max="140" step="1" value="12" />
+                </label>
+                <label class="pg-range">
+                  Minimum area (%)
+                  <output for="pg-minimum" id="pg-minimumVal">1</output>
+                  <input type="range" id="pg-minimum" min="0.2" max="20" step="0.2" value="1" />
+                </label>
+                <label class="pg-check">
+                  <input type="checkbox" id="pg-skew" />
+                  Allow perspective
+                </label>
+                <label class="pg-check">
+                  <input type="checkbox" id="pg-live" checked />
+                  Live detection
+                </label>
+                <p>
+                  Increase tolerance to ignore shadows. Live detection pauses when you edit a frame. Snap
+                  edges searches near your selection. Undo restores the previous frame.
+                </p>
+              </details>
+              <details>
+                <summary>Split an even grid</summary>
+                <div class="pg-pair">
+                  <label>
+                    Columns
+                    <input id="pg-cols" type="number" min="1" max="60" step="1" value="2" />
+                  </label>
+                  <label>
+                    Rows
+                    <input id="pg-rows" type="number" min="1" max="60" step="1" value="2" />
+                  </label>
+                  <label>
+                    Margin (px)
+                    <input id="pg-margin" type="number" min="0" max="8000" step="1" value="0" />
+                  </label>
+                  <label>
+                    Gap (px)
+                    <input id="pg-gap" type="number" min="0" max="8000" step="1" value="0" />
+                  </label>
+                </div>
+                <button type="button" id="pg-grid" class="">Create grid</button>
+              </details>
+              <details>
+                <summary>Precision controls</summary>
+                <label>
+                  Corner
+                  <select id="pg-corner">
+                    <option value="0">Top left</option>
+                    <option value="1">Top right</option>
+                    <option value="2">Bottom right</option>
+                    <option value="3">Bottom left</option>
+                  </select>
+                </label>
+                <div class="pg-pair">
+                  <label>
+                    X (px)
+                    <input id="pg-x" type="number" min="0" max="16000" step="0.1" value="0" />
+                  </label>
+                  <label>
+                    Y (px)
+                    <input id="pg-y" type="number" min="0" max="16000" step="0.1" value="0" />
+                  </label>
+                </div>
+                <p>
+                  Focus the source and use arrow keys to nudge the selected corner by one pixel. Hold Shift
+                  for ten.
+                </p>
+              </details>
+              <label class="pg-range">
+                Trim edges (%)
+                <output for="pg-trim" id="pg-trimVal">0</output>
+                <input type="range" id="pg-trim" min="0" max="20" step="0.1" value="0" />
+              </label>
+              <button type="button" id="pg-allTrim" class="">Apply trim to all prints</button>
+              <label>
+                Result proportions
+                <select id="pg-aspect">
+                  <option value="0">Estimate from edges</option>
+                  <option value="1">Square · 1 × 1</option>
+                  <option value="1.5">Landscape · 3 × 2</option>
+                  <option value="0.6666666666666666">Portrait · 2 × 3</option>
+                  <option value="1.3333333333333333">Landscape · 4 × 3</option>
+                  <option value="0.75">Portrait · 3 × 4</option>
+                  <option value="0.8">Portrait · 4 × 5</option>
+                  <option value="1.7777777777777777">Widescreen · 16 × 9</option>
+                  <option value="0.7070707070707071">A4 · Portrait</option>
+                  <option value="1.4142857142857144">A4 · Landscape</option>
+                  <option value="0.7727272727272727">US Letter · Portrait</option>
+                  <option value="custom">Custom ratio</option>
+                </select>
+              </label>
+              <div class="pg-pair" id="pg-ratio" hidden>
+                <label>
+                  Width units
+                  <input id="pg-rw" type="number" min="0.1" max="16000" step="0.01" value="3" />
+                </label>
+                <label>
+                  Height units
+                  <input id="pg-rh" type="number" min="0.1" max="16000" step="0.01" value="2" />
+                </label>
+              </div>
+              <p>
+                Choose the original print's proportions for accurate shape. Ratios stretch the selection to
+                fit.
+              </p>
+            </div>
+            <div class="pg-panel" data-panel="look" hidden>
+              <h2>Color &amp; detail</h2>
+              <div class="pg-row">
+                <button type="button" id="pg-clean" class="">Natural</button>
+                <button type="button" id="pg-restore" class="">Faded print</button>
+                <button type="button" id="pg-paper" class="">Document</button>
+              </div>
+              <label>
+                Treatment
+                <select id="pg-mode">
+                  <option value="color">Full color</option>
+                  <option value="mono">Grayscale</option>
+                  <option value="ink">Black ink</option>
+                </select>
+              </label>
+              <label class="pg-check">
+                <input type="checkbox" id="pg-auto" />
+                Auto levels by channel
+              </label>
+              <label class="pg-range">
+                Ink threshold
+                <output for="pg-cutoff" id="pg-cutoffVal">160</output>
+                <input type="range" id="pg-cutoff" min="0" max="255" step="1" value="160" />
+              </label>
+              <label class="pg-range">
+                Brightness
+                <output for="pg-light" id="pg-lightVal">0</output>
+                <input type="range" id="pg-light" min="-60" max="60" step="1" value="0" />
+              </label>
+              <label class="pg-range">
+                Contrast
+                <output for="pg-contrast" id="pg-contrastVal">0</output>
+                <input type="range" id="pg-contrast" min="-100" max="100" step="1" value="0" />
+              </label>
+              <label class="pg-range">
+                Saturation
+                <output for="pg-color" id="pg-colorVal">0</output>
+                <input type="range" id="pg-color" min="-100" max="100" step="1" value="0" />
+              </label>
+              <label class="pg-range">
+                Warmth
+                <output for="pg-warm" id="pg-warmVal">0</output>
+                <input type="range" id="pg-warm" min="-60" max="60" step="1" value="0" />
+              </label>
+              <label class="pg-range">
+                Sharpen
+                <output for="pg-sharp" id="pg-sharpVal">0</output>
+                <input type="range" id="pg-sharp" min="0" max="100" step="1" value="0" />
+              </label>
+              <button type="button" id="pg-apply" class="accent">Copy finish to all frames</button>
+            </div>
+            <div class="pg-panel" data-panel="save" hidden>
+              <h2>Output settings</h2>
+              <strong id="pg-dims"></strong>
+              <label>
+                File format
+                <select id="pg-format">
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG · Lossless</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label class="pg-range">
+                Quality (%)
+                <output for="pg-quality" id="pg-qualityVal">94</output>
+                <input type="range" id="pg-quality" min="10" max="100" step="1" value="94" />
+              </label>
+              <label>
+                Maximum long edge (px)
+                <input id="pg-size" type="number" min="0" max="16000" step="1" value="0" />
+              </label>
+              <p>
+                Use 0 for the calculated size. JPEG flattens transparency onto white. Exports omit original
+                metadata.
+              </p>
+              <label>
+                File prefix
+                <input type="text" id="pg-prefix" maxlength="60" placeholder="photo" />
+              </label>
+              <label>
+                Start numbering at
+                <input id="pg-start" type="number" min="1" max="99999" step="1" value="1" />
+              </label>
+              <button type="button" id="pg-single" class="primary">Download selected print</button>
+              <p>
+                ZIP and Cloud include all frames in strip order. Keep compressed files within 256 MB per
+                archive.
+              </p>
+              <h3>Reusable layout</h3>
+              <p>
+                Save the corners, orientation and finish for another image. Loading a plan scales the corners
+                to the current photo.
+              </p>
+              <div class="pg-row">
+                <button type="button" id="pg-savePlan" class="">Save plan</button>
+                <button type="button" id="pg-loadPlan" class="">Load plan</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section class="pg-guide" id="guide">
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/photo-scan-splitter/">standalone editor</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-scan-splitter">
+              source code, tests and credits
+            </a>
+            . Both versions use the same
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/shared/photo-geometry">
+              image geometry library
+            </a>
+            . Host the tools on your own server with the included setup instructions.
+          </p>
+        </div>
+        <div>
+          <h2>How do I separate photos scanned together?</h2>
+          <p>
+            Place the prints apart on a plain surface and leave a visible border around them. Open one scan.
+            PhotoZone samples the background, finds separate regions and estimates a straight rectangle for
+            each. Inspect the numbered outlines and adjust the corners before downloading.
+          </p>
+        </div>
+        <div>
+          <h2>What if detection misses a print?</h2>
+          <p>
+            Lower the color tolerance for faint edges or set the background color manually. Raise the minimum
+            area to filter dust. Use Draw frame for touching or overlapping photos. A grid with margins and
+            gaps works well for a regular contact sheet.
+          </p>
+        </div>
+        <div>
+          <h2>Can I adjust photos separately?</h2>
+          <p>
+            Select a thumbnail, rotate or mirror it, adjust the crop and choose a finish. Use Copy finish to
+            all frames for consistent color. Reorder the strip to set the filenames in your ZIP.
+          </p>
+        </div>
+        <div>
+          <h2>How many pictures can I export?</h2>
+          <p>
+            Create up to 60 frames from one image. Download the selected print or the entire sequence in a
+            ZIP. ZIP contents are limited to 256 MB. Download individual prints for larger jobs.
+          </p>
+        </div>
+        <div>
+          <h2>Which files can I use?</h2>
+          <p>
+            Open JPEG, PNG or WebP up to 120 MB, 40 megapixels and 16,000 pixels per side. Save JPEG, PNG or
+            WebP where the browser supports encoding. Preview uses fewer pixels than export. Output is limited
+            to 40 megapixels. Large images need additional memory.
+          </p>
+        </div>
+        <div>
+          <h2>Can I save my adjustments?</h2>
+          <p>
+            Save a small JSON plan with corners, output proportions and finish. Load it on the same photo or a
+            new sheet to reuse the layout. Photos are separate from the plan.
+          </p>
+        </div>
+        <div>
+          <h2>Do you upload the photo?</h2>
+          <p>
+            The editor decodes and processes the image locally in a browser worker. The standalone version has
+            no account, analytics or cloud upload service.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Correct a single page in
+            <a href="https://opensource.photozonegraphy.com/perspective-correction/">Perspective Studio</a>
+            or invert scanned negatives in
+            <a href="https://opensource.photozonegraphy.com/film-negative-converter/">Film Negative Lab</a>
+            . Compare versions and build a shortlist in
+            <a href="https://opensource.photozonegraphy.com/photo-culling/">PhotoZone Culling Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

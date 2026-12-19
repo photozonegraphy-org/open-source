@@ -182,6 +182,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Match the colors",
       "Export a 3D LUT",
     ],
+    "photo-scan-splitter": [
+      "Open a sheet of prints",
+      "Find separate edges",
+      "Straighten each print",
+      "Save numbered files",
+    ],
+    "perspective-correction": [
+      "Mark the corners",
+      "Trace the façade",
+      "Align the verticals",
+      "Export the correction",
+    ],
     "photo-culling": [
       "Group similar photos",
       "Find faces on device",
@@ -1417,6 +1429,57 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         repeat(5, i => rect(39+36*i, 155, 33, 16, () => f(1+i*.6,2+i*.6) > .5 ? light[i] : cold[i], 3)) +
         text(259, 168, ".CUBE", 13, ink);
       route = [[0, 71, 71],[1.5, 99, 162, 1],[2.1, 60, 78, 1],[7.6, 302, 78],[8.7, 259, 165, 1]];
+    };
+    features["photo-scan-splitter"] = () => {
+      frame = 5.8;
+      const palettes = [
+        ["#b2e4f1", "#4487a5", "#154461"],
+        ["#ffddaf", "#e0825e", "#8b3e43"],
+        ["#bdd9ff", "#577bac", "#252e62"],
+        ["#d9ebb9", "#66a67d", "#145353"],
+      ];
+      scene = g(rect(61, 7, 218, 154, "#e9eff3", 4, "#b4c6cd"), null, () => 1 - f(3, 5)) +
+        repeat(4, (i) => {
+          const [sky, ridge, ground] = palettes[i];
+          const phase = () => f(3 + i * .33, 5.5 + i * .35);
+          const side = i % 2 ? 1 : -1;
+          const split = () => at(170 + side * (50 + 12 * phase()) - 33 * f(6.6, 8),
+            84 + (i < 2 ? -1 : 1) * (35 + 4 * phase()), 1 + .12 * phase(),
+            (1 - phase()) * [-5, 4, 3, -3][i]);
+          return g(
+            rect(-43, -28, 86, 56, sky, 2) + dot(21, -13, 8, white) +
+            path("M-43 3L-20 -18L5 3L23 -7L43 6V28H-43Z", "none", 0, ridge) +
+            path("M-43 8Q-18 2 3 14T43 11V28H-43Z", "none", 0, ground) +
+            g(rect(-44,-29,88,58,"none",2,"#00654c") +
+              repeat(4, j => dot(j%2 ? 44 : -44, j<2 ? -29 : 29, 2.6, white, "#00654c")), null, show(1.65 + i*.35, 6.6)) +
+            g(text(-32, -12, String(i+1), 12, ink), null, show(4.9 + i*.3)), split);
+        }) + scanner(61, 8, 218, 150, .6, 3.3) +
+        g(rect(259, 62, 65, 42, "#00674e", 6) + text(291, 88, "ZIP", 15, white), null, show(7)) +
+        complete(314, 55, 8.55);
+      route = [[0, 39, 98], [1, 86, 44, 1], [3, 206, 118], [4.5, 218, 118, 1],
+        [6, 232, 123], [8.1, 291, 88, 1], [9, 309, 111]];
+    };
+    features["perspective-correction"] = () => {
+      frame = 5.7;
+      const point = (x, y) => {
+        const k = 1 - f(3.5, 7.4);
+        return [170 + x * (1 - (74 - y) * .0021 * k) + (y - 76)*.13*k, y - x*.103*k];
+      };
+      const shape = (pts, color, stroke="none") =>
+        path(() => "M" + pts.map(p => point(...p).join(" ")).join("L") + "Z", stroke, 1.5, color);
+      const corners = [[-99,25], [99,25], [99,153], [-99,153]];
+      scene = rect(23, 3, 294, 171, "#d6eaf1", 6) + dot(276, 32, 19, white) +
+        rect(23, 150, 294, 24, "#93b8b7", 2) +
+        shape(corners, "#f8e2c7") + shape([[-103,20],[103,20],[103,31],[-103,31]], ink) +
+        repeat(12, i => {
+          const x = -83 + i%4 * 46, y = 42 + Math.floor(i/4)*38;
+          return shape([[x,y],[x+28,y],[x+28,y+24],[x,y+24]], "#376078", white);
+        }) +
+        g(shape(corners, "none", "#007a58"), null, show(2.6,8)) +
+        repeat(4, i => g(dot(() => point(...corners[i])[0], () => point(...corners[i])[1], 5, white, "#007557"), null, show(.55+i*.7,8))) +
+        complete(295, 144, 8.1);
+      route = [[0, 36, 107], [.7, 76, 35, 1], [1.4, 252, 15, 1],
+        [2, 295, 142, 1], [2.7, 64, 163, 1], [4.8, 67, 157], [7.4, 71, 153], [8.3, 285, 143, 1]];
     };
     features["photo-culling"] = () => {
       frame = 5.1;

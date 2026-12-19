@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Scan Splitter and Perspective Studio
+
+Added automatic separation of scanned prints, grid slicing, ordered ZIP downloads, perspective correction, straightening with a reference line and reusable layouts. Both tools share local processing, preview and export code, with interactive examples, technical documentation and directory animations.
+
 ## Unreleased — PhotoZone Culling Studio
 
 Added local review of up to 500 frames with exact duplicate checks, burst grouping, synchronized comparison, optional face close-ups and target-size shortlists. Export originals, JPEG proofs, PDF contact sheets, CSV reports, review files and RAW sidecar ratings. Includes a sample shoot, directory animation and browser and image benchmarks.
