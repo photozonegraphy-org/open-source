@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI Light Pollution Remover
+
+Added local neural and statistical skyglow estimation, optional sky segmentation, live comparison, sample and mask brushes, cropping, resizing and high-depth export. Includes training code, browser checks and archive benchmarks.
+
 ## Unreleased — Live Milky Way previews
 
 Milky Way Stacker now updates as you edit, reuses registration and the optional sky model, keeps brush strokes and zoom in place, and waits for the final working image before allowing export.

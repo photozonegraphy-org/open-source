@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free AI Light Pollution Remover for Night Photos | PhotoZone Graphy</title>
+    <meta
+      name="description"
+      content="Reduce skyglow and orange color casts in night photos. Preview local AI correction, mask the foreground, crop, resize and export 16-bit PNG in your browser."
+    />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/ai-light-pollution-remover/" />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      href="https://opensource.photozonegraphy.com/ai-light-pollution-remover/llms.txt"
+      title="Light pollution removal technical reference"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free AI Light Pollution Remover for Night Photos | PhotoZone Graphy" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/ai-light-pollution-remover/" />
+    <meta
+      property="og:description"
+      content="Reduce skyglow and orange color casts in night photos. Preview local AI correction, mask the foreground, crop, resize and export 16-bit PNG in your browser."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/ai-light-pollution-remover/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Comparison of a simulated night sky before and after skyglow correction"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Free AI Light Pollution Remover for Night Photos | PhotoZone Graphy"
+    />
+    <meta
+      name="twitter:description"
+      content="Reduce skyglow and orange color casts in night photos. Preview local AI correction, mask the foreground, crop, resize and export 16-bit PNG in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/ai-light-pollution-remover/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/ai-light-pollution-remover/#editor",
+            "name": "PhotoZone AI Light Pollution Remover",
+            "description": "Reduce skyglow and orange color casts in night photos. Preview local AI correction, mask the foreground, crop, resize and export 16-bit PNG in your browser.",
+            "url": "https://opensource.photozonegraphy.com/ai-light-pollution-remover/",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Modern browser with Web Workers, OffscreenCanvas and WebAssembly",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Local neural sky glow estimation",
+              "Four background models",
+              "Live comparison and removed light map",
+              "Optional landscape sky segmentation",
+              "Manual protection and inclusion brushes",
+              "Adjustable sample weights and exclusions",
+              "Exposure, stretch and color adjustments",
+              "Interactive cropping and resizing",
+              "Luminance histogram",
+              "16-bit PNG, JPEG and WebP export",
+              "CSV background sample report"
+            ],
+            "screenshot": "https://opensource.photozonegraphy.com/ai-light-pollution-remover/preview.png",
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-light-pollution-remover"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "AI Light Pollution Remover",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-light-pollution-remover",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-light-pollution-remover/LICENSE",
+            "runtimePlatform": "Web browser"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I remove light pollution from a night photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a photo, drop it on the editor or paste it. Start with the automatic correction. Move the divider across a faint sky feature. Use Glow removal for overall strength and Uniform glow for a haze covering the entire sky. If a city skyline is visible, choose Sky and mask the land."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the AI do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A small neural network trained on simulated patches estimates the amount and color of glow in dim sky samples. The editor fits a smooth surface to those estimates. The optional AI sky detector separates a landscape from the sky and downloads about 55 MB including its runtime. Enable it once. New photos and AI exposure changes trigger detection automatically."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I keep the Milky Way, stars and foreground intact?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Inspect Removed glow. If you recognize dust lanes or nebulae, reduce the strength or try Faint detail. Protect leaves an area unchanged when adjustments are limited to the sky. Exclude samples keeps bright objects out of the background fit. Anchor marks a clean patch of sky. All of these controls update the preview automatically."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which method works best for skyglow?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Try a plane for a one-directional gradient, a quadratic surface for a broad dome and Local gradient for uneven lighting. The neural estimator also adjusts the contribution of textured patches. Use Samples to review which areas influence the fit and the histogram to check for crushed shadows."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can it restore detail hidden by city lights?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The tool estimates an additive background. It cannot recover clipped details or distinguish every real astronomical feature from pollution. Moonlight, airglow and bright nebulae can resemble a gradient. Compare with the original and keep your source file. This editor is for photographic use."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I crop, resize and save?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Drag the crop corners or enter exact pixel bounds. Set an aspect ratio or use free cropping. In Export, enter the dimensions, set the file type and choose Download. The preview uses a smaller working copy for responsiveness. The export reprocesses the crop from the decoded source at the selected dimensions, up to 24 MP and 16,000 pixels per side."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I edit RAW or FITS images?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JPEG, WebP, PNG including non-interlaced 16-bit PNG, supported LibRaw camera files or unsigned monochrome 16-bit FITS with BZERO 32768 and BSCALE 1. Camera and compression support varies. Check the working dimensions shown beside the filename. Very large browser images may be reduced on import. PNG preserves intermediate levels and transparency. JPEG flattens transparency onto black."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the editor upload my photographs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Image analysis, AI and export rendering run on this device. Optional sky detection and camera decoding request software assets on demand. The standalone page has no cloud upload or analytics. Closing it discards the editing session."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "AI Light Pollution Remover",
+                "item": "https://opensource.photozonegraphy.com/ai-light-pollution-remover/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./src/style.css?v=1" />
+    <script defer src="./src/model.js?v=1"></script>
+    <script defer src="./src/engine.js?v=1"></script>
+    <script defer src="./src/codec.js?v=1"></script>
+    <script defer src="./src/worker.js?v=1"></script>
+    <script defer src="./src/app.js?v=1"></script>
+  </head>
+  <body class="lg-page">
+    <main class="lg-shell">
+      <div class="lg-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/ai-light-pollution-remover">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-light-pollution-remover">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lg-head">
+        <div>
+          <h1>AI Light Pollution Remover</h1>
+          <p>Reduce skyglow and color casts in a single night photograph.</p>
+        </div>
+        <small>On-device processing · Open source</small>
+      </div>
+      <noscript>Enable JavaScript to process photos on your device.</noscript>
+      <section id="night" aria-label="Light pollution editor">
+        <div class="lg-bar">
+          <button class="fill" id="open">Open photo</button>
+          <input
+            id="file"
+            type="file"
+            hidden
+            accept=".jpg,.jpeg,.webp,.png,.fits,.fit,.fts,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.raf,.pef,.srw"
+          />
+          <button id="example">Example</button>
+          <button id="clear">Clear</button>
+          <span id="filename">Drop a night photo here</span>
+          <button id="undo" title="Undo (Ctrl or Command + Z)">Undo</button>
+          <button id="redo">Redo</button>
+          <button id="reset">Reset</button>
+          <button id="download" class="fill" disabled>Download PNG</button>
+        </div>
+        <div class="lg-layout">
+          <div class="lg-left">
+            <div class="lg-bar views">
+              <button data-view="Compare" aria-pressed="true">Compare</button>
+              <button data-view="Result">Result</button>
+              <button data-view="Original">Original</button>
+              <button data-view="Glow">Removed glow</button>
+              <button data-view="Sky">Sky</button>
+              <button data-view="Samples">Samples</button>
+              <span class="push"></span>
+              <button id="minus" aria-label="Zoom out">−</button>
+              <button id="fit">Fit</button>
+              <button id="plus" aria-label="Zoom in">+</button>
+              <button id="actual">2×</button>
+              <button id="expand">Expand</button>
+            </div>
+            <div id="stage">
+              <canvas
+                id="viewport"
+                tabindex="0"
+                aria-label="Live comparison. Drag the divider or use the comparison slider. Zoom with plus or minus. Use arrow keys to pan."
+              ></canvas>
+              <span id="badge">Loading example…</span>
+              <span id="rightBadge" hidden>Corrected</span>
+              <span class="lg-brush" id="ring" hidden></span>
+            </div>
+            <div id="splitRow" class="lg-bar">
+              <label for="split">Original</label>
+              <input id="split" type="range" aria-label="Comparison divider" min="0" max="100" value="50" />
+              <label for="split">Corrected</label>
+            </div>
+            <div class="lg-bar readout">
+              <span id="status" role="status">Preparing the editor…</span>
+              <button id="cancel" hidden>Cancel</button>
+            </div>
+            <div class="lg-bar" id="metrics"></div>
+            <div class="lp-hist">
+              <div>
+                <strong>Luminance</strong>
+                <small>
+                  Gray · original
+                  <br />
+                  Teal · preview
+                </small>
+              </div>
+              <canvas id="hist" aria-label="Luminance histogram of the visible crop"></canvas>
+            </div>
+          </div>
+          <aside>
+            <div class="lg-tabs">
+              <button data-tab="remove" aria-pressed="true">Glow</button>
+              <button data-tab="sky">Sky</button>
+              <button data-tab="develop">Develop</button>
+              <button data-tab="crop">Crop</button>
+              <button data-tab="export">Export</button>
+            </div>
+            <div class="lg-options" id="remove">
+              <label>
+                Correction method
+                <select id="mode">
+                  <option value="ai">PhotoZone AI · adaptive field</option>
+                  <option value="local">Local gradient</option>
+                  <option value="quad">Curved sky · quadratic</option>
+                  <option value="plane">Simple gradient · plane</option>
+                </select>
+              </label>
+              <div class="lg-bar presets">
+                <button data-preset="gentle">Faint detail</button>
+                <button data-preset="city">City glow</button>
+                <button data-preset="moon">Moonlight</button>
+                <button data-preset="cast">Color cast</button>
+              </div>
+              <div data-controls="strength color uniform star"></div>
+              <label>
+                <input id="adaptive" type="checkbox" />
+                Reduce correction on complex skies
+              </label>
+              <details>
+                <summary>Background model</summary>
+                <div data-controls="smooth density protect floor"></div>
+                <p>
+                  Inspect Removed glow for lost sky detail. Paint over bright objects with Exclude samples, or
+                  use Anchor to mark clean background.
+                </p>
+                <button id="inspectSamples">Inspect samples</button>
+              </details>
+              <p id="modelNote"></p>
+            </div>
+            <div class="lg-options" id="sky" hidden>
+              <button id="detect" aria-pressed="false">Enable AI sky mask</button>
+              <p>
+                Optional landscape detector · about 55 MB on first use. Once enabled, it follows new images
+                and AI exposure edits.
+              </p>
+              <div data-controls="skyEV edge horizon feather"></div>
+              <h2>Mask and samples</h2>
+              <div class="lg-bar presets">
+                <button data-tool="pan" aria-pressed="true">Pan</button>
+                <button data-tool="protect">Protect</button>
+                <button data-tool="include">Add sky</button>
+                <button data-tool="exclude">Exclude samples</button>
+                <button data-tool="pin">Anchor</button>
+              </div>
+              <p id="tip"></p>
+              <div data-controls="radius"></div>
+              <div class="lg-bar">
+                <button id="clearBrush">Clear strokes</button>
+                <button id="clearPins">Clear anchors</button>
+              </div>
+            </div>
+            <div class="lg-options" id="develop" hidden>
+              <label>
+                <input type="checkbox" id="skyOnly" />
+                Apply adjustments to sky only
+              </label>
+              <div data-controls="ev contrast black stretch sat temp tint"></div>
+              <button id="neutral">Reset adjustments</button>
+            </div>
+            <div class="lg-options" id="crop" hidden>
+              <h2>Crop the photograph</h2>
+              <p>
+                Drag the corners to trim, or drag inside to reposition. Use the fields for exact pixel bounds.
+              </p>
+              <label>
+                Aspect ratio
+                <select id="ratio">
+                  <option value="free">Free</option>
+                  <option value="source">Original ratio</option>
+                  <option>1:1</option>
+                  <option>3:2</option>
+                  <option>2:3</option>
+                  <option>4:5</option>
+                  <option>5:4</option>
+                  <option>4:3</option>
+                  <option>16:9</option>
+                  <option>9:16</option>
+                  <option>21:9</option>
+                </select>
+              </label>
+              <div class="lp-grid">
+                <label>
+                  Left
+                  <input id="left" type="number" min="0" />
+                </label>
+                <label>
+                  Top
+                  <input id="top" type="number" min="0" />
+                </label>
+                <label>
+                  Width
+                  <input id="cw" type="number" min="1" />
+                </label>
+                <label>
+                  Height
+                  <input id="ch" type="number" min="1" />
+                </label>
+              </div>
+              <div class="lg-bar">
+                <button id="full">Full frame</button>
+                <button id="center">Center crop</button>
+              </div>
+              <p>Correction uses the entire original sky so cropping keeps the same colors.</p>
+              <button id="toExport">Resize and export →</button>
+            </div>
+            <div class="lg-options" id="export" hidden>
+              <h2>Output size</h2>
+              <div class="lp-grid">
+                <label>
+                  Width (px)
+                  <input id="ow" type="number" min="1" max="16000" />
+                </label>
+                <label>
+                  Height (px)
+                  <input id="oh" type="number" min="1" max="16000" />
+                </label>
+              </div>
+              <label>
+                <input type="checkbox" id="lock" checked />
+                Keep crop proportions
+              </label>
+              <div class="lg-bar presets">
+                <button data-size="1">Original crop</button>
+                <button data-size="0.5">50%</button>
+                <button data-size="0.25">25%</button>
+                <button data-size="2048">2,048 px</button>
+              </div>
+              <p id="outInfo"></p>
+              <label>
+                Format
+                <select id="format">
+                  <option value="png16">PNG · 16-bit</option>
+                  <option value="png">PNG · 8-bit</option>
+                  <option value="jpg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <div data-controls="quality"></div>
+              <p id="exportNote"></p>
+              <h2>Additional files</h2>
+              <p>
+                Maps use the current crop, dimensions and format. The main download always saves the corrected
+                photo.
+              </p>
+              <div class="lg-bar">
+                <button id="saveGlow">Save glow</button>
+                <button id="saveMask">Save mask</button>
+                <button id="csv">Samples CSV</button>
+              </div>
+            </div>
+            <div class="lg-bar run">
+              <span id="live">Live preview</span>
+              <button id="compare">Compare</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lg-guide">
+        <div>
+          <h2>Try the night sky example</h2>
+          <p>
+            The sample includes a simulated Milky Way, stars, an amber glow and a mountain ridge. Slide
+            between the original and the correction. Select Removed glow to see what was subtracted. Undo or
+            redo edits with the toolbar or Ctrl/⌘ + Z and Ctrl/⌘ + Shift + Z.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-light-pollution-remover">
+              correction engine, neural network training code and image tests
+            </a>
+            or use the
+            <a href="https://opensource.photozonegraphy.com/ai-light-pollution-remover/">
+              standalone edition
+            </a>
+            . For several aligned exposures, start with
+            <a href="https://opensource.photozonegraphy.com/milky-way-stacker">Milky Way Stacker</a>
+            . To tackle grain, try
+            <a href="https://opensource.photozonegraphy.com/astrophotography-noise-reducer">
+              Astrophotography Noise Reducer
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>How do I remove light pollution from a night photo?</h2>
+          <p>
+            Open a photo, drop it on the editor or paste it. Start with the automatic correction. Move the
+            divider across a faint sky feature. Use Glow removal for overall strength and Uniform glow for a
+            haze covering the entire sky. If a city skyline is visible, choose Sky and mask the land.
+          </p>
+        </div>
+        <div>
+          <h2>What does the AI do?</h2>
+          <p>
+            A small neural network trained on simulated patches estimates the amount and color of glow in dim
+            sky samples. The editor fits a smooth surface to those estimates. The optional AI sky detector
+            separates a landscape from the sky and downloads about 55 MB including its runtime. Enable it
+            once. New photos and AI exposure changes trigger detection automatically.
+          </p>
+        </div>
+        <div>
+          <h2>Can I keep the Milky Way, stars and foreground intact?</h2>
+          <p>
+            Inspect Removed glow. If you recognize dust lanes or nebulae, reduce the strength or try Faint
+            detail. Protect leaves an area unchanged when adjustments are limited to the sky. Exclude samples
+            keeps bright objects out of the background fit. Anchor marks a clean patch of sky. All of these
+            controls update the preview automatically.
+          </p>
+        </div>
+        <div>
+          <h2>Which method works best for skyglow?</h2>
+          <p>
+            Try a plane for a one-directional gradient, a quadratic surface for a broad dome and Local
+            gradient for uneven lighting. The neural estimator also adjusts the contribution of textured
+            patches. Use Samples to review which areas influence the fit and the histogram to check for
+            crushed shadows.
+          </p>
+        </div>
+        <div>
+          <h2>Can it restore detail hidden by city lights?</h2>
+          <p>
+            The tool estimates an additive background. It cannot recover clipped details or distinguish every
+            real astronomical feature from pollution. Moonlight, airglow and bright nebulae can resemble a
+            gradient. Compare with the original and keep your source file. This editor is for photographic
+            use.
+          </p>
+        </div>
+        <div>
+          <h2>How do I crop, resize and save?</h2>
+          <p>
+            Drag the crop corners or enter exact pixel bounds. Set an aspect ratio or use free cropping. In
+            Export, enter the dimensions, set the file type and choose Download. The preview uses a smaller
+            working copy for responsiveness. The export reprocesses the crop from the decoded source at the
+            selected dimensions, up to 24 MP and 16,000 pixels per side.
+          </p>
+        </div>
+        <div>
+          <h2>Can I edit RAW or FITS images?</h2>
+          <p>
+            Use JPEG, WebP, PNG including non-interlaced 16-bit PNG, supported LibRaw camera files or unsigned
+            monochrome 16-bit FITS with BZERO 32768 and BSCALE 1. Camera and compression support varies. Check
+            the working dimensions shown beside the filename. Very large browser images may be reduced on
+            import. PNG preserves intermediate levels and transparency. JPEG flattens transparency onto black.
+          </p>
+        </div>
+        <div>
+          <h2>Does the editor upload my photographs?</h2>
+          <p>
+            Image analysis, AI and export rendering run on this device. Optional sky detection and camera
+            decoding request software assets on demand. The standalone page has no cloud upload or analytics.
+            Closing it discards the editing session.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

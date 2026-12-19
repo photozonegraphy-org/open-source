@@ -152,6 +152,12 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Align stars",
       "Stack exposures",
     ],
+    "ai-light-pollution-remover": [
+      "Open a night photo",
+      "*Estimate skyglow",
+      "*Protect the skyline",
+      "Reveal the stars",
+    ],
     "star-trail-stacking": [
       "*Sky detection",
       "*Isolate the sky",
@@ -1285,6 +1291,23 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       ) + text(42,171,"Align",12,ink,"start") + range(97,167,202,()=>f(3.5,6.5),blue);
       route = [[0,89,118],[1.3,120,84,1],[3,97,167],[3.5,97,167,1],[6.5,299,167],[8.7,238,79]];
     };
+    features["ai-light-pollution-remover"] = () => {
+      frame = 5.6;
+      const sweep = () => 42 + 260 * f(2.1, 8.4);
+      const sky = repeat(70, (i) =>
+        dot(44 + i * 197 % 256, 10 + i * i * 19 % 90, i % 6 ? 1 : 1.8, white)
+      );
+      const glow = repeat(22, (i) =>
+        g(rect(sweep, 6 + i * 6, () => 309 - sweep(), 7, "#ffb761", 0), null, .2 + i * .025)
+      );
+      scene = clip(
+        rect(39,5,270,143,"url(#pt-dark)") + sky + glow +
+        path("M39 124L93 101L143 123L204 91L249 117L309 99",white,1.4) +
+        path(() => "M" + sweep() + " 6v140",white,1.4) + dot(sweep,77,5,white),
+        rect(39,5,270,143,white,7)
+      ) + text(43,171,"Glow",12,ink,"start") + range(100,167,201,()=>f(2.1,8.4),blue);
+      route = [[0,84,112],[1.4,100,167,1],[2.1,100,167],[8.4,301,167],[9,273,125]];
+    };
     features["star-trail-stacking"] = () => {
       frame = 5.2;
       const sweep = () => 0.02 + f(1.9, 8.5) * 2.5;
@@ -1545,6 +1568,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         "median-stacking": 15,
         "astrophotography-noise-reducer": 24,
         "milky-way-stacker": 24,
+        "ai-light-pollution-remover": 24,
         "star-trail-stacking": 24,
         "pdf-to-image": 16,
         "image-to-pdf": 12,

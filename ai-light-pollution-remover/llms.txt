@@ -1,0 +1,17 @@
+# PhotoZone AI Light Pollution Remover
+
+A free open-source editor for a single night photograph. It estimates skyglow and reduces unwanted gradients, subject to manual review.
+
+- [Website tool](https://photozonegraphy.com/tools/ai-light-pollution-remover) with optional Save to Cloud.
+- [Standalone edition](https://opensource.photozonegraphy.com/ai-light-pollution-remover/) with local processing and no upload feature.
+- [Open-source project](https://github.com/photozonegraphy-org/open-source/tree/main/ai-light-pollution-remover) with source, reproducible model training, tests and licensing.
+
+## Editing
+
+- Four background methods including a local neural network trained on simulated sky patches, local gradients, a quadratic and a plane.
+- Optional landscape sky segmentation downloads about 55 MB at first use. Paint overrides, exclude samples and anchor clear sky.
+- Live comparison, removed glow view, fitted samples, shadow and highlight protection, histogram, color and lighting controls.
+- Interactive crop, custom output size, undo and redo. Save 16-bit or 8-bit PNG, JPEG or WebP, a glow map, sky mask and a CSV of samples.
+- Supports JPEG, WebP, PNG, limited 16-bit mono FITS and selected camera RAW files via LibRaw. Maximum working output is 24 megapixels with 16,000 px per side. See the project documentation for compatibility and input limits.
+- Review faint astronomical structures and compare with the original. The estimate can reduce natural light. It cannot recover clipped details. No scientific accuracy guarantee.
+- Related tools include [Milky Way Stacker](https://photozonegraphy.com/tools/milky-way-stacker) and [Astrophotography Noise Reducer](https://photozonegraphy.com/tools/astrophotography-noise-reducer).
