@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — HDR Exposure Fusion
+
+Added bracket alignment, multiscale exposure fusion, reference-based motion protection, source painting, diagnostic maps and 16-bit PNG export.
+
 ## Unreleased — Luminosity Mask Studio
 
 Added tonal and color selection, brushes, graduated masks, six adjustment layers, split comparisons and 16-bit PNG export for photographers.

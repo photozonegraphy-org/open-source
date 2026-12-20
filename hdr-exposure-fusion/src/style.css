@@ -1,0 +1,110 @@
+.lg-shell .credits {
+  font-size: 13px;
+  color: var(--sub);
+  padding: 12px 0 0;
+}
+#focusStudio .presets {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#focusStudio .presets button {
+  font-size: 13px;
+  padding: 6px 2px;
+}
+#focusStudio .lg-options [data-controls] label {
+  display: block;
+  margin: 13px 0;
+}
+#focusStudio [data-controls] input[type="range"] {
+  margin-top: 7px;
+}
+#focusStudio .lg-options #how {
+  margin-bottom: 14px;
+}
+#focusStudio .lg-options p {
+  line-height: 1.55;
+}
+#focusStudio .views button {
+  padding-inline: 8px;
+}
+#focusStudio #strip button {
+  flex-basis: 112px;
+}
+#focusStudio #strip canvas {
+  height: 65px;
+}
+#focusStudio #metrics {
+  display: grid;
+  grid-template-columns: repeat(6, auto);
+  gap: 10px;
+}
+#focusStudio #metrics strong {
+  display: block;
+}
+#focusStudio #rightBadge {
+  background: #06554c;
+}
+#focusStudio button:focus-visible {
+  outline: 3px solid #087bcd;
+  outline-offset: 2px;
+}
+@media (max-width: 1200px) {
+  #focusStudio #metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  #focusStudio #strip button {
+    flex-basis: 81px;
+  }
+  #focusStudio #strip canvas {
+    height: 48px;
+  }
+  #focusStudio .lg-options {
+    padding: 13px;
+  }
+  #focusStudio .views {
+    gap: 4px;
+  }
+  #focusStudio .views button {
+    padding: 6px 5px;
+  }
+  #focusStudio .lg-tabs button {
+    padding-inline: 1px;
+  }
+  #focusStudio #metrics {
+    font-size: 11px;
+  }
+  #focusStudio #metrics strong {
+    font-size: 13px;
+  }
+  #focusStudio .lg-bar {
+    padding-inline: 9px;
+  }
+  #focusStudio #filename {
+    overflow-wrap: anywhere;
+  }
+  .lg-head h1 {
+    font-size: clamp(22px, 6vw, 30px);
+  }
+}
+@media (max-width: 880px) and (min-height: 660px) {
+  #focusStudio:not(.lg-expanded) {
+    overflow: clip;
+  }
+  #focusStudio:not(.lg-expanded) .lg-left {
+    display: contents;
+  }
+  #focusStudio:not(.lg-expanded) #stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: clamp(210px, 34svh, 365px);
+    min-height: 0;
+  }
+  .site #focusStudio:not(.lg-expanded) #stage {
+    top: var(--pz-h, 64px);
+  }
+  #focusStudio .lg-layout :is(button, select, input) {
+    scroll-margin-top: calc(34svh + 85px);
+  }
+}

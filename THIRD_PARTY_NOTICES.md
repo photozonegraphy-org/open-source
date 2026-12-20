@@ -34,3 +34,7 @@ GitHub Actions, GitHub Pages, Node.js and optional CDN services are used for tes
 
 ## Future tools
 For each bundled third-party component, record its name, version, upstream URL, copyright notice, license and required attribution. Include license texts where required. Do not assume the repository MIT License replaces third-party license obligations.
+
+## HDR Exposure Fusion
+
+The example exposures and the blended photograph in the preview use Kevin McCoy’s St. Louis series under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). See [image credits and sources](./hdr-exposure-fusion/assets/CREDITS.md). The optional RAW importer uses the existing [LibRaw distribution](./image-converter/vendor/raw/).

@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free HDR Photo Merger Online | Exposure Fusion by PhotoZone</title>
+    <meta
+      name="description"
+      content="Blend 2–12 bracketed photos in your browser. Align handheld exposures, reduce ghosts, recover shadow and highlight detail, and export up to 16-bit PNG."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/hdr-exposure-fusion/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Exposure fusion technical reference"
+      href="https://opensource.photozonegraphy.com/hdr-exposure-fusion/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/hdr-exposure-fusion/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free HDR Photo Merger Online | Exposure Fusion by PhotoZone" />
+    <meta
+      property="og:description"
+      content="Blend 2–12 bracketed photos in your browser. Align handheld exposures, reduce ghosts, recover shadow and highlight detail, and export up to 16-bit PNG."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/hdr-exposure-fusion/preview.png"
+    />
+    <meta property="og:image:alt" content="St. Louis exposure bracket and blended result in split view" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free HDR Photo Merger Online | Exposure Fusion by PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Blend 2–12 bracketed photos in your browser. Align handheld exposures, reduce ghosts, recover shadow and highlight detail, and export up to 16-bit PNG."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/hdr-exposure-fusion/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/hdr-exposure-fusion/#app",
+            "name": "HDR Exposure Fusion",
+            "alternateName": "HDR Bracket Merger",
+            "description": "Blend 2–12 bracketed photos in your browser. Align handheld exposures, reduce ghosts, recover shadow and highlight detail, and export up to 16-bit PNG.",
+            "url": "https://opensource.photozonegraphy.com/hdr-exposure-fusion/",
+            "image": "https://opensource.photozonegraphy.com/hdr-exposure-fusion/preview.png",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Blend 2–12 exposures",
+              "Multiscale exposure fusion",
+              "Translation, scale and rotation alignment",
+              "Motion mask and reference protection",
+              "Manual exposure brush",
+              "Clipping preview and histogram",
+              "Crop and resize",
+              "16-bit PNG export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://opensource.photozonegraphy.com/hdr-exposure-fusion/#source",
+            "name": "PhotoZone HDR Exposure Fusion",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/hdr-exposure-fusion",
+            "programmingLanguage": "JavaScript",
+            "license": "https://opensource.org/license/mit",
+            "url": "https://opensource.photozonegraphy.com/hdr-exposure-fusion/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How should I photograph a bracket?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Keep the framing, focus, aperture, white balance and ISO fixed. Change shutter speed to record a dark shot with highlight detail and a bright shot with clean shadows. A middle exposure helps cover the gap. Select the whole set together."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which settings should I use for windows or bright skies?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with Interior for bright windows or Landscape for a horizon. Increase Exposure priority to reject poorly exposed pixels. Target brightness favors lighter or darker tones. Blend scales controls how far transitions spread. Increase Tone stability under Blend weights to reduce halos. Check the result at 100% for halos."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I remove double edges and moving people?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Pick a clean reference in Frames and check registration. In Blend, raise Motion protection and inspect the Motion mask. White means brightness ranks changed substantially. Exposure differences and misalignment can also trigger this estimate. Use Brush to paint a specific exposure over a moving area."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do the Blend map and Clipping views show?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each color identifies the frame with the largest local weight before multiscale blending. Clipping marks pixels with at least one channel at maximum in red and near-black pixels in blue. Percentages are estimates from the current preview. The 100% view uses native input pixels before resizing and compression."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the tool create an HDR display file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Exposure fusion blends existing detail into a standard-range image for print or sharing. Choose PNG at 16 bits per channel for further editing, or JPEG, WebP or 8-bit PNG. This workflow does not produce a calibrated radiance map, an HDR gain map or a PQ video signal. Detail missing from every exposure cannot be recovered."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files can I combine?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use 2–12 equal-size JPEG, WebP, supported PNG including 16-bit, unsigned 16-bit monochrome FITS or compatible camera RAW files. The limits are 24 megapixels per photo and 384 MB decoded across the set. For best results use consistent sRGB processing. Export omits camera metadata and profiles."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the photos uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Processing takes place in this browser. Assets and the example load with the editor. A local RAW decoder downloads on demand. The JSON report includes filenames and settings. The standalone editor includes no analytics or upload endpoint."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "PhotoZone Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "HDR Exposure Fusion",
+                "item": "https://opensource.photozonegraphy.com/hdr-exposure-fusion/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../focus-stacking/src/style.css?v=1" />
+    <link rel="stylesheet" href="./src/style.css?v=1" />
+    <script defer src="../focus-stacking/src/codec.js"></script>
+    <script defer src="../focus-stacking/src/engine.js"></script>
+    <script defer src="./src/engine.js?v=1"></script>
+    <script defer src="./src/worker.js?v=1"></script>
+    <script defer src="./src/app.js?v=1"></script>
+  </head>
+  <body class="lg-page">
+    <main class="lg-shell">
+      <div class="lg-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/hdr-exposure-fusion">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/hdr-exposure-fusion">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lg-head">
+        <div>
+          <h1>HDR Exposure Fusion</h1>
+          <p>Keep detail in bright skies and deep shadows with a bracket of the same scene.</p>
+        </div>
+        <small>On-device processing · Open source</small>
+      </div>
+      <noscript>Enable JavaScript to blend photographs.</noscript>
+      <section id="focusStudio" aria-label="Exposure fusion editor">
+        <div class="lg-bar">
+          <button class="fill" id="open">Open photos</button>
+          <input
+            id="file"
+            type="file"
+            multiple
+            hidden
+            accept=".jpg,.jpeg,.webp,.png,.fits,.fit,.fts,.cr2,.cr3,.nef,.arw,.dng,.orf,.rw2,.raf,.pef,.srw"
+          />
+          <button id="example">Example</button>
+          <button id="clear">Clear</button>
+          <span id="filename">Choose 2–12 matching photos</span>
+          <button id="undo" title="Undo (Ctrl or Command + Z)">Undo</button>
+          <button id="redo">Redo</button>
+          <button id="reset">Reset</button>
+          <button id="download" class="fill" disabled>Download PNG</button>
+        </div>
+        <div class="lg-layout">
+          <div class="lg-left">
+            <div class="lg-bar views">
+              <button data-view="Compare" aria-pressed="true">Compare</button>
+              <button data-view="Result">Result</button>
+              <button data-view="Source">Frame</button>
+              <button data-view="Map">Blend map</button>
+              <button data-view="Motion">Motion</button>
+              <button data-view="Clipping">Clipping</button>
+              <span class="push"></span>
+              <button id="minus" aria-label="Zoom out">−</button>
+              <button id="fit">Fit</button>
+              <button id="plus" aria-label="Zoom in">+</button>
+              <button id="actual">100%</button>
+              <button id="expand">Expand</button>
+            </div>
+            <div id="stage">
+              <canvas
+                id="viewport"
+                tabindex="0"
+                aria-label="Live comparison. Drag the divider or use the comparison slider. Zoom with plus or minus. Use arrow keys to pan."
+              ></canvas>
+              <span id="badge">Loading example…</span>
+              <span id="rightBadge" hidden>Blend</span>
+              <span class="lg-brush" id="ring" hidden></span>
+            </div>
+            <div id="splitRow" class="lg-bar">
+              <label for="split">Frame</label>
+              <input id="split" type="range" aria-label="Comparison divider" min="0" max="100" value="50" />
+              <label for="split">Blend</label>
+            </div>
+            <div class="lg-bar readout">
+              <span id="status" role="status">Preparing the editor…</span>
+              <button id="cancel" hidden>Cancel</button>
+            </div>
+            <div id="strip" role="group" aria-label="Choose a frame for comparison"></div>
+            <div id="legend" aria-label="Dominant frame share"></div>
+            <div class="lg-bar" id="metrics"></div>
+            <div class="lp-hist">
+              <div>
+                <strong>Luminance</strong>
+                <small>
+                  Gray · frame
+                  <br />
+                  Green · preview
+                </small>
+              </div>
+              <canvas id="hist" aria-label="Luminance histogram of the visible crop"></canvas>
+            </div>
+          </div>
+          <aside>
+            <div class="lg-tabs">
+              <button data-tab="stack" aria-pressed="true">Blend</button>
+              <button data-tab="frames">Frames</button>
+              <button data-tab="retouch">Brush</button>
+              <button data-tab="crop">Crop</button>
+              <button data-tab="export">Export</button>
+            </div>
+            <div class="lg-options" id="stack">
+              <h2>Exposure blend</h2>
+              <p id="how">
+                Open 2–12 exposures with identical dimensions. Start with a preset, then adjust the blend.
+              </p>
+              <div class="lg-bar presets">
+                <button data-preset="balanced">Natural</button>
+                <button data-preset="interior">Interior</button>
+                <button data-preset="landscape">Landscape</button>
+                <button data-preset="night">Night</button>
+                <button data-preset="action">Motion</button>
+                <button data-preset="subtle">Subtle</button>
+              </div>
+              <label>
+                Method
+                <select id="method">
+                  <option value="pyramid">Multiscale fusion</option>
+                  <option value="weighted">Weighted pixels</option>
+                  <option value="best">Best exposure per pixel</option>
+                  <option value="mean">Average frames</option>
+                </select>
+              </label>
+              <div id="weights">
+                <div data-controls="priority target depth"></div>
+                <details>
+                  <summary>Blend weights</summary>
+                  <div data-controls="stability detail colorWeight anchor"></div>
+                </details>
+              </div>
+              <details open>
+                <summary>Remove ghosts</summary>
+                <div data-controls="deghost"></div>
+                <p>Favor the reference where motion is detected. Set the reference in Frames.</p>
+                <div data-controls="sensitivity"></div>
+                <button id="inspectMotion">Toggle motion mask</button>
+              </details>
+              <details>
+                <summary>Light, color &amp; detail</summary>
+                <div data-controls="ev shadows highlights contrast sat warmth sharp"></div>
+                <button id="neutral">Reset light and color</button>
+              </details>
+            </div>
+            <div class="lg-options" id="frames" hidden>
+              <h2>Align the stack</h2>
+              <label>
+                Alignment
+                <select id="align">
+                  <option value="similarity">Shift, rotation and scale</option>
+                  <option value="shift">Shift only</option>
+                  <option value="off">Off · already aligned</option>
+                </select>
+              </label>
+              <p>
+                Start with shift for a steady camera. Choose rotation and scale for small handheld changes.
+                The thumbnail percentages show average brightness.
+              </p>
+              <label>
+                Selected frame
+                <select id="source"></select>
+              </label>
+              <label>
+                <input type="checkbox" id="include" />
+                Include in stack
+              </label>
+              <button id="reference">Set as reference</button>
+              <p id="selected"></p>
+              <p id="alignment"></p>
+              <h2>Manual correction</h2>
+              <p>Sample offsets are added to the measured transform. The reference stays fixed.</p>
+              <div class="lp-grid">
+                <label>
+                  Sample X (px)
+                  <input id="fx" data-shift="x" type="number" min="-300" max="300" step=".1" />
+                </label>
+                <label>
+                  Sample Y (px)
+                  <input id="fy" data-shift="y" type="number" min="-300" max="300" step=".1" />
+                </label>
+                <label>
+                  Scale (%)
+                  <input id="fs" data-shift="scale" type="number" min="85" max="115" step=".05" />
+                </label>
+                <label>
+                  Angle (°)
+                  <input id="fa" data-shift="angle" type="number" min="-10" max="10" step=".05" />
+                </label>
+                <label>
+                  Exposure (EV)
+                  <input id="fe" data-shift="ev" type="number" min="-2" max="2" step=".05" />
+                </label>
+              </div>
+              <button id="resetFrame">Reset frame corrections</button>
+            </div>
+            <div class="lg-options" id="retouch" hidden>
+              <h2>Repair a transition</h2>
+              <p id="brushSource"></p>
+              <p>
+                Choose a thumbnail to change the source. Paint from one frame to restore a moving subject, a
+                bright window or a reflected detail. Erase returns an area to automatic blending.
+              </p>
+              <div class="lg-bar">
+                <button data-tool="paint">Paint</button>
+                <button data-tool="erase">Erase</button>
+                <button data-tool="pan">Pan</button>
+              </div>
+              <div data-controls="brush"></div>
+              <button id="clearBrush">Clear strokes</button>
+              <p>
+                Use Undo to reverse the last stroke. Brush mode shows the full frame. The saved image uses
+                your crop.
+              </p>
+            </div>
+            <div class="lg-options" id="crop" hidden>
+              <h2>Crop the photograph</h2>
+              <p>
+                Drag the corners to trim, or drag inside to reposition. Use the fields for exact pixel bounds.
+              </p>
+              <label>
+                Aspect ratio
+                <select id="ratio">
+                  <option value="free">Free</option>
+                  <option value="source">Original ratio</option>
+                  <option>1:1</option>
+                  <option>3:2</option>
+                  <option>2:3</option>
+                  <option>4:5</option>
+                  <option>5:4</option>
+                  <option>4:3</option>
+                  <option>3:4</option>
+                  <option>16:9</option>
+                  <option>9:16</option>
+                  <option>21:9</option>
+                  <option>9:21</option>
+                </select>
+              </label>
+              <div class="lp-grid">
+                <label>
+                  Left
+                  <input id="left" type="number" min="0" />
+                </label>
+                <label>
+                  Top
+                  <input id="top" type="number" min="0" />
+                </label>
+                <label>
+                  Width
+                  <input id="cw" type="number" min="1" />
+                </label>
+                <label>
+                  Height
+                  <input id="ch" type="number" min="1" />
+                </label>
+              </div>
+              <div class="lg-bar">
+                <button id="full">Full frame</button>
+                <button id="center">Center crop</button>
+              </div>
+              <button id="common">Crop to shared area</button>
+              <p>Fit a centered crop inside all enabled frames. A new crop resets the output size.</p>
+              <button id="toExport">Resize and export →</button>
+            </div>
+            <div class="lg-options" id="export" hidden>
+              <h2>Output size</h2>
+              <div class="lp-grid">
+                <label>
+                  Width (px)
+                  <input id="ow" type="number" min="1" max="16000" />
+                </label>
+                <label>
+                  Height (px)
+                  <input id="oh" type="number" min="1" max="16000" />
+                </label>
+              </div>
+              <label>
+                <input type="checkbox" id="lock" checked />
+                Keep crop proportions
+              </label>
+              <div class="lg-bar presets">
+                <button data-size="1">Original crop</button>
+                <button data-size="0.5">50%</button>
+                <button data-size="2">2×</button>
+                <button data-size="4">4×</button>
+                <button data-size="2048">2,048 px</button>
+              </div>
+              <p id="outInfo"></p>
+              <label>
+                Format
+                <select id="format">
+                  <option value="png16">PNG · 16-bit</option>
+                  <option value="png">PNG · 8-bit</option>
+                  <option value="jpg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <div data-controls="quality"></div>
+              <p id="exportNote"></p>
+              <h2>Additional files</h2>
+              <p>
+                Maps use the current crop and dimensions, saved as PNG. The JSON report includes input
+                filenames and adjustments.
+              </p>
+              <div class="lg-bar">
+                <button id="saveMap">Blend map</button>
+                <button id="saveMotion">Motion</button>
+                <button id="saveClipping">Clipping</button>
+                <button id="report">Report</button>
+              </div>
+            </div>
+            <div class="lg-bar run">
+              <span id="live">Live preview</span>
+              <button id="compare">Compare</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <div class="credits">
+        Example · St. Louis by Kevin McCoy ·
+        <a href="#credits">Photo credits and license</a>
+      </div>
+      <section class="lg-guide" id="guide">
+        <div id="credits">
+          <h2>Try a real night bracket</h2>
+          <p>
+            Compare Kevin McCoy’s photographs of St. Louis at
+            <a href="https://commons.wikimedia.org/wiki/File:StLouisArchMultExpEV-1.82.JPG">¼ second</a>
+            ,
+            <a href="https://commons.wikimedia.org/wiki/File:StLouisArchMultExpEV%2B1.18.JPG">2 seconds</a>
+            and
+            <a href="https://commons.wikimedia.org/wiki/File:StLouisArchMultExpEV%2B4.09.JPG">15 seconds</a>
+            . Click a thumbnail and slide the divider over the buildings. The example photos and their blended
+            preview use
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+            . Keep the credit and license when sharing a remix of these photos.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/hdr-exposure-fusion">
+              JavaScript engine, tests and hosting guide
+            </a>
+            or open the
+            <a href="https://opensource.photozonegraphy.com/hdr-exposure-fusion/">standalone editor</a>
+            . The project shares its alignment tools with
+            <a href="https://opensource.photozonegraphy.com/focus-stacking/">Focus Stacking</a>
+            . Use
+            <a href="https://opensource.photozonegraphy.com/luminosity-masks/">Luminosity Mask Studio</a>
+            for selective edits after merging.
+          </p>
+        </div>
+        <div>
+          <h2>How should I photograph a bracket?</h2>
+          <p>
+            Keep the framing, focus, aperture, white balance and ISO fixed. Change shutter speed to record a
+            dark shot with highlight detail and a bright shot with clean shadows. A middle exposure helps
+            cover the gap. Select the whole set together.
+          </p>
+        </div>
+        <div>
+          <h2>Which settings should I use for windows or bright skies?</h2>
+          <p>
+            Start with Interior for bright windows or Landscape for a horizon. Increase Exposure priority to
+            reject poorly exposed pixels. Target brightness favors lighter or darker tones. Blend scales
+            controls how far transitions spread. Increase Tone stability under Blend weights to reduce halos.
+            Check the result at 100% for halos.
+          </p>
+        </div>
+        <div>
+          <h2>How do I remove double edges and moving people?</h2>
+          <p>
+            Pick a clean reference in Frames and check registration. In Blend, raise Motion protection and
+            inspect the Motion mask. White means brightness ranks changed substantially. Exposure differences
+            and misalignment can also trigger this estimate. Use Brush to paint a specific exposure over a
+            moving area.
+          </p>
+        </div>
+        <div>
+          <h2>What do the Blend map and Clipping views show?</h2>
+          <p>
+            Each color identifies the frame with the largest local weight before multiscale blending. Clipping
+            marks pixels with at least one channel at maximum in red and near-black pixels in blue.
+            Percentages are estimates from the current preview. The 100% view uses native input pixels before
+            resizing and compression.
+          </p>
+        </div>
+        <div>
+          <h2>Does the tool create an HDR display file?</h2>
+          <p>
+            Exposure fusion blends existing detail into a standard-range image for print or sharing. Choose
+            PNG at 16 bits per channel for further editing, or JPEG, WebP or 8-bit PNG. This workflow does not
+            produce a calibrated radiance map, an HDR gain map or a PQ video signal. Detail missing from every
+            exposure cannot be recovered.
+          </p>
+        </div>
+        <div>
+          <h2>Which files can I combine?</h2>
+          <p>
+            Use 2–12 equal-size JPEG, WebP, supported PNG including 16-bit, unsigned 16-bit monochrome FITS or
+            compatible camera RAW files. The limits are 24 megapixels per photo and 384 MB decoded across the
+            set. For best results use consistent sRGB processing. Export omits camera metadata and profiles.
+          </p>
+        </div>
+        <div>
+          <h2>Are the photos uploaded?</h2>
+          <p>
+            Processing takes place in this browser. Assets and the example load with the editor. A local RAW
+            decoder downloads on demand. The JSON report includes filenames and settings. The standalone
+            editor includes no analytics or upload endpoint.
+          </p>
+        </div>
+        <div>
+          <h2>Speed up your workflow</h2>
+          <p>
+            Use the wheel to zoom over the photo. Focus the preview to pan with arrow keys. Double-click a
+            slider to reset it. Use Ctrl or Command with Z to undo. Preview resolution changes while you drag.
+            Full exports render from the loaded photographs.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

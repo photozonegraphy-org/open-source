@@ -1,0 +1,9 @@
+# PhotoZone HDR Exposure Fusion
+
+[Standalone tool](https://opensource.photozonegraphy.com/hdr-exposure-fusion/) · [Website edition](https://photozonegraphy.com/tools/hdr-exposure-fusion) · [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/hdr-exposure-fusion)
+
+Free browser editor for combining 2–12 equal-size bracketed photographs of the same scene. Useful for real estate windows, landscape skies, backlit interiors and night photography. Choose multiscale fusion, weighted pixels, best exposure or average. Six presets, automatic alignment, a motion mask, reference protection, a manual source brush, live histogram, clipping view, split comparison, 100% view, crop and resize are included.
+
+Input supports JPEG, WebP, PNG, unsigned 16-bit monochrome FITS and selected RAW camera files. Limits are 24 megapixels per photo and 384 MB per decoded stack. Output is a standard-range photograph in PNG up to 16 bits per channel, JPEG or WebP. Separate diagnostic PNGs and JSON settings reports are available. The tool does not generate radiance files, HDR display metadata or detail absent from all frames.
+
+Merging is local. RAW decoding assets load on demand. The standalone edition has no analytics or upload service. The website edition offers optional Save to Cloud for the chosen export.

@@ -73,6 +73,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Inspect the repair",
     ],
     "mesh-warping": ["Drag a control point", "Select the center point", "Bend the stripes", "Refine the curve"],
+    "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
     "seam-carving": [
       "*Subject protection",
@@ -770,6 +771,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         [8, 174, 42],
         [9, 174, 60],
       ];
+    };
+    features["hdr-exposure-fusion"] = () => {
+      const at = () => 54+240*f(4.6,7.4);
+      const strength = () => .22+.58*f(3.2,5.4)-.25*f(7.1,8.3);
+      const source = use("alps",54,8);
+      const reveal = source + g(rect(54,8,240,140,"#ffb448"),null,()=>.12*strength());
+      scene = photo("alps") +
+        g(rect(54,8,240,140,"#061022"),null,()=>.62*(1-f(.9,1.8)+f(3.6,4.6))) +
+        g(rect(54,8,240,140,white),null,()=>.68*(f(1.8,2.7)-f(3.5,4.6))) +
+        clip(reveal,rect(54,8,()=>at()-54,140,white)) +
+        g(rect(-1,8,2,140,white)+dot(0,78,7,white),()=>"translate("+at()+" 0)",()=>f(4.4,4.8)-f(7.2,7.6))+
+        label(44,174,"Blend")+range(100,170,130,strength)+
+        text(268,174,()=>f(4.6,7.4)>.95?"HDR":f(1.8,2.7)>.9?"+2 EV":f(.9,1.8)>.9?"0 EV":"−2 EV");
+      route=[[0,72,84],[1,122,84,1],[2.4,206,84,1],[3.4,130,170],[4.4,54,78,1],[7.3,294,78],[8.4,186,170,1],[9.4,146,170]];
     };
     features["luminosity-masks"] = () => {
       const edge = () => 54 + 240 * (1 - f(.6,3.5) + f(5.6,8.1));
