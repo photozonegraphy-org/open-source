@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Sensor Dust Remover for Photos | Find & Heal Dust Spots</title>
+    <meta
+      name="description"
+      content="Find dust spots in skies and photos, compare repeated marks across 16 frames, heal or clone spots and export full-size PNGs or a ZIP. Free, local and open source."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/sensor-dust-remover/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Dust removal technical reference"
+      href="https://opensource.photozonegraphy.com/sensor-dust-remover/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/sensor-dust-remover/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Sensor Dust Remover for Photos | Find & Heal Dust Spots" />
+    <meta
+      property="og:description"
+      content="Find dust spots in skies and photos, compare repeated marks across 16 frames, heal or clone spots and export full-size PNGs or a ZIP. Free, local and open source."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/sensor-dust-remover/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Delicate Arch with six simulated dust spots and a split repair preview"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Sensor Dust Remover for Photos | Find & Heal Dust Spots" />
+    <meta
+      name="twitter:description"
+      content="Find dust spots in skies and photos, compare repeated marks across 16 frames, heal or clone spots and export full-size PNGs or a ZIP. Free, local and open source."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/sensor-dust-remover/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/sensor-dust-remover/#app",
+            "name": "Sensor Dust Remover",
+            "alternateName": "Dust Spot Removal and Batch Photo Retouching",
+            "description": "Find dust spots in skies and photos, compare repeated marks across 16 frames, heal or clone spots and export full-size PNGs or a ZIP. Free, local and open source.",
+            "url": "https://opensource.photozonegraphy.com/sensor-dust-remover/",
+            "image": "https://opensource.photozonegraphy.com/sensor-dust-remover/preview.png",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Multi-scale dark spot detection",
+              "Repeated spot detection across up to 16 frames",
+              "Reference photo matching",
+              "Heal, Lift, Smooth and Clone",
+              "Manual donor selection",
+              "Contrast, mask and change inspection",
+              "Reusable JSON maps",
+              "ZIP and 16-bit PNG export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://opensource.photozonegraphy.com/sensor-dust-remover/#source",
+            "name": "PhotoZone Sensor Dust Remover",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/sensor-dust-remover",
+            "programmingLanguage": "JavaScript",
+            "license": "https://opensource.org/license/mit",
+            "url": "https://opensource.photozonegraphy.com/sensor-dust-remover/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I remove sensor dust from a photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open photos to scan for round, dark marks. Inspect spots switches to a high-contrast view of the original. A bright speck can also be a bird or a real feature. Select Locate to look closely, then Repair spot or Ignore. Lower the minimum score to include weaker matches. For images over 1,550 pixels on the long edge, Scan fine detail also checks the original in overlapping tiles. Use Add spot for marks the scan missed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I fix one dust spot across a whole shoot?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open up to 16 images with the same pixel dimensions, orientation and crop. Choose Scan set to look for recurring positions in two or more frames. Use different scenes. A fixed subject in a tripod sequence may also repeat. Approved repeated spots are shared across the set. In Repair you can switch a correction to the current photo only. Check each image before exporting a ZIP."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I use a dust reference photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the photo you want to clean, then choose Open reference. Use a separate, evenly lit, defocused photo of a plain wall or sky from the same camera with matching framing, orientation and aperture. This adds suggestions only. Save reviewed positions in Batch as a reusable JSON dust map."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which repair method should I choose?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Heal samples a nearby patch and matches its edge colors. Lift estimates how much light a soft shadow blocked and keeps underlying texture. Smooth interpolates from opposite edges for plain skies. Clone copies a patch directly. For Heal or Clone, choose Pick source and tap a clean patch. Check the result at 100% and adjust radius, strength and feather."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I verify a repair?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Drag the Split divider or use the comparison slider. Changes shows the absolute color difference amplified five times. Mask shows repair coverage. Photo exports omit overlays. In Review, download the full-size repair mask separately as a PNG. Reset clears the repairs and Undo brings them back. The example opens with six simulated shadows and their known repair positions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How accurate is the dust scan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Match scores measure similarity to a soft, round shadow. Textures, repeated details and clouds can fool the scan. Pale spots, very small marks, cropped circles at the edge and dust on complex detail may be missed. Use a reference or add a spot manually. Always keep your original file."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files and export sizes are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open JPEG, WebP, PNG including supported 16-bit files, unsigned 16-bit monochrome FITS and compatible camera RAW files. Each photo can have up to 24 megapixels. Export full-size JPEG, WebP or 8-bit or 16-bit PNG, or downsize the long edge. Saving an 8-bit input as 16-bit cannot restore lost precision."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do my photos stay on this device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Edits, dust detection and ZIP creation run in your browser. The example and static assets load with the page. RAW decoding loads extra files on demand. Exports omit camera metadata and embedded color profiles. The standalone editor includes no analytics or upload service."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "PhotoZone Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Sensor Dust Remover",
+                "item": "https://opensource.photozonegraphy.com/sensor-dust-remover/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=1" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../focus-stacking/src/codec.js"></script>
+    <script defer src="../focus-stacking/src/engine.js"></script>
+    <script defer src="../film-negative-converter/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./worker.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/sensor-dust-remover">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/sensor-dust-remover">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Sensor Dust Remover</h1>
+          <p>Find spots in the sky, check repeated marks and clean a whole shoot.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Sensor dust editor" aria-busy="true">
+        <input
+          id="lm-file"
+          hidden
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp,.fit,.fits,.fts,.cr2,.cr3,.nef,.arw,.rw2,.orf,.raf,.dng,.pef,.srw"
+        />
+        <input id="lm-recipe" hidden type="file" accept=".json" />
+        <div class="lm-bar">
+          <button type="button" id="lm-open" class="primary">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 17V4M7 9l5-5 5 5M3 15v6h18v-6" />
+            </svg>
+            Open photos
+          </button>
+          <button type="button" id="lm-example" class="">Example</button>
+          <button type="button" id="lm-clear" class="">Clear</button>
+          <div class="lm-gap lm-file">
+            <strong id="lm-name">Delicate Arch</strong>
+            <small id="lm-detail">Opening sample…</small>
+          </div>
+          <button type="button" id="lm-undo" class="" aria-label="Undo" title="Undo">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2" />
+            </svg>
+          </button>
+          <button type="button" id="lm-redo" class="" aria-label="Redo" title="Redo">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M15 5l6 6-6 6m6-6H9a6 6 0 0 0-6 6v2" />
+            </svg>
+          </button>
+          <button type="button" id="lm-reset" class="">Reset</button>
+          <button type="button" id="lm-export" class="primary">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5" />
+            </svg>
+            Export
+          </button>
+        </div>
+        <div class="lm-layout">
+          <div class="lm-main">
+            <div class="lm-bar lm-views">
+              <div class="lm-group">
+                <button type="button" data-view="split" aria-pressed="true">Split</button>
+                <button type="button" data-view="result" aria-pressed="false">Repaired</button>
+                <button type="button" data-view="original" aria-pressed="false">Original</button>
+                <button type="button" data-view="dust" aria-pressed="false">Dust view</button>
+                <button type="button" data-view="changes" aria-pressed="false">Changes</button>
+                <button type="button" data-view="mask" aria-pressed="false">Mask</button>
+              </div>
+              <span class="lm-gap"></span>
+              <button type="button" id="lm-minus" class="" aria-label="Zoom out">−</button>
+              <button type="button" id="lm-fit" class="">Fit</button>
+              <button type="button" id="lm-plus" class="" aria-label="Zoom in">+</button>
+              <button type="button" id="lm-actual" class="">100%</button>
+              <button
+                type="button"
+                id="lm-expand"
+                class=""
+                title="Expand workspace"
+                aria-label="Expand workspace"
+                aria-pressed="false"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+                </svg>
+              </button>
+            </div>
+            <div class="lm-stage" id="lm-stage">
+              <canvas
+                id="lm-canvas"
+                tabindex="0"
+                aria-label="Image preview. Drag the divider to compare, scroll to zoom or use the tools below."
+              ></canvas>
+              <div id="lm-wait" hidden>Rendering</div>
+            </div>
+            <div class="lm-bar lm-tools">
+              <div class="lm-group">
+                <button type="button" data-tool="pan" aria-pressed="true">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4" />
+                  </svg>
+                  Pan
+                </button>
+                <button type="button" data-tool="add" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M12 3a9 9 0 1 0 .01 0M12 8v8m-4-4h8" />
+                  </svg>
+                  Add spot
+                </button>
+                <button type="button" data-tool="sample" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M4 14h16l-2-4h-3c-3-4 3-8-3-8s0 4-3 8H6zM3 18h18M6 22h12" />
+                  </svg>
+                  Pick source
+                </button>
+              </div>
+              <span class="lm-gap"></span>
+              <label class="lm-check">
+                <input type="checkbox" id="lm-pins" />
+                Show pins
+              </label>
+              <button type="button" id="lm-inspect" class="">Inspect spots</button>
+            </div>
+            <div class="lm-info">
+              <span id="lm-status" role="status"></span>
+              <span id="lm-probe"></span>
+            </div>
+            <div class="lm-stats">
+              <div>
+                <small>Live comparison</small>
+                <input
+                  aria-label="Before and after divider"
+                  type="range"
+                  id="lm-split"
+                  value="50"
+                  min="0"
+                  max="100"
+                />
+              </div>
+              <div>
+                <small>To review</small>
+                <strong id="lm-found">—</strong>
+              </div>
+              <div>
+                <small>Repaired</small>
+                <strong id="lm-repairs">—</strong>
+              </div>
+            </div>
+          </div>
+          <aside class="lm-side">
+            <div class="lm-group">
+              <button type="button" data-tab="find" aria-pressed="true">Find</button>
+              <button type="button" data-tab="edit" aria-pressed="false">Repair</button>
+              <button type="button" data-tab="review" aria-pressed="false">Review</button>
+              <button type="button" data-tab="batch" aria-pressed="false">Batch</button>
+            </div>
+            <div data-panel="find">
+              <h3>Find dust spots</h3>
+              <label class="lm-select">
+                Look for marks in
+                <select id="lm-mode">
+                  <option value="single">Current photo</option>
+                  <option value="set">Repeated positions in this set</option>
+                  <option value="ref">Reference photo</option>
+                </select>
+              </label>
+              <div class="lm-row">
+                <button type="button" id="lm-scan" class="">Scan set</button>
+                <button type="button" id="lm-ref" class="">Open reference</button>
+              </div>
+              <button id="lm-detailScan" type="button" hidden>Scan fine detail</button>
+              <input
+                type="file"
+                id="lm-flat"
+                hidden
+                accept="image/*,.fit,.fits,.fts,.cr2,.cr3,.nef,.arw,.rw2,.orf,.raf,.dng,.pef,.srw"
+              />
+              <progress id="lm-scanning" value="0" max="1" hidden></progress>
+              <p id="lm-origin"></p>
+              <label class="lm-slider">
+                Minimum match score
+                <output id="lm-scoreOut" for="lm-score">70</output>
+                <input
+                  type="range"
+                  id="lm-score"
+                  min="10"
+                  max="100"
+                  step="1"
+                  value="70"
+                  data-unit=""
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Dust view contrast
+                <output id="lm-gainOut" for="lm-gain">6×</output>
+                <input
+                  type="range"
+                  id="lm-gain"
+                  min="1"
+                  max="18"
+                  step="1"
+                  value="6"
+                  data-unit="×"
+                  title="Double-click to reset"
+                />
+              </label>
+              <div class="ds-box">
+                <h3 id="lm-queue">Spot review</h3>
+                <div id="lm-preview">
+                  <canvas
+                    id="lm-detailView"
+                    width="540"
+                    height="214"
+                    aria-label="Close-up of the next spot in the original photograph"
+                  ></canvas>
+                </div>
+                <p id="lm-info"></p>
+                <div class="lm-row">
+                  <button type="button" id="lm-previous" class="" aria-label="Previous suggestion">‹</button>
+                  <button type="button" id="lm-locate" class="">Locate</button>
+                  <button type="button" id="lm-skip" class="">Ignore</button>
+                  <button type="button" id="lm-forward" class="" aria-label="Next suggestion">›</button>
+                </div>
+                <div class="lm-row">
+                  <button type="button" id="lm-approve" class="primary">Repair spot</button>
+                  <button type="button" id="lm-approveAll" class="">Repair listed</button>
+                </div>
+                <button type="button" id="lm-restore" class="">Show ignored again</button>
+              </div>
+              <p>
+                Scores rank round shadows. Check the original for clouds, birds and real detail. Use Add spot
+                to mark anything missed.
+              </p>
+            </div>
+            <div data-panel="edit" hidden>
+              <h3 id="lm-active">New repair</h3>
+              <label class="lm-select">
+                Method
+                <select id="lm-method">
+                  <option value="heal">Heal · match surrounding color</option>
+                  <option value="lift">Lift · preserve texture</option>
+                  <option value="smooth">Smooth · blend from edges</option>
+                  <option value="clone">Clone · copy a patch</option>
+                </select>
+              </label>
+              <p id="lm-help"></p>
+              <label class="lm-slider">
+                Radius
+                <output id="lm-radiusOut" for="lm-radius">16 px</output>
+                <input
+                  type="range"
+                  id="lm-radius"
+                  min="1"
+                  max="120"
+                  step="1"
+                  value="16"
+                  data-unit=" px"
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Strength
+                <output id="lm-strengthOut" for="lm-strength">100%</output>
+                <input
+                  type="range"
+                  id="lm-strength"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="100"
+                  data-unit="%"
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Feather
+                <output id="lm-featherOut" for="lm-feather">35%</output>
+                <input
+                  type="range"
+                  id="lm-feather"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="35"
+                  data-unit="%"
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-check">
+                <input type="checkbox" id="lm-shared" />
+                Use across matching photos
+              </label>
+              <div class="lm-row">
+                <button type="button" id="lm-new" class="">Add another</button>
+                <button type="button" id="lm-delete" class="">Remove spot</button>
+              </div>
+              <div class="ds-box">
+                <h3>Sample area</h3>
+                <p id="lm-donor"></p>
+                <div class="lm-row">
+                  <button type="button" id="lm-source" class="">Pick source</button>
+                  <button type="button" id="lm-auto" class="">Auto source</button>
+                </div>
+              </div>
+              <p>
+                Drag a pin to reposition the repair. Use [ and ] to adjust the radius. Press Escape to pan.
+              </p>
+            </div>
+            <div data-panel="review" hidden>
+              <h3>Applied repairs</h3>
+              <p>
+                Choose a repair to inspect it up close. The green ring marks the area being repaired. A blue
+                ring shows the source for Heal or Clone.
+              </p>
+              <div class="lm-row">
+                <button type="button" id="lm-beforeSpot" class="">Previous</button>
+                <button type="button" id="lm-afterSpot" class="">Next</button>
+              </div>
+              <div id="lm-items"></div>
+              <button type="button" id="lm-maskFile">Download mask PNG</button>
+              <div class="lm-row">
+                <button type="button" id="lm-removeLocal" class="">Clear local</button>
+                <button type="button" id="lm-removeShared" class="">Clear shared</button>
+              </div>
+            </div>
+            <div data-panel="batch" hidden>
+              <h3>Clean a shoot</h3>
+              <p>
+                Open up to 16 photos from one camera with identical dimensions, orientation and crop. Choose
+                different scenes so real details move between shots.
+              </p>
+              <div class="lm-row">
+                <button type="button" id="lm-batch" class="">Open set</button>
+                <button type="button" id="lm-recur" class="primary">Find repeats</button>
+              </div>
+              <div id="lm-list"></div>
+              <div class="ds-box">
+                <h3>Dust map</h3>
+                <p>
+                  Save the active photo’s repairs as a reusable map. Loading replaces shared repairs and keeps
+                  individual edits. Check every photo before exporting the ZIP.
+                </p>
+                <div class="lm-row">
+                  <button type="button" id="lm-saveProfile" class="">Save map</button>
+                  <button type="button" id="lm-loadProfile" class="">Load map</button>
+                </div>
+              </div>
+              <p>
+                Have a separate shot of a plain, defocused wall? Open it as a reference in Find. Approved
+                reference and repeated spots apply to the whole set by default.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div id="lm-files" class="lm-bar" hidden>
+          <button type="button" id="lm-prev" class="">Previous</button>
+          <select id="lm-current" class="lm-gap" aria-label="Active photo"></select>
+          <button type="button" id="lm-next" class="">Next</button>
+          <span id="lm-count"></span>
+        </div>
+        <dialog id="lm-dialog" aria-labelledby="lm-heading">
+          <div class="lm-head">
+            <h2 id="lm-heading">Export photo</h2>
+            <button type="button" id="lm-close" class="" aria-label="Close">×</button>
+          </div>
+          <label class="lm-select">
+            Photos
+            <select id="lm-which">
+              <option value="current">Current photo</option>
+              <option value="all">All photos · ZIP</option>
+            </select>
+          </label>
+          <label class="lm-select">
+            Format
+            <select id="lm-format">
+              <option value="png">PNG · 8-bit</option>
+              <option value="png16">PNG · 16-bit</option>
+              <option value="jpeg">JPEG</option>
+              <option value="webp">WebP</option>
+            </select>
+          </label>
+          <label class="lm-select">
+            Longest side
+            <select id="lm-edge">
+              <option value="0">Original dimensions</option>
+              <option value="1080">1080 px</option>
+              <option value="1600">1600 px</option>
+              <option value="2048">2048 px</option>
+              <option value="3840">3840 px</option>
+            </select>
+          </label>
+          <label class="lm-slider">
+            Quality
+            <output id="lm-qualityOut" for="lm-quality">95%</output>
+            <input
+              type="range"
+              id="lm-quality"
+              min="25"
+              max="100"
+              step="1"
+              value="95"
+              data-unit="%"
+              title="Double-click to reset"
+            />
+          </label>
+          <p id="lm-summary"></p>
+          <p id="lm-exportStatus" role="status"></p>
+          <progress id="lm-progress" value="0" max="1" hidden></progress>
+          <div class="lm-row"><button type="button" id="lm-download" class="primary">Download</button></div>
+        </dialog>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I remove sensor dust from a photo?</h2>
+          <p>
+            Open photos to scan for round, dark marks. Inspect spots switches to a high-contrast view of the
+            original. A bright speck can also be a bird or a real feature. Select Locate to look closely, then
+            Repair spot or Ignore. Lower the minimum score to include weaker matches. For images over 1,550
+            pixels on the long edge, Scan fine detail also checks the original in overlapping tiles. Use Add
+            spot for marks the scan missed.
+          </p>
+        </div>
+        <div>
+          <h2>Can I fix one dust spot across a whole shoot?</h2>
+          <p>
+            Open up to 16 images with the same pixel dimensions, orientation and crop. Choose Scan set to look
+            for recurring positions in two or more frames. Use different scenes. A fixed subject in a tripod
+            sequence may also repeat. Approved repeated spots are shared across the set. In Repair you can
+            switch a correction to the current photo only. Check each image before exporting a ZIP.
+          </p>
+        </div>
+        <div>
+          <h2>How do I use a dust reference photo?</h2>
+          <p>
+            Open the photo you want to clean, then choose Open reference. Use a separate, evenly lit,
+            defocused photo of a plain wall or sky from the same camera with matching framing, orientation and
+            aperture. This adds suggestions only. Save reviewed positions in Batch as a reusable JSON dust
+            map.
+          </p>
+        </div>
+        <div>
+          <h2>Which repair method should I choose?</h2>
+          <p>
+            Heal samples a nearby patch and matches its edge colors. Lift estimates how much light a soft
+            shadow blocked and keeps underlying texture. Smooth interpolates from opposite edges for plain
+            skies. Clone copies a patch directly. For Heal or Clone, choose Pick source and tap a clean patch.
+            Check the result at 100% and adjust radius, strength and feather.
+          </p>
+        </div>
+        <div>
+          <h2>How do I verify a repair?</h2>
+          <p>
+            Drag the Split divider or use the comparison slider. Changes shows the absolute color difference
+            amplified five times. Mask shows repair coverage. Photo exports omit overlays. In Review, download
+            the full-size repair mask separately as a PNG. Reset clears the repairs and Undo brings them back.
+            The example opens with six simulated shadows and their known repair positions.
+          </p>
+        </div>
+        <div>
+          <h2>How accurate is the dust scan?</h2>
+          <p>
+            Match scores measure similarity to a soft, round shadow. Textures, repeated details and clouds can
+            fool the scan. Pale spots, very small marks, cropped circles at the edge and dust on complex
+            detail may be missed. Use a reference or add a spot manually. Always keep your original file.
+          </p>
+        </div>
+        <div>
+          <h2>Which files and export sizes are supported?</h2>
+          <p>
+            Open JPEG, WebP, PNG including supported 16-bit files, unsigned 16-bit monochrome FITS and
+            compatible camera RAW files. Each photo can have up to 24 megapixels. Export full-size JPEG, WebP
+            or 8-bit or 16-bit PNG, or downsize the long edge. Saving an 8-bit input as 16-bit cannot restore
+            lost precision.
+          </p>
+        </div>
+        <div>
+          <h2>Do my photos stay on this device?</h2>
+          <p>
+            Edits, dust detection and ZIP creation run in your browser. The example and static assets load
+            with the page. RAW decoding loads extra files on demand. Exports omit camera metadata and embedded
+            color profiles. The standalone editor includes no analytics or upload service.
+          </p>
+        </div>
+        <div>
+          <h2>PhotoZone Graphy Open Source</h2>
+          <p>
+            Open the
+            <a href="https://opensource.photozonegraphy.com/sensor-dust-remover/">standalone editor</a>
+            or review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/sensor-dust-remover">
+              correction engine, tests and hosting instructions
+            </a>
+            . The example adds simulated dust to
+            <a href="https://commons.wikimedia.org/wiki/File:Delicate_arch.jpg">
+              Delicate Arch by Philippe Lavoie
+            </a>
+            , released to the public domain. Your own photos start with no repairs.
+          </p>
+          <p>
+            For larger distractions try
+            <a href="https://opensource.photozonegraphy.com/content-aware-fill/">Content-Aware Fill</a>
+            . For vignetting or curved lines use
+            <a href="https://opensource.photozonegraphy.com/lens-correction/">Lens Correction Studio</a>
+            after removing dust.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

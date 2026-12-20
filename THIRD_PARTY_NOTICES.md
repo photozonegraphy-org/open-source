@@ -42,3 +42,7 @@ The example exposures and the blended photograph in the preview use Kevin McCoyâ
 ## Lens Correction Studio
 
 The included JPEG and the demonstration in the preview use [Grand Central Terminal interior](https://commons.wikimedia.org/wiki/File:Grand_Central_Terminal_interior_-_DSC06459.JPG) by Daderot under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The demo applies simulated lens defects. See the [tool credits](./lens-correction/README.md#credits) for local dependencies.
+
+## Sensor Dust Remover
+
+The included JPEG and preview use [Delicate Arch](https://commons.wikimedia.org/wiki/File:Delicate_arch.jpg) by Philippe Lavoie, released by the author into the public domain. The demo simulates dust marks in the browser. See the [tool credits](./sensor-dust-remover/README.md#credits) for local dependencies.

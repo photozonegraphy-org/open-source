@@ -1,0 +1,11 @@
+# PhotoZone Sensor Dust Remover
+
+[Website](https://photozonegraphy.com/tools/sensor-dust-remover) · [Standalone editor](https://opensource.photozonegraphy.com/sensor-dust-remover/) · [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/sensor-dust-remover)
+
+Free local photo retouching tool for reviewing and removing round, dark spots in digital photographs. Useful for marks in skies and plain backgrounds or repeated marks across one camera’s photos. The standalone edition works without sign-in or photo upload. Website users can explicitly send an export to PhotoZone Cloud.
+
+- Scan for candidates, inspect a contrast-enhanced original or add repairs manually. Fine detail scanning is available on the active photo above a 1,550 pixel long edge.
+- Review recurring positions across up to 16 same-size, same-crop photos or use a separate defocused reference. Save and load reusable JSON dust maps.
+- Choose Lift, Heal, Smooth or Clone. Move pins, pick a source, adjust strength, radius and feather, and compare before and after. Up to 160 repairs.
+- Read compatible JPEG, PNG, WebP, camera RAW and monochrome FITS inputs up to 24 MP. Export JPEG, WebP, 8-bit PNG, 16-bit PNG, a separate mask PNG or a batch ZIP.
+- Scores are rankings. Texture and repeated details can cause false matches. Always check suggested repairs at 100%. This editor cannot diagnose hardware damage or guarantee recovery of obscured detail. The example uses simulated spots.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Sensor Dust Remover
+
+Added round shadow detection, repeated and reference spot review, four repair methods, reusable maps and per-photo or shared edits with ZIP export.
+
 ## Unreleased — Lens Correction Studio
 
 Added guided radial distortion fitting, channel alignment, vignetting controls, reusable lens profiles and batch export.

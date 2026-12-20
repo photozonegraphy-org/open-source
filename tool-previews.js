@@ -73,6 +73,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Inspect the repair",
     ],
     "mesh-warping": ["Drag a control point", "Select the center point", "Bend the stripes", "Refine the curve"],
+    "sensor-dust-remover": ["Scan the sky", "Check each mark", "Heal dust spots", "Review the result"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -772,6 +773,25 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         [8, 174, 42],
         [9, 174, 60],
       ];
+    };
+    features["sensor-dust-remover"] = () => {
+      scene = photo("alps");
+      const marks = [[95, 36], [186, 55], [246, 29]];
+      let routePoints = [];
+      marks.forEach(([x, y], i) => {
+        const start = 2.1 + 2 * i;
+        const opacity = () => 1 - f(start, start + .7);
+        for (const r of [7, 5, 3]) {
+          scene += g(dot(x, y, r, "#15202e"), null, () => .24 * opacity());
+        }
+        scene += g(dot(x, y, 11, "none", "#ffcd55"), null, () => f(.4, 1.2) * opacity());
+        scene += g(dot(x, y, () => 9 + 10 * f(start, start + .9), "none", white), null,
+          () => f(start-.1, start+.1) * (1 - f(start+.1, start+.9)));
+        routePoints.push([start-.3,x,y],[start,x,y,1]);
+      });
+      scene += label(42, 174, "Heal") + range(95, 170, 148, () => f(2, 6.8)) +
+        text(270,174,()=>[2.4,4.4,6.4].filter(t=>f(t,t+.1)>.5).length+" / 3");
+      route = [[0,132,170], ...routePoints, [7.4,167,112], [9.3,246,117]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);
