@@ -1,0 +1,9 @@
+# World Clock and Meeting Planner by PhotoZone Graphy
+
+- Website https://photozonegraphy.com/tools/meeting-planner
+- Standalone https://opensource.photozonegraphy.com/meeting-planner/
+- MIT source https://github.com/photozonegraphy-org/open-source/tree/main/meeting-planner
+
+Free local time-zone converter and working-hours planner. Compare up to ten locations, adjust local workweeks and overnight shifts, plan meetings lasting 5 to 480 minutes and find shared time slots over seven days. Export a calendar event, copy a summary or share a schedule snapshot.
+
+Uses browser time-zone rules and handles skipped and repeated local times. Availability is based on user-configured hours. The planner has no access to personal calendars and does not send invitations. A plan link includes time zones, hours, workdays, duration and instant. It excludes title, location and notes.

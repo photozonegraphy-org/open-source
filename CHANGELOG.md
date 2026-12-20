@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — World Clock and Meeting Planner
+
+Added World Clock and Meeting Planner with live time conversion, configurable working hours, a seven-day overlap search, shareable plans and iCalendar export.
+
 ## Unreleased — Text Diff and Merge
 
 Added Text Diff and Merge for local text comparisons, selective merging, inline word highlights and unified patch export.

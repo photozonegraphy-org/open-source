@@ -292,6 +292,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "json-workbench": ["Paste API data", "Format JSON", "Compare values", "Copy patch"],
     "csv-cleaner": ["Open CSV files", "Match columns", "Remove duplicates", "Save clean data"],
     "text-diff": ["Open two files", "Find edits", "Choose revisions", "Save merged text"],
+    "meeting-planner": ["Add cities", "Compare clocks", "Find a time", "Save event"],
     "api-key-generator": [
       "Generate a one-time key",
       "Choose the key length",
@@ -1995,6 +1996,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=label(43,176,"Compare")+label(158,176,"Use B")+label(259,176,"Save");
       route=[[0,60,44],[1,70,169,1],[3,265,64,1],[4.6,262,119,1],[5.8,175,169],[7.4,277,169,1]];
+    };
+    features["meeting-planner"] = () => {
+      scene=rect(28,5,292,146,"#eef4f8",6);
+      const shift=()=>Math.round(4*f(1,4));
+      ["London","Dhaka","Tokyo"].forEach((city,i)=>{
+        const y=31+i*46;
+        scene+=dot(55,y,16,"#fff","#518697")+label(80,y+4,city);
+        scene+=g(path("M0 0V-11M0 0V-8","#164b65",2),()=>"translate(55 "+y+") rotate("+(30*([7,13,16][i]+shift()))+")");
+        scene+=path("M55 "+y+"v-12","#139678",1.3)+text(234,y+4,()=>String([7,13,16][i]+shift()).padStart(2,"0")+":00",14,"#163652");
+        scene+=rect(80,y+10,200,4,"#cfdee7",2)+rect(80+(2-i)*34,y+10,110,4,"#5fc4a5",2);
+      });
+      scene+=g(rect(0,12,6,128,"#2159b9",2),()=>"translate("+(100+18*shift())+" 0)");
+      scene+=label(35,176,"Cities")+label(139,176,"Find time")+label(256,176,"Save");
+      route=[[0,50,120],[1,110,55,1],[4,173,55,1],[5,162,168,1],[7,276,169,1]];
     };
     features["api-key-generator"] = () => {
       frame = 5.5;

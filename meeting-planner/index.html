@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>World Clock and Meeting Planner | Free Time Zone Converter</title>
+    <meta
+      name="description"
+      content="Compare local times in up to 10 locations, find shared working hours across time zones and download a calendar event. Plan with daylight-saving changes in view."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/meeting-planner/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Meeting planner reference"
+      href="https://opensource.photozonegraphy.com/meeting-planner/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/meeting-planner/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="World Clock and Meeting Planner | Free Time Zone Converter" />
+    <meta
+      property="og:description"
+      content="Compare local times in up to 10 locations, find shared working hours across time zones and download a calendar event. Plan with daylight-saving changes in view."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/meeting-planner/preview.png" />
+    <meta property="og:image:alt" content="World clocks and working hours across time zones" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="World Clock and Meeting Planner | Free Time Zone Converter" />
+    <meta
+      name="twitter:description"
+      content="Compare local times in up to 10 locations, find shared working hours across time zones and download a calendar event. Plan with daylight-saving changes in view."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/meeting-planner/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "World Clock and Meeting Planner",
+            "url": "https://opensource.photozonegraphy.com/meeting-planner/",
+            "description": "Compare local times in up to 10 locations, find shared working hours across time zones and download a calendar event. Plan with daylight-saving changes in view.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/meeting-planner/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Live world clocks and time-zone conversion for up to 10 locations",
+              "Custom workweeks and overnight shifts",
+              "Seven-day working hours search",
+              "Daylight-saving gap and overlap checks",
+              "Shareable plan links and iCalendar export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "World Clock and Meeting Planner",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/meeting-planner",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/meeting-planner/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/meeting-planner/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How can I schedule a call across time zones?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Search for a city or time zone and select a result. Choose the reference city under Plan in, then set a date, time and duration. The other clocks show the same instant on their local dates. Now follows your device clock until you pick a meeting time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are the best meeting times chosen?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Hours to set each workweek. Find best times checks 15-minute starts over the next seven days, starting at the selected time. It favors the fewest locations outside working hours, then the fewest minutes outside them, then earlier times. It checks the full duration. It cannot see private calendars or holidays."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens when clocks change?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The browser supplies the time-zone rules. A skipped time is flagged. If a time occurs twice, select the occurrence by UTC offset. The timeline represents elapsed time in the reference day, which can be shorter or longer than 24 hours. Keep your browser and operating system updated."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I share the plan or add it to a calendar?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Copy plan link shares a snapshot of the instant, duration, zones, workdays and hours. Download .ics saves one calendar event for import into a compatible calendar. It does not send invitations or reserve a room. Review the date and local time after importing."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "World Clock and Meeting Planner",
+                "item": "https://opensource.photozonegraphy.com/meeting-planner/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/meeting-planner">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/meeting-planner">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>World Clock and Meeting Planner</h1>
+          <p>Compare local times and find a meeting time that works across time zones.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="World Clock and Meeting Planner">
+        <div class="lm-bar">
+          <div class="mp-picker">
+            <label for="mp-search">Add a city or time zone</label>
+            <input
+              id="mp-search"
+              type="search"
+              placeholder="Search Dhaka, London, Tokyo…"
+              autocomplete="off"
+              spellcheck="false"
+              aria-controls="mp-matches"
+            />
+            <div id="mp-matches" hidden></div>
+          </div>
+          <span class="lm-gap"></span>
+          <strong id="mp-summary"></strong>
+          <button type="button" id="mp-clock" class="">24-hour</button>
+          <button type="button" id="mp-reset" class="">Reset</button>
+          <button type="button" id="mp-link" class="">Copy plan link</button>
+          <button type="button" id="mp-calendar" class="primary">Download .ics</button>
+        </div>
+        <div id="mp-alert" role="alert" hidden></div>
+        <div class="mp-layout">
+          <div class="mp-main">
+            <div class="mp-controls">
+              <label>
+                Plan in
+                <select id="mp-base"></select>
+              </label>
+              <label>
+                Date
+                <input type="date" id="mp-date" min="2020-01-01" max="2099-12-31" />
+              </label>
+              <label>
+                Start time
+                <input type="time" id="mp-time" />
+              </label>
+              <label id="mp-repeat" hidden>
+                Occurrence
+                <select id="mp-fold"></select>
+              </label>
+              <button type="button" id="mp-now" class="">Now</button>
+            </div>
+            <div class="mp-caption">
+              <strong id="mp-caption"></strong>
+              <span id="mp-utc"></span>
+            </div>
+            <div class="mp-ruler">
+              <input
+                type="range"
+                min="0"
+                max="1439"
+                step="1"
+                id="mp-slider"
+                aria-label="Scrub meeting start time"
+              />
+              <div id="mp-scale" aria-hidden="true"></div>
+            </div>
+            <div id="mp-rows"></div>
+            <div class="mp-legend">
+              <span>
+                <i class="mp-duty"></i>
+                Working hours
+              </span>
+              <span>
+                <i class="mp-off"></i>
+                Off hours
+              </span>
+              <span>
+                <i class="mp-selected"></i>
+                Meeting
+              </span>
+            </div>
+            <p class="mp-help">
+              Drag the time slider or click a timeline to change the start. Choose Hours to set each
+              location’s workweek.
+            </p>
+          </div>
+          <aside class="mp-side" id="mp-options">
+            <h2>Meeting details</h2>
+            <label>
+              Title
+              <input
+                type="text"
+                id="mp-title"
+                autocomplete="off"
+                placeholder="Team meeting"
+                maxlength="180"
+              />
+            </label>
+            <label>
+              Duration in minutes
+              <input type="number" id="mp-duration" min="5" max="480" value="30" />
+            </label>
+            <div class="mp-presets">
+              <button data-minutes="15">15</button>
+              <button data-minutes="30">30</button>
+              <button data-minutes="45">45</button>
+              <button data-minutes="60">60</button>
+              <button data-minutes="90">90</button>
+            </div>
+            <div id="mp-report">
+              <strong id="mp-fit"></strong>
+              <p id="mp-detail"></p>
+            </div>
+            <button type="button" id="mp-find" class="primary">Find best times</button>
+            <div id="mp-results" hidden></div>
+            <details>
+              <summary>Location and notes</summary>
+              <label>
+                Location or meeting URL
+                <input id="mp-location" type="text" maxlength="500" autocomplete="off" />
+              </label>
+              <label>
+                Notes
+                <textarea id="mp-notes" rows="3" maxlength="1500" autocomplete="off"></textarea>
+              </label>
+            </details>
+            <button type="button" id="mp-copy" class="">Copy meeting summary</button>
+            <p class="mp-help">
+              The plan link includes times, zones and working hours. Title, location and notes are only
+              included in the calendar file and copied summary.
+            </p>
+          </aside>
+        </div>
+        <div class="mp-bottom">
+          <span id="lm-status" role="status">Reading your browser time zone…</span>
+          <button type="button" id="mp-export" class="">Download summary</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How can I schedule a call across time zones?</h2>
+          <p>
+            Search for a city or time zone and select a result. Choose the reference city under Plan in, then
+            set a date, time and duration. The other clocks show the same instant on their local dates. Now
+            follows your device clock until you pick a meeting time.
+          </p>
+        </div>
+        <div>
+          <h2>How are the best meeting times chosen?</h2>
+          <p>
+            Use Hours to set each workweek. Find best times checks 15-minute starts over the next seven days,
+            starting at the selected time. It favors the fewest locations outside working hours, then the
+            fewest minutes outside them, then earlier times. It checks the full duration. It cannot see
+            private calendars or holidays.
+          </p>
+        </div>
+        <div>
+          <h2>What happens when clocks change?</h2>
+          <p>
+            The browser supplies the time-zone rules. A skipped time is flagged. If a time occurs twice,
+            select the occurrence by UTC offset. The timeline represents elapsed time in the reference day,
+            which can be shorter or longer than 24 hours. Keep your browser and operating system updated.
+          </p>
+        </div>
+        <div>
+          <h2>Can I share the plan or add it to a calendar?</h2>
+          <p>
+            Copy plan link shares a snapshot of the instant, duration, zones, workdays and hours. Download
+            .ics saves one calendar event for import into a compatible calendar. It does not send invitations
+            or reserve a room. Review the date and local time after importing.
+          </p>
+        </div>
+        <div>
+          <h2>Do I need location permission?</h2>
+          <p>
+            The initial time zone comes from your browser. No GPS or calendar access is needed. The planner
+            calculates times on your device. Anyone with a copied plan link can see the shared schedule.
+            Private notes stay out of that link. Reset clears the current plan and meeting details.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/meeting-planner">
+              MIT-licensed project
+            </a>
+            includes the time conversion, scheduling logic, calendar exporter and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/meeting-planner/">standalone edition</a>
+            or self-host the files with the shared styles and font. The planner uses the browser time-zone
+            database without a remote scheduling service.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
