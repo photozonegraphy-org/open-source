@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Depth of Field and Hyperfocal Distance Calculator | PhotoZone</title>
+    <meta
+      name="description"
+      content="Calculate near and far focus limits, hyperfocal distance and framing for your camera. Compare apertures, read photo EXIF and plan focus from two subject distances."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/depth-of-field/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Depth of field reference"
+      href="https://opensource.photozonegraphy.com/depth-of-field/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/depth-of-field/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Depth of Field and Hyperfocal Distance Calculator | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Calculate near and far focus limits, hyperfocal distance and framing for your camera. Compare apertures, read photo EXIF and plan focus from two subject distances."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/depth-of-field/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Depth of field preview with foreground flowers, cabin and mountains"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Depth of Field and Hyperfocal Distance Calculator | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Calculate near and far focus limits, hyperfocal distance and framing for your camera. Compare apertures, read photo EXIF and plan focus from two subject distances."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/depth-of-field/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Depth of Field Calculator",
+            "url": "https://opensource.photozonegraphy.com/depth-of-field/",
+            "description": "Calculate near and far focus limits, hyperfocal distance and framing for your camera. Compare apertures, read photo EXIF and plan focus from two subject distances.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/depth-of-field/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Depth of field and hyperfocal distance",
+              "Custom sensors and blur thresholds",
+              "Near and far subject solver",
+              "EXIF settings import",
+              "Aperture comparison",
+              "PNG field card and CSV export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Depth of Field Calculator",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/depth-of-field",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/depth-of-field/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/depth-of-field/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What will be in focus?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter the sensor, actual focal length, aperture and distance to your subject. The near and far limits estimate acceptable sharpness using a circle of confusion. Sharpness changes gradually. The preview illustrates defocus and is not a lens simulation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "When should I use hyperfocal focus?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Hyperfocal to keep infinity at the far limit while bringing the near limit as close as possible under the selected blur threshold. Focusing directly at infinity leaves less foreground in the acceptable range."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I keep two subjects sharp?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter both distances in Plan a sharp range. The calculator balances defocus at the two endpoints and suggests an aperture from its list. For landscapes you can include infinity. Verify that your lens supports the settings. Consider focus stacking if stopping down too far softens detail."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which sensor and focal length should I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the physical focal length on your lens, even on a crop sensor. Presets use representative sensor sizes. Enter the actual dimensions for a closer match. The thin-lens model ignores diffraction, pupil asymmetry and focus breathing. Close-up results are approximate."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Depth of Field Calculator",
+                "item": "https://opensource.photozonegraphy.com/depth-of-field/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../exif-photo-border/vendor/exif-reader.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/depth-of-field">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/depth-of-field">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Depth of Field Calculator</h1>
+          <p>Check what falls in focus and choose an aperture before you take the shot.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Depth of Field Calculator">
+        <div class="lm-bar">
+          <button class="primary" id="df-open">Read photo settings</button>
+          <input hidden type="file" accept="image/jpeg,image/png,image/webp,.tif,.tiff" id="df-file" />
+          <label>
+            Preset
+            <select id="df-preset">
+              <option value="land">Landscape</option>
+              <option value="portrait">Portrait</option>
+              <option value="street">Street</option>
+              <option value="group">Group photo</option>
+              <option value="tele">Wildlife</option>
+              <option value="custom" disabled>Custom</option>
+            </select>
+          </label>
+          <label>
+            Distance
+            <select id="df-unit">
+              <option value="m">Metres</option>
+              <option value="ft">Feet</option>
+            </select>
+          </label>
+          <span class="lm-gap"></span>
+          <button id="df-reset">Reset</button>
+          <button id="df-csv">Export CSV</button>
+          <button id="df-print">Print / PDF</button>
+          <button id="df-download">Save field card</button>
+        </div>
+        <div id="df-message" role="status">
+          Drop a photo here to read focal length, aperture and focus distance when recorded. Check sensor size
+          manually.
+        </div>
+        <div id="df-error" role="alert"></div>
+        <div class="df-layout">
+          <aside id="df-panel">
+            <div class="df-top">
+              <h2>Camera &amp; lens</h2>
+              <button id="df-solve">Plan a range ↓</button>
+            </div>
+            <label>
+              Sensor format
+              <select id="df-format"></select>
+            </label>
+            <div class="df-pair" id="df-custom" hidden>
+              <label>
+                Width (mm)
+                <input type="number" step="any" id="df-width" value="36" />
+              </label>
+              <label>
+                Height (mm)
+                <input type="number" step="any" id="df-height" value="24" />
+              </label>
+            </div>
+            <label class="df-input">
+              Focal length (mm)
+              <input type="number" min="1" max="2000" step="any" id="df-focal" value="35" />
+            </label>
+            <div class="df-picks">
+              <button data-f="14">14</button>
+              <button data-f="24">24</button>
+              <button data-f="35">35</button>
+              <button data-f="50">50</button>
+              <button data-f="85">85</button>
+              <button data-f="135">135</button>
+              <button data-f="200">200</button>
+            </div>
+            <label class="df-input">
+              Aperture (f-number)
+              <input type="number" step="any" min="0.5" max="128" id="df-fnumber" value="4" />
+            </label>
+            <input id="df-aperture" type="range" min="0" max="36" aria-label="Standard aperture" />
+            <div class="df-axis">
+              <span>f/0.7</span>
+              <span>f/64</span>
+            </div>
+            <label class="df-input">
+              <span>
+                Focus distance (
+                <b class="df-unit">m</b>
+                )
+              </span>
+              <input id="df-distance" type="number" step="any" value="5" />
+            </label>
+            <input
+              id="df-slider"
+              type="range"
+              min="0"
+              max="1000"
+              aria-label="Focus distance"
+              aria-describedby="df-scale"
+            />
+            <div class="df-axis" id="df-scale"></div>
+            <div class="df-pair">
+              <button id="df-hyper" aria-pressed="false">Hyperfocal</button>
+              <button id="df-inf" aria-pressed="false">Infinity</button>
+            </div>
+            <div id="df-hint"></div>
+            <details>
+              <summary>Sharpness threshold</summary>
+              <label class="df-choice">
+                <input type="checkbox" id="df-auto" checked />
+                Scale from 0.03 mm on full frame
+              </label>
+              <label class="df-input">
+                Circle of confusion (mm)
+                <input type="number" step="any" id="df-coc" disabled value="0.03" />
+              </label>
+              <p>A smaller acceptable blur circle gives a narrower focus range.</p>
+            </details>
+          </aside>
+          <div id="df-main">
+            <div id="df-stats" aria-live="polite"></div>
+            <figure>
+              <svg
+                id="df-scene"
+                viewBox="0 0 920 330"
+                role="img"
+                aria-label="Illustration of flowers, a lakeside cabin and distant mountains"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <linearGradient id="df-sky" x2="0" y2="1">
+                    <stop stop-color="#8ec3d4" />
+                    <stop offset=".78" stop-color="#fbe3cb" />
+                  </linearGradient>
+                  <linearGradient id="df-water" x2="0" y2="1">
+                    <stop stop-color="#c3e4de" />
+                    <stop offset="1" stop-color="#488e95" />
+                  </linearGradient>
+                  <g id="df-pine">
+                    <path fill="#183f43" d="M-2 0V-40H2V0Z" />
+                    <path
+                      fill="currentColor"
+                      d="M0-77 -11-47 -6-49 -17-29 -9-32 -23-10 -2-16 18-9 10-28 16-26 7-46 12-43Z"
+                    />
+                  </g>
+                  <g id="df-flower">
+                    <path stroke="#315d49" stroke-width="3" fill="none" d="M0 1Q8 32 4 91" />
+                    <path fill="#659060" d="M5 58Q-18 46-17 27Q-1 32 5 58M5 36Q6 15 27 12Q26 27 5 36" />
+                    <path
+                      d="M0 0Q-30-6-18-19Q-8-27 1-10Q12-32 24-15Q28-7 8 1Q25 9 12 18Q2 23-1 8Q-16 26-21 9Q-22 2 0 0"
+                      fill="currentColor"
+                    />
+                    <circle r="6" fill="#efb946" />
+                    <circle r="3" fill="#743925" />
+                  </g>
+                </defs>
+                <rect width="920" height="330" fill="url(#df-sky)" />
+                <g id="df-mountain">
+                  <circle cx="620" cy="94" r="49" fill="#fff6d5" />
+                  <path
+                    fill="#f4f4e4"
+                    opacity=".7"
+                    d="M-10 72H326L183 58 104 63ZM402 50H765L590 43 512 47ZM687 83H937V63L821 74Z"
+                  />
+                  <path
+                    fill="#7c9fa9"
+                    d="M-20 157L110 57 196 118 348 22 488 146 526 112 619 164 770 71 944 168V230H-20Z"
+                  />
+                  <path
+                    fill="#547789"
+                    d="M-20 186L110 57 87 119 136 107 213 153 348 22 320 98 361 83 437 156 526 112 491 165 695 170 770 71 751 130 920 183V212H-20Z"
+                  />
+                  <path
+                    fill="#edf3ed"
+                    d="M242 89L348 22 424 89 378 71 389 93 352 62 343 81 324 68 294 104 300 79ZM68 91L110 57 153 88 118 79 111 90 105 79ZM717 104L770 71 811 94 775 86 751 104 747 95Z"
+                  />
+                  <path
+                    fill="#376370"
+                    d="M-10 109Q122 120 240 163L401 131 540 181 736 151 939 106V213H-10Z"
+                  />
+                  <path
+                    fill="#234c58"
+                    d="M-20 169L73 134 120 148 208 189 333 169 503 201 640 174 740 186 950 116V219H-20Z"
+                  />
+                  <path
+                    stroke="#234858"
+                    stroke-width="2"
+                    fill="none"
+                    d="M492 75q8-4 13 3q4-6 12-5m9-15q6-3 11 4q6-6 12-4m-77 1q6-2 9 3q4-6 11-4"
+                  />
+                </g>
+                <rect y="205" width="920" height="125" fill="url(#df-water)" />
+                <path stroke="#356f82" stroke-width="1" opacity=".53" d="M0 209h15" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M239 250h32" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M478 291h49" />
+                <path stroke="#356f82" stroke-width="2" opacity=".53" d="M717 222h66" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M36 263h83" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M275 304h100" />
+                <path stroke="#356f82" stroke-width="1" opacity=".53" d="M514 235h21" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M753 276h38" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M72 317h55" />
+                <path stroke="#356f82" stroke-width="2" opacity=".53" d="M311 248h72" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M550 289h89" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M789 220h106" />
+                <path stroke="#356f82" stroke-width="1" opacity=".53" d="M108 261h27" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M347 302h44" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M586 233h61" />
+                <path stroke="#356f82" stroke-width="2" opacity=".53" d="M825 274h78" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M144 315h95" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M383 246h16" />
+                <path stroke="#356f82" stroke-width="1" opacity=".53" d="M622 287h33" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M861 218h50" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M180 259h67" />
+                <path stroke="#356f82" stroke-width="2" opacity=".53" d="M419 300h84" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M658 231h101" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M897 272h22" />
+                <path stroke="#356f82" stroke-width="1" opacity=".53" d="M216 313h39" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M455 244h56" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M694 285h73" />
+                <path stroke="#356f82" stroke-width="2" opacity=".53" d="M13 216h90" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M252 257h107" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M491 298h28" />
+                <path stroke="#356f82" stroke-width="1" opacity=".53" d="M730 229h45" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M49 270h62" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M288 311h79" />
+                <path stroke="#356f82" stroke-width="2" opacity=".53" d="M527 242h96" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M766 283h17" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M85 214h34" />
+                <path stroke="#356f82" stroke-width="1" opacity=".53" d="M324 255h51" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M563 296h68" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M802 227h85" />
+                <path stroke="#356f82" stroke-width="2" opacity=".53" d="M121 268h102" />
+                <path stroke="#d4eee3" stroke-width="1" opacity=".53" d="M360 309h23" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M599 240h40" />
+                <path stroke="#356f82" stroke-width="1" opacity=".53" d="M838 281h57" />
+                <path stroke="#d4eee3" stroke-width="2" opacity=".53" d="M157 212h74" />
+                <g id="df-cabin">
+                  <path fill="#224849" d="M330 217L461 201 602 190 750 173 920 161 938 226 585 230Z" />
+                  <use href="#df-pine" color="#174347" transform="translate(443 212) scale(0.6)" />
+                  <use
+                    href="#df-pine"
+                    color="#265955"
+                    transform="translate(465 209) scale(1.0285714285714285)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#113941"
+                    transform="translate(506 206) scale(1.457142857142857)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#174347"
+                    transform="translate(534 203) scale(0.9857142857142857)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#265955"
+                    transform="translate(579 212) scale(1.4142857142857141)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#113941"
+                    transform="translate(613 209) scale(0.9428571428571428)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#174347"
+                    transform="translate(657 206) scale(1.3714285714285714)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#265955"
+                    transform="translate(676 203) scale(0.8999999999999999)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#113941"
+                    transform="translate(701 212) scale(1.3285714285714287)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#174347"
+                    transform="translate(732 209) scale(0.8571428571428571)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#265955"
+                    transform="translate(757 206) scale(1.2857142857142856)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#113941"
+                    transform="translate(792 203) scale(1.7142857142857142)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#174347"
+                    transform="translate(836 212) scale(1.2428571428571429)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#265955"
+                    transform="translate(872 209) scale(1.6714285714285713)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#113941"
+                    transform="translate(897 206) scale(1.2000000000000002)"
+                  />
+                  <use
+                    href="#df-pine"
+                    color="#174347"
+                    transform="translate(916 203) scale(1.6285714285714286)"
+                  />
+                  <path fill="#d07c46" d="M482 216V172L515 144 549 174V217Z" />
+                  <path fill="#92482a" d="M549 174H642V217H549Z" />
+                  <path fill="#213b43" d="M470 178L513 136H610L653 178H546L514 149 482 178Z" />
+                  <path fill="#4f6570" d="M521 140H608L645 173H553Z" />
+                  <path fill="#243c44" d="M505 185H522V217H505Z M591 125H602V151H591Z" />
+                  <path
+                    fill="#ffd882"
+                    stroke="#462f27"
+                    stroke-width="3"
+                    d="M562 184H582V204H562Z M599 184H619V204H599Z M509 162H520V173H509Z"
+                  />
+                  <path
+                    stroke="#733919"
+                    stroke-width="2"
+                    d="M572 184V204M609 184V204M562 194H582M599 194H619"
+                  />
+                  <path
+                    stroke="#79472c"
+                    stroke-width="5"
+                    d="M356 224H626M376 225V238M407 224V235M435 224V235"
+                  />
+                  <path stroke="#dba572" stroke-width="3" d="M355 220H607" />
+                </g>
+                <g id="df-flowers">
+                  <path
+                    fill="#1c4741"
+                    d="M-40 231Q108 254 191 288L339 301 472 358H-40ZM698 354L830 282 956 245V356Z"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#e75f3d"
+                    transform="translate(0 194) rotate(-25) scale(0.52)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fdf1cf"
+                    transform="translate(79 257.53999999999996) rotate(2) scale(1.1033333333333335)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fa8c57"
+                    transform="translate(158 254.07999999999998) rotate(-21) scale(0.8533333333333333)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#ffd083"
+                    transform="translate(237 317.62) rotate(6) scale(0.6033333333333334)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#e75f3d"
+                    transform="translate(316 314.15999999999997) rotate(-17) scale(1.1866666666666665)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fdf1cf"
+                    transform="translate(50 221) rotate(10) scale(0.9366666666666668)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fa8c57"
+                    transform="translate(129 284.53999999999996) rotate(-13) scale(0.6866666666666666)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#ffd083"
+                    transform="translate(208 281.08) rotate(14) scale(1.27)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#e75f3d"
+                    transform="translate(287 277.62) rotate(-9) scale(1.02)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fdf1cf"
+                    transform="translate(21 251.46) rotate(18) scale(0.77)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fa8c57"
+                    transform="translate(100 248) rotate(-5) scale(0.52)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#ffd083"
+                    transform="translate(179 244.54) rotate(22) scale(1.1033333333333335)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#e75f3d"
+                    transform="translate(258 308.08) rotate(-1) scale(0.8533333333333333)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fdf1cf"
+                    transform="translate(337 304.62) rotate(-24) scale(0.6033333333333334)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fa8c57"
+                    transform="translate(71 278.46000000000004) rotate(3) scale(1.1866666666666665)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#ffd083"
+                    transform="translate(150 275) rotate(-20) scale(0.9366666666666668)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#e75f3d"
+                    transform="translate(229 271.53999999999996) rotate(7) scale(0.6866666666666666)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fdf1cf"
+                    transform="translate(308 335.08) rotate(-16) scale(1.27)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fa8c57"
+                    transform="translate(42 241.92) rotate(11) scale(1.02)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#ffd083"
+                    transform="translate(877 285) rotate(-12) scale(0.77)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#e75f3d"
+                    transform="translate(920 270) rotate(15) scale(0.52)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fdf1cf"
+                    transform="translate(788 317) rotate(-8) scale(1.1033333333333335)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fa8c57"
+                    transform="translate(831 302) rotate(19) scale(0.8533333333333333)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#ffd083"
+                    transform="translate(874 287) rotate(-4) scale(0.6033333333333334)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#e75f3d"
+                    transform="translate(917 272) rotate(23) scale(1.1866666666666665)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fdf1cf"
+                    transform="translate(785 319) rotate(0) scale(0.9366666666666668)"
+                  />
+                  <use
+                    href="#df-flower"
+                    color="#fa8c57"
+                    transform="translate(828 304) rotate(-23) scale(0.6866666666666666)"
+                  />
+                </g>
+              </svg>
+              <figcaption>
+                Focus illustration · Select a subject below. Blur is exaggerated and framing stays fixed.
+              </figcaption>
+            </figure>
+            <div id="df-subjects"></div>
+            <div id="df-meta"></div>
+          </div>
+        </div>
+        <section id="df-zone">
+          <div>
+            <h2>Plan a sharp range</h2>
+            <p>
+              Set the closest and farthest details you want sharp. Find a focus distance and aperture that
+              cover both.
+            </p>
+          </div>
+          <div class="df-pair">
+            <label>
+              <span>
+                Near subject (
+                <b class="df-unit">m</b>
+                )
+              </span>
+              <input type="number" id="df-near" value="2" step="any" />
+            </label>
+            <label>
+              <span>
+                Far subject (
+                <b class="df-unit">m</b>
+                )
+              </span>
+              <input type="number" id="df-far" value="20" step="any" />
+            </label>
+          </div>
+          <label class="df-choice">
+            <input type="checkbox" id="df-horizon" checked />
+            Include infinity
+          </label>
+          <div id="df-suggestion" role="status"></div>
+          <button id="df-apply" class="primary">Apply settings</button>
+        </section>
+        <section id="df-compare">
+          <div class="df-top">
+            <h2>Aperture comparison</h2>
+            <button id="df-lock">Pin current setup</button>
+          </div>
+          <div id="df-pin" hidden></div>
+          <p>
+            These rows keep your current focus distance fixed. Choose an aperture to try it. Hyperfocal mode
+            then switches to manual focus.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>F-stop</th>
+                <th>Near</th>
+                <th>Far</th>
+                <th>Depth</th>
+                <th>Hyperfocal</th>
+              </tr>
+            </thead>
+            <tbody id="df-table"></tbody>
+          </table>
+        </section>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>What will be in focus?</h2>
+          <p>
+            Enter the sensor, actual focal length, aperture and distance to your subject. The near and far
+            limits estimate acceptable sharpness using a circle of confusion. Sharpness changes gradually. The
+            preview illustrates defocus and is not a lens simulation.
+          </p>
+        </div>
+        <div>
+          <h2>When should I use hyperfocal focus?</h2>
+          <p>
+            Choose Hyperfocal to keep infinity at the far limit while bringing the near limit as close as
+            possible under the selected blur threshold. Focusing directly at infinity leaves less foreground
+            in the acceptable range.
+          </p>
+        </div>
+        <div>
+          <h2>How do I keep two subjects sharp?</h2>
+          <p>
+            Enter both distances in Plan a sharp range. The calculator balances defocus at the two endpoints
+            and suggests an aperture from its list. For landscapes you can include infinity. Verify that your
+            lens supports the settings. Consider focus stacking if stopping down too far softens detail.
+          </p>
+        </div>
+        <div>
+          <h2>Which sensor and focal length should I use?</h2>
+          <p>
+            Use the physical focal length on your lens, even on a crop sensor. Presets use representative
+            sensor sizes. Enter the actual dimensions for a closer match. The thin-lens model ignores
+            diffraction, pupil asymmetry and focus breathing. Close-up results are approximate.
+          </p>
+        </div>
+        <div>
+          <h2>Does my photo leave this device?</h2>
+          <p>
+            The calculator reads supported EXIF tags locally with ExifReader. It does not upload your photo.
+            Many cameras omit focus distance. Confirm the imported settings and enter missing values. A field
+            card saves the calculated settings as a PNG.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/depth-of-field">
+              MIT-licensed project
+            </a>
+            includes the optical calculations, range solver and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/depth-of-field/">standalone edition</a>
+            or self-host the files with the shared styles and font. Use
+            <a href="https://photozonegraphy.com/tools/focus-stacking">Focus Stacking</a>
+            for a series of shots or inspect camera details with the
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

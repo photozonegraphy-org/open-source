@@ -84,6 +84,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "stereo-photo-studio": ["Open two views", "Match the subject", "Align the pair", "Save in 3D"],
     "photo-mosaic": ["Open a photo", "Add tile photos", "Match colors", "Save mosaic"],
     "double-exposure": ["Open portrait", "Add landscape", "Blend exposures", "Save photo"],
+    "depth-of-field": ["Choose lens", "Set aperture", "Check focus", "Save settings"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -930,6 +931,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene+=g(ridge,()=>"translate("+(86*(1-f(1.3,4.2)))+" 0)",mix);
       scene+=label(46,174,"Blend")+range(96,170,126,mix)+text(262,174,()=>Math.round(100*mix())+"%");
       route=[[0,129,83],[1.3,253,77,1],[4.2,167,69,1],[5.5,222,170],[7.5,172,170,1]];
+    };
+    features["depth-of-field"] = () => {
+      scene=rect(19,6,310,135,"#e6f3f7",8);
+      scene+=path("M19 105L104 30 167 83 225 34 329 104","#668e9c",3);
+      scene+=rect(19,104,310,32,"#b6dacc",3);
+      const n=()=>[2,4,5.6,8,11,16][Math.floor(5*f(1,5))];
+      const near=()=>5000*1225/(1225+4965*n()*.03);
+      scene+=g(rect(0,0,150,135,"#159670",6),()=>"translate("+(19+near()/40)+" 6) scale("+(0.5+0.95*f(1,5))+" 1)",()=>.24);
+      [65,156,274].forEach((x,i)=>{
+        scene+=path("M"+x+" 107v-32","#27424e",4)+dot(x,69,15,"#2d7665");
+        scene+=g(dot(x,69,21,"none","#008369"),null,()=>[f(4,5),1,f(3,4)][i]);
+      });
+      scene+=rect(27,14,75,25,"#fff",4)+text(40,31,()=>"f/"+n(),14,"#16334b");
+      scene+=rect(162,109,154,22,"#fff",4)+text(171,125,()=>"Near "+(near()/1000).toFixed(2)+" m");
+      scene+=label(22,170,"Aperture")+range(99,166,160,()=>f(1,5))+label(278,170,"Save");
+      route=[[0,154,77,1],[1,98,165,1],[5,259,165,1],[6,237,119],[7.5,301,168,1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

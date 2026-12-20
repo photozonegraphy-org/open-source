@@ -1,0 +1,11 @@
+# Depth of Field Calculator
+
+- Website edition https://photozonegraphy.com/tools/depth-of-field
+- Standalone edition https://opensource.photozonegraphy.com/depth-of-field/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/depth-of-field
+
+Free browser tool for photographers. Estimate near and far focus limits, depth of field, hyperfocal distance, horizontal angle of view and frame coverage. Compare f-stops or enter the closest and farthest subjects to find a focus distance and suggested aperture. The landscape illustration shows relative defocus at three distances.
+
+Choose from eight representative sensor formats or enter custom dimensions. Use actual focal length in millimetres and subject distances in metres or feet. The default acceptable circle of confusion scales from 0.03 mm on full frame. A custom threshold is available.
+
+Read focal length, aperture and subject distance locally from supported EXIF metadata. No login or image upload is required. The image supplies settings only. Export a PNG field card, a CSV aperture table or a printout. Results are thin-lens estimates and exclude diffraction, pupil asymmetry and focus breathing.

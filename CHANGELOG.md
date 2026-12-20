@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Depth of Field Calculator
+
+Added Depth of Field Calculator with a live focus illustration, hyperfocal distance, subject range planning, EXIF import and field card export.
+
 ## Unreleased — Exam Study Planner
 
 Added Exam Study Planner with deadline-based scheduling, progress tracking, days off, calendar and CSV exports and local plan backups.
