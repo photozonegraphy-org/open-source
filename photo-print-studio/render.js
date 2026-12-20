@@ -1,5 +1,6 @@
 "use strict";
 function printRenderer(E) {
+  const D = typeof printDesigns === "function" ? printDesigns() : require("./designs.js")();
   function rectangle(g, r) {
     g.beginPath();
     g.rect(r.x, r.y, r.w, r.h);
@@ -54,11 +55,19 @@ function printRenderer(E) {
       g.fillRect(0, 0, page.w, page.h);
     }
   }
-  function paint(g, c, s, file, img) {
+  function paint(g, c, s, file, img, logo) {
+    s = { ...D.defaults, ...s };
+    g.save();
+    g.fillStyle = s.paper;
+    g.fillRect(c.x - c.bleed, c.y - c.bleed, c.w + c.bleed * 2, c.h + c.bleed * 2);
+    g.beginPath();
+    g.rect(c.x - c.bleed, c.y - c.bleed, c.w + c.bleed * 2, c.h + c.bleed * 2);
+    g.clip();
     const pos = E.placement(c, s, file),
       b = pos.box;
     g.save();
-    rectangle(g, b);
+    D.decorate(g, c, s, b);
+    D.path(g, b, s.shape);
     g.clip();
     g.translate(pos.x + pos.w / 2, pos.y + pos.h / 2);
     if (file.mirror) g.scale(-1, 1);
@@ -82,7 +91,10 @@ function printRenderer(E) {
       g.save();
       g.strokeStyle = s.ink;
       g.lineWidth = s.line;
-      g.strokeRect(b.x + s.line / 2, b.y + s.line / 2, b.w - s.line, b.h - s.line);
+      D.path(g, b, s.shape);
+      g.clip();
+      g.lineWidth = s.line * 2;
+      g.stroke();
       g.restore();
     }
     if (b.band) {
@@ -92,9 +104,10 @@ function printRenderer(E) {
           : s.caption === "number"
             ? String(c.i + 1).padStart(2, "0")
             : file.title;
-      const edge = s.mode === "contact" && !s.line ? Math.min(b.y + b.h, pos.y + pos.h) : b.y + b.h;
-      label(g, v, c.x + c.w / 2, edge + b.band / 2, c.w - s.border * 2 - 2, b.band, s.ink);
+      D.caption(g, c, s, pos, v);
     }
+    D.logo(g, c, s, logo);
+    g.restore();
     if (s.mode === "copies" && s.marks) marks(g, c, Math.min(3, s.gap * 0.46, s.margin * 0.8));
   }
   function finish(g, page, s) {
@@ -138,7 +151,7 @@ function printRenderer(E) {
       g.restore();
     }
   }
-  function guides(g, page, s, k, active, grid, safe) {
+  function guides(g, page, s, k, active, grid, safe, look = () => s, slot = 0, select = false) {
     g.save();
     if (page.tile) {
       rectangle(g, page.tile);
@@ -152,11 +165,12 @@ function printRenderer(E) {
     };
     for (const c of page.cells) {
       if (safe && c.bleed) box(c, "#ef505d", [6, 4]);
-      const b = E.frame(c, s);
+      const b = E.frame(c, look(c));
       if (safe && Math.min(c.w, c.h) > 10)
         box({ x: c.x + 4, y: c.y + 4, w: c.w - 8, h: c.h - 8 }, "#02cfab", [5, 4]);
-      if (s.mode === "contact" && c.i === active) box(c, "#0bcdaa");
-      if (grid && c.i === active) {
+      const selected = c.i === active && (c.slot || 0) === slot;
+      if ((s.mode === "contact" || (s.mode === "copies" && select)) && selected) box(c, "#0bcdaa");
+      if (grid && selected) {
         g.beginPath();
         g.setLineDash([]);
         g.strokeStyle = "#ffffffe6";

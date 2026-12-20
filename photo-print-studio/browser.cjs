@@ -109,6 +109,88 @@ async function test() {
       await select("format", f);
       return save();
     };
+    await click("templates");
+    assert.equal(await q("cards").locator("button").count(), 36);
+    await click("nextPage");
+    await click("backPage");
+    await q("query").fill("navy wedding");
+    await q("cards").locator("button").first().click();
+    await click("favorite");
+    assert.match(await q("favorite").innerText(), /Saved/);
+    await click("useDesign");
+    await click("undo");
+    assert.equal(await q("pixels").innerText(), "2100 × 1500");
+    await load(url);
+    await click("templates");
+    await q("query").fill("navy wedding");
+    await q("cards").locator("button").first().click();
+    assert.match(await q("favorite").innerText(), /Saved/);
+    await click("useStyle");
+    await cmd("mode", "copies");
+    await value("ppi", 100);
+    await cmd("tab", "logo");
+    await select("slot", "1");
+    const logo = {
+      name: "crest.svg",
+      mimeType: "image/svg+xml",
+      buffer: Buffer.from(
+        '<svg width="180" height="70" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="160" height="50" fill="#ff0077"/></svg>',
+      ),
+    };
+    await q("logoFile").setInputFiles(logo);
+    await wait();
+    assert.equal(await q("logos").locator("canvas").count(), 1);
+    await value("logoWidth", 40);
+    await value("logoX", 50);
+    await value("logoY", 50);
+    await click("focusFrame");
+    await wait();
+    const canvas = q("canvas");
+    await canvas.scrollIntoViewIfNeeded();
+    const r = await canvas.boundingBox();
+    await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    await p.mouse.down();
+    await p.mouse.move(r.x + r.width * 0.6, r.y + r.height / 2, { steps: 5 });
+    await p.mouse.up();
+    assert(+(await q("logoX").inputValue()) > 50, "drag logo in enlarged view");
+    await value("logoX", 50);
+    await cmd("tab", "style");
+    await select("shape", "oval");
+    await value("paper", "#002244");
+    await value("border", 6);
+    await select("edge", "corners");
+    await select("caption", "custom");
+    await q("captionText").fill("My edition");
+    await select("slot", "0");
+    assert.notEqual(await q("paper").inputValue(), "#002244");
+    assert.notEqual(await q("shape").inputValue(), "oval");
+    await select("slot", "1");
+    assert.equal(await q("captionText").inputValue(), "My edition");
+    await wait();
+    const branded = await output();
+    await check(branded, 1, 210, 297);
+    await inspect(branded, "brand");
+    const raster = await output("png");
+    const hits = await p.evaluate(async (b64) => {
+      const bmp = await createImageBitmap(
+        new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], { type: "image/png" }),
+      );
+      const c = document.createElement("canvas");
+      c.width = bmp.width;
+      c.height = bmp.height;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(bmp, 0, 0);
+      bmp.close();
+      const data = ctx.getImageData(0, 0, c.width, c.height).data;
+      const counts = [0, 0];
+      for (let k = 0; k < data.length; k += 4)
+        if (data[k] > 245 && data[k + 1] < 15 && data[k + 2] > 90 && data[k + 2] < 145)
+          counts[Number((k / 4) % c.width > c.width / 2)]++;
+      return counts;
+    }, raster.toString("base64"));
+    assert(hits[0] === 0 && hits[1] > 300, "Expected logo in right column only, got " + hits);
+    console.log("Gallery, favorites, custom frame, logo drag and full sheet output passed");
+    await load(url);
     assert.equal(await q("pixels").innerText(), "2100 × 1500");
     await cmd("units", "mm");
     assert.equal(await q("width").inputValue(), "177.8");
@@ -214,6 +296,34 @@ async function test() {
     await wait();
     if (process.env.PRINT_SITE) {
       await load(site);
+      await cmd("tab", "logo");
+      for (const type of ["png", "jpeg", "webp"]) {
+        const data = await p.evaluate((t) => {
+          const c = document.createElement("canvas");
+          const g = c.getContext("2d");
+          g.fillRect(15, 20, 120, 60);
+          return c.toDataURL("image/" + t).split(",")[1];
+        }, type);
+        await q("logoFile").setInputFiles({
+          name: "brand." + type,
+          mimeType: "image/" + type,
+          buffer: Buffer.from(data, "base64"),
+        });
+        await wait();
+      }
+      assert.equal(await q("logos").locator("canvas").count(), 3);
+      await click("removeLogo");
+      await click("undo");
+      assert(await q("logoPanel").isVisible());
+      await click("redo");
+      assert(await q("logoPanel").isHidden());
+      await click("templates");
+      await p.setViewportSize({ width: 360, height: 820 });
+      await q("cards").locator("button").first().click();
+      assert(await q("gallery").evaluate((g) => g.scrollWidth <= g.clientWidth + 1));
+      await p.keyboard.press("Escape");
+      await p.setViewportSize({ width: 1440, height: 900 });
+      console.log("Site gallery, logo formats and undo passed");
       await p.evaluate(
         () =>
           (window.PZCCloudSave = {
@@ -228,7 +338,7 @@ async function test() {
     }
     for (const width of [1440, 1100, 900, 390, 320]) {
       await p.setViewportSize({ width, height: 826 });
-      for (const key of ["size", "crop", "style", "queue"]) {
+      for (const key of ["size", "crop", "style", "logo", "queue"]) {
         await cmd("tab", key);
         const sizes = await p.evaluate(() => [
           innerWidth,

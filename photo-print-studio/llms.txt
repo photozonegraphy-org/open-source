@@ -4,6 +4,8 @@
 
 Free open-source photo print layout editor for photographers. Runs locally in a modern browser. The standalone version works without an account or photo upload.
 
+- Search 7,680 template combinations across 24 frame designs, 16 palettes and 20 formats. Preview photos, browse related designs and save favorites locally by design number.
+- Customize individual frames or repeated copies with independent crops, borders, cutouts, color treatments, captions and draggable logos. PNG, JPEG, WebP and SVG logos stay in the session and appear in exported prints.
 - Four layouts cover individual prints, repeated copies, contact sheets and multipage posters with adjustable overlap and cut marks.
 - Choose from 32 print sizes including 4 × 6, 5 × 7, 8 × 10, A4 and Letter, or supply custom dimensions in inches, centimeters or millimeters.
 - Check native detail against export resolution, set borders and bleed, crop each photo, rotate, flip, reorder, add captions and save layout presets.

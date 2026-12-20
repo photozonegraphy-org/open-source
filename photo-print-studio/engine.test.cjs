@@ -105,3 +105,39 @@ for (let count = 1; count <= 32; count++) {
   assert.equal(out.pages[0].cells.length, count);
 }
 console.log("Automatic contact grids passed for 1 to 32 mixed orientations.");
+const designs = require("./designs.js")(),
+  unique = new Set();
+for (let id = 0; id < designs.total; id++) {
+  const t = designs.design(id);
+  const layout = { ...E.defaults, ...t.config, border: 0 };
+  const c = E.plan(layout, 1).pages[0].cells[0];
+  const cfg = { ...layout, ...designs.scaled(t, c) };
+  E.plan(cfg, 1);
+  E.frame(c, cfg);
+  unique.add(JSON.stringify(cfg));
+}
+assert.equal(unique.size, 7680);
+console.log(unique.size, "distinct template configurations passed");
+for (const [width, height] of [
+  [1, 1],
+  [110, 90],
+  [1, 20],
+  [30, 1],
+]) {
+  for (const [w, h] of [
+    [60, 40],
+    [40, 60],
+    [40, 40],
+  ]) {
+    for (const offset of [0, 50, 100]) {
+      const b = designs.logoBox(
+        { x: 0, y: 0, w, h },
+        { ...designs.defaults, plate: "dark", logoWidth: 85, logoX: offset, logoY: offset },
+        { width, height },
+      );
+      assert(b.dx > 0 && b.dy > 0);
+      assert(b.x >= b.pad && b.y >= b.pad && b.x + b.w + b.pad <= w + 1e-7 && b.y + b.h + b.pad <= h + 1e-7);
+    }
+  }
+}
+console.log("Logo bounds passed for 36 combinations");

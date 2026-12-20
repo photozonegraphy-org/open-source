@@ -19,7 +19,15 @@ Open photos to replace the example. Choose a layout and select a preset or enter
 
 Drag inside a frame, scroll over it to zoom, or use Crop sliders. With the canvas focused, arrow keys change placement. Shift makes larger steps. Ctrl or Command with Z undoes an edit and Shift with Z redoes it. Choose Fit inside at 100% to keep the whole photograph. The green safe area is an on-screen 4 mm inset. Red indicates the trim when bleed is active. Thirds, safe area and selection outlines never print.
 
-The four modes retain separate settings and framing for the current session. Editing the photo list clears undo history. A saved JSON layout contains physical settings, adjustments and caption style. It excludes images, per-photo crops, filenames and custom text. Watch for private information in filename captions on exported sheets. Review long titles for truncation.
+The four modes retain separate settings and framing for the current session. Editing the photo list clears undo history. A saved JSON layout contains physical settings, adjustments and caption style. It stores shared frame styling and logo placement. It excludes photos, logos, per-frame overrides, crops, filenames and custom text. Watch for private information in filename captions on exported sheets. Review long titles for truncation.
+
+## Design a set of prints
+
+Open **Templates** to preview the photos in your project. The library combines 24 original frame designs, 16 palettes and 20 print formats into 7,680 variations. Search by size, style or color, then open a card for a larger preview and related designs. Choose **Use this template** to set the layout and finish or **Use finish only** to keep your dimensions. Favorites save design numbers in local browser storage.
+
+Click a cell in Copies or Contact sheet, or choose a frame from the list. **Enlarge frame** makes small details easier to edit. The download still includes the complete sheet. Each copy can have a different crop, shape, border, color treatment, caption and logo. Choose **All frames** to share finish and logo changes across the current layout. Poster tiles share one continuous design.
+
+Under **Logo**, upload up to 12 PNG, JPEG, WebP or SVG files per session, each up to 12 MB. Choose a position or drag the logo directly on the preview while the Logo tab is open. Adjust the width, opacity and backing for contrast. Transparent areas stay clear over the print. Logos are rasterized at up to 2,400 pixels on the longest side and 3.2 megapixels. Check detail at your intended print size. Use Clear to remove the photos and logo library.
 
 ## Resolution and output
 

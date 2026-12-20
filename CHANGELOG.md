@@ -2,7 +2,7 @@
 
 ## Unreleased — Photo Print Studio
 
-Added physical print sizes, multiple copies, contact sheets, tiled poster printing and density-aware raster export.
+Added physical print sizes, multiple copies, contact sheets, tiled poster printing and density-aware raster export. The searchable gallery pairs 24 frame designs with 16 palettes and 20 formats. Added favorites, individual copy editing, enlarged previews and draggable logos.
 
 ## Unreleased — Sensor Dust Remover
 

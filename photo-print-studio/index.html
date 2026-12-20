@@ -6,7 +6,7 @@
     <title>Photo Print Studio | Photo Sizes, Contact Sheets & Poster PDFs</title>
     <meta
       name="description"
-      content="Print photos at exact sizes, arrange copies, make contact sheets and split posters across pages. Check PPI, crop and export PDF, JPEG or PNG free in your browser."
+      content="Browse 7,680 photo print templates, upload a logo, style each frame and create contact sheets or tiled posters. Export PDF, JPEG and PNG in your browser."
     />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-print-studio/" />
@@ -22,7 +22,7 @@
     <meta property="og:title" content="Photo Print Studio | Photo Sizes, Contact Sheets & Poster PDFs" />
     <meta
       property="og:description"
-      content="Print photos at exact sizes, arrange copies, make contact sheets and split posters across pages. Check PPI, crop and export PDF, JPEG or PNG free in your browser."
+      content="Browse 7,680 photo print templates, upload a logo, style each frame and create contact sheets or tiled posters. Export PDF, JPEG and PNG in your browser."
     />
     <meta
       property="og:image"
@@ -33,7 +33,7 @@
     <meta name="twitter:title" content="Photo Print Studio | Photo Sizes, Contact Sheets & Poster PDFs" />
     <meta
       name="twitter:description"
-      content="Print photos at exact sizes, arrange copies, make contact sheets and split posters across pages. Check PPI, crop and export PDF, JPEG or PNG free in your browser."
+      content="Browse 7,680 photo print templates, upload a logo, style each frame and create contact sheets or tiled posters. Export PDF, JPEG and PNG in your browser."
     />
     <meta
       name="twitter:image"
@@ -48,7 +48,7 @@
             "@id": "https://opensource.photozonegraphy.com/photo-print-studio/#app",
             "name": "Photo Print Studio",
             "alternateName": "Photo Print Size Calculator, Contact Sheet Maker and Poster Tiler",
-            "description": "Print photos at exact sizes, arrange copies, make contact sheets and split posters across pages. Check PPI, crop and export PDF, JPEG or PNG free in your browser.",
+            "description": "Browse 7,680 photo print templates, upload a logo, style each frame and create contact sheets or tiled posters. Export PDF, JPEG and PNG in your browser.",
             "url": "https://opensource.photozonegraphy.com/photo-print-studio/",
             "image": "https://opensource.photozonegraphy.com/photo-print-studio/preview.png",
             "applicationCategory": "MultimediaApplication",
@@ -61,6 +61,8 @@
               "url": "https://photozonegraphy.com/"
             },
             "featureList": [
+              "7,680 templates combining 24 designs, 16 palettes and 20 formats",
+              "Individual frame styles and draggable logo placement",
               "Exact physical dimensions and PPI calculator",
               "32-photo contact sheets",
               "Multiple copies per page",
@@ -162,14 +164,15 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=1" />
-    <link rel="stylesheet" href="./studio.css?v=1" />
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=2" />
     <script defer src="../pdf-compressor/vendor/pdf-lib.min.js"></script>
     <script defer src="../film-negative-converter/vendor/jszip/jszip.min.js"></script>
     <script defer src="./engine.js?v=1"></script>
-    <script defer src="./render.js?v=1"></script>
+    <script defer src="./designs.js?v=2"></script>
+    <script defer src="./render.js?v=2"></script>
     <script defer src="./camera.js?v=1"></script>
-    <script defer src="./app.js?v=1"></script>
+    <script defer src="./app.js?v=2"></script>
   </head>
   <body class="lm-page">
     <main class="lm-wrap">
@@ -183,7 +186,7 @@
       <div class="lm-head lm-h">
         <div>
           <h1>Photo Print Studio</h1>
-          <p>Size a print, proof a collection or assemble a wall-sized poster.</p>
+          <p>Frame a photo, brand a proof sheet or build a poster from 7,680 template combinations.</p>
         </div>
         <small>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -218,6 +221,22 @@
               <path d="M12 17V4M7 9l5-5 5 5M3 15v6h18v-6" />
             </svg>
             Open photos
+          </button>
+          <button type="button" id="lm-templates" class="">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M3 3h8v18H3zM15 3h6v8h-6zM15 15h6v6h-6z" />
+            </svg>
+            Templates
           </button>
           <button type="button" id="lm-example" class="">Example</button>
           <button type="button" id="lm-clear" class="">Clear</button>
@@ -379,6 +398,7 @@
               <button type="button" id="lm-prev" class="" aria-label="Previous page">‹</button>
               <span id="lm-page"></span>
               <button type="button" id="lm-next" class="" aria-label="Next page">›</button>
+              <button type="button" id="lm-focusFrame" hidden>Enlarge frame</button>
               <button type="button" id="lm-map" class="">Sheet preview</button>
               <span class="lm-gap"></span>
               <label class="lm-check">
@@ -439,7 +459,15 @@
               <button type="button" data-tab="size" aria-pressed="true">Layout</button>
               <button type="button" data-tab="crop" aria-pressed="false">Crop</button>
               <button type="button" data-tab="style" aria-pressed="false">Finish</button>
+              <button type="button" data-tab="logo" aria-pressed="false">Logo</button>
               <button type="button" data-tab="queue" aria-pressed="false">Photos</button>
+            </div>
+            <div class="pf-scope" id="lm-scope">
+              <div class="lm-group">
+                <button type="button" data-scope="all" aria-pressed="true">All frames</button>
+                <button type="button" data-scope="one" aria-pressed="false">This frame</button>
+              </div>
+              <select id="lm-slot" aria-label="Choose frame"></select>
             </div>
             <div data-panel="size">
               <div class="lm-head">
@@ -643,6 +671,18 @@
               </div>
             </div>
             <div data-panel="style" hidden>
+              <label class="lm-select">
+                Border design
+                <select id="lm-edge"></select>
+              </label>
+              <label class="lm-select">
+                Photo shape
+                <select id="lm-shape"></select>
+              </label>
+              <label class="vp-color">
+                Accent
+                <input type="color" id="lm-accent" />
+              </label>
               <h3>Paper and border</h3>
               <div class="lm-row">
                 <label class="vp-color">
@@ -676,17 +716,41 @@
                   <option value="none">None</option>
                   <option value="name">Filename without extension</option>
                   <option value="number">Sequence number</option>
-                  <option value="custom">Custom text per photo</option>
+                  <option value="custom">Custom caption</option>
                 </select>
               </label>
               <label class="lm-select" id="lm-titleBox">
-                Selected photo caption
+                Caption text
                 <input id="lm-captionText" type="text" maxlength="160" />
               </label>
               <label class="lm-slider">
                 Caption band
                 <output id="lm-bandOut" for="lm-band">10 mm</output>
                 <input type="range" id="lm-band" min="0" max="50" step="0.5" value="10" data-unit=" mm" />
+              </label>
+              <div class="lm-row">
+                <label class="lm-select">
+                  Typeface
+                  <select id="lm-font">
+                    <option value="sans">Manrope</option>
+                    <option value="serif">Serif</option>
+                    <option value="mono">Mono</option>
+                    <option value="bold">Bold</option>
+                  </select>
+                </label>
+                <label class="lm-select">
+                  Alignment
+                  <select id="lm-align">
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                  </select>
+                </label>
+              </div>
+              <label class="lm-slider">
+                Text size
+                <output id="lm-typeScaleOut" for="lm-typeScale">100%</output>
+                <input type="range" id="lm-typeScale" min="50" max="165" step="1" value="100" data-unit="%" />
               </label>
               <div class="vp-line">
                 <h3>Photo adjustments</h3>
@@ -727,9 +791,65 @@
                 </label>
                 <button type="button" id="lm-neutral" class="">Reset adjustments</button>
                 <p>
-                  Finish settings apply to the set. Thirds, safe area and layout highlights stay out of
-                  exports.
+                  Choose This frame to edit a single photo or copy. Thirds, safe area and layout highlights
+                  stay out of exports.
                 </p>
+              </div>
+              <div class="vp-line">
+                <div class="lm-row">
+                  <button type="button" id="lm-broadcast" class="">Copy finish to all</button>
+                  <button type="button" id="lm-revert" class="">Reset frame</button>
+                </div>
+                <p>Reset frame restores the shared finish, logo and caption settings for this frame.</p>
+              </div>
+            </div>
+            <div data-panel="logo" hidden>
+              <h3>Studio logo</h3>
+              <input
+                type="file"
+                id="lm-logoFile"
+                hidden
+                accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg"
+              />
+              <div class="lm-row">
+                <button type="button" id="lm-uploadLogo" class="primary">Upload logo</button>
+                <button type="button" id="lm-removeLogo" class="">Remove</button>
+              </div>
+              <p>Use a transparent PNG, WebP, JPEG or self-contained SVG. Your logo stays in this session.</p>
+              <div id="lm-logos"></div>
+              <div class="vp-line" id="lm-logoPanel" hidden>
+                <h3>Position and size</h3>
+                <p>Drag the logo on the print or choose an anchor.</p>
+                <div id="lm-anchors"></div>
+                <label class="lm-slider">
+                  Width
+                  <output id="lm-logoWidthOut" for="lm-logoWidth">20%</output>
+                  <input type="range" id="lm-logoWidth" min="3" max="85" step="1" value="20" data-unit="%" />
+                </label>
+                <label class="lm-slider">
+                  Opacity
+                  <output id="lm-opacityOut" for="lm-opacity">100%</output>
+                  <input type="range" id="lm-opacity" min="0" max="100" step="1" value="100" data-unit="%" />
+                </label>
+                <label class="lm-slider">
+                  Horizontal
+                  <output id="lm-logoXOut" for="lm-logoX">96%</output>
+                  <input type="range" id="lm-logoX" min="0" max="100" step="1" value="96" data-unit="%" />
+                </label>
+                <label class="lm-slider">
+                  Vertical
+                  <output id="lm-logoYOut" for="lm-logoY">94%</output>
+                  <input type="range" id="lm-logoY" min="0" max="100" step="1" value="94" data-unit="%" />
+                </label>
+                <label class="lm-select">
+                  Logo background
+                  <select id="lm-plate">
+                    <option value="none">Transparent</option>
+                    <option value="light">White</option>
+                    <option value="dark">Charcoal</option>
+                  </select>
+                </label>
+                <button type="button" id="lm-repeatLogo" class="">Use logo on every frame</button>
               </div>
             </div>
             <div data-panel="queue" hidden>
@@ -755,6 +875,54 @@
             </div>
           </aside>
         </div>
+        <dialog id="lm-gallery" aria-labelledby="lm-browseTitle">
+          <div class="pf-head">
+            <div>
+              <h2 id="lm-browseTitle">Print templates</h2>
+              <p id="lm-templateCount" role="status"></p>
+            </div>
+            <button type="button" id="lm-dismiss" class="" aria-label="Close templates">×</button>
+          </div>
+          <div id="lm-browser">
+            <div class="pf-filters">
+              <input
+                type="search"
+                id="lm-query"
+                aria-label="Search templates"
+                placeholder="Try navy wedding, film or A4…"
+              />
+              <select id="lm-kind" aria-label="Layout"></select>
+              <select id="lm-genre" aria-label="Collection"></select>
+              <select id="lm-palette" aria-label="Palette"></select>
+              <button type="button" id="lm-saved" class="" aria-pressed="false">Favorites</button>
+              <button type="button" id="lm-clearFilter" class="">Reset</button>
+            </div>
+            <div id="lm-cards"></div>
+            <div class="pf-pages">
+              <button type="button" id="lm-backPage" class="">Previous</button>
+              <span id="lm-pageInfo"></span>
+              <button type="button" id="lm-nextPage" class="">Next</button>
+            </div>
+          </div>
+          <div id="lm-detailPanel" hidden>
+            <button type="button" id="lm-backGrid" class="">← All designs</button>
+            <div class="pf-detail">
+              <canvas width="820" height="560" id="lm-sample"></canvas>
+              <div class="vp-options">
+                <h3 id="lm-designName"></h3>
+                <p id="lm-designInfo"></p>
+                <div id="lm-swatches"></div>
+                <button type="button" id="lm-favorite" class="">Save favorite</button>
+                <button type="button" id="lm-useDesign" class="primary">Use this template</button>
+                <button type="button" id="lm-useStyle" class="">Use finish only</button>
+                <p id="lm-target"></p>
+                <p id="lm-templateError" role="status"></p>
+              </div>
+            </div>
+            <h3>Related designs</h3>
+            <div id="lm-related"></div>
+          </div>
+        </dialog>
         <dialog id="lm-dialog" aria-labelledby="lm-heading">
           <div class="lm-head">
             <h2 id="lm-heading">Export for print</h2>
@@ -791,6 +959,16 @@
         </dialog>
       </section>
       <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I design a branded print?</h2>
+          <p>
+            Open Templates to explore 24 frame designs in 16 palettes and 20 formats. Search by color or
+            occasion, save favorites on this device and preview with your photos. Use the finish alone to keep
+            the current paper size. Open Logo to upload a PNG, JPEG, WebP or self-contained SVG. Drag it into
+            place, choose a background and adjust opacity. Select This frame to change one copy. Saved layouts
+            exclude logo files and personal captions.
+          </p>
+        </div>
         <div>
           <h2>How do I print a photo at an exact size?</h2>
           <p>
