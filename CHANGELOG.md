@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Luminosity Mask Studio
+
+Added tonal and color selection, brushes, graduated masks, six adjustment layers, split comparisons and 16-bit PNG export for photographers.
+
 ## Unreleased — PDF to Text and Image to Text
 
 Added local PDF text extraction, batch image recognition, 24 on-demand Tesseract models, selectable OCR areas, confidence review and editable downloads. Includes mixed-page examples, browser tests, language samples and accuracy checks.

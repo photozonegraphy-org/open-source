@@ -1,0 +1,9 @@
+# PhotoZone Luminosity Mask Studio
+
+[Standalone editor](https://opensource.photozonegraphy.com/luminosity-masks/) · [Website edition](https://photozonegraphy.com/tools/luminosity-masks) · [Source and instructions](https://github.com/photozonegraphy-org/open-source/tree/main/luminosity-masks)
+
+Free browser editor for photographers. Select highlights, shadows or midtones with 12 mask previews, sample an original pixel, or drag a custom range on the histogram. Refine with color, linear or radial gradients and brushes. Combine up to six adjustment layers and compare the result with the original.
+
+Input includes JPEG, PNG, WebP and unsigned 16-bit monochrome FITS. The working limit is 24 megapixels. Export 8-bit or 16-bit grayscale PNG masks, all masks as ZIP, a transparent PNG cutout, edited PNG, JPEG or WebP, or a reusable JSON recipe. The preview is reduced for interaction. Use full-size export for alignment with the original.
+
+Processing runs in the browser without a model download. Website users can explicitly save an export to PhotoZone Cloud. The standalone edition has no Cloud upload.

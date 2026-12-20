@@ -73,6 +73,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Inspect the repair",
     ],
     "mesh-warping": ["Drag a control point", "Select the center point", "Bend the stripes", "Refine the curve"],
+    "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
     "seam-carving": [
       "*Subject protection",
       "*Protect the portrait",
@@ -769,6 +770,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         [8, 174, 42],
         [9, 174, 60],
       ];
+    };
+    features["luminosity-masks"] = () => {
+      const edge = () => 54 + 240 * (1 - f(.6,3.5) + f(5.6,8.1));
+      const x = () => .22 + .57 * f(4.1,6.2) - .16 * f(8,9.6);
+      const mask = '<g style="filter:grayscale(1) contrast(1.5)">' + use("alps",54,8) + '</g>';
+      scene = photo("alps") +
+        clip(mask, rect(edge,8,()=>294-edge(),140,white)) +
+        g(rect(54,8,240,140,"#ffac39",4),null,()=>.26*f(5.6,8.1)) +
+        g(rect(-1,8,2,140,white) + dot(0,78,8,white) + path("M-1 75l-3 3 3 3m2 0 3-3-3-3",ink,1.4),()=> "translate("+edge()+" 0)",()=>1-f(7.7,8.2)) +
+        label(47,174,"Lights") + range(104,170,130,x) +
+        text(268,174,()=>Math.round(x()*100)+"%");
+      route=[[0,284,78],[.6,294,78,1],[3.5,54,78],[4.1,130,170,1],[6.2,206,170],[8,206,170],[9.6,186,170]];
     };
     features["seam-carving"] = () => {
       frame = 2.2;

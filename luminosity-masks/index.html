@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Luminosity Mask Generator & Photo Editor | PhotoZone</title>
+    <meta
+      name="description"
+      content="Create highlight, shadow and midtone masks, isolate colors and adjust exposure locally. Download 16-bit grayscale PNG masks, cutouts or an edited photo."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/luminosity-masks/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Mask studio technical reference"
+      href="https://opensource.photozonegraphy.com/luminosity-masks/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/luminosity-masks/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Luminosity Mask Generator & Photo Editor | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Create highlight, shadow and midtone masks, isolate colors and adjust exposure locally. Download 16-bit grayscale PNG masks, cutouts or an edited photo."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/luminosity-masks/preview.png" />
+    <meta property="og:image:alt" content="Luminosity mask and original photograph in split view" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Luminosity Mask Generator & Photo Editor | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Create highlight, shadow and midtone masks, isolate colors and adjust exposure locally. Download 16-bit grayscale PNG masks, cutouts or an edited photo."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/luminosity-masks/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/luminosity-masks/#app",
+            "name": "Luminosity Mask Studio",
+            "alternateName": "Luminosity Mask Generator",
+            "description": "Create highlight, shadow and midtone masks, isolate colors and adjust exposure locally. Download 16-bit grayscale PNG masks, cutouts or an edited photo.",
+            "url": "https://opensource.photozonegraphy.com/luminosity-masks/",
+            "image": "https://opensource.photozonegraphy.com/luminosity-masks/preview.png",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "12 tonal masks across 8 source channels",
+              "Sampled brightness and color masks",
+              "Linear and radial gradients",
+              "Paint and erase with soft brushes",
+              "Six local adjustment layers",
+              "16-bit grayscale PNG and mask ZIP export",
+              "JSON recipes",
+              "Live histogram and split preview"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://opensource.photozonegraphy.com/luminosity-masks/#source",
+            "name": "PhotoZone Luminosity Mask Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/luminosity-masks",
+            "programmingLanguage": "JavaScript",
+            "license": "https://opensource.org/license/mit",
+            "url": "https://opensource.photozonegraphy.com/luminosity-masks/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I brighten a foreground without washing out the sky?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the photo and choose Shadows 1 or 2. In Refine, select Linear gradient. Drag upward from the foreground to the horizon. In Develop, try Lift and fine-tune exposure. Use Split and Before / After to check the sky."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do the mask previews mean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "White applies the full adjustment, black protects the image and gray applies a fraction. The 12 previews show the starting tonal masks. Higher numbers narrow the selection. Drag across the histogram to select a range. The histogram shows the source channel and the green curve shows tone response before spatial, color and brush refinements."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I select just one color?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Whole frame, open Refine and use Pick from photo. Select the color and adjust tolerance. Choose a tonal mask to limit that color to lighter or darker areas. Paint and Erase make local corrections after the color and gradient filters."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use the masks in another editor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Choose Export and download a grayscale PNG, or save all layers as a ZIP. Use the full-size mask with the original photo. Copy its grayscale values into a layer mask in an editor that supports them. Keep the same crop and orientation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which photos can I open?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open JPEG, WebP, PNG including non-interlaced 16-bit grayscale or RGB, or unsigned 16-bit monochrome FITS. The working limit is 24 megapixels, 16,000 pixels per side and 80 MB. Some larger 8-bit files can be reduced on request. Develop camera RAW files to sRGB first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does 16-bit export preserve?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A 16-bit PNG stores up to 65,536 values per channel. It can preserve fine gradients and the precision of supported 16-bit PNGs. An 8-bit source still has its original limitations. Use sRGB input. Embedded profiles and camera metadata are omitted on export."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do photos stay private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Processing takes place in this browser. Images and edits stay in memory until you replace them or leave the page. A saved recipe contains mask settings, names and brush coordinates. The standalone tool requires no account and has no analytics or photo upload service."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "PhotoZone Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Luminosity Mask Studio",
+                "item": "https://opensource.photozonegraphy.com/luminosity-masks/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../focus-stacking/src/codec.js"></script>
+    <script defer src="../film-negative-converter/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./worker.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/luminosity-masks">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/luminosity-masks">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Luminosity Mask Studio</h1>
+          <p>Select light, shadow or color and adjust just that part of your photo.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Luminosity mask editor" aria-busy="true">
+        <input id="lm-file" hidden type="file" accept="image/jpeg,image/png,image/webp,.fit,.fits" />
+        <input id="lm-recipe" hidden type="file" accept=".json" />
+        <div class="lm-bar">
+          <button type="button" id="lm-open" class="primary">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 17V4M7 9l5-5 5 5M3 15v6h18v-6" />
+            </svg>
+            Open photo
+          </button>
+          <button type="button" id="lm-example" class="">Example</button>
+          <div class="lm-gap lm-file">
+            <strong id="lm-name">Moraine Lake</strong>
+            <small id="lm-detail">Opening sample…</small>
+          </div>
+          <button type="button" id="lm-undo" class="" aria-label="Undo" title="Undo">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2" />
+            </svg>
+          </button>
+          <button type="button" id="lm-redo" class="" aria-label="Redo" title="Redo">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M15 5l6 6-6 6m6-6H9a6 6 0 0 0-6 6v2" />
+            </svg>
+          </button>
+          <button type="button" id="lm-reset" class="">Reset</button>
+          <button type="button" id="lm-export" class="primary">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5" />
+            </svg>
+            Export
+          </button>
+        </div>
+        <div class="lm-layout">
+          <div class="lm-main">
+            <div class="lm-bar lm-views">
+              <div class="lm-group">
+                <button type="button" data-view="split" aria-pressed="true">Split</button>
+                <button type="button" data-view="edit" aria-pressed="false">Edited</button>
+                <button type="button" data-view="mask" aria-pressed="false">Mask</button>
+                <button type="button" data-view="overlay" aria-pressed="false">Overlay</button>
+                <button type="button" data-view="original" aria-pressed="false">Original</button>
+              </div>
+              <span class="lm-gap"></span>
+              <button type="button" id="lm-minus" class="" aria-label="Zoom out">−</button>
+              <button type="button" id="lm-fit" class="">Fit</button>
+              <button type="button" id="lm-plus" class="" aria-label="Zoom in">+</button>
+              <button
+                type="button"
+                id="lm-expand"
+                class=""
+                title="Expand workspace"
+                aria-label="Expand workspace"
+                aria-pressed="false"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+                </svg>
+              </button>
+            </div>
+            <div class="lm-stage" id="lm-stage">
+              <canvas
+                id="lm-canvas"
+                tabindex="0"
+                aria-label="Image preview. Drag the divider to compare, scroll to zoom or use the tools below."
+              ></canvas>
+              <div id="lm-wait" hidden>Rendering</div>
+            </div>
+            <div class="lm-bar lm-tools">
+              <div class="lm-group">
+                <button type="button" data-tool="pan" aria-pressed="true">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4" />
+                  </svg>
+                  Pan
+                </button>
+                <button type="button" data-tool="sample" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="m15 6 3-3a2 2 0 0 1 3 3l-3 3m-6-5 8 8m-4-2L7 19l-4 1 1-4 9-9" />
+                  </svg>
+                  Sample
+                </button>
+                <button type="button" data-tool="add" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M10 15 20 3q2-1 1 2L13 17m-3-2c-6-2-4 5-8 5 6 2 12-1 8-5Z" />
+                  </svg>
+                  Paint
+                </button>
+                <button type="button" data-tool="erase" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="m4 12 9-9 8 8-10 10H8l-6-6ZM7 9l8 8m-4 4h10" />
+                  </svg>
+                  Erase
+                </button>
+              </div>
+              <span class="lm-gap"></span>
+              <label class="lm-inline" id="lm-splitWrap">
+                Compare
+                <select id="lm-pair">
+                  <option value="mask">Photo / Mask</option>
+                  <option value="edit">Before / After</option>
+                </select>
+              </label>
+              <label class="lm-inline" id="lm-overlayWrap" hidden>
+                Overlay
+                <input id="lm-overlayColor" type="color" value="#ff355f" />
+                <input
+                  id="lm-opacity"
+                  aria-label="Overlay opacity"
+                  type="range"
+                  min="10"
+                  max="100"
+                  value="65"
+                />
+              </label>
+            </div>
+            <div id="lm-brush" hidden class="lm-brush">
+              <label class="lm-slider">
+                Radius
+                <output id="lm-radiusOut" for="lm-radius">50 px</output>
+                <input
+                  type="range"
+                  id="lm-radius"
+                  min="1"
+                  max="240"
+                  step="1"
+                  value="50"
+                  data-unit=" px"
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Flow
+                <output id="lm-strengthOut" for="lm-strength">100%</output>
+                <input
+                  type="range"
+                  id="lm-strength"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="100"
+                  data-unit="%"
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Hardness
+                <output id="lm-hardnessOut" for="lm-hardness">40%</output>
+                <input
+                  type="range"
+                  id="lm-hardness"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="40"
+                  data-unit="%"
+                  title="Double-click to reset"
+                />
+              </label>
+              <button type="button" id="lm-clearPaint" class="">Clear strokes</button>
+            </div>
+            <div class="lm-info">
+              <span id="lm-status" role="status">Loading sample…</span>
+              <span id="lm-probe"></span>
+            </div>
+            <div class="lm-stats">
+              <div>
+                <small id="lm-histTitle">Source brightness</small>
+                <canvas
+                  id="lm-hist"
+                  title="Drag to select a tonal range"
+                  width="512"
+                  height="100"
+                  aria-label="Input histogram and tone response"
+                ></canvas>
+              </div>
+              <div>
+                <small>Mask coverage</small>
+                <strong id="lm-coverage">—</strong>
+              </div>
+              <div>
+                <small>RGB clipping</small>
+                <strong id="lm-clip">—</strong>
+              </div>
+            </div>
+          </div>
+          <aside class="lm-side">
+            <div class="lm-group">
+              <button type="button" data-tab="mask" aria-pressed="true">Mask</button>
+              <button type="button" data-tab="refine" aria-pressed="false">Refine</button>
+              <button type="button" data-tab="edit" aria-pressed="false">Develop</button>
+              <button type="button" data-tab="layers" aria-pressed="false">Layers</button>
+            </div>
+            <div class="lm-current">
+              <select id="lm-current" aria-label="Active layer"></select>
+              <button type="button" id="lm-new" class="">+ Layer</button>
+            </div>
+            <div data-panel="mask">
+              <label class="lm-select">
+                Source channel
+                <select id="lm-channel">
+                  <option value="luma">Luminosity · sRGB</option>
+                  <option value="linear">Relative luminance · linear</option>
+                  <option value="red">Red</option>
+                  <option value="green">Green</option>
+                  <option value="blue">Blue</option>
+                  <option value="saturation">Chroma · max minus min</option>
+                  <option value="max">Brightest RGB channel</option>
+                  <option value="min">Darkest RGB channel</option>
+                </select>
+              </label>
+              <div class="lm-atlas">
+                <div class="lm-head"><strong>Highlights</strong></div>
+                <div class="lm-thumbs">
+                  <button type="button" data-tone="lights" data-power="1" aria-label="Highlights 1">
+                    <canvas width="152" height="94"></canvas>
+                    <span>1</span>
+                  </button>
+                  <button type="button" data-tone="lights" data-power="2" aria-label="Highlights 2">
+                    <canvas width="152" height="94"></canvas>
+                    <span>2</span>
+                  </button>
+                  <button type="button" data-tone="lights" data-power="3" aria-label="Highlights 3">
+                    <canvas width="152" height="94"></canvas>
+                    <span>3</span>
+                  </button>
+                  <button type="button" data-tone="lights" data-power="4" aria-label="Highlights 4">
+                    <canvas width="152" height="94"></canvas>
+                    <span>4</span>
+                  </button>
+                </div>
+                <div class="lm-head"><strong>Shadows</strong></div>
+                <div class="lm-thumbs">
+                  <button type="button" data-tone="darks" data-power="1" aria-label="Shadows 1">
+                    <canvas width="152" height="94"></canvas>
+                    <span>1</span>
+                  </button>
+                  <button type="button" data-tone="darks" data-power="2" aria-label="Shadows 2">
+                    <canvas width="152" height="94"></canvas>
+                    <span>2</span>
+                  </button>
+                  <button type="button" data-tone="darks" data-power="3" aria-label="Shadows 3">
+                    <canvas width="152" height="94"></canvas>
+                    <span>3</span>
+                  </button>
+                  <button type="button" data-tone="darks" data-power="4" aria-label="Shadows 4">
+                    <canvas width="152" height="94"></canvas>
+                    <span>4</span>
+                  </button>
+                </div>
+                <div class="lm-head"><strong>Midtones</strong></div>
+                <div class="lm-thumbs">
+                  <button type="button" data-tone="mid" data-power="1" aria-label="Midtones 1">
+                    <canvas width="152" height="94"></canvas>
+                    <span>1</span>
+                  </button>
+                  <button type="button" data-tone="mid" data-power="2" aria-label="Midtones 2">
+                    <canvas width="152" height="94"></canvas>
+                    <span>2</span>
+                  </button>
+                  <button type="button" data-tone="mid" data-power="3" aria-label="Midtones 3">
+                    <canvas width="152" height="94"></canvas>
+                    <span>3</span>
+                  </button>
+                  <button type="button" data-tone="mid" data-power="4" aria-label="Midtones 4">
+                    <canvas width="152" height="94"></canvas>
+                    <span>4</span>
+                  </button>
+                </div>
+              </div>
+              <div class="lm-row">
+                <button type="button" id="lm-range" class="">Custom range</button>
+                <button type="button" id="lm-all" class="">Whole frame</button>
+              </div>
+              <div id="lm-bounds" hidden>
+                <label class="lm-slider">
+                  Lower limit
+                  <output id="lm-lowOut" for="lm-low">25</output>
+                  <input
+                    type="range"
+                    id="lm-low"
+                    min="0"
+                    max="100"
+                    step="1"
+                    value="25"
+                    data-unit=""
+                    title="Double-click to reset"
+                  />
+                </label>
+                <label class="lm-slider">
+                  Upper limit
+                  <output id="lm-highOut" for="lm-high">75</output>
+                  <input
+                    type="range"
+                    id="lm-high"
+                    min="0"
+                    max="100"
+                    step="1"
+                    value="75"
+                    data-unit=""
+                    title="Double-click to reset"
+                  />
+                </label>
+                <label class="lm-slider">
+                  Feather
+                  <output id="lm-softOut" for="lm-soft">15</output>
+                  <input
+                    type="range"
+                    id="lm-soft"
+                    min="0"
+                    max="60"
+                    step="1"
+                    value="15"
+                    data-unit=""
+                    title="Double-click to reset"
+                  />
+                </label>
+              </div>
+              <label class="lm-check">
+                <input type="checkbox" id="lm-invert" />
+                Invert tonal selection
+              </label>
+              <label class="lm-slider">
+                Mask opacity
+                <output id="lm-densityOut" for="lm-density">100%</output>
+                <input
+                  type="range"
+                  id="lm-density"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="100"
+                  data-unit="%"
+                  title="Double-click to reset"
+                />
+              </label>
+            </div>
+            <div data-panel="refine" hidden>
+              <label class="lm-slider">
+                Mask gamma
+                <output id="lm-gammaOut" for="lm-gamma">1</output>
+                <input
+                  type="range"
+                  id="lm-gamma"
+                  min="0.2"
+                  max="3"
+                  step="0.05"
+                  value="1"
+                  data-unit=""
+                  title="Double-click to reset"
+                />
+              </label>
+              <h3>Color range</h3>
+              <label class="lm-select">
+                Combine with tone
+                <select id="lm-colorMode">
+                  <option value="none">Off</option>
+                  <option value="include">Intersect with sampled color</option>
+                  <option value="exclude">Subtract sampled color</option>
+                </select>
+              </label>
+              <div class="lm-row">
+                <input type="color" id="lm-color" aria-label="Mask color sample" value="#00798c" />
+                <button type="button" id="lm-pickColor" class="">Pick from photo</button>
+              </div>
+              <label class="lm-slider">
+                Color tolerance
+                <output id="lm-toleranceOut" for="lm-tolerance">25%</output>
+                <input
+                  type="range"
+                  id="lm-tolerance"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="25"
+                  data-unit="%"
+                  title="Double-click to reset"
+                />
+              </label>
+              <h3>Spatial filter</h3>
+              <label class="lm-select">
+                Shape
+                <select id="lm-gradient">
+                  <option value="none">Off</option>
+                  <option value="linear">Linear gradient</option>
+                  <option value="radial">Radial gradient</option>
+                </select>
+              </label>
+              <p>
+                Drag on the photo to position the gradient. The first point gets full strength and the second
+                fades to zero.
+              </p>
+              <div class="lm-row">
+                <button type="button" id="lm-position" class="">Draw gradient</button>
+                <button type="button" id="lm-flip" class="">Reverse</button>
+              </div>
+              <p id="lm-strokes"></p>
+              <button type="button" id="lm-clearRefine" class="">Reset refinements</button>
+            </div>
+            <div data-panel="edit" hidden>
+              <h3>Adjust through the mask</h3>
+              <div class="lm-presets">
+                <button type="button" data-look="Lift">Lift</button>
+                <button type="button" data-look="Burn">Burn</button>
+                <button type="button" data-look="Golden light">Golden light</button>
+                <button type="button" data-look="Cool shade">Cool shade</button>
+                <button type="button" data-look="Monochrome">Monochrome</button>
+                <button type="button" data-look="Soft film">Soft film</button>
+              </div>
+              <label class="lm-slider">
+                Exposure
+                <output id="lm-evOut" for="lm-ev">0 EV</output>
+                <input
+                  type="range"
+                  id="lm-ev"
+                  min="-3"
+                  max="3"
+                  step="0.05"
+                  value="0"
+                  data-unit=" EV"
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Contrast
+                <output id="lm-contrastOut" for="lm-contrast">0</output>
+                <input
+                  type="range"
+                  id="lm-contrast"
+                  min="-100"
+                  max="100"
+                  step="1"
+                  value="0"
+                  data-unit=""
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Warmth
+                <output id="lm-warmthOut" for="lm-warmth">0</output>
+                <input
+                  type="range"
+                  id="lm-warmth"
+                  min="-100"
+                  max="100"
+                  step="1"
+                  value="0"
+                  data-unit=""
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Tint
+                <output id="lm-tintOut" for="lm-tint">0</output>
+                <input
+                  type="range"
+                  id="lm-tint"
+                  min="-100"
+                  max="100"
+                  step="1"
+                  value="0"
+                  data-unit=""
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Saturation
+                <output id="lm-saturationOut" for="lm-saturation">0</output>
+                <input
+                  type="range"
+                  id="lm-saturation"
+                  min="-100"
+                  max="100"
+                  step="1"
+                  value="0"
+                  data-unit=""
+                  title="Double-click to reset"
+                />
+              </label>
+              <label class="lm-slider">
+                Fade
+                <output id="lm-fadeOut" for="lm-fade">0</output>
+                <input
+                  type="range"
+                  id="lm-fade"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                  data-unit=""
+                  title="Double-click to reset"
+                />
+              </label>
+              <button type="button" id="lm-neutral" class="">Reset adjustments</button>
+              <p>
+                All adjustments affect only the selected layer. Switch to Split to compare with the original.
+              </p>
+            </div>
+            <div data-panel="layers" hidden>
+              <h3>Adjustment layers</h3>
+              <p>
+                Applied from top to bottom. Each mask uses the original image. Uncheck a layer to bypass its
+                edits.
+              </p>
+              <div id="lm-list"></div>
+              <label class="lm-select">
+                Layer name
+                <input id="lm-title" type="text" maxlength="48" />
+              </label>
+              <div class="lm-row">
+                <button type="button" id="lm-up" class="">Move up</button>
+                <button type="button" id="lm-down" class="">Move down</button>
+              </div>
+              <div class="lm-row">
+                <button type="button" id="lm-duplicate" class="">Duplicate</button>
+                <button type="button" id="lm-remove" class="">Remove</button>
+              </div>
+              <h3>Reuse your settings</h3>
+              <p>Save a JSON recipe with adjustments, gradients and strokes. No photo is embedded.</p>
+              <div class="lm-row">
+                <button type="button" id="lm-saveRecipe" class="">Save recipe</button>
+                <button type="button" id="lm-loadRecipe" class="">Load recipe</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <dialog id="lm-dialog" aria-labelledby="lm-exportTitle">
+          <div class="lm-head">
+            <h2 id="lm-exportTitle">Export</h2>
+            <button type="button" id="lm-close" class="" aria-label="Close export">×</button>
+          </div>
+          <label class="lm-select">
+            Content
+            <select id="lm-kind">
+              <option value="mask">Selected mask · Grayscale</option>
+              <option value="edit">Edited photo · All enabled layers</option>
+              <option value="cut">Original photo with mask as alpha</option>
+              <option value="zip">All layer masks · ZIP</option>
+            </select>
+          </label>
+          <label class="lm-select">
+            File type
+            <select id="lm-format">
+              <option value="png16">16-bit PNG</option>
+              <option value="png8">8-bit PNG</option>
+              <option value="jpeg">JPEG · White matte</option>
+              <option value="webp">WebP</option>
+            </select>
+          </label>
+          <label class="lm-slider">
+            Quality
+            <output id="lm-qualityOut" for="lm-quality">95%</output>
+            <input
+              type="range"
+              id="lm-quality"
+              min="10"
+              max="100"
+              step="1"
+              value="95"
+              data-unit="%"
+              title="Double-click to reset"
+            />
+          </label>
+          <label class="lm-select">
+            Longest side
+            <select id="lm-edge">
+              <option value="full">Original dimensions</option>
+              <option value="large">3840 px</option>
+              <option value="medium">2048 px</option>
+              <option value="small">1080 px</option>
+            </select>
+          </label>
+          <p id="lm-summary"></p>
+          <progress hidden id="lm-progress" max="1" aria-label="Export progress"></progress>
+          <p role="status" id="lm-exportStatus"></p>
+          <div class="lm-row"><button type="button" id="lm-download" class="primary">Download</button></div>
+        </dialog>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I brighten a foreground without washing out the sky?</h2>
+          <p>
+            Open the photo and choose Shadows 1 or 2. In Refine, select Linear gradient. Drag upward from the
+            foreground to the horizon. In Develop, try Lift and fine-tune exposure. Use Split and Before /
+            After to check the sky.
+          </p>
+        </div>
+        <div>
+          <h2>What do the mask previews mean?</h2>
+          <p>
+            White applies the full adjustment, black protects the image and gray applies a fraction. The 12
+            previews show the starting tonal masks. Higher numbers narrow the selection. Drag across the
+            histogram to select a range. The histogram shows the source channel and the green curve shows tone
+            response before spatial, color and brush refinements.
+          </p>
+        </div>
+        <div>
+          <h2>How do I select just one color?</h2>
+          <p>
+            Choose Whole frame, open Refine and use Pick from photo. Select the color and adjust tolerance.
+            Choose a tonal mask to limit that color to lighter or darker areas. Paint and Erase make local
+            corrections after the color and gradient filters.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use the masks in another editor?</h2>
+          <p>
+            Yes. Choose Export and download a grayscale PNG, or save all layers as a ZIP. Use the full-size
+            mask with the original photo. Copy its grayscale values into a layer mask in an editor that
+            supports them. Keep the same crop and orientation.
+          </p>
+        </div>
+        <div>
+          <h2>Which photos can I open?</h2>
+          <p>
+            Open JPEG, WebP, PNG including non-interlaced 16-bit grayscale or RGB, or unsigned 16-bit
+            monochrome FITS. The working limit is 24 megapixels, 16,000 pixels per side and 80 MB. Some larger
+            8-bit files can be reduced on request. Develop camera RAW files to sRGB first.
+          </p>
+        </div>
+        <div>
+          <h2>What does 16-bit export preserve?</h2>
+          <p>
+            A 16-bit PNG stores up to 65,536 values per channel. It can preserve fine gradients and the
+            precision of supported 16-bit PNGs. An 8-bit source still has its original limitations. Use sRGB
+            input. Embedded profiles and camera metadata are omitted on export.
+          </p>
+        </div>
+        <div>
+          <h2>Do photos stay private?</h2>
+          <p>
+            Processing takes place in this browser. Images and edits stay in memory until you replace them or
+            leave the page. A saved recipe contains mask settings, names and brush coordinates. The standalone
+            tool requires no account and has no analytics or photo upload service.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://opensource.photozonegraphy.com/luminosity-masks/">standalone editor</a>
+            and this project share the same mask calculations. Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/luminosity-masks">
+              source, tests and hosting guide
+            </a>
+            . Try
+            <a href="https://opensource.photozonegraphy.com/color-match-lut/">Color Match & LUT Studio</a>
+            for a global grade or
+            <a href="https://opensource.photozonegraphy.com/perspective-correction/">Perspective Studio</a>
+            to straighten a photo first.
+          </p>
+          <p>
+            While the editor has focus, press M for Mask, O for Overlay, B for Paint and E for Erase. Use [
+            and ] for brush size and 0 to fit. Double-click a slider to reset it.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
