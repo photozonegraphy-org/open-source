@@ -1,0 +1,8 @@
+# PhotoZone 360° Reframe Studio
+Free, open-source browser tool for photographers working with stitched 2:1 equirectangular panoramas.
+- [Website edition](https://photozonegraphy.com/tools/panorama-reframe)
+- [Standalone studio](https://opensource.photozonegraphy.com/panorama-reframe/)
+- [Source and usage guide](https://github.com/photozonegraphy-org/open-source/tree/main/panorama-reframe)
+
+Reframe up to 64 MP input with perspective, stereographic tiny planet and rabbit hole, equidistant fisheye, cylindrical or cube projection. Adjust pan, tilt, roll, horizontal field of view, color, framing and optional missing polar band fill. Fill blends adjacent pixels and cannot reconstruct detail. Requires an already stitched 360° × 180° sphere. Supports JPEG, PNG, WebP and browser-decodable AVIF.
+Save 12 views in the current session or download JSON settings. Export PNG, JPEG and WebP up to 16 MP, individual 90° cube faces, six faces as ZIP or a 3 × 2 atlas. Face edges range from 64 to 1536 px. Local processing with optional Save to Cloud in the website edition.

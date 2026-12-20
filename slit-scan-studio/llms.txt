@@ -1,0 +1,6 @@
+# PhotoZone Slit-Scan Studio
+Free open-source slit-scan photography and time-slice panorama editor. Build a still from a local video or a burst of 2–300 equal-size photos. Use a fixed slit for passing subjects, sample a changing scene across the frame or draw a custom path.
+- [Website edition](https://photozonegraphy.com/tools/slit-scan-studio)
+- [Standalone edition](https://opensource.photozonegraphy.com/slit-scan-studio/)
+- [Source and guide](https://github.com/photozonegraphy-org/open-source/tree/main/slit-scan-studio)
+Supports horizontal and vertical strips, wave scans, trim, reverse, easing, repeat, alternating passes, adjacent frame blending, playback, split view, time map, color controls, JSON presets, PNG, JPEG, WebP and CSV sampling reports. Output limit 16 megapixels and 8192 pixels per side. Browser video decoding and seek accuracy vary. Use numbered stills for precise frame order. Unsuitable for race timing. Local processing with optional export to PhotoZone Cloud on the website.

@@ -1,0 +1,11 @@
+# PhotoZone Astro Star Reduction
+
+[Standalone editor](https://opensource.photozonegraphy.com/astro-star-reduction/) · [Website edition](https://photozonegraphy.com/tools/astro-star-reduction) · [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/astro-star-reduction)
+
+Reduce the apparent size, brightness and halos of stars in a single night photograph or a developed stack. All image processing happens in the browser. No account or model download is required.
+
+- Open one JPEG, PNG, WebP or browser-supported AVIF up to 32 megapixels and 100 MB. Each side must be between 32 and 16,000 pixels. Develop RAW or FITS files first.
+- Inspect up to 20,000 detected candidates. Filter by estimated diameter, sensitivity, roundness, brightness and sky boundary. Brush over stars to protect or release them. Manually add up to 300 missed points.
+- Choose Subtle, Balanced, Deep sky or Halo control. Fine-tune size reduction, core dimming, halo suppression and overall mix. Review a draggable comparison, 1:1 detail, selection overlay and mask. Undo and redo edits.
+- Save an original-size PNG, JPEG, supported WebP, grayscale reduction mask or CSV star catalog. The website edition offers optional Save to Cloud for the chosen export. The standalone editor uses local files and shared visual styles.
+- Designed for photographic editing. Width and brightness estimates are in image pixels and 8-bit display values. Crowded stars, saturation, city lights, noise and elongated stars can affect selection. Review results before exporting.

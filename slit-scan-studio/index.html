@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Slit-Scan Photography Studio | Video or Burst to Image</title>
+    <meta
+      name="description"
+      content="Create slit-scan photos from a video or up to 300 images. Draw a scan path, experiment with time slices and export a panorama, image or sampling map locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/slit-scan-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Slit-scan technical reference"
+      href="https://opensource.photozonegraphy.com/slit-scan-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/slit-scan-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Slit-Scan Photography Studio | Video or Burst to Image" />
+    <meta
+      property="og:description"
+      content="Create slit-scan photos from a video or up to 300 images. Draw a scan path, experiment with time slices and export a panorama, image or sampling map locally."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/slit-scan-studio/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Slit-scan image of a moving light sculpture with timeline and custom scan path"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Slit-Scan Photography Studio | Video or Burst to Image" />
+    <meta
+      name="twitter:description"
+      content="Create slit-scan photos from a video or up to 300 images. Draw a scan path, experiment with time slices and export a panorama, image or sampling map locally."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/slit-scan-studio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Slit-Scan Studio",
+            "url": "https://opensource.photozonegraphy.com/slit-scan-studio/",
+            "description": "Create slit-scan photos from a video or up to 300 images. Draw a scan path, experiment with time slices and export a panorama, image or sampling map locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/slit-scan-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Local video sampling or 2 to 300 still images",
+              "Fixed slit, time slice, wave and custom paths",
+              "Time curves, trim, repeats and optional frame blending",
+              "Full-size PNG, JPEG, WebP and sampling CSV"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Slit-Scan Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/slit-scan-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/slit-scan-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/slit-scan-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is a slit-scan photograph?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A slit scan combines thin strips from different moments into one still. A fixed camera aimed across a road, track or railway works particularly well. Moving subjects stretch or compress according to their speed. The example shows a moving light sculpture."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I make a photo finish?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose one video or 2 to 300 photos. Select Photo finish and open Source. Drag the line to a point the subject passes through. Set the first and last frames on the timeline. Open Composite to see how the scene changed along that line. This is a creative tool, not a race timer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do Time slice and Draw path work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Time slice reads successive positions across the original scene as time changes. Wave moves the slit along a curve. Draw path lets you sketch your own route. Use the time map to see which parts of the picture came from early or late frames."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use browser-decodable local video or JPEG, PNG, WebP and supported AVIF stills. Video sampling uses up to 300 requested times. Codec support, keyframes and seeking precision vary by browser. For exact frame order use a numbered image sequence. Export a still up to 16 megapixels or a CSV sampling map."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Slit-Scan Studio",
+                "item": "https://opensource.photozonegraphy.com/slit-scan-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./demo.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/slit-scan-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/slit-scan-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Slit-Scan Studio</h1>
+          <p>Turn a video or photo sequence into a single image, one slice of time at a time.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Slit-Scan Studio" aria-busy="true">
+        <input
+          hidden
+          type="file"
+          id="ss-file"
+          multiple
+          accept="image/jpeg,image/png,image/webp,image/avif,video/*"
+        />
+        <div class="lm-bar">
+          <button type="button" id="ss-open" class="primary">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5" />
+            </svg>
+            Open media
+          </button>
+          <button type="button" id="ss-demo" class="">Example</button>
+          <button type="button" id="ss-clear" class="">Clear</button>
+          <span class="lm-gap"></span>
+          <div class="lm-file">
+            <strong id="lm-name">Loading example…</strong>
+            <span id="lm-detail"></span>
+          </div>
+          <span class="lm-gap"></span>
+          <button type="button" id="ss-undo" class="">Undo</button>
+          <button type="button" id="ss-redo" class="">Redo</button>
+          <button type="button" id="ss-reset" class="">Reset</button>
+          <button type="button" id="ss-export" class="primary">Export</button>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-main">
+            <div class="tl-tools lm-row">
+              <button data-view="result">Composite</button>
+              <button data-view="source">Source</button>
+              <button data-view="split">Compare</button>
+              <button data-view="map">Time map</button>
+              <span class="lm-gap"></span>
+              <button type="button" id="ss-full" class="">Expand</button>
+            </div>
+            <div class="ss-stage" id="ss-stage">
+              <canvas
+                id="ss-screen"
+                tabindex="0"
+                aria-label="Image preview. Drag on Source to position the slit or drag on Composite to inspect the timeline."
+              ></canvas>
+              <span id="ss-label" hidden></span>
+            </div>
+            <div class="ss-timeline">
+              <div class="lm-row">
+                <button type="button" id="ss-play" class="primary">▶ Play</button>
+                <button type="button" id="ss-prev" class="">❮</button>
+                <button type="button" id="ss-next" class="">❯</button>
+                <strong id="ss-counter"></strong>
+                <span class="lm-gap"></span>
+                <span id="ss-clock"></span>
+                <select id="ss-speed" aria-label="Preview frames per second">
+                  <option value="4">4 fps</option>
+                  <option value="12">12 fps</option>
+                  <option selected value="24">24 fps</option>
+                  <option value="30">30 fps</option>
+                </select>
+              </div>
+              <canvas id="ss-film" aria-label="Frame thumbnails. Click to scrub."></canvas>
+              <input id="ss-cursor" type="range" min="1" max="120" value="1" aria-label="Current sample" />
+              <div class="lm-row">
+                <button type="button" id="ss-in" class="">Set in</button>
+                <button type="button" id="ss-out" class="">Set out</button>
+                <span id="ss-span"></span>
+                <span class="lm-gap"></span>
+                <button type="button" id="ss-all" class="">Full range</button>
+              </div>
+            </div>
+            <div class="ss-hint" id="ss-hint"></div>
+          </div>
+          <aside class="tl-aside">
+            <div class="tl-tabs">
+              <button data-pane="scan">Scan</button>
+              <button data-pane="timing">Time</button>
+              <button data-pane="look">Finish</button>
+              <button data-pane="save">Export</button>
+            </div>
+            <div id="ss-scan" class="tl-panel">
+              <h2>Scan style</h2>
+              <div class="ss-presets">
+                <button data-mode="fixed">Photo finish</button>
+                <button data-mode="slice">Time slice</button>
+                <button data-mode="sweep">Wave</button>
+                <button data-mode="draw">Draw path</button>
+              </div>
+              <p id="ss-description"></p>
+              <label class="tl-control">
+                Build image from
+                <select id="ss-axis">
+                  <option value="x">Vertical lines · left to right</option>
+                  <option value="y">Horizontal lines · top to bottom</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Slit position
+                <output id="ss-slitOut"></output>
+                <input type="range" id="ss-slit" min="0" max="100" step="0.1" value="50" />
+              </label>
+              <label class="tl-range">
+                Travel
+                <output id="ss-travelOut"></output>
+                <input type="range" id="ss-travel" min="-100" max="100" step="1" value="72" />
+              </label>
+              <label class="tl-range">
+                Wave height
+                <output id="ss-waveOut"></output>
+                <input type="range" id="ss-wave" min="0" max="45" step="1" value="0" />
+              </label>
+              <label class="tl-range">
+                Wave cycles
+                <output id="ss-cyclesOut"></output>
+                <input type="range" id="ss-cycles" min="1" max="12" step="1" value="2" />
+              </label>
+              <div class="ss-path">
+                <div class="lm-row">
+                  <strong>Scan path</strong>
+                  <span class="lm-gap"></span>
+                  <button type="button" id="ss-straight" class="">Straighten</button>
+                </div>
+                <canvas
+                  id="ss-graph"
+                  tabindex="0"
+                  aria-label="Custom slit position across the output. Draw a path, or use left and right to move, up and down to edit."
+                ></canvas>
+                <p>
+                  Draw across this graph to change the slit position. The left edge is the start of the
+                  output.
+                </p>
+              </div>
+              <label class="tl-check">
+                <input type="checkbox" id="ss-blend" checked />
+                Blend adjacent frames
+              </label>
+              <hr />
+              <h2>Scan settings</h2>
+              <div class="lm-row">
+                <button type="button" id="ss-preset" class="">Save settings</button>
+                <button type="button" id="ss-restore" class="">Load settings</button>
+              </div>
+              <input hidden id="ss-json" type="file" accept="application/json,.json" />
+            </div>
+            <div id="ss-timing" class="tl-panel" hidden>
+              <h2>Frame range</h2>
+              <div class="ss-pair">
+                <label class="tl-control">
+                  First
+                  <input id="ss-start" type="number" min="1" max="300" value="1" step="1" />
+                </label>
+                <label class="tl-control">
+                  Last
+                  <input id="ss-end" type="number" min="1" max="300" value="120" step="1" />
+                </label>
+              </div>
+              <label class="tl-control">
+                Time curve
+                <select id="ss-curve">
+                  <option value="linear">Uniform</option>
+                  <option value="in">Slow start</option>
+                  <option value="out">Slow end</option>
+                  <option value="ease">Ease both ends</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Repeats
+                <output id="ss-repeatsOut"></output>
+                <input type="range" id="ss-repeats" min="1" max="8" step="1" value="1" />
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="ss-reverse" />
+                Reverse time
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="ss-bounce" />
+                Alternate direction on repeats
+              </label>
+              <div id="ss-videoOptions" hidden>
+                <h2>Video sampling</h2>
+                <div class="ss-pair">
+                  <label class="tl-control">
+                    Start (s)
+                    <input id="ss-from" type="number" min="0" max="99999" value="0" step="0.001" />
+                  </label>
+                  <label class="tl-control">
+                    End (s)
+                    <input id="ss-to" type="number" min="0" max="99999" value="10" step="0.001" />
+                  </label>
+                </div>
+                <label class="tl-control">
+                  Samples
+                  <input id="ss-samples" type="number" min="2" max="300" value="72" step="1" />
+                </label>
+                <button type="button" id="ss-resample" class="">Read video range</button>
+                <p>
+                  Reads evenly spaced times inside the chosen interval. Very short clips may yield duplicate
+                  frames. The preview fps only changes playback speed.
+                </p>
+              </div>
+              <div id="ss-sortBox" hidden>
+                <label class="tl-control">
+                  Photo order
+                  <select id="ss-order">
+                    <option value="name">Natural filename order</option>
+                    <option value="date">File modification date</option>
+                    <option value="original">Import order</option>
+                  </select>
+                </label>
+              </div>
+              <p id="ss-sequence"></p>
+            </div>
+            <div id="ss-look" class="tl-panel" hidden>
+              <h2>Color adjustments</h2>
+              <div class="ss-presets">
+                <button data-grade="neutral">Original</button>
+                <button data-grade="mono">Monochrome</button>
+                <button data-grade="rich">Vivid</button>
+                <button data-grade="soft">Soft</button>
+              </div>
+              <label class="tl-range">
+                Exposure
+                <output id="ss-exposureOut"></output>
+                <input type="range" id="ss-exposure" min="-2" max="2" step="0.1" value="0" />
+              </label>
+              <label class="tl-range">
+                Contrast
+                <output id="ss-contrastOut"></output>
+                <input type="range" id="ss-contrast" min="0" max="200" step="1" value="100" />
+              </label>
+              <label class="tl-range">
+                Saturation
+                <output id="ss-satOut"></output>
+                <input type="range" id="ss-sat" min="0" max="200" step="1" value="100" />
+              </label>
+              <hr />
+              <h2>Image size</h2>
+              <p>
+                Change the dimensions under Export to stretch time across a panorama or a tall print. Turn off
+                blending for distinct frame boundaries.
+              </p>
+            </div>
+            <div id="ss-save" class="tl-panel" hidden>
+              <h2>Save a still</h2>
+              <label class="tl-control">
+                Format
+                <select id="ss-format">
+                  <option value="png">PNG · Lossless</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                  <option value="csv">Sampling map · CSV</option>
+                </select>
+              </label>
+              <label class="tl-control">
+                Canvas
+                <select id="ss-size">
+                  <option value="1920x1080">Landscape · 1920 × 1080</option>
+                  <option value="1080x1920">Portrait · 1080 × 1920</option>
+                  <option value="1600x1600">Square · 1600 × 1600</option>
+                  <option value="3840x2160">4K · 3840 × 2160</option>
+                  <option value="4096x1024">Panorama · 4096 × 1024</option>
+                  <option value="source">Source dimensions</option>
+                  <option value="custom">Custom dimensions</option>
+                </select>
+              </label>
+              <div class="ss-pair">
+                <label class="tl-control">
+                  Width (px)
+                  <input id="ss-width" type="number" min="32" max="8192" value="1920" step="1" />
+                </label>
+                <label class="tl-control">
+                  Height (px)
+                  <input id="ss-height" type="number" min="32" max="8192" value="1080" step="1" />
+                </label>
+              </div>
+              <label class="tl-range">
+                Image quality
+                <output id="ss-qualityOut"></output>
+                <input type="range" id="ss-quality" min="40" max="100" step="1" value="94" />
+              </label>
+              <p id="ss-summary"></p>
+              <button type="button" id="ss-download" class="primary">Download</button>
+              <p>
+                The preview uses smaller copies. Export reads the original frames again. Transparent areas use
+                black. A CSV lists the source samples and blend weights for every output line.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div class="tl-bottom lm-row">
+          <span id="lm-status" role="status">Preparing example…</span>
+          <span class="lm-gap"></span>
+          <progress id="ss-progress" hidden></progress>
+          <button type="button" id="ss-cancel" class="">Cancel</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>What is a slit-scan photograph?</h2>
+          <p>
+            A slit scan combines thin strips from different moments into one still. A fixed camera aimed
+            across a road, track or railway works particularly well. Moving subjects stretch or compress
+            according to their speed. The example shows a moving light sculpture.
+          </p>
+        </div>
+        <div>
+          <h2>How do I make a photo finish?</h2>
+          <p>
+            Choose one video or 2 to 300 photos. Select Photo finish and open Source. Drag the line to a point
+            the subject passes through. Set the first and last frames on the timeline. Open Composite to see
+            how the scene changed along that line. This is a creative tool, not a race timer.
+          </p>
+        </div>
+        <div>
+          <h2>How do Time slice and Draw path work?</h2>
+          <p>
+            Time slice reads successive positions across the original scene as time changes. Wave moves the
+            slit along a curve. Draw path lets you sketch your own route. Use the time map to see which parts
+            of the picture came from early or late frames.
+          </p>
+        </div>
+        <div>
+          <h2>Which files work?</h2>
+          <p>
+            Use browser-decodable local video or JPEG, PNG, WebP and supported AVIF stills. Video sampling
+            uses up to 300 requested times. Codec support, keyframes and seeking precision vary by browser.
+            For exact frame order use a numbered image sequence. Export a still up to 16 megapixels or a CSV
+            sampling map.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            Processing happens in this tab. Downloads use your device. Saved settings exclude the media. Clear
+            the project when you finish on a shared device.
+          </p>
+          <p>
+            Smooth exposure with
+            <a href="https://photozonegraphy.com/tools/timelapse-deflicker">Time-Lapse Deflicker</a>
+            or choose frames in
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/slit-scan-studio">
+              MIT-licensed editor, sampling engine and tests
+            </a>
+            , run the
+            <a href="https://opensource.photozonegraphy.com/slit-scan-studio/">standalone tool</a>
+            or host it with the shared assets. The demo generates the moving light sculpture inside the
+            browser.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

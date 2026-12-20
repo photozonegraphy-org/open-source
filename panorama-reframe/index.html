@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free 360° Panorama Reframer | Tiny Planet and Cube Map Maker</title>
+    <meta
+      name="description"
+      content="Turn a 2:1 panorama into a perspective photo, tiny planet, rabbit hole, fisheye or cube map. Choose an angle, save views and export up to 16 MP locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/panorama-reframe/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Panorama projection reference"
+      href="https://opensource.photozonegraphy.com/panorama-reframe/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/panorama-reframe/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free 360° Panorama Reframer | Tiny Planet and Cube Map Maker" />
+    <meta
+      property="og:description"
+      content="Turn a 2:1 panorama into a perspective photo, tiny planet, rabbit hole, fisheye or cube map. Choose an angle, save views and export up to 16 MP locally."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/panorama-reframe/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Tiny planet made from a panoramic mountain landscape in 360° Reframe Studio"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free 360° Panorama Reframer | Tiny Planet and Cube Map Maker" />
+    <meta
+      name="twitter:description"
+      content="Turn a 2:1 panorama into a perspective photo, tiny planet, rabbit hole, fisheye or cube map. Choose an angle, save views and export up to 16 MP locally."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/panorama-reframe/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "360° Reframe Studio",
+            "url": "https://opensource.photozonegraphy.com/panorama-reframe/",
+            "description": "Turn a 2:1 panorama into a perspective photo, tiny planet, rabbit hole, fisheye or cube map. Choose an angle, save views and export up to 16 MP locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/panorama-reframe/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Perspective, stereographic, equidistant fisheye and cylindrical projection",
+              "Interactive pan, tilt, roll and field of view",
+              "Six cube faces or a 3 × 2 atlas",
+              "12 saved views per session and JSON settings",
+              "PNG, JPEG and WebP export up to 16 megapixels"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "360° Reframe Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/panorama-reframe",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/panorama-reframe/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/panorama-reframe/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What kind of photo works here?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a stitched 360° × 180° equirectangular panorama in a 2:1 frame. Use JPEG, PNG, WebP or browser-supported AVIF, up to 64 MP and 16,384 pixels wide. Stitch dual-fisheye files in your camera software first. An ordinary wide photo will distort at the poles and edges."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I make a tiny planet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Tiny planet to look down and wrap the horizon into a circle. Drag sideways to rotate it, then adjust the horizontal view to change its size. Rabbit hole looks up instead. For a natural crop, use Perspective and aim with the navigator."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export six cube faces?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Cube map, then Export. Save a 3 × 2 atlas or an individual front, right, back, left, top or bottom face. Download six separate images together as a ZIP. Choose 64 to 1,536 pixels per face. Check the face order and orientation required by your renderer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I keep several crops?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save up to 12 views while editing one panorama. Recall a view to export a PNG, JPEG or WebP still up to 16 megapixels. Download a JSON settings file to reuse a composition after closing the tab. Opening another panorama clears the view list."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "360° Reframe Studio",
+                "item": "https://opensource.photozonegraphy.com/panorama-reframe/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../business-card-maker/vendor/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./demo.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/panorama-reframe">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/panorama-reframe">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>360° Reframe Studio</h1>
+          <p>Explore a 360° panorama and frame a new photograph from any angle.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="360° Reframe Studio" aria-busy="true">
+        <input hidden type="file" id="pr-file" accept="image/jpeg,image/png,image/webp,image/avif" />
+        <div class="lm-bar">
+          <button type="button" id="pr-open" class="primary">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5" />
+            </svg>
+            Open panorama
+          </button>
+          <button type="button" id="pr-demo" class="">Example</button>
+          <button type="button" id="pr-clear" class="">Clear</button>
+          <span class="lm-gap"></span>
+          <div class="lm-file">
+            <strong id="lm-name">Loading example…</strong>
+            <span id="lm-detail"></span>
+          </div>
+          <span class="lm-gap"></span>
+          <button type="button" id="pr-undo" class="">Undo</button>
+          <button type="button" id="pr-redo" class="">Redo</button>
+          <button type="button" id="pr-reset" class="">Reset</button>
+          <button type="button" id="pr-export" class="primary">Export</button>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-main">
+            <div class="tl-tools lm-row">
+              <button data-view="result">Reframe</button>
+              <button data-view="source">Original</button>
+              <button data-view="split">Compare</button>
+              <span class="lm-gap"></span>
+              <button id="pr-grid" class="">Grid</button>
+              <button id="pr-full" class="">Expand</button>
+            </div>
+            <div class="pr-stage" id="pr-stage">
+              <canvas
+                id="pr-screen"
+                tabindex="0"
+                aria-label="Drag to pan, use arrow keys for angle and plus or minus to zoom"
+              ></canvas>
+              <div id="pr-label"></div>
+            </div>
+            <div class="pr-map">
+              <div class="lm-row">
+                <strong>Panorama navigator</strong>
+                <span class="lm-gap"></span>
+                <span id="pr-angle"></span>
+              </div>
+              <canvas id="pr-map" aria-label="Panorama strip. Click or drag to aim the camera."></canvas>
+              <p id="pr-tip">
+                Drag the picture to look around. Click the strip to aim. Scroll over the picture to zoom.
+              </p>
+            </div>
+          </div>
+          <aside class="tl-aside">
+            <div class="tl-tabs">
+              <button data-pane="camera">Camera</button>
+              <button data-pane="look">Finish</button>
+              <button data-pane="views">Views</button>
+              <button data-pane="save">Export</button>
+            </div>
+            <div class="tl-panel" id="pr-camera">
+              <h2>Projection</h2>
+              <div class="pr-presets">
+                <button data-lens="perspective">Perspective</button>
+                <button data-lens="planet">Tiny planet</button>
+                <button data-lens="hole">Rabbit hole</button>
+                <button data-lens="fisheye">Fisheye</button>
+                <button data-lens="cylinder">Cylindrical</button>
+                <button data-lens="cube">Cube map</button>
+              </div>
+              <p id="pr-desc"></p>
+              <label class="tl-range">
+                Horizontal view
+                <output id="pr-fovOut"></output>
+                <input type="range" id="pr-fov" min="15" max="330" step="1" />
+              </label>
+              <div class="lm-row">
+                <h2>Orientation</h2>
+                <span class="lm-gap"></span>
+                <button id="pr-level" class="">Level</button>
+              </div>
+              <label class="tl-range">
+                Pan
+                <output id="pr-yawOut"></output>
+                <input type="range" id="pr-yaw" min="-180" max="180" step="0.1" />
+              </label>
+              <label class="tl-range">
+                Tilt
+                <output id="pr-pitchOut"></output>
+                <input type="range" id="pr-pitch" min="-90" max="90" step="0.1" />
+              </label>
+              <label class="tl-range">
+                Roll
+                <output id="pr-rollOut"></output>
+                <input type="range" id="pr-roll" min="-180" max="180" step="0.1" />
+              </label>
+              <div class="lm-row">
+                <button id="pr-left" class="">−90°</button>
+                <button id="pr-right" class="">+90°</button>
+                <button id="pr-turn" class="">Turn 180°</button>
+              </div>
+              <hr />
+              <label class="tl-control">
+                Frame shape
+                <select id="pr-ratio">
+                  <option value="16x9">16∶9 · Landscape</option>
+                  <option value="3x2">3∶2 · Classic</option>
+                  <option value="4x3">4∶3 · Standard</option>
+                  <option value="1x1">1∶1 · Square</option>
+                  <option value="4x5">4∶5 · Portrait</option>
+                  <option value="9x16">9∶16 · Story</option>
+                  <option value="3x1">3∶1 · Panorama</option>
+                  <option value="custom">Custom size</option>
+                </select>
+              </label>
+              <button id="pr-mark" class="">Save this view</button>
+            </div>
+            <div class="tl-panel" id="pr-look" hidden>
+              <h2>Color &amp; light</h2>
+              <div class="pr-presets">
+                <button data-grade="neutral">Original color</button>
+                <button data-grade="sunset">Golden hour</button>
+                <button data-grade="cool">Blue hour</button>
+                <button data-grade="mono">Monochrome</button>
+              </div>
+              <label class="tl-range">
+                Exposure
+                <output id="pr-exposureOut"></output>
+                <input type="range" id="pr-exposure" min="-2" max="2" step="0.05" />
+              </label>
+              <label class="tl-range">
+                Contrast
+                <output id="pr-contrastOut"></output>
+                <input type="range" id="pr-contrast" min="0" max="200" step="1" />
+              </label>
+              <label class="tl-range">
+                Saturation
+                <output id="pr-satOut"></output>
+                <input type="range" id="pr-sat" min="0" max="200" step="1" />
+              </label>
+              <label class="tl-range">
+                Warmth
+                <output id="pr-warmthOut"></output>
+                <input type="range" id="pr-warmth" min="-100" max="100" step="1" />
+              </label>
+              <label class="tl-range">
+                Vignette
+                <output id="pr-vignetteOut"></output>
+                <input type="range" id="pr-vignette" min="0" max="100" step="1" />
+              </label>
+              <p>
+                Color edits affect the reframed image. Vignette is disabled for cube maps to keep adjacent
+                edges consistent.
+              </p>
+              <hr />
+              <h2>Missing sky or ground</h2>
+              <p>
+                Cover empty polar bands by extending the last usable row toward its average color. This blends
+                surrounding colors into the gap. It cannot recover missing detail.
+              </p>
+              <label class="tl-range">
+                Sky fill
+                <output id="pr-skyOut"></output>
+                <input type="range" id="pr-sky" min="0" max="40" step="0.1" />
+              </label>
+              <label class="tl-range">
+                Ground fill
+                <output id="pr-groundOut"></output>
+                <input type="range" id="pr-ground" min="0" max="40" step="0.1" />
+              </label>
+              <div class="lm-row">
+                <button id="pr-detect">Detect black bands</button>
+                <button id="pr-noFill">Clear fill</button>
+              </div>
+            </div>
+            <div class="tl-panel" id="pr-views" hidden>
+              <h2>Saved views</h2>
+              <p>
+                Collect up to 12 compositions for this panorama. Each view includes its orientation,
+                projection, frame size and finish.
+              </p>
+              <button id="pr-add" class="primary">Save current view</button>
+              <div id="pr-list"></div>
+              <hr />
+              <h2>Reuse your settings</h2>
+              <p>
+                Download your current settings to apply on another panorama. The file contains no photographs.
+              </p>
+              <div class="lm-row">
+                <button id="pr-preset" class="">Save JSON</button>
+                <button id="pr-restore" class="">Load JSON</button>
+              </div>
+              <input type="file" accept=".json" id="pr-json" hidden />
+            </div>
+            <div class="tl-panel" id="pr-save" hidden>
+              <h2>Export photo</h2>
+              <div id="pr-normal">
+                <label class="tl-control">
+                  Dimensions
+                  <select id="pr-size">
+                    <option value="1920x1080">1920 × 1080 · HD</option>
+                    <option value="3840x2160">3840 × 2160 · 4K</option>
+                    <option value="2048x2048">2048 × 2048 · Square</option>
+                    <option value="1080x1350">1080 × 1350 · Portrait</option>
+                    <option value="1080x1920">1080 × 1920 · Story</option>
+                    <option value="4096x1365">4096 × 1365 · Wide</option>
+                    <option value="custom">Custom size</option>
+                  </select>
+                </label>
+                <div class="pr-pair">
+                  <label class="tl-control">
+                    Width (px)
+                    <input type="number" id="pr-width" min="32" max="8192" step="1" />
+                  </label>
+                  <label class="tl-control">
+                    Height (px)
+                    <input type="number" id="pr-height" min="32" max="8192" step="1" />
+                  </label>
+                </div>
+              </div>
+              <div id="pr-cube" hidden>
+                <label class="tl-control">
+                  Cube layout
+                  <select id="pr-face">
+                    <option value="all">All six · 3 × 2 atlas</option>
+                    <option value="front">Front</option>
+                    <option value="right">Right</option>
+                    <option value="back">Back</option>
+                    <option value="left">Left</option>
+                    <option value="top">Top</option>
+                    <option value="bottom">Bottom</option>
+                  </select>
+                </label>
+                <label class="tl-range">
+                  Face size
+                  <output id="pr-edgeOut"></output>
+                  <input type="range" id="pr-edge" min="64" max="1536" step="1" />
+                </label>
+                <p>
+                  Top row follows front, right, back. Bottom row follows left, top, bottom. Each face spans
+                  90°.
+                </p>
+              </div>
+              <label class="tl-control">
+                Format
+                <select id="pr-format">
+                  <option value="png">PNG · Lossless</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Quality
+                <output id="pr-qualityOut"></output>
+                <input type="range" id="pr-quality" min="40" max="100" step="1" />
+              </label>
+              <label class="tl-check">
+                <input id="pr-fine" type="checkbox" />
+                Smooth edges · 4 samples per pixel
+              </label>
+              <strong id="pr-summary"></strong>
+              <button id="pr-download" class="primary">Download image</button>
+              <button id="pr-zip">Download six faces · ZIP</button>
+              <p>
+                Export renders from the original panorama. Guides stay off the image. Transparent areas are
+                flattened over black. Limit 16 MP.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div class="tl-bottom lm-row">
+          <span id="lm-status" role="status">Preparing example…</span>
+          <span class="lm-gap"></span>
+          <progress id="pr-progress" hidden></progress>
+          <button id="pr-cancel" class="">Cancel</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>What kind of photo works here?</h2>
+          <p>
+            Open a stitched 360° × 180° equirectangular panorama in a 2:1 frame. Use JPEG, PNG, WebP or
+            browser-supported AVIF, up to 64 MP and 16,384 pixels wide. Stitch dual-fisheye files in your
+            camera software first. An ordinary wide photo will distort at the poles and edges.
+          </p>
+        </div>
+        <div>
+          <h2>How do I make a tiny planet?</h2>
+          <p>
+            Choose Tiny planet to look down and wrap the horizon into a circle. Drag sideways to rotate it,
+            then adjust the horizontal view to change its size. Rabbit hole looks up instead. For a natural
+            crop, use Perspective and aim with the navigator.
+          </p>
+        </div>
+        <div>
+          <h2>Can I export six cube faces?</h2>
+          <p>
+            Choose Cube map, then Export. Save a 3 × 2 atlas or an individual front, right, back, left, top or
+            bottom face. Download six separate images together as a ZIP. Choose 64 to 1,536 pixels per face.
+            Check the face order and orientation required by your renderer.
+          </p>
+        </div>
+        <div>
+          <h2>How do I keep several crops?</h2>
+          <p>
+            Save up to 12 views while editing one panorama. Recall a view to export a PNG, JPEG or WebP still
+            up to 16 megapixels. Download a JSON settings file to reuse a composition after closing the tab.
+            Opening another panorama clears the view list.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            Processing happens in this tab. Downloads use your device. Saved settings exclude the media. Clear
+            the project when you finish on a shared device.
+          </p>
+          <p>
+            Prepare images with
+            <a href="https://photozonegraphy.com/tools/image-converter">Image Converter</a>
+            or create a wall print with
+            <a href="https://photozonegraphy.com/tools/photo-print-studio">Photo Print Studio</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/panorama-reframe">
+              MIT-licensed editor, projection engine and tests
+            </a>
+            , run the
+            <a href="https://opensource.photozonegraphy.com/panorama-reframe/">standalone tool</a>
+            or host it with the shared assets. The demo generates a panoramic mountain illustration inside the
+            browser.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -77,6 +77,10 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "sensor-dust-remover": ["Scan the sky", "Check each mark", "Heal dust spots", "Review the result"],
     "timelapse-deflicker": ["Open sequence", "Measure flicker", "Smooth exposure", "Export video"],
     "star-trails-cleaner": ["Scan night sky", "Mark the streak", "Repair aircraft trail", "Compare clean sky"],
+    "astro-star-reduction": ["Find the stars", "Review the mask", "Reduce star size", "Compare sky detail"],
+    "slit-scan-studio": ["Choose a burst", "Position the slit", "Scan through time", "Save the still"],
+    "panorama-reframe": ["Open a panorama", "Choose a view", "Reframe", "Save the still"],
+    "starburst-filter": ["Find highlights", "Choose the rays", "Rotate the filter", "Save the overlay"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -830,6 +834,60 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         label(47,174,"Repairs")+range(114,170,104,()=>.5*f(3.5,4.3)+.5*f(6,7))+
         text(260,174,()=>f(6,7)>.5?"2 / 2":f(3.5,4.3)>.5?"1 / 2":"0 / 2");
       route=[[0,64,112],[.8,64,112,1],[2.6,285,30,1],[3.8,181,70,1],[4.3,96,20],[5.7,251,132,1],[6.4,163,66,1],[8.4,245,122]];
+    };
+    features["astro-star-reduction"] = () => {
+      scene = rect(49, 6, 250, 146, "#10223c",6);
+      for(let j=0;j<24;j++) scene+=g(dot(104+j*6,122-j*4+Math.sin(j*2)*9,23,"#809bdc"),null,()=>.065);
+      for(let j=0;j<92;j++){
+        const x=55+(j*91)%236,y=13+(j*j*11+j*13)%130;
+        const r=.65+((j*23)%9)*.31;
+        const fade=()=>f(3,5.5)*(1-f(7.1,7.7))+f(8,8.6);
+        scene+=dot(x,y,()=>r*(1-.53*fade()),j%4===1?"#ffe4bd":"#dceefd");
+        if(j%9===5)scene+=g(dot(x,y,r+3,"none","#52ffc6"),null,()=>f(.5,1.4)*(1-f(2.6,3.3)));
+      }
+      scene+=label(46,174,"Reduce")+range(106,170,110,()=>.6*f(3,5.5))+
+        text(260,174,()=>Math.round(60*f(3,5.5))+"%");
+      route=[[0,95,38],[2,161,106],[3,106,170,1],[5.5,172,170,1],[6.7,209,104],[8.5,272,52]];
+    };
+    features["slit-scan-studio"] = () => {
+      scene = rect(49,6,250,146,"#081223",6);
+      for(let j=0;j<56;j++){
+        const x=54+j*4.3;
+        scene+=g(rect(x,77+33*Math.sin(j*.14),4.5,16+11*Math.sin(j*.34),j<19?"#16c9dd":j<36?"#a084fb":"#ff7756",1),null,()=>f(.5+j*.1,1+j*.1));
+      }
+      scene+=g(path("M55 15V143",white,2),()=>"translate("+(238*f(.5,6.1))+" 0)",()=>1-f(6.1,6.6))+
+      label(48,174,"Scan")+range(91,170,133,()=>f(.5,6.1))+text(258,174,()=>Math.round(100*f(.5,6.1))+"%");
+      route=[[0,55,72],[.5,55,80,1],[6.1,290,80,1],[8.2,258,170]];
+    };
+    features["panorama-reframe"] = () => {
+      scene = rect(46,6,256,146,"#62a8cc",6)+dot(203,54,18,"#fff0c0");
+      for(let j=0;j<32;j++){
+        const x=46+j*8;
+        const top=81+17*Math.sin(.5*j)+7*Math.cos(1.5*j);
+        scene+=rect(x,top,8.2,150-top,"#325b72",0)+rect(x,110,8.2,40,"#153949",0);
+      }
+      const zoom=()=>f(1,3.7)*(1-f(6.5,8));
+      scene+=g(rect(0,0,116,94,"none",2,white,2),()=>"translate("+(56+116*zoom())+" 24)")+
+        g(dot(174,78,70,"#add8de")+dot(174,78,44,"#21516c")+dot(174,78,31,"#143246")+dot(211,42,8,"#ffdf89"),null,()=>f(3.7,4.3)*(1-f(6.4,7.2)));
+      scene+=label(46,174,"Pan")+range(91,170,133,zoom)+text(262,174,()=>Math.round(180*zoom())+"°");
+      route=[[0,96,70],[1,107,70,1],[3.7,224,70,1],[5.5,246,143],[8,93,170]];
+    };
+    features["starburst-filter"] = () => {
+      scene = rect(46,6,256,146,"#101c41",6);
+      for(let i=0;i<19;i++){
+        const y=65+((i*47)%44),x=51+13*i;
+        scene+=rect(x,y,13,148-y,"#263961",0);
+        for(let k=0;k<4;k++)scene+=rect(x+3,y+4+8*k,5,3,k%2?"#dc9a57":"#779bd5",0);
+      }
+      const angle=()=>65*f(3.2,6.3);
+      for(const [x,y,r] of [[91,84,22],[156,56,42],[242,86,32],[200,121,16]]){
+        scene+=dot(x,y,3,"#fff6b5");
+        let rays="";
+        for(let j=0;j<3;j++)rays+=g(path("M-"+r+" 0L0 -1.9L"+r+" 0L0 1.9Z","#ffda82",1),()=>"rotate("+(j*60)+")");
+        scene+=g(rays,()=>"translate("+x+" "+y+") rotate("+(15+angle())+") scale("+f(.9,2.6)+")",()=>f(.9,1.6));
+      }
+      scene+=label(46,174,"Angle")+range(96,170,126,()=>angle()/90)+text(262,174,()=>Math.round(15+angle())+"°");
+      route=[[0,91,84],[1,156,56,1],[3.2,95,170,1],[6.3,184,170,1],[8,270,145]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

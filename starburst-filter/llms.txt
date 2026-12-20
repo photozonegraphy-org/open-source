@@ -1,0 +1,7 @@
+# PhotoZone Starburst Filter Studio
+Free, open-source photo filter for creating stylized diffraction spikes around stars, street lamps and reflections.
+- [Website editor](https://photozonegraphy.com/tools/starburst-filter)
+- [Standalone studio](https://opensource.photozonegraphy.com/starburst-filter/)
+- [Source and documentation](https://github.com/photozonegraphy-org/open-source/tree/main/starburst-filter)
+
+Six presets, 2–16 rays, angle, length, width, falloff, spectral bands, bloom, sampled colors and custom tint. Select up to 120 automatic and 80 manual highlights. Protect individual centers. Compare and inspect at 1:1. Local processing for JPEG, PNG, WebP and supported AVIF up to 32 MP and 100 MB. Full-size PNG, JPEG or WebP export, transparent PNG rays, Screen layer on black, CSV catalog and JSON filter settings. Optional Save to Cloud on the website. These artistic effects are unsuitable for scientific measurement.

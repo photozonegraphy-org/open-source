@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased — Starburst Filter Studio
+
+Added a starburst filter with local highlight detection, manual placement, six ray presets, adjustable colors and full-resolution image, layer and catalog exports.
+
+## Unreleased — 360° Reframe Studio
+
+Added panorama reframing with interactive camera controls, tiny planets, fisheye and cylindrical projections, cube maps, saved compositions and local image exports.
+
+## Unreleased — Slit-Scan Studio
+
+Added slit-scan photography from local video and burst photos, with scan paths, timeline trimming, live previews, reusable settings and sampling reports.
+
+## Unreleased — Astro Star Reduction
+
+Added star detection, size and halo controls, protected star selection, full-resolution exports, a reduction mask and a CSV star catalog.
+
 ## Unreleased — Star Trails Cleaner
 
 Added single-photo satellite and aircraft streak detection, adjustable line repairs, a protection brush, full-size export, masks and coordinate reports.
