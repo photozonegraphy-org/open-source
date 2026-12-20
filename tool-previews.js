@@ -295,6 +295,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "meeting-planner": ["Add cities", "Compare clocks", "Find a time", "Save event"],
     "flashcard-studio": ["Make cards", "Recall", "Check answer", "Review"] ,
     "grade-calculator": ["Enter grades", "Set target", "Try scores", "Plan exam"],
+    "study-planner": ["Add exams", "Set hours", "Schedule", "Track progress"],
     "api-key-generator": [
       "Generate a one-time key",
       "Choose the key length",
@@ -2034,6 +2035,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene+=text(192,110,()=>score()>=90?"Target met":"Need 90% on final",12,"#fff");
       scene+=label(25,174,"Final exam")+range(108,170,158,()=>score()/100)+text(277,174,()=>score()+"%");
       route=[[0,144,32,1],[.65,146,68,1],[1.5,143,114,1],[2,203,171,1],[6,259,171,1],[8,231,81]];
+    };
+    features["study-planner"] = () => {
+      scene=rect(24,5,300,140,"#edf3f8",8);
+      const topics=["Biology","Maths","History"];
+      ["Mon","Tue","Wed"].forEach((day,i)=>{
+        const x=33+i*97;
+        scene+=label(x+29,25,day);
+        for(let j=0;j<3;j++){
+          const y=34+j*35, n=(i+j)%3, delay=.35+i*.95+j*.3;
+          scene+=g(rect(x,y,88,29,"#fff",4)+rect(x+4,y+5,4,19,["#0c7866","#345cb1","#9e4b21"][n],2)+label(x+13,y+19,topics[n]),null,()=>f(delay,delay+.42));
+          const start=4+i*.95+j*.28;
+          scene+=g(rect(x,y,88,29,"#dcf5e9",4)+label(x+27,y+19,"Done")+path("M"+(x+8)+" "+(y+14)+"l4 4 7-8","#087058",2),null,()=>f(start,start+.2));
+        }
+      });
+      scene+=label(27,174,"Progress")+range(108,170,150,()=>f(4,6.7))+text(272,174,()=>Math.round(9*f(4,6.7))+" / 9");
+      route=[[0,60,51],[2,175,80,1],[3,265,123],[4,75,46,1],[4.6,69,112,1],[5,165,45,1],[5.7,174,114,1],[6,264,43,1],[6.65,272,117,1],[8,222,168]];
     };
     features["api-key-generator"] = () => {
       frame = 5.5;

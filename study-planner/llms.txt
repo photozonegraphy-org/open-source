@@ -1,0 +1,11 @@
+# Exam Study Planner
+
+- Website edition https://photozonegraphy.com/tools/study-planner
+- Standalone edition https://opensource.photozonegraphy.com/study-planner/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/study-planner
+
+Free student revision timetable with up to 30 topics, 100 sessions per topic and a 366-day planning horizon. Set exam dates, priorities, study length, breaks, daily session limits and days off. Use Week or All days to review your schedule.
+
+Earlier deadlines get first claim on available slots. Priority breaks ties. Students can spread sessions across available days or fill the earliest slots first. Completed work counts towards the topic goal. Skipping blocks the slot and reschedules unfinished work where possible. The planner reports any shortfall.
+
+Calendar and CSV downloads contain the remaining scheduled study sessions. Calendar times use local wall time. Print the timetable or save a JSON plan with session history. Remembering the last valid plan in this browser is optional. No account required.

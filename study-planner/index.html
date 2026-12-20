@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Exam Study Planner and Revision Timetable | PhotoZone</title>
+    <meta
+      name="description"
+      content="Build a study schedule from exam dates, subjects and available hours. Reschedule missed sessions, track progress and export a revision timetable to your calendar."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/study-planner/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Exam study planner reference"
+      href="https://opensource.photozonegraphy.com/study-planner/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/study-planner/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Exam Study Planner and Revision Timetable | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Build a study schedule from exam dates, subjects and available hours. Reschedule missed sessions, track progress and export a revision timetable to your calendar."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/study-planner/preview.png" />
+    <meta property="og:image:alt" content="Weekly exam timetable with subjects and study times" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Exam Study Planner and Revision Timetable | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Build a study schedule from exam dates, subjects and available hours. Reschedule missed sessions, track progress and export a revision timetable to your calendar."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/study-planner/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Exam Study Planner",
+            "url": "https://opensource.photozonegraphy.com/study-planner/",
+            "description": "Build a study schedule from exam dates, subjects and available hours. Reschedule missed sessions, track progress and export a revision timetable to your calendar.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/study-planner/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Up to 30 topics with deadlines and priorities",
+              "Weekly study hours and days off",
+              "Session and break lengths",
+              "Automatic rescheduling and progress tracking",
+              "Calendar and CSV exports",
+              "Local JSON backup and print"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Exam Study Planner",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/study-planner",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/study-planner/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/study-planner/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make an exam timetable?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose New plan, then add topics with exam dates and session goals. Under Hours, set your study and break lengths, start time and daily limits. The schedule updates as you edit. Allow separate time for your exams. The planner only excludes the exam day for the topic due that day."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens if I miss a session?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Skip to leave that slot empty and move the work to another available slot. Mark finished sessions Done. Unfinished work from earlier dates moves forward when the plan reopens. For times already past today, skip those slots or change your start time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if my study goal does not fit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Earlier exams get space first. For exams on the same date, higher priority topics get space first. Check the number of sessions left unscheduled, then increase availability or revise your goals. Changing the session length changes the time per session, not the number of sessions requested."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export my study timetable?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add to calendar downloads an ICS file for the remaining scheduled sessions in local clock time. Import it into a calendar using the intended time zone. The file is a snapshot. Remove old imports before importing a revised plan to avoid duplicates. Use Save plan for an editable copy with progress."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Exam Study Planner",
+                "item": "https://opensource.photozonegraphy.com/study-planner/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/study-planner">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/study-planner">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Exam Study Planner</h1>
+          <p>Turn exam dates and available hours into a daily revision timetable.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Exam Study Planner">
+        <div class="lm-bar">
+          <button id="sp-new">New plan</button>
+          <button id="sp-open">Open plan</button>
+          <input id="sp-file" type="file" accept=".json,application/json" hidden />
+          <button id="sp-download">Save plan</button>
+          <label class="lm-row">
+            <input type="checkbox" id="sp-remember" />
+            Remember on this device
+          </label>
+          <span class="lm-gap"></span>
+          <button id="sp-csv">CSV</button>
+          <button id="sp-print">Print / PDF</button>
+          <button class="primary" id="sp-ics">Add to calendar</button>
+        </div>
+        <div id="sp-note" role="status"></div>
+        <div class="sp-layout">
+          <div id="sp-main">
+            <div id="sp-message" role="alert"></div>
+            <div id="sp-view">
+              <div id="sp-stats"></div>
+              <div class="sp-line sp-nav">
+                <button id="sp-prev" aria-label="Previous seven days">←</button>
+                <h2 id="sp-week"></h2>
+                <button id="sp-next" aria-label="Next seven days">→</button>
+                <span class="lm-gap"></span>
+                <div class="sp-tabs">
+                  <button id="sp-agenda" aria-pressed="true">Week</button>
+                  <button id="sp-all" aria-pressed="false">All days</button>
+                </div>
+              </div>
+              <div id="sp-days" aria-label="Jump to a day"></div>
+              <div id="sp-schedule"></div>
+            </div>
+          </div>
+          <aside id="sp-panel">
+            <div class="sp-tabs">
+              <button id="sp-topics" aria-pressed="true">Topics</button>
+              <button id="sp-hours">Hours</button>
+              <button id="sp-history">History</button>
+            </div>
+            <section id="sp-edit">
+              <div class="sp-line">
+                <h2>Exam topics</h2>
+                <span class="lm-gap"></span>
+                <button id="sp-add">+ Add topic</button>
+              </div>
+              <p>Set a session goal for each topic. Study finishes the day before its exam.</p>
+              <div id="sp-list"></div>
+              <button id="sp-adjust">Change hours &amp; days off</button>
+            </section>
+            <section id="sp-options" hidden>
+              <h2>Weekly availability</h2>
+              <div class="sp-pair">
+                <label>
+                  First study day
+                  <input type="date" id="sp-start" />
+                </label>
+                <label>
+                  Daily start time
+                  <input type="time" id="sp-clock" />
+                </label>
+                <label>
+                  Study minutes
+                  <input id="sp-duration" type="number" min="10" max="120" />
+                </label>
+                <label>
+                  Break minutes
+                  <input id="sp-rest" type="number" min="0" max="60" />
+                </label>
+              </div>
+              <label>
+                Scheduling
+                <select id="sp-pace">
+                  <option value="spread">Spread across available days</option>
+                  <option value="early">Finish as early as possible</option>
+                </select>
+              </label>
+              <h3>Sessions per day</h3>
+              <p>Set zero for a regular day off. Times use your local clock.</p>
+              <div id="sp-limits"></div>
+              <h3>Days off</h3>
+              <div class="sp-line">
+                <input type="date" aria-label="Date to keep free" id="sp-date" />
+                <button id="sp-block">Keep free</button>
+              </div>
+              <div id="sp-off"></div>
+            </section>
+            <section id="sp-log" hidden>
+              <h2>Session history</h2>
+              <p>Undo a completed session or make a skipped slot available again.</p>
+              <div id="sp-records"></div>
+            </section>
+          </aside>
+        </div>
+        <dialog id="sp-dialog" aria-labelledby="sp-title">
+          <form id="sp-form">
+            <h2 id="sp-title"></h2>
+            <p id="sp-description"></p>
+            <div class="sp-line">
+              <button type="button" id="sp-close">Cancel</button>
+              <button class="primary" id="sp-confirm">Continue</button>
+            </div>
+          </form>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make an exam timetable?</h2>
+          <p>
+            Choose New plan, then add topics with exam dates and session goals. Under Hours, set your study
+            and break lengths, start time and daily limits. The schedule updates as you edit. Allow separate
+            time for your exams. The planner only excludes the exam day for the topic due that day.
+          </p>
+        </div>
+        <div>
+          <h2>What happens if I miss a session?</h2>
+          <p>
+            Choose Skip to leave that slot empty and move the work to another available slot. Mark finished
+            sessions Done. Unfinished work from earlier dates moves forward when the plan reopens. For times
+            already past today, skip those slots or change your start time.
+          </p>
+        </div>
+        <div>
+          <h2>What if my study goal does not fit?</h2>
+          <p>
+            Earlier exams get space first. For exams on the same date, higher priority topics get space first.
+            Check the number of sessions left unscheduled, then increase availability or revise your goals.
+            Changing the session length changes the time per session, not the number of sessions requested.
+          </p>
+        </div>
+        <div>
+          <h2>Can I export my study timetable?</h2>
+          <p>
+            Add to calendar downloads an ICS file for the remaining scheduled sessions in local clock time.
+            Import it into a calendar using the intended time zone. The file is a snapshot. Remove old imports
+            before importing a revised plan to avoid duplicates. Use Save plan for an editable copy with
+            progress.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my study plan saved?</h2>
+          <p>
+            Scheduling runs in this browser. Saving to browser storage is optional. Anyone sharing the browser
+            profile can see a remembered plan. Uncheck Remember on this device to remove that copy. Keep
+            downloaded plans private.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/study-planner">
+              MIT-licensed project
+            </a>
+            includes the scheduling algorithm, calendar exporter and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/study-planner/">standalone edition</a>
+            or self-host the files with the shared styles and font. Practice with
+            <a href="https://photozonegraphy.com/tools/flashcard-studio">Flashcards</a>
+            or check your target with the
+            <a href="https://photozonegraphy.com/tools/grade-calculator">Grade Calculator</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

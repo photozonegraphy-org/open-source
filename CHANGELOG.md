@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Exam Study Planner
+
+Added Exam Study Planner with deadline-based scheduling, progress tracking, days off, calendar and CSV exports and local plan backups.
+
 ## Unreleased — Grade and Final Exam Calculator
 
 Added Grade and Final Exam Calculator with weighted coursework, points, final score targets, interactive forecasts and local plan files.
