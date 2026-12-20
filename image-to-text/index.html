@@ -60,7 +60,7 @@
             "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/image-to-text",
             "featureList": [
               "Batch OCR for up to 40 images",
-              "24 optional Fast and Best models for 12 languages",
+              "PP-OCRv5 English document detection and recognition, plus 24 optional Tesseract models for 12 languages",
               "Review model outputs and low-confidence words",
               "Preview cropping, tilt and preprocessing",
               "Export TXT, Markdown, Word, CSV, JSON or ZIP"
@@ -113,7 +113,7 @@
                 "name": "Which AI models and languages are available?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Choose Tesseract Fast or Best, or run both and switch between readings. These 24 LSTM language models cover English, Bengali, Hindi, Urdu, Arabic, French, German, Spanish, Portuguese, Russian, Japanese and Simplified Chinese. Choose up to two languages together. Higher confidence does not guarantee a correct reading."
+                  "text": "For English certificates, forms and tables, Document AI uses PP-OCRv5 to locate and read printed regions. For other languages choose Tesseract Fast or Best, or compare both. These 24 LSTM language models cover English, Bengali, Hindi, Urdu, Arabic, French, German, Spanish, Portuguese, Russian, Japanese and Simplified Chinese. Choose up to two languages together. Higher confidence does not guarantee a correct reading."
                 }
               },
               {
@@ -162,11 +162,12 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="../shared/ocr/studio.css?v=1" />
+    <link rel="stylesheet" href="../shared/ocr/studio.css?v=2" />
     <script defer src="../pdf-to-image/vendor/jszip/jszip.min.js"></script>
-    <script defer src="../shared/ocr/engine.js?v=1"></script>
-    <script defer src="../shared/ocr/reader.js?v=1"></script>
-    <script defer src="../shared/ocr/studio.js?v=1"></script>
+    <script defer src="../shared/ocr/engine.js?v=2"></script>
+    <script defer src="../shared/ocr/reader.js?v=2"></script>
+    <script defer src="../shared/ocr/document.js?v=2"></script>
+    <script defer src="../shared/ocr/studio.js?v=2"></script>
   </head>
   <body class="ot-page">
     <main class="ot-shell">
@@ -253,6 +254,10 @@
                     <input type="checkbox" id="ot-boxes" checked />
                     Flag uncertain words
                   </label>
+                  <label class="ot-check" title="Show every recognized word on the page to spot missed text">
+                    <input type="checkbox" id="ot-coverage" />
+                    Show all boxes
+                  </label>
                   <span id="ot-pixels"></span>
                 </div>
               </div>
@@ -319,12 +324,29 @@
               <label>
                 Neural model
                 <select id="ot-tier">
+                  <option value="document" selected>Document AI · English</option>
                   <option value="fast">Fast · Smaller download</option>
-                  <option value="best">Best · Higher precision</option>
-                  <option value="both">Compare both models</option>
+                  <option value="best">Best · Tesseract</option>
+                  <option value="both">Compare Fast and Best</option>
                 </select>
               </label>
               <p id="ot-bytes"></p>
+              <label id="ot-structure">
+                Reading layout
+                <select id="ot-layout">
+                  <option value="forms">Certificates, forms and pages</option>
+                  <option value="table">Table · Separate fields with tabs</option>
+                  <option value="columns">Two columns · Left first</option>
+                </select>
+              </label>
+              <label class="ot-check">
+                <input type="checkbox" id="ot-frame" checked />
+                Ignore decorative frames
+              </label>
+              <p id="ot-frameInfo" hidden></p>
+              <button type="button" class="accent" id="ot-retryDoc" hidden>
+                Retry page with Document AI · 24 MB
+              </button>
               <label>
                 Text layout
                 <select id="ot-psm">
@@ -351,8 +373,8 @@
               </label>
               <button type="button" id="ot-run" class="primary">Run OCR</button>
               <p>
-                Models download on request. Check names, dates and numbers. Confidence is an estimate. Compare
-                both to locate conflicting words.
+                Models download on request. Verify names, numbers and missing fields. Scores cover recognized
+                text only. Compare Fast and Best to locate conflicting words.
               </p>
               <button type="button" id="ot-release" class="">Unload OCR model</button>
             </div>
@@ -552,12 +574,22 @@
           </p>
         </div>
         <div>
+          <h2>How do I read a certificate or form?</h2>
+          <p>
+            Use Document AI for printed English. Start with the original scan and leave frame filtering on.
+            Check the page edges, stamps and small print. If a field is missing, turn off frame filtering and
+            retry that page, or select the field and use Single line with Tesseract Best. The reading selector
+            keeps separate versions.
+          </p>
+        </div>
+        <div>
           <h2>Which AI models and languages are available?</h2>
           <p>
-            Choose Tesseract Fast or Best, or run both and switch between readings. These 24 LSTM language
-            models cover English, Bengali, Hindi, Urdu, Arabic, French, German, Spanish, Portuguese, Russian,
-            Japanese and Simplified Chinese. Choose up to two languages together. Higher confidence does not
-            guarantee a correct reading.
+            For English certificates, forms and tables, Document AI uses PP-OCRv5 to locate and read printed
+            regions. For other languages choose Tesseract Fast or Best, or compare both. These 24 LSTM
+            language models cover English, Bengali, Hindi, Urdu, Arabic, French, German, Spanish, Portuguese,
+            Russian, Japanese and Simplified Chinese. Choose up to two languages together. Higher confidence
+            does not guarantee a correct reading.
           </p>
         </div>
         <div>

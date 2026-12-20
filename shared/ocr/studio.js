@@ -54,7 +54,7 @@
   const orders = { auto: "Automatic", visual: "Rows & tabs", columns: "Two columns", stream: "File order" };
   const defaults = () => ({
     angle: 0,
-    resolution: pdf ? 300 : 1,
+    resolution: pdf ? 0 : 1,
     filter: "original",
     threshold: 140,
     invert: false,
@@ -111,6 +111,9 @@
         (label[status] || status) +
         (Number.isFinite(p) ? " " + Math.round(p * 100) + "%" : ""),
     );
+  });
+  const documents = new DocumentReader(base, (label) => {
+    if (busy && !stopped) info(runLabel + " · " + label);
   });
   function check() {
     if (stopped) throw Error("Canceled. Finished readings are still available.");
@@ -189,6 +192,20 @@
   }
   function modelSize() {
     const keys = settings();
+    const english = keys.length === 1 && keys[0] === "eng";
+    const docOption = $("tier").querySelector('[value="document"]');
+    docOption.disabled = !english;
+    if (!english && $("tier").value === "document") $("tier").value = "best";
+    const isDoc = $("tier").value === "document";
+    $("psm").parentElement.hidden = isDoc;
+    $("structure").hidden = !isDoc;
+    if (isDoc) {
+      put(
+        "bytes",
+        "Finds printed lines before reading them. English only. First use downloads 12.68 MB of models and an 11.29 MB runtime.",
+      );
+      return;
+    }
     let bytes = 0;
     for (const lang of keys) for (const tier of tiers()) bytes += manifest[lang]?.[tier]?.bytes || 0;
     const mb = (n) => (n / 1e6).toFixed(2) + " MB";
@@ -268,6 +285,7 @@
     stopped = true;
     abort?.abort();
     model.release();
+    documents.release();
     if (loading) {
       loading.destroy().catch(() => {});
       loading = null;
@@ -497,6 +515,36 @@
     x = y = 0.5;
     schedule();
   }
+  // A scan in a PDF may already contain all available pixels. Rendering it
+  // at an unrelated DPI can blur tiny type and introduce edge artifacts.
+  async function scanSize(page, w, h) {
+    const O = library.OPS,
+      ops = await page.getOperatorList();
+    let size;
+    for (let i = 0; i < ops.fnArray.length; i++) {
+      const op = ops.fnArray[i];
+      if (op === O.paintImageXObject || op === O.paintInlineImageXObject) {
+        if (size) return null;
+        const args = ops.argsArray[i];
+        const iw = op === O.paintImageXObject ? args[1] : args[0]?.width;
+        const ih = op === O.paintImageXObject ? args[2] : args[0]?.height;
+        if (!iw || !ih || Math.max(iw, ih) < 800 || Math.abs(((iw / ih) * h) / w - 1) > 0.012) return null;
+        size = [iw, ih];
+      } else if (
+        ![
+          O.save,
+          O.restore,
+          O.transform,
+          O.dependency,
+          O.beginMarkedContent,
+          O.beginMarkedContentProps,
+          O.endMarkedContent,
+        ].includes(op)
+      )
+        return null;
+    }
+    return size || null;
+  }
   async function render(r, preview = false) {
     const o = structuredClone(r.image),
       turn = o.turn % 2,
@@ -509,6 +557,13 @@
         const v = page.getViewport({ scale: 1 });
         w = v.width;
         h = v.height;
+        if (o.resolution === 0 && r.scanSize === undefined) {
+          try {
+            r.scanSize = await scanSize(page, w, h);
+          } catch {
+            r.scanSize = null;
+          }
+        }
       } else {
         bmp = await createImageBitmap(r.file);
         w = bmp.width;
@@ -518,13 +573,15 @@
         ch = turn ? w : h;
       const width = cw * Math.abs(Math.cos(rad)) + ch * Math.abs(Math.sin(rad)),
         height = ch * Math.abs(Math.cos(rad)) + cw * Math.abs(Math.sin(rad));
+      const native = pdf && !o.resolution && r.scanSize;
       const scale = Math.min(
-        pdf ? o.resolution / 72 : o.resolution,
+        pdf ? (native ? native[0] / w : (o.resolution || 300) / 72) : o.resolution,
         Math.sqrt((preview ? 3000000 : 12000000) / (width * height)),
         (preview ? 2300 : 6500) / Math.max(width, height),
       );
       if (!Number.isFinite(scale) || scale <= 0) throw Error("Invalid page size.");
-      const out = canvas(width * scale, height * scale),
+      const exact = native && !o.turn && !o.angle && scale === native[0] / w;
+      const out = exact ? canvas(native[0], native[1]) : canvas(width * scale, height * scale),
         ctx = context(out);
       ctx.fillStyle = "white";
       ctx.fillRect(0, 0, out.width, out.height);
@@ -537,7 +594,7 @@
         await page.render({
           canvasContext: ctx,
           viewport: page.getViewport({ scale }),
-          transform: [c, s, -s, c, tx, ty],
+          transform: exact ? [1, 0, 0, native[1] / (h * scale), 0, 0] : [c, s, -s, c, tx, ty],
           background: "#ffffff",
         }).promise;
       } else {
@@ -657,7 +714,13 @@
     }
     if (v?.words?.length && !stale(r) && !drag?.crop) {
       const [u, t, rw, rh] = crop || [0, 0, 1, 1];
-      for (const item of spot ? [spot] : $("boxes").checked ? weak(r) : []) {
+      for (const item of spot
+        ? [spot]
+        : $("coverage").checked
+          ? v.words
+          : $("boxes").checked
+            ? weak(r)
+            : []) {
         const [x0, y0, x1, y1] = item.box;
         const rect = [
           left + a * (u + rw * x0),
@@ -665,9 +728,10 @@
           a * rw * (x1 - x0),
           b * rh * (y1 - y0),
         ];
-        ctx.fillStyle = spot ? "#0dba9240" : "#e1851428";
+        const amber = $("boxes").checked && item.confidence < +$("limit").value;
+        ctx.fillStyle = spot ? "#0dba9240" : amber ? "#e1851428" : "#087f7815";
         ctx.fillRect(...rect);
-        ctx.strokeStyle = spot ? "#008565" : "#c86a12";
+        ctx.strokeStyle = spot ? "#008565" : amber ? "#c86a12" : "#15736a85";
         ctx.lineWidth = 1.5;
         ctx.strokeRect(...rect);
       }
@@ -783,7 +847,7 @@
   action("plus", () => enlarge(1.45));
   action("minus", () => enlarge(0.69));
   for (const id of ["both", "src", "txt"]) action(id, () => setView(id));
-  $("boxes").onchange = () => {
+  $("coverage").onchange = $("boxes").onchange = () => {
     spot = null;
     schedule();
   };
@@ -867,7 +931,7 @@
       v && stale(active())
         ? "Image changed"
         : v?.model
-          ? "OCR " + v.confidence + "%"
+          ? "Word score " + v.confidence + "%"
           : v?.native
             ? "Embedded text"
             : "",
@@ -912,6 +976,7 @@
         o.model &&
         o.model !== v.model &&
         o.psm === v.psm &&
+        o.frame === v.frame &&
         o.languages.join() === v.languages.join() &&
         JSON.stringify(o.settings) === JSON.stringify(v.settings),
     );
@@ -992,6 +1057,27 @@
     spot = null;
     $("version").replaceChildren(...(r?.versions || []).map((a, i) => option(versionName(a, i), i)));
     $("version").value = r?.active ?? 0;
+    $("retryDoc").hidden = !(
+      v?.model &&
+      v.model !== "document" &&
+      v.languages?.join() === "eng" &&
+      (v.frameFound || v.confidence < 85)
+    );
+    $("frameInfo").hidden = !v?.model || (!v.frameFound && v.confidence >= 75);
+    const count = v?.excluded?.length || 0;
+    put(
+      "frameInfo",
+      (v?.frameFound
+        ? (count
+            ? count + " possible frame fragments excluded. "
+            : v.model === "document"
+              ? "Frame checked. "
+              : "Frame filtered. ") + "To check the edges, turn off frame filtering and retry. "
+        : "") +
+        (v?.model && v.confidence < 75
+          ? "Low confidence. Check the source and try a different reading or a smaller area."
+          : ""),
+    );
     $("output").value = v?.text || "";
     $("output").placeholder = r ? "Choose Run OCR to read this page, or type here." : "Open a file to begin.";
     if (pdf) $("order").value = v?.order || r?.order || "auto";
@@ -1025,6 +1111,7 @@
         a.text === a.original &&
         a.native === v.native &&
         a.psm === v.psm &&
+        a.frame === v.frame &&
         JSON.stringify(a.settings) === JSON.stringify(v.settings) &&
         (!a.text.trim() || v.text.trim()),
     );
@@ -1094,13 +1181,31 @@
     $(id).onchange = () => {
       if ($("second").value === $("language").value) $("second").value = "";
       if (id !== "tier" && $("second").value) $("tier").value = "best";
+      if (id !== "tier" && $("language").value === "eng" && !$("second").value) $("tier").value = "document";
       modelSize();
+      if ($("scope").value === "pending" && !rows.some(needs)) $("scope").value = "current";
+    };
+  for (const k of ["frame", "layout", "psm"])
+    $(k).onchange = () => {
+      if ($("scope").value === "pending" && !rows.some(needs)) $("scope").value = "current";
     };
   $("scope").onchange = () => ($("runrange").hidden = $("scope").value !== "custom");
   $("saveScope").onchange = () => ($("saverange").hidden = $("saveScope").value !== "custom");
   action("release", () => {
     model.release();
+    documents.release();
     info("Model memory released. The browser can cache model files.");
+  });
+  action("retryDoc", () => {
+    $("language").value = "eng";
+    $("second").value = "";
+    $("tier").value = "document";
+    $("layout").value = "forms";
+    $("scope").value = "current";
+    $("runrange").hidden = true;
+    $("frame").checked = true;
+    modelSize();
+    $("run").click();
   });
   action("run", async () => {
     const scope = $("scope").value;
@@ -1118,7 +1223,8 @@
     }
     const models = tiers(),
       languages = settings(),
-      psm = $("psm").value;
+      psm = $("tier").value === "document" ? $("layout").value : $("psm").value,
+      frame = $("frame").checked;
     let processed = 0,
       failed = 0,
       empty = 0,
@@ -1133,10 +1239,17 @@
       await renderQueue;
       check();
       for (const tier of models) {
-        const name = tier === "fast" ? "Fast" : "Best";
+        const isDoc = tier === "document";
+        const name = isDoc ? "Document AI" : tier === "fast" ? "Fast" : "Best";
         runLabel = name + " · " + languages.map((code) => langs[code]).join(" + ");
         info(runLabel + " · Loading OCR");
-        await model.prepare(tier, languages);
+        if (isDoc) {
+          model.release();
+          await documents.prepare();
+        } else {
+          documents.release();
+          await model.prepare(tier, languages);
+        }
         for (const r of todo) {
           check();
           runLabel = name + " · " + r.name;
@@ -1145,18 +1258,28 @@
           try {
             c = await render(r);
             check();
-            const data = await model.read(c, psm, pdf ? r.image.resolution : 300);
+            const mask = frame && frameMask(c, !isDoc);
+            const data = isDoc
+              ? await documents.read(c, psm, mask)
+              : await model.read(c, psm, pdf ? r.image.resolution || 300 : 300);
             check();
-            const v = reading(name + " · " + languages.join("+"), data.text, {
-              model: tier,
-              settings: structuredClone(r.image),
-              languages,
-              psm,
-              words: data.words,
-              confidence: data.confidence,
-              width: c.width,
-              height: c.height,
-            });
+            const v = reading(
+              name + " · " + (isDoc ? psm : languages.join("+")) + (frame ? "" : " · unfiltered"),
+              data.text,
+              {
+                frame,
+                frameFound: !!mask,
+                excluded: data.excluded || [],
+                model: tier,
+                settings: structuredClone(r.image),
+                languages,
+                psm,
+                words: data.words,
+                confidence: data.confidence,
+                width: c.width,
+                height: c.height,
+              },
+            );
             // Never replace a nonempty reading with an empty recognition.
             const old = result(r);
             alternative(r, v);
@@ -1180,6 +1303,7 @@
       }
       check();
       if (!todo.includes(active())) go(rows.indexOf(first));
+      if (scope === "pending" && !rows.some(needs)) $("scope").value = "current";
       info(
         processed -
           failed +
@@ -1196,6 +1320,7 @@
       );
     } catch (e) {
       model.release();
+      documents.release();
       info(stopped ? "Canceled. Completed readings are available." : e.message, true);
     } finally {
       lock(false);
@@ -1404,6 +1529,7 @@
     if (!mayReplace()) return;
     invalidate();
     model.release();
+    documents.release();
     doc?.destroy().catch(() => {});
     doc = null;
     rows = [];

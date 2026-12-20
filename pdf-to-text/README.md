@@ -12,6 +12,14 @@ Extract selectable text and read scanned pages in the same document.
 2. Selectable text appears directly. Try **Rows & tabs** for tables, **Two columns** for facing text blocks or **File order** for rotated and complex layouts. Compare against the page. Graphic outlines, broken character maps and scans may require OCR.
 3. Check **Next unread** and **Next to review**. Mixed pages can contain a selectable header over a scan. Choose **Current page** to recognize them even if they were missed by automatic checks. The sample includes a text page, a scanned print ticket and a two-column page.
 
+## Printed forms and certificates
+
+Document AI is the default for English. It uses two local PP-OCRv5 models to locate printed regions and read them separately. The first run fetches about 24 MB including the ONNX runtime. Other languages and mixed-language selections use Tesseract. Choose the correct language before starting.
+
+- Use **Certificates, forms and pages** for headings, stamps and labeled fields. Use **Table** for tab-separated regions or **Two columns** for left-then-right reading. A table can still have missing cells or split labels.
+- Leave **Ignore decorative frames** checked on ornate scans. Review the outside of the frame and small legal text. Clear that checkbox and run the current page again to check a second version. **Show all boxes** draws approximate locations of recognized words. Compare unmarked areas against the original.
+- Select a region and use Tesseract Best with **Single line** for a troublesome field. Compare versions before exporting. Never assume an identification number, name or date is correct based on the score alone. The score cannot account for missing text.
+
 ## Review and export
 
 - Choose Fast for the smaller download, Best to try a larger model or compare both. Select up to two languages. Check the displayed download size before starting. The browser can cache the model files.

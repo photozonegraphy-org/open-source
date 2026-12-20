@@ -12,6 +12,14 @@ Read screenshots, photographed pages and receipts with local OCR.
 2. Choose a page from the list. Crop away distracting material with **Select area**. Use **Image** to straighten, rotate, enlarge or adjust contrast. Apply settings across the batch if the scans are similar. Rotation changes clear the affected crop.
 3. Select the language, layout and pages, then press **Run OCR**. The sample ticket opens with a previously generated Fast English reading. Uploading your own pages never triggers a model download.
 
+## Printed forms and certificates
+
+Document AI is the default for English. It uses two local PP-OCRv5 models to locate printed regions and read them separately. The first run fetches about 24 MB including the ONNX runtime. Other languages and mixed-language selections use Tesseract. Choose the correct language before starting.
+
+- Use **Certificates, forms and pages** for headings, stamps and labeled fields. Use **Table** for tab-separated regions or **Two columns** for left-then-right reading. A table can still have missing cells or split labels.
+- Leave **Ignore decorative frames** checked on ornate scans. Review the outside of the frame and small legal text. Clear that checkbox and run the current page again to check a second version. **Show all boxes** draws approximate locations of recognized words. Compare unmarked areas against the original.
+- Select a region and use Tesseract Best with **Single line** for a troublesome field. Compare versions before exporting. Never assume an identification number, name or date is correct based on the score alone. The score cannot account for missing text.
+
 ## Review and export
 
 - Choose Fast for the smaller download, Best to try a larger model or compare both. Select up to two languages. Check the displayed download size before starting. The browser can cache the model files.
