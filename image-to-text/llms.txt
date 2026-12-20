@@ -1,0 +1,12 @@
+# Image to Text by PhotoZone Graphy
+
+Read screenshots, photographed pages and receipts with local OCR. Read up to 40 JPEG, PNG, WebP or BMP images in a batch. Select a region, straighten a receipt or improve contrast before recognizing print. Total file limit 120 MB.
+
+- [Standalone editor](https://opensource.photozonegraphy.com/image-to-text/)
+- [Website editor](https://photozonegraphy.com/tools/image-to-text)
+- [Source](https://github.com/photozonegraphy-org/open-source/tree/main/image-to-text)
+- [Shared engine, downloads and tests](https://github.com/photozonegraphy-org/open-source/tree/main/shared/ocr)
+
+OCR uses optional local Tesseract Fast and Best LSTM weights for English, Bengali, Hindi, Urdu, Arabic, French, German, Spanish, Portuguese, Russian, Japanese and Simplified Chinese. Compare both models, review flagged words and correct errors. Check names, totals and mixed scripts carefully. OCR confidence is an estimate. Handwriting and exact page layout reproduction are outside the intended use.
+
+Export TXT, DOCX, Markdown, CSV, JSON or a ZIP of text files. JSON contains original readings as well as edits. Processing takes place in the browser. The website edition also offers explicit Save to Cloud.

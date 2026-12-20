@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PDF to Text and Image to Text
+
+Added local PDF text extraction, batch image recognition, 24 on-demand Tesseract models, selectable OCR areas, confidence review and editable downloads. Includes mixed-page examples, browser tests, language samples and accuracy checks.
+
 ## Unreleased — Photo Scan Splitter and Perspective Studio
 
 Added automatic separation of scanned prints, grid slicing, ordered ZIP downloads, perspective correction, straightening with a reference line and reusable layouts. Both tools share local processing, preview and export code, with interactive examples, technical documentation and directory animations.

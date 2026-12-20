@@ -1,0 +1,12 @@
+# PDF to Text by PhotoZone Graphy
+
+Extract selectable text and read scanned pages in the same document. Read embedded PDF text automatically, inspect mixed documents and recognize scanned pages on request. Select up to 250 pages at a time. Total file limit 120 MB.
+
+- [Standalone editor](https://opensource.photozonegraphy.com/pdf-to-text/)
+- [Website editor](https://photozonegraphy.com/tools/pdf-to-text)
+- [Source](https://github.com/photozonegraphy-org/open-source/tree/main/pdf-to-text)
+- [Shared engine, downloads and tests](https://github.com/photozonegraphy-org/open-source/tree/main/shared/ocr)
+
+OCR uses optional local Tesseract Fast and Best LSTM weights for English, Bengali, Hindi, Urdu, Arabic, French, German, Spanish, Portuguese, Russian, Japanese and Simplified Chinese. Compare both models, review flagged words and correct errors. Check names, totals and mixed scripts carefully. OCR confidence is an estimate. Handwriting and exact page layout reproduction are outside the intended use.
+
+Export TXT, DOCX, Markdown, CSV, JSON or a ZIP of text files. JSON contains original readings as well as edits. Processing takes place in the browser. The website edition also offers explicit Save to Cloud.

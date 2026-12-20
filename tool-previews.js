@@ -194,6 +194,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Align the verticals",
       "Export the correction",
     ],
+    "pdf-to-text": [
+      "Open a document",
+      "Read the text layer",
+      "Review each page",
+      "Download editable text",
+    ],
+    "image-to-text": [
+      "Level the photo",
+      "Run local AI",
+      "Check the readings",
+      "Copy the result",
+    ],
     "photo-culling": [
       "Group similar photos",
       "Find faces on device",
@@ -1480,6 +1492,39 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         complete(295, 144, 8.1);
       route = [[0, 36, 107], [.7, 76, 35, 1], [1.4, 252, 15, 1],
         [2, 295, 142, 1], [2.7, 64, 163, 1], [4.8, 67, 157], [7.4, 71, 153], [8.3, 285, 143, 1]];
+    };
+    features["pdf-to-text"] = () => {
+      frame = 6.1;
+      const widths = [78, 90, 62, 85, 71, 87, 45];
+      scene = rect(31, 18, 116, 151, "#e3ebf0", 5) + rect(24, 12, 116, 150, white, 5, "#a9bfce") +
+        rect(36, 22, 43, 20, "#b03939", 3) + text(57, 36, "PDF", 12, white) +
+        repeat(7, i => rect(37, 55 + i * 13, widths[i], 4, "#677f93", 1)) +
+        scanner(30, 47, 103, 97, .7, 3.8) +
+        g(rect(197, 13, 128, 148, "#f4f8fb", 6, "#c1d5df") +
+          text(213, 35, "Field notes", 15, ink, "start") +
+          repeat(7, i => rect(213, 48 + i * 11, () => widths[i] * f(2.4 + i * .48, 3.2 + i * .48), 4, "#187760", 1)),
+          null, show(1.8)) +
+        repeat(5, i => g(rect(0, 0, 32, 5, "#06a37a", 2),
+          () => at(between(84, 202, 2+i*.5, 3.4+i*.5), 54+i*14), show(2+i*.5, 3.2+i*.5))) +
+        g(rect(208, 129, 104, 24, "#006950", 4) + text(260, 145, "Word / TXT", 12, white), null, show(5.9)) +
+        complete(313, 133, 8);
+      route = [[0, 36, 29], [1, 64, 34, 1], [3, 112, 116], [5.4, 241, 91], [7.3, 263, 142, 1], [9, 292, 155]];
+    };
+    features["image-to-text"] = () => {
+      frame = 5.8;
+      const ticket = rect(32, 19, 118, 138, white, 3, "#abbdc5") +
+        text(91, 42, "RECEIPT", 14, ink) +
+        repeat(4, i => rect(44, 57+i*16, 44+i*3, 4, "#83959e", 1) + rect(111, 57+i*16, 25, 4, ink, 1)) +
+        path("M44 122H137", ink, 1) + text(91, 144, "Total  24.00", 13, ink);
+      scene = rect(15, 5, 152, 166, "#d7e8ee", 5) +
+        g(ticket, () => "rotate(" + between(-8, 0, .6, 2) + " 91 85)") +
+        scanner(27, 17, 132, 142, 1.8, 4.6) +
+        g(rect(188, 12, 134, 153, "#f6faf9", 6, "#b9d7ce") + text(255, 36, "Local OCR", 14, ink), null, show(2.6)) +
+        repeat(4, i => g(text(200, 61+i*18, ["Prints", "Frame", "Paper", "Delivery"][i], 12, ink, "start") +
+          text(310, 61+i*18, ["12.00", "6.00", "4.00", "2.00"][i], 12, ink, "end"),null,show(3+i*.65))) +
+        g(rect(195, 126, 120, 24, "#006950", 4) + text(255,142,"Total  24.00",13,white),null,show(6)) +
+        complete(310, 133, 8.1);
+      route = [[0, 30, 99], [1.4, 89, 63, 1], [3.2, 130, 128], [5.7, 217, 114], [7.8, 265, 142, 1], [9.2, 313, 157]];
     };
     features["photo-culling"] = () => {
       frame = 5.1;

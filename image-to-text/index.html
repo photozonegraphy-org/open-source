@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Free Image to Text OCR in 12 Languages | PhotoZone</title>
+    <meta
+      name="description"
+      content="Recognize text from up to 40 photos and screenshots. Crop, straighten and compare two OCR models in 12 languages. Copy or download editable text privately."
+    />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/image-to-text/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Image to Text technical summary"
+      href="https://opensource.photozonegraphy.com/image-to-text/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Image to Text OCR in 12 Languages | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Recognize text from up to 40 photos and screenshots. Crop, straighten and compare two OCR models in 12 languages. Copy or download editable text privately."
+    />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/image-to-text/" />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/image-to-text/preview.png" />
+    <meta property="og:image:alt" content="Image to Text showing source and editable text side by side" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Image to Text OCR in 12 Languages | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Recognize text from up to 40 photos and screenshots. Crop, straighten and compare two OCR models in 12 languages. Copy or download editable text privately."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/image-to-text/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Image to Text",
+            "url": "https://opensource.photozonegraphy.com/image-to-text/",
+            "description": "Recognize text from up to 40 photos and screenshots. Crop, straighten and compare two OCR models in 12 languages. Copy or download editable text privately.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Modern browser with JavaScript, WebAssembly and workers",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "screenshot": "https://opensource.photozonegraphy.com/image-to-text/preview.png",
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "isBasedOn": "https://github.com/photozonegraphy-org/open-source/tree/main/image-to-text",
+            "featureList": [
+              "Batch OCR for up to 40 images",
+              "24 optional Fast and Best models for 12 languages",
+              "Review model outputs and low-confidence words",
+              "Preview cropping, tilt and preprocessing",
+              "Export TXT, Markdown, Word, CSV, JSON or ZIP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Image to Text",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/image-to-text",
+            "programmingLanguage": "JavaScript",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/LICENSE"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I convert a photo to text?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open or paste a screenshot or select up to 40 JPEG, PNG, WebP or BMP images, up to 120 MB combined. Choose a language and press Run OCR. Select an area to read only the text inside it. Results can be edited in the browser."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I improve receipt recognition?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with a well-lit, straight photo. Crop away the background and select One text block for a regular receipt. Try Sparse labels for scattered words, or enlarge fine print. Check totals, dates and item quantities against the original."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I read handwriting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "These models target printed text. Cursive writing, stylized lettering, glare and low-resolution pictures are difficult. Try a clear photograph or type the corrections directly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export multiple images?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each image has its own crop and editable reading. Choose all pages or a range under Export. Download separate TXT files in a ZIP or combine them into one document."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which AI models and languages are available?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Tesseract Fast or Best, or run both and switch between readings. These 24 LSTM language models cover English, Bengali, Hindi, Urdu, Arabic, French, German, Spanish, Portuguese, Russian, Japanese and Simplified Chinese. Choose up to two languages together. Higher confidence does not guarantee a correct reading."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I review uncertain words?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "After recognition, choose a highlighted word in the review list to locate it in the source preview. Adjust the flag threshold in Edit. A confidence score belongs to the original OCR reading. Check your corrections before saving."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which formats can I download?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Export UTF-8 text, editable DOCX, Markdown, a page-by-page CSV report, JSON with word positions or a ZIP of separate text files. The export uses the active reading on each page. Empty pages are marked before download."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does PhotoZone upload my files?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Extraction and OCR run on this device. The editor downloads model assets when you run OCR. Close the page or use Clear to release the document. The standalone tool has no sign-in, analytics or upload service."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Image to Text",
+                "item": "https://opensource.photozonegraphy.com/image-to-text/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../shared/ocr/studio.css?v=1" />
+    <script defer src="../pdf-to-image/vendor/jszip/jszip.min.js"></script>
+    <script defer src="../shared/ocr/engine.js?v=1"></script>
+    <script defer src="../shared/ocr/reader.js?v=1"></script>
+    <script defer src="../shared/ocr/studio.js?v=1"></script>
+  </head>
+  <body class="ot-page">
+    <main class="ot-shell">
+      <div class="ot-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/image-to-text">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-to-text">GitHub ↗</a>
+      </div>
+      <div class="ot-heading">
+        <div>
+          <h1>Image to Text</h1>
+          <p>Read screenshots, photographed pages and receipts with local OCR.</p>
+        </div>
+        <small>12 languages · On-device recognition</small>
+      </div>
+      <noscript>Enable JavaScript to use this editor.</noscript>
+      <section id="ot" aria-label="Text extraction workspace" data-tool="image" aria-busy="true">
+        <input
+          type="file"
+          hidden
+          id="ot-file"
+          multiple
+          accept=".jpg,.jpeg,.png,.webp,.bmp,image/png,image/jpeg,image/webp,image/bmp"
+        />
+        <div class="ot-row ot-top">
+          <button type="button" id="ot-open" class="primary">Open images</button>
+          <button type="button" id="ot-demo" class="">Example</button>
+          <button type="button" id="ot-clear" class="">Clear</button>
+          <span id="ot-filename">Preparing example…</span>
+          <button type="button" id="ot-copyAll" class="">Copy all</button>
+          <button type="button" id="ot-download" class="primary">Download TXT</button>
+        </div>
+        <div id="ot-passwordBox" hidden>
+          <label>
+            PDF password
+            <input type="password" id="ot-password" autocomplete="off" spellcheck="false" />
+          </label>
+          <button type="button" id="ot-unlock" class="primary">Open document</button>
+          <button type="button" id="ot-skip" class="">Cancel</button>
+        </div>
+        <div class="ot-progress">
+          <button type="button" id="ot-optionsLink" class="ot-mobile accent">OCR settings ↓</button>
+          <span id="ot-status" role="status" aria-live="polite">Opening the editor…</span>
+          <progress id="ot-meter" hidden></progress>
+          <button type="button" id="ot-stop" class="" hidden>Cancel</button>
+        </div>
+        <div class="ot-layout">
+          <div class="ot-work">
+            <div class="ot-nav ot-row">
+              <button type="button" id="ot-prev" class="" aria-label="Previous page">←</button>
+              <select aria-label="Current page or image" id="ot-page"></select>
+              <button type="button" id="ot-next" class="" aria-label="Next page">→</button>
+              <span id="ot-total"></span>
+              <span class="ot-flex"></span>
+              <button type="button" id="ot-both" class="">Compare</button>
+              <button type="button" id="ot-src" class="">Source</button>
+              <button type="button" id="ot-txt" class="">Text</button>
+              <button type="button" id="ot-expand" class="">Expand</button>
+            </div>
+            <div class="ot-stage" id="ot-stage">
+              <div class="ot-pane" id="ot-left">
+                <div class="ot-tools ot-row">
+                  <button type="button" id="ot-region" class="">Select area</button>
+                  <button type="button" id="ot-whole" class="">Full page</button>
+                  <button type="button" id="ot-rotate" class="" aria-label="Rotate clockwise 90 degrees">
+                    ↻ 90°
+                  </button>
+                  <span class="ot-flex"></span>
+                  <button type="button" id="ot-minus" class="" aria-label="Zoom out">−</button>
+                  <button type="button" id="ot-fit" class="">Fit</button>
+                  <button type="button" id="ot-plus" class="" aria-label="Zoom in">+</button>
+                </div>
+                <div id="ot-preview">
+                  <canvas
+                    id="ot-canvas"
+                    tabindex="0"
+                    aria-label="Source preview. Drag to pan after zooming or choose Select area to crop."
+                  ></canvas>
+                  <div id="ot-placeholder">Drop images here</div>
+                </div>
+                <div class="ot-row ot-foot">
+                  <label class="ot-check">
+                    <input type="checkbox" id="ot-boxes" checked />
+                    Flag uncertain words
+                  </label>
+                  <span id="ot-pixels"></span>
+                </div>
+              </div>
+              <div class="ot-pane" id="ot-right">
+                <div class="ot-tools ot-row">
+                  <select id="ot-version" aria-label="Reading to display"></select>
+                  <span class="ot-flex"></span>
+                  <button type="button" id="ot-undo" class="">Undo</button>
+                  <button type="button" id="ot-redo" class="">Redo</button>
+                  <button type="button" id="ot-copy" class="">Copy</button>
+                </div>
+                <textarea
+                  id="ot-output"
+                  dir="auto"
+                  aria-label="Editable text"
+                  placeholder="Choose Run OCR to recognize text in this image."
+                  spellcheck="false"
+                ></textarea>
+                <div class="ot-row ot-foot">
+                  <span id="ot-count"></span>
+                  <span id="ot-confidence"></span>
+                </div>
+              </div>
+            </div>
+            <div class="ot-review" id="ot-differences" hidden>
+              <strong id="ot-mismatch"></strong>
+              <div
+                id="ot-comparisons"
+                aria-label="Differences between original OCR readings. Choose a pair to locate it on the page."
+              ></div>
+            </div>
+            <div class="ot-review" id="ot-lowConfidence" hidden>
+              <strong id="ot-risk"></strong>
+              <div id="ot-words"></div>
+            </div>
+            <div class="ot-row ot-totals">
+              <div id="ot-metrics"></div>
+              <button type="button" id="ot-unread" class="">Next unread</button>
+              <button type="button" id="ot-review" class="">Next to review</button>
+            </div>
+          </div>
+          <aside class="ot-options" id="ot-options">
+            <button type="button" class="ot-mobile" id="ot-resultLink">↑ Back to preview</button>
+            <div class="ot-tabs">
+              <button data-tab="read" aria-pressed="true">Read</button>
+              <button data-tab="image">Image</button>
+              <button data-tab="edit">Edit</button>
+              <button data-tab="save">Export</button>
+            </div>
+            <div class="ot-panel" data-panel="read">
+              <h2>On-device OCR</h2>
+              <div class="ot-pair">
+                <label>
+                  Language
+                  <select id="ot-language"></select>
+                </label>
+                <label>
+                  Also read
+                  <select id="ot-second">
+                    <option value="">None</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Neural model
+                <select id="ot-tier">
+                  <option value="fast">Fast · Smaller download</option>
+                  <option value="best">Best · Higher precision</option>
+                  <option value="both">Compare both models</option>
+                </select>
+              </label>
+              <p id="ot-bytes"></p>
+              <label>
+                Text layout
+                <select id="ot-psm">
+                  <option value="3">Automatic page</option>
+                  <option value="6" selected>One text block</option>
+                  <option value="4">Single column</option>
+                  <option value="11">Sparse labels</option>
+                  <option value="7">Single line</option>
+                  <option value="8">Single word</option>
+                </select>
+              </label>
+              <label>
+                Run OCR on
+                <select id="ot-scope">
+                  <option value="all">All images</option>
+                  <option value="current">Current image</option>
+                  <option value="pending">Unread images</option>
+                  <option value="custom">Image range</option>
+                </select>
+              </label>
+              <label id="ot-runrange" hidden>
+                Range
+                <input type="text" id="ot-range" placeholder="1, 3-5, last" />
+              </label>
+              <button type="button" id="ot-run" class="primary">Run OCR</button>
+              <p>
+                Models download on request. Check names, dates and numbers. Confidence is an estimate. Compare
+                both to locate conflicting words.
+              </p>
+              <button type="button" id="ot-release" class="">Unload OCR model</button>
+            </div>
+            <div class="ot-panel" data-panel="image" hidden>
+              <h2>Prepare for OCR</h2>
+              <p>Changes affect the preview immediately. Run OCR again to read the updated image.</p>
+              <label>
+                Recognition size
+                <select id="ot-resolution">
+                  <option value="1">Original pixels</option>
+                  <option value="1.5">Enlarge 1.5×</option>
+                  <option value="2">Enlarge 2×</option>
+                  <option value="3">Enlarge 3×</option>
+                </select>
+              </label>
+              <label>
+                Preprocessing
+                <select id="ot-filter">
+                  <option value="original">Original</option>
+                  <option value="grey">Grayscale</option>
+                  <option value="stretch">Increase contrast</option>
+                  <option value="adaptive">Reduce shadows</option>
+                  <option value="binary">Automatic threshold</option>
+                  <option value="manual">Manual threshold</option>
+                </select>
+              </label>
+              <label class="ot-range">
+                Black point
+                <output id="ot-thresholdValue"></output>
+                <input type="range" min="0" max="255" step="1" value="140" id="ot-threshold" />
+              </label>
+              <label class="ot-check">
+                <input type="checkbox" id="ot-invert" />
+                Invert light text
+              </label>
+              <label class="ot-range">
+                Straighten (°)
+                <output id="ot-angleValue"></output>
+                <input type="range" min="-10" max="10" step="0.1" value="0" id="ot-angle" />
+              </label>
+              <button type="button" id="ot-level" class="">Estimate tilt</button>
+              <button type="button" id="ot-reset" class="">Reset image</button>
+              <button type="button" id="ot-propagate" class="">Apply settings to all</button>
+              <p>
+                Rotation and image settings apply to each source. Area selections stay on their own page. Each
+                OCR image is limited to 12 megapixels.
+              </p>
+            </div>
+            <div class="ot-panel" data-panel="edit" hidden>
+              <h2>Review text</h2>
+              <label class="ot-range">
+                Flag below
+                <output id="ot-limitValue"></output>
+                <input type="range" min="10" max="100" step="1" value="80" id="ot-limit" />
+              </label>
+              <label class="ot-range">
+                Editor size (px)
+                <output id="ot-fontValue"></output>
+                <input type="range" min="12" max="28" step="1" value="16" id="ot-font" />
+              </label>
+              <label class="ot-check">
+                <input type="checkbox" id="ot-wrap" checked />
+                Wrap long lines
+              </label>
+              <label>
+                Apply edits to
+                <select id="ot-edits">
+                  <option value="current">Current reading</option>
+                  <option value="all">All active readings</option>
+                </select>
+              </label>
+              <label>
+                Find
+                <input type="text" id="ot-find" />
+              </label>
+              <label>
+                Replace with
+                <input type="text" id="ot-replace" />
+              </label>
+              <label class="ot-check">
+                <input type="checkbox" id="ot-case" />
+                Match case
+              </label>
+              <div class="ot-row">
+                <button type="button" id="ot-search" class="">Find next</button>
+                <button type="button" id="ot-replaceAll" class="">Replace all</button>
+              </div>
+              <h3>Clean up</h3>
+              <label class="ot-check">
+                <input type="checkbox" id="ot-join" checked />
+                Join hyphenated line breaks
+              </label>
+              <label class="ot-check">
+                <input type="checkbox" id="ot-flow" />
+                Reflow paragraphs
+              </label>
+              <label class="ot-check">
+                <input type="checkbox" id="ot-spaces" />
+                Collapse extra spaces
+              </label>
+              <button type="button" id="ot-clean" class="">Apply cleanup</button>
+              <button type="button" id="ot-original" class="">Restore active reading</button>
+            </div>
+            <div class="ot-panel" data-panel="save" hidden>
+              <h2>Export text</h2>
+              <label>
+                File format
+                <select id="ot-format">
+                  <option value="txt">Plain text · TXT</option>
+                  <option value="docx">Word document · DOCX</option>
+                  <option value="md">Markdown · MD</option>
+                  <option value="csv">Page report · CSV</option>
+                  <option value="json">Readings &amp; boxes · JSON</option>
+                  <option value="zip">Separate text files · ZIP</option>
+                </select>
+              </label>
+              <label>
+                Include
+                <select id="ot-saveScope">
+                  <option value="all">All loaded pages</option>
+                  <option value="current">Current page</option>
+                  <option value="custom">Range</option>
+                </select>
+              </label>
+              <label id="ot-saverange" hidden>
+                Page numbers
+                <input type="text" id="ot-pages" placeholder="1-3, 7, last" />
+              </label>
+              <label class="ot-check">
+                <input type="checkbox" id="ot-titles" checked />
+                Include page titles
+              </label>
+              <label class="ot-check">
+                <input type="checkbox" id="ot-headers" />
+                Remove repeating headers and footers
+              </label>
+              <p id="ot-exportInfo"></p>
+              <button type="button" id="ot-save" class="primary">Download TXT</button>
+              <button type="button" id="ot-copyRange" class="">Copy selection</button>
+              <p>
+                Word files contain editable paragraphs. JSON includes original readings, corrections and OCR
+                word positions in the processed image. Review private text before sharing.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <details class="ot-list">
+          <summary>Page list and processing details</summary>
+          <div id="ot-items"></div>
+        </details>
+      </section>
+      <section class="ot-guide" id="guide">
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/image-to-text/">standalone editor</a>
+            , inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/image-to-text">
+              source and documentation
+            </a>
+            , or host it with the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/shared/ocr">
+              shared OCR engine and models
+            </a>
+            . The repository includes the tests, language sizes and third-party notices.
+          </p>
+        </div>
+        <div>
+          <h2>How do I convert a photo to text?</h2>
+          <p>
+            Open or paste a screenshot or select up to 40 JPEG, PNG, WebP or BMP images, up to 120 MB
+            combined. Choose a language and press Run OCR. Select an area to read only the text inside it.
+            Results can be edited in the browser.
+          </p>
+        </div>
+        <div>
+          <h2>How do I improve receipt recognition?</h2>
+          <p>
+            Start with a well-lit, straight photo. Crop away the background and select One text block for a
+            regular receipt. Try Sparse labels for scattered words, or enlarge fine print. Check totals, dates
+            and item quantities against the original.
+          </p>
+        </div>
+        <div>
+          <h2>Can I read handwriting?</h2>
+          <p>
+            These models target printed text. Cursive writing, stylized lettering, glare and low-resolution
+            pictures are difficult. Try a clear photograph or type the corrections directly.
+          </p>
+        </div>
+        <div>
+          <h2>Can I export multiple images?</h2>
+          <p>
+            Each image has its own crop and editable reading. Choose all pages or a range under Export.
+            Download separate TXT files in a ZIP or combine them into one document.
+          </p>
+        </div>
+        <div>
+          <h2>Which AI models and languages are available?</h2>
+          <p>
+            Choose Tesseract Fast or Best, or run both and switch between readings. These 24 LSTM language
+            models cover English, Bengali, Hindi, Urdu, Arabic, French, German, Spanish, Portuguese, Russian,
+            Japanese and Simplified Chinese. Choose up to two languages together. Higher confidence does not
+            guarantee a correct reading.
+          </p>
+        </div>
+        <div>
+          <h2>How do I review uncertain words?</h2>
+          <p>
+            After recognition, choose a highlighted word in the review list to locate it in the source
+            preview. Adjust the flag threshold in Edit. A confidence score belongs to the original OCR
+            reading. Check your corrections before saving.
+          </p>
+        </div>
+        <div>
+          <h2>Which formats can I download?</h2>
+          <p>
+            Export UTF-8 text, editable DOCX, Markdown, a page-by-page CSV report, JSON with word positions or
+            a ZIP of separate text files. The export uses the active reading on each page. Empty pages are
+            marked before download.
+          </p>
+        </div>
+        <div>
+          <h2>Does PhotoZone upload my files?</h2>
+          <p>
+            Extraction and OCR run on this device. The editor downloads model assets when you run OCR. Close
+            the page or use Clear to release the document. The standalone tool has no sign-in, analytics or
+            upload service.
+          </p>
+        </div>
+        <div>
+          <h2>Related tools</h2>
+          <p>
+            Read complete documents in
+            <a href="https://opensource.photozonegraphy.com/pdf-to-text/">PDF to Text</a>
+            or separate a scanned sheet with
+            <a href="https://opensource.photozonegraphy.com/photo-scan-splitter/">Photo Scan Splitter</a>
+            . Flatten an angled page with
+            <a href="https://opensource.photozonegraphy.com/perspective-correction/">Perspective Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
