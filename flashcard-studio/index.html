@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Flashcard Maker and Practice Quizzes | PhotoZone</title>
+    <meta
+      name="description"
+      content="Make flashcards from a spreadsheet or your own notes. Study with spaced reviews, multiple-choice and written quizzes, then retry missed questions. No account required."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/flashcard-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Flashcard reference"
+      href="https://opensource.photozonegraphy.com/flashcard-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/flashcard-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Flashcard Maker and Practice Quizzes | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Make flashcards from a spreadsheet or your own notes. Study with spaced reviews, multiple-choice and written quizzes, then retry missed questions. No account required."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/flashcard-studio/preview.png" />
+    <meta property="og:image:alt" content="Spanish vocabulary flashcards and study settings" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Flashcard Maker and Practice Quizzes | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Make flashcards from a spreadsheet or your own notes. Study with spaced reviews, multiple-choice and written quizzes, then retry missed questions. No account required."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/flashcard-studio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Flashcard and Quiz Studio",
+            "url": "https://opensource.photozonegraphy.com/flashcard-studio/",
+            "description": "Make flashcards from a spreadsheet or your own notes. Study with spaced reviews, multiple-choice and written quizzes, then retry missed questions. No account required.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/flashcard-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Up to 50 decks with 2,000 flashcards each",
+              "CSV and TSV import",
+              "Spaced review with four recall ratings",
+              "Written and multiple-choice quizzes",
+              "Retry missed cards",
+              "Local JSON backup and restore"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Flashcard and Quiz Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/flashcard-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/flashcard-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/flashcard-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make flashcards from a spreadsheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use one row per card. Put the question and answer first, followed by an optional hint and topic. Save as UTF-8 CSV or TSV and choose Import cards. You can also copy cells into Edit cards → Paste a table. Each deck holds up to 2,000 cards."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does spaced review work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Flip a card and rate your recall. Again keeps it due for practice. Hard schedules it for tomorrow. Good starts at three days and doubles the previous interval. Easy starts at seven days and triples it. Intervals stop at 365 days. Choose Due and new for your next session."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are practice quizzes graded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Multiple choice draws alternatives from the same deck, preferring the same topic. Written answers ignore letter case and extra spaces. Accents, punctuation and wording still matter. Review missed answers at the end and try them again."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I study on another device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Back up all to save a JSON file with your decks, stars, review dates and round progress. Open Import cards on the other device and select the backup. Confirm before replacing the library. CSV exports just the card content."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Flashcard and Quiz Studio",
+                "item": "https://opensource.photozonegraphy.com/flashcard-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../csv-cleaner/engine.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/flashcard-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/flashcard-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Flashcard and Quiz Studio</h1>
+          <p>Turn class notes into flashcards, quiz yourself and revisit what you missed.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Flashcard and Quiz Studio">
+        <div class="lm-bar">
+          <label for="fs-deck">Deck</label>
+          <select id="fs-deck"></select>
+          <button id="fs-new">+ New deck</button>
+          <button id="fs-open">Import cards</button>
+          <input hidden type="file" accept=".csv,.tsv,.txt,.json" id="fs-file" />
+          <span class="lm-gap"></span>
+          <span id="fs-summary"></span>
+          <button id="fs-download">Back up all</button>
+          <button id="fs-expand">Expand</button>
+        </div>
+        <div id="fs-message" role="status"></div>
+        <div class="fs-grid">
+          <div>
+            <div class="lm-bar" role="group" aria-label="Study mode">
+              <button id="fs-study">Flashcards</button>
+              <button id="fs-choice">Multiple choice</button>
+              <button id="fs-write">Written quiz</button>
+              <button id="fs-manage">Edit cards</button>
+            </div>
+            <div id="fs-stage"></div>
+            <div id="fs-editor" hidden>
+              <div class="lm-row">
+                <label class="fs-grow">
+                  Deck name
+                  <input type="text" id="fs-name" maxlength="80" />
+                </label>
+                <button id="fs-rename">Rename</button>
+                <button id="fs-delete">Delete deck</button>
+              </div>
+              <form id="fs-form">
+                <div class="fs-fields">
+                  <label>
+                    Question
+                    <textarea
+                      id="fs-front"
+                      maxlength="600"
+                      required
+                      rows="3"
+                      placeholder="Term or question"
+                    ></textarea>
+                  </label>
+                  <label>
+                    Answer
+                    <textarea
+                      id="fs-back"
+                      maxlength="1600"
+                      required
+                      rows="3"
+                      placeholder="Definition or solution"
+                    ></textarea>
+                  </label>
+                  <label>
+                    Hint (optional)
+                    <input type="text" id="fs-hint" maxlength="300" />
+                  </label>
+                  <label>
+                    Topic (optional)
+                    <input type="text" id="fs-tag" maxlength="60" list="fs-tags" />
+                  </label>
+                </div>
+                <datalist id="fs-tags"></datalist>
+                <div class="lm-row">
+                  <button class="primary" id="fs-add">Add card</button>
+                  <button id="fs-cancel" type="button" hidden>Cancel edit</button>
+                  <span class="lm-gap"></span>
+                  <button id="fs-paste" type="button">Paste a table</button>
+                  <button type="button" id="fs-csv">Export CSV</button>
+                </div>
+              </form>
+              <label>
+                Search cards
+                <input type="text" placeholder="Find a question, answer or topic" id="fs-search" />
+              </label>
+              <div id="fs-list"></div>
+            </div>
+          </div>
+          <aside id="fs-panel">
+            <div>
+              <h2>Deck progress</h2>
+              <div id="fs-stats"></div>
+              <p id="fs-next"></p>
+            </div>
+            <div>
+              <h2>Study settings</h2>
+              <label>
+                Review
+                <select id="fs-filter">
+                  <option value="all">All cards</option>
+                  <option value="due">Due and new</option>
+                  <option value="new">New only</option>
+                  <option value="star">Starred only</option>
+                </select>
+              </label>
+              <label>
+                Topic
+                <select id="fs-topic"></select>
+              </label>
+              <label>
+                Session length
+                <select id="fs-limit">
+                  <option value="0">Entire selection</option>
+                  <option value="5">5 cards</option>
+                  <option value="10">10 cards</option>
+                  <option value="20">20 cards</option>
+                  <option value="50">50 cards</option>
+                </select>
+              </label>
+              <label class="lm-row">
+                <input type="checkbox" id="fs-mix" />
+                Shuffle cards
+              </label>
+              <label class="lm-row">
+                <input type="checkbox" id="fs-reverse" />
+                Answer first
+              </label>
+              <button id="fs-restart">Restart session</button>
+              <p>Changing a setting starts a new round. Quiz scores stay separate from review dates.</p>
+            </div>
+            <div>
+              <h2>Study files</h2>
+              <p>
+                Drop a CSV, TSV or JSON backup here. Your decks stay in this browser. Download a backup before
+                clearing site data.
+              </p>
+              <button id="fs-sample">Sample CSV</button>
+            </div>
+          </aside>
+        </div>
+        <dialog id="fs-dialog" aria-labelledby="fs-title">
+          <form id="fs-action">
+            <h2 id="fs-title"></h2>
+            <div id="fs-details"></div>
+            <p id="fs-error" role="alert"></p>
+            <div class="lm-row">
+              <button type="button" id="fs-close">Cancel</button>
+              <button class="primary" id="fs-confirm">Create</button>
+            </div>
+          </form>
+        </dialog>
+        <noscript>Enable JavaScript to practice cards on this device.</noscript>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make flashcards from a spreadsheet?</h2>
+          <p>
+            Use one row per card. Put the question and answer first, followed by an optional hint and topic.
+            Save as UTF-8 CSV or TSV and choose Import cards. You can also copy cells into Edit cards → Paste
+            a table. Each deck holds up to 2,000 cards.
+          </p>
+        </div>
+        <div>
+          <h2>How does spaced review work?</h2>
+          <p>
+            Flip a card and rate your recall. Again keeps it due for practice. Hard schedules it for tomorrow.
+            Good starts at three days and doubles the previous interval. Easy starts at seven days and triples
+            it. Intervals stop at 365 days. Choose Due and new for your next session.
+          </p>
+        </div>
+        <div>
+          <h2>How are practice quizzes graded?</h2>
+          <p>
+            Multiple choice draws alternatives from the same deck, preferring the same topic. Written answers
+            ignore letter case and extra spaces. Accents, punctuation and wording still matter. Review missed
+            answers at the end and try them again.
+          </p>
+        </div>
+        <div>
+          <h2>Can I study on another device?</h2>
+          <p>
+            Choose Back up all to save a JSON file with your decks, stars, review dates and round progress.
+            Open Import cards on the other device and select the backup. Confirm before replacing the library.
+            CSV exports just the card content.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my cards stored?</h2>
+          <p>
+            Card content is processed locally. Each edition uses separate browser storage. Other people using
+            the same browser profile can see your decks. Private browsing, storage limits or clearing site
+            data can erase progress. Backups are plain text.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/flashcard-studio">
+              MIT-licensed project
+            </a>
+            includes the quiz engine, review scheduler, import logic and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/flashcard-studio/">standalone edition</a>
+            or self-host the files with the shared styles and font. The studio reuses the CSV parser from
+            PhotoZone CSV Cleaner.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

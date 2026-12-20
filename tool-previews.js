@@ -293,6 +293,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "csv-cleaner": ["Open CSV files", "Match columns", "Remove duplicates", "Save clean data"],
     "text-diff": ["Open two files", "Find edits", "Choose revisions", "Save merged text"],
     "meeting-planner": ["Add cities", "Compare clocks", "Find a time", "Save event"],
+    "flashcard-studio": ["Make cards", "Recall", "Check answer", "Review"] ,
     "api-key-generator": [
       "Generate a one-time key",
       "Choose the key length",
@@ -2010,6 +2011,16 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene+=g(rect(0,12,6,128,"#2159b9",2),()=>"translate("+(100+18*shift())+" 0)");
       scene+=label(35,176,"Cities")+label(139,176,"Find time")+label(256,176,"Save");
       route=[[0,50,120],[1,110,55,1],[4,173,55,1],[5,162,168,1],[7,276,169,1]];
+    };
+    features["flashcard-studio"] = () => {
+      scene = rect(44,12,260,132,"#d2e0ed",8)+rect(44,6,260,132,"#f4f9ff",8);
+      for(let i=0;i<5;i++)scene+=path("M44 "+(30+22*i)+"h260","#dce9f6",1);
+      scene+=path("M65 6v132","#dca8a8",1);
+      scene+=g(label(79,25,"Spanish")+text(114,73,()=>"La biblioteca",18,"#203e65"),null,()=>1-f(2.3,2.65));
+      scene+=g(label(79,25,"Answer")+text(137,73,()=>"Library",20,"#006c55"),null,()=>f(2.6,3));
+      scene+=rect(114,95,120,30,"#006c55",5)+text(133,115,()=>f(2.4,3)<1?"Flip card":f(5,5.2)<1?"Good":"In 3 days",13,"#fff");
+      scene+=label(45,174,"Review")+range(112,170,126,()=>.4+.2*f(5,5.5))+text(257,174,()=>f(5,5.5)<1?"2 / 5":"3 / 5");
+      route=[[0,79,83],[2.3,181,110,1],[4,219,72],[5,167,107,1],[7,222,170],[8.4,258,170]];
     };
     features["api-key-generator"] = () => {
       frame = 5.5;

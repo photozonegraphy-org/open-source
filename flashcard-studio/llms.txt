@@ -1,0 +1,13 @@
+# Flashcard and Quiz Studio
+
+- Website edition https://photozonegraphy.com/tools/flashcard-studio
+- Standalone edition https://opensource.photozonegraphy.com/flashcard-studio/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/flashcard-studio
+
+Free open-source study tool for students. Make cards by hand, paste spreadsheet cells or import a UTF-8 CSV or TSV table. Questions and answers are required. Hints and topics are optional. Practice with flashcards, written answers or multiple-choice quizzes, then retry missed cards.
+
+The interface supports up to 50 decks with 2,000 cards per deck, subject to browser storage limits. Filter by topic, new cards, due reviews or stars. Swap sides, shuffle or choose a session size. The starter decks cover Spanish vocabulary and algebra.
+
+Flashcard ratings schedule reviews locally. Quizzes compare answers with the deck and do not change review dates. Written checks ignore case and extra whitespace. They do not evaluate synonyms or equivalent equations.
+
+Cards and progress are stored in the current browser profile when storage is available. No account is required. Each edition has its own storage. Use Back up all to download plain JSON before changing devices. Restoring a backup replaces the current library.

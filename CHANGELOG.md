@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Flashcard and Quiz Studio
+
+Added Flashcard and Quiz Studio with review scheduling, local decks, practice quizzes, CSV and TSV import and JSON backups.
+
 ## Unreleased — World Clock and Meeting Planner
 
 Added World Clock and Meeting Planner with live time conversion, configurable working hours, a seven-day overlap search, shareable plans and iCalendar export.
