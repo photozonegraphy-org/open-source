@@ -76,6 +76,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-print-studio": ["Choose a photo", "Set print resolution", "Arrange copies", "Tile a poster"],
     "sensor-dust-remover": ["Scan the sky", "Check each mark", "Heal dust spots", "Review the result"],
     "timelapse-deflicker": ["Open sequence", "Measure flicker", "Smooth exposure", "Export video"],
+    "star-trails-cleaner": ["Scan night sky", "Mark the streak", "Repair aircraft trail", "Compare clean sky"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -817,6 +818,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         g(path("M64 101V147",white,1),()=>"translate("+(218*f(5,8.6))+" 0)")+
         label(46,174,"Smooth") + range(112,170,112,()=>f(1.8,5)) + text(262,174,()=>f(5,6)>.5?"MP4":"EV")
       route=[[0,78,65],[1.8,112,170,1],[5,224,170,1],[6,104,123],[8.5,280,129],[9,260,171,1]]
+    };
+    features["star-trails-cleaner"] = () => {
+      scene = rect(49, 6, 250, 146, "#10223c",6);
+      for(let j=0;j<64;j++)scene+=dot(55+(j*91)%236,11+(j*j*11+j*13)%130,.6+(j%4)*.26,"#dceefd");
+      const track="M64 112L285 30",dash="M96 20L251 132";
+      scene+=g(path(track,white,1.65),null,()=>1-f(3.5,4.3))+
+        g(path(dash,"#ffc690",1.6,"none",{"stroke-dasharray":"6 4"}),null,()=>1-f(6,7))+
+        g(path(track,"#41efca",5),null,()=>.6*f(.8,2)*(1-f(3.5,4.3)))+
+        g(path(dash,"#41efca",5),null,()=>.6*f(4.3,5.5)*(1-f(6,7)))+
+        label(47,174,"Repairs")+range(114,170,104,()=>.5*f(3.5,4.3)+.5*f(6,7))+
+        text(260,174,()=>f(6,7)>.5?"2 / 2":f(3.5,4.3)>.5?"1 / 2":"0 / 2");
+      route=[[0,64,112],[.8,64,112,1],[2.6,285,30,1],[3.8,181,70,1],[4.3,96,20],[5.7,251,132,1],[6.4,163,66,1],[8.4,245,122]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

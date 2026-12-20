@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Star Trails Cleaner
+
+Added single-photo satellite and aircraft streak detection, adjustable line repairs, a protection brush, full-size export, masks and coordinate reports.
+
 ## Unreleased — Time-Lapse Deflicker
 
 Added region-based exposure smoothing for photo sequences with keyframes, scene markers, a split preview, corrected stills, CSV, ZIP and optional video export.

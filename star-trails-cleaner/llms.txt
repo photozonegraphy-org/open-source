@@ -1,0 +1,11 @@
+# PhotoZone Star Trails Cleaner
+
+[Open the editor](https://opensource.photozonegraphy.com/star-trails-cleaner/) · [Website edition](https://photozonegraphy.com/tools/star-trails-cleaner) · [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/star-trails-cleaner)
+
+Remove a straight aircraft or satellite streak from one night photograph. Treat a frame before stacking or work on a finished composite. Scanning suggests lines and leaves them disabled for review. No account, model download or photo upload is required for the standalone editor.
+
+- Load one JPEG, PNG, WebP or browser-supported AVIF up to 32 megapixels and 100 MB, with sides between 32 and 16,000 pixels. Develop RAW photos first.
+- Scan all or part of the sky, review up to 16 suggestions per scan, mark lines manually and adjust endpoints. The editor supports up to 60 lines and 150 protection strokes.
+- Blend both sides, borrow nearby texture or preserve bright peaks. Inspect a draggable split view, original, result and repair mask. Paint over any areas to keep their original pixels.
+- Export a full-size PNG, JPEG, supported WebP, grayscale change mask or CSV line report. The website edition offers optional Save to Cloud for the chosen export.
+- The tool cannot identify a satellite with certainty. Star trails, meteors, wires and other linear details can trigger suggestions. Estimates from neighboring pixels cannot recover hidden information.

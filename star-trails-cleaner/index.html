@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Satellite and Aircraft Trail Remover | Star Trails Cleaner</title>
+    <meta
+      name="description"
+      content="Remove bright satellite and aircraft streaks from night photos. Review detected lines, protect stars with a brush and export full-size PNG, JPEG or WebP locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/star-trails-cleaner/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Trail removal technical reference"
+      href="https://opensource.photozonegraphy.com/star-trails-cleaner/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/star-trails-cleaner/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Satellite and Aircraft Trail Remover | Star Trails Cleaner" />
+    <meta
+      property="og:description"
+      content="Remove bright satellite and aircraft streaks from night photos. Review detected lines, protect stars with a brush and export full-size PNG, JPEG or WebP locally."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/star-trails-cleaner/preview.png"
+    />
+    <meta property="og:image:alt" content="Satellite streak repair on a simulated star field" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Satellite and Aircraft Trail Remover | Star Trails Cleaner" />
+    <meta
+      name="twitter:description"
+      content="Remove bright satellite and aircraft streaks from night photos. Review detected lines, protect stars with a brush and export full-size PNG, JPEG or WebP locally."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/star-trails-cleaner/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Star Trails Cleaner",
+            "url": "https://opensource.photozonegraphy.com/star-trails-cleaner/",
+            "description": "Remove bright satellite and aircraft streaks from night photos. Review detected lines, protect stars with a brush and export full-size PNG, JPEG or WebP locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/star-trails-cleaner/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Review up to 16 detected bright streaks",
+              "Manual endpoints and protection brush",
+              "Three repair methods and split comparison",
+              "PNG, JPEG, WebP, mask and line CSV exports"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Star Trails Cleaner",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/star-trails-cleaner",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/star-trails-cleaner/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/star-trails-cleaner/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I remove a satellite trail?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open one night photograph. Scan the sky or drag along a streak with Mark line. Check the suggested lines and enable the ones you want to remove. Zoom in and adjust the endpoints and width until the line is covered. Set Sample gap far enough to reach clean sky."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I keep stars and meteors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Review every suggestion. Short star trails, wires and meteors can also be straight. Try Preserve bright peaks for crossings, then use Protect on detail you want to retain. The brush restores all original pixels underneath, including any overlapping streak."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use a single frame?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Work on a single photograph before stacking or clean a finished composite. The repair estimates local detail from both sides of the line. Curved trails need several short segments. A hidden star or a clipped highlight cannot be recovered exactly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files can I open?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JPEG, PNG, WebP or browser-supported AVIF up to 32 MP. Develop RAW files first. The editor uses 8-bit browser color. Download the result, a grayscale mask or a CSV with full-resolution line coordinates."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Star Trails Cleaner",
+                "item": "https://opensource.photozonegraphy.com/star-trails-cleaner/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/star-trails-cleaner">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/star-trails-cleaner">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Star Trails Cleaner</h1>
+          <p>Remove straight aircraft and satellite streaks from a night photo, one line at a time.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Star Trails Cleaner" aria-busy="true">
+        <input hidden type="file" id="sc-file" accept="image/jpeg,image/png,image/webp,image/avif" />
+        <div class="lm-bar">
+          <button type="button" id="sc-open" class="primary">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5" />
+            </svg>
+            Open photo
+          </button>
+          <button type="button" id="sc-demo" class="">Example</button>
+          <button type="button" id="sc-clear" class="">Clear</button>
+          <span class="lm-gap"></span>
+          <div class="lm-file">
+            <strong id="lm-name">Loading example…</strong>
+            <span id="lm-detail"></span>
+          </div>
+          <span class="lm-gap"></span>
+          <button type="button" id="sc-undo" class="">Undo</button>
+          <button type="button" id="sc-redo" class="">Redo</button>
+          <button type="button" id="sc-reset" class="">Reset</button>
+          <button type="button" id="sc-export" class="primary">Export</button>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-main">
+            <div class="tl-tools lm-row">
+              <button data-view="edit">Edit</button>
+              <button data-view="split">Compare</button>
+              <button data-view="result">Result</button>
+              <button data-view="original">Original</button>
+              <button data-view="mask">Mask</button>
+              <span class="lm-gap"></span>
+              <button type="button" id="sc-fit" class="">Fit</button>
+              <button type="button" id="sc-actual" class="">1:1</button>
+              <button type="button" id="sc-full" class="">Expand</button>
+            </div>
+            <div class="sc-stage" id="sc-stage">
+              <canvas
+                id="sc-screen"
+                tabindex="0"
+                aria-label="Photo editor. Drag to mark a streak, adjust endpoints or move the comparison divider."
+              ></canvas>
+              <span id="sc-left">Original</span>
+              <span id="sc-right">Cleaned</span>
+            </div>
+            <div class="sc-draw lm-row">
+              <button data-tool="line">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M6 18 18 6" />
+                  <circle cx="5" cy="19" r="2.5" />
+                  <circle cx="19" cy="5" r="2.5" />
+                </svg>
+                Mark line
+              </button>
+              <button data-tool="protect">Protect</button>
+              <button data-tool="pan">Pan</button>
+              <span class="lm-gap"></span>
+              <button type="button" aria-label="Zoom out" id="sc-minus" class="">−</button>
+              <output id="sc-scale">100%</output>
+              <button type="button" aria-label="Zoom in" id="sc-plus" class="">+</button>
+            </div>
+            <div class="sc-meta">
+              <div>
+                <span>Repairs on</span>
+                <strong id="sc-count">0</strong>
+              </div>
+              <div>
+                <span>Selected length</span>
+                <strong id="sc-length">—</strong>
+              </div>
+              <div>
+                <span>Line angle</span>
+                <strong id="sc-angle">—</strong>
+              </div>
+              <div>
+                <span>Protected strokes</span>
+                <strong id="sc-strokes">0</strong>
+              </div>
+            </div>
+            <p class="sc-help" id="sc-hint"></p>
+          </div>
+          <aside class="tl-aside">
+            <div class="tl-tabs">
+              <button data-pane="find">Find</button>
+              <button data-pane="repair">Repair</button>
+              <button data-pane="save">Export</button>
+            </div>
+            <div id="sc-find" class="tl-panel">
+              <h2>Find bright streaks</h2>
+              <p>Scan for straight lines across the sky. Inspect each proposed repair before enabling it.</p>
+              <label class="tl-range">
+                Sensitivity
+                <output id="sc-sensitivityOut"></output>
+                <input type="range" id="sc-sensitivity" min="0" max="100" step="1" value="60" />
+              </label>
+              <label class="tl-range">
+                Minimum length
+                <output id="sc-minOut"></output>
+                <input type="range" id="sc-min" min="3" max="80" step="1" value="12" />
+              </label>
+              <label class="tl-range">
+                Scan from top
+                <output id="sc-skyOut"></output>
+                <input type="range" id="sc-sky" min="15" max="100" step="1" value="100" />
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="sc-dashed" checked />
+                Include broken aircraft tracks
+              </label>
+              <button type="button" id="sc-scan" class="primary">Scan photo</button>
+              <hr />
+              <h2>Review lines</h2>
+              <p id="sc-notes"></p>
+              <div class="lm-row">
+                <button type="button" id="sc-accept" class="">Enable all</button>
+                <button type="button" id="sc-hide" class="">Disable all</button>
+                <button type="button" id="sc-reject" class="">Clear disabled</button>
+              </div>
+              <div class="sc-list" id="sc-list"></div>
+            </div>
+            <div id="sc-repair" class="tl-panel" hidden>
+              <h2>Selected streak</h2>
+              <label class="tl-control">
+                Active line
+                <select id="sc-current"></select>
+              </label>
+              <div class="lm-row">
+                <button type="button" id="sc-enabled" class="">Enable repair</button>
+                <button type="button" id="sc-locate" class="">Inspect</button>
+                <button type="button" id="sc-delete" class="">Delete</button>
+              </div>
+              <label class="tl-range">
+                Line width
+                <output id="sc-widthOut"></output>
+                <input type="range" id="sc-width" min="1" max="100" step="0.5" value="8" />
+              </label>
+              <div class="lm-row">
+                <button type="button" id="sc-shrink" class="">Shorten</button>
+                <button type="button" id="sc-extend" class="">Extend</button>
+                <button type="button" id="sc-same" class="">Width to all</button>
+              </div>
+              <hr />
+              <h2>Shared repair settings</h2>
+              <label class="tl-control">
+                Method
+                <select id="sc-mode">
+                  <option value="blend">Blend both sides</option>
+                  <option value="texture">Borrow nearby texture</option>
+                  <option value="subtract">Preserve bright peaks</option>
+                </select>
+              </label>
+              <p id="sc-method"></p>
+              <label class="tl-range">
+                Strength
+                <output id="sc-strengthOut"></output>
+                <input type="range" id="sc-strength" min="0" max="100" step="1" value="100" />
+              </label>
+              <label class="tl-range">
+                Edge feather
+                <output id="sc-featherOut"></output>
+                <input type="range" id="sc-feather" min="0" max="95" step="1" value="28" />
+              </label>
+              <label class="tl-range">
+                Sample gap
+                <output id="sc-gapOut"></output>
+                <input type="range" id="sc-gap" min="1" max="60" step="1" value="3" />
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="sc-only" checked />
+                Only darken brighter pixels
+              </label>
+              <hr />
+              <h2>Protect original detail</h2>
+              <label class="tl-range">
+                Brush diameter
+                <output id="sc-brushOut"></output>
+                <input type="range" id="sc-brush" min="3" max="250" step="1" value="24" />
+              </label>
+              <div class="lm-row">
+                <button type="button" id="sc-protect" class="">Paint protection</button>
+                <button type="button" id="sc-unprotect" class="">Clear strokes</button>
+              </div>
+              <p>Protected pixels retain the original values. Use Undo to remove the last brush stroke.</p>
+            </div>
+            <div id="sc-save" class="tl-panel" hidden>
+              <h2>Save a copy</h2>
+              <label class="tl-control">
+                File format
+                <select id="sc-format">
+                  <option value="png">PNG · Lossless</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                  <option value="mask">Repair mask · PNG</option>
+                  <option value="csv">Line coordinates · CSV</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Image quality
+                <output id="sc-qualityOut"></output>
+                <input type="range" id="sc-quality" min="40" max="100" step="1" value="96" />
+              </label>
+              <p id="sc-summary"></p>
+              <button type="button" id="sc-download" class="primary">Download</button>
+              <p>
+                Image exports use the original dimensions. Preview guides stay out of your file. The mask
+                shows where a repair changed pixels, with gray indicating a softer blend.
+              </p>
+              <p>
+                JPEG flattens transparency onto black. Camera metadata is omitted. Keep your source file for
+                future edits.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div class="tl-bottom lm-row">
+          <span id="lm-status" role="status">Opening example…</span>
+          <span class="lm-gap"></span>
+          <button type="button" id="sc-cancel" class="">Cancel scan</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I remove a satellite trail?</h2>
+          <p>
+            Open one night photograph. Scan the sky or drag along a streak with Mark line. Check the suggested
+            lines and enable the ones you want to remove. Zoom in and adjust the endpoints and width until the
+            line is covered. Set Sample gap far enough to reach clean sky.
+          </p>
+        </div>
+        <div>
+          <h2>How do I keep stars and meteors?</h2>
+          <p>
+            Review every suggestion. Short star trails, wires and meteors can also be straight. Try Preserve
+            bright peaks for crossings, then use Protect on detail you want to retain. The brush restores all
+            original pixels underneath, including any overlapping streak.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use a single frame?</h2>
+          <p>
+            Yes. Work on a single photograph before stacking or clean a finished composite. The repair
+            estimates local detail from both sides of the line. Curved trails need several short segments. A
+            hidden star or a clipped highlight cannot be recovered exactly.
+          </p>
+        </div>
+        <div>
+          <h2>Which files can I open?</h2>
+          <p>
+            Use JPEG, PNG, WebP or browser-supported AVIF up to 32 MP. Develop RAW files first. The editor
+            uses 8-bit browser color. Download the result, a grayscale mask or a CSV with full-resolution line
+            coordinates.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            Processing happens in this tab. Downloads use your device. The CSV contains line coordinates and
+            settings. Clear the project when you finish on a shared device.
+          </p>
+          <p>
+            Build a composite with
+            <a href="https://photozonegraphy.com/tools/star-trail-stacking">Star Trail Stacking</a>
+            or prepare RAW photos in
+            <a href="https://photozonegraphy.com/tools/image-converter">Image Converter</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/star-trails-cleaner">
+              MIT-licensed editor, line detection algorithm and tests
+            </a>
+            , run the
+            <a href="https://opensource.photozonegraphy.com/star-trails-cleaner/">standalone tool</a>
+            or host it with the shared assets. The demo generates stars, hills and two artificial streaks
+            inside the browser.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
