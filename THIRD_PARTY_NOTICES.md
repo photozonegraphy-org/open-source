@@ -38,3 +38,7 @@ For each bundled third-party component, record its name, version, upstream URL, 
 ## HDR Exposure Fusion
 
 The example exposures and the blended photograph in the preview use Kevin McCoy’s St. Louis series under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). See [image credits and sources](./hdr-exposure-fusion/assets/CREDITS.md). The optional RAW importer uses the existing [LibRaw distribution](./image-converter/vendor/raw/).
+
+## Lens Correction Studio
+
+The included JPEG and the demonstration in the preview use [Grand Central Terminal interior](https://commons.wikimedia.org/wiki/File:Grand_Central_Terminal_interior_-_DSC06459.JPG) by Daderot under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The demo applies simulated lens defects. See the [tool credits](./lens-correction/README.md#credits) for local dependencies.

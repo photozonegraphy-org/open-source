@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Lens Correction Online | Distortion, Fringes & Vignetting</title>
+    <meta
+      name="description"
+      content="Fix barrel and pincushion distortion, color fringing and dark corners in your browser. Fit straight lines, save lens profiles and export up to 16 photos as a ZIP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/lens-correction/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Lens correction technical reference"
+      href="https://opensource.photozonegraphy.com/lens-correction/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/lens-correction/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Lens Correction Online | Distortion, Fringes & Vignetting" />
+    <meta
+      property="og:description"
+      content="Fix barrel and pincushion distortion, color fringing and dark corners in your browser. Fit straight lines, save lens profiles and export up to 16 photos as a ZIP."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/lens-correction/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Grand Central Terminal with simulated lens defects and a live correction"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Lens Correction Online | Distortion, Fringes & Vignetting" />
+    <meta
+      name="twitter:description"
+      content="Fix barrel and pincushion distortion, color fringing and dark corners in your browser. Fit straight lines, save lens profiles and export up to 16 photos as a ZIP."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/lens-correction/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/lens-correction/#app",
+            "name": "Lens Correction Studio",
+            "alternateName": "Lens Distortion and Chromatic Aberration Correction",
+            "description": "Fix barrel and pincushion distortion, color fringing and dark corners in your browser. Fit straight lines, save lens profiles and export up to 16 photos as a ZIP.",
+            "url": "https://opensource.photozonegraphy.com/lens-correction/",
+            "image": "https://opensource.photozonegraphy.com/lens-correction/preview.png",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Three-point radial distortion fitting",
+              "Barrel and pincushion correction",
+              "Two-point rotation and automatic cropping",
+              "Red and blue channel alignment",
+              "Selective defringing",
+              "Vignetting and exposure controls",
+              "Local JSON profiles",
+              "Batch processing up to 16 photos",
+              "16-bit PNG export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://opensource.photozonegraphy.com/lens-correction/#source",
+            "name": "PhotoZone Lens Correction Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/lens-correction",
+            "programmingLanguage": "JavaScript",
+            "license": "https://opensource.org/license/mit",
+            "url": "https://opensource.photozonegraphy.com/lens-correction/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I straighten a curved building edge?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Try Barrel if straight lines bulge outward, or Pincushion if they bow inward. For a closer fit choose Trace edge. Mark one end, the middle and the other end along the same curved edge in the original. Choose a long line away from the center. Fit lines adjusts the main radial coefficient while keeping the outer correction fixed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I reduce red or blue fringes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open Fringes in the settings panel and choose Analyze color edges. The tool compares the red and blue channels with green around outer edges. It applies an estimate only when the match improves enough. Inspect the result at 100% and undo if a colored subject confuses the estimate. The Fringes preview highlights likely purple or green edges for selective desaturation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I brighten dark corners?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Light raise Corner light. Increase Falloff to concentrate the change near the edges. Protect highlights reduces the correction in bright areas. Watch the RGB clipping estimate and check the Light map for where the change applies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I save corrections for an entire shoot?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open up to 16 photos together. All frames use one set of settings. In Profiles, save a local JSON file for another shoot or load one you already made. Choose Export and All photos for a ZIP. For consistent results use photos taken at the same focal length with similar framing and processing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files and export sizes are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open JPEG, WebP, PNG including supported 16-bit files, unsigned 16-bit monochrome FITS and compatible camera RAW files. Each photo can have up to 24 megapixels. Export JPEG, WebP or 8-bit or 16-bit PNG. The editor keeps the original aspect ratio. Auto crop zooms into the valid image area. Zooming in cannot create new detail."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the limits of lens correction?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This editor estimates radial distortion from the lines you mark. It does not look up factory lens profiles. The fit can be unreliable on short lines, curved architecture or lines near the center. The color analysis estimates lateral errors. It cannot reconstruct lost detail or fully correct out-of-focus fringing. Apply perspective correction separately for converging verticals."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do my photos stay on this device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Edits, profile calculations and ZIP creation run in your browser. The example and static assets load with the page. RAW decoding loads extra files on demand. Exports omit camera metadata and embedded color profiles. The standalone editor includes no analytics or upload service."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "PhotoZone Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Lens Correction Studio",
+                "item": "https://opensource.photozonegraphy.com/lens-correction/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=1" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../focus-stacking/src/codec.js"></script>
+    <script defer src="../focus-stacking/src/engine.js"></script>
+    <script defer src="../film-negative-converter/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./worker.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/lens-correction">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/lens-correction">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Lens Correction Studio</h1>
+          <p>Straighten curved lines, align color edges and balance corner light.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Lens correction editor" aria-busy="true">
+        <input
+          id="lm-file"
+          hidden
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp,.fit,.fits,.fts,.cr2,.cr3,.nef,.arw,.rw2,.orf,.raf,.dng,.pef,.srw"
+        />
+        <input id="lm-recipe" hidden type="file" accept=".json" />
+        <div class="lm-bar">
+          <button type="button" id="lm-open" class="primary">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 17V4M7 9l5-5 5 5M3 15v6h18v-6" />
+            </svg>
+            Open photos
+          </button>
+          <button type="button" id="lm-example" class="">Example</button>
+          <button type="button" id="lm-clear">Clear</button>
+          <div class="lm-gap lm-file">
+            <strong id="lm-name">Grand Central Terminal</strong>
+            <small id="lm-detail">Opening sample…</small>
+          </div>
+          <button type="button" id="lm-undo" class="" aria-label="Undo" title="Undo">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2" />
+            </svg>
+          </button>
+          <button type="button" id="lm-redo" class="" aria-label="Redo" title="Redo">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M15 5l6 6-6 6m6-6H9a6 6 0 0 0-6 6v2" />
+            </svg>
+          </button>
+          <button type="button" id="lm-reset" class="">Reset</button>
+          <button type="button" id="lm-export" class="primary">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5" />
+            </svg>
+            Export
+          </button>
+        </div>
+        <div class="lm-layout">
+          <div class="lm-main">
+            <div class="lm-bar lm-views">
+              <div class="lm-group">
+                <button type="button" data-view="split" aria-pressed="true">Split</button>
+                <button type="button" data-view="result" aria-pressed="false">Corrected</button>
+                <button type="button" data-view="original" aria-pressed="false">Original</button>
+                <button type="button" data-view="fringe" aria-pressed="false">Fringes</button>
+                <button type="button" data-view="shading" aria-pressed="false">Light map</button>
+              </div>
+              <span class="lm-gap"></span>
+              <button type="button" id="lm-minus" class="" aria-label="Zoom out">−</button>
+              <button type="button" id="lm-fit" class="">Fit</button>
+              <button type="button" id="lm-plus" class="" aria-label="Zoom in">+</button>
+              <button type="button" id="lm-actual" class="">100%</button>
+              <button
+                type="button"
+                id="lm-expand"
+                class=""
+                title="Expand workspace"
+                aria-label="Expand workspace"
+                aria-pressed="false"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+                </svg>
+              </button>
+            </div>
+            <div class="lm-stage" id="lm-stage">
+              <canvas
+                id="lm-canvas"
+                tabindex="0"
+                aria-label="Image preview. Drag the divider to compare, scroll to zoom or use the tools below."
+              ></canvas>
+              <div id="lm-wait" hidden>Rendering</div>
+            </div>
+            <div class="lm-bar lm-tools">
+              <div class="lm-group">
+                <button type="button" data-tool="pan" aria-pressed="true">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4" />
+                  </svg>
+                  Pan
+                </button>
+                <button type="button" data-tool="line" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M3 18Q12 2 21 18M1 18h4M19 18h4M10 10h4" />
+                  </svg>
+                  Trace edge
+                </button>
+                <button type="button" data-tool="level" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M2 16h20M4 11l16-6M11 13v6" />
+                  </svg>
+                  Level
+                </button>
+              </div>
+              <span class="lm-gap"></span>
+              <label class="lm-inline">
+                Grid
+                <select id="lm-grid">
+                  <option value="0">Off</option>
+                  <option value="3">Thirds</option>
+                  <option value="6">6 × 6</option>
+                  <option value="12">12 × 12</option>
+                  <option value="24">24 × 24</option>
+                </select>
+              </label>
+              <label class="lm-inline" hidden id="lm-gridBox">
+                <input type="color" value="#ffffff" id="lm-gridColor" aria-label="Grid color" />
+              </label>
+            </div>
+            <div class="lm-info">
+              <span id="lm-status" role="status"></span>
+              <span id="lm-probe"></span>
+            </div>
+            <div class="lm-stats">
+              <div>
+                <small>Radial displacement · px</small>
+                <canvas
+                  id="lm-hist"
+                  width="520"
+                  height="106"
+                  aria-label="Lens displacement from center to corner"
+                ></canvas>
+              </div>
+              <div>
+                <small>Framing</small>
+                <strong id="lm-zoom">100%</strong>
+              </div>
+              <div>
+                <small id="lm-statLabel">RGB clipping</small>
+                <strong id="lm-coverage">—</strong>
+              </div>
+            </div>
+          </div>
+          <aside class="lm-side">
+            <div class="lm-group">
+              <button type="button" data-tab="shape" aria-pressed="true">Shape</button>
+              <button type="button" data-tab="color" aria-pressed="false">Fringes</button>
+              <button type="button" data-tab="light" aria-pressed="false">Light</button>
+              <button type="button" data-tab="profiles" aria-pressed="false">Profiles</button>
+            </div>
+            <div data-panel="shape">
+              <h3>Correct distortion</h3>
+              <div class="lc-presets">
+                <button type="button" data-preset="barrel">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 74 42"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                  >
+                    <path d="M13 2 Q1 21 13 40 M4 6 Q37 -6 70 6" />
+                    <path d="M37 2 Q37 21 37 40 M4 21 Q37 21 70 21" />
+                    <path d="M61 2 Q73 21 61 40 M4 36 Q37 48 70 36" />
+                  </svg>
+                  Barrel
+                </button>
+                <button type="button" data-preset="neutral">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 74 42"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                  >
+                    <path d="M13 2 Q13 21 13 40 M4 6 Q37 6 70 6" />
+                    <path d="M37 2 Q37 21 37 40 M4 21 Q37 21 70 21" />
+                    <path d="M61 2 Q61 21 61 40 M4 36 Q37 36 70 36" />
+                  </svg>
+                  Flat
+                </button>
+                <button type="button" data-preset="pincushion">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 74 42"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                  >
+                    <path d="M13 2 Q25 21 13 40 M4 6 Q37 18 70 6" />
+                    <path d="M37 2 Q37 21 37 40 M4 21 Q37 21 70 21" />
+                    <path d="M61 2 Q49 21 61 40 M4 36 Q37 24 70 36" />
+                  </svg>
+                  Pincushion
+                </button>
+              </div>
+              <div class="lc-adjust" data-field="distortion">
+                <label for="lm-distortion">Radial distortion (%)</label>
+                <input type="number" id="lm-distortionValue" aria-label="Radial distortion value" />
+                <input type="range" id="lm-distortion" title="Double-click to reset" />
+              </div>
+              <div class="lc-adjust" data-field="complex">
+                <label for="lm-complex">Outer correction (%)</label>
+                <input type="number" id="lm-complexValue" aria-label="Outer correction value" />
+                <input type="range" id="lm-complex" title="Double-click to reset" />
+              </div>
+              <div class="lc-adjust" data-field="rotate">
+                <label for="lm-rotate">Straighten (°)</label>
+                <input type="number" id="lm-rotateValue" aria-label="Straighten value" />
+                <input type="range" id="lm-rotate" title="Double-click to reset" />
+              </div>
+              <label class="lm-check">
+                <input type="checkbox" id="lm-auto" />
+                Auto crop empty edges
+              </label>
+              <div class="lc-adjust" data-field="scale">
+                <label for="lm-scale">Additional zoom (%)</label>
+                <input type="number" id="lm-scaleValue" aria-label="Additional zoom value" />
+                <input type="range" id="lm-scale" title="Double-click to reset" />
+              </div>
+              <div class="lc-guide">
+                <h3>Fit a straight line</h3>
+                <p>
+                  Choose Trace edge. Mark the start, middle and end of a bowed line near the edge of the
+                  photo. Drag points to refine them.
+                </p>
+                <p id="lm-guides">No lines yet</p>
+                <div class="lm-row">
+                  <button type="button" id="lm-solve" class="">Fit lines</button>
+                  <button type="button" id="lm-remove" class="">Remove last</button>
+                  <button type="button" id="lm-clearLines" class="">Clear</button>
+                </div>
+              </div>
+              <details>
+                <summary>Optical center</summary>
+                <div class="lc-adjust" data-field="cx">
+                  <label for="lm-cx">Horizontal shift (%)</label>
+                  <input type="number" id="lm-cxValue" aria-label="Horizontal shift value" />
+                  <input type="range" id="lm-cx" title="Double-click to reset" />
+                </div>
+                <div class="lc-adjust" data-field="cy">
+                  <label for="lm-cy">Vertical shift (%)</label>
+                  <input type="number" id="lm-cyValue" aria-label="Vertical shift value" />
+                  <input type="range" id="lm-cy" title="Double-click to reset" />
+                </div>
+                <button type="button" id="lm-recenter" class="">Recenter lens</button>
+              </details>
+            </div>
+            <div data-panel="color" hidden>
+              <h3>Chromatic aberration</h3>
+              <p>
+                Align the red and blue channels to green. Choose 100% to inspect high-contrast edges near the
+                corners.
+              </p>
+              <button type="button" id="lm-estimate" class="primary">Analyze color edges</button>
+              <p id="lm-match" aria-live="polite">The estimate uses edges in the original file.</p>
+              <div class="lc-adjust" data-field="red">
+                <label for="lm-red">Red scale offset (%)</label>
+                <input type="number" id="lm-redValue" aria-label="Red scale offset value" />
+                <input type="range" id="lm-red" title="Double-click to reset" />
+              </div>
+              <div class="lc-adjust" data-field="blue">
+                <label for="lm-blue">Blue scale offset (%)</label>
+                <input type="number" id="lm-blueValue" aria-label="Blue scale offset value" />
+                <input type="range" id="lm-blue" title="Double-click to reset" />
+              </div>
+              <div class="lc-guide">
+                <h3>Edge defringe</h3>
+                <p>Reduce color on purple or green edges. Check the Fringes view before adjusting.</p>
+                <div class="lc-adjust" data-field="purple">
+                  <label for="lm-purple">Purple (%)</label>
+                  <input type="number" id="lm-purpleValue" aria-label="Purple value" />
+                  <input type="range" id="lm-purple" title="Double-click to reset" />
+                </div>
+                <div class="lc-adjust" data-field="green">
+                  <label for="lm-green">Green (%)</label>
+                  <input type="number" id="lm-greenValue" aria-label="Green value" />
+                  <input type="range" id="lm-green" title="Double-click to reset" />
+                </div>
+              </div>
+              <button type="button" id="lm-resetColor" class="">Reset color alignment and defringe</button>
+            </div>
+            <div data-panel="light" hidden>
+              <h3>Vignette correction</h3>
+              <p>
+                Lift shaded corners or darken the edges. The light map shows brightening in amber and
+                darkening in blue.
+              </p>
+              <div class="lm-presets">
+                <button type="button" id="lm-lift" class="">Lift corners</button>
+                <button type="button" id="lm-vignette" class="">Add vignette</button>
+              </div>
+              <div class="lc-adjust" data-field="corners">
+                <label for="lm-corners">Corner light (EV)</label>
+                <input type="number" id="lm-cornersValue" aria-label="Corner light value" />
+                <input type="range" id="lm-corners" title="Double-click to reset" />
+              </div>
+              <div class="lc-adjust" data-field="falloff">
+                <label for="lm-falloff">Falloff</label>
+                <input type="number" id="lm-falloffValue" aria-label="Falloff value" />
+                <input type="range" id="lm-falloff" title="Double-click to reset" />
+              </div>
+              <div class="lc-adjust" data-field="protect">
+                <label for="lm-protect">Protect highlights (%)</label>
+                <input type="number" id="lm-protectValue" aria-label="Protect highlights value" />
+                <input type="range" id="lm-protect" title="Double-click to reset" />
+              </div>
+              <div class="lc-guide">
+                <h3>Finish</h3>
+                <div class="lc-adjust" data-field="exposure">
+                  <label for="lm-exposure">Exposure (EV)</label>
+                  <input type="number" id="lm-exposureValue" aria-label="Exposure value" />
+                  <input type="range" id="lm-exposure" title="Double-click to reset" />
+                </div>
+                <div class="lc-adjust" data-field="saturation">
+                  <label for="lm-saturation">Saturation (%)</label>
+                  <input type="number" id="lm-saturationValue" aria-label="Saturation value" />
+                  <input type="range" id="lm-saturation" title="Double-click to reset" />
+                </div>
+              </div>
+              <button type="button" id="lm-resetLight" class="">Reset lighting</button>
+            </div>
+            <div data-panel="profiles" hidden>
+              <h3>Lens profile</h3>
+              <p>
+                Save these settings on your device. Reuse them with the same camera, lens, focal length and
+                crop. A profile contains no photos or filenames.
+              </p>
+              <div class="lm-row">
+                <button type="button" id="lm-saveProfile" class="primary">Save JSON</button>
+                <button type="button" id="lm-loadProfile" class="">Load JSON</button>
+              </div>
+              <div class="lc-guide">
+                <h3>Batch correction</h3>
+                <p>
+                  Open up to 16 photos together. Select a file to check the shared settings. Choose Export to
+                  save the whole set as a ZIP.
+                </p>
+                <button type="button" id="lm-batch" class="">Choose photos</button>
+                <div id="lm-list"></div>
+              </div>
+              <p>
+                Guides belong to the current photo and clear when you switch. Saved lens settings apply to all
+                selected photos.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div id="lm-files" class="lm-bar" hidden>
+          <button type="button" id="lm-prev" class="">Previous</button>
+          <select id="lm-current" class="lm-gap" aria-label="Active photo"></select>
+          <button type="button" id="lm-next" class="">Next</button>
+          <span id="lm-count"></span>
+        </div>
+        <dialog id="lm-dialog" aria-labelledby="lm-heading">
+          <div class="lm-head">
+            <h2 id="lm-heading">Export photo</h2>
+            <button type="button" id="lm-close" class="" aria-label="Close">×</button>
+          </div>
+          <label class="lm-select">
+            Photos
+            <select id="lm-which">
+              <option value="current">Current photo</option>
+              <option value="all">All photos · ZIP</option>
+            </select>
+          </label>
+          <label class="lm-select">
+            Format
+            <select id="lm-format">
+              <option value="png">PNG · 8-bit</option>
+              <option value="png16">PNG · 16-bit</option>
+              <option value="jpeg">JPEG</option>
+              <option value="webp">WebP</option>
+            </select>
+          </label>
+          <label class="lm-select">
+            Longest side
+            <select id="lm-edge">
+              <option value="0">Original dimensions</option>
+              <option value="1080">1080 px</option>
+              <option value="1600">1600 px</option>
+              <option value="2048">2048 px</option>
+              <option value="3840">3840 px</option>
+            </select>
+          </label>
+          <label class="lm-slider">
+            Quality
+            <output id="lm-qualityOut" for="lm-quality">95%</output>
+            <input
+              type="range"
+              id="lm-quality"
+              min="25"
+              max="100"
+              step="1"
+              value="95"
+              data-unit="%"
+              title="Double-click to reset"
+            />
+          </label>
+          <p id="lm-summary"></p>
+          <p id="lm-exportStatus" role="status"></p>
+          <progress id="lm-progress" value="0" max="1" hidden></progress>
+          <div class="lm-row"><button type="button" id="lm-download" class="primary">Download</button></div>
+        </dialog>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I straighten a curved building edge?</h2>
+          <p>
+            Try Barrel if straight lines bulge outward, or Pincushion if they bow inward. For a closer fit
+            choose Trace edge. Mark one end, the middle and the other end along the same curved edge in the
+            original. Choose a long line away from the center. Fit lines adjusts the main radial coefficient
+            while keeping the outer correction fixed.
+          </p>
+        </div>
+        <div>
+          <h2>How do I reduce red or blue fringes?</h2>
+          <p>
+            Open Fringes in the settings panel and choose Analyze color edges. The tool compares the red and
+            blue channels with green around outer edges. It applies an estimate only when the match improves
+            enough. Inspect the result at 100% and undo if a colored subject confuses the estimate. The
+            Fringes preview highlights likely purple or green edges for selective desaturation.
+          </p>
+        </div>
+        <div>
+          <h2>How can I brighten dark corners?</h2>
+          <p>
+            In Light raise Corner light. Increase Falloff to concentrate the change near the edges. Protect
+            highlights reduces the correction in bright areas. Watch the RGB clipping estimate and check the
+            Light map for where the change applies.
+          </p>
+        </div>
+        <div>
+          <h2>Can I save corrections for an entire shoot?</h2>
+          <p>
+            Open up to 16 photos together. All frames use one set of settings. In Profiles, save a local JSON
+            file for another shoot or load one you already made. Choose Export and All photos for a ZIP. For
+            consistent results use photos taken at the same focal length with similar framing and processing.
+          </p>
+        </div>
+        <div>
+          <h2>Which files and export sizes are supported?</h2>
+          <p>
+            Open JPEG, WebP, PNG including supported 16-bit files, unsigned 16-bit monochrome FITS and
+            compatible camera RAW files. Each photo can have up to 24 megapixels. Export JPEG, WebP or 8-bit
+            or 16-bit PNG. The editor keeps the original aspect ratio. Auto crop zooms into the valid image
+            area. Zooming in cannot create new detail.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits of lens correction?</h2>
+          <p>
+            This editor estimates radial distortion from the lines you mark. It does not look up factory lens
+            profiles. The fit can be unreliable on short lines, curved architecture or lines near the center.
+            The color analysis estimates lateral errors. It cannot reconstruct lost detail or fully correct
+            out-of-focus fringing. Apply perspective correction separately for converging verticals.
+          </p>
+        </div>
+        <div>
+          <h2>Do my photos stay on this device?</h2>
+          <p>
+            Edits, profile calculations and ZIP creation run in your browser. The example and static assets
+            load with the page. RAW decoding loads extra files on demand. Exports omit camera metadata and
+            embedded color profiles. The standalone editor includes no analytics or upload service.
+          </p>
+        </div>
+        <div>
+          <h2>PhotoZone Graphy Open Source</h2>
+          <p>
+            Open the
+            <a href="https://opensource.photozonegraphy.com/lens-correction/">standalone editor</a>
+            or review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/lens-correction">
+              correction engine, tests and hosting instructions
+            </a>
+            . The example simulates barrel distortion, channel shifts and dark corners on
+            <a href="https://commons.wikimedia.org/wiki/File:Grand_Central_Terminal_interior_-_DSC06459.JPG">
+              Daderot’s Grand Central Terminal photograph
+            </a>
+            (CC0). Open your own photo to start with neutral settings.
+          </p>
+          <p>
+            For converging lines try
+            <a href="https://opensource.photozonegraphy.com/perspective-correction/">Perspective Studio</a>
+            . To adjust local tones after correction, use
+            <a href="https://opensource.photozonegraphy.com/luminosity-masks/">Luminosity Mask Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

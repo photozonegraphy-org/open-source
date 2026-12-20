@@ -73,6 +73,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Inspect the repair",
     ],
     "mesh-warping": ["Drag a control point", "Select the center point", "Bend the stripes", "Refine the curve"],
+    "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
     "seam-carving": [
@@ -771,6 +772,26 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         [8, 174, 42],
         [9, 174, 60],
       ];
+    };
+    features["lens-correction"] = () => {
+      const progress = () => f(3.6, 6.9);
+      const bend = () => 1 - progress();
+      const arch = (x) => "M"+x+" 17Q"+(x+(x-174)*.48*bend())+" 78 "+x+" 139";
+      const cross = (y) => "M74 "+y+"Q174 "+(y+(y-78)*.58*bend())+" 274 "+y;
+      let grid = "";
+      for (let i = 0; i < 5; i++) {
+        grid += path(() => arch(74+i*50), white, 1.3);
+        grid += path(() => cross(17+i*30.5), white, 1.3);
+      }
+      scene = photo("alps") + g(rect(54,8,240,140,"#081833"),null,()=>.37-.27*progress()) +
+        g(grid,null,()=>.78-.62*f(7.9,9.4)) +
+        path(()=>arch(74), "#6afdd9", 2.6) +
+        g(dot(74,17,4,teal,white),null,()=>f(.3,.8)) +
+        g(dot(()=>74-24*bend(),78,4,teal,white),null,()=>f(1.1,1.5)) +
+        g(dot(74,139,4,teal,white),null,()=>f(2,2.4)) +
+        label(43,174,"Lens") + range(96,170,136,()=>.81-.55*progress()) +
+        text(268,174,()=>Math.round(-21*progress())+"%");
+      route=[[0,118,32],[.7,74,17,1],[1.5,50,78,1],[2.3,74,139,1],[3.6,206,170,1],[6.9,131,170],[8,74,78],[9.5,237,92]];
     };
     features["hdr-exposure-fusion"] = () => {
       const at = () => 54+240*f(4.6,7.4);

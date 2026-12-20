@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Lens Correction Studio
+
+Added guided radial distortion fitting, channel alignment, vignetting controls, reusable lens profiles and batch export.
+
 ## Unreleased — HDR Exposure Fusion
 
 Added bracket alignment, multiscale exposure fusion, reference-based motion protection, source painting, diagnostic maps and 16-bit PNG export.

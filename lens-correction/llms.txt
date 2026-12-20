@@ -1,0 +1,9 @@
+# PhotoZone Lens Correction Studio
+
+[Standalone editor](https://opensource.photozonegraphy.com/lens-correction/) · [Website edition](https://photozonegraphy.com/tools/lens-correction) · [Source, tests and hosting guide](https://github.com/photozonegraphy-org/open-source/tree/main/lens-correction)
+
+Free local photo editor for barrel distortion, pincushion distortion, lateral chromatic aberration and vignetting. Mark three points along a bowed straight edge to estimate radial distortion. Combine up to eight guides. Level a photograph from two points. Inspect changes with a split view, grid, color fringe overlay, lighting map and 100% view.
+
+The tool estimates red and blue scale offsets from contrast edges. Controls include auto crop, optical center, corner lift, exposure, highlight protection and selective purple or green edge desaturation. Import and save local JSON profiles. This tool does not use camera manufacturer profiles.
+
+Open up to 16 photographs at 24 megapixels each. Input supports JPEG, WebP, PNG, unsigned 16-bit mono FITS and selected RAW camera files. Export 8-bit or 16-bit PNG, JPEG, WebP or a ZIP of corrected images. Batch exports have a 200 MB combined encoded image limit. Processing runs in the browser. The website offers optional Save to Cloud.

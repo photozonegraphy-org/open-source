@@ -1,0 +1,192 @@
+.lm-wrap {
+  max-width: 1560px;
+}
+#lm:not(.lm-big) {
+  overflow: clip;
+}
+#lm .lm-main {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  width: 100%;
+  min-height: 0;
+}
+.lm-site #lm:not(.lm-big) .lm-main {
+  top: var(--pz-h, 70px);
+}
+#lm .lm-stage {
+  height: clamp(405px, 54vh, 720px);
+  min-height: 0;
+  flex: none;
+  background-color: #17232e;
+  background-image: repeating-conic-gradient(#202f3d 0 25%, transparent 0 50%);
+  background-size: 20px 20px;
+}
+#lm #lm-canvas {
+  touch-action: none;
+  cursor: grab;
+}
+#lm.lm-big .lm-stage {
+  min-height: calc(100dvh - 338px);
+}
+#lm .lc-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#lm .lc-presets button {
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 3px;
+  font-size: 12px;
+}
+#lm .lc-presets svg {
+  width: min(80%, 74px);
+  color: var(--muted);
+}
+#lm .lc-presets button[aria-pressed="true"] svg {
+  color: var(--accent);
+}
+#lm .lc-adjust {
+  display: grid;
+  grid-template-columns: 1fr 77px;
+  gap: 4px 12px;
+  align-items: center;
+  font-weight: 700;
+}
+#lm .lc-adjust input[type="number"] {
+  width: 100%;
+  padding: 5px 3px 5px 6px;
+  border: 1px solid #c6d3dc;
+  font-size: 13px;
+  text-align: right;
+  color: var(--accent);
+  font-weight: 750;
+  background: white;
+  font-variant-numeric: tabular-nums;
+}
+#lm .lc-adjust input[type="range"] {
+  grid-column: 1/-1;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  height: 18px;
+  appearance: none;
+  background: linear-gradient(to right, var(--accent) var(--pct), #dce3ea var(--pct)) center/100% 4px
+    no-repeat;
+}
+#lm .lc-guide,
+#lm summary {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#lm .lc-guide {
+  display: grid;
+  gap: 11px;
+}
+#lm summary {
+  cursor: pointer;
+  font-weight: 750;
+}
+#lm details .lc-adjust {
+  margin: 12px 0;
+}
+#lm .lm-side [data-tab] {
+  font-size: 13px;
+}
+#lm #lm-gridBox input {
+  height: 30px;
+  width: 38px;
+}
+#lm #lm-list button {
+  justify-content: start;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+#lm .lm-tools {
+  padding-block: 9px 6px;
+}
+#lm .lm-file {
+  min-width: 150px;
+}
+#lm-files {
+  border-top: 1px solid var(--line);
+  border-bottom: none !important;
+}
+#lm #lm-probe {
+  white-space: nowrap;
+}
+#lm #lm-dialog h2 {
+  font-size: 19px;
+}
+#lm #lm-wait {
+  z-index: 2;
+}
+#lm #lm-exportStatus {
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+@media (max-width: 1180px) {
+  #lm .lm-group button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #lm .lm-views button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 880px) {
+  #lm .lm-main {
+    position: relative;
+    top: 0 !important;
+  }
+  #lm .lm-stage {
+    height: clamp(225px, 42svh, 410px);
+  }
+  #lm:not(.lm-big) .lm-main {
+    display: contents;
+  }
+  #lm .lm-file {
+    max-width: 100%;
+  }
+  #lm .lm-side {
+    min-height: 0;
+  }
+  #lm .lc-adjust input[type="number"] {
+    font-size: 16px;
+  }
+}
+@media (max-width: 625px) {
+  #lm .lm-group button {
+    padding-inline: 3px;
+  }
+  #lm .lm-inline {
+    flex: auto;
+    justify-content: center;
+  }
+  #lm [data-tab] {
+    font-size: 12px !important;
+  }
+  #lm [data-panel] {
+    gap: 12px;
+  }
+  #lm .lm-file {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 880px) and (min-height: 640px) {
+  #lm:not(.lm-big) .lm-stage {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: clamp(210px, 35svh, 370px);
+    min-height: 0;
+  }
+  .lm-site #lm:not(.lm-big) .lm-stage {
+    top: var(--pz-h, 60px);
+  }
+  #lm .lm-side :is(input, select, button) {
+    scroll-margin-top: calc(36svh + 90px);
+  }
+}
