@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Stereo Photo Studio
+
+Added Stereo Photo Studio for aligning left and right photographs, creating anaglyphs, stereo pairs, interlaced images and animated two-frame GIFs.
+
 ## Unreleased — Starburst Filter Studio
 
 Added a starburst filter with local highlight detection, manual placement, six ray presets, adjustable colors and full-resolution image, layer and catalog exports.

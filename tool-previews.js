@@ -81,6 +81,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "slit-scan-studio": ["Choose a burst", "Position the slit", "Scan through time", "Save the still"],
     "panorama-reframe": ["Open a panorama", "Choose a view", "Reframe", "Save the still"],
     "starburst-filter": ["Find highlights", "Choose the rays", "Rotate the filter", "Save the overlay"],
+    "stereo-photo-studio": ["Open two views", "Match the subject", "Align the pair", "Save in 3D"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -888,6 +889,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=label(46,174,"Angle")+range(96,170,126,()=>angle()/90)+text(262,174,()=>Math.round(15+angle())+"°");
       route=[[0,91,84],[1,156,56,1],[3.2,95,170,1],[6.3,184,170,1],[8,270,145]];
+    };
+    features["stereo-photo-studio"] = () => {
+      scene = rect(46,6,256,146,"#e9f4fb",6);
+      const align=()=>f(1.8,5.3)*(1-f(7.6,8.6));
+      for (const sign of [-1,1]) {
+        const ink=sign===1?"#00abc2":"#da3749";
+        const balloon=dot(0,-10,31,"none",ink)+path("M-25 7L-9 37H9L25 7 M-9 37V49H9V37 M0 -41V20",ink,2)+
+          path("M-53 43L-28 14L-13 30 M19 31L29 23L55 43",ink,2);
+        scene+=g(balloon,()=>"translate("+(174+sign*(65-62*align()))+" "+(74+sign*(7-7*align()))+")");
+      }
+      scene+=label(46,174,"Align")+range(96,170,126,align)+text(262,174,()=>Math.round(100*align())+"%");
+      route=[[0,79,83],[1.8,238,75,1],[5.3,177,74,1],[7,222,170],[8.4,258,170]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

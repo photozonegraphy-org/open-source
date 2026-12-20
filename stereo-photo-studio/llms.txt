@@ -1,0 +1,7 @@
+# PhotoZone Stereo Photo Studio
+Free open-source browser tool that combines two photographs taken from different viewpoints.
+- [Website](https://photozonegraphy.com/tools/stereo-photo-studio)
+- [Standalone editor](https://opensource.photozonegraphy.com/stereo-photo-studio/)
+- [Code and documentation](https://github.com/photozonegraphy-org/open-source/tree/main/stereo-photo-studio)
+
+Open two equal-sized images or split an existing left/right or top/bottom pair. Up to 24 MP per eye. Automatic vertical alignment, manual point matching, rotation, shared crop, brightness, adjustable convergence and JSON settings. Five anaglyph styles including red/cyan, plus side-by-side, cross-eye, top/bottom and row or column interlacing. Download PNG, JPEG or WebP up to 16 MP, a single aligned eye or a looping two-frame wiggle GIF up to 1200 px. Requires two views of a scene. Motion, weak textures and perspective differences can interfere with alignment. Local processing with optional PhotoZone Cloud export on the website.

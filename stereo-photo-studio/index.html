@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Stereo Photo Maker | 3D Anaglyph, Stereo Pairs and Wiggle GIF</title>
+    <meta
+      name="description"
+      content="Align left and right photos to make a red and cyan 3D anaglyph, stereo pair, interlaced photo or looping wiggle GIF. Preview and export locally in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/stereo-photo-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Stereo photo reference"
+      href="https://opensource.photozonegraphy.com/stereo-photo-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/stereo-photo-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Stereo Photo Maker | 3D Anaglyph, Stereo Pairs and Wiggle GIF" />
+    <meta
+      property="og:description"
+      content="Align left and right photos to make a red and cyan 3D anaglyph, stereo pair, interlaced photo or looping wiggle GIF. Preview and export locally in your browser."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/stereo-photo-studio/preview.png"
+    />
+    <meta property="og:image:alt" content="Hot air balloon stereo pair in PhotoZone Stereo Photo Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Stereo Photo Maker | 3D Anaglyph, Stereo Pairs and Wiggle GIF" />
+    <meta
+      name="twitter:description"
+      content="Align left and right photos to make a red and cyan 3D anaglyph, stereo pair, interlaced photo or looping wiggle GIF. Preview and export locally in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/stereo-photo-studio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Stereo Photo Studio",
+            "url": "https://opensource.photozonegraphy.com/stereo-photo-studio/",
+            "description": "Align left and right photos to make a red and cyan 3D anaglyph, stereo pair, interlaced photo or looping wiggle GIF. Preview and export locally in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/stereo-photo-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Five anaglyph styles",
+              "Side-by-side, cross-eye, vertical and interlaced layouts",
+              "Local patch alignment and manual convergence",
+              "Automatic overlap crop and reusable JSON settings",
+              "PNG, JPEG, WebP and looping two-frame GIF export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Stereo Photo Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/stereo-photo-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/stereo-photo-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/stereo-photo-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I take a stereo pair?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Photograph a still subject twice from slightly different horizontal positions. Keep the camera level and use the same zoom, exposure and focus. Choose two equally sized photos with Open pair and check the eye order below the preview. Use Swap if the depth looks reversed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I split a side-by-side 3D image?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Split image and select the eye order. Open a full-width side-by-side or top-and-bottom image with equal halves. The editor also accepts separate JPEG, PNG, WebP or browser-supported AVIF photos up to 24 MP per eye. It requires two viewpoints."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does alignment work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Auto align looks for matching details and estimates the vertical shift. For manual convergence choose Match a point, then click the same feature in both views. Use Overlay and Difference to refine rotation, scale and position. Moving subjects and changing viewpoints can prevent a reliable match."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which format should I choose?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For red and cyan glasses, put the red lens over the left eye and choose Red / cyan. Side by side places the left eye first. Cross-eye reverses the pair. Interlaced images require compatible viewing hardware and exact pixel sizing. For viewing without glasses choose Wiggle GIF."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Stereo Photo Studio",
+                "item": "https://opensource.photozonegraphy.com/stereo-photo-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./demo.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/stereo-photo-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/stereo-photo-studio">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Stereo Photo Studio</h1>
+          <p>Align two viewpoints and make a 3D photograph or a looping wiggle GIF.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-busy="true" aria-label="Stereo Photo Studio">
+        <input id="st-file" type="file" hidden multiple accept="image/jpeg,image/png,image/webp,image/avif" />
+        <input id="st-one" type="file" hidden accept="image/jpeg,image/png,image/webp,image/avif" />
+        <div class="lm-bar">
+          <button class="primary" id="st-open">Open pair</button>
+          <button class="" id="st-single">Split image</button>
+          <button class="" id="st-demo">Example</button>
+          <button class="" id="st-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <div class="lm-file">
+            <strong id="lm-name">Opening example…</strong>
+            <span id="lm-detail"></span>
+          </div>
+          <span class="lm-gap"></span>
+          <button class="" id="st-undo">Undo</button>
+          <button class="" id="st-redo">Redo</button>
+          <button class="" id="st-reset">Reset</button>
+          <button class="primary" id="st-export">Export</button>
+        </div>
+        <div class="st-import lm-row" id="st-import" hidden>
+          <label class="tl-control">
+            Combined photo
+            <select id="st-inputLayout">
+              <option value="lr">Left | Right</option>
+              <option value="rl">Right | Left</option>
+              <option value="tb">Top / Bottom</option>
+              <option value="bt">Bottom / Top</option>
+            </select>
+          </label>
+          <button class="primary" id="st-split">Choose combined photo</button>
+          <button class="" id="st-dismiss">Close</button>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-main">
+            <div class="tl-tools lm-row">
+              <button data-view="result">Result</button>
+              <button data-view="overlay">Overlay</button>
+              <button data-view="difference">Difference</button>
+              <button data-view="left">Left</button>
+              <button data-view="right">Right</button>
+              <span class="lm-gap"></span>
+              <button class="" id="st-guide">Grid</button>
+              <button class="" id="st-full">Expand</button>
+            </div>
+            <div class="st-stage" id="st-stage">
+              <canvas
+                id="st-screen"
+                tabindex="0"
+                aria-label="Stereo preview. Drag the right view into alignment. Arrow keys adjust by one pixel."
+              ></canvas>
+              <span id="st-label"></span>
+            </div>
+            <div class="st-bottom">
+              <div class="st-strip">
+                <button id="st-leftFile">
+                  <canvas id="st-leftThumb" width="140" height="88"></canvas>
+                  <span>
+                    Left eye
+                    <small id="st-leftName"></small>
+                  </span>
+                </button>
+                <button class="" id="st-swap">⇄ Swap</button>
+                <button id="st-rightFile">
+                  <canvas id="st-rightThumb" width="140" height="88"></canvas>
+                  <span>
+                    Right eye
+                    <small id="st-rightName"></small>
+                  </span>
+                </button>
+              </div>
+              <p id="st-tip"></p>
+            </div>
+          </div>
+          <aside class="tl-aside">
+            <div class="tl-tabs">
+              <button data-pane="studio">Format</button>
+              <button data-pane="align">Align</button>
+              <button data-pane="frame">Frame</button>
+              <button data-pane="save">Export</button>
+            </div>
+            <div id="st-studio" class="tl-panel">
+              <h2>3D glasses</h2>
+              <div class="st-presets">
+                <button data-mode="red">Red / cyan</button>
+                <button data-mode="mono">Monochrome</button>
+                <button data-mode="half">Half color</button>
+                <button data-mode="green">Green / magenta</button>
+                <button data-mode="amber">Amber / blue</button>
+              </div>
+              <h2>Stereo pairs</h2>
+              <div class="st-presets">
+                <button data-mode="parallel">Side by side</button>
+                <button data-mode="cross">Cross-eye</button>
+                <button data-mode="vertical">Top / bottom</button>
+                <button data-mode="wiggle">Wiggle GIF</button>
+                <button data-mode="rows">Interlaced rows</button>
+                <button data-mode="columns">Interlaced columns</button>
+              </div>
+              <p id="st-desc"></p>
+              <label class="tl-range">
+                Color saturation
+                <output id="st-satOut"></output>
+                <input type="range" id="st-sat" />
+              </label>
+              <label class="tl-range">
+                Stripe width
+                <output id="st-bandOut"></output>
+                <input type="range" id="st-band" />
+              </label>
+              <label class="tl-range">
+                Time per eye
+                <output id="st-delayOut"></output>
+                <input type="range" id="st-delay" />
+              </label>
+              <button class="" id="st-play">Pause preview</button>
+              <hr />
+              <h2>Depth placement</h2>
+              <label class="tl-range">
+                Horizontal shift
+                <output id="st-depthOut"></output>
+                <input type="range" id="st-depth" />
+              </label>
+              <div class="lm-row">
+                <button class="" id="st-match">Match a point</button>
+                <button class="" id="st-center">Auto center</button>
+              </div>
+              <p>
+                Choose the same feature in both eyes to bring it to the screen plane. Keep some horizontal
+                separation elsewhere for depth.
+              </p>
+            </div>
+            <div id="st-align" class="tl-panel" hidden>
+              <h2>Align the right eye</h2>
+              <button class="primary" id="st-auto">Auto align vertically</button>
+              <p id="st-feedback">
+                Find matching patches across the two views. Vertical alignment preserves the horizontal depth
+                of your pair.
+              </p>
+              <label class="tl-range">
+                Horizontal shift
+                <output id="st-xOut"></output>
+                <input type="range" id="st-x" />
+              </label>
+              <label class="tl-range">
+                Vertical shift
+                <output id="st-yOut"></output>
+                <input type="range" id="st-y" />
+              </label>
+              <label class="tl-range">
+                Rotation
+                <output id="st-angleOut"></output>
+                <input type="range" id="st-angle" />
+              </label>
+              <label class="tl-range">
+                Scale
+                <output id="st-scaleOut"></output>
+                <input type="range" id="st-scale" />
+              </label>
+              <div class="st-nudge">
+                <button class="" id="st-west">←</button>
+                <button class="" id="st-north">↑</button>
+                <button class="" id="st-south">↓</button>
+                <button class="" id="st-east">→</button>
+              </div>
+              <p>
+                Move by one source pixel with the arrows. Hold Shift for ten. Drag directly in Overlay to
+                adjust the alignment.
+              </p>
+              <button class="" id="st-correspond">Match a point manually</button>
+              <button class="" id="st-zero">Reset alignment</button>
+            </div>
+            <div id="st-frame" class="tl-panel" hidden>
+              <h2>Shared crop</h2>
+              <label class="tl-control">
+                Shape per eye
+                <select id="st-ratio">
+                  <option value="native">Source ratio</option>
+                  <option value="wide">16∶9 · Wide</option>
+                  <option value="classic">3∶2 · Classic</option>
+                  <option value="square">1∶1 · Square</option>
+                  <option value="portrait">4∶5 · Portrait</option>
+                  <option value="story">9∶16 · Story</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Extra crop
+                <output id="st-trimOut"></output>
+                <input type="range" id="st-trim" />
+              </label>
+              <label class="tl-range">
+                Right eye brightness
+                <output id="st-balanceOut"></output>
+                <input type="range" id="st-balance" />
+              </label>
+              <p>
+                The editor keeps both eyes inside their shared image area, even when rotated. Each view uses
+                the same crop. Transparency is flattened over black.
+              </p>
+              <hr />
+              <h2>Reuse settings</h2>
+              <p>
+                Transfer the format, shifts, swap order and framing to another pair. Your photos stay
+                separate.
+              </p>
+              <div class="lm-row">
+                <button class="" id="st-preset">Save JSON</button>
+                <button class="" id="st-restore">Load JSON</button>
+              </div>
+              <input type="file" id="st-json" hidden accept=".json" />
+            </div>
+            <div id="st-save" class="tl-panel" hidden>
+              <h2>Save stereo photo</h2>
+              <label class="tl-control">
+                Content
+                <select id="st-target">
+                  <option value="result">Current result</option>
+                  <option value="left">Aligned left eye</option>
+                  <option value="right">Aligned right eye</option>
+                  <option value="wiggle">Wiggle animation</option>
+                </select>
+              </label>
+              <label class="tl-control">
+                Longest side
+                <select id="st-size">
+                  <option value="800">Up to 800 px</option>
+                  <option value="1200">Up to 1200 px</option>
+                  <option value="2048">Up to 2048 px</option>
+                  <option value="3840">Up to 3840 px</option>
+                  <option value="8192">Maximum available</option>
+                </select>
+              </label>
+              <label class="tl-control">
+                Image format
+                <select id="st-format">
+                  <option value="png">PNG · Lossless</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Image quality
+                <output id="st-qualityOut"></output>
+                <input type="range" id="st-quality" />
+              </label>
+              <strong id="st-summary"></strong>
+              <button class="primary" id="st-download">Download</button>
+              <p>
+                Stills are capped at 16 MP and 8192 px per side. Two-frame looping GIFs are capped at 1200 px.
+                Diagnostic views and guides stay out of the export.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div class="tl-bottom lm-row">
+          <span id="lm-status" role="status">Preparing stereo pair…</span>
+          <span class="lm-gap"></span>
+          <button class="" id="st-cancel">Cancel match</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I take a stereo pair?</h2>
+          <p>
+            Photograph a still subject twice from slightly different horizontal positions. Keep the camera
+            level and use the same zoom, exposure and focus. Choose two equally sized photos with Open pair
+            and check the eye order below the preview. Use Swap if the depth looks reversed.
+          </p>
+        </div>
+        <div>
+          <h2>Can I split a side-by-side 3D image?</h2>
+          <p>
+            Choose Split image and select the eye order. Open a full-width side-by-side or top-and-bottom
+            image with equal halves. The editor also accepts separate JPEG, PNG, WebP or browser-supported
+            AVIF photos up to 24 MP per eye. It requires two viewpoints.
+          </p>
+        </div>
+        <div>
+          <h2>How does alignment work?</h2>
+          <p>
+            Auto align looks for matching details and estimates the vertical shift. For manual convergence
+            choose Match a point, then click the same feature in both views. Use Overlay and Difference to
+            refine rotation, scale and position. Moving subjects and changing viewpoints can prevent a
+            reliable match.
+          </p>
+        </div>
+        <div>
+          <h2>Which format should I choose?</h2>
+          <p>
+            For red and cyan glasses, put the red lens over the left eye and choose Red / cyan. Side by side
+            places the left eye first. Cross-eye reverses the pair. Interlaced images require compatible
+            viewing hardware and exact pixel sizing. For viewing without glasses choose Wiggle GIF.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            Processing happens in this tab. Downloads use your device. Saved settings exclude the media. Clear
+            the project when you finish on a shared device.
+          </p>
+          <p>
+            Prepare photos in
+            <a href="https://photozonegraphy.com/tools/image-converter">Image Converter</a>
+            or reframe a panorama in
+            <a href="https://photozonegraphy.com/tools/panorama-reframe">360° Reframe Studio</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/stereo-photo-studio">
+              MIT-licensed editor, stereo alignment engine and tests
+            </a>
+            , run the
+            <a href="https://opensource.photozonegraphy.com/stereo-photo-studio/">standalone tool</a>
+            or host it with the shared assets. The example is a locally drawn balloon scene. GIF export loads
+            a shared encoding library on demand.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
