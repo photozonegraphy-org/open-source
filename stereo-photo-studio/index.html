@@ -130,7 +130,8 @@
     <link rel="stylesheet" href="./studio.css?v=1" />
     <script defer src="./engine.js?v=1"></script>
     <script defer src="./demo.js?v=1"></script>
-    <script defer src="./app.js?v=1"></script>
+    <script defer src="../shared/photo-input.js?v=1"></script>
+    <script defer src="./app.js?v=2"></script>
   </head>
   <body class="lm-page">
     <main class="lm-wrap">
@@ -157,8 +158,8 @@
       </div>
       <noscript>Enable JavaScript to open the editor.</noscript>
       <section id="lm" aria-busy="true" aria-label="Stereo Photo Studio">
-        <input id="st-file" type="file" hidden multiple accept="image/jpeg,image/png,image/webp,image/avif" />
-        <input id="st-one" type="file" hidden accept="image/jpeg,image/png,image/webp,image/avif" />
+        <input id="st-file" type="file" hidden multiple accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.jfif,.png,.webp,.avif" />
+        <input id="st-one" type="file" hidden accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.jfif,.png,.webp,.avif" />
         <div class="lm-bar">
           <button class="primary" id="st-open">Open pair</button>
           <button class="" id="st-single">Split image</button>

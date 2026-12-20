@@ -353,9 +353,9 @@
     $("cancel").hidden = !importing;
   }
   async function decode(file, small) {
-    if (!/^(image\/(jpeg|png|webp|avif))$/.test(file.type) || file.size > 64 * 1024 * 1024)
+    if ((!/^image\/(jpeg|png|webp|avif)$/i.test(file.type) && !/[.](jpe?g|jfif|webp|png|avif)$/i.test(file.name)) || file.size > 64 * 1024 * 1024)
       throw Error("Choose a JPEG, PNG, WebP or AVIF up to 64 MB.");
-    const b = await createImageBitmap(file);
+    const b = await (window.PZPhotoInput?.decode ?? window.createImageBitmap)(file);
     try {
       const w = b.width,
         h = b.height,

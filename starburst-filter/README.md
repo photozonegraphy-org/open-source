@@ -30,3 +30,7 @@ Run `node engine.test.cjs` in this folder to check detection, symmetry, angles, 
 ## Credits
 
 [MIT license](LICENSE) · PhotoZone Graphy. The editor and compact highlight detector adapt [Astro Star Reduction](../astro-star-reduction/README.md). Both demo scenes are procedural. Uses the [shared editor stylesheet](../luminosity-masks/studio.css) and [Manrope font license](../focus-stacking/assets/manrope-LICENSE.txt).
+
+### Photo import compatibility
+
+For self-hosting, include [the browser image loader](../shared/photo-input.js). It retries local image decoding with a browser image element if the bitmap decoder is unavailable or rejects a file. File support still depends on browser codecs. No image is sent to a server by the loader.

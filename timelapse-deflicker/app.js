@@ -162,7 +162,7 @@
   }
   async function decode(file) {
     try {
-      return await createImageBitmap(file);
+      return await (window.PZPhotoInput?.decode ?? window.createImageBitmap)(file);
     } catch {
       throw Error("Cannot open " + file.name + ". Use a supported JPEG, PNG, WebP or AVIF photo.");
     }
@@ -220,7 +220,7 @@
       if (
         !demo &&
         list.some(
-          (f) => !/^image\/(jpeg|png|webp|avif)$/i.test(f.type) && !/[.](jpe?g|png|webp|avif)$/i.test(f.name),
+          (f) => !/^image\/(jpeg|png|webp|avif)$/i.test(f.type) && !/[.](jpe?g|jfif|png|webp|avif)$/i.test(f.name),
         )
       )
         throw Error("Select JPEG, PNG, WebP or AVIF stills. Develop RAW photos first.");
@@ -232,7 +232,7 @@
           credentials: "omit",
         });
         if (!res.ok) throw Error("Example unavailable. Choose your own photos.");
-        sample = await createImageBitmap(await res.blob());
+        sample = await (window.PZPhotoInput?.decode ?? window.createImageBitmap)(await res.blob());
       }
       try {
         for (let id = 0; id < n; id++) {

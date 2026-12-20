@@ -37,3 +37,7 @@ From this folder run `node engine.test.cjs` for crop bounds, channel and alignme
 ## Credits
 
 [MIT license](LICENSE) · PhotoZone Graphy. Original layered balloon scene. Uses the [shared editor styles](../luminosity-masks/studio.css), [Manrope license](../focus-stacking/assets/manrope-LICENSE.txt) and [gifenc](../depth-motion-studio/vendor/gifenc-LICENSE.md) from the existing Depth Motion bundle. See the [third-party notices](../depth-motion-studio/THIRD_PARTY_NOTICES.md).
+
+### Photo import compatibility
+
+For self-hosting, include [the browser image loader](../shared/photo-input.js). It retries local image decoding with a browser image element if the bitmap decoder is unavailable or rejects a file. File support still depends on browser codecs. No image is sent to a server by the loader.

@@ -83,6 +83,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "starburst-filter": ["Find highlights", "Choose the rays", "Rotate the filter", "Save the overlay"],
     "stereo-photo-studio": ["Open two views", "Match the subject", "Align the pair", "Save in 3D"],
     "photo-mosaic": ["Open a photo", "Add tile photos", "Match colors", "Save mosaic"],
+    "double-exposure": ["Open portrait", "Add landscape", "Blend exposures", "Save photo"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -912,6 +913,16 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=label(46,174,"Tiles")+range(96,170,126,()=>f(.5,6))+text(262,174,()=>Math.round(144*f(.5,6))+"");
       route=[[0,79,83],[1.8,238,75,1],[5.3,177,74,1],[7,222,170],[8.4,258,170]];
+    };
+    features["double-exposure"] = () => {
+      const mix=()=>f(1,4.6)*(1-.4*f(5.5,7.5));
+      scene=rect(46,6,256,146,"#edf3f7",6);
+      const head="M86 151Q108 139 128 121L128 104Q81 26 165 13Q213 9 214 61L230 81L218 84L215 107L183 111L183 131L232 151Z";
+      scene+=path(head,"#162b43",1,"#162b43");
+      const ridge=dot(168,56,18,"#ffd480")+path("M119 86L147 54L163 75L187 49L213 83L210 101L180 106L164 125L131 103Z","#48868b",1,"#48868b")+path("M135 111L155 79L175 99L193 86L210 101L181 107L163 127Z","#214e6b",1,"#214e6b");
+      scene+=g(ridge,()=>"translate("+(86*(1-f(1.3,4.2)))+" 0)",mix);
+      scene+=label(46,174,"Blend")+range(96,170,126,mix)+text(262,174,()=>Math.round(100*mix())+"%");
+      route=[[0,129,83],[1.3,253,77,1],[4.2,167,69,1],[5.5,222,170],[7.5,172,170,1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

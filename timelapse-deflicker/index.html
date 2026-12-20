@@ -133,7 +133,8 @@
     <link rel="stylesheet" href="./studio.css?v=1" />
     <script defer src="../film-negative-converter/vendor/jszip/jszip.min.js"></script>
     <script defer src="./engine.js?v=1"></script>
-    <script defer src="./app.js?v=1"></script>
+    <script defer src="../shared/photo-input.js?v=1"></script>
+    <script defer src="./app.js?v=2"></script>
   </head>
   <body class="lm-page">
     <main class="lm-wrap">
@@ -160,7 +161,7 @@
       </div>
       <noscript>Enable JavaScript to open the editor.</noscript>
       <section id="lm" aria-label="Time-lapse editor" aria-busy="true">
-        <input hidden id="tl-file" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" />
+        <input hidden id="tl-file" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.jfif,.png,.webp,.avif" />
         <div class="lm-bar">
           <button type="button" id="tl-open" class="primary">
             <svg

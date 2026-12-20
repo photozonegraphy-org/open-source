@@ -36,3 +36,7 @@ Run `node engine.test.cjs` from this directory to check artificial star profiles
 ## Credits
 
 [MIT license](LICENSE). The editor draws a repeatable mountain landscape and artificial star field locally. It uses [shared studio styles](../luminosity-masks/studio.css) and [Manrope under the SIL Open Font License](../focus-stacking/assets/manrope-LICENSE.txt).
+
+### Photo import compatibility
+
+For self-hosting, include [the browser image loader](../shared/photo-input.js). It retries local image decoding with a browser image element if the bitmap decoder is unavailable or rejects a file. File support still depends on browser codecs. No image is sent to a server by the loader.

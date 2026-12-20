@@ -35,3 +35,7 @@ Run `node engine.test.cjs` in this folder for geometry, sampling and input valid
 ## Credits
 
 [MIT license](LICENSE) · PhotoZone Graphy. Original procedural alpine panorama. Uses [shared studio styles](../luminosity-masks/studio.css), [Manrope](../focus-stacking/assets/manrope-LICENSE.txt) and the shared [JSZip library](../business-card-maker/vendor/jszip.min.js) under its [license](../business-card-maker/vendor/jszip-LICENSE.md).
+
+### Photo import compatibility
+
+For self-hosting, include [the browser image loader](../shared/photo-input.js). It retries local image decoding with a browser image element if the bitmap decoder is unavailable or rejects a file. File support still depends on browser codecs. No image is sent to a server by the loader.

@@ -134,11 +134,11 @@
         if (file) {
           if (
             !/^image\/(png|jpeg|avif|webp)$/i.test(file.type) &&
-            !/[.](png|jpe?g|webp|avif)$/i.test(file.name)
+            !/[.](png|jpe?g|jfif|webp|avif)$/i.test(file.name)
           )
             throw Error("Choose a JPEG, PNG, WebP or AVIF panorama.");
           try {
-            img = await createImageBitmap(file);
+            img = await (window.PZPhotoInput?.decode ?? window.createImageBitmap)(file);
           } catch {
             throw Error("This image could not be decoded. Try a JPEG or PNG panorama.");
           }

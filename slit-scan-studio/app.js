@@ -168,7 +168,7 @@
   }
   async function decode(file) {
     try {
-      return await createImageBitmap(file);
+      return await (window.PZPhotoInput?.decode ?? window.createImageBitmap)(file);
     } catch {
       throw Error("Cannot open " + file.name + ". Use supported JPEG, PNG, WebP or AVIF stills.");
     }
@@ -324,7 +324,7 @@
       for (const [index, file] of files.entries()) {
         if (
           !/^image\/(jpeg|png|webp|avif)$/i.test(file.type) &&
-          !/[.](jpe?g|png|webp|avif)$/i.test(file.name)
+          !/[.](jpe?g|jfif|png|webp|avif)$/i.test(file.name)
         )
           throw Error("Choose JPEG, PNG, WebP or AVIF photos.");
         guard();

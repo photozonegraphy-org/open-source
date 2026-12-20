@@ -1,0 +1,9 @@
+# Double Exposure Studio by PhotoZone Graphy
+
+- Website https://photozonegraphy.com/tools/double-exposure
+- Standalone https://opensource.photozonegraphy.com/double-exposure/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/double-exposure
+
+Free open-source photo blender. Open, drop or paste two photos. Preview 13 blend modes, including Screen and Multiply. Scale, rotate, mirror and position the overlay. Use shadow, highlight or directional masks and paint corrections with Hide and Reveal. Compare the original with the result, adjust color and exposure, and export a grayscale mask or the combined photo.
+
+JPEG, PNG, WebP and browser-supported AVIF input up to 48 MP and 100 MB per file. PNG, JPEG and browser-supported WebP output up to 16 MP and 8192 pixels on the long side. Photos are processed in the browser. Website users can optionally send the finished image to PhotoZone Cloud.

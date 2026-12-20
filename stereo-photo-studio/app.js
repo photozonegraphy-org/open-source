@@ -185,11 +185,11 @@
     }
   }
   async function decode(f) {
-    if (!/^image\/(jpeg|png|webp|avif)$/i.test(f.type) && !/[.](jpe?g|webp|png|avif)$/i.test(f.name))
+    if (!/^image\/(jpeg|png|webp|avif)$/i.test(f.type) && !/[.](jpe?g|jfif|webp|png|avif)$/i.test(f.name))
       throw Error("Choose JPEG, PNG, WebP or supported AVIF.");
     if (f.size > 120e6) throw Error("Use files up to 120 MB.");
     try {
-      return await createImageBitmap(f);
+      return await (window.PZPhotoInput?.decode ?? window.createImageBitmap)(f);
     } catch {
       throw Error("Could not decode " + f.name + ".");
     }
@@ -223,7 +223,7 @@
           if (!Number.isInteger(w) || !Number.isInteger(h)) throw Error("The split dimension must be even.");
           check(w, h);
           for (const i of order === "rl" || order === "bt" ? [1, 0] : [0, 1]) {
-            const img = await createImageBitmap(src, wide ? i * w : 0, wide ? 0 : i * h, w, h);
+            const img = await (window.PZPhotoInput?.decode ?? window.createImageBitmap)(src, wide ? i * w : 0, wide ? 0 : i * h, w, h);
             created.push(img);
             pair.push(img);
             titles.push(files[0].name + " · " + (i + 1));

@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Double Exposure Maker | Blend Two Photos Online</title>
+    <meta
+      name="description"
+      content="Blend two photos with 13 modes, paint a mask, adjust exposure and position, and save a double exposure up to 16 MP. Free and processed in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/double-exposure/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Double exposure reference"
+      href="https://opensource.photozonegraphy.com/double-exposure/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/double-exposure/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Double Exposure Maker | Blend Two Photos Online" />
+    <meta
+      property="og:description"
+      content="Blend two photos with 13 modes, paint a mask, adjust exposure and position, and save a double exposure up to 16 MP. Free and processed in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/double-exposure/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="A sunset landscape blended into an illustrated portrait in Double Exposure Studio"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Double Exposure Maker | Blend Two Photos Online" />
+    <meta
+      name="twitter:description"
+      content="Blend two photos with 13 modes, paint a mask, adjust exposure and position, and save a double exposure up to 16 MP. Free and processed in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/double-exposure/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Double Exposure Studio",
+            "url": "https://opensource.photozonegraphy.com/double-exposure/",
+            "description": "Blend two photos with 13 modes, paint a mask, adjust exposure and position, and save a double exposure up to 16 MP. Free and processed in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/double-exposure/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "13 blend modes and three starting looks",
+              "Adjustable shadow, highlight and gradient masks",
+              "Manual hide and reveal brush",
+              "Overlay rotation, scale, position and color adjustments",
+              "PNG, JPEG, WebP and grayscale mask export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Double Exposure Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/double-exposure",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/double-exposure/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/double-exposure/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I blend two photos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Open photos to choose one or two files. The first image sets the canvas. Add overlay places a second picture above it. Drop or paste a photo to fill the next slot. Click either thumbnail to replace that specific image. Replacing the base starts a new composition."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get a silhouette effect?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a dark portrait against a bright background and overlay a landscape. Screen keeps white areas bright and brings detail into shadows. Try Shadows of base in Mask for a narrower blend. Use Position to place a skyline or a bright point inside the subject."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I remove part of the overlay?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Hide in Mask and paint over the area. Reveal brings it back. Switch to Mask view to inspect the edges. Download mask PNG saves a grayscale image for use in another editor."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why did my photo fail to open?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JPEG, PNG, WebP or a browser-supported AVIF up to 100 MB and 48 MP per photo, with no edge above 16,384 pixels. Convert camera RAW or HEIC first. If your device runs low on memory, try a smaller photo. The editor keeps your previous composition when an import fails."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Double Exposure Studio",
+                "item": "https://opensource.photozonegraphy.com/double-exposure/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./demo.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/double-exposure">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/double-exposure">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Double Exposure Studio</h1>
+          <p>Blend two photos and paint the effect exactly where you want it.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Double Exposure Studio" aria-busy="true">
+        <input
+          type="file"
+          id="dx-file"
+          multiple
+          hidden
+          accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.jfif,.png,.webp,.avif"
+        />
+        <div class="lm-bar">
+          <button id="dx-open" class="primary">Open photos</button>
+          <button id="dx-add" class="">Add overlay</button>
+          <button id="dx-demo" class="">Example</button>
+          <button id="dx-clear" class="">Clear</button>
+          <span class="lm-gap"></span>
+          <div class="lm-file">
+            <strong id="lm-name">Example</strong>
+            <span id="lm-detail"></span>
+          </div>
+          <span class="lm-gap"></span>
+          <button id="dx-undo" class="">Undo</button>
+          <button id="dx-redo" class="">Redo</button>
+          <button id="dx-reset" class="">Reset</button>
+          <button id="dx-export" class="primary">Export</button>
+        </div>
+        <div role="alert" id="dx-notice" hidden></div>
+        <div class="tl-grid">
+          <div class="tl-main">
+            <div class="tl-tools lm-row">
+              <button data-view="result">Result</button>
+              <button data-view="compare">Compare</button>
+              <button data-view="base">Base</button>
+              <button data-view="mask">Mask</button>
+              <span class="lm-gap"></span>
+              <button id="dx-move" class="">Move</button>
+              <button id="dx-brush" class="">Brush</button>
+              <button id="dx-full" class="">Expand</button>
+            </div>
+            <div id="dx-stage" class="dx-stage">
+              <canvas
+                id="dx-screen"
+                tabindex="0"
+                aria-label="Double exposure preview. Drag to move overlay. Arrow keys nudge it."
+              ></canvas>
+              <div id="dx-ring" hidden></div>
+              <div id="dx-loading" hidden></div>
+              <span id="dx-label"></span>
+              <div id="dx-empty" hidden>
+                <button id="dx-choose" class="primary">Choose a base photo</button>
+              </div>
+            </div>
+            <div class="dx-foot">
+              <div class="dx-strip">
+                <button id="dx-slot0">
+                  <canvas width="110" height="72" id="dx-thumb0"></canvas>
+                  <span>
+                    Base photo
+                    <small id="dx-name0"></small>
+                  </span>
+                </button>
+                <button id="dx-swap" class="">⇄ Swap</button>
+                <button id="dx-slot1">
+                  <canvas width="110" height="72" id="dx-thumb1"></canvas>
+                  <span>
+                    Overlay
+                    <small id="dx-name1"></small>
+                  </span>
+                </button>
+              </div>
+              <p id="dx-tip"></p>
+            </div>
+          </div>
+          <aside class="tl-aside">
+            <div class="tl-tabs">
+              <button data-pane="blend">Blend</button>
+              <button data-pane="place">Position</button>
+              <button data-pane="paint">Mask</button>
+              <button data-pane="save">Export</button>
+            </div>
+            <div id="dx-blend" class="tl-panel">
+              <h2>Exposure mix</h2>
+              <label class="tl-control">
+                Blend mode
+                <select id="dx-mode">
+                  <option value="screen">Screen</option>
+                  <option value="lighten">Lighten</option>
+                  <option value="multiply">Multiply</option>
+                  <option value="darken">Darken</option>
+                  <option value="overlay">Overlay</option>
+                  <option value="soft-light">Soft light</option>
+                  <option value="hard-light">Hard light</option>
+                  <option value="source-over">Normal</option>
+                  <option value="difference">Difference</option>
+                  <option value="exclusion">Exclusion</option>
+                  <option value="lighter">Add</option>
+                  <option value="color">Color</option>
+                  <option value="luminosity">Luminosity</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Overlay opacity
+                <output id="dx-opacityOut"></output>
+                <input type="range" id="dx-opacity" min="0" max="100" value="100" />
+              </label>
+              <div class="lm-row">
+                <button data-look="0">Silhouette</button>
+                <button data-look="1">Film</button>
+                <button data-look="2">Texture</button>
+              </div>
+              <hr />
+              <h2>Overlay adjustments</h2>
+              <label class="tl-range">
+                Exposure
+                <output id="dx-evOut"></output>
+                <input type="range" id="dx-ev" min="-200" max="200" value="0" />
+              </label>
+              <label class="tl-range">
+                Saturation
+                <output id="dx-satOut"></output>
+                <input type="range" id="dx-sat" min="0" max="200" value="100" />
+              </label>
+              <label class="tl-range">
+                Contrast
+                <output id="dx-contrastOut"></output>
+                <input type="range" id="dx-contrast" min="0" max="200" value="100" />
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="dx-gray" />
+                Monochrome base
+              </label>
+              <label class="tl-range">
+                Compare divider
+                <output id="dx-splitOut"></output>
+                <input type="range" id="dx-split" min="0" max="100" value="50" />
+              </label>
+            </div>
+            <div id="dx-place" class="tl-panel" hidden>
+              <h2>Position overlay</h2>
+              <label class="tl-range">
+                Scale
+                <output id="dx-scaleOut"></output>
+                <input type="range" id="dx-scale" min="10" max="400" value="100" />
+              </label>
+              <label class="tl-range">
+                Rotation
+                <output id="dx-angleOut"></output>
+                <input type="range" id="dx-angle" min="-180" max="180" value="0" />
+              </label>
+              <label class="tl-range">
+                Horizontal offset
+                <output id="dx-xOut"></output>
+                <input type="range" id="dx-x" min="-100" max="100" value="0" />
+              </label>
+              <label class="tl-range">
+                Vertical offset
+                <output id="dx-yOut"></output>
+                <input type="range" id="dx-y" min="-100" max="100" value="0" />
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="dx-flipX" />
+                Mirror horizontally
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="dx-flipY" />
+                Flip vertically
+              </label>
+              <button id="dx-align" class="">Center and fill</button>
+              <p>
+                At 100% the overlay fills the base, even after rotation. Drag on the preview or use the arrow
+                keys for finer positioning.
+              </p>
+            </div>
+            <div id="dx-paint" class="tl-panel" hidden>
+              <h2>Where to blend</h2>
+              <label class="tl-control">
+                Automatic mask
+                <select id="dx-mask">
+                  <option value="all">Entire photo</option>
+                  <option value="dark">Shadows of base</option>
+                  <option value="light">Highlights of base</option>
+                  <option value="left">Fade from left</option>
+                  <option value="right">Fade from right</option>
+                  <option value="top">Fade from top</option>
+                  <option value="bottom">Fade from bottom</option>
+                  <option value="none">Hide overlay</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Transition center
+                <output id="dx-midOut"></output>
+                <input type="range" id="dx-mid" min="0" max="100" value="50" />
+              </label>
+              <label class="tl-range">
+                Transition width
+                <output id="dx-softOut"></output>
+                <input type="range" id="dx-soft" min="1" max="100" value="65" />
+              </label>
+              <hr />
+              <h2>Manual corrections</h2>
+              <div class="lm-row">
+                <button id="dx-hide" class="">Hide</button>
+                <button id="dx-reveal" class="">Reveal</button>
+              </div>
+              <label class="tl-range">
+                Brush diameter
+                <output id="dx-radiusOut"></output>
+                <input type="range" id="dx-radius" min="1" max="60" value="12" />
+              </label>
+              <label class="tl-range">
+                Stroke opacity
+                <output id="dx-strengthOut"></output>
+                <input type="range" id="dx-strength" min="1" max="100" value="100" />
+              </label>
+              <button id="dx-clean" class="">Clear brush strokes</button>
+              <p>
+                Brush on the preview. In Mask view, white reveals the overlay and black hides it. Changing the
+                automatic mask keeps your brush work.
+              </p>
+            </div>
+            <div id="dx-save" class="tl-panel" hidden>
+              <h2>Save double exposure</h2>
+              <label class="tl-control">
+                Longest side
+                <select id="dx-size">
+                  <option value="full">Maximum available</option>
+                  <option value="large">Up to 3840 px</option>
+                  <option value="medium">Up to 2048 px</option>
+                  <option value="small">Up to 1200 px</option>
+                </select>
+              </label>
+              <label class="tl-control">
+                Image format
+                <select id="dx-format">
+                  <option value="png">PNG · Lossless</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Image quality
+                <output id="dx-qualityOut"></output>
+                <input type="range" id="dx-quality" min="50" max="100" value="94" />
+              </label>
+              <strong id="dx-summary"></strong>
+              <button id="dx-download" class="primary">Download</button>
+              <button id="dx-maskFile" class="">Download mask PNG</button>
+              <p>
+                Uses the base photo dimensions, up to 16 MP and 8192 pixels per side. Comparison guides stay
+                out of exports. Transparent base pixels are flattened over white.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div class="tl-bottom lm-row">
+          <span id="lm-status" role="status">Preparing preview…</span>
+          <span class="lm-gap"></span>
+          <a href="https://photozonegraphy.com/tools/image-converter">Convert RAW or HEIC</a>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I blend two photos?</h2>
+          <p>
+            Use Open photos to choose one or two files. The first image sets the canvas. Add overlay places a
+            second picture above it. Drop or paste a photo to fill the next slot. Click either thumbnail to
+            replace that specific image. Replacing the base starts a new composition.
+          </p>
+        </div>
+        <div>
+          <h2>How do I get a silhouette effect?</h2>
+          <p>
+            Choose a dark portrait against a bright background and overlay a landscape. Screen keeps white
+            areas bright and brings detail into shadows. Try Shadows of base in Mask for a narrower blend. Use
+            Position to place a skyline or a bright point inside the subject.
+          </p>
+        </div>
+        <div>
+          <h2>Can I remove part of the overlay?</h2>
+          <p>
+            Choose Hide in Mask and paint over the area. Reveal brings it back. Switch to Mask view to inspect
+            the edges. Download mask PNG saves a grayscale image for use in another editor.
+          </p>
+        </div>
+        <div>
+          <h2>Why did my photo fail to open?</h2>
+          <p>
+            Use JPEG, PNG, WebP or a browser-supported AVIF up to 100 MB and 48 MP per photo, with no edge
+            above 16,384 pixels. Convert camera RAW or HEIC first. If your device runs low on memory, try a
+            smaller photo. The editor keeps your previous composition when an import fails.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            Processing happens in this tab. Downloads use your device. No project is saved automatically.
+            Clear the project when you finish on a shared device.
+          </p>
+          <p>
+            Prepare photos in
+            <a href="https://photozonegraphy.com/tools/image-converter">Image Converter</a>
+            or print a poster in
+            <a href="https://photozonegraphy.com/tools/photo-print-studio">Photo Print Studio</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/double-exposure">
+              MIT-licensed editor, exposure engine and tests
+            </a>
+            , run the
+            <a href="https://opensource.photozonegraphy.com/double-exposure/">standalone tool</a>
+            or host it with the shared assets. The portrait and sunset in the example are drawn locally. The
+            open-source project includes the blending controls, brush logic and browser tests.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

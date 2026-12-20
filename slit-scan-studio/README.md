@@ -31,3 +31,7 @@ From this folder run `node engine.test.cjs` for sampling and validation tests. R
 ## Credits
 
 PhotoZone Graphy · [MIT license](LICENSE). Original procedural light ribbon demo. Uses the [shared editor styles](../luminosity-masks/studio.css) and [Manrope license](../focus-stacking/assets/manrope-LICENSE.txt). Browser tests generate video fixtures with the [Depth Motion encoder](../depth-motion-studio/vendor/encoder.mjs) under its [third-party notices](../depth-motion-studio/THIRD_PARTY_NOTICES.md).
+
+### Photo import compatibility
+
+For self-hosting, include [the browser image loader](../shared/photo-input.js). It retries local image decoding with a browser image element if the bitmap decoder is unavailable or rejects a file. File support still depends on browser codecs. No image is sent to a server by the loader.

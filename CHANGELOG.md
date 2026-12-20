@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Double Exposure Studio
+
+Added Double Exposure Studio with 13 blend modes, tonal masks, brush editing and high-resolution export. Added a fallback image decoder to eight other photo tools and support for unlabelled JPEG files in Photo Mosaic.
+
 ## Unreleased — Photo Mosaic Studio
 
 Added Photo Mosaic Studio with local color and contrast matching, pinned tiles, repeat controls, print size estimates and image and CSV exports.

@@ -123,7 +123,8 @@
     <link rel="stylesheet" href="./studio.css?v=1" />
     <script defer src="./engine.js?v=1"></script>
     <script defer src="./demo.js?v=1"></script>
-    <script defer src="./app.js?v=1"></script>
+    <script defer src="../shared/photo-input.js?v=1"></script>
+    <script defer src="./app.js?v=2"></script>
   </head>
   <body class="lm-page">
     <main class="lm-wrap">
@@ -148,13 +149,13 @@
       </div>
       <noscript>Enable JavaScript to open the editor.</noscript>
       <section id="lm" aria-label="Photo Mosaic Studio" aria-busy="true">
-        <input type="file" id="mo-file" hidden accept="image/png,image/jpeg,image/webp,image/avif" />
+        <input type="file" id="mo-file" hidden accept="image/png,image/jpeg,image/webp,image/avif,.jpg,.jpeg,.jfif,.png,.webp,.avif" />
         <input
           type="file"
           id="mo-library"
           multiple
           hidden
-          accept="image/png,image/jpeg,image/webp,image/avif"
+          accept="image/png,image/jpeg,image/webp,image/avif,.jpg,.jpeg,.jfif,.png,.webp,.avif"
         />
         <div class="lm-bar">
           <button id="mo-open" class="primary">Open photo</button>

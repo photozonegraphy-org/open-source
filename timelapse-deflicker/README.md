@@ -37,3 +37,7 @@ This corrects global brightness changes. It cannot restore clipped detail, fix r
 [MIT license](LICENSE). The demo and preview use the [Moraine Lake photo](../saliency-map-generator/assets/lake.jpg) by [Gorgo](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg), released into the public domain.
 
 Shared assets include [studio styles](../luminosity-masks/studio.css), [Manrope under the SIL OFL](../focus-stacking/assets/manrope-LICENSE.txt), [JSZip under its MIT option](../film-negative-converter/vendor/jszip/LICENSE.markdown) and the [video bundle](../depth-motion-studio/vendor/encoder.mjs). See the [source and build notices](../depth-motion-studio/THIRD_PARTY_NOTICES.md) for Mediabunny under MPL 2.0 and gifenc under MIT. Browser tests reference the existing example photos in Sensor Dust Remover, Lens Correction, Saliency Map Generator, Focus Stacking and Film Negative Converter.
+
+### Photo import compatibility
+
+For self-hosting, include [the browser image loader](../shared/photo-input.js). It retries local image decoding with a browser image element if the bitmap decoder is unavailable or rejects a file. File support still depends on browser codecs. No image is sent to a server by the loader.

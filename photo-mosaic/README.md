@@ -26,3 +26,7 @@ The standalone editor loads local scripts, [shared editor styles](../luminosity-
 ## Run and verify
 
 Serve the repository root over HTTP and open /photo-mosaic/. Keep the shared asset folders alongside it. From this directory run `node engine.test.cjs` for deterministic engine tests. With Playwright Core and Chrome available, run `node browser.cjs`. Set MO_SITE to an absolute path to the website HTML to exercise the Cloud handoff with a stub. MO_OUT optionally selects an existing output directory for a preview screenshot and additional local test images named eso-*.jpg.
+
+### Photo import compatibility
+
+For self-hosting, include [the browser image loader](../shared/photo-input.js). It retries local image decoding with a browser image element if the bitmap decoder is unavailable or rejects a file. File support still depends on browser codecs. No image is sent to a server by the loader.

@@ -226,14 +226,14 @@
       }
       if (
         !/^(image\/(jpeg|png|webp|avif))$/i.test(file.type) &&
-        !/[.](jpe?g|png|webp|avif)$/i.test(file.name)
+        !/[.](jpe?g|jfif|png|webp|avif)$/i.test(file.name)
       )
         throw Error("Choose a JPEG, PNG, WebP or AVIF image.");
       if (file.size > 100e6) throw Error("Choose a file up to 100 MB.");
       tell("Decoding photo…");
       let img;
       try {
-        img = await createImageBitmap(file);
+        img = await (window.PZPhotoInput?.decode ?? window.createImageBitmap)(file);
       } catch {
         throw Error("Cannot decode this file. Try a JPEG or PNG.");
       }

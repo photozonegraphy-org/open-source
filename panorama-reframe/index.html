@@ -131,7 +131,8 @@
     <script defer src="../business-card-maker/vendor/jszip.min.js"></script>
     <script defer src="./engine.js?v=1"></script>
     <script defer src="./demo.js?v=1"></script>
-    <script defer src="./app.js?v=1"></script>
+    <script defer src="../shared/photo-input.js?v=1"></script>
+    <script defer src="./app.js?v=2"></script>
   </head>
   <body class="lm-page">
     <main class="lm-wrap">
@@ -156,7 +157,7 @@
       </div>
       <noscript>Enable JavaScript to open the editor.</noscript>
       <section id="lm" aria-label="360° Reframe Studio" aria-busy="true">
-        <input hidden type="file" id="pr-file" accept="image/jpeg,image/png,image/webp,image/avif" />
+        <input hidden type="file" id="pr-file" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.jfif,.png,.webp,.avif" />
         <div class="lm-bar">
           <button type="button" id="pr-open" class="primary">
             <svg
