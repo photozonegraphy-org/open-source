@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo Mosaic Maker | Turn Pictures Into a Photo Mosaic</title>
+    <meta
+      name="description"
+      content="Make one picture from up to 300 photos in your browser. Match colors, avoid repeats, pin individual pictures and export a photo mosaic up to 16 MP for free."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-mosaic/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo mosaic reference"
+      href="https://opensource.photozonegraphy.com/photo-mosaic/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-mosaic/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo Mosaic Maker | Turn Pictures Into a Photo Mosaic" />
+    <meta
+      property="og:description"
+      content="Make one picture from up to 300 photos in your browser. Match colors, avoid repeats, pin individual pictures and export a photo mosaic up to 16 MP for free."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/photo-mosaic/preview.png" />
+    <meta property="og:image:alt" content="Hot air balloon mosaic in PhotoZone Photo Mosaic Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Mosaic Maker | Turn Pictures Into a Photo Mosaic" />
+    <meta
+      name="twitter:description"
+      content="Make one picture from up to 300 photos in your browser. Match colors, avoid repeats, pin individual pictures and export a photo mosaic up to 16 MP for free."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/photo-mosaic/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Mosaic Studio",
+            "url": "https://opensource.photozonegraphy.com/photo-mosaic/",
+            "description": "Make one picture from up to 300 photos in your browser. Match colors, avoid repeats, pin individual pictures and export a photo mosaic up to 16 MP for free.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-mosaic/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Up to 300 tile photos and 25,600 cells",
+              "Color and local contrast matching",
+              "Manual placement and repeat controls",
+              "PNG, JPEG, WebP and CSV tile map export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Mosaic Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-mosaic",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-mosaic/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-mosaic/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a photo mosaic?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the main photo, then choose Add tiles and select a collection of smaller photos. The first import replaces the sample landscapes. Add more in batches or use the illustrations on their own. JPEG, PNG, WebP and browser-supported AVIF are accepted up to 32 MP per file."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do the pictures fit together?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor compares the color and light pattern of each cell with the center crops of your tiles. Use more cells for detail or fewer to make faces in the tiles easier to see. Set both blend and color matching to zero to keep the original tile colors."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I put a specific photo in one place?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Click the mosaic and choose a thumbnail under Tiles. The picture stays pinned through a remix. Unpin it to resume automatic matching. A different grid resets the pins. The same photo can appear several times."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I prepare a mosaic for printing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a longer side in Export and check the estimated print size. At 300 pixels per inch a 4000 pixel edge prints at about 13.3 inches. The 16 MP limit may reduce your chosen dimensions. Zoom and check individual faces before printing."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Mosaic Studio",
+                "item": "https://opensource.photozonegraphy.com/photo-mosaic/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./demo.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-mosaic">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-mosaic">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Mosaic Studio</h1>
+          <p>Build one picture from hundreds of smaller photos.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo Mosaic Studio" aria-busy="true">
+        <input type="file" id="mo-file" hidden accept="image/png,image/jpeg,image/webp,image/avif" />
+        <input
+          type="file"
+          id="mo-library"
+          multiple
+          hidden
+          accept="image/png,image/jpeg,image/webp,image/avif"
+        />
+        <div class="lm-bar">
+          <button id="mo-open" class="primary">Open photo</button>
+          <button id="mo-add" class="">Add tiles</button>
+          <button id="mo-demo" class="">Example</button>
+          <button id="mo-clear" class="">Clear</button>
+          <span class="lm-gap"></span>
+          <div class="lm-file">
+            <strong id="lm-name">Example</strong>
+            <span id="lm-detail"></span>
+          </div>
+          <span class="lm-gap"></span>
+          <button id="mo-undo" class="">Undo</button>
+          <button id="mo-redo" class="">Redo</button>
+          <button id="mo-reset" class="">Reset</button>
+          <button id="mo-export" class="primary">Export</button>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-main">
+            <div class="tl-tools lm-row">
+              <button data-view="result">Mosaic</button>
+              <button data-view="split">Compare</button>
+              <button data-view="source">Source</button>
+              <span class="lm-gap"></span>
+              <button id="mo-minus" class="">−</button>
+              <button id="mo-fit" class="">Fit</button>
+              <button id="mo-plus" class="">+</button>
+              <button id="mo-full" class="">Expand</button>
+            </div>
+            <div class="mo-stage" id="mo-stage">
+              <canvas
+                id="mo-screen"
+                tabindex="0"
+                aria-label="Photo mosaic. Click a tile to replace it. Drag to pan when zoomed. Use arrows to select a tile, plus or minus to zoom."
+              ></canvas>
+              <span id="mo-label"></span>
+            </div>
+            <div class="mo-foot">
+              <div class="lm-row">
+                <strong id="mo-stats"></strong>
+                <span class="lm-gap"></span>
+                <button id="mo-mix" class="">Remix</button>
+              </div>
+              <div class="lm-row" id="mo-rail"></div>
+              <p id="mo-tip">Click a tile to replace it. Zoom in to see the individual photos.</p>
+            </div>
+          </div>
+          <aside class="tl-aside">
+            <div class="tl-tabs">
+              <button data-pane="layout">Match</button>
+              <button data-pane="tiles">Tiles</button>
+              <button data-pane="style">Style</button>
+              <button data-pane="save">Export</button>
+            </div>
+            <div id="mo-layout" class="tl-panel">
+              <h2>Tile layout</h2>
+              <div class="lm-row">
+                <button data-grid="24">Bold</button>
+                <button data-grid="54">Classic</button>
+                <button data-grid="100">Fine</button>
+              </div>
+              <label class="tl-range">
+                Tiles on longest side
+                <output id="mo-cellsOut"></output>
+                <input type="range" id="mo-cells" min="4" max="160" value="54" />
+              </label>
+              <label class="tl-range">
+                Original photo blend
+                <output id="mo-blendOut"></output>
+                <input type="range" id="mo-blend" min="0" max="100" value="25" />
+              </label>
+              <label class="tl-range">
+                Match tile colors
+                <output id="mo-tintOut"></output>
+                <input type="range" id="mo-tint" min="0" max="100" value="35" />
+              </label>
+              <hr />
+              <h2>Matching</h2>
+              <label class="tl-range">
+                Local contrast
+                <output id="mo-detailOut"></output>
+                <input type="range" id="mo-detail" min="0" max="100" value="50" />
+              </label>
+              <label class="tl-range">
+                Balance tile use
+                <output id="mo-varietyOut"></output>
+                <input type="range" id="mo-variety" min="0" max="100" value="45" />
+              </label>
+              <label class="tl-range">
+                Remix strength
+                <output id="mo-noiseOut"></output>
+                <input type="range" id="mo-noise" min="0" max="100" value="24" />
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="mo-avoid" checked />
+                Avoid adjacent repeats
+              </label>
+              <p>
+                Use at least four distinct tiles for spacing. Changing the grid clears manual placements. Undo
+                restores them.
+              </p>
+            </div>
+            <div id="mo-tiles" class="tl-panel" hidden>
+              <h2 id="mo-count">Tile library</h2>
+              <p>
+                Adding your own photos replaces the sample illustrations. Each tile uses a square center crop.
+                Add up to 300 photos, 32 MP each.
+              </p>
+              <div class="lm-row">
+                <button id="mo-more" class="primary">Add tiles</button>
+                <button id="mo-samples" class="">Sample set</button>
+              </div>
+              <hr />
+              <strong id="mo-selected"></strong>
+              <p id="mo-inspect"></p>
+              <div class="lm-row">
+                <button id="mo-release" class="">Unpin</button>
+                <button id="mo-releaseAll" class="">Unpin all</button>
+              </div>
+              <label class="tl-control">
+                Click a thumbnail to
+                <select id="mo-action">
+                  <option value="pick">Place and pin at selected cell</option>
+                  <option value="delete">Remove from library</option>
+                </select>
+              </label>
+              <div id="mo-thumbs"></div>
+            </div>
+            <div id="mo-style" class="tl-panel" hidden>
+              <h2>Surface</h2>
+              <label class="tl-control">
+                Tile shape
+                <select id="mo-shape">
+                  <option value="square">Square</option>
+                  <option value="round">Rounded</option>
+                  <option value="circle">Circle</option>
+                  <option value="diamond">Diamond</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Spacing
+                <output id="mo-gapOut"></output>
+                <input type="range" id="mo-gap" min="0" max="35" value="0" />
+              </label>
+              <label class="lm-row">
+                Paper color
+                <input id="mo-paper" type="color" value="#ffffff" />
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="mo-mono" />
+                Black and white
+              </label>
+              <label class="tl-range">
+                Compare divider
+                <output id="mo-splitOut"></output>
+                <input type="range" id="mo-split" min="0" max="100" value="50" />
+              </label>
+              <p>
+                The divider only appears in Compare. Source blend also covers the gaps. Set it to zero for
+                clean paper borders.
+              </p>
+            </div>
+            <div id="mo-save" class="tl-panel" hidden>
+              <h2>Save mosaic</h2>
+              <label class="tl-control">
+                Longest side
+                <select id="mo-size">
+                  <option value="s">1200 px</option>
+                  <option value="m">2400 px</option>
+                  <option value="l">4000 px</option>
+                  <option value="xl">6000 px</option>
+                  <option value="xxl">8192 px</option>
+                </select>
+              </label>
+              <label class="tl-control">
+                Image format
+                <select id="mo-format">
+                  <option value="png">PNG · Lossless</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                Image quality
+                <output id="mo-qualityOut"></output>
+                <input type="range" id="mo-quality" min="50" max="100" value="94" />
+              </label>
+              <label class="tl-control">
+                Print estimate
+                <select id="mo-dpi">
+                  <option value="high">300 pixels per inch</option>
+                  <option value="medium">240 pixels per inch</option>
+                  <option value="poster">150 pixels per inch</option>
+                </select>
+              </label>
+              <strong id="mo-summary"></strong>
+              <p id="mo-print"></p>
+              <button id="mo-download" class="primary">Download</button>
+              <button id="mo-csv" class="">Download tile map · CSV</button>
+              <p>
+                Exports use the whole mosaic, up to 16 MP. Print dimensions are estimates. The map lists row,
+                column and file name for each placement.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div class="tl-bottom lm-row">
+          <span id="lm-status" role="status">Building mosaic…</span>
+          <span class="lm-gap"></span>
+          <button id="mo-cancel" class="">Cancel import</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make a photo mosaic?</h2>
+          <p>
+            Open the main photo, then choose Add tiles and select a collection of smaller photos. The first
+            import replaces the sample landscapes. Add more in batches or use the illustrations on their own.
+            JPEG, PNG, WebP and browser-supported AVIF are accepted up to 32 MP per file.
+          </p>
+        </div>
+        <div>
+          <h2>How do the pictures fit together?</h2>
+          <p>
+            The editor compares the color and light pattern of each cell with the center crops of your tiles.
+            Use more cells for detail or fewer to make faces in the tiles easier to see. Set both blend and
+            color matching to zero to keep the original tile colors.
+          </p>
+        </div>
+        <div>
+          <h2>Can I put a specific photo in one place?</h2>
+          <p>
+            Click the mosaic and choose a thumbnail under Tiles. The picture stays pinned through a remix.
+            Unpin it to resume automatic matching. A different grid resets the pins. The same photo can appear
+            several times.
+          </p>
+        </div>
+        <div>
+          <h2>How do I prepare a mosaic for printing?</h2>
+          <p>
+            Choose a longer side in Export and check the estimated print size. At 300 pixels per inch a 4000
+            pixel edge prints at about 13.3 inches. The 16 MP limit may reduce your chosen dimensions. Zoom
+            and check individual faces before printing.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            Processing happens in this tab. Downloads use your device. No project is saved automatically.
+            Clear the project when you finish on a shared device.
+          </p>
+          <p>
+            Prepare photos in
+            <a href="https://photozonegraphy.com/tools/image-converter">Image Converter</a>
+            or print a poster in
+            <a href="https://photozonegraphy.com/tools/photo-print-studio">Photo Print Studio</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-mosaic">
+              MIT-licensed editor, tile matching engine and tests
+            </a>
+            , run the
+            <a href="https://opensource.photozonegraphy.com/photo-mosaic/">standalone tool</a>
+            or host it with the shared assets. The balloon and miniature landscapes are drawn locally. You can
+            inspect the matching algorithm or adapt it for your own photo collection.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

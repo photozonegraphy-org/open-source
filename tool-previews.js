@@ -82,6 +82,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "panorama-reframe": ["Open a panorama", "Choose a view", "Reframe", "Save the still"],
     "starburst-filter": ["Find highlights", "Choose the rays", "Rotate the filter", "Save the overlay"],
     "stereo-photo-studio": ["Open two views", "Match the subject", "Align the pair", "Save in 3D"],
+    "photo-mosaic": ["Open a photo", "Add tile photos", "Match colors", "Save mosaic"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -900,6 +901,16 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         scene+=g(balloon,()=>"translate("+(174+sign*(65-62*align()))+" "+(74+sign*(7-7*align()))+")");
       }
       scene+=label(46,174,"Align")+range(96,170,126,align)+text(262,174,()=>Math.round(100*align())+"%");
+      route=[[0,79,83],[1.8,238,75,1],[5.3,177,74,1],[7,222,170],[8.4,258,170]];
+    };
+    features["photo-mosaic"] = () => {
+      scene = rect(46,6,256,146,"#ffc296",6) + dot(199,62,36,"#fff0b2") + path("M46 120L109 72L170 121L231 92L302 118V152H46Z","#254564",1,"#254564");
+      for(let y=0;y<9;y++) for(let x=0;x<16;x++){
+        const tone = y>6+Math.sin(x*.76)?"#1d4057":y>5+Math.sin(x*.84)?"#556a88":(x-9)**2+(y-3)**2<6?"#fff4ae":y<2?"#ea8a79":"#ffc296";
+        const delay=.45+x*.24+y*.19;
+        scene+=g(rect(46+x*16,6+y*16,15,15,tone,1)+dot(51+x*16,11+y*16,1.7,"#ffffff80")+path("M"+(47+x*16)+" "+(19+y*16)+"l6 -5l6 5","#ffffff60",1),null,()=>f(delay,delay+.48));
+      }
+      scene+=label(46,174,"Tiles")+range(96,170,126,()=>f(.5,6))+text(262,174,()=>Math.round(144*f(.5,6))+"");
       route=[[0,79,83],[1.8,238,75,1],[5.3,177,74,1],[7,222,170],[8.4,258,170]];
     };
     features["lens-correction"] = () => {

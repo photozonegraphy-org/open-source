@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Mosaic Studio
+
+Added Photo Mosaic Studio with local color and contrast matching, pinned tiles, repeat controls, print size estimates and image and CSV exports.
+
 ## Unreleased — Stereo Photo Studio
 
 Added Stereo Photo Studio for aligning left and right photographs, creating anaglyphs, stereo pairs, interlaced images and animated two-frame GIFs.

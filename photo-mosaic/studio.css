@@ -1,0 +1,256 @@
+.tl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 25vw, 385px);
+}
+.tl-main {
+  display: flex;
+  flex-direction: column;
+}
+.tl-tools,
+.tl-bottom,
+.mo-draw,
+.mo-help {
+  padding: 12px 16px;
+}
+.tl-aside {
+  border-left: 1px solid var(--line);
+}
+.tl-bottom {
+  border-top: 1px solid var(--line);
+  min-height: 46px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#lm .lm-file {
+  max-width: 36%;
+}
+#lm .tl-tools button,
+#lm .mo-draw button {
+  flex: 0 0 auto;
+}
+.mo-stage {
+  position: relative;
+  background: #0b121d;
+  height: clamp(355px, 56svh, 780px);
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+#lm.lm-big .mo-stage {
+  height: max(350px, calc(100svh - 385px));
+}
+#mo-screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+#mo-screen:focus-visible {
+  outline-offset: -4px;
+}
+.mo-stage span {
+  position: absolute;
+  top: 14px;
+  background: #08111bcc;
+  border: 1px solid #ffffff40;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 12px;
+  pointer-events: none;
+  color: white;
+}
+.tl-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+#lm .tl-tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  min-height: 52px;
+}
+#lm .tl-tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--accent);
+}
+.tl-panel {
+  display: grid;
+  gap: 15px;
+  padding: 20px;
+  align-content: start;
+  max-height: clamp(610px, calc(56svh + 208px), 980px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.tl-panel h2 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.tl-panel p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.tl-panel hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  margin: 2px 0;
+}
+.tl-panel label {
+  font-weight: 700;
+}
+.tl-panel .tl-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+}
+.tl-range input {
+  grid-column: 1/-1;
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.tl-range output {
+  color: var(--accent);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.tl-control {
+  display: grid;
+  gap: 7px;
+}
+.tl-control select {
+  width: 100%;
+}
+.tl-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#lm .tl-panel .lm-row button {
+  flex: 1;
+  padding-inline: 7px;
+}
+
+#mo-label {
+  left: 12px;
+}
+@media (max-width: 940px) {
+  .tl-grid {
+    grid-template-columns: 100%;
+  }
+  .tl-aside {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .tl-panel {
+    max-height: none;
+    padding: 15px;
+  }
+  .mo-stage {
+    height: 43svh;
+    min-height: 225px;
+  }
+  #lm .lm-file {
+    order: 2;
+    width: 100%;
+    max-width: 100%;
+  }
+  #lm .lm-bar .lm-gap {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  #lm .lm-bar,
+  #lm .tl-tools {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    padding: 8px;
+  }
+  #lm .lm-bar button,
+  #lm .tl-tools button {
+    font-size: 11px;
+    white-space: normal;
+    padding: 4px;
+  }
+  #lm .tl-tools button:first-child {
+    grid-column: span 2;
+  }
+  #lm .lm-bar .lm-file {
+    grid-column: 1/-1;
+  }
+  #lm .tl-tools .lm-gap {
+    display: none;
+  }
+}
+.tl-main,
+.tl-aside,
+.tl-panel,
+.tl-panel > * {
+  min-width: 0;
+}
+.mo-foot {
+  padding: 12px 16px;
+  display: grid;
+  gap: 10px;
+}
+#mo-rail {
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow: hidden;
+}
+#mo-rail canvas {
+  width: clamp(20px, 4vw, 46px);
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+#mo-tip,
+#mo-stats {
+  font-size: 13px;
+}
+#mo-tip {
+  color: var(--muted);
+}
+#mo-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 5px;
+}
+#lm #mo-thumbs button {
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+}
+#lm #mo-thumbs canvas {
+  width: 100%;
+  display: block;
+  border-radius: 3px;
+}
+#mo-inspect,
+#mo-selected {
+  overflow-wrap: anywhere;
+}
+#lm .tl-tabs button {
+  padding-inline: 4px;
+}
+#mo-screen {
+  cursor: grab;
+}
+#mo-screen:active {
+  cursor: grabbing;
+}
+#mo-paper {
+  width: 58px;
+  height: 32px;
+}
+#lm .tl-panel {
+  grid-template-columns: minmax(0, 1fr);
+}
+#lm .mo-foot {
+  grid-template-columns: minmax(0, 1fr);
+}
+#lm .tl-tools button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}

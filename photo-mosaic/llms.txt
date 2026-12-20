@@ -1,0 +1,9 @@
+# Photo Mosaic Studio by PhotoZone Graphy
+
+- Website https://photozonegraphy.com/tools/photo-mosaic
+- Standalone https://opensource.photozonegraphy.com/photo-mosaic/
+- Code and MIT license https://github.com/photozonegraphy-org/open-source/tree/main/photo-mosaic
+
+Free browser photo mosaic maker. Combine one main image and up to 300 tile photos, or use the built-in illustrated tiles. Local matching considers color, local contrast, frequency and neighboring cells. Place tiles manually, remix unlocked cells, compare with the source and adjust shapes, spacing, color tint and source blending.
+
+Maximum grid 160 by 160 cells. Library tiles use 192 pixel square center crops. PNG, JPEG and browser-supported WebP exports up to 16 MP and 8192 pixels per edge. CSV lists cell coordinates, tile numbers, file names and pin states. Print size estimates are provided. The editor processes photos locally. The website edition also offers optional Save to Cloud for the finished image.
