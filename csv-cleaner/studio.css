@@ -1,0 +1,350 @@
+#lm {
+  --rule: 1px solid var(--line);
+  --soft: #f6f9fb;
+  font-variant-numeric: tabular-nums;
+}
+.cc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 24vw, 390px);
+}
+.cc-main {
+  display: flex;
+  flex-direction: column;
+}
+.cc-aside {
+  border-left: var(--rule);
+}
+.cc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: var(--rule);
+  background: var(--soft);
+}
+.cc-stats div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 17px 20px;
+}
+.cc-stats div + div {
+  border-left: var(--rule);
+}
+.cc-stats span,
+.cc-hint,
+.cc-status,
+.cc-bottom,
+.cc-panel p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.cc-stats strong {
+  font-size: 25px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+#cc-count {
+  color: var(--accent);
+}
+.cc-tools,
+.cc-bottom,
+.cc-status,
+#cc-pasteBox,
+#cc-notice {
+  padding: 12px 16px;
+}
+.cc-hint {
+  padding: 0 16px 15px;
+}
+#cc-summary {
+  font-size: 13px;
+  font-weight: 800;
+}
+.cc-tabs {
+  display: flex;
+  border-bottom: var(--rule);
+}
+#lm .cc-tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 3px;
+  min-height: 52px;
+}
+#lm .cc-tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--accent);
+}
+.cc-panel,
+#cc-pasteBox {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.cc-panel {
+  padding: 20px;
+  max-height: clamp(575px, 68svh, 920px);
+  overflow: auto;
+}
+#lm.lm-big .cc-panel {
+  max-height: calc(100svh - 184px);
+}
+.cc-panel h2 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.cc-panel hr {
+  border: 0;
+  border-bottom: var(--rule);
+  width: 100%;
+  margin: 2px 0;
+}
+.cc-panel label {
+  display: grid;
+  gap: 7px;
+  font-weight: 700;
+}
+.cc-panel label.cc-choice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#lm input[type="checkbox"] {
+  flex: none;
+}
+#lm .cc-panel :is(select, input[type="text"]),
+#cc-search,
+#cc-text {
+  border: 1px solid #bdcdd9;
+  border-radius: 6px;
+  color: var(--ink);
+  font: inherit;
+  background: #fff;
+  padding: 9px 11px;
+  width: 100%;
+  min-height: 38px;
+}
+#lm #cc-search {
+  width: min(100%, 238px);
+}
+#cc-text {
+  font:
+    14px/1.6 Consolas,
+    monospace;
+  resize: vertical;
+}
+#cc-criteria,
+#cc-keys,
+#cc-list {
+  display: grid;
+  gap: 11px;
+}
+#cc-keys,
+#cc-list {
+  max-height: 214px;
+  overflow: auto;
+}
+#cc-keys {
+  border: var(--rule);
+  padding: 12px;
+  border-radius: 6px;
+}
+.cc-panel .lm-row button {
+  flex: 1;
+}
+#cc-list > div {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  border-bottom: var(--rule);
+  padding: 0 0 10px;
+}
+#cc-list span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#cc-list small {
+  display: block;
+  color: var(--muted);
+}
+#cc-display {
+  height: clamp(310px, 43svh, 670px);
+  flex: auto;
+  overflow: auto;
+  border-block: var(--rule);
+  outline-offset: -3px;
+  scrollbar-color: #adbfcd transparent;
+}
+#lm.lm-big #cc-display {
+  height: max(310px, calc(100svh - 400px));
+}
+#cc-display table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+#cc-display :is(th, td) {
+  border-right: 1px solid #e3eaf0;
+  border-bottom: 1px solid #e3eaf0;
+  padding: 10px 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 380px;
+  line-height: 1.5;
+}
+#cc-display thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  white-space: nowrap;
+  background: #edf3f7;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#cc-display tbody th,
+#cc-display thead th:first-child {
+  font-weight: 600;
+  color: var(--muted);
+  text-align: right;
+  width: 45px;
+}
+#cc-display tbody th {
+  background: var(--soft);
+  white-space: nowrap;
+}
+#cc-display tbody tr:hover {
+  background: #f2f8fb;
+}
+#cc-display td.done {
+  color: #055842;
+  background: #e0f5ee;
+  box-shadow: inset 3px 0 #53ad94;
+}
+#cc-display td.reason {
+  color: #8c4013;
+  background: #fff2e9;
+}
+#cc-display .cc-note {
+  padding: 30px;
+  color: var(--muted);
+}
+#lm .cc-status {
+  border-top: var(--rule);
+  overflow-wrap: anywhere;
+}
+#cc-notice {
+  background: #fff1ec;
+  color: #922920;
+  overflow-wrap: anywhere;
+}
+#cc-notice,
+#cc-pasteBox {
+  border-bottom: var(--rule);
+}
+#lm .lm-bar button,
+#lm .cc-tools button {
+  white-space: nowrap;
+}
+@media (max-width: 1050px) {
+  .cc-grid {
+    grid-template-columns: 100%;
+  }
+  .cc-aside {
+    border: 0;
+    border-top: var(--rule);
+  }
+  .cc-panel {
+    max-height: none;
+  }
+  .cc-stats div {
+    padding: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .cc-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cc-stats div {
+    padding: 9px 13px;
+    gap: 2px;
+  }
+  .cc-stats strong {
+    font-size: 20px;
+  }
+  .cc-stats div:nth-child(n + 3) {
+    border-top: var(--rule);
+  }
+  #lm .cc-tools .lm-gap,
+  #lm .lm-bar .lm-gap {
+    display: none;
+  }
+  #lm .lm-bar,
+  .cc-tools,
+  .cc-bottom,
+  .cc-status {
+    padding: 9px;
+    gap: 6px;
+  }
+  #lm .lm-bar button,
+  #lm .cc-tools button,
+  #lm .cc-bottom button {
+    font-size: 12px;
+    padding-inline: 7px;
+    flex: auto;
+  }
+  #cc-summary {
+    order: 2;
+    width: 100%;
+    text-align: center;
+    padding: 5px;
+  }
+  #lm #cc-search,
+  #cc-info {
+    width: 100%;
+  }
+  #cc-display {
+    height: 310px;
+  }
+  #cc-display table {
+    font-size: 12px;
+  }
+  #cc-display :is(td, th) {
+    padding: 8px 10px;
+    min-width: 95px;
+  }
+  #cc-display th:first-child {
+    min-width: 34px;
+  }
+  .cc-panel {
+    padding: 14px;
+  }
+}
+#lm .cc-bottom button,
+#lm .cc-status button,
+#lm .cc-tools button {
+  flex: 0 0 auto;
+}
+#lm #cc-display :is(th, td) {
+  word-break: normal;
+}
+#lm .cc-panel #cc-list button {
+  font-size: 12px;
+  padding-inline: 8px;
+  flex-shrink: 0;
+}
+#lm .cc-tools .lm-gap {
+  min-width: 0;
+}
+@media (max-width: 680px) {
+  #lm .cc-tools button,
+  #lm .cc-bottom button {
+    flex: 1 0 auto;
+  }
+  #lm .cc-status button {
+    margin-left: auto;
+  }
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Text Diff and Merge
+
+Added Text Diff and Merge for local text comparisons, selective merging, inline word highlights and unified patch export.
+
+## Unreleased — CSV Cleaner and Merger
+
+Added CSV Cleaner and Merger with local multi-file import, column matching, duplicate review and CSV, TSV and JSON exports.
+
 ## Unreleased — JSON Workbench
 
 Added JSON Workbench with local validation, formatting, JSON Pointer navigation, key redaction, change lists and JSON patch, CSV, JSON Lines and TypeScript exports.

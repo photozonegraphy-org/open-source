@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Text Diff Checker and Code Merge Tool | PhotoZone</title>
+    <meta
+      name="description"
+      content="Compare two texts or code files side by side. Highlight changed words, merge edits, and download the result or a unified diff patch locally in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/text-diff/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Text Diff and Merge reference"
+      href="https://opensource.photozonegraphy.com/text-diff/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/text-diff/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Text Diff Checker and Code Merge Tool | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Compare two texts or code files side by side. Highlight changed words, merge edits, and download the result or a unified diff patch locally in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/text-diff/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Two versions of a configuration file compared in Text Diff and Merge"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Text Diff Checker and Code Merge Tool | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Compare two texts or code files side by side. Highlight changed words, merge edits, and download the result or a unified diff patch locally in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/text-diff/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Text Diff and Merge",
+            "url": "https://opensource.photozonegraphy.com/text-diff/",
+            "description": "Compare two texts or code files side by side. Highlight changed words, merge edits, and download the result or a unified diff patch locally in your browser.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/text-diff/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Side-by-side and unified text comparison",
+              "Word highlights and whitespace controls",
+              "Selective two-way merging and undo",
+              "Merged text and unified patch download"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Text Diff and Merge",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/text-diff",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/text-diff/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/text-diff/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I compare two files or drafts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open two UTF-8 text files together, or choose Edit inputs and paste the original in A and the revision in B. Compare highlights additions, deletions and changed words. Use the arrows to jump between changes. Options includes unified view, visible spaces and a changes-only filter."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I merge only some changes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The result starts with the revised version. Click a shaded block and choose Use A for the original, Use B for the revision or Keep both to put the original lines first. Check Merged text before copying or downloading. Editing the inputs or changing comparison rules resets your choices."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to ignored differences?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ignoring case or spaces affects line matching. Matched lines retain the original text from A. File comparisons normalize line endings. The result uses the original line ending style by default, with LF and CRLF overrides. A missing final newline counts as a change."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I download a patch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Patch to preview and download a unified diff from A to the merged result. The patch uses LF and a simple file name, falling back to document.txt for unsupported names. It covers text edits only. Review the file path and line endings before applying it."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Text Diff and Merge",
+                "item": "https://opensource.photozonegraphy.com/text-diff/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/text-diff">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/text-diff">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Text Diff and Merge</h1>
+          <p>Compare two versions, choose the edits to keep and export the result.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Text Diff and Merge">
+        <input type="file" hidden multiple id="dm-file" />
+        <div class="lm-bar">
+          <button id="dm-open" class="primary">Open files</button>
+          <button id="dm-example" class="">Example</button>
+          <button id="dm-swap" class="">⇄ Swap</button>
+          <button id="dm-clear" class="">Clear</button>
+          <span class="lm-gap"></span>
+          <strong id="dm-summary"></strong>
+          <span class="lm-gap"></span>
+          <button id="dm-copy" class="">Copy result</button>
+          <button id="dm-download" class="primary">Download result</button>
+        </div>
+        <div id="dm-alert" role="alert" hidden></div>
+        <div class="dm-line">
+          <div class="dm-switch">
+            <button data-pane="compare">Compare</button>
+            <button data-pane="edit">Edit inputs</button>
+            <button data-pane="result">Merged text</button>
+            <button data-pane="patch">Patch</button>
+          </div>
+          <span class="lm-gap"></span>
+          <label>
+            <input type="checkbox" id="dm-fold" />
+            Ignore case
+          </label>
+          <label>
+            Spaces
+            <select id="dm-space">
+              <option value="exact">Match exactly</option>
+              <option value="trim">Trim ends</option>
+              <option value="all">Ignore all</option>
+            </select>
+          </label>
+          <button id="dm-options" class="">Options</button>
+          <button id="dm-full" class="">Expand</button>
+        </div>
+        <div class="dm-line dm-options" id="dm-optionsPanel" hidden>
+          <label>
+            <input type="checkbox" id="dm-unified" />
+            Unified view
+          </label>
+          <label>
+            <input type="checkbox" id="dm-words" checked />
+            Highlight words
+          </label>
+          <label>
+            <input type="checkbox" id="dm-invisible" />
+            Show whitespace
+          </label>
+          <label>
+            <input type="checkbox" id="dm-compact" />
+            Changes only
+          </label>
+          <label>
+            <input type="checkbox" id="dm-wrap" checked />
+            Wrap lines
+          </label>
+          <label>
+            Line endings
+            <select id="dm-eol">
+              <option value="auto">Match original</option>
+              <option value="lf">LF</option>
+              <option value="crlf">CRLF</option>
+            </select>
+          </label>
+          <label>
+            Patch context
+            <select id="dm-context">
+              <option>3</option>
+              <option>0</option>
+              <option>5</option>
+              <option>10</option>
+            </select>
+          </label>
+        </div>
+        <div class="dm-files" id="dm-files">
+          <div data-side="0">
+            <span class="dm-letter">A</span>
+            <div>
+              <strong id="dm-name0">Original</strong>
+              <small id="dm-size0"></small>
+            </div>
+            <span class="lm-gap"></span>
+            <button id="dm-open0" class="">Open A</button>
+          </div>
+          <div data-side="1">
+            <span class="dm-letter">B</span>
+            <div>
+              <strong id="dm-name1">Revised</strong>
+              <small id="dm-size1"></small>
+            </div>
+            <span class="lm-gap"></span>
+            <button id="dm-open1" class="">Open B</button>
+          </div>
+        </div>
+        <div id="dm-edit" hidden>
+          <label data-side="0">
+            <span>A · Original</span>
+            <textarea
+              id="dm-input0"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              wrap="off"
+              placeholder="Paste original text or drop a file here"
+            ></textarea>
+          </label>
+          <label data-side="1">
+            <span>B · Revised</span>
+            <textarea
+              id="dm-input1"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              wrap="off"
+              placeholder="Paste revised text or drop a file here"
+            ></textarea>
+          </label>
+        </div>
+        <div id="dm-compare">
+          <div class="dm-line dm-bar">
+            <div class="dm-nav">
+              <button id="dm-prev" class="">↑</button>
+              <strong id="dm-current"></strong>
+              <button id="dm-next" class="">↓</button>
+            </div>
+            <div class="dm-choices">
+              <button id="dm-a" class="">Use A</button>
+              <button id="dm-b" class="">Use B</button>
+              <button id="dm-both" class="">Keep both</button>
+            </div>
+            <span class="lm-gap"></span>
+            <button id="dm-undo" class="">Undo</button>
+            <button id="dm-redo" class="">Redo</button>
+            <select id="dm-all" aria-label="Set choice for every change">
+              <option value="">All changes…</option>
+              <option value="a">Use A for all</option>
+              <option value="b">Use B for all</option>
+            </select>
+          </div>
+          <div
+            id="dm-display"
+            tabindex="0"
+            role="region"
+            aria-label="Comparison. Select a shaded row to review that change."
+          ></div>
+          <div class="dm-line dm-pages">
+            <span id="dm-note"></span>
+            <span class="lm-gap"></span>
+            <button id="dm-back" class="">Previous page</button>
+            <span id="dm-page"></span>
+            <button id="dm-forward" class="">Next page</button>
+          </div>
+        </div>
+        <div id="dm-output" hidden>
+          <textarea
+            id="dm-preview"
+            readonly
+            spellcheck="false"
+            wrap="off"
+            aria-label="Export preview"
+          ></textarea>
+        </div>
+        <div class="dm-line dm-footer">
+          <span id="lm-status" role="status"></span>
+          <span class="lm-gap"></span>
+          <span id="dm-bytes"></span>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I compare two files or drafts?</h2>
+          <p>
+            Open two UTF-8 text files together, or choose Edit inputs and paste the original in A and the
+            revision in B. Compare highlights additions, deletions and changed words. Use the arrows to jump
+            between changes. Options includes unified view, visible spaces and a changes-only filter.
+          </p>
+        </div>
+        <div>
+          <h2>How do I merge only some changes?</h2>
+          <p>
+            The result starts with the revised version. Click a shaded block and choose Use A for the
+            original, Use B for the revision or Keep both to put the original lines first. Check Merged text
+            before copying or downloading. Editing the inputs or changing comparison rules resets your
+            choices.
+          </p>
+        </div>
+        <div>
+          <h2>What happens to ignored differences?</h2>
+          <p>
+            Ignoring case or spaces affects line matching. Matched lines retain the original text from A. File
+            comparisons normalize line endings. The result uses the original line ending style by default,
+            with LF and CRLF overrides. A missing final newline counts as a change.
+          </p>
+        </div>
+        <div>
+          <h2>Can I download a patch?</h2>
+          <p>
+            Choose Patch to preview and download a unified diff from A to the merged result. The patch uses LF
+            and a simple file name, falling back to document.txt for unsupported names. It covers text edits
+            only. Review the file path and line endings before applying it.
+          </p>
+        </div>
+        <div>
+          <h2>What files can I open?</h2>
+          <p>
+            Use plain text up to 2 MiB and 50,000 lines per side. For large or repetitive sections the tool
+            may group several edits together. Files stay in this tab. No project is saved automatically. Clear
+            removes the loaded text from the editor. Downloads and clipboard copies remain on your device.
+          </p>
+          <p>
+            For structured data, try
+            <a href="https://photozonegraphy.com/tools/json-workbench">JSON Workbench</a>
+            or
+            <a href="https://photozonegraphy.com/tools/csv-cleaner">CSV Cleaner and Merger</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/text-diff">
+              MIT-licensed project
+            </a>
+            includes the line matching and merge logic, exporters and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/text-diff/">standalone edition</a>
+            or self-host the files with the shared styles and font. No third-party parsing service or AI model
+            is needed.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

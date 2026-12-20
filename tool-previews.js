@@ -290,6 +290,8 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Export the animation",
     ],
     "json-workbench": ["Paste API data", "Format JSON", "Compare values", "Copy patch"],
+    "csv-cleaner": ["Open CSV files", "Match columns", "Remove duplicates", "Save clean data"],
+    "text-diff": ["Open two files", "Find edits", "Choose revisions", "Save merged text"],
     "api-key-generator": [
       "Generate a one-time key",
       "Choose the key length",
@@ -1968,6 +1970,31 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene+=text(50,139,"}",15,"#ffffff")+g(label(218,94,"Updated"),null,()=>f(4.1,4.5));
       scene+=label(40,176,"Format")+label(148,176,"Diff")+label(242,176,"Copy");
       route=[[0,58,42],[1.3,70,169,1],[3.9,160,169,1],[5,168,93],[7,260,169,1]];
+    };
+    features["csv-cleaner"] = () => {
+      scene=rect(34,8,280,145,"#edf4f8",6)+rect(42,15,264,25,"#16495a",4)+text(54,32,"CONTACT",11,"#fff")+text(212,32,"CITY",11,"#fff");
+      const progress=()=>f(3.6,5.1);
+      ["Avery","Morgan","Avery","Kai"].forEach((name,i)=>{
+        const row=rect(42,0,264,24,i===2?"#ffe3cf":"#fff",2)+text(54,16,name,12,"#18384a")+text(212,16,["London","Cairo","London","Oslo"][i],12,"#18384a");
+        scene+=g(row,()=>"translate("+(i===2?32*progress():0)+" "+(43+i*26-(i===3?26*progress():0))+")",()=>i===2?1-progress():1);
+      });
+      scene+=label(37,176,"Merge")+label(142,176,"Clean")+label(257,176,"Save");
+      route=[[0,58,40],[1,65,169,1],[2,138,98],[3.6,163,169,1],[5,116,114],[7,272,169,1]];
+    };
+    features["text-diff"] = () => {
+      scene=rect(30,8,142,144,"#edf3f7",5)+rect(178,8,142,144,"#edf3f7",5);
+      scene+=label(41,29,"Original")+label(190,29,"Revised");
+      for(let i=0;i<6;i++){
+        const y=40+i*18,changed=i===1||i===4;
+        for(let col=0;col<2;col++){
+          const x=40+col*148;
+          scene+=rect(x,y+4,changed?col?100:70:110-i*6,6,"#93acbc",2);
+          if(changed)scene+=g(rect(x-4,y,129,14,col?"#bef0d6":"#ffd3ca",2)+rect(x,y+4,col?100:70,6,col?"#0e7a57":"#ad4641",2),null,()=>f(1,2.2));
+        }
+        if(changed)scene+=g(rect(36,y,129,14,"#bef0d6",2)+rect(40,y+4,100,6,"#0e7a57",2),null,()=>f(i===1?3:4.6,i===1?3.5:5.1));
+      }
+      scene+=label(43,176,"Compare")+label(158,176,"Use B")+label(259,176,"Save");
+      route=[[0,60,44],[1,70,169,1],[3,265,64,1],[4.6,262,119,1],[5.8,175,169],[7.4,277,169,1]];
     };
     features["api-key-generator"] = () => {
       frame = 5.5;

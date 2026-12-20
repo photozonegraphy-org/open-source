@@ -1,0 +1,9 @@
+# CSV Cleaner and Merger by PhotoZone Graphy
+
+- Website https://photozonegraphy.com/tools/csv-cleaner
+- Standalone https://opensource.photozonegraphy.com/csv-cleaner/
+- MIT source and tests https://github.com/photozonegraphy-org/open-source/tree/main/csv-cleaner
+
+Free local tool for combining CSV and TSV spreadsheets by matching column headers. Open, drop or paste tables. Clean whitespace, change letter case, fill empty values, remove duplicate records by one or multiple fields, review removed rows and export CSV, TSV or JSON. A source file and line column are optional. The tool appends rows. Convert Excel workbooks to CSV first.
+
+Up to 20 files, 8 MiB combined, 100,000 data rows, 250 columns and 600,000 cells. Automatic separator detection supports commas, semicolons, tabs and vertical bars. The editor processes data locally without saving a draft or sending records to an upload service.

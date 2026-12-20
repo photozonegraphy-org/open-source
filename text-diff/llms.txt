@@ -1,0 +1,9 @@
+# Text Diff and Merge by PhotoZone Graphy
+
+- Website https://photozonegraphy.com/tools/text-diff
+- Standalone https://opensource.photozonegraphy.com/text-diff/
+- MIT source and tests https://github.com/photozonegraphy-org/open-source/tree/main/text-diff
+
+Free local two-way text and code comparison. Compare pasted drafts or two UTF-8 files, select changes, inspect inline word differences, ignore case or spaces and export merged text or a unified patch. Supports side-by-side and unified views, undo and redo, line numbers and optional whitespace markers.
+
+Limits are 2 MiB and 50,000 lines per input. Ignored lines use the original text. Repetitive sections can be grouped. Patch downloads use LF. The editor does not upload files or save a history across sessions.

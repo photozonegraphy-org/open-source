@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free CSV Cleaner and Merger | Remove Duplicates, Combine Files</title>
+    <meta
+      name="description"
+      content="Merge CSV and TSV files by header, remove duplicates, clean spaces and check removed rows. Export CSV, TSV or JSON locally in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/csv-cleaner/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="CSV Cleaner reference"
+      href="https://opensource.photozonegraphy.com/csv-cleaner/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/csv-cleaner/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free CSV Cleaner and Merger | Remove Duplicates, Combine Files" />
+    <meta
+      property="og:description"
+      content="Merge CSV and TSV files by header, remove duplicates, clean spaces and check removed rows. Export CSV, TSV or JSON locally in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/csv-cleaner/preview.png" />
+    <meta property="og:image:alt" content="Contact records in PhotoZone CSV Cleaner and Merger" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free CSV Cleaner and Merger | Remove Duplicates, Combine Files" />
+    <meta
+      name="twitter:description"
+      content="Merge CSV and TSV files by header, remove duplicates, clean spaces and check removed rows. Export CSV, TSV or JSON locally in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/csv-cleaner/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "CSV Cleaner and Merger",
+            "url": "https://opensource.photozonegraphy.com/csv-cleaner/",
+            "description": "Merge CSV and TSV files by header, remove duplicates, clean spaces and check removed rows. Export CSV, TSV or JSON locally in your browser.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/csv-cleaner/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Combine up to 20 CSV or TSV files by header",
+              "Remove duplicate rows by one or multiple columns",
+              "Review original, cleaned and removed rows",
+              "Rename, reorder and transform columns",
+              "CSV, TSV and JSON export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "CSV Cleaner and Merger",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/csv-cleaner",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/csv-cleaner/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/csv-cleaner/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I merge CSV files with different columns?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open several files together. The tool appends rows and matches trimmed headers without regard to case. It keeps columns in first-seen order and fills missing cells with blanks. Repeated names are matched by occurrence. Without headers, columns match by position. Add files appends another batch."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I remove duplicate contacts by email?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Clean, choose Keep first or Keep last. Select the email column and optionally ignore letter case. Select multiple columns for a combined match. A row with a missing selected key stays separate. Check Removed before downloading the result."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I fix a file that appears in one column?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Files, choose the separator used by the source. The automatic setting checks commas, tabs, semicolons and vertical bars. You can also change the text encoding. For an Excel workbook, first save each sheet as CSV or paste a range directly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will this preserve leading zeros and long IDs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor treats every value as text. JSON export keeps strings. CSV and TSV include a header row, and spreadsheet apps may reinterpret dates and IDs when reopening them. Import those columns as text. The optional formula prefix changes formula-like text in delimited exports."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "CSV Cleaner and Merger",
+                "item": "https://opensource.photozonegraphy.com/csv-cleaner/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/csv-cleaner">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/csv-cleaner">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>CSV Cleaner and Merger</h1>
+          <p>Combine spreadsheets, clean up values and review every removed row.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="CSV Cleaner and Merger">
+        <input
+          type="file"
+          id="cc-file"
+          hidden
+          multiple
+          accept=".csv,.tsv,.txt,.psv,text/csv,text/plain,text/tab-separated-values"
+        />
+        <div class="lm-bar">
+          <button id="cc-open" class="primary">Open files</button>
+          <button id="cc-append" class="">Add files</button>
+          <button id="cc-paste" class="">Paste data</button>
+          <button id="cc-example" class="">Example</button>
+          <button id="cc-clear" class="">Clear</button>
+          <span class="lm-gap"></span>
+          <span id="cc-summary"></span>
+          <span class="lm-gap"></span>
+          <button id="cc-reset" class="">Reset edits</button>
+          <button id="cc-export" class="primary">Export</button>
+        </div>
+        <div id="cc-notice" hidden role="alert"></div>
+        <div id="cc-pasteBox" hidden>
+          <label for="cc-text">Paste a table from a spreadsheet or a text file</label>
+          <textarea
+            rows="5"
+            spellcheck="false"
+            autocomplete="off"
+            id="cc-text"
+            placeholder="Name,Email,City"
+          ></textarea>
+          <div class="lm-row">
+            <button id="cc-use" class="primary">Open table</button>
+            <button id="cc-join" class="">Append rows</button>
+            <button id="cc-cancel" class="">Cancel</button>
+          </div>
+        </div>
+        <div class="cc-grid">
+          <div class="cc-main">
+            <div class="cc-stats">
+              <div>
+                <span>Rows kept</span>
+                <strong id="cc-count">0</strong>
+              </div>
+              <div>
+                <span>Cells cleaned</span>
+                <strong id="cc-edits">0</strong>
+              </div>
+              <div>
+                <span>Duplicates removed</span>
+                <strong id="cc-dups">0</strong>
+              </div>
+              <div>
+                <span>Blank rows removed</span>
+                <strong id="cc-empty">0</strong>
+              </div>
+            </div>
+            <div class="lm-row cc-tools">
+              <button data-view="result">Cleaned</button>
+              <button data-view="original">Original</button>
+              <button data-view="removed">Removed</button>
+              <span class="lm-gap"></span>
+              <input
+                type="search"
+                id="cc-search"
+                autocomplete="off"
+                placeholder="Find in this view"
+                aria-label="Find in this view"
+              />
+            </div>
+            <div id="cc-display" tabindex="0" role="region" aria-label="Data preview"></div>
+            <div class="cc-bottom lm-row">
+              <span id="cc-info"></span>
+              <span class="lm-gap"></span>
+              <button id="cc-prev" class="">Previous</button>
+              <span id="cc-page"></span>
+              <button id="cc-next" class="">Next</button>
+            </div>
+            <p class="cc-hint" id="cc-tip"></p>
+          </div>
+          <aside class="cc-aside">
+            <div class="cc-tabs">
+              <button data-pane="clean">Clean</button>
+              <button data-pane="columns">Columns</button>
+              <button data-pane="files">Files</button>
+              <button data-pane="export">Export</button>
+            </div>
+            <div id="cc-clean" class="cc-panel">
+              <h2>Clean up values</h2>
+              <label class="cc-choice">
+                <input type="checkbox" id="cc-trim" checked />
+                Trim spaces at both ends
+              </label>
+              <label class="cc-choice">
+                <input type="checkbox" id="cc-collapse" />
+                Collapse repeated spaces
+              </label>
+              <label class="cc-choice">
+                <input type="checkbox" id="cc-blank" checked />
+                Remove blank rows
+              </label>
+              <hr />
+              <h2>Duplicate rows</h2>
+              <label>
+                When rows match
+                <select id="cc-keep">
+                  <option value="all">Keep all rows</option>
+                  <option value="first">Keep first occurrence</option>
+                  <option value="last">Keep last occurrence</option>
+                </select>
+              </label>
+              <div id="cc-criteria">
+                <strong>Match on</strong>
+                <div id="cc-keys"></div>
+                <label class="cc-choice">
+                  <input type="checkbox" id="cc-fold" />
+                  Ignore letter case
+                </label>
+                <p>
+                  Leave all unchecked to compare every included column. Rows with missing values in selected
+                  keys stay separate.
+                </p>
+              </div>
+            </div>
+            <div id="cc-columns" class="cc-panel" hidden>
+              <h2>Edit columns</h2>
+              <label>
+                Choose a column
+                <select id="cc-field"></select>
+              </label>
+              <label>
+                Output header
+                <input id="cc-title" type="text" maxlength="250" autocomplete="off" />
+              </label>
+              <label class="cc-choice">
+                <input type="checkbox" id="cc-include" checked />
+                Include in export
+              </label>
+              <label>
+                Letter case
+                <select id="cc-casing">
+                  <option value="same">As entered</option>
+                  <option value="lower">lowercase</option>
+                  <option value="upper">UPPERCASE</option>
+                </select>
+              </label>
+              <label>
+                Fill empty cells
+                <input
+                  id="cc-fill"
+                  type="text"
+                  maxlength="200"
+                  placeholder="Leave blank for no change"
+                  autocomplete="off"
+                />
+              </label>
+              <div class="lm-row">
+                <button id="cc-left" class="">← Move left</button>
+                <button id="cc-right" class="">Move right →</button>
+              </div>
+              <hr />
+              <h2>Column profile</h2>
+              <p id="cc-profile"></p>
+            </div>
+            <div id="cc-files" class="cc-panel" hidden>
+              <h2>Source files</h2>
+              <div id="cc-list"></div>
+              <label>
+                Input separator
+                <select id="cc-delimiter">
+                  <option value="auto">Detect per file</option>
+                  <option value="comma">Comma</option>
+                  <option value="tab">Tab</option>
+                  <option value="semi">Semicolon</option>
+                  <option value="pipe">Vertical bar</option>
+                </select>
+              </label>
+              <label>
+                Text encoding
+                <select id="cc-encoding">
+                  <option value="auto">UTF-8 or Unicode BOM</option>
+                  <option value="windows-1252">Windows-1252</option>
+                  <option value="utf-16le">UTF-16 little endian</option>
+                  <option value="utf-16be">UTF-16 big endian</option>
+                </select>
+              </label>
+              <label class="cc-choice">
+                <input type="checkbox" id="cc-header" checked />
+                First row contains headers
+              </label>
+              <p>
+                Re-reading files, adding data or removing a source resets column edits and matching keys. Rows
+                follow file order.
+              </p>
+              <p>
+                Drop up to 20 files here. The combined limit is 8 MiB, 100,000 data rows, 250 columns and
+                600,000 cells.
+              </p>
+            </div>
+            <div id="cc-save" class="cc-panel" hidden>
+              <h2>Save a copy</h2>
+              <label>
+                File format
+                <select id="cc-format">
+                  <option value="csv">CSV · Comma</option>
+                  <option value="semi">CSV · Semicolon</option>
+                  <option value="tsv">TSV · Tab</option>
+                  <option value="json">JSON · Array of objects</option>
+                </select>
+              </label>
+              <label class="cc-choice">
+                <input type="checkbox" id="cc-source" />
+                Add source file and line
+              </label>
+              <label class="cc-choice">
+                <input type="checkbox" id="cc-protect" checked />
+                Prefix formula-like cells with an apostrophe
+              </label>
+              <label class="cc-choice">
+                <input type="checkbox" id="cc-bom" checked />
+                Add UTF-8 BOM for spreadsheets
+              </label>
+              <p id="cc-preview"></p>
+              <button id="cc-download" class="primary">Download cleaned data</button>
+              <button id="cc-copy" class="">Copy cleaned data</button>
+              <button id="cc-report" class="">Download removed rows</button>
+              <p>
+                Search only filters the preview. The removed rows report contains original values from all
+                columns and the removal reason.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div class="lm-row cc-status">
+          <span id="lm-status" role="status">Loading example…</span>
+          <span class="lm-gap"></span>
+          <button id="cc-expand" class="">Expand</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I merge CSV files with different columns?</h2>
+          <p>
+            Open several files together. The tool appends rows and matches trimmed headers without regard to
+            case. It keeps columns in first-seen order and fills missing cells with blanks. Repeated names are
+            matched by occurrence. Without headers, columns match by position. Add files appends another
+            batch.
+          </p>
+        </div>
+        <div>
+          <h2>Can I remove duplicate contacts by email?</h2>
+          <p>
+            In Clean, choose Keep first or Keep last. Select the email column and optionally ignore letter
+            case. Select multiple columns for a combined match. A row with a missing selected key stays
+            separate. Check Removed before downloading the result.
+          </p>
+        </div>
+        <div>
+          <h2>How do I fix a file that appears in one column?</h2>
+          <p>
+            In Files, choose the separator used by the source. The automatic setting checks commas, tabs,
+            semicolons and vertical bars. You can also change the text encoding. For an Excel workbook, first
+            save each sheet as CSV or paste a range directly.
+          </p>
+        </div>
+        <div>
+          <h2>Will this preserve leading zeros and long IDs?</h2>
+          <p>
+            The editor treats every value as text. JSON export keeps strings. CSV and TSV include a header
+            row, and spreadsheet apps may reinterpret dates and IDs when reopening them. Import those columns
+            as text. The optional formula prefix changes formula-like text in delimited exports.
+          </p>
+        </div>
+        <div>
+          <h2>Where does my spreadsheet go?</h2>
+          <p>
+            The editor works in browser memory without an upload service or saved history. Clear removes the
+            loaded data from the editor. Downloaded files and copied data remain on your device. Check the
+            removed rows report for private information before sharing it.
+          </p>
+          <p>
+            Continue with
+            <a href="https://photozonegraphy.com/tools/csv-to-pdf">CSV to PDF</a>
+            or inspect exported objects in
+            <a href="https://photozonegraphy.com/tools/json-workbench">JSON Workbench</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/csv-cleaner">
+              MIT-licensed project
+            </a>
+            includes the parser, merge and cleanup logic, exporters and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/csv-cleaner/">standalone edition</a>
+            or self-host the files with the shared styles and font. No third-party parsing service or AI model
+            is needed.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

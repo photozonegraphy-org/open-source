@@ -73,6 +73,8 @@ Hover over a project on the [directory](https://opensource.photozonegraphy.com/)
 | AI Background Remover | On-device portrait and object cutouts, manual masks, effects and export. | [Documentation](./bg-remover/README.md) · [Open tool](./bg-remover/) | Browser tool |
 | EXIF Extractor & Remover | Inspect EXIF, XMP and IPTC, write JPEG tags and create verified clean copies. | [Documentation](./exif-extractor/README.md) · [Open tool](./exif-extractor/) | Browser tool |
 | API Key Generator | Local Web Crypto tokens, custom character sets and one-time results. | [Documentation](./api-key-generator/README.md) · [Open tool](./api-key-generator/) | Browser tool |
+| Text Diff and Merge | Compare text and code, highlight changed words, merge selected edits and download a unified patch. | [Documentation](./text-diff/README.md) · [Open tool](./text-diff/) | Browser tool |
+| CSV Cleaner and Merger | Combine spreadsheets by header, clean text, remove duplicates and export CSV, TSV or JSON. | [Documentation](./csv-cleaner/README.md) · [Open tool](./csv-cleaner/) | Browser tool |
 | JSON Workbench | Format and compare JSON, locate errors, redact fields and export patches, CSV or TypeScript. | [Documentation](./json-workbench/README.md) · [Open tool](./json-workbench/) | Browser tool |
 | QR Code Generator | Style and scan QR codes for links, contacts, Wi-Fi, photos and more. | [Documentation](./qr-generator/README.md) · [Open tool](./qr-generator/) | Browser tool |
 | Image Compressor | Target KB, MB or percentage, compare formats and batch export a ZIP. | [Documentation](./image-compressor/README.md) · [Open tool](./image-compressor/) | Browser tool |
