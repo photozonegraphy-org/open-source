@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Grade and Final Exam Calculator
+
+Added Grade and Final Exam Calculator with weighted coursework, points, final score targets, interactive forecasts and local plan files.
+
 ## Unreleased — Flashcard and Quiz Studio
 
 Added Flashcard and Quiz Studio with review scheduling, local decks, practice quizzes, CSV and TSV import and JSON backups.

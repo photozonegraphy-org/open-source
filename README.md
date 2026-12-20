@@ -73,6 +73,7 @@ Hover over a project on the [directory](https://opensource.photozonegraphy.com/)
 | AI Background Remover | On-device portrait and object cutouts, manual masks, effects and export. | [Documentation](./bg-remover/README.md) · [Open tool](./bg-remover/) | Browser tool |
 | EXIF Extractor & Remover | Inspect EXIF, XMP and IPTC, write JPEG tags and create verified clean copies. | [Documentation](./exif-extractor/README.md) · [Open tool](./exif-extractor/) | Browser tool |
 | API Key Generator | Local Web Crypto tokens, custom character sets and one-time results. | [Documentation](./api-key-generator/README.md) · [Open tool](./api-key-generator/) | Browser tool |
+| Grade and Final Exam Calculator | Calculate a weighted grade, compare targets and find the exam score you need. | [Documentation](./grade-calculator/README.md) · [Open tool](./grade-calculator/) | Browser tool |
 | Flashcard and Quiz Studio | Make flashcards, take written and multiple-choice quizzes and retry missed questions. | [Documentation](./flashcard-studio/README.md) · [Open tool](./flashcard-studio/) | Browser tool |
 | World Clock and Meeting Planner | Compare time zones, find shared working hours and download a calendar event for your meeting. | [Documentation](./meeting-planner/README.md) · [Open tool](./meeting-planner/) | Browser tool |
 | Text Diff and Merge | Compare text and code, highlight changed words, merge selected edits and download a unified patch. | [Documentation](./text-diff/README.md) · [Open tool](./text-diff/) | Browser tool |

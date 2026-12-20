@@ -1,0 +1,11 @@
+# Grade and Final Exam Calculator
+
+- Website edition https://photozonegraphy.com/tools/grade-calculator
+- Standalone edition https://opensource.photozonegraphy.com/grade-calculator/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/grade-calculator
+
+Free local student calculator. Enter a current average and final weight in Quick mode. In Weighted mode enter each item's share of the full course and leave the remainder for the exam. In Points mode total possible coursework marks plus available exam marks determine the denominator.
+
+Blank scores are pending. A zero counts as graded. The current average uses only graded items. Forecasts assume the expected pending average and the selected exam score. The tool compares targets, calculates the minimum exam percentage and whole marks, and identifies unreachable targets. It assumes no curve, minimum passing exam score, grade replacement or special rounding policy.
+
+Import or paste up to 100 CSV or TSV rows. Use Item, Earned, Possible for points, or add Weight as a fourth column for course percentages. Save a JSON plan for reuse or export a CSV of target grades. Browser storage is opt-in and per edition. No account required.

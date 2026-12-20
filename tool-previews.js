@@ -294,6 +294,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "text-diff": ["Open two files", "Find edits", "Choose revisions", "Save merged text"],
     "meeting-planner": ["Add cities", "Compare clocks", "Find a time", "Save event"],
     "flashcard-studio": ["Make cards", "Recall", "Check answer", "Review"] ,
+    "grade-calculator": ["Enter grades", "Set target", "Try scores", "Plan exam"],
     "api-key-generator": [
       "Generate a one-time key",
       "Choose the key length",
@@ -2021,6 +2022,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene+=rect(114,95,120,30,"#006c55",5)+text(133,115,()=>f(2.4,3)<1?"Flip card":f(5,5.2)<1?"Good":"In 3 days",13,"#fff");
       scene+=label(45,174,"Review")+range(112,170,126,()=>.4+.2*f(5,5.5))+text(257,174,()=>f(5,5.5)<1?"2 / 5":"3 / 5");
       route=[[0,79,83],[2.3,181,110,1],[4,219,72],[5,167,107,1],[7,222,170],[8.4,258,170]];
+    };
+    features["grade-calculator"] = () => {
+      scene = rect(22,6,304,136,"#eef5fa",7)+rect(179,15,138,118,"#12374a",5);
+      const score=()=>Math.round(60+35*f(2,6));
+      ["Average","Final weight","Target"].forEach((v,i)=>{
+        scene+=label(33,31+i*40,v)+rect(122,16+i*40,46,24,"#fff",4);
+        scene+=text(130,32+i*40,()=>Math.round([80,30,83][i]*f(i*.55,i*.55+.6))+"%",12,"#203e65");
+      });
+      scene+=text(192,43,()=>"Course grade",13,"#fff")+text(192,82,()=>(56+score()*.3).toFixed(1)+"%",26,"#99f6d1");
+      scene+=text(192,110,()=>score()>=90?"Target met":"Need 90% on final",12,"#fff");
+      scene+=label(25,174,"Final exam")+range(108,170,158,()=>score()/100)+text(277,174,()=>score()+"%");
+      route=[[0,144,32,1],[.65,146,68,1],[1.5,143,114,1],[2,203,171,1],[6,259,171,1],[8,231,81]];
     };
     features["api-key-generator"] = () => {
       frame = 5.5;

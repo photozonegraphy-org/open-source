@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Grade Calculator | What Do I Need on My Final? | PhotoZone</title>
+    <meta
+      name="description"
+      content="Calculate your current grade and the exam score you need. Compare course targets with weighted grades, total points, ungraded work and a live final exam forecast."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/grade-calculator/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Grade calculator reference"
+      href="https://opensource.photozonegraphy.com/grade-calculator/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/grade-calculator/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Grade Calculator | What Do I Need on My Final? | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Calculate your current grade and the exam score you need. Compare course targets with weighted grades, total points, ungraded work and a live final exam forecast."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/grade-calculator/preview.png" />
+    <meta property="og:image:alt" content="Weighted coursework and a final exam grade forecast" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Grade Calculator | What Do I Need on My Final? | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Calculate your current grade and the exam score you need. Compare course targets with weighted grades, total points, ungraded work and a live final exam forecast."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/grade-calculator/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Grade and Final Exam Calculator",
+            "url": "https://opensource.photozonegraphy.com/grade-calculator/",
+            "description": "Calculate your current grade and the exam score you need. Compare course targets with weighted grades, total points, ungraded work and a live final exam forecast.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/grade-calculator/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Current grade and required final score",
+              "Quick, weighted and points modes",
+              "Whole exam marks",
+              "Pending coursework forecast",
+              "Compare target grades",
+              "CSV and TSV import",
+              "JSON plan backup and print"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Grade and Final Exam Calculator",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/grade-calculator",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/grade-calculator/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/grade-calculator/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What do I need on my final exam?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Quick and enter your current percentage, exam weight and target course grade. For an 80% average and a final worth 30%, reaching 85% requires at least 96.67% on the exam. On a 60-mark paper that means 58 whole marks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which method fits my course?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Weighted when each item or category has a percentage of the full course grade. The remaining weight belongs to the final. Choose Points when all marks count equally. In that mode the final weight comes from its share of all available points."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are unfinished assignments treated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Leave earned marks blank for pending work. Those rows do not affect your current average. Enter an expected average for pending work to include it in the forecast. Use 0 for a graded zero. If the final has no weight, the forecast depends only on coursework."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I import a spreadsheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paste up to 100 rows or import a UTF-8 CSV or TSV. Use Item, Earned, Possible for points. Add a fourth column called Weight for weighted grades. Enter percentages as numbers without the percent sign. Save plan stores a JSON file for later editing."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Grade and Final Exam Calculator",
+                "item": "https://opensource.photozonegraphy.com/grade-calculator/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../csv-cleaner/engine.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/grade-calculator">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/grade-calculator">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Grade and Final Exam Calculator</h1>
+          <p>Find the exam score you need and see how each mark changes your course grade.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Grade and Final Exam Calculator">
+        <div class="lm-bar">
+          <input
+            id="gc-course"
+            aria-label="Course name"
+            type="text"
+            maxlength="100"
+            placeholder="Course name (optional)"
+          />
+          <button id="gc-clear">Start fresh</button>
+          <button id="gc-sample">Example</button>
+          <span class="lm-gap"></span>
+          <label class="lm-row">
+            <input id="gc-remember" type="checkbox" />
+            Remember on this device
+          </label>
+          <button id="gc-open">Import</button>
+          <input type="file" id="gc-file" accept=".csv,.tsv,.txt,.json" hidden />
+          <button id="gc-download">Save plan</button>
+          <button id="gc-print">Print / PDF</button>
+        </div>
+        <div id="gc-note" role="status"></div>
+        <div class="gc-grid">
+          <div id="gc-inputs">
+            <section>
+              <div class="gc-head">
+                <h2>Coursework</h2>
+                <div role="group" aria-label="Calculation method" class="gc-switch">
+                  <button id="gc-quick">Quick</button>
+                  <button id="gc-weighted">Weighted</button>
+                  <button id="gc-points">Points</button>
+                </div>
+              </div>
+              <p id="gc-how"></p>
+              <div class="gc-pair" id="gc-known" hidden>
+                <label>
+                  Current grade (%)
+                  <input id="gc-current" type="text" inputmode="decimal" maxlength="16" />
+                </label>
+                <label>
+                  Final weight (%)
+                  <input id="gc-finalWeight" type="text" inputmode="decimal" maxlength="16" />
+                </label>
+              </div>
+              <div id="gc-coursework">
+                <div id="gc-headings" class="gc-row" aria-hidden="true">
+                  <span>Item</span>
+                  <span>Earned</span>
+                  <span>Possible</span>
+                  <span class="gc-weight">Weight (%)</span>
+                  <span>Score</span>
+                </div>
+                <div id="gc-list"></div>
+                <div class="gc-actions">
+                  <button id="gc-add">+ Add item</button>
+                  <button id="gc-paste">Paste table</button>
+                  <span class="lm-gap"></span>
+                  <strong id="gc-remaining"></strong>
+                </div>
+                <label id="gc-pendingLabel">
+                  Expected average on ungraded items (%)
+                  <input type="text" id="gc-pending" inputmode="decimal" maxlength="16" />
+                </label>
+              </div>
+            </section>
+            <section>
+              <h2>Final exam</h2>
+              <div class="gc-pair">
+                <label>
+                  Target course grade (%)
+                  <input id="gc-target" type="text" inputmode="decimal" maxlength="16" />
+                </label>
+                <label>
+                  Exam marks available
+                  <input id="gc-exam" type="text" inputmode="numeric" maxlength="16" />
+                </label>
+              </div>
+              <div class="gc-head">
+                <label for="gc-estimate">What if I score this on the final?</label>
+                <output id="gc-forecast" for="gc-estimate"></output>
+              </div>
+              <input
+                id="gc-estimate"
+                type="range"
+                min="0"
+                max="100"
+                step="0.1"
+                aria-label="Expected final exam percentage"
+              />
+              <div class="gc-head gc-axis">
+                <span>0%</span>
+                <span>50%</span>
+                <span>100%</span>
+              </div>
+            </section>
+            <section>
+              <div class="gc-head">
+                <h2>Compare targets</h2>
+                <button id="gc-csv">Export CSV</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Course grade</th>
+                    <th>Exam score</th>
+                    <th>Whole marks</th>
+                  </tr>
+                </thead>
+                <tbody id="gc-table"></tbody>
+              </table>
+            </section>
+          </div>
+          <aside id="gc-results">
+            <div id="gc-message" role="alert"></div>
+            <div id="gc-output">
+              <section class="gc-result" aria-live="polite" aria-atomic="true">
+                <h2 id="gc-title">Needed on the final</h2>
+                <strong id="gc-summary"></strong>
+                <p id="gc-marks"></p>
+              </section>
+              <section>
+                <div class="gc-head">
+                  <h2>Grade forecast</h2>
+                  <strong id="gc-projection"></strong>
+                </div>
+                <div id="gc-chart"></div>
+                <p id="gc-verdict"></p>
+                <dl>
+                  <dt>Current average</dt>
+                  <dd id="gc-average"></dd>
+                  <dt>Graded coursework</dt>
+                  <dd id="gc-done"></dd>
+                  <dt>Ungraded coursework</dt>
+                  <dd id="gc-missing"></dd>
+                  <dt>Final exam weight</dt>
+                  <dd id="gc-weight"></dd>
+                  <dt>With zero on the final</dt>
+                  <dd id="gc-min"></dd>
+                  <dt>With full marks</dt>
+                  <dd id="gc-max"></dd>
+                </dl>
+              </section>
+              <section>
+                <h2>Calculation</h2>
+                <p id="gc-formula"></p>
+                <p>
+                  Results assume no curve or special pass rules. Check your syllabus for minimum exam scores
+                  and rounding policies.
+                </p>
+              </section>
+            </div>
+          </aside>
+        </div>
+        <dialog id="gc-dialog" aria-labelledby="gc-dialog-title">
+          <form id="gc-form">
+            <h2 id="gc-dialog-title"></h2>
+            <p id="gc-details"></p>
+            <textarea
+              id="gc-source"
+              rows="7"
+              aria-label="Coursework table"
+              placeholder="Item,Earned,Possible,Weight"
+            ></textarea>
+            <p id="gc-error" role="alert"></p>
+            <div class="gc-actions">
+              <button type="button" id="gc-close">Cancel</button>
+              <button id="gc-confirm" class="primary">Import</button>
+            </div>
+          </form>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>What do I need on my final exam?</h2>
+          <p>
+            Choose Quick and enter your current percentage, exam weight and target course grade. For an 80%
+            average and a final worth 30%, reaching 85% requires at least 96.67% on the exam. On a 60-mark
+            paper that means 58 whole marks.
+          </p>
+        </div>
+        <div>
+          <h2>Which method fits my course?</h2>
+          <p>
+            Choose Weighted when each item or category has a percentage of the full course grade. The
+            remaining weight belongs to the final. Choose Points when all marks count equally. In that mode
+            the final weight comes from its share of all available points.
+          </p>
+        </div>
+        <div>
+          <h2>How are unfinished assignments treated?</h2>
+          <p>
+            Leave earned marks blank for pending work. Those rows do not affect your current average. Enter an
+            expected average for pending work to include it in the forecast. Use 0 for a graded zero. If the
+            final has no weight, the forecast depends only on coursework.
+          </p>
+        </div>
+        <div>
+          <h2>Can I import a spreadsheet?</h2>
+          <p>
+            Paste up to 100 rows or import a UTF-8 CSV or TSV. Use Item, Earned, Possible for points. Add a
+            fourth column called Weight for weighted grades. Enter percentages as numbers without the percent
+            sign. Save plan stores a JSON file for later editing.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my grades stored?</h2>
+          <p>
+            Calculations run in this browser. Saving to browser storage is optional. Anyone sharing the
+            browser profile can see a remembered plan. Uncheck Remember on this device to remove that copy.
+            Keep downloaded plans private.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/grade-calculator">
+              MIT-licensed project
+            </a>
+            includes the grade formulas, table importer and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/grade-calculator/">standalone edition</a>
+            or self-host the files with the shared styles and font. This tool reuses the CSV parser from
+            PhotoZone CSV Cleaner.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
