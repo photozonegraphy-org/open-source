@@ -1,0 +1,11 @@
+# PhotoZone Photo Print Studio
+
+[Website](https://photozonegraphy.com/tools/photo-print-studio) · [Standalone editor](https://opensource.photozonegraphy.com/photo-print-studio/) · [Source code and tests](https://github.com/photozonegraphy-org/open-source/tree/main/photo-print-studio)
+
+Free open-source photo print layout editor for photographers. Runs locally in a modern browser. The standalone version works without an account or photo upload.
+
+- Four layouts cover individual prints, repeated copies, contact sheets and multipage posters with adjustable overlap and cut marks.
+- Choose from 32 print sizes including 4 × 6, 5 × 7, 8 × 10, A4 and Letter, or supply custom dimensions in inches, centimeters or millimeters.
+- Check native detail against export resolution, set borders and bleed, crop each photo, rotate, flip, reorder, add captions and save layout presets.
+- Open up to 32 JPEG, PNG, WebP, browser-supported AVIF or compatible RAW images. Export PDF, JPEG, PNG or a ZIP. Supports 72 to 600 PPI, 120 output sheets, 32 MP per sheet and 200 MB of combined encoded images.
+- Print PDFs at 100% or Actual size. Confirm margins and dimensions on the target printer. Physical output depends on printer settings. This RGB editor does not supply printer ICC proofing or CMYK output.

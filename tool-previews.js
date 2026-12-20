@@ -73,6 +73,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Inspect the repair",
     ],
     "mesh-warping": ["Drag a control point", "Select the center point", "Bend the stripes", "Refine the curve"],
+    "photo-print-studio": ["Choose a photo", "Set print resolution", "Arrange copies", "Tile a poster"],
     "sensor-dust-remover": ["Scan the sky", "Check each mark", "Heal dust spots", "Review the result"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
@@ -773,6 +774,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         [8, 174, 42],
         [9, 174, 60],
       ];
+    };
+    features["photo-print-studio"] = () => {
+      const paper = rect(45, 5, 258, 154, white) + photo("alps");
+      const copies = [[8, 1], [166, 1], [8, 80], [166, 80]];
+      scene = g(paper, null, () => 1 - f(2.7, 3.4));
+      copies.forEach(([x,y], i) => {
+        scene += g(paper, () => "translate("+x+" "+y+") scale(.49)", () => f(2.8 + i*.48, 3.4 + i*.48) * (1-f(6,6.5)));
+      });
+      scene += g(paper, null, () => f(6,6.6)) +
+        g(path("M174 8V151 M54 78H294", white, 3), null, () => f(6.6,7.3)) +
+        label(38,174, "Size") + range(88,170,120,()=>.2+.7*f(1,2.6)) +
+        text(258,174,()=>f(6,6.4)>.5?"Poster":f(2.9,3.3)>.5?"4 prints":"300 PPI");
+      route = [[0,100,168],[1,112,168,1],[2.6,196,168],[3.2,82,51,1],[4.5,234,116],[6,254,174,1],[7.5,174,78],[9,281,141]];
     };
     features["sensor-dust-remover"] = () => {
       scene = photo("alps");

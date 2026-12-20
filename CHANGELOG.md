@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Print Studio
+
+Added physical print sizes, multiple copies, contact sheets, tiled poster printing and density-aware raster export.
+
 ## Unreleased — Sensor Dust Remover
 
 Added round shadow detection, repeated and reference spot review, four repair methods, reusable maps and per-photo or shared edits with ZIP export.

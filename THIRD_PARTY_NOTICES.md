@@ -46,3 +46,7 @@ The included JPEG and the demonstration in the preview use [Grand Central Termin
 ## Sensor Dust Remover
 
 The included JPEG and preview use [Delicate Arch](https://commons.wikimedia.org/wiki/File:Delicate_arch.jpg) by Philippe Lavoie, released by the author into the public domain. The demo simulates dust marks in the browser. See the [tool credits](./sensor-dust-remover/README.md#credits) for local dependencies.
+
+## Photo Print Studio
+
+The example and preview use the public domain photograph [Moraine Lake](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg) by Gorgo from the Saliency Map Generator assets. See [credits](./photo-print-studio/README.md#credits) for pdf-lib, JSZip, LibRaw and Manrope.

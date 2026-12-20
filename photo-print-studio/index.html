@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photo Print Studio | Photo Sizes, Contact Sheets & Poster PDFs</title>
+    <meta
+      name="description"
+      content="Print photos at exact sizes, arrange copies, make contact sheets and split posters across pages. Check PPI, crop and export PDF, JPEG or PNG free in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-print-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo printing technical reference"
+      href="https://opensource.photozonegraphy.com/photo-print-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-print-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Photo Print Studio | Photo Sizes, Contact Sheets & Poster PDFs" />
+    <meta
+      property="og:description"
+      content="Print photos at exact sizes, arrange copies, make contact sheets and split posters across pages. Check PPI, crop and export PDF, JPEG or PNG free in your browser."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-print-studio/preview.png"
+    />
+    <meta property="og:image:alt" content="Preview of a bordered photograph of Moraine Lake ready to print" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Photo Print Studio | Photo Sizes, Contact Sheets & Poster PDFs" />
+    <meta
+      name="twitter:description"
+      content="Print photos at exact sizes, arrange copies, make contact sheets and split posters across pages. Check PPI, crop and export PDF, JPEG or PNG free in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-print-studio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://opensource.photozonegraphy.com/photo-print-studio/#app",
+            "name": "Photo Print Studio",
+            "alternateName": "Photo Print Size Calculator, Contact Sheet Maker and Poster Tiler",
+            "description": "Print photos at exact sizes, arrange copies, make contact sheets and split posters across pages. Check PPI, crop and export PDF, JPEG or PNG free in your browser.",
+            "url": "https://opensource.photozonegraphy.com/photo-print-studio/",
+            "image": "https://opensource.photozonegraphy.com/photo-print-studio/preview.png",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "publisher": {
+              "@type": "Organization",
+              "name": "PhotoZone Graphy",
+              "url": "https://photozonegraphy.com/"
+            },
+            "featureList": [
+              "Exact physical dimensions and PPI calculator",
+              "32-photo contact sheets",
+              "Multiple copies per page",
+              "Tiled poster PDFs with overlap and page coordinates",
+              "Individual crop and rotation",
+              "Print borders, cut marks and captions",
+              "Trim and bleed boxes",
+              "JPEG and PNG density metadata",
+              "Local layout presets"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://opensource.photozonegraphy.com/photo-print-studio/#source",
+            "name": "PhotoZone Photo Print Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-print-studio",
+            "programmingLanguage": "JavaScript",
+            "license": "https://opensource.org/license/mit",
+            "url": "https://opensource.photozonegraphy.com/photo-print-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I print a photo at an exact size?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a photo, select Print and choose a finished size or enter dimensions in inches, centimeters or millimeters. Set bleed to zero unless your lab requests extra image beyond the trim. Export a PDF, select matching paper and print at Actual size or 100%. Disable fit, shrink and automatic border expansion. Edge-to-edge printing requires a compatible printer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many pixels do I need?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Multiply each dimension in inches by the requested pixels per inch. A 6 × 4 inch print at 300 PPI uses 1,800 × 1,200 pixels. Available detail shows how many source pixels fall within one inch after framing. Increasing export PPI resamples the image. Check your print provider’s requirements and inspect a test print."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I print several copies on a sheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Copies, select the finished size of each print and the larger sheet of paper. Set the margin and gap. Leave the copy count at zero to fill each sheet or enter a smaller count. Each source gets its own sheet. Leave space in the gaps and margins for cut marks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make a contact sheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Contact sheet and open a set of photographs. Adjust the grid, margins, order and captions. Select a photo in the sheet to edit its crop separately. Use Fit inside to show a complete image at 100% crop zoom. Check filename captions for private information before sharing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I assemble a tiled poster?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Poster. Set the finished poster dimensions, paper, printer margin and overlap. The overview shows the overlapping bands. Switch to Sheet preview to inspect each numbered page. Export all pages as a PDF. Check the 50 mm line with a ruler on sheets at least 90 mm wide. Trim to the image edges and align matching areas in row and column order."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files and limits apply?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open up to 32 photographs in JPEG, PNG, WebP, browser-supported AVIF and compatible camera RAW formats. Inputs are limited to 120 MB per file and 64 MP or 40 MP for RAW. Export up to 120 sheets with a limit of 32 MP and 16,000 pixels per side on each sheet. Use Poster for larger artwork. PDFs contain JPEG page images, with trim and bleed boxes for single prints. JPEG and PNG carry density metadata that some apps ignore."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What stays on my device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cropping, layout, color adjustments and file creation run in the browser. The example, scripts and font load with the page. Camera RAW files load a decoder on demand. Exports are flattened to RGB on the chosen paper color. Camera metadata and original profiles are omitted. Color on paper depends on your printer and paper. The standalone editor includes no analytics or upload service."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "PhotoZone Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Print Studio",
+                "item": "https://opensource.photozonegraphy.com/photo-print-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=1" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../pdf-compressor/vendor/pdf-lib.min.js"></script>
+    <script defer src="../film-negative-converter/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./render.js?v=1"></script>
+    <script defer src="./camera.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-print-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-print-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Print Studio</h1>
+          <p>Size a print, proof a collection or assemble a wall-sized poster.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo Print Studio" aria-busy="true">
+        <input
+          id="lm-file"
+          hidden
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp,image/avif,.cr2,.cr3,.nef,.arw,.rw2,.orf,.raf,.dng,.pef,.srw"
+        />
+        <input id="lm-recipe" hidden type="file" accept=".json" />
+        <div class="lm-bar">
+          <button type="button" id="lm-open" class="primary">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 17V4M7 9l5-5 5 5M3 15v6h18v-6" />
+            </svg>
+            Open photos
+          </button>
+          <button type="button" id="lm-example" class="">Example</button>
+          <button type="button" id="lm-clear" class="">Clear</button>
+          <div class="lm-gap lm-file">
+            <strong id="lm-name">Moraine Lake</strong>
+            <small id="lm-detail">Opening example…</small>
+          </div>
+          <button type="button" id="lm-undo" class="" aria-label="Undo" title="Undo">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2" />
+            </svg>
+          </button>
+          <button type="button" id="lm-redo" class="" aria-label="Redo" title="Redo">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M15 5l6 6-6 6m6-6H9a6 6 0 0 0-6 6v2" />
+            </svg>
+          </button>
+          <button type="button" id="lm-reset" class="">Reset</button>
+          <button type="button" id="lm-export" class="primary">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5" />
+            </svg>
+            Export
+          </button>
+        </div>
+        <div class="lm-layout">
+          <div class="lm-main">
+            <div class="lm-bar lm-views">
+              <div class="lm-group">
+                <button type="button" data-mode="print" aria-pressed="true">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M2 4H22V20H2Z M5 7h14v10H5z" />
+                  </svg>
+                  Print
+                </button>
+                <button type="button" data-mode="copies" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M2 3h8v8H2zM14 3h8v8h-8zM2 15h8v6H2zM14 15h8v6h-8z" />
+                  </svg>
+                  Copies
+                </button>
+                <button type="button" data-mode="contact" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M2 2h20v20H2zM9 2v20m6-20v20M2 9h20M2 15h20" />
+                  </svg>
+                  Contact sheet
+                </button>
+                <button type="button" data-mode="poster" aria-pressed="false">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="17"
+                    height="17"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M2 2h20v20H2zM2 12h20M12 2v20" />
+                  </svg>
+                  Poster
+                </button>
+              </div>
+              <span class="lm-gap"></span>
+              <button
+                type="button"
+                id="lm-expand"
+                class=""
+                title="Expand workspace"
+                aria-label="Expand workspace"
+                aria-pressed="false"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" />
+                </svg>
+              </button>
+            </div>
+            <div class="lm-stage" id="lm-stage">
+              <canvas
+                id="lm-canvas"
+                tabindex="0"
+                aria-label="Print preview. Drag a photo or use the Crop controls to position it."
+              ></canvas>
+              <div id="lm-wait" hidden>Processing</div>
+              <div id="lm-warning" hidden role="alert"></div>
+            </div>
+            <div class="lm-bar lm-tools">
+              <button type="button" id="lm-prev" class="" aria-label="Previous page">‹</button>
+              <span id="lm-page"></span>
+              <button type="button" id="lm-next" class="" aria-label="Next page">›</button>
+              <button type="button" id="lm-map" class="">Sheet preview</button>
+              <span class="lm-gap"></span>
+              <label class="lm-check">
+                <input type="checkbox" id="lm-grid" />
+                Thirds
+              </label>
+              <label class="lm-check">
+                <input type="checkbox" id="lm-safe" />
+                Safe area
+              </label>
+              <button
+                type="button"
+                id="lm-rotate"
+                class=""
+                aria-label="Rotate photo clockwise"
+                title="Rotate photo clockwise"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="17"
+                  height="17"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M20 12a8 8 0 1 1-3-6L20 9m-6 0h6V3" />
+                </svg>
+              </button>
+              <button type="button" id="lm-center" class="">Center</button>
+            </div>
+            <div class="lm-info">
+              <span id="lm-status" role="status">Drop photographs here or choose Open photos.</span>
+            </div>
+            <div class="lm-stats">
+              <div>
+                <small>Output sheet</small>
+                <strong id="lm-sheet">—</strong>
+              </div>
+              <div>
+                <small>Available detail</small>
+                <strong id="lm-sourcePpi">—</strong>
+              </div>
+              <div>
+                <small>Export pixels</small>
+                <strong id="lm-pixels">—</strong>
+              </div>
+            </div>
+            <div class="vp-strip">
+              <div id="lm-strip"></div>
+              <button type="button" id="lm-add" class="">+ Add photos</button>
+            </div>
+          </div>
+          <aside class="lm-side">
+            <div class="lm-group">
+              <button type="button" data-tab="size" aria-pressed="true">Layout</button>
+              <button type="button" data-tab="crop" aria-pressed="false">Crop</button>
+              <button type="button" data-tab="style" aria-pressed="false">Finish</button>
+              <button type="button" data-tab="queue" aria-pressed="false">Photos</button>
+            </div>
+            <div data-panel="size">
+              <div class="lm-head">
+                <h3 id="lm-title">Print size</h3>
+                <div class="lm-group">
+                  <button type="button" data-units="in" aria-pressed="true">in</button>
+                  <button type="button" data-units="cm" aria-pressed="false">cm</button>
+                  <button type="button" data-units="mm" aria-pressed="false">mm</button>
+                </div>
+              </div>
+              <div class="vp-options" data-modes="print copies poster">
+                <div class="vp-size">
+                  <label class="lm-select">
+                    Finished print
+                    <select id="lm-preset"></select>
+                  </label>
+                  <button
+                    type="button"
+                    id="lm-swappreset"
+                    class=""
+                    title="Swap width and height"
+                    aria-label="Swap Finished print dimensions"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      width="17"
+                      height="17"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"
+                    >
+                      <path d="M3 8h18m-5-5 5 5-5 5M21 16H3m5 5-5-5 5-5" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="lm-row">
+                  <label class="lm-select">
+                    Width
+                    <span class="vp-unit">mm</span>
+                    <input type="number" step="any" id="lm-width" />
+                  </label>
+                  <label class="lm-select">
+                    Height
+                    <span class="vp-unit">mm</span>
+                    <input type="number" step="any" id="lm-height" />
+                  </label>
+                </div>
+              </div>
+              <div class="vp-options" data-modes="print">
+                <label class="lm-select">
+                  Bleed per edge
+                  <span class="vp-unit">mm</span>
+                  <input type="number" step="any" id="lm-bleed" />
+                </label>
+              </div>
+              <div class="vp-options" data-modes="copies contact poster">
+                <div class="vp-size">
+                  <label class="lm-select">
+                    Paper
+                    <select id="lm-stock"></select>
+                  </label>
+                  <button
+                    type="button"
+                    id="lm-swapstock"
+                    class=""
+                    title="Swap width and height"
+                    aria-label="Swap Paper dimensions"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      width="17"
+                      height="17"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"
+                    >
+                      <path d="M3 8h18m-5-5 5 5-5 5M21 16H3m5 5-5-5 5-5" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="lm-row">
+                  <label class="lm-select">
+                    Width
+                    <span class="vp-unit">mm</span>
+                    <input type="number" step="any" id="lm-sw" />
+                  </label>
+                  <label class="lm-select">
+                    Height
+                    <span class="vp-unit">mm</span>
+                    <input type="number" step="any" id="lm-sh" />
+                  </label>
+                </div>
+                <label class="lm-select">
+                  Printer margin
+                  <span class="vp-unit">mm</span>
+                  <input type="number" step="any" id="lm-margin" />
+                </label>
+              </div>
+              <div class="vp-options" data-modes="contact">
+                <div class="lm-row">
+                  <label class="lm-select">
+                    Columns
+                    <input type="number" step="any" id="lm-columns" />
+                  </label>
+                  <label class="lm-select">
+                    Rows
+                    <input type="number" step="any" id="lm-rows" />
+                  </label>
+                </div>
+                <button id="lm-gridFit" type="button">Fit collection to one sheet</button>
+              </div>
+              <div class="vp-options" data-modes="copies">
+                <label class="lm-select">
+                  Copies per sheet · 0 fills the sheet
+                  <input type="number" step="any" id="lm-copies" />
+                </label>
+              </div>
+              <div class="vp-options" data-modes="copies contact">
+                <label class="lm-select">
+                  Gap
+                  <span class="vp-unit">mm</span>
+                  <input type="number" step="any" id="lm-gap" />
+                </label>
+              </div>
+              <div class="vp-options" data-modes="poster">
+                <label class="lm-select">
+                  Overlap
+                  <span class="vp-unit">mm</span>
+                  <input type="number" step="any" id="lm-overlap" />
+                </label>
+              </div>
+              <div class="vp-options" data-modes="poster copies">
+                <label class="lm-check">
+                  <input type="checkbox" id="lm-marks" />
+                  Include cut marks
+                </label>
+              </div>
+              <p id="lm-plan"></p>
+              <div class="vp-line">
+                <label class="lm-select">
+                  Export resolution (PPI)
+                  <input type="number" step="any" id="lm-ppi" />
+                </label>
+                <div class="lm-group">
+                  <button type="button" data-density="150" aria-pressed="true">150</button>
+                  <button type="button" data-density="200" aria-pressed="false">200</button>
+                  <button type="button" data-density="240" aria-pressed="false">240</button>
+                  <button type="button" data-density="300" aria-pressed="false">300</button>
+                  <button type="button" data-density="360" aria-pressed="false">360</button>
+                </div>
+              </div>
+              <div class="vp-check">
+                <strong id="lm-check"></strong>
+                <p id="lm-advice"></p>
+              </div>
+            </div>
+            <div data-panel="crop" hidden>
+              <h3>Frame this photo</h3>
+              <div class="lm-group">
+                <button type="button" data-fit="fill" aria-pressed="true">Fill frame</button>
+                <button type="button" data-fit="fit" aria-pressed="false">Fit inside</button>
+              </div>
+              <p>
+                Drag the image to reposition it. Scroll over it to zoom. Fit keeps the whole photo at 100%.
+              </p>
+              <label class="lm-slider">
+                Crop zoom
+                <output id="lm-zoomOut" for="lm-zoom">100%</output>
+                <input type="range" id="lm-zoom" min="100" max="400" step="1" value="100" data-unit="%" />
+              </label>
+              <label class="lm-slider">
+                Horizontal position
+                <output id="lm-xOut" for="lm-x">50%</output>
+                <input type="range" id="lm-x" min="0" max="100" step="1" value="50" data-unit="%" />
+              </label>
+              <label class="lm-slider">
+                Vertical position
+                <output id="lm-yOut" for="lm-y">50%</output>
+                <input type="range" id="lm-y" min="0" max="100" step="1" value="50" data-unit="%" />
+              </label>
+              <div class="lm-row">
+                <button type="button" id="lm-turnLeft" class="">Rotate left</button>
+                <button type="button" id="lm-turnRight" class="">Rotate right</button>
+                <button type="button" id="lm-mirror" class="">Flip</button>
+              </div>
+              <div class="lm-row">
+                <button type="button" id="lm-cropReset" class="">Reset crop</button>
+                <button type="button" id="lm-applyAll" class="">Copy crop to all</button>
+              </div>
+              <p id="lm-retained"></p>
+              <div class="vp-line">
+                <h3>Print size at native detail</h3>
+                <p id="lm-native"></p>
+                <button type="button" id="lm-natural" class="">Use native dimensions</button>
+              </div>
+            </div>
+            <div data-panel="style" hidden>
+              <h3>Paper and border</h3>
+              <div class="lm-row">
+                <label class="vp-color">
+                  Paper
+                  <input type="color" id="lm-paper" />
+                </label>
+                <label class="vp-color">
+                  Ink
+                  <input type="color" id="lm-ink" />
+                </label>
+              </div>
+              <div class="lm-group">
+                <button type="button" data-mat="white" aria-pressed="true">White</button>
+                <button type="button" data-mat="black" aria-pressed="false">Black</button>
+                <button type="button" data-mat="slate" aria-pressed="false">Slate</button>
+                <button type="button" data-mat="edge" aria-pressed="false">Borderless</button>
+              </div>
+              <label class="lm-slider">
+                Border
+                <output id="lm-borderOut" for="lm-border">5 mm</output>
+                <input type="range" id="lm-border" min="0" max="80" step="0.5" value="5" data-unit=" mm" />
+              </label>
+              <label class="lm-slider">
+                Inner rule
+                <output id="lm-lineOut" for="lm-line">0 mm</output>
+                <input type="range" id="lm-line" min="0" max="2" step="0.1" value="0" data-unit=" mm" />
+              </label>
+              <label class="lm-select">
+                Caption
+                <select id="lm-caption">
+                  <option value="none">None</option>
+                  <option value="name">Filename without extension</option>
+                  <option value="number">Sequence number</option>
+                  <option value="custom">Custom text per photo</option>
+                </select>
+              </label>
+              <label class="lm-select" id="lm-titleBox">
+                Selected photo caption
+                <input id="lm-captionText" type="text" maxlength="160" />
+              </label>
+              <label class="lm-slider">
+                Caption band
+                <output id="lm-bandOut" for="lm-band">10 mm</output>
+                <input type="range" id="lm-band" min="0" max="50" step="0.5" value="10" data-unit=" mm" />
+              </label>
+              <div class="vp-line">
+                <h3>Photo adjustments</h3>
+                <label class="lm-slider">
+                  Brightness
+                  <output id="lm-brightnessOut" for="lm-brightness">100%</output>
+                  <input
+                    type="range"
+                    id="lm-brightness"
+                    min="40"
+                    max="160"
+                    step="1"
+                    value="100"
+                    data-unit="%"
+                  />
+                </label>
+                <label class="lm-slider">
+                  Contrast
+                  <output id="lm-contrastOut" for="lm-contrast">100%</output>
+                  <input
+                    type="range"
+                    id="lm-contrast"
+                    min="40"
+                    max="160"
+                    step="1"
+                    value="100"
+                    data-unit="%"
+                  />
+                </label>
+                <label class="lm-slider">
+                  Saturation
+                  <output id="lm-colorOut" for="lm-color">100%</output>
+                  <input type="range" id="lm-color" min="0" max="180" step="1" value="100" data-unit="%" />
+                </label>
+                <label class="lm-check">
+                  <input type="checkbox" id="lm-mono" />
+                  Black and white
+                </label>
+                <button type="button" id="lm-neutral" class="">Reset adjustments</button>
+                <p>
+                  Finish settings apply to the set. Thirds, safe area and layout highlights stay out of
+                  exports.
+                </p>
+              </div>
+            </div>
+            <div data-panel="queue" hidden>
+              <h3>Print order</h3>
+              <p>Open up to 32 photos. Select one below or click a contact sheet frame to edit its crop.</p>
+              <div id="lm-list"></div>
+              <div class="lm-row">
+                <button type="button" id="lm-earlier" class="">Move up</button>
+                <button type="button" id="lm-later" class="">Move down</button>
+                <button type="button" id="lm-remove" class="">Remove</button>
+              </div>
+              <div class="vp-line">
+                <h3>Reusable layout</h3>
+                <p>
+                  Save sizes, colors, caption style and adjustments. Photo files, crops and personal text stay
+                  out of the preset.
+                </p>
+                <div class="lm-row">
+                  <button type="button" id="lm-saveProfile" class="">Save layout</button>
+                  <button type="button" id="lm-loadProfile" class="">Load layout</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <dialog id="lm-dialog" aria-labelledby="lm-heading">
+          <div class="lm-head">
+            <h2 id="lm-heading">Export for print</h2>
+            <button type="button" id="lm-close" class="" aria-label="Close">×</button>
+          </div>
+          <label class="lm-select">
+            Format
+            <select id="lm-format">
+              <option value="pdf">PDF · exact paper size</option>
+              <option value="jpeg">JPEG · print density</option>
+              <option value="png">PNG · lossless</option>
+            </select>
+          </label>
+          <label class="lm-select">
+            Pages
+            <select id="lm-which">
+              <option value="all">All pages</option>
+              <option value="current">Current sheet</option>
+            </select>
+          </label>
+          <label class="lm-slider">
+            JPEG quality
+            <output id="lm-qualityOut" for="lm-quality">97%</output>
+            <input type="range" id="lm-quality" min="70" max="100" step="1" value="97" data-unit="%" />
+          </label>
+          <p id="lm-summary"></p>
+          <p>
+            Print PDFs at Actual size or 100%. Turn off Fit to page in your print dialog. Choose paper that
+            can accommodate the requested margins.
+          </p>
+          <p id="lm-exportStatus" role="status"></p>
+          <progress id="lm-progress" value="0" max="1" hidden></progress>
+          <div class="lm-row"><button type="button" id="lm-download" class="primary">Download</button></div>
+        </dialog>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I print a photo at an exact size?</h2>
+          <p>
+            Open a photo, select Print and choose a finished size or enter dimensions in inches, centimeters
+            or millimeters. Set bleed to zero unless your lab requests extra image beyond the trim. Export a
+            PDF, select matching paper and print at Actual size or 100%. Disable fit, shrink and automatic
+            border expansion. Edge-to-edge printing requires a compatible printer.
+          </p>
+        </div>
+        <div>
+          <h2>How many pixels do I need?</h2>
+          <p>
+            Multiply each dimension in inches by the requested pixels per inch. A 6 × 4 inch print at 300 PPI
+            uses 1,800 × 1,200 pixels. Available detail shows how many source pixels fall within one inch
+            after framing. Increasing export PPI resamples the image. Check your print provider’s requirements
+            and inspect a test print.
+          </p>
+        </div>
+        <div>
+          <h2>How do I print several copies on a sheet?</h2>
+          <p>
+            Choose Copies, select the finished size of each print and the larger sheet of paper. Set the
+            margin and gap. Leave the copy count at zero to fill each sheet or enter a smaller count. Each
+            source gets its own sheet. Leave space in the gaps and margins for cut marks.
+          </p>
+        </div>
+        <div>
+          <h2>Can I make a contact sheet?</h2>
+          <p>
+            Choose Contact sheet and open a set of photographs. Adjust the grid, margins, order and captions.
+            Select a photo in the sheet to edit its crop separately. Use Fit inside to show a complete image
+            at 100% crop zoom. Check filename captions for private information before sharing.
+          </p>
+        </div>
+        <div>
+          <h2>How do I assemble a tiled poster?</h2>
+          <p>
+            Choose Poster. Set the finished poster dimensions, paper, printer margin and overlap. The overview
+            shows the overlapping bands. Switch to Sheet preview to inspect each numbered page. Export all
+            pages as a PDF. Check the 50 mm line with a ruler on sheets at least 90 mm wide. Trim to the image
+            edges and align matching areas in row and column order.
+          </p>
+        </div>
+        <div>
+          <h2>Which files and limits apply?</h2>
+          <p>
+            Open up to 32 photographs in JPEG, PNG, WebP, browser-supported AVIF and compatible camera RAW
+            formats. Inputs are limited to 120 MB per file and 64 MP or 40 MP for RAW. Export up to 120 sheets
+            with a limit of 32 MP and 16,000 pixels per side on each sheet. Use Poster for larger artwork.
+            PDFs contain JPEG page images, with trim and bleed boxes for single prints. JPEG and PNG carry
+            density metadata that some apps ignore.
+          </p>
+        </div>
+        <div>
+          <h2>What stays on my device?</h2>
+          <p>
+            Cropping, layout, color adjustments and file creation run in the browser. The example, scripts and
+            font load with the page. Camera RAW files load a decoder on demand. Exports are flattened to RGB
+            on the chosen paper color. Camera metadata and original profiles are omitted. Color on paper
+            depends on your printer and paper. The standalone editor includes no analytics or upload service.
+          </p>
+        </div>
+        <div>
+          <h2>PhotoZone Graphy Open Source</h2>
+          <p>
+            Open the
+            <a href="https://opensource.photozonegraphy.com/photo-print-studio/">standalone editor</a>
+            or review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-print-studio">
+              layout calculations, tests and hosting instructions
+            </a>
+            . The example uses
+            <a href="https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg">
+              Moraine Lake by Gorgo
+            </a>
+            , released into the public domain.
+          </p>
+          <p>
+            Select your best frames in
+            <a href="https://opensource.photozonegraphy.com/photo-culling/">Photo Culling</a>
+            or remove marks with
+            <a href="https://opensource.photozonegraphy.com/sensor-dust-remover/">Sensor Dust Remover</a>
+            before printing.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
