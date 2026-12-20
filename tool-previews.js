@@ -75,6 +75,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "mesh-warping": ["Drag a control point", "Select the center point", "Bend the stripes", "Refine the curve"],
     "photo-print-studio": ["Choose a photo", "Set print resolution", "Arrange copies", "Tile a poster"],
     "sensor-dust-remover": ["Scan the sky", "Check each mark", "Heal dust spots", "Review the result"],
+    "timelapse-deflicker": ["Open sequence", "Measure flicker", "Smooth exposure", "Export video"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -806,6 +807,16 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(42, 174, "Heal") + range(95, 170, 148, () => f(2, 6.8)) +
         text(270,174,()=>[2.4,4.4,6.4].filter(t=>f(t,t+.1)>.5).length+" / 3");
       route = [[0,132,170], ...routePoints, [7.4,167,112], [9.3,246,117]];
+    };
+    features["timelapse-deflicker"] = () => {
+      scene = photo("alps") +
+        g(rect(54,7,240,142,"#102038"),null,()=> (.25 + .16*Math.sin(12*f(0,1.5)+10*f(1.5,3.5))) * (1-f(3,5)))+
+        rect(54,98,240,52,"#102230")+
+        g(path("M63 124 L85 107 107 139 129 110 151 135 173 113 195 140 217 119 239 139 261 120 285 144","#ffc279",2), null,()=>1-.55*f(3,5))+
+        g(path("M63 117 L85 117 107 120 129 120 151 123 173 123 195 126 217 126 239 129 261 129 285 132","#55f6c3",3),null,()=>f(3,5))+
+        g(path("M64 101V147",white,1),()=>"translate("+(218*f(5,8.6))+" 0)")+
+        label(46,174,"Smooth") + range(112,170,112,()=>f(1.8,5)) + text(262,174,()=>f(5,6)>.5?"MP4":"EV")
+      route=[[0,78,65],[1.8,112,170,1],[5,224,170,1],[6,104,123],[8.5,280,129],[9,260,171,1]]
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

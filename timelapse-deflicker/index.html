@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Time-Lapse Deflicker | Smooth Exposure in Photo Sequences</title>
+    <meta
+      name="description"
+      content="Reduce exposure flicker across up to 300 photos. Compare frames, adjust exposure curves and export a JPEG or PNG sequence, MP4, WebM or CSV in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/timelapse-deflicker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Time-lapse technical reference"
+      href="https://opensource.photozonegraphy.com/timelapse-deflicker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/timelapse-deflicker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Time-Lapse Deflicker | Smooth Exposure in Photo Sequences" />
+    <meta
+      property="og:description"
+      content="Reduce exposure flicker across up to 300 photos. Compare frames, adjust exposure curves and export a JPEG or PNG sequence, MP4, WebM or CSV in your browser."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/timelapse-deflicker/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Time-lapse comparison and exposure curves for a simulated mountain sequence"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Time-Lapse Deflicker | Smooth Exposure in Photo Sequences" />
+    <meta
+      name="twitter:description"
+      content="Reduce exposure flicker across up to 300 photos. Compare frames, adjust exposure curves and export a JPEG or PNG sequence, MP4, WebM or CSV in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/timelapse-deflicker/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Time-Lapse Deflicker",
+            "url": "https://opensource.photozonegraphy.com/timelapse-deflicker/",
+            "description": "Reduce exposure flicker across up to 300 photos. Compare frames, adjust exposure curves and export a JPEG or PNG sequence, MP4, WebM or CSV in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/timelapse-deflicker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Exposure smoothing for up to 300 still frames",
+              "Region metering and scene boundaries",
+              "Reference matching, manual EV keyframes and highlight roll-off",
+              "Live split preview and exposure graph",
+              "Numbered JPEG or PNG sequences, MP4 and WebM on supported browsers, CSV report"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Time-Lapse Deflicker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/timelapse-deflicker",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/timelapse-deflicker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/timelapse-deflicker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I remove flicker from a time-lapse?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open 3 to 300 JPEG, PNG, WebP or browser-supported AVIF photos. Check their numeric filename order. Play the sequence, draw a metering area on a stable surface and compare both halves. Choose a wider radius to smooth slower changes. Export the corrected frames or a video."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I preserve a sunset or sunrise?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Follow gradual changes. It estimates the local exposure trend in stops. Exclude passing headlights from that estimate and start a new scene at a cut. Choose a constant target only when the lighting should stay fixed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the graph show?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The orange curve shows measured brightness. Green predicts brightness after the exposure adjustment. Highlight roll-off and clipping can change the rendered result. The example simulates exposure jumps and camera movement using one photograph."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the limits?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This tool adjusts overall exposure. Moving bands, lost highlights, camera shake and changing white balance need separate treatment. Develop RAW files first. Source images can be up to 32 megapixels each. Video requires matching aspect ratios and a supported browser encoder."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Time-Lapse Deflicker",
+                "item": "https://opensource.photozonegraphy.com/timelapse-deflicker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../film-negative-converter/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/timelapse-deflicker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/timelapse-deflicker">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Time-Lapse Deflicker</h1>
+          <p>Smooth exposure jumps between photos while keeping gradual shifts in light.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Time-lapse editor" aria-busy="true">
+        <input hidden id="tl-file" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" />
+        <div class="lm-bar">
+          <button type="button" id="tl-open" class="primary">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 16V3m-6 6 6-6 6 6M4 15v5h16v-5" />
+            </svg>
+            Open sequence
+          </button>
+          <button type="button" id="tl-demo" class="">Example</button>
+          <button type="button" id="tl-clear" class="">Clear</button>
+          <span class="lm-gap"></span>
+          <div class="lm-file">
+            <strong id="lm-name">Loading example…</strong>
+            <span id="lm-detail"></span>
+          </div>
+          <span class="lm-gap"></span>
+          <button type="button" id="tl-undo" class="">Undo</button>
+          <button type="button" id="tl-redo" class="">Redo</button>
+          <button type="button" id="tl-reset" class="">Reset</button>
+          <button type="button" id="tl-export" class="primary">Export</button>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-main">
+            <div class="tl-tools lm-row">
+              <button data-view="original">Original</button>
+              <button data-view="split">Compare</button>
+              <button data-view="corrected">Corrected</button>
+              <span class="lm-gap"></span>
+              <button type="button" id="tl-box" class="">Meter area</button>
+              <button type="button" id="tl-full" class="">Expand</button>
+            </div>
+            <div class="tl-stage" id="tl-stage">
+              <canvas
+                id="tl-screen"
+                aria-label="Sequence frame and draggable comparison"
+                tabindex="0"
+              ></canvas>
+              <span id="tl-before">Original</span>
+              <span id="tl-after">Corrected</span>
+            </div>
+            <div class="lm-row tl-transport">
+              <button id="tl-play" class="primary">▶ Play</button>
+              <button id="tl-prev" aria-label="Previous frame">❮</button>
+              <button id="tl-next" aria-label="Next frame">❯</button>
+              <strong id="tl-counter"></strong>
+              <input type="range" aria-label="Select frame" id="tl-position" min="1" step="1" value="1" />
+              <select id="tl-speed" aria-label="Preview speed">
+                <option value="2">2 fps</option>
+                <option value="4">4 fps</option>
+                <option value="8" selected>8 fps</option>
+                <option value="12">12 fps</option>
+                <option value="24">24 fps</option>
+              </select>
+            </div>
+            <div class="tl-plot">
+              <div class="lm-row">
+                <strong>Exposure · EV</strong>
+                <span class="tl-key">Original</span>
+                <span class="tl-key tl-green">Adjusted</span>
+                <span class="lm-gap"></span>
+                <span id="tl-measure"></span>
+              </div>
+              <canvas
+                id="tl-graph"
+                aria-label="Measured and predicted brightness in stops. Click to seek."
+              ></canvas>
+            </div>
+            <div class="tl-shelf" id="tl-strip" aria-label="Sequence thumbnails"></div>
+          </div>
+          <aside class="tl-aside">
+            <div class="tl-tabs">
+              <button data-pane="correct">Correct</button>
+              <button data-pane="frame">Frames</button>
+              <button data-pane="output">Export</button>
+            </div>
+            <div class="tl-panel" id="tl-correct">
+              <h2>Exposure smoothing</h2>
+              <div class="tl-presets">
+                <button data-preset="natural">Natural</button>
+                <button data-preset="sunset">Sunset</button>
+                <button data-preset="studio">Studio</button>
+                <button data-preset="strong">Strong</button>
+              </div>
+              <label class="tl-control">
+                Brightness target
+                <select id="tl-mode">
+                  <option value="smooth">Follow gradual changes</option>
+                  <option value="flat">Constant · sequence median</option>
+                  <option value="lock">Match reference frame</option>
+                  <option value="manual">Manual adjustments only</option>
+                </select>
+              </label>
+              <p id="tl-explain"></p>
+              <label class="tl-range">
+                Correction strength
+                <output id="tl-strengthOut"></output>
+                <input type="range" id="tl-strength" min="0" max="100" value="100" step="1" />
+              </label>
+              <label class="tl-range">
+                Smoothing radius
+                <output id="tl-radiusOut"></output>
+                <input type="range" id="tl-radius" min="1" max="90" value="8" step="1" />
+              </label>
+              <label class="tl-range">
+                Maximum correction
+                <output id="tl-limitOut"></output>
+                <input type="range" id="tl-limit" min="0" max="4" value="1.5" step="0.05" />
+              </label>
+              <hr />
+              <h2>Light metering</h2>
+              <label class="tl-control">
+                Measure
+                <select id="tl-method">
+                  <option value="trim">Trimmed log average</option>
+                  <option value="median">Median brightness</option>
+                  <option value="average">Mean luminance</option>
+                </select>
+              </label>
+              <div class="lm-row">
+                <button type="button" id="tl-select" class="">Draw area</button>
+                <button type="button" id="tl-center" class="">Center</button>
+                <button type="button" id="tl-whole" class="">Whole image</button>
+              </div>
+              <p id="tl-area"></p>
+              <label class="tl-range">
+                Highlight roll-off
+                <output id="tl-protectOut"></output>
+                <input type="range" id="tl-protect" min="0" max="100" value="45" step="1" />
+              </label>
+              <label class="tl-range">
+                Overall exposure
+                <output id="tl-biasOut"></output>
+                <input type="range" id="tl-bias" min="-3" max="3" value="0" step="0.05" />
+              </label>
+            </div>
+            <div class="tl-panel" id="tl-frame" hidden>
+              <h2>Frame adjustments</h2>
+              <strong id="tl-filename"></strong>
+              <p id="tl-info"></p>
+              <button type="button" id="tl-reference" class="">Match this frame</button>
+              <button type="button" id="tl-ignore" class="">Exclude from trend</button>
+              <button type="button" id="tl-cut" class="">Start new scene here</button>
+              <p>
+                Exclude a flash or headlight from the brightness estimate. The frame stays in the export.
+                Scene markers separate independent lighting changes.
+              </p>
+              <hr />
+              <h2>Exposure keyframes</h2>
+              <label class="tl-range">
+                Manual offset
+                <output id="tl-keyOut"></output>
+                <input type="range" id="tl-key" min="-3" max="3" value="0" step="0.05" />
+              </label>
+              <div class="lm-row">
+                <button type="button" id="tl-pin" class="">Set keyframe</button>
+                <button type="button" id="tl-unpin" class="">Remove keyframe</button>
+              </div>
+              <p>
+                Move the slider to set a keyframe. Offsets blend between markers and hold beyond the first and
+                last marker in each scene.
+              </p>
+              <div id="tl-markers" class="lm-row"></div>
+              <hr />
+              <h2>Sequence order</h2>
+              <label class="tl-control">
+                Arrange frames
+                <select id="tl-sort">
+                  <option value="natural">Filename · numeric</option>
+                  <option value="date">File modification time</option>
+                  <option value="input">Import order</option>
+                </select>
+              </label>
+              <button type="button" id="tl-reverse" class="">Reverse order</button>
+              <p>Reordering keeps keyframes and scene markers attached to their photos.</p>
+            </div>
+            <div class="tl-panel" id="tl-output" hidden>
+              <h2>Export sequence</h2>
+              <label class="tl-control">
+                Output
+                <select id="tl-format">
+                  <option value="zip">JPEG sequence · ZIP</option>
+                  <option value="png">PNG sequence · ZIP</option>
+                  <option value="mp4">MP4 video · H.264</option>
+                  <option value="webm">WebM video · VP9 / VP8</option>
+                  <option value="jpg">Current frame · JPEG</option>
+                  <option value="still">Current frame · PNG</option>
+                  <option value="csv">Exposure report · CSV</option>
+                </select>
+              </label>
+              <label class="tl-control">
+                Maximum long edge
+                <select id="tl-size">
+                  <option value="0">Original size</option>
+                  <option value="3840">3,840 px</option>
+                  <option value="1920">1,920 px</option>
+                  <option value="1280">1,280 px</option>
+                  <option value="960">960 px</option>
+                  <option value="640">640 px</option>
+                </select>
+              </label>
+              <label class="tl-range">
+                JPEG quality
+                <output id="tl-qualityOut"></output>
+                <input type="range" id="tl-quality" min="55" max="100" value="94" step="1" />
+              </label>
+              <label class="tl-control">
+                Video frame rate
+                <select id="tl-fps">
+                  <option value="24">24 fps</option>
+                  <option value="25">25 fps</option>
+                  <option value="30">30 fps</option>
+                  <option value="60">60 fps</option>
+                  <option value="15">15 fps</option>
+                  <option value="12">12 fps</option>
+                  <option value="8">8 fps</option>
+                  <option value="4">4 fps</option>
+                  <option value="1">1 fps</option>
+                </select>
+              </label>
+              <label class="tl-control">
+                Video bitrate
+                <select id="tl-rate">
+                  <option value="8">8 Mbps</option>
+                  <option value="16">16 Mbps</option>
+                  <option value="24">24 Mbps</option>
+                  <option value="4">4 Mbps</option>
+                  <option value="2">2 Mbps</option>
+                </select>
+              </label>
+              <label class="tl-check">
+                <input type="checkbox" id="tl-original" />
+                Bypass corrections
+              </label>
+              <p id="tl-estimate"></p>
+              <button type="button" id="tl-download" class="primary">Download</button>
+              <p>
+                Frames export in sequence order with numbered filenames. Transparent areas flatten onto black.
+                Check the result before removing your originals.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <div class="tl-bottom lm-row">
+          <span id="lm-status" role="status"></span>
+          <span class="lm-gap"></span>
+          <progress id="tl-progress" hidden></progress>
+          <button type="button" id="tl-cancel" class="">Cancel</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I remove flicker from a time-lapse?</h2>
+          <p>
+            Open 3 to 300 JPEG, PNG, WebP or browser-supported AVIF photos. Check their numeric filename
+            order. Play the sequence, draw a metering area on a stable surface and compare both halves. Choose
+            a wider radius to smooth slower changes. Export the corrected frames or a video.
+          </p>
+        </div>
+        <div>
+          <h2>How can I preserve a sunset or sunrise?</h2>
+          <p>
+            Use Follow gradual changes. It estimates the local exposure trend in stops. Exclude passing
+            headlights from that estimate and start a new scene at a cut. Choose a constant target only when
+            the lighting should stay fixed.
+          </p>
+        </div>
+        <div>
+          <h2>What does the graph show?</h2>
+          <p>
+            The orange curve shows measured brightness. Green predicts brightness after the exposure
+            adjustment. Highlight roll-off and clipping can change the rendered result. The example simulates
+            exposure jumps and camera movement using one photograph.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            This tool adjusts overall exposure. Moving bands, lost highlights, camera shake and changing white
+            balance need separate treatment. Develop RAW files first. Source images can be up to 32 megapixels
+            each. Video requires matching aspect ratios and a supported browser encoder.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            Processing happens in this tab. Downloads use your device. The CSV contains source filenames.
+            Clear the project when you finish on a shared device.
+          </p>
+          <p>
+            Start with
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            or prepare RAW photos in
+            <a href="https://photozonegraphy.com/tools/image-converter">Image Converter</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/timelapse-deflicker">
+              MIT-licensed editor, metering algorithm and tests
+            </a>
+            , run the
+            <a href="https://opensource.photozonegraphy.com/timelapse-deflicker/">standalone tool</a>
+            or host it with the shared assets. The demo uses
+            <a href="https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg">
+              Moraine Lake by Gorgo
+            </a>
+            , released into the public domain.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

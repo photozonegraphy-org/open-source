@@ -50,3 +50,7 @@ The included JPEG and preview use [Delicate Arch](https://commons.wikimedia.org/
 ## Photo Print Studio
 
 The example and preview use the public domain photograph [Moraine Lake](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg) by Gorgo from the Saliency Map Generator assets. See [credits](./photo-print-studio/README.md#credits) for pdf-lib, JSZip, LibRaw and Manrope.
+
+## Time-Lapse Deflicker
+
+The simulated sequence and preview use the public domain photograph [Moraine Lake](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg) by Gorgo. See [credits](./timelapse-deflicker/README.md#credits) for the shared video encoder, fonts and ZIP dependency.

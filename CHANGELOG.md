@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Time-Lapse Deflicker
+
+Added region-based exposure smoothing for photo sequences with keyframes, scene markers, a split preview, corrected stills, CSV, ZIP and optional video export.
+
 ## Unreleased — Photo Print Studio
 
 Added physical print sizes, multiple copies, contact sheets, tiled poster printing and density-aware raster export. The searchable gallery pairs 24 frame designs with 16 palettes and 20 formats. Added favorites, individual copy editing, enlarged previews and draggable logos.

@@ -1,0 +1,10 @@
+# PhotoZone Time-Lapse Deflicker
+
+[Standalone editor](https://opensource.photozonegraphy.com/timelapse-deflicker/) · [Website edition](https://photozonegraphy.com/tools/timelapse-deflicker) · [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/timelapse-deflicker)
+
+Reduce frame-to-frame changes in exposure in a still-photo sequence. Open 3 to 300 JPEG, PNG, WebP or browser-supported AVIF photos. Process RAW images first. The example simulates a camera move and exposure changes from a single photograph.
+
+- Draw a metering rectangle on a stable surface. Choose a trimmed log average, median brightness or mean luminance. Compare the measured and predicted EV curves. Drag the split view to inspect the correction.
+- Follow a gradual change in lighting, match the scene median or lock exposure to a reference frame. Set manual exposure keyframes, define separate scenes, exclude transient flashes from the trend and control the maximum correction and highlight roll-off.
+- Save numbered JPEG or PNG frames with an exposure report in a ZIP, one current frame, a CSV or a silent video. MP4 and WebM need a compatible browser encoder and matching output dimensions.
+- Photos are processed locally. The website edition offers optional Save to Cloud for the chosen export. Filenames are included in the CSV. Changes last only for the session.
