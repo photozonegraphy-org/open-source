@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — JSON Workbench
+
+Added JSON Workbench with local validation, formatting, JSON Pointer navigation, key redaction, change lists and JSON patch, CSV, JSON Lines and TypeScript exports.
+
 ## Unreleased — Double Exposure Studio
 
 Added Double Exposure Studio with 13 blend modes, tonal masks, brush editing and high-resolution export. Added a fallback image decoder to eight other photo tools and support for unlabelled JPEG files in Photo Mosaic.

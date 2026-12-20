@@ -289,6 +289,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Move through the scene",
       "Export the animation",
     ],
+    "json-workbench": ["Paste API data", "Format JSON", "Compare values", "Copy patch"],
     "api-key-generator": [
       "Generate a one-time key",
       "Choose the key length",
@@ -1955,6 +1956,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         [7, 84, 122, 1],
         [9, 282, 150],
       ];
+    };
+    features["json-workbench"] = () => {
+      scene=rect(34,8,280,144,"#102738",7);
+      const formatted=()=>f(1.1,3);
+      scene+=text(50,32,"{",15,"#ffffff");
+      ["id","active","limit","region"].forEach((key,i)=>{
+        const y=51+i*21;
+        scene+=g(text(0,0,'"'+key+'":',12,"#83cdff")+text(83,0,()=>i===2&&f(3.9,4.5)>.5?"50":["104,","true,","20",'"EU"'][i]+(i===2?",":""),12,"#80e3c3"),()=>"translate("+(50+18*formatted())+" "+y+")");
+      });
+      scene+=text(50,139,"}",15,"#ffffff")+g(label(218,94,"Updated"),null,()=>f(4.1,4.5));
+      scene+=label(40,176,"Format")+label(148,176,"Diff")+label(242,176,"Copy");
+      route=[[0,58,42],[1.3,70,169,1],[3.9,160,169,1],[5,168,93],[7,260,169,1]];
     };
     features["api-key-generator"] = () => {
       frame = 5.5;

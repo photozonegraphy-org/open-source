@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free JSON Formatter, Validator and Diff Checker | PhotoZone</title>
+    <meta
+      name="description"
+      content="Format and compare JSON, find duplicate keys, mask selected fields and export CSV, JSON Lines, TypeScript or a JSON patch. Runs locally in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/json-workbench/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="JSON Workbench reference"
+      href="https://opensource.photozonegraphy.com/json-workbench/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/json-workbench/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free JSON Formatter, Validator and Diff Checker | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Format and compare JSON, find duplicate keys, mask selected fields and export CSV, JSON Lines, TypeScript or a JSON patch. Runs locally in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/json-workbench/preview.png" />
+    <meta property="og:image:alt" content="An API response formatted in JSON Workbench" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free JSON Formatter, Validator and Diff Checker | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Format and compare JSON, find duplicate keys, mask selected fields and export CSV, JSON Lines, TypeScript or a JSON patch. Runs locally in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/json-workbench/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "JSON Workbench",
+            "url": "https://opensource.photozonegraphy.com/json-workbench/",
+            "description": "Format and compare JSON, find duplicate keys, mask selected fields and export CSV, JSON Lines, TypeScript or a JSON patch. Runs locally in your browser.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/json-workbench/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Format or minify JSON without rounding numbers",
+              "Validate JSON and JSON Lines with line and column feedback",
+              "Compare two documents and download a patch",
+              "Extract nested fields and redact values by key",
+              "Export CSV, TypeScript and JSON Lines"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "JSON Workbench",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/json-workbench",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/json-workbench/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/json-workbench/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I compare two API responses?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paste one response into Input A and another into Input B, or open two UTF-8 files together. Diff A → B shows additions, removals and replacements. Copy or download the patch to transform the selected part of A into the corresponding part of B. Object order is ignored. Arrays are compared by position and different number spellings count as changes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I extract a nested field or convert JSON to CSV?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Explore and click a field, or enter a JSON Pointer such as /orders/0. Escape a slash with ~1 and a tilde with ~0. CSV accepts an object or an array of objects. Nested objects become JSON cells. Null and missing values become blank cells. Formula-like text gets a leading apostrophe."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does formatting change large numbers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The formatter keeps numeric tokens as written, including long IDs, decimal places and exponents. Other programs may round them when reading your export. Duplicate keys are flagged instead of silently replacing earlier values. Choose Compact under Indent to minify."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files can I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JSON or JSON Lines up to 2 MiB per input, 75,000 values and 100 nesting levels. Choose JSON Lines for one record per line. JSONL export writes one line per array item. TypeScript infers a draft type from the selected sample. Review it against your API contract."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "JSON Workbench",
+                "item": "https://opensource.photozonegraphy.com/json-workbench/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/json-workbench">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/json-workbench">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>JSON Workbench</h1>
+          <p>Format, compare and extract data from API responses.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="JSON Workbench">
+        <input
+          id="jw-file"
+          hidden
+          type="file"
+          accept=".json,.jsonl,.ndjson,.txt,application/json,text/plain"
+          multiple
+        />
+        <div class="lm-bar">
+          <button id="jw-open" class="primary">
+            <svg
+              aria-hidden="true"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M3 19V5h7l2 3h9v4M3 19l3-8h16l-3 8z" />
+            </svg>
+            Open files
+          </button>
+          <button id="jw-example">Example</button>
+          <button id="jw-clear">Clear all</button>
+          <span class="lm-gap"></span>
+          <label class="jw-choice">
+            Indent
+            <select id="jw-indent">
+              <option value="2">2 spaces</option>
+              <option value="4">4 spaces</option>
+              <option value="tab">Tabs</option>
+              <option value="0">Compact</option>
+            </select>
+          </label>
+          <label>
+            <input id="jw-sort" type="checkbox" />
+            Sort keys
+          </label>
+          <label>
+            <input id="jw-mask" type="checkbox" />
+            Redact fields
+          </label>
+          <button id="jw-expand">Expand</button>
+        </div>
+        <div id="jw-privacy" hidden>
+          <label for="jw-keys">Field names to redact</label>
+          <input
+            id="jw-keys"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            value="password, secret, token, access_token, refresh_token, api_key, authorization, cookie, email, phone"
+          />
+          <small>
+            Comma-separated names. Only matching fields are replaced in the output. Check it before sharing.
+            Inputs stay visible.
+          </small>
+        </div>
+        <div class="jw-work">
+          <div class="jw-side">
+            <div class="jw-head">
+              <button data-doc="0">Input A</button>
+              <button data-doc="1">Input B</button>
+              <button id="jw-swap" title="Swap A and B" aria-label="Swap A and B">⇄</button>
+              <span class="lm-gap"></span>
+              <select aria-label="Input format" id="jw-format">
+                <option value="json">JSON</option>
+                <option value="lines">JSON Lines</option>
+              </select>
+            </div>
+            <div class="jw-editor">
+              <pre id="jw-numbers" aria-hidden="true"></pre>
+              <textarea
+                id="jw-input"
+                aria-label="JSON input"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                wrap="off"
+                placeholder="Paste JSON or drop a file here"
+              ></textarea>
+            </div>
+            <div class="jw-foot">
+              <span id="jw-valid" role="status"></span>
+              <button id="jw-locate" hidden>Go to error</button>
+              <span class="lm-gap"></span>
+              <span id="jw-pos"></span>
+            </div>
+          </div>
+          <div class="jw-side">
+            <div class="jw-head" id="jw-tabs">
+              <button data-mode="json">JSON</button>
+              <button data-mode="tree">Explore</button>
+              <button data-mode="diff">Diff A → B</button>
+              <button data-mode="csv">CSV</button>
+              <button data-mode="types">TypeScript</button>
+              <button data-mode="lines">JSONL</button>
+            </div>
+            <div id="jw-display" tabindex="0" role="region" aria-label="Output preview"></div>
+            <div class="jw-foot">
+              <span id="jw-info"></span>
+              <span class="lm-gap"></span>
+              <button id="jw-copy">Copy</button>
+              <button id="jw-download" class="primary">Download</button>
+            </div>
+          </div>
+        </div>
+        <div class="jw-path">
+          <label for="jw-path">JSON Pointer</label>
+          <input
+            id="jw-path"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Entire document  ·  try /orders/0"
+          />
+          <button id="jw-parent">Up</button>
+          <button id="jw-root">Root</button>
+          <button id="jw-link">Copy path</button>
+        </div>
+        <div class="jw-bottom">
+          <span id="lm-status" role="status">Open up to two files, or paste into either input.</span>
+          <span id="jw-meta"></span>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I compare two API responses?</h2>
+          <p>
+            Paste one response into Input A and another into Input B, or open two UTF-8 files together. Diff A
+            → B shows additions, removals and replacements. Copy or download the patch to transform the
+            selected part of A into the corresponding part of B. Object order is ignored. Arrays are compared
+            by position and different number spellings count as changes.
+          </p>
+        </div>
+        <div>
+          <h2>Can I extract a nested field or convert JSON to CSV?</h2>
+          <p>
+            Choose Explore and click a field, or enter a JSON Pointer such as /orders/0. Escape a slash with
+            ~1 and a tilde with ~0. CSV accepts an object or an array of objects. Nested objects become JSON
+            cells. Null and missing values become blank cells. Formula-like text gets a leading apostrophe.
+          </p>
+        </div>
+        <div>
+          <h2>Does formatting change large numbers?</h2>
+          <p>
+            The formatter keeps numeric tokens as written, including long IDs, decimal places and exponents.
+            Other programs may round them when reading your export. Duplicate keys are flagged instead of
+            silently replacing earlier values. Choose Compact under Indent to minify.
+          </p>
+        </div>
+        <div>
+          <h2>Which files can I use?</h2>
+          <p>
+            Use JSON or JSON Lines up to 2 MiB per input, 75,000 values and 100 nesting levels. Choose JSON
+            Lines for one record per line. JSONL export writes one line per array item. TypeScript infers a
+            draft type from the selected sample. Review it against your API contract.
+          </p>
+        </div>
+        <div>
+          <h2>What happens to my data?</h2>
+          <p>
+            The workbench processes documents in memory. It has no Cloud save, history or upload service. Use
+            Clear all before leaving a shared device. Redaction only matches listed field names, including
+            variations in case, spaces, hyphens and underscores. It cannot identify every secret. Review the
+            output and avoid pasting live credentials.
+          </p>
+          <p>
+            Related tool ·
+            <a href="https://photozonegraphy.com/tools/api-key-generator">API Key Generator</a>
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/json-workbench">
+              MIT-licensed project
+            </a>
+            includes the parser, comparison engine, exporters and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/json-workbench/">standalone edition</a>
+            or self-host the files with the shared styles and font. No third-party parsing service or AI model
+            is needed.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

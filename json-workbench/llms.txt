@@ -1,0 +1,9 @@
+# JSON Workbench by PhotoZone Graphy
+
+- Website https://photozonegraphy.com/tools/json-workbench
+- Standalone https://opensource.photozonegraphy.com/json-workbench/
+- Source and MIT license https://github.com/photozonegraphy-org/open-source/tree/main/json-workbench
+
+Free browser developer tool for validating and formatting JSON and JSON Lines. Compare API responses, inspect nested fields with JSON Pointer and download add, remove and replace operations as a patch. Redact selected fields by name. Export JSON, CSV, JSON Lines and draft TypeScript types. Processing is local. The workbench does not upload or persist documents.
+
+Up to two UTF-8 files of 2 MiB each. Up to 75,000 values per input and 100 levels of nesting. Duplicate keys are rejected. Numeric tokens retain their exact spelling. Arrays are compared by index. Review masked output before sharing. The field filter does not detect all secrets.
