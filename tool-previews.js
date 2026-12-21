@@ -92,6 +92,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-workbench": ["Crop photo", "Resize", "Edit colors", "Compress"],
     "before-after-slider": ["Add photos", "Align", "Slide", "Export"],
     "social-image-resizer": ["Drop photo", "Frame subject", "Resize all", "Download ZIP"],
+    "photo-collage-maker": ["Add photos", "Find layout", "Adjust crop", "Save collage"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
@@ -1070,6 +1071,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       });
       scene += text(172, 170, () => t>4 ? "Download ZIP" : "One photo · 32 sizes", 13);
       route = [[0,40,112],[1,74,53,1],[2,169,54],[3,261,71,1],[5,165,168,1],[7,280,112]];
+    };
+    features["photo-collage-maker"] = () => {
+      scene = rect(31, 3, 280, 143, "#edf2f6", 6);
+      const wide = 130 + 22 * Math.sin(t * 1.2);
+      [[38,10,wide,129],[44+wide,10,260-wide,61],[44+wide,77,260-wide,62]].forEach(([x,y,w,h],i) => {
+        const tile = rect(x,y,w,h,["#62aed1","#efb48d","#8a91be"][i],3)
+          + rect(x+w*.68,y+h*.19,16,16,"#fff2c2",9)
+          + rect(x,y+h*.65,w,h*.35,["#237258","#975550","#404d75"][i],1);
+        scene += g(tile, () => "translate(0 "+20*(1-f(i*.6,i*.6+.5))+")", () => f(i*.6,i*.6+.5));
+      });
+      scene += text(171,170,()=>t>4?"Save collage":"Auto layout",13);
+      route = [[0,23,98],[1,100,58,1],[2,250,28],[3,250,93],[4,137,53,1],[6,175,167,1]];
     };
     features["photo-proof-gallery"] = () => {
       scene = rect(18, 6, 310, 142, "#122633", 7) + text(34, 28, "CLIENT PROOFS", 11, white, "start");

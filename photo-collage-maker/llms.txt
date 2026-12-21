@@ -1,0 +1,9 @@
+# PhotoZone Photo Collage Maker
+
+- [Standalone tool](https://opensource.photozonegraphy.com/photo-collage-maker/)
+- [Website edition](https://photozonegraphy.com/tools/photo-collage-maker)
+- [Source code, license and documentation](https://github.com/photozonegraphy-org/open-source/tree/main/photo-collage-maker)
+
+Free browser-based collage editor for combining up to 20 JPEG, PNG or WebP photos into one image. Drop, paste or select photos. Choose automatic layout, grid, lead left, lead top, side by side or stack. Auto compares frame proportions to reduce cropping while preserving order. Subjects can be repositioned manually.
+
+Swap and reorder photos, edit individual crops, zoom, rotate, mirror, fit whole photos, control margins and corners, add captions or show filenames. Export JPEG, PNG or WebP up to 24 megapixels. Transparent backgrounds require PNG or WebP. Downloads run locally without sign-in. Optional Save to Cloud on the website edition sends the rendered collage to PhotoZone Cloud. Changes are held in memory for the current page session.

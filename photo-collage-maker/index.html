@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo Collage Maker | Combine up to 20 Photos | PhotoZone</title>
+    <meta
+      name="description"
+      content="Make a photo collage online. Arrange up to 20 photos with automatic layouts, adjustable grids, individual crops and captions. Download JPEG, PNG or WebP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-collage-maker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo collage technical reference"
+      href="https://opensource.photozonegraphy.com/photo-collage-maker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-collage-maker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo Collage Maker | Combine up to 20 Photos | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Make a photo collage online. Arrange up to 20 photos with automatic layouts, adjustable grids, individual crops and captions. Download JPEG, PNG or WebP."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-collage-maker/preview.png"
+    />
+    <meta property="og:image:alt" content="A four-photo collage with layout and framing controls" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Collage Maker | Combine up to 20 Photos | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Make a photo collage online. Arrange up to 20 photos with automatic layouts, adjustable grids, individual crops and captions. Download JPEG, PNG or WebP."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-collage-maker/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Collage Maker",
+            "url": "https://opensource.photozonegraphy.com/photo-collage-maker/",
+            "description": "Make a photo collage online. Arrange up to 20 photos with automatic layouts, adjustable grids, individual crops and captions. Download JPEG, PNG or WebP.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-collage-maker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Up to 20 photos",
+              "Six responsive layouts",
+              "Reframe and swap",
+              "Captions and file names",
+              "Custom canvas up to 24 MP",
+              "JPEG, PNG and WebP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Collage Maker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-collage-maker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/photo-collage-maker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-collage-maker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I combine several photos into one image?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Drop up to 20 JPEG, PNG or WebP images, paste from your clipboard or use Add photos. Your first import replaces the example. Later imports add to the collage. Auto compares layouts that keep your photo order and favors frames that require less cropping."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I keep the whole photo visible?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select a photo and choose Fit whole photo. Apply fit to all repeats the choice across the collage. The paper color fills any unused space. For transparent margins, select Transparent and use PNG or WebP. JPEG always uses solid paper."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I swap or reframe photos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Reframe mode drag the image inside a frame or use the arrow keys. Shift makes larger moves. In Swap mode tap two frames or drag one onto another. Earlier and Later also change the order. Use Preview to see the collage without selection marks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What sizes can I export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a preset or enter 320 to 8,000 pixels per side, up to 24 megapixels. Download renders from the original photos. Enlargement warnings indicate when a crop needs more pixels than its source contains. Preview and export can differ slightly in sharpness."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where do my photos go?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The browser processes your photos on this device. No account is needed to download. The website edition can send the finished collage to PhotoZone Cloud when you select Save to Cloud. Clear releases the current photos and their undo history."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What files can I add?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use still photos up to 32 megapixels, 12,000 pixels per side and 40 MiB each. The set can contain up to 200 MiB of source files. Smaller images and canvas sizes use less memory on phones. Replacing a photo or adding a new batch starts a new undo history."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Collage Maker",
+                "item": "https://opensource.photozonegraphy.com/photo-collage-maker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-collage-maker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-collage-maker">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Collage Maker</h1>
+          <p>Combine photos into one image. Choose a layout, fine-tune each frame and save the result.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo Collage Maker">
+        <div class="lm-bar">
+          <button class="primary" id="pc-open">Add photos</button>
+          <input id="pc-file" type="file" hidden multiple accept="image/jpeg,image/png,image/webp" />
+          <button id="pc-example">Example</button>
+          <button id="pc-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <button id="pc-undo" title="Ctrl or Command + Z">Undo</button>
+          <button id="pc-redo">Redo</button>
+          <button id="pc-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="pc-download">Download JPEG</button>
+        </div>
+        <div id="pc-work">
+          <div id="pc-center">
+            <div class="pc-row" id="pc-top">
+              <strong id="pc-count">Photos</strong>
+              <span class="lm-gap"></span>
+              <button id="pc-pan" aria-pressed="true">Reframe</button>
+              <button id="pc-swap" aria-pressed="false">Swap</button>
+              <button id="pc-preview">Preview</button>
+            </div>
+            <div id="pc-stage">
+              <canvas
+                tabindex="0"
+                id="pc-board"
+                aria-label="Collage. Drag to reframe. Use arrow keys for precise moves."
+              ></canvas>
+              <button id="pc-empty">Drop photos here or choose files</button>
+            </div>
+            <div class="pc-row" id="pc-note">
+              <span id="pc-status" role="status"></span>
+              <span class="lm-gap"></span>
+              <strong id="pc-size"></strong>
+            </div>
+            <div id="pc-thumbs" aria-label="Photos in layout order"></div>
+            <div class="pc-row" id="pc-actions">
+              <span id="pc-photo"></span>
+              <span class="lm-gap"></span>
+              <button id="pc-up">Earlier</button>
+              <button id="pc-down">Later</button>
+              <button id="pc-replace">Replace</button>
+              <button id="pc-remove">Remove</button>
+              <input type="file" hidden id="pc-new" accept="image/jpeg,image/png,image/webp" />
+            </div>
+          </div>
+          <aside id="pc-controls">
+            <section>
+              <div class="pc-row">
+                <h2>Layout</h2>
+                <button id="pc-shuffle">Shuffle photos</button>
+              </div>
+              <div id="pc-layout" aria-label="Layout styles"></div>
+              <label id="pc-columns">
+                Columns
+                <select id="pc-cols"></select>
+              </label>
+              <label id="pc-feature">
+                Lead photo
+                <output id="pc-leadVal"></output>
+                <input type="range" min="30" max="70" id="pc-lead" />
+              </label>
+              <label>
+                Canvas
+                <select id="pc-preset">
+                  <option value="2400x1800">Landscape · 4:3</option>
+                  <option value="2000x2000">Square · 1:1</option>
+                  <option value="1080x1350">Portrait post · 4:5</option>
+                  <option value="1080x1920">Story · 9:16</option>
+                  <option value="1920x1080">Widescreen · 16:9</option>
+                  <option value="3000x2000">Photo · 3:2</option>
+                  <option value="2480x3508">A4 · 300 pixels per inch</option>
+                  <option value="custom">Custom pixels</option>
+                </select>
+              </label>
+              <div class="pc-pair">
+                <label>
+                  Width (px)
+                  <input type="number" min="320" max="8000" id="pc-w" />
+                </label>
+                <label>
+                  Height (px)
+                  <input type="number" min="320" max="8000" id="pc-h" />
+                </label>
+              </div>
+              <div id="pc-warning" role="alert"></div>
+              <div class="pc-pair">
+                <label>
+                  Gap
+                  <output id="pc-gapVal"></output>
+                  <input type="range" min="0" id="pc-gap" />
+                </label>
+                <label>
+                  Margin
+                  <output id="pc-marginVal"></output>
+                  <input type="range" min="0" id="pc-margin" />
+                </label>
+              </div>
+              <label>
+                Corners
+                <output id="pc-radiusVal"></output>
+                <input type="range" min="0" id="pc-radius" />
+              </label>
+              <div class="pc-row">
+                <label class="pc-check">
+                  Paper
+                  <input type="color" id="pc-bg" />
+                </label>
+                <label class="pc-check">
+                  <input id="pc-alpha" type="checkbox" />
+                  Transparent
+                </label>
+              </div>
+            </section>
+            <section id="pc-selected">
+              <div class="pc-row">
+                <h2 id="pc-current">Selected photo</h2>
+                <button id="pc-reset">Reset crop</button>
+              </div>
+              <div class="pc-pair">
+                <button id="pc-fill">Fill frame</button>
+                <button id="pc-fit">Fit whole photo</button>
+              </div>
+              <label>
+                Zoom
+                <output id="pc-zoomVal"></output>
+                <input id="pc-zoom" type="range" min="100" max="400" />
+              </label>
+              <div class="pc-row">
+                <button id="pc-rotate">Rotate 90°</button>
+                <button id="pc-flip">Mirror</button>
+                <button id="pc-every">Apply fit to all</button>
+              </div>
+              <label>
+                Caption
+                <input
+                  type="text"
+                  maxlength="100"
+                  placeholder="Optional text on this photo"
+                  id="pc-caption"
+                />
+              </label>
+              <label>
+                Labels
+                <select id="pc-label">
+                  <option value="manual">Custom captions</option>
+                  <option value="file">File names</option>
+                  <option value="number">Sequence numbers</option>
+                  <option value="off">Hide all</option>
+                </select>
+              </label>
+            </section>
+            <section>
+              <h2>Export</h2>
+              <label>
+                File name
+                <input type="text" id="pc-name" maxlength="80" value="collage" />
+              </label>
+              <label>
+                Format
+                <select id="pc-format">
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG · lossless</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label id="pc-compress">
+                Quality
+                <output id="pc-qualityVal"></output>
+                <input type="range" min="1" max="100" id="pc-quality" />
+              </label>
+              <p id="pc-report"></p>
+            </section>
+          </aside>
+        </div>
+        <dialog id="pc-dialog" aria-label="Clean preview">
+          <canvas id="pc-clean"></canvas>
+          <button id="pc-close">Close preview</button>
+        </dialog>
+        <dialog id="pc-progress" aria-label="Processing">
+          <strong id="pc-task" role="status"></strong>
+          <progress id="pc-meter" aria-label="Progress"></progress>
+          <button id="pc-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I combine several photos into one image?</h2>
+          <p>
+            Drop up to 20 JPEG, PNG or WebP images, paste from your clipboard or use Add photos. Your first
+            import replaces the example. Later imports add to the collage. Auto compares layouts that keep
+            your photo order and favors frames that require less cropping.
+          </p>
+        </div>
+        <div>
+          <h2>How can I keep the whole photo visible?</h2>
+          <p>
+            Select a photo and choose Fit whole photo. Apply fit to all repeats the choice across the collage.
+            The paper color fills any unused space. For transparent margins, select Transparent and use PNG or
+            WebP. JPEG always uses solid paper.
+          </p>
+        </div>
+        <div>
+          <h2>How do I swap or reframe photos?</h2>
+          <p>
+            In Reframe mode drag the image inside a frame or use the arrow keys. Shift makes larger moves. In
+            Swap mode tap two frames or drag one onto another. Earlier and Later also change the order. Use
+            Preview to see the collage without selection marks.
+          </p>
+        </div>
+        <div>
+          <h2>What sizes can I export?</h2>
+          <p>
+            Choose a preset or enter 320 to 8,000 pixels per side, up to 24 megapixels. Download renders from
+            the original photos. Enlargement warnings indicate when a crop needs more pixels than its source
+            contains. Preview and export can differ slightly in sharpness.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            The browser processes your photos on this device. No account is needed to download. The website
+            edition can send the finished collage to PhotoZone Cloud when you select Save to Cloud. Clear
+            releases the current photos and their undo history.
+          </p>
+        </div>
+        <div>
+          <h2>What files can I add?</h2>
+          <p>
+            Use still photos up to 32 megapixels, 12,000 pixels per side and 40 MiB each. The set can contain
+            up to 200 MiB of source files. Smaller images and canvas sizes use less memory on phones.
+            Replacing a photo or adding a new batch starts a new undo history.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/photo-collage-maker/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-collage-maker">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The example photographs and typeface have separate credits in
+            the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/social-image-resizer">Social Media Image Resizer</a>
+            for platform sizes or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Collage Maker
+
+Added a local collage editor with crop-aware layout selection, custom grids, drag-to-swap, captions and JPEG, PNG and WebP export.
+
 ## Unreleased — Social Media Image Resizer
 
 Added one-photo social media resizing with 32 presets, individual crop adjustments, optional local AI subject framing and ZIP export.
