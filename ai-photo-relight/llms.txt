@@ -1,0 +1,11 @@
+# PhotoZone AI Photo Relight Studio
+
+- [Standalone editor](https://opensource.photozonegraphy.com/ai-photo-relight/)
+- [Website edition](https://photozonegraphy.com/tools/ai-photo-relight)
+- [Source, licenses, documentation and tests](https://github.com/photozonegraphy-org/open-source/tree/main/ai-photo-relight)
+
+Free photo lighting editor for portraits, products and landscapes. Move three colored lights over one photograph. Choose a softbox, spotlight or rim light. Inspect surface normals, depth and subject masks. Adjust ambient and regional exposure, compare changes and refine masks with a brush.
+
+Optional on-device inference uses Depth Anything V2 Small Quick (27.3 MB) or Float (99.1 MB), U²-NetP (4.6 MB) and MODNet (6.6 MB). A shared WebAssembly runtime adds about 12 MB. No model weights are needed to open the example. The tool estimates relative geometry from one image. It cannot reconstruct unseen surfaces or undo existing shadows.
+
+Supports JPEG, PNG and WebP images up to 24 MP and 40 MiB. Save the relit image at original or reduced resolution, or download depth and mask PNGs at analysis resolution. No account is required for local export. Optional Save to Cloud on the website sends the rendered image to PhotoZone Cloud.

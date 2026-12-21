@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Photo Relight Studio | Free 3D Lighting for Photos | PhotoZone</title>
+    <meta
+      name="description"
+      content="Change the lighting in a photo with three movable lights. Run local AI depth and subject models, adjust colors and exposure, and export JPEG, PNG or WebP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/ai-photo-relight/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="AI photo relighting technical reference"
+      href="https://opensource.photozonegraphy.com/ai-photo-relight/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/ai-photo-relight/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="AI Photo Relight Studio | Free 3D Lighting for Photos | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Change the lighting in a photo with three movable lights. Run local AI depth and subject models, adjust colors and exposure, and export JPEG, PNG or WebP."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/ai-photo-relight/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="AI Photo Relight Studio with three light positions over a mountain lake"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Photo Relight Studio | Free 3D Lighting for Photos | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Change the lighting in a photo with three movable lights. Run local AI depth and subject models, adjust colors and exposure, and export JPEG, PNG or WebP."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/ai-photo-relight/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "AI Photo Relight Studio",
+            "url": "https://opensource.photozonegraphy.com/ai-photo-relight/",
+            "description": "Change the lighting in a photo with three movable lights. Run local AI depth and subject models, adjust colors and exposure, and export JPEG, PNG or WebP.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/ai-photo-relight/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Local AI depth estimation",
+              "Three independently controlled lights",
+              "Subject and background masks",
+              "Softbox, spotlight and rim lighting",
+              "Mask brush",
+              "JPEG, PNG and WebP output"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "AI Photo Relight Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-photo-relight",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/ai-photo-relight/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/ai-photo-relight/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How can I change the lighting in a photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, paste or drop a photo. Choose Estimate depth with AI to give your lights a surface to follow. Drag the key, fill or accent light on the image. Adjust power, color, spread and distance. Compare the result with the original before downloading."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I brighten a face without brightening the background?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Under AI models select MODNet for a portrait or U²-NetP for a distinct object, then choose Isolate subject. Use Scene to tune subject and background exposure separately. Check the mask and paint or erase any missed areas. Each light can target either region."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the AI run on my device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Models load only when you request them. Depth Anything V2 Small is available with 27.3 MB quantized weights or 99.1 MB float weights. U²-NetP is 4.6 MB and MODNet is 6.6 MB. The shared runtime is about 12 MB. The example includes a prepared depth map."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is 3D photo relighting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A relative depth map estimates which surfaces are closer to the camera. The editor estimates surface directions and simulates how light falls across them. It cannot reconstruct hidden geometry, recover clipped detail or remove original shadows. Inspect fine edges, reflections and transparent objects."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I work without downloading a model?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use softboxes and spotlights on a flat image, import a matching grayscale depth map or paint a mask by hand. A rim light needs depth variation. Switch to Normals to inspect estimated surface directions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I download?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a still JPEG, PNG or WebP up to 40 MiB, 24 megapixels and 10,000 pixels per side. Export the relit photo at original or reduced resolution. Depth and mask PNG files use the analysis grid. Only Save to Cloud on the website sends the finished photo to PhotoZone Cloud."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "AI Photo Relight Studio",
+                "item": "https://opensource.photozonegraphy.com/ai-photo-relight/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="../depth-map-generator/src/ai.js"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/ai-photo-relight">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-photo-relight">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>AI Photo Relight Studio</h1>
+          <p>Shape the light in a single photo with depth estimation and three movable studio lights.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="AI Photo Relight Studio">
+        <div class="lm-bar">
+          <button class="primary" id="rl-open">Open photo</button>
+          <input id="rl-file" type="file" hidden accept="image/jpeg,image/png,image/webp" />
+          <button id="rl-example">Example</button>
+          <span id="rl-name"></span>
+          <div class="lm-gap"></div>
+          <button id="rl-undo">Undo</button>
+          <button id="rl-redo">Redo</button>
+          <button id="rl-reset">Reset lights</button>
+          <button id="rl-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="rl-save">Download JPEG</button>
+        </div>
+        <div id="rl-work">
+          <div id="rl-center">
+            <div class="rl-row" id="rl-head">
+              <div id="rl-views">
+                <button data-view="edit">Result</button>
+                <button data-view="split">Compare</button>
+                <button data-view="original">Original</button>
+                <button data-view="depth">Depth</button>
+                <button data-view="normals">Normals</button>
+                <button data-view="mask">Mask</button>
+              </div>
+              <label class="rl-check">
+                <input type="checkbox" checked id="rl-pins" />
+                Light positions
+              </label>
+            </div>
+            <div id="rl-stage">
+              <canvas
+                id="rl-board"
+                tabindex="0"
+                aria-label="Move the selected light by clicking the photo or using the arrow keys."
+              ></canvas>
+              <button id="rl-empty">Drop a photo here or choose a file</button>
+            </div>
+            <div class="rl-row" id="rl-compare" hidden>
+              <span>Original</span>
+              <input
+                id="rl-split"
+                aria-label="Comparison divider"
+                type="range"
+                value="50"
+                min="0"
+                max="100"
+              />
+              <span>Relit</span>
+            </div>
+            <div class="rl-row" id="rl-strip">
+              <strong id="rl-state"></strong>
+              <span id="rl-size"></span>
+            </div>
+            <div id="rl-status" role="status"></div>
+            <div id="rl-presets"></div>
+            <p class="rl-hint">
+              Click the photo to place the active light. Drag a numbered handle to move it. Arrow keys make
+              fine adjustments. Hold Shift for larger steps.
+            </p>
+          </div>
+          <aside id="rl-controls">
+            <div id="rl-tabs">
+              <button id="rl-lightsTab">Lights</button>
+              <button id="rl-aiTab">AI models</button>
+              <button id="rl-toneTab">Scene</button>
+              <button id="rl-exportTab">Export</button>
+            </div>
+            <section id="rl-lightsPane">
+              <div class="rl-row">
+                <h2>Studio lighting</h2>
+                <label class="rl-check">
+                  <input type="checkbox" id="rl-enabled" />
+                  On
+                </label>
+              </div>
+              <div id="rl-lights"></div>
+              <label>
+                Light type
+                <select id="rl-type">
+                  <option value="soft">Softbox</option>
+                  <option value="spot">Spotlight</option>
+                  <option value="rim">Rim · depth required</option>
+                </select>
+              </label>
+              <div class="rl-row">
+                <label class="rl-check">
+                  Color
+                  <input type="color" id="rl-color" />
+                </label>
+                <div id="rl-gels"></div>
+              </div>
+              <label>
+                Power
+                <output id="rl-powerVal"></output>
+                <input type="range" id="rl-power" min="0" max="500" />
+              </label>
+              <label>
+                Spread
+                <output id="rl-radiusVal"></output>
+                <input type="range" id="rl-radius" min="5" max="160" />
+              </label>
+              <label>
+                Distance in front
+                <output id="rl-heightVal"></output>
+                <input type="range" id="rl-height" min="5" max="130" />
+              </label>
+              <label>
+                Light affects
+                <select id="rl-target">
+                  <option value="all">Entire photo</option>
+                  <option value="subject">Subject only</option>
+                  <option value="background">Background only</option>
+                </select>
+              </label>
+              <button id="rl-analyze">Estimate depth with AI</button>
+              <p id="rl-modelNote"></p>
+            </section>
+            <section id="rl-aiPane" hidden>
+              <h2>Local depth estimation</h2>
+              <label>
+                Depth Anything V2 Small
+                <select id="rl-model">
+                  <option value="fast">Quick · 27.3 MB</option>
+                  <option value="full">Float · 99.1 MB</option>
+                </select>
+              </label>
+              <label>
+                Analysis detail
+                <select id="rl-detail">
+                  <option value="294">Fast · 294 px</option>
+                  <option value="392" selected>Standard · 392 px</option>
+                  <option value="518">Detailed · 518 px</option>
+                </select>
+              </label>
+              <label class="rl-check">
+                <input type="checkbox" id="rl-mirror" />
+                Average a mirrored second pass
+              </label>
+              <button class="primary" id="rl-depthRun">Estimate depth</button>
+              <button id="rl-import">Import depth map</button>
+              <input type="file" hidden id="rl-mapFile" accept="image/png,image/jpeg,image/webp" />
+              <p>
+                Use an aligned grayscale image with near surfaces in white. The map estimates relative depth.
+                Inspect hair, reflections and fine edges before sharing.
+              </p>
+              <h2>Subject isolation</h2>
+              <label>
+                Mask model
+                <select id="rl-maskModel">
+                  <option value="subject">U²-NetP · objects · 4.6 MB</option>
+                  <option value="portrait">MODNet · people · 6.6 MB</option>
+                </select>
+              </label>
+              <button id="rl-maskRun">Isolate subject</button>
+              <p>
+                Isolation targets the selected light to the subject. Tune subject and background exposure in
+                Scene. Model weights and a shared runtime of about 12 MB load on request. Processing runs on
+                this device.
+              </p>
+            </section>
+            <section id="rl-tonePane" hidden>
+              <h2>Scene adjustments</h2>
+              <label>
+                Effect strength
+                <output id="rl-amountVal"></output>
+                <input type="range" id="rl-amount" min="0" max="100" />
+              </label>
+              <label>
+                Ambient exposure
+                <output id="rl-ambientVal"></output>
+                <input type="range" id="rl-ambient" min="-300" max="200" step="5" />
+              </label>
+              <label>
+                Surface relief
+                <output id="rl-reliefVal"></output>
+                <input type="range" id="rl-relief" min="0" max="160" />
+              </label>
+              <label>
+                Depth smoothing
+                <output id="rl-smoothVal"></output>
+                <input type="range" min="0" max="12" id="rl-smooth" />
+              </label>
+              <h2>Subject mask</h2>
+              <p id="rl-maskHelp">Isolate a subject under AI models or paint a mask by hand.</p>
+              <label>
+                Subject exposure
+                <output id="rl-subjectVal"></output>
+                <input type="range" id="rl-subject" min="-300" max="200" step="5" />
+              </label>
+              <label>
+                Background exposure
+                <output id="rl-backgroundVal"></output>
+                <input type="range" id="rl-background" min="-300" max="200" step="5" />
+              </label>
+              <label class="rl-check">
+                <input type="checkbox" id="rl-invert" />
+                Invert mask
+              </label>
+              <div class="rl-row">
+                <button id="rl-paint">Paint</button>
+                <button id="rl-erase">Erase</button>
+                <button id="rl-finish">Finish</button>
+              </div>
+              <label>
+                Brush radius
+                <output id="rl-brushVal">5%</output>
+                <input type="range" min="1" max="25" value="5" id="rl-brush" />
+              </label>
+              <button id="rl-clearMask">Clear mask</button>
+            </section>
+            <section id="rl-exportPane" hidden>
+              <h2>Save relit photo</h2>
+              <label>
+                Format
+                <select id="rl-format">
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label id="rl-qualityLabel">
+                Quality
+                <output id="rl-qualityVal">94%</output>
+                <input type="range" id="rl-quality" min="10" max="100" value="94" />
+              </label>
+              <label>
+                Longest edge
+                <select id="rl-res">
+                  <option value="0">Original size</option>
+                  <option>3840</option>
+                  <option>2048</option>
+                  <option>1600</option>
+                  <option>1080</option>
+                </select>
+              </label>
+              <p>
+                Download uses the relit result without guides or labels. PNG and WebP preserve transparency.
+                JPEG uses white. Smaller presets never enlarge the source.
+              </p>
+              <h2>Analysis maps</h2>
+              <button id="rl-saveDepth">Save depth PNG</button>
+              <button id="rl-saveMask">Save mask PNG</button>
+              <p>Maps export in grayscale at the lighting grid resolution.</p>
+            </section>
+          </aside>
+        </div>
+        <dialog id="rl-job" aria-label="Processing">
+          <strong id="rl-task" role="status"></strong>
+          <progress id="rl-progress" aria-label="Processing status"></progress>
+          <button id="rl-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How can I change the lighting in a photo?</h2>
+          <p>
+            Open, paste or drop a photo. Choose Estimate depth with AI to give your lights a surface to
+            follow. Drag the key, fill or accent light on the image. Adjust power, color, spread and distance.
+            Compare the result with the original before downloading.
+          </p>
+        </div>
+        <div>
+          <h2>Can I brighten a face without brightening the background?</h2>
+          <p>
+            Under AI models select MODNet for a portrait or U²-NetP for a distinct object, then choose Isolate
+            subject. Use Scene to tune subject and background exposure separately. Check the mask and paint or
+            erase any missed areas. Each light can target either region.
+          </p>
+        </div>
+        <div>
+          <h2>Does the AI run on my device?</h2>
+          <p>
+            Yes. Models load only when you request them. Depth Anything V2 Small is available with 27.3 MB
+            quantized weights or 99.1 MB float weights. U²-NetP is 4.6 MB and MODNet is 6.6 MB. The shared
+            runtime is about 12 MB. The example includes a prepared depth map.
+          </p>
+        </div>
+        <div>
+          <h2>What is 3D photo relighting?</h2>
+          <p>
+            A relative depth map estimates which surfaces are closer to the camera. The editor estimates
+            surface directions and simulates how light falls across them. It cannot reconstruct hidden
+            geometry, recover clipped detail or remove original shadows. Inspect fine edges, reflections and
+            transparent objects.
+          </p>
+        </div>
+        <div>
+          <h2>Can I work without downloading a model?</h2>
+          <p>
+            Use softboxes and spotlights on a flat image, import a matching grayscale depth map or paint a
+            mask by hand. A rim light needs depth variation. Switch to Normals to inspect estimated surface
+            directions.
+          </p>
+        </div>
+        <div>
+          <h2>What can I download?</h2>
+          <p>
+            Open a still JPEG, PNG or WebP up to 40 MiB, 24 megapixels and 10,000 pixels per side. Export the
+            relit photo at original or reduced resolution. Depth and mask PNG files use the analysis grid.
+            Only Save to Cloud on the website sends the finished photo to PhotoZone Cloud.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/ai-photo-relight/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-photo-relight">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The models, runtime, example photograph and typeface have
+            separate credits in the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/depth-map-generator">Depth Studio</a>
+            for depth correction or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

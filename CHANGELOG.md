@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI Photo Relight Studio
+
+Added depth-guided photo relighting with three lights, optional local AI depth and subject models, live comparisons and image export.
+
 ## Unreleased — Gallery Wall Planner
 
 Added a local gallery wall planner with wall photo calibration, editable frames, print mockups and measurement exports.

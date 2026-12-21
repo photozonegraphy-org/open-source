@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-collage-maker": ["Add photos", "Find layout", "Adjust crop", "Save collage"],
     "photo-to-gif": ["Add photos", "Set timing", "Play loop", "Save GIF"],
     "gallery-wall-planner": ["Choose wall", "Set scale", "Arrange prints", "Save mockup"],
+    "ai-photo-relight": ["Open photo", "Estimate depth", "Move light", "Save photo"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
@@ -1111,6 +1112,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(171,171,()=>t>4?"Save room mockup":"Arrange your prints",13);
       route=[[0,25,105],[1,93,45,1],[2,161,58,1],[3,229,51,1],[5,172,167,1]];
+    };
+    features["ai-photo-relight"] = () => {
+      scene=rect(20,4,304,138,"#172a45",5);
+      const x=172+90*Math.sin(t*1.1);
+      for(let j=0;j<16;j++){
+        const y=25+j*7;
+        const width=2*Math.sqrt(56*56-(y-77)*(y-77));
+        const tint=Math.round(60+165*Math.max(0,1-Math.abs(y-56)/88));
+        scene+=rect(172-width/2,y,width,7,"rgb("+tint+",122,98)",2);
+      }
+      scene+=rect(x-8,17,16,16,"#ffe8cb",8)
+        +g(rect(144,44,40,44,"#ffe8cd",20),()=>"translate("+(x-154)*.31+" 0)",()=>.62)
+        +text(170,170,()=>t>4?"Move the key light":"AI depth map",13);
+      route=[[0,66,110],[1,235,26,1],[3,156,25],[4,87,25,1],[6,172,168,1]];
     };
     features["photo-proof-gallery"] = () => {
       scene = rect(18, 6, 310, 142, "#122633", 7) + text(34, 28, "CLIENT PROOFS", 11, white, "start");
