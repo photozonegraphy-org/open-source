@@ -94,6 +94,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "social-image-resizer": ["Drop photo", "Frame subject", "Resize all", "Download ZIP"],
     "photo-collage-maker": ["Add photos", "Find layout", "Adjust crop", "Save collage"],
     "photo-to-gif": ["Add photos", "Set timing", "Play loop", "Save GIF"],
+    "gallery-wall-planner": ["Choose wall", "Set scale", "Arrange prints", "Save mockup"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
@@ -1097,6 +1098,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene += text(171,170,()=>t>4?"Export GIF":"Adjust frame timing",13);
       route = [[0,23,98],[1,85,128,1],[2,150,138],[3,215,134],[4,263,132,1],[6,175,167,1]];
+    };
+    features["gallery-wall-planner"] = () => {
+      scene = rect(22,2,298,149,"#e0e7e8",5)+rect(70,118,204,30,"#886348",2)
+        + rect(65,114,214,6,"#674931",1);
+      for(let i=0;i<3;i++){
+        const x=72+i*69;
+        const art=rect(x,23,62,78,"#253441",1)+rect(x+3,26,56,72,white,0)
+          +rect(x+8,31,46,62,["#72adce","#c48667","#678978"][i],0)
+          +rect(x+21,47,20,20,"#ffe594",10);
+        scene+=g(art,()=>"translate(0 "+(1-f(.4+i*.7,1.4+i*.7))*18+")",()=>f(.4+i*.7,1.4+i*.7));
+      }
+      scene+=text(171,171,()=>t>4?"Save room mockup":"Arrange your prints",13);
+      route=[[0,25,105],[1,93,45,1],[2,161,58,1],[3,229,51,1],[5,172,167,1]];
     };
     features["photo-proof-gallery"] = () => {
       scene = rect(18, 6, 310, 142, "#122633", 7) + text(34, 28, "CLIENT PROOFS", 11, white, "start");

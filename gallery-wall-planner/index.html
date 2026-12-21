@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Gallery Wall Planner | Frame Photos to Scale | PhotoZone</title>
+    <meta
+      name="description"
+      content="Plan a gallery wall with up to 16 photos. Preview frames on your own wall, set scale in inches or centimeters, and download a room mockup and measurements."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/gallery-wall-planner/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Gallery wall technical reference"
+      href="https://opensource.photozonegraphy.com/gallery-wall-planner/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/gallery-wall-planner/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Gallery Wall Planner | Frame Photos to Scale | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Plan a gallery wall with up to 16 photos. Preview frames on your own wall, set scale in inches or centimeters, and download a room mockup and measurements."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/gallery-wall-planner/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Gallery Wall Planner showing framed photographs above a wooden cabinet"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Gallery Wall Planner | Frame Photos to Scale | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Plan a gallery wall with up to 16 photos. Preview frames on your own wall, set scale in inches or centimeters, and download a room mockup and measurements."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/gallery-wall-planner/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Gallery Wall Planner",
+            "url": "https://opensource.photozonegraphy.com/gallery-wall-planner/",
+            "description": "Plan a gallery wall with up to 16 photos. Preview frames on your own wall, set scale in inches or centimeters, and download a room mockup and measurements.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/gallery-wall-planner/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Up to 16 prints",
+              "Wall photo calibration",
+              "Adjustable frames and mats",
+              "Centimeters and inches",
+              "Overlap detection",
+              "JPEG, PNG, WebP, SVG and CSV exports"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Gallery Wall Planner",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/gallery-wall-planner",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/gallery-wall-planner/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/gallery-wall-planner/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I preview framed photos on my wall?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Use wall photo and select a straight-on photograph of your room. Set the scale under Wall. Drop, paste or choose up to 16 print images. The first import replaces the sample prints. Drag frames on the wall or try Auto, Grid, Row or Column."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I set the scale?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter the width of the entire area shown in the wall photo, or enter a known length and mark its two endpoints. Both points must be on the wall plane. The planner estimates the other dimension from the image ratio. Verify measurements in person, especially if the camera was tilted."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What size print fits my frame?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Frame width and height are outside dimensions. The visible opening subtracts the rim and mat on both sides. Use Crop and drag the picture to position it inside that opening. Check your frame supplier’s overlap allowance when ordering a print."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I share the layout?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save a JPEG, PNG or WebP room mockup, then open Export to download an SVG plan or a CSV table in centimeters or inches. Frame centers and edge measurements use the top left of the wall view as the origin. Check the actual hanging hardware separately."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I avoid overlaps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Turn on Dimensions to see frame numbers and sizes. The planner flags overlaps and frames outside the wall. Adjust placement with the arrow keys or enter exact left and top coordinates. Reapplying a layout preserves outer sizes and replaces manual positions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are photos uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The planner processes still JPEG, PNG and WebP images locally. The website edition offers an optional Save to Cloud action for the finished mockup. The editor accepts up to 40 MiB and 32 megapixels per image. Previews use resized copies. Reloading the page discards your work."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Gallery Wall Planner",
+                "item": "https://opensource.photozonegraphy.com/gallery-wall-planner/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./render.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/gallery-wall-planner">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/gallery-wall-planner">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Gallery Wall Planner</h1>
+          <p>Arrange framed photos on your own wall and take the measurements with you.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Gallery Wall Planner">
+        <div class="lm-bar">
+          <button id="gw-add" class="primary">Add prints</button>
+          <input type="file" multiple hidden id="gw-files" accept="image/jpeg,image/png,image/webp" />
+          <button id="gw-wall">Use wall photo</button>
+          <input type="file" hidden id="gw-room" accept="image/jpeg,image/png,image/webp" />
+          <button id="gw-example">Example</button>
+          <button id="gw-clear">Clear</button>
+          <div class="lm-gap"></div>
+          <button id="gw-undo">Undo</button>
+          <button id="gw-redo">Redo</button>
+          <button id="gw-cloud" hidden>Save to Cloud</button>
+          <button id="gw-save" class="primary">Save mockup</button>
+        </div>
+        <div id="gw-work">
+          <div id="gw-center">
+            <div class="gw-row" id="gw-meta">
+              <strong id="gw-count"></strong>
+              <span id="gw-span"></span>
+              <div class="lm-gap"></div>
+              <button id="gw-move">Move</button>
+              <button id="gw-crop">Crop</button>
+              <button id="gw-guide">Dimensions</button>
+            </div>
+            <div id="gw-stage">
+              <canvas
+                id="gw-board"
+                tabindex="0"
+                aria-label="Gallery wall. Drag a frame to move, use arrow keys for fine adjustments, or select Crop and drag the image."
+              ></canvas>
+            </div>
+            <div id="gw-message" role="status"></div>
+            <div id="gw-alert" role="alert"></div>
+            <div id="gw-bottom">
+              <div class="gw-row">
+                <h2>Prints</h2>
+                <div class="lm-gap"></div>
+                <button id="gw-prev">Earlier</button>
+                <button id="gw-next">Later</button>
+                <button id="gw-replace">Replace</button>
+                <input id="gw-new" type="file" hidden accept="image/jpeg,image/png,image/webp" />
+                <button id="gw-remove">Remove</button>
+              </div>
+              <div id="gw-strip"></div>
+              <div class="gw-row" id="gw-info">
+                <span id="gw-name"></span>
+                <strong id="gw-size"></strong>
+              </div>
+            </div>
+          </div>
+          <aside id="gw-controls">
+            <div id="gw-tabs">
+              <button id="gw-layoutTab">Layout</button>
+              <button id="gw-frameTab">Frame</button>
+              <button id="gw-roomTab">Wall</button>
+              <button id="gw-planTab">Export</button>
+            </div>
+            <div id="gw-units" class="gw-row">
+              <strong id="gw-scale"></strong>
+              <select id="gw-unit" aria-label="Measurement units">
+                <option value="cm">Centimeters</option>
+                <option value="in">Inches</option>
+              </select>
+            </div>
+            <section id="gw-layoutPane">
+              <h2>Arrange prints</h2>
+              <div id="gw-layouts"></div>
+              <label id="gw-colLabel">
+                Columns
+                <select id="gw-cols"></select>
+              </label>
+              <label>
+                Space between frames
+                <output id="gw-gapOut"></output>
+                <input id="gw-gap" type="range" min="0" max="60" step=".01" />
+              </label>
+              <label>
+                Exact spacing
+                <input type="number" id="gw-exact" step="any" min="0" />
+              </label>
+              <label>
+                Group center from top
+                <output id="gw-heightOut"></output>
+                <input id="gw-height" type="range" min="0" max="100" />
+              </label>
+              <button id="gw-arrange">Reapply layout</button>
+              <label class="gw-check">
+                <input id="gw-snap" type="checkbox" checked />
+                Snap edges and centers
+              </label>
+              <p>
+                Drag a print to position it manually. Changing a layout setting rearranges the whole set,
+                keeping your frame sizes.
+              </p>
+              <h2>Frame finish</h2>
+              <div id="gw-swatches"></div>
+              <p>Choose a finish for all frames or edit one under Frame.</p>
+            </section>
+            <section id="gw-framePane" hidden>
+              <h2 id="gw-current">Selected print</h2>
+              <label>
+                Outer size
+                <select id="gw-preset">
+                  <option value="">Custom size</option>
+                  <option value="20,25">20 × 25 cm</option>
+                  <option value="30,40">30 × 40 cm</option>
+                  <option value="40,50">40 × 50 cm</option>
+                  <option value="50,70">50 × 70 cm</option>
+                  <option value="60,90">60 × 90 cm</option>
+                  <option value="70,100">70 × 100 cm</option>
+                  <option value="50,50">50 × 50 cm</option>
+                  <option value="20.32,25.4">8 × 10 in</option>
+                  <option value="27.94,35.56">11 × 14 in</option>
+                  <option value="40.64,50.8">16 × 20 in</option>
+                  <option value="45.72,60.96">18 × 24 in</option>
+                  <option value="60.96,91.44">24 × 36 in</option>
+                </select>
+              </label>
+              <div class="gw-pair">
+                <label>
+                  Width
+                  <input type="number" step="any" id="gw-w" />
+                </label>
+                <label>
+                  Height
+                  <input type="number" step="any" id="gw-h" />
+                </label>
+                <label>
+                  Left
+                  <input type="number" step="any" id="gw-x" />
+                </label>
+                <label>
+                  Top
+                  <input type="number" step="any" id="gw-y" />
+                </label>
+                <label>
+                  Rim width
+                  <input type="number" step="any" id="gw-edge" />
+                </label>
+                <label>
+                  Mat width
+                  <input type="number" step="any" id="gw-mat" />
+                </label>
+                <label class="gw-check">
+                  Rim
+                  <input type="color" id="gw-rim" />
+                </label>
+                <label class="gw-check">
+                  Mat
+                  <input type="color" id="gw-paper" />
+                </label>
+              </div>
+              <strong id="gw-opening"></strong>
+              <label>
+                Crop zoom
+                <output id="gw-zoomOut"></output>
+                <input type="range" id="gw-zoom" min="100" max="400" />
+              </label>
+              <div class="gw-pair">
+                <button id="gw-turn">Swap W / H</button>
+                <button id="gw-reset">Reset crop</button>
+              </div>
+              <button id="gw-apply">Copy size &amp; finish to all</button>
+            </section>
+            <section id="gw-roomPane" hidden>
+              <h2>Wall dimensions</h2>
+              <div class="gw-pair">
+                <label>
+                  Width
+                  <input type="number" step="any" id="gw-ww" />
+                </label>
+                <label>
+                  Height
+                  <input type="number" step="any" id="gw-wh" />
+                </label>
+              </div>
+              <button id="gw-confirm">Confirm displayed dimensions</button>
+              <p id="gw-reference">
+                For best results photograph the wall straight on. Use a known length on the same flat surface
+                as the prints.
+              </p>
+              <label>
+                Known length
+                <input id="gw-distance" type="number" step="any" value="100" />
+              </label>
+              <button id="gw-calibrate">Mark two points</button>
+              <p>
+                Tap the two ends of that length on the photo. The planner estimates the size of the entire
+                visible area. Perspective and lens distortion can affect accuracy.
+              </p>
+              <label>
+                Backdrop
+                <select id="gw-scene">
+                  <option value="studio">Studio</option>
+                  <option value="plain">Plain wall</option>
+                  <option value="photo" disabled>My wall photo</option>
+                </select>
+              </label>
+              <label class="gw-check">
+                Wall color
+                <input type="color" id="gw-bg" />
+              </label>
+              <label class="gw-check">
+                <input type="checkbox" id="gw-shadow" checked />
+                Cast frame shadows
+              </label>
+            </section>
+            <section id="gw-planPane" hidden>
+              <h2>Room mockup</h2>
+              <label>
+                Format
+                <select id="gw-format">
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label>
+                Longest edge
+                <select id="gw-res">
+                  <option>1280</option>
+                  <option selected>2400</option>
+                  <option>3200</option>
+                  <option>4096</option>
+                </select>
+              </label>
+              <p>Save mockup exports the wall without selection marks or measurement labels.</p>
+              <h2>Measurement plan</h2>
+              <button id="gw-svg">Download SVG plan</button>
+              <button id="gw-csv">Download measurements CSV</button>
+              <p>
+                All positions start at the top left of the wall view. Use the same reference on site. The plan
+                lists outer sizes, visible openings and centers. Check measurements before ordering prints.
+              </p>
+            </section>
+          </aside>
+        </div>
+        <dialog id="gw-busy" aria-label="Processing">
+          <strong id="gw-task" role="status"></strong>
+          <progress id="gw-progress" aria-label="Progress"></progress>
+          <button id="gw-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I preview framed photos on my wall?</h2>
+          <p>
+            Choose Use wall photo and select a straight-on photograph of your room. Set the scale under Wall.
+            Drop, paste or choose up to 16 print images. The first import replaces the sample prints. Drag
+            frames on the wall or try Auto, Grid, Row or Column.
+          </p>
+        </div>
+        <div>
+          <h2>How do I set the scale?</h2>
+          <p>
+            Enter the width of the entire area shown in the wall photo, or enter a known length and mark its
+            two endpoints. Both points must be on the wall plane. The planner estimates the other dimension
+            from the image ratio. Verify measurements in person, especially if the camera was tilted.
+          </p>
+        </div>
+        <div>
+          <h2>What size print fits my frame?</h2>
+          <p>
+            Frame width and height are outside dimensions. The visible opening subtracts the rim and mat on
+            both sides. Use Crop and drag the picture to position it inside that opening. Check your frame
+            supplier’s overlap allowance when ordering a print.
+          </p>
+        </div>
+        <div>
+          <h2>How can I share the layout?</h2>
+          <p>
+            Save a JPEG, PNG or WebP room mockup, then open Export to download an SVG plan or a CSV table in
+            centimeters or inches. Frame centers and edge measurements use the top left of the wall view as
+            the origin. Check the actual hanging hardware separately.
+          </p>
+        </div>
+        <div>
+          <h2>How do I avoid overlaps?</h2>
+          <p>
+            Turn on Dimensions to see frame numbers and sizes. The planner flags overlaps and frames outside
+            the wall. Adjust placement with the arrow keys or enter exact left and top coordinates. Reapplying
+            a layout preserves outer sizes and replaces manual positions.
+          </p>
+        </div>
+        <div>
+          <h2>Are photos uploaded?</h2>
+          <p>
+            The planner processes still JPEG, PNG and WebP images locally. The website edition offers an
+            optional Save to Cloud action for the finished mockup. The editor accepts up to 40 MiB and 32
+            megapixels per image. Previews use resized copies. Reloading the page discards your work.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/gallery-wall-planner/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/gallery-wall-planner">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The example photographs and typeface have separate credits in
+            the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/photo-print-studio">Photo Print Studio</a>
+            for printable sheets or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

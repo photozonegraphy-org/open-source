@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Gallery Wall Planner
+
+Added a local gallery wall planner with wall photo calibration, editable frames, print mockups and measurement exports.
+
 ## Unreleased — Photo to GIF Maker
 
 Added an on-device GIF maker with a sortable timeline, individual frame timing, transitions, crop controls and animated GIF export.

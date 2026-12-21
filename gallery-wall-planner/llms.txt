@@ -1,0 +1,11 @@
+# PhotoZone Gallery Wall Planner
+
+- [Standalone planner](https://opensource.photozonegraphy.com/gallery-wall-planner/)
+- [Website edition](https://photozonegraphy.com/tools/gallery-wall-planner)
+- [Source, documentation and tests](https://github.com/photozonegraphy-org/open-source/tree/main/gallery-wall-planner)
+
+Free browser tool for photographers and clients to preview up to 16 framed prints on a plain wall, a studio backdrop or their own straight-on room photograph. Enter wall dimensions or mark two points a known distance apart. Use centimeters or inches. Choose automatic placement, rows, columns or a grid, then adjust spacing, position, rim, mat and crop for each print.
+
+Download JPEG, PNG or WebP mockups up to 4,096 pixels along the longest edge. Export an SVG layout and a CSV with frame centers, dimensions and openings. Overlaps and out-of-bounds prints are flagged. Scale assumes a single flat wall without perspective distortion. Verify on site before ordering or hanging.
+
+JPEG, PNG and WebP input. Local exports run in the browser without sign-in. The website edition offers optional Save to Cloud for the rendered mockup.
