@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image to Voxel Converter | Free PNG to VOX and GLB | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn photos, sprites and transparent logos into colorful 3D voxel reliefs. Adjust depth, rotate live and download VOX, GLB, PNG or a looping GIF in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/voxel-photo-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Voxel model technical reference"
+      href="https://opensource.photozonegraphy.com/voxel-photo-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/voxel-photo-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Image to Voxel Converter | Free PNG to VOX and GLB | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn photos, sprites and transparent logos into colorful 3D voxel reliefs. Adjust depth, rotate live and download VOX, GLB, PNG or a looping GIF in your browser."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/voxel-photo-studio/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="A miniature village with a red roof and pine trees rendered in colorful blocks"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Image to Voxel Converter | Free PNG to VOX and GLB | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn photos, sprites and transparent logos into colorful 3D voxel reliefs. Adjust depth, rotate live and download VOX, GLB, PNG or a looping GIF in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/voxel-photo-studio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "3D Voxel Photo Studio",
+            "url": "https://opensource.photozonegraphy.com/voxel-photo-studio/",
+            "description": "Turn photos, sprites and transparent logos into colorful 3D voxel reliefs. Adjust depth, rotate live and download VOX, GLB, PNG or a looping GIF in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/voxel-photo-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "zh-Hans", "es"],
+            "featureList": [
+              "12–128 cells along the long edge",
+              "1–48 layers",
+              "Up to 255 colors",
+              "Custom depth maps",
+              "GLB, VOX, PNG and animated GIF"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "3D Voxel Photo Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/voxel-photo-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/voxel-photo-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/voxel-photo-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I turn a picture into a voxel model?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open or drop a PNG, JPEG or WebP up to 24 MiB and 48 megapixels. Each visible cell becomes a stack of cubes. Start with 48 cells on the long edge for bold pixel art or go up to 128 to keep small details. Change the color limit to simplify the palette."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does depth work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Brightness brings lighter areas forward. Invert it for dark subjects, or use uniform thickness for icons. A depth map lets you control the shape independently of color. Match the photo’s framing and proportions. This creates a relief with a flat back. Hidden sides of objects cannot be recovered from a single photo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use a transparent logo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Raise the alpha cutoff to clear soft edges. Remove near-white pixels skips cells whose red, green and blue channels are all at least 245. White details inside the subject can disappear too. Choose Original to compare."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which file should I download?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose VOX for solid, individually editable blocks or GLB for a surface mesh with vertex colors and a scale of one centimeter per block. Both contain the whole model. Camera angle, zoom, shading and backdrop only affect the rendered images."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I animate my pixel art?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Spin for a preview. Set seconds per turn under Camera & lighting. GIF exports 36 frames at 480 × 480 with a solid background. PNG uses the current camera at up to 4096 pixels on the long edge, with optional transparency. High zoom can crop your image."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my files stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor processes images in this tab. It has no automatic upload or saved project. Download your work before closing or clearing the editor. The optional lake example and GIF encoder load when selected."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "3D Voxel Photo Studio",
+                "item": "https://opensource.photozonegraphy.com/voxel-photo-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./render.js?v=1"></script>
+    <script defer src="./sample.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/voxel-photo-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/voxel-photo-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>3D Voxel Photo Studio</h1>
+          <p>Build a 3D relief from a photo, pixel art or a transparent logo.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="vox" aria-label="Voxel editor">
+        <input type="file" id="vx-file" hidden accept="image/png,image/webp,image/jpeg" />
+        <input type="file" id="vx-depth" hidden accept="image/png,image/webp,image/jpeg" />
+        <div class="vxbar">
+          <button id="vx-open" class="vp"><span data-vx="open">Open photo</span></button>
+          <canvas width="44" height="40" id="vx-thumb"></canvas>
+          <strong id="vx-name"></strong>
+          <span class="lm-gap"></span>
+          <span data-vx="sample">Examples</span>
+          <button id="vx-example"><span data-vx="example">Village</span></button>
+          <button id="vx-lake"><span data-vx="lake">Lake</span></button>
+          <button id="vx-close"><span data-vx="close">Clear</span></button>
+          <select id="vx-lang" aria-label="Language">
+            <option>English</option>
+            <option>简体中文</option>
+            <option>Español</option>
+          </select>
+        </div>
+        <div class="vxmain">
+          <div class="vxleft">
+            <div class="vxbar">
+              <button id="vx-front"><span data-vx="front">Front</span></button>
+              <button id="vx-angle"><span data-vx="angle">Angled</span></button>
+              <button id="vx-play" aria-pressed="false"><span data-vx="play">Spin</span></button>
+              <button id="vx-source" aria-pressed="false"><span data-vx="source">Original</span></button>
+              <span class="lm-gap"></span>
+              <label class="vr">
+                <span data-vx="zoom">Zoom</span>
+                <output id="vx-zoomVal">100</output>
+                <input type="range" id="vx-zoom" min="40" max="220" step="5" value="100" />
+              </label>
+            </div>
+            <div id="vx-stage">
+              <canvas
+                id="vx-preview"
+                tabindex="0"
+                aria-label="Interactive 3D preview"
+                width="900"
+                height="620"
+              ></canvas>
+              <div id="vx-notice" role="status" hidden></div>
+            </div>
+            <div class="vxbar vxinfo">
+              <strong id="vx-dims"></strong>
+              <span id="vx-stat"></span>
+              <span class="lm-gap"></span>
+              <div id="vx-palette"></div>
+            </div>
+            <p class="vxnote">
+              <span data-vx="drag">Drag or use arrow keys to orbit. Drop a photo here.</span>
+            </p>
+          </div>
+          <div class="vxright">
+            <div class="vxbar">
+              <h2><span data-vx="model">Build model</span></h2>
+              <span class="lm-gap"></span>
+              <button id="vx-reset"><span data-vx="reset">Reset</span></button>
+            </div>
+            <div class="vxbody">
+              <label class="vr">
+                <span data-vx="grid">Longest side</span>
+                <output id="vx-gridVal">80</output>
+                <input type="range" id="vx-grid" min="12" max="128" step="1" value="80" />
+              </label>
+              <label class="vr">
+                <span data-vx="layers">Max layers</span>
+                <output id="vx-layersVal">15</output>
+                <input type="range" id="vx-layers" min="1" max="48" step="1" value="15" />
+              </label>
+              <label class="vb">
+                <span data-vx="mode">Depth source</span>
+                <select id="vx-mode" aria-label="Depth source">
+                  <option value="light" data-vx="light">Brightness</option>
+                  <option value="flat" data-vx="flat">Uniform thickness</option>
+                  <option value="map" data-vx="map">Depth map</option>
+                </select>
+              </label>
+              <div class="vb">
+                <button id="vx-add"><span data-vx="add">Load depth map</span></button>
+                <small id="vx-mapName"></small>
+              </div>
+              <small>
+                <span data-vx="maphelp">Use a matching grayscale image. White comes forward.</span>
+              </small>
+              <div id="vx-relief">
+                <label class="vb">
+                  <input id="vx-invert" type="checkbox" />
+                  <span data-vx="invert">Invert depth</span>
+                </label>
+                <label class="vr">
+                  <span data-vx="gamma">Depth curve</span>
+                  <output id="vx-gammaVal">1</output>
+                  <input type="range" id="vx-gamma" min="0.25" max="3" step="0.05" value="1" />
+                </label>
+              </div>
+            </div>
+            <details open>
+              <summary><span data-vx="color">Color & cutout</span></summary>
+              <div class="vxbody">
+                <label class="vr">
+                  <span data-vx="colors">Colors</span>
+                  <output id="vx-colorsVal">96</output>
+                  <input type="range" id="vx-colors" min="2" max="255" step="1" value="96" />
+                </label>
+                <label class="vr">
+                  <span data-vx="sat">Saturation</span>
+                  <output id="vx-satVal">100</output>
+                  <input type="range" id="vx-sat" min="0" max="200" step="1" value="100" />
+                </label>
+                <label class="vr">
+                  <span data-vx="alpha">Alpha cutoff</span>
+                  <output id="vx-alphaVal">110</output>
+                  <input type="range" id="vx-alpha" min="1" max="255" step="1" value="110" />
+                </label>
+                <label class="vb">
+                  <input id="vx-white" type="checkbox" />
+                  <span data-vx="white">Remove near-white pixels</span>
+                </label>
+              </div>
+            </details>
+            <details>
+              <summary><span data-vx="view">Camera & lighting</span></summary>
+              <div class="vxbody">
+                <label class="vr">
+                  <span data-vx="yaw">Rotation</span>
+                  <output id="vx-yawVal">24</output>
+                  <input type="range" id="vx-yaw" min="-180" max="180" step="1" value="24" />
+                </label>
+                <label class="vr">
+                  <span data-vx="pitch">Elevation</span>
+                  <output id="vx-pitchVal">18</output>
+                  <input type="range" id="vx-pitch" min="-85" max="85" step="1" value="18" />
+                </label>
+                <label class="vr">
+                  <span data-vx="shading">Shading</span>
+                  <output id="vx-shadingVal">100</output>
+                  <input type="range" id="vx-shading" min="0" max="150" step="1" value="100" />
+                </label>
+                <label class="vr">
+                  <span data-vx="speed">Seconds per turn</span>
+                  <output id="vx-speedVal">5</output>
+                  <input type="range" id="vx-speed" min="2" max="15" step="1" value="5" />
+                </label>
+                <label class="vb">
+                  <span data-vx="bg">Backdrop</span>
+                  <input type="color" id="vx-bg" value="#18283a" />
+                </label>
+              </div>
+            </details>
+            <div class="vxbody vxexport">
+              <div class="vb">
+                <select id="vx-format" aria-label="Format">
+                  <option value="GLB" data-vx="GLB">GLB · Color mesh</option>
+                  <option value="VOX" data-vx="VOX">VOX · Voxel model</option>
+                  <option value="PNG" data-vx="PNG">PNG · Current view</option>
+                  <option value="GIF" data-vx="GIF">GIF · Full rotation</option>
+                </select>
+                <button id="vx-save" class="vp" disabled><span data-vx="save">Download</span></button>
+              </div>
+              <small id="vx-hint"></small>
+              <div id="vx-png" hidden>
+                <label class="vb">
+                  <span data-vx="resolution">PNG size</span>
+                  <select id="vx-resolution">
+                    <option>1024</option>
+                    <option selected>2048</option>
+                    <option>4096</option>
+                  </select>
+                </label>
+                <label class="vb">
+                  <input id="vx-transparent" type="checkbox" />
+                  <span data-vx="transparent">Transparent PNG</span>
+                </label>
+              </div>
+              <progress id="vx-progress" hidden max="36"></progress>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I turn a picture into a voxel model?</h2>
+          <p>
+            Open or drop a PNG, JPEG or WebP up to 24 MiB and 48 megapixels. Each visible cell becomes a stack
+            of cubes. Start with 48 cells on the long edge for bold pixel art or go up to 128 to keep small
+            details. Change the color limit to simplify the palette.
+          </p>
+        </div>
+        <div>
+          <h2>How does depth work?</h2>
+          <p>
+            Brightness brings lighter areas forward. Invert it for dark subjects, or use uniform thickness for
+            icons. A depth map lets you control the shape independently of color. Match the photo’s framing
+            and proportions. This creates a relief with a flat back. Hidden sides of objects cannot be
+            recovered from a single photo.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use a transparent logo?</h2>
+          <p>
+            Yes. Raise the alpha cutoff to clear soft edges. Remove near-white pixels skips cells whose red,
+            green and blue channels are all at least 245. White details inside the subject can disappear too.
+            Choose Original to compare.
+          </p>
+        </div>
+        <div>
+          <h2>Which file should I download?</h2>
+          <p>
+            Choose VOX for solid, individually editable blocks or GLB for a surface mesh with vertex colors
+            and a scale of one centimeter per block. Both contain the whole model. Camera angle, zoom, shading
+            and backdrop only affect the rendered images.
+          </p>
+        </div>
+        <div>
+          <h2>Can I animate my pixel art?</h2>
+          <p>
+            Use Spin for a preview. Set seconds per turn under Camera & lighting. GIF exports 36 frames at 480
+            × 480 with a solid background. PNG uses the current camera at up to 4096 pixels on the long edge,
+            with optional transparency. High zoom can crop your image.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my files stored?</h2>
+          <p>
+            The editor processes images in this tab. It has no automatic upload or saved project. Download
+            your work before closing or clearing the editor. The optional lake example and GIF encoder load
+            when selected.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Run the
+            <a href="https://opensource.photozonegraphy.com/voxel-photo-studio/">standalone editor</a>
+            or explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/voxel-photo-studio">
+              MIT-licensed model builder, sample artwork and tests
+            </a>
+            . See the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/voxel-photo-studio#credits">
+              asset credits and dependency licenses
+            </a>
+            before self-hosting.
+          </p>
+        </div>
+        <div>
+          <h2>Prepare your picture</h2>
+          <p>
+            Create a matching grayscale image in
+            <a href="https://photozonegraphy.com/tools/depth-map-generator">Depth Studio</a>
+            or cut out a subject in
+            <a href="https://photozonegraphy.com/tools/bg-remover">Background Remover</a>
+            before importing it here.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

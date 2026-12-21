@@ -1,0 +1,11 @@
+# PhotoZone 3D Voxel Photo Studio
+
+Free open-source image to voxel converter. Browser processing, no image upload or account required. English, Simplified Chinese and Spanish controls.
+
+- Website https://photozonegraphy.com/tools/voxel-photo-studio
+- Standalone https://opensource.photozonegraphy.com/voxel-photo-studio/
+- Code and tests https://github.com/photozonegraphy-org/open-source/tree/main/voxel-photo-studio
+- Input PNG, JPEG and WebP up to 24 MiB and 48 megapixels. Optional aligned grayscale depth map.
+- 12–128 cells on the long edge, 1–48 layers, up to 255 colors. Adjustable alpha, near-white removal, brightness or fixed extrusion, inversion, depth curve, shading, saturation and orbit.
+- Solid VOX file, vertex-colored GLB, PNG with optional transparency and looping 36-frame GIF.
+- Creates a flat-backed relief. Cannot reconstruct hidden geometry. Does not guarantee printable models. No automatic project storage.

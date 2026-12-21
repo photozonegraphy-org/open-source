@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 3D Voxel Photo Studio
+
+Added 3D Voxel Photo Studio with a live relief preview, custom depth maps and GLB, VOX, PNG and GIF exports.
+
 ## Unreleased — 360° Product Spin Studio
 
 Added 360° Product Spin Studio with sequence alignment, a draggable offline player and video, GIF, PNG and ZIP downloads.

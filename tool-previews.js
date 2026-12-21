@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
+    "voxel-photo-studio": ["Open photo", "Voxelize", "Rotate", "Save model"],
     "product-spin-studio": ["Add photos", "Align", "Spin", "Export HTML"],
     "lithophane-studio": ["Open photo", "Set shape", "Backlight", "Save 3MF"],
     "photo-cube-studio": ["Add photos", "Crop faces", "Rotate", "Save GLB"],
@@ -1138,6 +1139,23 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(43, 172, "Collect") + range(96, 168, 134, () => f(1, 6))
         + text(276, 172, () => Math.floor(3*f(1,4)) + " sets");
       route = [[0, 40, 27], [1, 86, 40, 1], [2, 86, 77, 1], [3, 86, 120, 1], [5, 260, 114], [7, 271, 170, 1], [8, 278, 166]];
+    };
+    features["voxel-photo-studio"] = () => {
+      scene=rect(15,8,316,139,"#18283a",6);
+      const block=path("M0 0 L10 -5 L20 0 L10 5Z","none",0,"#90ddb5")
+        + path("M0 0 L10 5 L10 16 L0 11Z","none",0,"#288e7d")
+        + path("M10 5 L20 0 L20 11 L10 16Z","none",0,"#126356");
+      for(let y=0;y<5;y++) for(let x=0;x<5;x++){
+        const h=1+Math.min(2,x,y,4-x,4-y);
+        for(let z=0;z<h;z++){
+          const start=.065*(5*y+x)+z*.46;
+          const cube=z===2 ? block.replace("#90ddb5","#ffde91").replace("#288e7d","#f18d46").replace("#126356","#a7482f") : block;
+          scene+=g(cube,()=>"translate("+(163+(x-y)*10)+" "+(50+(x+y)*5-z*11-65*Math.max(0,1-(t-start)*4)+5*Math.sin(t*2))+")",()=>Math.max(0,Math.min(1,(t-start)*5)));
+        }
+      }
+      scene+=text(173,130,()=>t<3?"Build layers":t<5?"Depth map":"GLB  /  VOX",13,"#ffffff");
+      scene+=range(80,165,180,()=> (1-Math.cos(t*2))/2);
+      route=[[0,74,118],[1,140,75,1],[3,185,60],[4,84,165,1],[5,252,165,1],[7,172,130,1]];
     };
     features["product-spin-studio"] = () => {
       scene=rect(15,8,316,139,"#edf2f6",6);
