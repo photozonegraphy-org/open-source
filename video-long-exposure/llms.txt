@@ -1,0 +1,9 @@
+# PhotoZone Video Long Exposure
+
+- Website: https://photozonegraphy.com/tools/video-long-exposure
+- Standalone: https://opensource.photozonegraphy.com/video-long-exposure/
+- Source, examples and tests: https://github.com/photozonegraphy-org/open-source/tree/main/video-long-exposure
+
+Free video-to-photo tool for making light trails, simulating a slow shutter, smoothing water and isolating motion. Open a local clip in a WebCodecs browser, select the first and last frames, then blend up to 240 samples. Five modes include brightest and darkest pixel selection, RGB maximum, linear-light averaging and display-color averaging. Use Freeze area to preserve a rectangle from the first, middle or last frame. Compare the effect with the reference still and adjust mix, change threshold, exposure and saturation.
+
+PNG, JPEG and WebP export up to the decoded display size. Use a stationary camera and a single continuous shot. Sampling can leave gaps. No motion alignment, frame interpolation, HDR preservation or video export. Supports up to 12 megapixels per frame, 8192 pixels per side and 500,000 indexed frames, subject to browser codecs and memory. Processing is local. Only the website's optional Save to Cloud action transfers the exported still.

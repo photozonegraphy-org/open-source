@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Video Long Exposure
+
+Added a video-to-photo tool with five frame blending modes, a feathered freeze area, live previews and full-resolution still exports.
+
 ## Unreleased — PhotoZone Frame Extractor
 
 Added timestamp and frame-number selection, adjacent frame comparisons, full-resolution still exports and ZIP downloads.

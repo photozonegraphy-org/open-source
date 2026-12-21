@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Video to Long Exposure Photo & Light Trail Maker | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn video into a long exposure photo. Blend up to 240 frames for light trails or smooth water, keep a subject sharp and export PNG, JPEG or WebP locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/video-long-exposure/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Video Long Exposure technical reference"
+      href="https://opensource.photozonegraphy.com/video-long-exposure/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/video-long-exposure/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Video to Long Exposure Photo & Light Trail Maker | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn video into a long exposure photo. Blend up to 240 frames for light trails or smooth water, keep a subject sharp and export PNG, JPEG or WebP locally."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/video-long-exposure/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Video Long Exposure showing nighttime traffic light trails"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Video to Long Exposure Photo & Light Trail Maker | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn video into a long exposure photo. Blend up to 240 frames for light trails or smooth water, keep a subject sharp and export PNG, JPEG or WebP locally."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/video-long-exposure/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Video Long Exposure",
+            "url": "https://opensource.photozonegraphy.com/video-long-exposure/",
+            "description": "Turn video into a long exposure photo. Blend up to 240 frames for light trails or smooth water, keep a subject sharp and export PNG, JPEG or WebP locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/video-long-exposure/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Light trails",
+              "Slow shutter simulation",
+              "Duration-weighted averaging",
+              "Dark trails",
+              "RGB maximum",
+              "Feathered freeze area",
+              "Split comparison",
+              "PNG, JPEG and WebP"
+            ],
+            "applicationSubCategory": "Video editing"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Video Long Exposure",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/video-long-exposure",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/video-long-exposure/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/video-long-exposure/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a long exposure from a video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use a stationary camera and a continuous shot. Open your clip, choose View clip, pause at a starting point and select Start here. Repeat for the end. Refine either frame number and return to Exposure. The preview updates automatically."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which effect should I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Light trails keeps each pixel’s brightest moment with its original color. Dark trails does the reverse. Neon combines channel peaks for vivid colors. Try Slow shutter for flowing water or moving clouds. Smooth motion averages the displayed colors for a softer result."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why are my light trails dotted?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Check the sample count. Shorten the interval or raise the limit to include every frame, up to 240. Even with every frame, fast movement and a short camera shutter can leave gaps. Moving the camera can also smear stationary objects."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I keep a person or building sharp?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose the first, middle or last still. Select Freeze area and drag a rectangle over the subject. Adjust edge softness. Exposure and saturation apply to the entire result. Use Compare to move a divider between your reference still and the blended image."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How large is the finished image?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Original exports use the decoded display dimensions, including 4K on supported devices. Smaller options limit the longest side. Preview uses up to 960 pixels on its longest side. Export renders the same frame selection at the chosen resolution. PNG preserves the finished 8-bit image without additional lossy compression."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my video uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The browser processes your video on this device. The optional website Cloud action sends the exported still. Try Chrome or Edge over HTTPS with H.264 MP4 or VP8 WebM. Support varies by codec and device memory. Use footage up to 12 megapixels per frame and 500,000 indexed frames."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Video Long Exposure",
+                "item": "https://opensource.photozonegraphy.com/video-long-exposure/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../video-long-exposure/vendor/media.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/video-long-exposure">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/video-long-exposure">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Video Long Exposure</h1>
+          <p>
+            Turn motion into a photograph. Blend light trails, soften water or keep part of the scene still.
+          </p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PhotoZone Video Long Exposure">
+        <div class="lm-bar">
+          <button class="primary" id="le-open">Open video</button>
+          <input hidden id="le-file" type="file" accept="video/*,.mov,.m4v,.mp4,.webm,.mkv" />
+          <button id="le-example">City example</button>
+          <span id="le-name">Drop your video here</span>
+          <div class="lm-gap"></div>
+          <span id="le-spec"></span>
+          <button id="le-reset">Reset</button>
+          <button id="le-clear">Close video</button>
+        </div>
+        <div id="le-work">
+          <div id="le-left">
+            <div id="le-transport" class="le-row">
+              <div class="le-row">
+                <button id="le-result" aria-pressed="true">Exposure</button>
+                <button id="le-source" aria-pressed="false">Still</button>
+                <button id="le-split" aria-pressed="false">Compare</button>
+              </div>
+              <button id="le-watch" aria-pressed="false">View clip</button>
+            </div>
+            <div id="le-stage">
+              <canvas id="le-board" width="1" height="1" aria-label="Long exposure preview"></canvas>
+              <video id="le-movie" controls muted playsinline hidden></video>
+              <span id="le-badge">Preview</span>
+            </div>
+            <div id="le-compare" hidden>
+              <label>
+                Still
+                <input type="range" id="le-wipe" value="50" aria-label="Comparison position" />
+                Exposure
+              </label>
+            </div>
+            <div id="le-report" class="le-row">
+              <span id="le-status" role="status">Open a video to begin.</span>
+              <progress id="le-progress" hidden></progress>
+              <button id="le-cancel" hidden>Cancel</button>
+              <button id="le-retry" hidden>Retry</button>
+            </div>
+            <div id="le-timeline">
+              <div class="le-row">
+                <h2>Exposure interval</h2>
+                <span id="le-state">Waiting for video</span>
+              </div>
+              <div class="le-row" id="le-times">
+                <span id="le-time"></span>
+                <span id="le-duration"></span>
+              </div>
+              <label class="le-bound">
+                First frame
+                <input aria-label="First frame number" type="number" min="1" value="1" id="le-startN" />
+                <input aria-label="First frame position" type="range" min="1" value="1" id="le-start" />
+              </label>
+              <label class="le-bound">
+                Last frame
+                <input aria-label="Last frame number" type="number" min="1" value="1" id="le-stopN" />
+                <input aria-label="Last frame position" type="range" min="1" value="1" id="le-stop" />
+              </label>
+              <div class="le-row">
+                <div class="le-row" id="le-cues" hidden>
+                  <button id="le-in">Start here</button>
+                  <button id="le-out">End here</button>
+                </div>
+                <button id="le-all">Whole clip</button>
+                <span id="le-sampling"></span>
+              </div>
+            </div>
+          </div>
+          <aside id="le-tools">
+            <section>
+              <h2>Blend frames</h2>
+              <label>
+                Effect
+                <select id="le-mode">
+                  <option value="light">Light trails</option>
+                  <option value="linear">Slow shutter · Linear light</option>
+                  <option value="mean">Smooth motion · Average</option>
+                  <option value="dark">Dark trails</option>
+                  <option value="max">Neon · RGB maximum</option>
+                </select>
+              </label>
+              <p id="le-tip"></p>
+              <div class="le-pair">
+                <label>
+                  Sample limit
+                  <select id="le-limit">
+                    <option>2</option>
+                    <option>4</option>
+                    <option>8</option>
+                    <option>12</option>
+                    <option>24</option>
+                    <option>48</option>
+                    <option selected>96</option>
+                    <option>144</option>
+                    <option>240</option>
+                  </select>
+                </label>
+                <label>
+                  Still frame
+                  <select id="le-ref">
+                    <option value="first">First</option>
+                    <option value="middle">Middle</option>
+                    <option value="last">Last</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Effect mix
+                <output id="le-amountValue">100</output>
+                <input type="range" id="le-amount" min="0" max="100" value="100" step="1" />
+              </label>
+              <label>
+                Ignore small changes
+                <output id="le-thresholdValue">0</output>
+                <input type="range" id="le-threshold" min="0" max="140" value="0" step="1" />
+              </label>
+              <div class="le-row">
+                <button id="le-freeze" aria-pressed="false">Freeze area</button>
+                <button id="le-unfreeze">Clear area</button>
+              </div>
+              <p id="le-hint" hidden>Drag on the exposure to keep that area from the still frame.</p>
+              <div id="le-soften" hidden>
+                <label>
+                  Edge softness
+                  <output id="le-featherValue">3</output>
+                  <input type="range" id="le-feather" min="0" max="20" value="3" step="1" />
+                </label>
+              </div>
+              <label>
+                Exposure (EV)
+                <output id="le-evValue">0</output>
+                <input type="range" id="le-ev" min="-2" max="2" value="0" step="0.1" />
+              </label>
+              <label>
+                Saturation
+                <output id="le-saturationValue">100</output>
+                <input type="range" id="le-saturation" min="0" max="200" value="100" step="1" />
+              </label>
+            </section>
+            <section>
+              <div class="le-pair">
+                <label>
+                  Export size
+                  <select id="le-size">
+                    <option value="0">Original</option>
+                    <option value="1920">1920 px max</option>
+                    <option value="1280">1280 px max</option>
+                    <option value="720">720 px max</option>
+                  </select>
+                </label>
+                <label>
+                  Format
+                  <select id="le-format">
+                    <option value="png">PNG</option>
+                    <option value="jpeg">JPEG</option>
+                    <option value="webp">WebP</option>
+                  </select>
+                </label>
+              </div>
+              <div id="le-lossy" hidden>
+                <label>
+                  Quality
+                  <output id="le-qualityValue">100</output>
+                  <input type="range" id="le-quality" min="50" max="100" value="100" step="1" />
+                </label>
+              </div>
+              <p id="le-resolution">Exports the complete exposure.</p>
+              <button class="primary" disabled id="le-download">Download PNG</button>
+              <button id="le-cloud" hidden>Save to Cloud</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make a long exposure from a video?</h2>
+          <p>
+            Use a stationary camera and a continuous shot. Open your clip, choose View clip, pause at a
+            starting point and select Start here. Repeat for the end. Refine either frame number and return to
+            Exposure. The preview updates automatically.
+          </p>
+        </div>
+        <div>
+          <h2>Which effect should I use?</h2>
+          <p>
+            Light trails keeps each pixel’s brightest moment with its original color. Dark trails does the
+            reverse. Neon combines channel peaks for vivid colors. Try Slow shutter for flowing water or moving
+            clouds. Smooth motion averages the displayed colors for a softer result.
+          </p>
+        </div>
+        <div>
+          <h2>Why are my light trails dotted?</h2>
+          <p>
+            Check the sample count. Shorten the interval or raise the limit to include every frame, up to 240.
+            Even with every frame, fast movement and a short camera shutter can leave gaps. Moving the camera
+            can also smear stationary objects.
+          </p>
+        </div>
+        <div>
+          <h2>Can I keep a person or building sharp?</h2>
+          <p>
+            Choose the first, middle or last still. Select Freeze area and drag a rectangle over the subject.
+            Adjust edge softness. Exposure and saturation apply to the entire result. Use Compare to move a
+            divider between your reference still and the blended image.
+          </p>
+        </div>
+        <div>
+          <h2>How large is the finished image?</h2>
+          <p>
+            Original exports use the decoded display dimensions, including 4K on supported devices. Smaller
+            options limit the longest side. Preview uses up to 960 pixels on its longest side. Export renders
+            the same frame selection at the chosen resolution. PNG preserves the finished 8-bit image without
+            additional lossy compression.
+          </p>
+        </div>
+        <div>
+          <h2>Is my video uploaded?</h2>
+          <p>
+            The browser processes your video on this device. The optional website Cloud action sends the
+            exported still. Try Chrome or Edge over HTTPS with H.264 MP4 or VP8 WebM. Support varies by codec
+            and device memory. Use footage up to 12 megapixels per frame and 500,000 indexed frames.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Inspect the frame blending code, reproduce our export tests or host the editor yourself. The
+            <a href="https://opensource.photozonegraphy.com/video-long-exposure/">standalone edition</a>
+            shares its browser engine with this site. Find the MIT-licensed code, test scripts and credits in
+            the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/video-long-exposure">
+              Video Long Exposure repository folder
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More production tools</h2>
+          <p>
+            Explore scene changes with
+            <a href="https://photozonegraphy.com/tools/cut-atlas">Cut Atlas</a>
+            or save a single image with
+            <a href="https://photozonegraphy.com/tools/frame-extractor">Frame Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

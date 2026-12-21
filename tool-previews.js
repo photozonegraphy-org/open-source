@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "video-long-exposure": ["Open a clip", "Choose a range", "Blend trails", "Save a still"],
     "frame-extractor": ["Open video", "Step by frame", "Compare detail", "Save PNG"],
     "cut-atlas": ["Open video", "Detect cuts", "Mark selects", "Export shots"],
     "paint-by-numbers": ["Open photo", "Trace shapes", "Fill colors", "Print kit"],
@@ -1177,6 +1178,24 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["video-long-exposure"] = () => {
+      scene=rect(19,5,306,134,"#112942",7)+rect(236,15,21,21,"#fff1c1",11);
+      for(let j=0;j<16;j++){
+        const y=33+19*Math.sin(j*4.95);
+        scene+=rect(23+j*18.8,y,17,78-y,"#071525",1);
+        for(let k=0;k<3;k++)scene+=rect(26+j*18.8,y+5+k*6,6,2,"#efc57c",0);
+      }
+      for(let j=0;j<5;j++){
+        const x=61+j*59;
+        const d="M165 72 Q237 84 161 93 T"+x+" 134";
+        scene+=g('<path d="'+d+'" fill="none" stroke="'+(j<2?"#ff684e":"#93efff")+'" stroke-width="3" pathLength="100" stroke-dasharray="100 100" stroke-linecap="round"/>',()=>at(0,0,1),()=>1);
+      }
+      for(let j=0;j<15;j++){
+        scene+=g(rect(22,72+j*4.2,300,4.4,"#112942",0),()=>at(0,0,1),()=>t===0||t>1+.14*j?0:1);
+      }
+      scene+=text(172,167,()=>t>3.5?"Export a still":"Blend light trails",13);
+      route=[[0,78,160],[1,151,74,1],[2,180,93],[3,243,126,1],[5,178,162,1]];
     };
     features["frame-extractor"] = () => {
       const still = i => rect(0,0,108,58,"#8ad4dd",2)
