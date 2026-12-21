@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo Editor | 100 Tools, Crop, Resize & AI | PhotoZone</title>
+    <meta
+      name="description"
+      content="Edit photos with 100 free tools. Crop, resize, compress to a target size, cut out backgrounds with on-device AI and add text with 223 self-hosted fonts."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-workbench/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo Workbench technical reference"
+      href="https://opensource.photozonegraphy.com/photo-workbench/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-workbench/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo Editor | 100 Tools, Crop, Resize & AI | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Edit photos with 100 free tools. Crop, resize, compress to a target size, cut out backgrounds with on-device AI and add text with 223 self-hosted fonts."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/photo-workbench/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Photo Workbench showing a landscape crop and searchable tool library"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Editor | 100 Tools, Crop, Resize & AI | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Edit photos with 100 free tools. Crop, resize, compress to a target size, cut out backgrounds with on-device AI and add text with 223 self-hosted fonts."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/photo-workbench/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Photo Workbench",
+            "url": "https://opensource.photozonegraphy.com/photo-workbench/",
+            "description": "Edit photos with 100 free tools. Crop, resize, compress to a target size, cut out backgrounds with on-device AI and add text with 223 self-hosted fonts.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-workbench/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "100 tools in ten groups",
+              "Pixel crop and resize",
+              "Target file size compression",
+              "Two on-device AI models",
+              "223 self-hosted font families",
+              "Brush retouching",
+              "Text and logos",
+              "JPEG, WebP and PNG export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Photo Workbench",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-workbench",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/photo-workbench/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-workbench/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I crop, resize and compress an image on one page?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, drop or paste a JPEG, PNG or WebP. Drag a crop on the photo or enter pixel coordinates. Apply the crop, set your output dimensions under Resize and apply again. Choose Compress to check the final size before downloading."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does Photo Workbench include?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Browse 100 tools in ten groups. Search for adjustments, brushes, retouching, frames, AI background editing, shapes, typography or export controls. Apply each change to build your edit history. Before compares the current tool with the last applied image."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I compress a photo to a target size?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select JPEG or WebP, enter a target in KiB and set maximum quality. The editor tries different qualities at the edited resolution and checks the actual file size. If the target cannot be reached, resize the image or raise the limit. PNG is lossless and has no target size."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which AI models are available?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose U²-NetP for general subjects (4.6 MB) or MODNet for portraits (6.6 MB). The shared runtime is about 10.7 MB. Models are requested only when you run detection. Check fine hair and edges before applying a cutout. Results depend on the subject and lighting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I add my own logo and text?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Logo overlay for an image or choose one of 223 self-hosted font families for text, captions, speech bubbles and tiled watermarks. A selected family loads on demand. Click the photo to place an overlay. Font coverage depends on the typeface."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where do my photos go?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor runs locally in your browser. The website edition can send an exported file to PhotoZone Cloud when you choose Save to Cloud. Export before leaving or replacing a photo. No automatic draft is stored."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use still JPEG, PNG or WebP images up to 40 MiB, 24 megapixels and 10,000 pixels per side. The preview is reduced. Fine details and effect edges may differ at full size. Canvas exports use 8-bit sRGB and do not retain original EXIF or RAW data. Large images may need more memory than a phone provides."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Photo Workbench",
+                "item": "https://opensource.photozonegraphy.com/photo-workbench/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="../watermark/src/fonts.js"></script>
+    <script defer src="../bg-remover/src/ai.js"></script>
+    <script defer src="./render.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-workbench">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-workbench">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Photo Workbench</h1>
+          <p>Crop, retouch and export your photos with 100 tools in one editor.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo Workbench">
+        <div class="lm-bar">
+          <button class="primary" id="pw-open">Open photo</button>
+          <input type="file" id="pw-file" hidden accept="image/png,image/webp,image/jpeg" />
+          <select id="pw-ex" aria-label="Example photos">
+            <option value="">Examples…</option>
+            <option>Lake</option>
+            <option>Butterfly</option>
+            <option>Station</option>
+            <option>Arch</option>
+          </select>
+          <span id="pw-name"></span>
+          <div class="lm-gap"></div>
+          <button id="pw-undo">Undo</button>
+          <button id="pw-redo">Redo</button>
+          <button id="pw-reset">Reset</button>
+          <button id="pw-export" class="primary">Export photo</button>
+        </div>
+        <div id="pw-grid">
+          <div id="pw-nav">
+            <div class="pw-row">
+              <h2>Tools</h2>
+              <span class="lm-gap"></span>
+              <small id="pw-num">100 tools</small>
+              <button id="pw-hide">Close</button>
+            </div>
+            <input id="pw-search" placeholder="Find a tool…" aria-label="Search all tools" type="search" />
+            <div id="pw-menu"></div>
+          </div>
+          <div id="pw-work">
+            <div class="pw-row pw-view">
+              <button id="pw-browse">Tools</button>
+              <button id="pw-before" aria-pressed="false">Before</button>
+              <button id="pw-split" aria-pressed="false">Compare</button>
+              <span class="lm-gap"></span>
+              <select id="pw-zoom" aria-label="Preview magnification">
+                <option value="1">Fit</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+              <button id="pw-pan" aria-pressed="false">Pan</button>
+              <button id="pw-expand">Expand</button>
+            </div>
+            <div id="pw-stage">
+              <div id="pw-holder">
+                <canvas width="1" height="1" id="pw-canvas" aria-label="Photo editing preview"></canvas>
+              </div>
+            </div>
+            <div id="pw-compare" hidden>
+              Before
+              <input id="pw-divider" type="range" aria-label="Comparison divider" value="50" />
+              After
+            </div>
+            <div id="pw-meta" class="pw-row">
+              <strong id="pw-dims"></strong>
+              <span class="lm-gap"></span>
+              <span id="pw-steps"></span>
+            </div>
+            <div id="pw-status" role="status"></div>
+            <div id="pw-history" aria-label="Applied edits"></div>
+          </div>
+          <aside id="pw-options">
+            <small id="pw-group"></small>
+            <h2 id="pw-heading"></h2>
+            <p id="pw-help"></p>
+            <div id="pw-fields"></div>
+            <div id="pw-note" role="status"></div>
+            <div class="pw-row pw-apply">
+              <button class="primary" id="pw-apply">Apply edit</button>
+              <button id="pw-discard">Discard</button>
+            </div>
+            <p>Apply each edit to keep it when you switch tools. Export includes the current preview.</p>
+          </aside>
+        </div>
+        <dialog id="pw-modal">
+          <div class="pw-row">
+            <h2>Export photo</h2>
+            <span class="lm-gap"></span>
+            <button id="pw-close">Close</button>
+          </div>
+          <p id="pw-size"></p>
+          <label>
+            Format
+            <select id="pw-format">
+              <option value="jpeg">JPEG · white background</option>
+              <option value="webp">WebP</option>
+              <option value="png">PNG · lossless</option>
+            </select>
+          </label>
+          <div id="pw-lossy">
+            <label>
+              Maximum quality
+              <output id="pw-qv">92%</output>
+              <input id="pw-quality" type="range" min="1" max="100" value="92" />
+            </label>
+            <label>
+              Target size in KiB (optional)
+              <input type="number" min="1" max="100000" step="1" placeholder="No limit" id="pw-target" />
+            </label>
+          </div>
+          <div id="pw-report" role="status">Preparing…</div>
+          <div class="pw-row">
+            <button id="pw-download" class="primary">Download</button>
+            <button id="pw-cloud" hidden>Save to Cloud</button>
+          </div>
+          <p>
+            Exports are rendered at the edited dimensions. Use Resize for a smaller image. One KiB is 1,024
+            bytes.
+          </p>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I crop, resize and compress an image on one page?</h2>
+          <p>
+            Open, drop or paste a JPEG, PNG or WebP. Drag a crop on the photo or enter pixel coordinates.
+            Apply the crop, set your output dimensions under Resize and apply again. Choose Compress to check
+            the final size before downloading.
+          </p>
+        </div>
+        <div>
+          <h2>What does Photo Workbench include?</h2>
+          <p>
+            Browse 100 tools in ten groups. Search for adjustments, brushes, retouching, frames, AI background
+            editing, shapes, typography or export controls. Apply each change to build your edit history.
+            Before compares the current tool with the last applied image.
+          </p>
+        </div>
+        <div>
+          <h2>How do I compress a photo to a target size?</h2>
+          <p>
+            Select JPEG or WebP, enter a target in KiB and set maximum quality. The editor tries different
+            qualities at the edited resolution and checks the actual file size. If the target cannot be
+            reached, resize the image or raise the limit. PNG is lossless and has no target size.
+          </p>
+        </div>
+        <div>
+          <h2>Which AI models are available?</h2>
+          <p>
+            Choose U²-NetP for general subjects (4.6 MB) or MODNet for portraits (6.6 MB). The shared runtime
+            is about 10.7 MB. Models are requested only when you run detection. Check fine hair and edges
+            before applying a cutout. Results depend on the subject and lighting.
+          </p>
+        </div>
+        <div>
+          <h2>Can I add my own logo and text?</h2>
+          <p>
+            Use Logo overlay for an image or choose one of 223 self-hosted font families for text, captions,
+            speech bubbles and tiled watermarks. A selected family loads on demand. Click the photo to place
+            an overlay. Font coverage depends on the typeface.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my photos go?</h2>
+          <p>
+            The editor runs locally in your browser. The website edition can send an exported file to
+            PhotoZone Cloud when you choose Save to Cloud. Export before leaving or replacing a photo. No
+            automatic draft is stored.
+          </p>
+        </div>
+        <div>
+          <h2>Which files are supported?</h2>
+          <p>
+            Use still JPEG, PNG or WebP images up to 40 MiB, 24 megapixels and 10,000 pixels per side. The
+            preview is reduced. Fine details and effect edges may differ at full size. Canvas exports use
+            8-bit sRGB and do not retain original EXIF or RAW data. Large images may need more memory than a
+            phone provides.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/photo-workbench/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-workbench">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. Fonts and models have separate licenses.
+          </p>
+        </div>
+        <div>
+          <h2>More color tools</h2>
+          <p>
+            Correct a cast with
+            <a href="https://photozonegraphy.com/tools/white-balance">White Balance Studio</a>
+            or match a reference in
+            <a href="https://photozonegraphy.com/tools/color-match-lut">Color Match &amp; LUT Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

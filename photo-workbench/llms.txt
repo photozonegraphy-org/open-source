@@ -1,0 +1,20 @@
+# PhotoZone Photo Workbench
+
+- Website https://photozonegraphy.com/tools/photo-workbench
+- Standalone https://opensource.photozonegraphy.com/photo-workbench/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/photo-workbench
+
+One browser editor for a single still JPEG, PNG or WebP. 100 tools, 223 self-hosted font families and two optional on-device models. Apply successive edits, then export PNG, JPEG or WebP. JPEG and WebP can target a size in KiB. Maximum input 40 MiB, 24 MP and 10,000 pixels per side. No RAW support or automatic draft storage. Website-only Save to Cloud requires explicit user action.
+
+## All 100 tools
+
+- **Essentials** — Crop, Resize, Compress, Rotate, Flip, Straighten, Skew, Round corners, Ellipse cutout, Canvas padding
+- **Light** — Exposure, Brightness, Contrast, Shadows, Highlights, Whites, Blacks, Gamma, Fade, Levels
+- **Color** — Warmth, Tint, Saturation, Vibrance, Hue shift, Channel balance, Split tone, Replace color, Color splash, Monochrome mixer
+- **Detail** — Sharpen, Clarity, Film grain, Gaussian blur, Motion blur, Zoom blur, Tilt shift, Pixelate, Surface smoothing, High pass
+- **Lens** — Vignette, Graduated filter, Lens flare, Chromatic shift, Barrel distortion, Swirl, Ripple, Mirror symmetry, Kaleidoscope, Highlight bloom
+- **Effects** — Sepia, Negative, Solarize, Posterize, Threshold, Duotone, Halftone, Pencil sketch, Emboss, Glitch
+- **AI & auto** — AI cutout, AI background color, AI background blur, AI subject color, AI subject light, AI outline, Auto levels, Auto white balance, Auto contrast, Auto exposure
+- **Brushes** — Paint, Highlighter, Blur brush, Dodge, Burn, Erase, Mosaic brush, Desaturate brush, Sharpen brush, Color tint brush
+- **Text & graphics** — Text, Caption bar, Tiled watermark, Logo overlay, Arrow, Line, Rectangle, Circle outline, Number badge, Speech bubble
+- **Frames** — Inside border, Double keyline, Instant print, Film strip, Floor reflection, Drop shadow, Blurred fit, Tile grid, Perforated edge, Torn paper

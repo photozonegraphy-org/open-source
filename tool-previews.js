@@ -89,6 +89,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "camera-clock-sync": ["Add cameras", "Match shots", "Align clocks", "Save copies"],
     "shot-list-planner": ["Pick a shoot", "Plan shots", "Check off", "Print list"],
     "selective-color": ["Sample hue", "Shift color", "Compare", "Export"],
+    "photo-workbench": ["Crop photo", "Resize", "Edit colors", "Compress"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
@@ -1030,6 +1031,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         + g(rect(260, 91, 12, 21, "#fff", 5), () => "translate(" + (-86 * f(1.5, 3.5)) + " 0)");
       scene += text(171, 171, () => t > 4 ? "Blue to teal" : "Sample blue", 13);
       route = [[0,70,96],[1,224,31,1],[1.5,266,101,1],[3.5,180,101,1],[5,72,98],[7,260,150]];
+    };
+    features["photo-workbench"] = () => {
+      scene = rect(14, 6, 318, 140, "#162c3d", 6) + rect(32, 20, 168, 110, "#8bbadb", 2)
+        + rect(32, 84, 168, 46, "#31836c", 0) + rect(146, 31, 27, 27, "#ffd459", 14)
+        + g(rect(32, 20, 168, 110, "#e69b43", 0), () => "translate(0 0)", () => f(3,4)*.35)
+        + g(rect(41, 28, 150, 94, "none", 0, "#fff"), () => "translate(116 75) scale(" + (1-.28*f(.5,2)) + ") translate(-116 -75)")
+        + text(261, 42, "100 TOOLS", 12, "#fff");
+      ["Crop", "Color", "Export"].forEach((s,i) => {
+        scene += rect(219, 51 + i * 25, 84, 21, "#20745e", 3) + text(261, 66 + i * 25, s, 11, "#fff");
+      });
+      scene += text(171,171,() => t > 4.5 ? "JPEG · 250 KB" : "Photo Workbench",13);
+      route = [[0,191,122],[2,170,109,1],[3,260,87,1],[5,259,110,1],[7,260,150]];
     };
     features["photo-proof-gallery"] = () => {
       scene = rect(18, 6, 310, 142, "#122633", 7) + text(34, 28, "CLIENT PROOFS", 11, white, "start");

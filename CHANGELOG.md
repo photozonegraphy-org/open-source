@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Photo Workbench
+
+Added 100 editing tools, on-device cutouts, searchable fonts, crop, resizing and size-targeted exports in a single workspace.
+
 ## Unreleased — Selective Color Studio
 
 Added a targeted HSL mixer with sampled hues, tone ranges, protection strokes, split preview and full-size exports.
