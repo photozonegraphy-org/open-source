@@ -1,0 +1,9 @@
+# Document Scanner
+- Website https://photozonegraphy.com/tools/document-scanner
+- Standalone https://opensource.photozonegraphy.com/document-scanner/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/document-scanner
+- Free browser tool to turn photos of flat documents, receipts or notes into scans. Processes pictures on the device.
+- Up to 30 still JPEG, PNG or WebP photos, each up to 40 MiB and 32 megapixels. Mobile capture depends on browser support.
+- Automatic page outlines, manual corner controls, perspective correction, rotation, trim, local shadow reduction, five cleanup presets and page ordering.
+- Save a multi-page image PDF with A4, Letter or scan-sized pages. Export an individual scan as PNG or JPEG. Output long edge up to 4,000 px.
+- Inspect edges and faint text before sharing. OCR is a separate tool at https://photozonegraphy.com/tools/pdf-to-text

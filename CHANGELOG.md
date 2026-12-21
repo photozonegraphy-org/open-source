@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Document Scanner
+
+Added Document Scanner with page detection, local shadow correction and multi-page PDF export.
+
 ## Unreleased — Photo Redactor
 
 Added Photo Redactor with local face detection, manual masks and review of flattened image exports.

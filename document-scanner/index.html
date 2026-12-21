@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Document Scanner | Scan Photos to PDF | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn phone photos of notes, receipts and documents into a PDF. Detect page corners, correct perspective, reduce shadows and reorder up to 30 scans locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/document-scanner/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Document scanning reference"
+      href="https://opensource.photozonegraphy.com/document-scanner/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/document-scanner/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Document Scanner | Scan Photos to PDF | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn phone photos of notes, receipts and documents into a PDF. Detect page corners, correct perspective, reduce shadows and reorder up to 30 scans locally."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/document-scanner/preview.png" />
+    <meta property="og:image:alt" content="Original photo and cleaned document preview side by side" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Document Scanner | Scan Photos to PDF | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn phone photos of notes, receipts and documents into a PDF. Detect page corners, correct perspective, reduce shadows and reorder up to 30 scans locally."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/document-scanner/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Document Scanner",
+            "url": "https://opensource.photozonegraphy.com/document-scanner/",
+            "description": "Turn phone photos of notes, receipts and documents into a PDF. Detect page corners, correct perspective, reduce shadows and reorder up to 30 scans locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/document-scanner/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Up to 30 photos",
+              "Automatic page detection",
+              "Four-corner perspective correction",
+              "Local paper brightness correction",
+              "Page sorting",
+              "PDF, PNG and JPEG export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Document Scanner",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/document-scanner",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/document-scanner/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/document-scanner/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I scan a document with my phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Place one flat sheet on a contrasting surface with space around the edges. Photograph it from above. Use Take photo if your device supports camera capture or add existing pictures. Check the detected corners on every page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I remove shadows from notes or receipts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Clean color to keep colored ink, Grayscale for neutral paper or Black and white for a two-tone scan. Adjust Reduce shadows and compare against the original. Try Faded receipt for pale printing. Faint strokes can disappear, so check the result before sharing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I combine scans into a single PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select page thumbnails and use Move earlier or Move later to arrange them. Turn sideways pages and choose A4, US Letter or Fit to scan. The PDF contains images. Use PDF to Text for OCR."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my documents stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor processes images in this browser without uploading them or saving a project. Clear the list to discard the working pages. Your original photos and downloaded files stay on your device."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Document Scanner",
+                "item": "https://opensource.photozonegraphy.com/document-scanner/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../photo-delivery-checker/engine.js?v=1"></script>
+    <script defer src="../shared/photo-geometry/geometry.js?v=1"></script>
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="../passport-photo/vendor/pdf-lib.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/document-scanner">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/document-scanner">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Document Scanner</h1>
+          <p>Straighten pages, clean up shadows and combine your photos into a PDF.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Document Scanner">
+        <div class="lm-bar">
+          <button id="ds-open" class="primary">Add photos</button>
+          <input type="file" hidden multiple id="ds-files" accept="image/jpeg,image/png,image/webp" />
+          <button id="ds-camera">Take photo</button>
+          <input type="file" hidden capture="environment" id="ds-shot" accept="image/*" />
+          <button id="ds-demo">Example</button>
+          <button id="ds-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <select id="ds-format" aria-label="Download format">
+            <option value="pdf">PDF · all pages</option>
+            <option value="png">PNG · this page</option>
+            <option value="jpeg">JPEG · this page</option>
+          </select>
+          <button class="primary" id="ds-download">Download PDF</button>
+        </div>
+        <div class="lm-row ds-message">
+          <strong id="ds-summary"></strong>
+          <span id="ds-message" role="status"></span>
+          <span class="lm-gap"></span>
+          <button id="ds-stop" hidden>Cancel</button>
+        </div>
+        <div class="ds-layout">
+          <div class="ds-main">
+            <div class="lm-row ds-toolbar">
+              <div class="lm-row" id="ds-views">
+                <button data-view="both">Compare</button>
+                <button data-view="input">Corners</button>
+                <button data-view="output">Scan</button>
+              </div>
+              <span class="lm-gap"></span>
+              <button id="ds-undo">Undo</button>
+              <button id="ds-redo">Redo</button>
+              <button id="ds-expand">Expand</button>
+            </div>
+            <div id="ds-stage" data-view="both">
+              <div class="ds-pane" id="ds-input">
+                <div>
+                  <b>Original</b>
+                  <span id="ds-name"></span>
+                </div>
+                <div class="ds-holder">
+                  <canvas
+                    id="ds-source"
+                    tabindex="0"
+                    aria-label="Page corners. Press 1 to 4 to select a corner and use arrows to move."
+                  ></canvas>
+                  <canvas id="ds-loupe" width="196" height="196" hidden aria-hidden="true"></canvas>
+                </div>
+              </div>
+              <div class="ds-pane" id="ds-output">
+                <div>
+                  <b>Scan preview</b>
+                  <span id="ds-dims"></span>
+                </div>
+                <div class="ds-holder"><canvas id="ds-result" aria-label="Processed page"></canvas></div>
+              </div>
+              <button id="ds-empty" hidden>Choose photos or drop files here</button>
+            </div>
+            <p class="ds-tip">
+              Drag the four corners to fit the page. Select a corner with 1–4 and fine-tune with the arrow
+              keys. Shift moves faster.
+            </p>
+            <div class="ds-pager lm-row">
+              <h2>Page order</h2>
+              <span class="lm-gap"></span>
+              <button id="ds-left">Move earlier</button>
+              <button id="ds-right">Move later</button>
+              <button id="ds-remove">Remove</button>
+            </div>
+            <div id="ds-pages"></div>
+          </div>
+          <aside>
+            <section>
+              <h2>Page edges</h2>
+              <div class="ds-pair">
+                <button id="ds-detect">Find page</button>
+                <button id="ds-full">Full image</button>
+                <button id="ds-ccw">↶ 90°</button>
+                <button id="ds-cw">↷ 90°</button>
+              </div>
+              <label>
+                Trim edges
+                <output id="ds-trim-out"></output>
+                <input type="range" id="ds-trim" min="0" max="8" step="0.25" />
+              </label>
+            </section>
+            <section>
+              <div class="lm-row">
+                <h2>Clean up</h2>
+                <span class="lm-gap"></span>
+                <button id="ds-reset">Reset</button>
+              </div>
+              <select id="ds-preset" aria-label="Scan style">
+                <option value="color">Clean color</option>
+                <option value="gray">Grayscale</option>
+                <option value="ink">Black and white</option>
+                <option value="faint">Faded receipt</option>
+                <option value="natural">Original color</option>
+                <option value="" disabled>Custom</option>
+              </select>
+              <label>
+                Reduce shadows
+                <output id="ds-paper-out"></output>
+                <input type="range" id="ds-paper" min="0" max="100" />
+              </label>
+              <label>
+                Contrast
+                <output id="ds-contrast-out"></output>
+                <input type="range" id="ds-contrast" min="-40" max="90" />
+              </label>
+              <label>
+                Brightness
+                <output id="ds-light-out"></output>
+                <input type="range" id="ds-light" min="-40" max="40" />
+              </label>
+              <label>
+                Ink threshold
+                <output id="ds-threshold-out"></output>
+                <input type="range" id="ds-threshold" min="10" max="98" />
+              </label>
+              <button id="ds-apply">Apply cleanup to all pages</button>
+            </section>
+            <section>
+              <h2>Download settings</h2>
+              <label>
+                Maximum long edge
+                <select id="ds-limit">
+                  <option value="1600">1,600 px · compact</option>
+                  <option value="2400" selected>2,400 px · standard</option>
+                  <option value="3508">3,508 px · fine</option>
+                  <option value="4000">4,000 px · largest</option>
+                </select>
+              </label>
+              <label>
+                PDF paper
+                <select id="ds-paperType">
+                  <option value="a4">A4</option>
+                  <option value="letter">US Letter</option>
+                  <option value="auto">Fit to scan</option>
+                </select>
+              </label>
+              <label>
+                PDF margin
+                <output id="ds-margin-out">6 mm</output>
+                <input type="range" id="ds-margin" min="0" max="24" value="6" />
+              </label>
+              <label>
+                JPEG quality
+                <output id="ds-quality-out">92%</output>
+                <input type="range" id="ds-quality" min="55" max="100" value="92" />
+              </label>
+              <p>
+                The PDF contains one JPEG per page. Check small text before sharing. The preview uses a
+                smaller copy.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I scan a document with my phone?</h2>
+          <p>
+            Place one flat sheet on a contrasting surface with space around the edges. Photograph it from
+            above. Use Take photo if your device supports camera capture or add existing pictures. Check the
+            detected corners on every page.
+          </p>
+        </div>
+        <div>
+          <h2>How do I remove shadows from notes or receipts?</h2>
+          <p>
+            Choose Clean color to keep colored ink, Grayscale for neutral paper or Black and white for a
+            two-tone scan. Adjust Reduce shadows and compare against the original. Try Faded receipt for pale
+            printing. Faint strokes can disappear, so check the result before sharing.
+          </p>
+        </div>
+        <div>
+          <h2>Can I combine scans into a single PDF?</h2>
+          <p>
+            Select page thumbnails and use Move earlier or Move later to arrange them. Turn sideways pages and
+            choose A4, US Letter or Fit to scan. The PDF contains images. Use PDF to Text for OCR.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my documents stored?</h2>
+          <p>
+            The editor processes images in this browser without uploading them or saving a project. Clear the
+            list to discard the working pages. Your original photos and downloaded files stay on your device.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Open up to 30 still JPEG, PNG or WebP photos. Each can be up to 40 MiB, 32 megapixels and 12,000
+            pixels per side. Export up to 4,000 pixels on the long edge. Browser memory can limit larger jobs.
+            Flattening assumes a flat sheet. Curved book pages, glare and clipped text may need a new photo.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/document-scanner">
+              MIT-licensed project
+            </a>
+            includes the scan filters, page editor and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/document-scanner/">standalone edition</a>
+            or self-host the files with the shared styles, font, image utilities and pdf-lib. Use
+            <a href="https://photozonegraphy.com/tools/pdf-to-text">PDF to Text</a>
+            for OCR or
+            <a href="https://photozonegraphy.com/tools/photo-redactor">Photo Redactor</a>
+            to hide private details before scanning.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

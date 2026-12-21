@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-music-box": ["Open photo", "Read color", "Play notes", "Save WAV"],
     "photo-delivery-checker": ["Add folder", "Check sizes", "Flag issues", "Save report"],
     "photo-redactor": ["Open photo", "Cover face", "Hide details", "Review copy"],
+    "document-scanner": ["Add photos", "Find edges", "Clean paper", "Save PDF"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1189,6 +1190,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         + g(rect(55, 101, 103, 19, "#10151c", 1), null, () => f(5, 6))
         + text(170, 174, () => t>6 ? "Review PNG" : "Cover private details", 13);
       route = [[0, 43, 72], [1, 55, 78, 1], [2, 158, 97], [3, 206, 57, 1], [4, 287, 119], [5, 55, 101, 1], [6, 158, 120], [7, 208, 171, 1]];
+    };
+    features["document-scanner"] = () => {
+      scene = rect(19, 6, 304, 134, "#173448", 6);
+      for (const x of [54, 211]) {
+        let sheet = rect(x, 17, 80, 110, x === 54 ? "#ccd5df" : "#fff", 2)
+          + rect(x+10, 29, 39, 6, "#13795f", 1);
+        for (let i=0;i<7;i++) sheet+=rect(x+10, 46+i*9, i%3===2?39:60, 3, "#51687d", 1);
+        if (x===54) scene += '<g transform="rotate(-10 94 72)">'+sheet+'</g>';
+        else scene += g(sheet,null,()=>f(3,4));
+      }
+      scene += g(rect(47, 20, 95, 3, "#48ebba", 1), () => "translate(0 " + 102*f(1,3) + ")", () => 1-f(3,4))
+        + text(171, 79, "→", 25, "#fff")
+        + text(170, 172, () => t>5?"Save PDF":"Detect corners", 13);
+      route = [[0, 39, 17], [1, 38, 23, 1], [3, 141, 123], [4, 249, 96], [6, 207, 173, 1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);
