@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lens Usage Analyzer | Focal Length & EXIF Statistics | PhotoZone</title>
+    <meta
+      name="description"
+      content="Analyze up to 5,000 photos locally. See your most used lenses, focal lengths, apertures and ISO settings, compare primes and export a PNG report or CSV."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/lens-usage-analyzer/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Lens usage reference"
+      href="https://opensource.photozonegraphy.com/lens-usage-analyzer/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/lens-usage-analyzer/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Lens Usage Analyzer | Focal Length & EXIF Statistics | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Analyze up to 5,000 photos locally. See your most used lenses, focal lengths, apertures and ISO settings, compare primes and export a PNG report or CSV."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/lens-usage-analyzer/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Lens usage dashboard with focal length distribution and prime lens comparisons"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lens Usage Analyzer | Focal Length & EXIF Statistics | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Analyze up to 5,000 photos locally. See your most used lenses, focal lengths, apertures and ISO settings, compare primes and export a PNG report or CSV."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/lens-usage-analyzer/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Lens Usage Analyzer",
+            "url": "https://opensource.photozonegraphy.com/lens-usage-analyzer/",
+            "description": "Analyze up to 5,000 photos locally. See your most used lenses, focal lengths, apertures and ISO settings, compare primes and export a PNG report or CSV.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/lens-usage-analyzer/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Analyze up to 5,000 photos",
+              "Lens and camera breakdowns",
+              "Focal length, aperture, shutter, ISO and time charts",
+              "35 mm equivalent and custom crop factor",
+              "Prime lens comparisons",
+              "Lens kit coverage with overlap removed",
+              "CSV and PNG reports"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Lens Usage Analyzer",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/lens-usage-analyzer",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/lens-usage-analyzer/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/lens-usage-analyzer/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Which focal length do I use most?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a folder of original photos or drop files onto the analyzer. Filter by camera, lens or date. The chart counts recorded settings. Choose a bar to see matching filenames. The example uses fictional shooting data."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I compare prime lenses?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a target focal length and a tolerance. At 50 mm and 10%, the comparison counts frames from 45 to 55 mm, including both endpoints. Use Plan a lens kit to check several focal lengths together and see which shots fall outside that range. Try a representative set of keepers. The tool measures past use, without accounting for changes in subject distance or later crops."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I compare different camera sensors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the EXIF 35 mm equivalent when available. For a camera without that tag, filter to that camera and supply its crop factor. The multiplier applies to all files in view. Missing measurements stay out of each calculation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my photos uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The analyzer reads selected files locally. It keeps the displayed shooting data in browser memory until you clear the list or leave. CSV files include filenames and camera timestamps. GPS coordinates, thumbnails and serial number tags are excluded from the reports."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Lens Usage Analyzer",
+                "item": "https://opensource.photozonegraphy.com/lens-usage-analyzer/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../exif-extractor/vendor/exif-reader.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/lens-usage-analyzer">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/lens-usage-analyzer">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Lens Usage Analyzer</h1>
+          <p>
+            See which lenses and settings you actually use. Compare focal lengths before choosing your next
+            prime.
+          </p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Lens usage analyzer">
+        <div class="lm-bar">
+          <button id="lu-open" class="primary">Add photos</button>
+          <input
+            type="file"
+            hidden
+            multiple
+            id="lu-files"
+            accept=".jpg,.jpeg,.tif,.tiff,.png,.webp,.dng,.cr2,.nef,.arw"
+          />
+          <button id="lu-folder">Add folder</button>
+          <input type="file" hidden multiple webkitdirectory id="lu-dir" />
+          <button id="lu-example">Example</button>
+          <button id="lu-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <button id="lu-csv">Files CSV</button>
+          <button id="lu-report" class="primary">Save report · PNG</button>
+        </div>
+        <div class="lm-row lu-strip">
+          <span id="lu-status" role="status"></span>
+          <progress id="lu-progress" hidden></progress>
+          <button id="lu-stop" hidden>Cancel</button>
+        </div>
+        <button hidden id="lu-drop">
+          <strong>Open a shoot</strong>
+          Choose a folder or drop photos here. Up to 5,000 files.
+        </button>
+        <div id="lu-work">
+          <div class="lu-filters">
+            <label>
+              Camera
+              <select id="lu-camera"></select>
+            </label>
+            <label>
+              Lens
+              <select id="lu-lens"></select>
+            </label>
+            <label>
+              Focal length basis
+              <select id="lu-basis">
+                <option value="focal">Recorded focal length</option>
+                <option value="equiv">35 mm equivalent · EXIF</option>
+                <option value="custom">Multiply by crop factor</option>
+              </select>
+            </label>
+            <label id="lu-factor" hidden>
+              Crop factor
+              <input id="lu-crop" type="number" min="0.1" max="20" step="0.01" value="1.5" />
+            </label>
+            <label>
+              From
+              <input id="lu-start" type="date" />
+            </label>
+            <label>
+              Through
+              <input id="lu-end" type="date" />
+            </label>
+            <button id="lu-reset">Reset filters</button>
+          </div>
+          <div class="lu-stats">
+            <div>
+              <span>Files in view</span>
+              <strong id="lu-stat0">—</strong>
+              <small id="lu-sub0"></small>
+            </div>
+            <div>
+              <span>Most used focal length</span>
+              <strong id="lu-stat1">—</strong>
+              <small id="lu-sub1"></small>
+            </div>
+            <div>
+              <span>Median aperture</span>
+              <strong id="lu-stat2">—</strong>
+              <small id="lu-sub2"></small>
+            </div>
+            <div>
+              <span>Median ISO</span>
+              <strong id="lu-stat3">—</strong>
+              <small id="lu-sub3"></small>
+            </div>
+          </div>
+          <div class="lu-grid">
+            <div>
+              <section class="lu-plot">
+                <div class="lm-row">
+                  <h2>Shot distribution</h2>
+                  <span class="lm-gap"></span>
+                  <span id="lu-chart-count"></span>
+                </div>
+                <div class="lm-row" id="lu-tabs">
+                  <button data-key="mm">Focal length</button>
+                  <button data-key="aperture">Aperture</button>
+                  <button data-key="iso">ISO</button>
+                  <button data-key="shutter">Shutter</button>
+                  <button data-key="hour">Time of day</button>
+                </div>
+                <div id="lu-bars"></div>
+                <p id="lu-legend"></p>
+              </section>
+              <section class="lu-gear">
+                <div class="lm-row">
+                  <h2>Gear breakdown</h2>
+                  <span class="lm-gap"></span>
+                  <select id="lu-gear" aria-label="Group equipment by">
+                    <option value="lens">By lens</option>
+                    <option value="camera">By camera</option>
+                  </select>
+                </div>
+                <div id="lu-ranks"></div>
+                <p id="lu-gear-note"></p>
+              </section>
+              <section class="lu-kit">
+                <div class="lm-row">
+                  <h2>Plan a lens kit</h2>
+                  <span class="lm-gap"></span>
+                  <select id="lu-kits" aria-label="Choose prime lens kit">
+                    <option value="35, 85">35 + 85 mm</option>
+                    <option value="24, 50, 85">24 + 50 + 85 mm</option>
+                    <option value="28, 50">28 + 50 mm</option>
+                    <option value="35, 50, 85, 135">35 + 50 + 85 + 135 mm</option>
+                    <option value="">Custom</option>
+                  </select>
+                </div>
+                <label>
+                  Focal lengths in mm, separated by commas
+                  <input type="text" maxlength="100" id="lu-kit" value="35, 85" />
+                </label>
+                <div class="lm-row">
+                  <strong id="lu-kitnote" role="status"></strong>
+                  <span class="lm-gap"></span>
+                  <button id="lu-inside">Matching files</button>
+                  <button id="lu-outside">Outside kit</button>
+                </div>
+                <p>
+                  Uses the same tolerance as the prime comparison. A frame near two lenses counts once. Check
+                  the shots you’d leave out before packing.
+                </p>
+              </section>
+            </div>
+            <aside>
+              <section>
+                <h2>Compare prime lenses</h2>
+                <p id="lu-compare"></p>
+                <label>
+                  Distance from target
+                  <output id="lu-distance">±10%</output>
+                  <input id="lu-tolerance" type="range" min="0" max="30" value="10" />
+                </label>
+                <div id="lu-primes"></div>
+                <div class="lu-target">
+                  <label>
+                    Try a focal length (mm)
+                    <input id="lu-target" type="number" min="0.1" max="10000" step="0.1" value="50" />
+                  </label>
+                  <button id="lu-match">See files</button>
+                </div>
+                <strong id="lu-range"></strong>
+                <p>
+                  Ranges can overlap. These counts compare recorded settings. They cannot predict whether a
+                  prime would suit every shot.
+                </p>
+              </section>
+              <section>
+                <h2>Data coverage</h2>
+                <div id="lu-coverage"></div>
+                <p>
+                  Files without a value stay out of that calculation. Each file counts once, including bursts
+                  and RAW + JPEG pairs.
+                </p>
+              </section>
+            </aside>
+          </div>
+          <section id="lu-log">
+            <div class="lm-row">
+              <h2>Photo log</h2>
+              <strong id="lu-tally"></strong>
+              <span class="lm-gap"></span>
+              <input
+                type="search"
+                id="lu-search"
+                aria-label="Search filenames"
+                placeholder="Find a filename"
+              />
+              <select id="lu-filter" aria-label="File status">
+                <option value="">All files</option>
+                <option value="missing">Missing focal length</option>
+                <option value="blank">No shooting tags</option>
+                <option value="error">Unreadable files</option>
+              </select>
+              <select id="lu-sort" aria-label="Order files">
+                <option value="original">Import order</option>
+                <option value="name">Filename</option>
+                <option value="date">Capture time</option>
+                <option value="mm">Focal length</option>
+                <option value="iso">ISO</option>
+              </select>
+              <button id="lu-show">Reset log</button>
+            </div>
+            <div class="lu-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>File</th>
+                    <th>Camera / Lens</th>
+                    <th>Capture time</th>
+                    <th>Analysis</th>
+                    <th>Aperture</th>
+                    <th>Shutter</th>
+                    <th>ISO</th>
+                  </tr>
+                </thead>
+                <tbody id="lu-rows"></tbody>
+              </table>
+            </div>
+            <div class="lm-row">
+              <p>CSV follows the photo log. PNG covers the full filtered analysis.</p>
+              <span class="lm-gap"></span>
+              <button id="lu-prev">Previous</button>
+              <span id="lu-page"></span>
+              <button id="lu-next">Next</button>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>Which focal length do I use most?</h2>
+          <p>
+            Open a folder of original photos or drop files onto the analyzer. Filter by camera, lens or date.
+            The chart counts recorded settings. Choose a bar to see matching filenames. The example uses
+            fictional shooting data.
+          </p>
+        </div>
+        <div>
+          <h2>How can I compare prime lenses?</h2>
+          <p>
+            Choose a target focal length and a tolerance. At 50 mm and 10%, the comparison counts frames from
+            45 to 55 mm, including both endpoints. Use Plan a lens kit to check several focal lengths together
+            and see which shots fall outside that range. Try a representative set of keepers. The tool
+            measures past use, without accounting for changes in subject distance or later crops.
+          </p>
+        </div>
+        <div>
+          <h2>How do I compare different camera sensors?</h2>
+          <p>
+            Use the EXIF 35 mm equivalent when available. For a camera without that tag, filter to that camera
+            and supply its crop factor. The multiplier applies to all files in view. Missing measurements stay
+            out of each calculation.
+          </p>
+        </div>
+        <div>
+          <h2>Are my photos uploaded?</h2>
+          <p>
+            The analyzer reads selected files locally. It keeps the displayed shooting data in browser memory
+            until you clear the list or leave. CSV files include filenames and camera timestamps. GPS
+            coordinates, thumbnails and serial number tags are excluded from the reports.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Add up to 5,000 files per session. Use JPEG, TIFF, PNG or WebP with EXIF. Standard tags in DNG,
+            CR2, NEF and ARW headers are read on a best-effort basis. The reader checks the first 4 MiB per
+            file and may miss later tags or proprietary metadata. Missing tags cannot be reconstructed. The
+            time chart uses the camera clock.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/lens-usage-analyzer">
+              MIT-licensed project
+            </a>
+            includes the metadata parser, chart calculations and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/lens-usage-analyzer/">standalone edition</a>
+            or self-host the files with the shared styles, font and ExifReader. Use
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            for individual photos or
+            <a href="https://photozonegraphy.com/tools/photo-delivery-checker">Photo Delivery Checker</a>
+            to review a client gallery.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

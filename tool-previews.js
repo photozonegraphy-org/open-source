@@ -100,6 +100,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-delivery-checker": ["Add folder", "Check sizes", "Flag issues", "Save report"],
     "photo-redactor": ["Open photo", "Cover face", "Hide details", "Review copy"],
     "document-scanner": ["Add photos", "Find edges", "Clean paper", "Save PDF"],
+    "lens-usage-analyzer": ["Open folder", "Read EXIF", "Compare primes", "Save report"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1204,6 +1205,17 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         + text(171, 79, "→", 25, "#fff")
         + text(170, 172, () => t>5?"Save PDF":"Detect corners", 13);
       route = [[0, 39, 17], [1, 38, 23, 1], [3, 141, 123], [4, 249, 96], [6, 207, 173, 1]];
+    };
+    features["lens-usage-analyzer"] = () => {
+      scene = rect(20, 6, 304, 136, "#142f42", 6);
+      [24, 35, 50, 70, 85, 135].forEach((mm, i) => {
+        const x = 38 + 46*i, h = [28, 63, 89, 49, 38, 19][i];
+        scene += rect(x, () => 112-h*f(1+i*.3, 2.1+i*.3), 30, () => h*f(1+i*.3, 2.1+i*.3), i===2?"#91f4cf":"#7fb0d3", 2)
+          + text(x+15, 130, String(mm), 12, "#fff");
+      });
+      scene += g(rect(123, 49, 92, 26, "#fff", 4) + text(169, 66, "50 mm · 42", 12),null,()=>f(4,4.5))
+        + text(172, 172, () => t > 6 ? "Export report" : "Focal length (mm)", 13);
+      route = [[0, 48, 117], [1, 54, 98], [3, 140, 94], [4, 143, 60, 1], [6, 193, 172, 1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

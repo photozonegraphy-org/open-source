@@ -1,0 +1,9 @@
+# Lens Usage Analyzer
+- Website https://photozonegraphy.com/tools/lens-usage-analyzer
+- Standalone https://opensource.photozonegraphy.com/lens-usage-analyzer/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/lens-usage-analyzer
+- Free, local EXIF analysis for photographers reviewing a shoot or planning a lens kit.
+- Analyze up to 5,000 files. JPEG, TIFF, PNG and WebP with standard EXIF. Best-effort DNG, ARW, NEF and CR2 header reading. Only the first 4 MiB per file are inspected.
+- Filter by lens, camera or date. View focal length, aperture, shutter speed, ISO and time distributions. Compare recorded and reported equivalent values separately.
+- Explore 17 standard prime targets, custom focal lengths or a kit of up to ten lenses. Overlapping coverage counts each file once in the kit.
+- Export a PNG report or CSV with matching filenames and settings. The example is fictional. Files with missing values are excluded from those statistics.

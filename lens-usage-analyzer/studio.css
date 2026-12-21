@@ -1,0 +1,345 @@
+#lm .lu-strip {
+  background: var(--selected);
+  padding: 11px 16px;
+  color: #005744;
+  overflow-wrap: anywhere;
+}
+#lm #lu-drop {
+  display: grid;
+  width: calc(100% - 32px);
+  margin: 16px;
+  padding: 70px 15px;
+  border: 1px dashed var(--accent);
+  background: #f5fbf9;
+  line-height: 1.6;
+}
+#lu-drop strong {
+  font-size: 22px;
+}
+#lu-work label {
+  font-weight: 700;
+}
+.lu-filters {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px;
+}
+.lu-filters label {
+  flex: 1 1 142px;
+}
+.lu-filters label:nth-child(2) {
+  flex-grow: 1.5;
+}
+.lu-filters label:nth-child(3) {
+  flex-basis: 193px;
+}
+#lm #lu-work :is(input:not([type="range"]), select) {
+  height: 39px;
+  background: white;
+  border: 1px solid #c7d5dd;
+  padding: 8px 10px;
+  font-weight: 600;
+}
+#lm #lu-work label :is(input, select) {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+}
+.lu-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #142f42;
+  color: #fff;
+}
+.lu-stats > div {
+  padding: 18px 22px;
+  border-right: 1px solid #385163;
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.lu-stats strong {
+  font-size: clamp(23px, 2vw, 32px);
+  letter-spacing: -0.03em;
+  color: #9cf2d9;
+  overflow-wrap: anywhere;
+}
+.lu-stats small {
+  font-size: 12px;
+  color: #cedfe8;
+}
+.lu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(335px, 28%, 415px);
+}
+.lu-grid aside {
+  border-left: 1px solid var(--line);
+}
+#lu-work section {
+  padding: 19px;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+#lu-work section + section,
+#lu-log {
+  border-top: 1px solid var(--line);
+}
+#lu-work h2 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+#lu-work p,
+#lu-chart-count,
+#lu-tally {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+#lu-bars {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  background: repeating-linear-gradient(to top, transparent 0 48px, #e7eef3 48px 49px);
+  background-position: 0 -31px;
+}
+#lm #lu-bars button {
+  background: none;
+  border: 0;
+  flex: 1;
+  min-width: 57px;
+  max-width: 144px;
+  display: grid;
+  grid-template-rows: 1fr 30px;
+  place-items: stretch;
+  height: 245px;
+  padding: 0 2px;
+  gap: 0;
+  font-variant-numeric: tabular-nums;
+}
+#lm #lu-bars button:hover,
+#lm #lu-bars button:focus-visible {
+  background: #edf6f5;
+}
+#lu-bars button span {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 5px;
+}
+#lu-bars button small {
+  font-size: 12px;
+  align-self: center;
+  white-space: nowrap;
+}
+#lu-bars i {
+  display: block;
+  width: 72%;
+  max-width: 60px;
+  border-radius: 4px 4px 0 0;
+  background: #246b86;
+}
+#lu-bars .lu-high i,
+#lu-bars button:hover i {
+  background: var(--accent);
+}
+#lu-ranks,
+#lu-primes,
+#lu-coverage {
+  display: grid;
+  gap: 8px;
+  max-height: 255px;
+  overflow: auto;
+}
+#lm #lu-work .lu-rank {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px 54px;
+  gap: 5px 10px;
+  font-weight: 600;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  min-height: 38px;
+  padding: 3px 2px;
+}
+.lu-rank span,
+.lu-rank b {
+  overflow-wrap: anywhere;
+}
+.lu-rank b,
+.lu-rank small {
+  text-align: right;
+  font-size: 13px;
+}
+.lu-rank small {
+  color: var(--muted);
+}
+.lu-rank i {
+  grid-column: 1/-1;
+  height: 5px;
+  background: linear-gradient(to right, #147961 var(--n), #e6edf2 var(--n));
+}
+#lm #lu-work .lu-rank:hover {
+  background: #f1f8f6;
+}
+#lu-work output {
+  float: right;
+  color: var(--accent);
+}
+.lu-target {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+}
+.lu-target label {
+  flex: 1;
+}
+#lm #lu-match {
+  height: 39px;
+}
+#lu-range {
+  color: var(--accent);
+}
+#lu-coverage div {
+  display: flex;
+  justify-content: space-between;
+}
+.lu-scroll {
+  overflow: auto;
+}
+#lu-log table {
+  border-collapse: collapse;
+  min-width: 850px;
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+#lu-log th,
+#lu-log td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  max-width: 260px;
+  overflow-wrap: anywhere;
+}
+#lu-log th {
+  background: #f1f5f9;
+}
+#lu-log small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 975px) {
+  .lu-grid {
+    grid-template-columns: 100%;
+  }
+  .lu-grid aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .lu-stats > div {
+    padding: 14px;
+  }
+  #lu-work aside section + section {
+    border-top: 0;
+  }
+}
+@media (max-width: 650px) {
+  .lu-grid aside {
+    display: block;
+  }
+  .lu-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lu-stats > div {
+    border-bottom: 1px solid #385163;
+  }
+  #lu-work section {
+    padding: 13px;
+  }
+  .lu-filters {
+    padding: 12px;
+    gap: 9px;
+  }
+  .lu-filters label {
+    flex: 1 1 125px;
+  }
+  #lm .lm-gap {
+    display: none;
+  }
+  #lm #lu-tabs button {
+    padding: 7px 9px;
+  }
+  #lm .lm-bar button {
+    flex: auto;
+  }
+  #lu-chart-count {
+    width: 100%;
+  }
+  #lu-log input {
+    width: 100%;
+  }
+}
+#lm .lu-stats small {
+  color: #d3e3ef;
+}
+#lu-log {
+  scroll-margin-top: 94px;
+}
+#lu-tally {
+  overflow-wrap: anywhere;
+}
+#lu-kitnote {
+  color: var(--accent);
+}
+#lm .lu-kit button {
+  flex: 0 1 auto;
+}
+.lu-plot {
+  container-type: inline-size;
+}
+@container (max-width:830px) {
+  #lu-bars {
+    display: grid;
+    gap: 0;
+    background: none;
+    overflow: visible;
+  }
+  #lm #lu-bars button {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    height: 35px;
+    grid-template-rows: auto;
+    min-height: 35px;
+    max-width: none;
+    width: 100%;
+    padding: 3px 6px;
+    align-items: center;
+  }
+  #lu-bars button small {
+    grid-area: 1/1;
+    text-align: left;
+  }
+  #lu-bars button span {
+    grid-area: 1/2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    gap: 6px;
+    text-align: right;
+  }
+  #lu-bars button i {
+    grid-area: 1/1;
+    width: var(--ratio);
+    min-width: 2px;
+    max-width: none;
+    height: 14px !important;
+    border-radius: 0 3px 3px 0;
+    margin-right: auto;
+  }
+}

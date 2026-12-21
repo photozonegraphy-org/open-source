@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Lens Usage Analyzer
+
+Added Lens Usage Analyzer with local EXIF statistics, prime lens comparisons, a photo log and PNG and CSV exports.
+
 ## Unreleased — Document Scanner
 
 Added Document Scanner with page detection, local shadow correction and multi-page PDF export.
