@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D Photo Cube Maker | Rotate Photos, Export GLB & Video | PhotoZone</title>
+    <meta
+      name="description"
+      content="Make a rotating 3D photo cube from up to six pictures. Crop each face, spin the cube and save a GLB model, interactive HTML, printable net, PNG, GIF, MP4 or WebM."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-cube-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo cube technical reference"
+      href="https://opensource.photozonegraphy.com/photo-cube-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-cube-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="3D Photo Cube Maker | Rotate Photos, Export GLB & Video | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Make a rotating 3D photo cube from up to six pictures. Crop each face, spin the cube and save a GLB model, interactive HTML, printable net, PNG, GIF, MP4 or WebM."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-cube-studio/preview.png"
+    />
+    <meta property="og:image:alt" content="Interactive 3D photo cube and six face thumbnails" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="3D Photo Cube Maker | Rotate Photos, Export GLB & Video | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Make a rotating 3D photo cube from up to six pictures. Crop each face, spin the cube and save a GLB model, interactive HTML, printable net, PNG, GIF, MP4 or WebM."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-cube-studio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "3D Photo Cube Studio",
+            "url": "https://opensource.photozonegraphy.com/photo-cube-studio/",
+            "description": "Make a rotating 3D photo cube from up to six pictures. Crop each face, spin the cube and save a GLB model, interactive HTML, printable net, PNG, GIF, MP4 or WebM.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-cube-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "zh-Hans", "es"],
+            "featureList": [
+              "Six individually cropped faces",
+              "Drag to rotate in 3D",
+              "Looping spin and tumble",
+              "Interactive offline HTML",
+              "Textured glTF binary model",
+              "Cut-and-fold template",
+              "PNG, GIF, MP4 and WebM"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "3D Photo Cube Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-cube-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/photo-cube-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-cube-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a 3D photo cube?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, paste or drop one to six photos. Pictures repeat to fill unused faces. Choose a thumbnail to edit it, then drag the square crop preview or use its arrow keys to reframe the picture. Use Replace to change just one face. Drag thumbnails or use Swap with to rearrange them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I rotate the cube myself?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Drag on the cube or focus it and use the arrow keys. Use the mouse wheel to zoom. Face forward centers the selected picture. Motion offers a horizontal turntable, vertical spin, tumble and gentle rocking. The timeline changes the current frame."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which export should I choose?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download GLB for a textured 3D model or HTML to let someone rotate the cube offline. GLB contains six embedded textures and no animation. PNG captures the current view with optional transparency. GIF repeats automatically. MP4 and WebM contain one cycle. Turn on repeat in your player."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I print and fold a photo cube?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose PNG · Cut and fold and print the resulting image in landscape orientation with Fit to page. Cut along the solid outline and fold the dashed lines. Join the long row to make the four walls, then glue the top and base tabs inside."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my photos uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor processes pictures locally in browser memory. No account or server upload is required. Downloads can contain all six cropped photos, including faces hidden in the current view. Check each face before sharing. Reloading clears the editor."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the limits?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JPEG, PNG, WebP or another browser-readable still image up to 24 MiB and 48 megapixels per file. Transparency is flattened onto white. Working photos are limited to 1536 pixels along the long edge. Video encoding depends on browser support. Try a smaller resolution or GIF if the encoder is unavailable."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "3D Photo Cube Studio",
+                "item": "https://opensource.photozonegraphy.com/photo-cube-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../depth-motion-studio/src/export.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./render.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-cube-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-cube-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>3D Photo Cube Studio</h1>
+          <p>Turn up to six photos into a rotating cube, a 3D model or a paper keepsake.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="cube" aria-label="3D Photo Cube Studio">
+        <div id="cu-work">
+          <div class="cbar">
+            <button id="cu-open" class="pri"><span data-cu="open">Open photos</span></button>
+            <button id="cu-demo" class=""><span data-cu="demo">Example</span></button>
+            <input
+              id="cu-files"
+              type="file"
+              hidden
+              accept="image/jpeg,image/png,image/webp,image/avif,image/bmp"
+              multiple
+            />
+            <span class="lm-gap"></span>
+            <button id="cu-undo" class=""><span data-cu="undo">Undo</span></button>
+            <button id="cu-redo" class=""><span data-cu="redo">Redo</span></button>
+            <select id="cu-lang" aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh">简体中文</option>
+              <option value="es">Español</option>
+            </select>
+            <button id="cu-save" class="pri"><span data-cu="save">Export</span></button>
+          </div>
+          <div class="c-body">
+            <div class="c-view">
+              <div class="c-stage" id="cu-stage">
+                <canvas
+                  id="cu-scene"
+                  width="700"
+                  height="700"
+                  tabindex="0"
+                  aria-label="Rotate with arrow keys or drag"
+                ></canvas>
+              </div>
+              <div class="cbar c-play">
+                <button id="cu-play" class=""><span data-cu="play">Play</span></button>
+                <input id="cu-time" aria-label="Timeline" type="range" min="0" max="1000" value="0" />
+                <output id="cu-clock">0.00 s</output>
+                <button id="cu-home" class=""><span data-cu="home">Reset view</span></button>
+              </div>
+              <div class="c-help">
+                <span data-cu="controls">Drag to rotate · Scroll to zoom</span>
+                <strong id="cu-angles"></strong>
+              </div>
+            </div>
+            <aside>
+              <div class="c-tabs">
+                <button data-tab="face"><span data-cu="face">Photos</span></button>
+                <button data-tab="design"><span data-cu="design">Appearance</span></button>
+                <button data-tab="motion"><span data-cu="motion">Motion</span></button>
+                <button data-tab="save"><span data-cu="save">Export</span></button>
+              </div>
+              <section data-panel="face">
+                <h2><span data-cu="which">Cube faces</span></h2>
+                <div id="cu-faces">
+                  <button data-face="0" draggable="true">
+                    <canvas width="132" height="132"></canvas>
+                    <span data-cu="front">Front</span>
+                  </button>
+                  <button data-face="1" draggable="true">
+                    <canvas width="132" height="132"></canvas>
+                    <span data-cu="right">Right</span>
+                  </button>
+                  <button data-face="2" draggable="true">
+                    <canvas width="132" height="132"></canvas>
+                    <span data-cu="back">Back</span>
+                  </button>
+                  <button data-face="3" draggable="true">
+                    <canvas width="132" height="132"></canvas>
+                    <span data-cu="left">Left</span>
+                  </button>
+                  <button data-face="4" draggable="true">
+                    <canvas width="132" height="132"></canvas>
+                    <span data-cu="top">Top</span>
+                  </button>
+                  <button data-face="5" draggable="true">
+                    <canvas width="132" height="132"></canvas>
+                    <span data-cu="base">Base</span>
+                  </button>
+                </div>
+                <div class="c-pair">
+                  <button id="cu-replace" class=""><span data-cu="replace">Replace</span></button>
+                  <select id="cu-swap" aria-label="Swap faces">
+                    <option value="" data-cu="swap">Swap with…</option>
+                    <option value="0" data-cu="front">Front</option>
+                    <option value="1" data-cu="right">Right</option>
+                    <option value="2" data-cu="back">Back</option>
+                    <option value="3" data-cu="left">Left</option>
+                    <option value="4" data-cu="top">Top</option>
+                    <option value="5" data-cu="base">Base</option>
+                  </select>
+                </div>
+                <div class="c-crop">
+                  <canvas
+                    id="cu-crop"
+                    width="320"
+                    height="320"
+                    tabindex="0"
+                    aria-label="Drag or use arrow keys to frame photo"
+                  ></canvas>
+                  <div>
+                    <strong id="cu-name"></strong>
+                    <p><span data-cu="crop">Drag to frame the photo</span></p>
+                    <div class="c-pair">
+                      <button id="cu-turn" aria-label="Rotate 90 degrees">↻ 90°</button>
+                      <button id="cu-flip" class=""><span data-cu="flip">Mirror</span></button>
+                    </div>
+                    <button id="cu-reset" class=""><span data-cu="reset">Reset crop</span></button>
+                  </div>
+                </div>
+                <label>
+                  <span data-cu="zoom">Photo zoom</span>
+                  <output id="cu-zoomVal"></output>
+                  <input type="range" id="cu-zoom" min="100" max="350" value="100" step="1" />
+                </label>
+                <div class="c-pair">
+                  <button id="cu-view" class=""><span data-cu="view">Face forward</span></button>
+                  <button id="cu-copy" class=""><span data-cu="copy">Use on all faces</span></button>
+                </div>
+              </section>
+              <section data-panel="design" hidden>
+                <h2><span data-cu="style">Finish</span></h2>
+                <div class="c-three">
+                  <button id="cu-paper" class=""><span data-cu="paper">Gallery</span></button>
+                  <button id="cu-dark" class=""><span data-cu="dark">Midnight</span></button>
+                  <button id="cu-plain" class=""><span data-cu="plain">Borderless</span></button>
+                </div>
+                <div class="c-pair">
+                  <label>
+                    <span data-cu="bg">Background</span>
+                    <input id="cu-bg" type="color" value="#e4ebf2" />
+                  </label>
+                  <label>
+                    <span data-cu="border">Frame color</span>
+                    <input id="cu-border" type="color" value="#ffffff" />
+                  </label>
+                </div>
+                <label>
+                  <span data-cu="width">Frame width</span>
+                  <output id="cu-widthVal"></output>
+                  <input type="range" id="cu-width" min="0" max="12" value="2" step="0.5" />
+                </label>
+                <label>
+                  <span data-cu="light">Shading</span>
+                  <output id="cu-lightVal"></output>
+                  <input type="range" id="cu-light" min="0" max="100" value="75" step="1" />
+                </label>
+                <label>
+                  <input type="checkbox" id="cu-shadow" checked />
+                  <span data-cu="shadow">Ground shadow</span>
+                </label>
+                <h2><span data-cu="angle">View</span></h2>
+                <label>
+                  <span data-cu="scale">Cube size</span>
+                  <output id="cu-scaleVal"></output>
+                  <input type="range" id="cu-scale" min="55" max="125" value="94" step="1" />
+                </label>
+                <label>
+                  <span data-cu="camera">Perspective</span>
+                  <output id="cu-cameraVal"></output>
+                  <input type="range" id="cu-camera" min="0" max="100" value="55" step="1" />
+                </label>
+              </section>
+              <section data-panel="motion" hidden>
+                <h2><span data-cu="path">Animation</span></h2>
+                <select id="cu-path" aria-label="Animation">
+                  <option value="spin" data-cu="spin">Turntable</option>
+                  <option value="flipmove" data-cu="flipmove">Vertical spin</option>
+                  <option value="tumble" data-cu="tumble">Tumble</option>
+                  <option value="nod" data-cu="nod">Rock gently</option>
+                </select>
+                <label>
+                  <span data-cu="seconds">Loop duration</span>
+                  <output id="cu-secondsVal"></output>
+                  <input type="range" id="cu-seconds" min="2" max="12" value="6" step="1" />
+                </label>
+                <label>
+                  <input type="checkbox" id="cu-reverse" />
+                  <span data-cu="reverse">Reverse</span>
+                </label>
+                <h2><span data-cu="angle">View</span></h2>
+                <label>
+                  <span data-cu="yaw">Turn</span>
+                  <output id="cu-yawVal"></output>
+                  <input type="range" id="cu-yaw" min="-180" max="180" value="-34" step="1" />
+                </label>
+                <label>
+                  <span data-cu="pitch">Tilt</span>
+                  <output id="cu-pitchVal"></output>
+                  <input type="range" id="cu-pitch" min="-180" max="180" value="22" step="1" />
+                </label>
+                <label>
+                  <span data-cu="roll">Roll</span>
+                  <output id="cu-rollVal"></output>
+                  <input type="range" id="cu-roll" min="-180" max="180" value="0" step="1" />
+                </label>
+              </section>
+              <section data-panel="save" hidden>
+                <h2><span data-cu="save">Export</span></h2>
+                <label>
+                  <span data-cu="format">File type</span>
+                  <select id="cu-format">
+                    <option value="PNG" data-cu="png">PNG · Current view</option>
+                    <option value="GLB" data-cu="glb">GLB · 3D model</option>
+                    <option value="HTML" data-cu="html">HTML · Interactive cube</option>
+                    <option value="SHEET" data-cu="sheet">PNG · Cut and fold</option>
+                    <option>MP4</option>
+                    <option>WebM</option>
+                    <option>GIF</option>
+                  </select>
+                </label>
+                <label id="cu-sizeRow">
+                  <span data-cu="size">Output size</span>
+                  <select id="cu-size">
+                    <option value="480">480 × 480 px</option>
+                    <option value="640">640 × 640 px</option>
+                    <option value="960">960 × 960 px</option>
+                    <option value="1280" selected>1280 × 1280 px</option>
+                    <option value="1920">1920 × 1920 px</option>
+                  </select>
+                </label>
+                <label id="cu-fpsRow">
+                  <span data-cu="fps">Frames per second</span>
+                  <select id="cu-fps">
+                    <option>12</option>
+                    <option>15</option>
+                    <option>20</option>
+                    <option selected>24</option>
+                    <option>30</option>
+                  </select>
+                </label>
+                <div id="cu-alpha">
+                  <label>
+                    <input type="checkbox" id="cu-transparent" />
+                    <span data-cu="transparent">Transparent background</span>
+                  </label>
+                </div>
+                <p id="cu-info"></p>
+                <button id="cu-download" class="pri"><span data-cu="download">Download</span></button>
+                <p>
+                  <span data-cu="privacy">
+                    Shared files include your cropped photos. Only share pictures you have permission to use.
+                  </span>
+                </p>
+              </section>
+            </aside>
+          </div>
+        </div>
+        <div class="cbar c-status">
+          <span id="cu-status" role="status"></span>
+          <progress max="1" hidden id="cu-progress"></progress>
+          <button hidden id="cu-cancel"><span data-cu="cancel">Cancel</span></button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make a 3D photo cube?</h2>
+          <p>
+            Open, paste or drop one to six photos. Pictures repeat to fill unused faces. Choose a thumbnail to
+            edit it, then drag the square crop preview or use its arrow keys to reframe the picture. Use
+            Replace to change just one face. Drag thumbnails or use Swap with to rearrange them.
+          </p>
+        </div>
+        <div>
+          <h2>Can I rotate the cube myself?</h2>
+          <p>
+            Drag on the cube or focus it and use the arrow keys. Use the mouse wheel to zoom. Face forward
+            centers the selected picture. Motion offers a horizontal turntable, vertical spin, tumble and
+            gentle rocking. The timeline changes the current frame.
+          </p>
+        </div>
+        <div>
+          <h2>Which export should I choose?</h2>
+          <p>
+            Download GLB for a textured 3D model or HTML to let someone rotate the cube offline. GLB contains
+            six embedded textures and no animation. PNG captures the current view with optional transparency.
+            GIF repeats automatically. MP4 and WebM contain one cycle. Turn on repeat in your player.
+          </p>
+        </div>
+        <div>
+          <h2>How do I print and fold a photo cube?</h2>
+          <p>
+            Choose PNG · Cut and fold and print the resulting image in landscape orientation with Fit to page.
+            Cut along the solid outline and fold the dashed lines. Join the long row to make the four walls,
+            then glue the top and base tabs inside.
+          </p>
+        </div>
+        <div>
+          <h2>Are my photos uploaded?</h2>
+          <p>
+            The editor processes pictures locally in browser memory. No account or server upload is required.
+            Downloads can contain all six cropped photos, including faces hidden in the current view. Check
+            each face before sharing. Reloading clears the editor.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Use JPEG, PNG, WebP or another browser-readable still image up to 24 MiB and 48 megapixels per
+            file. Transparency is flattened onto white. Working photos are limited to 1536 pixels along the
+            long edge. Video encoding depends on browser support. Try a smaller resolution or GIF if the
+            encoder is unavailable.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/photo-cube-studio/">standalone cube maker</a>
+            or explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-cube-studio">
+              MIT-licensed renderer, model writer and tests
+            </a>
+            . The generator uses perspective projection and an independent texture for each face. See the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-cube-studio#credits">
+              sample photo credits and dependency licenses
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More ways to animate a photo</h2>
+          <p>
+            Try
+            <a href="https://photozonegraphy.com/tools/depth-motion-studio">Depth Motion Studio</a>
+            for parallax or animate moving water with
+            <a href="https://photozonegraphy.com/tools/photo-flow-studio">Photo Flow Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

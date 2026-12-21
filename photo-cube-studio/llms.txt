@@ -1,0 +1,11 @@
+# 3D Photo Cube Studio by PhotoZone Graphy
+
+- Website https://photozonegraphy.com/tools/photo-cube-studio
+- Standalone https://opensource.photozonegraphy.com/photo-cube-studio/
+- Source and credits https://github.com/photozonegraphy-org/open-source/tree/main/photo-cube-studio
+
+Free browser tool for mapping one to six photos onto a rotating 3D cube. Independently reframe, rotate, mirror, replace and swap faces. Adjust lighting, frame, shadow and perspective. Four animation paths. English, Simplified Chinese and Spanish editor controls.
+
+Export a static textured glTF binary model (GLB), a self-contained interactive HTML cube, a printable PNG cube net with glue tabs, a current-view PNG with optional alpha, looping GIF or a single MP4 or WebM cycle. Video depends on available browser encoders. This tool builds a cube and does not reconstruct the photographed subject as a 3D object.
+
+Processes pictures in browser memory. Maximum 24 MiB and 48 megapixels per image. No account, photo upload or project sync required. Check all six faces before sharing.

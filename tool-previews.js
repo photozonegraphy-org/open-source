@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
+    "photo-cube-studio": ["Add photos", "Crop faces", "Rotate", "Save GLB"],
     "photo-flow-studio": ["Open photo", "Draw motion", "Freeze", "Save loop"],
     "photo-jigsaw": ["Pick photo", "Find edges", "Place pieces", "Play offline"],
     "photo-kaleidoscope": ["Open photo", "Set mirrors", "Twist", "Loop GIF"],
@@ -1135,6 +1136,27 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(43, 172, "Collect") + range(96, 168, 134, () => f(1, 6))
         + text(276, 172, () => Math.floor(3*f(1,4)) + " sets");
       route = [[0, 40, 27], [1, 86, 40, 1], [2, 86, 77, 1], [3, 86, 120, 1], [5, 260, 114], [7, 271, 170, 1], [8, 278, 166]];
+    };
+    features["photo-cube-studio"] = () => {
+      scene = rect(15, 8, 316, 142, "#e3ebf2", 6);
+      const angle = () => -.58 + 2*Math.PI*f(.7,6.9);
+      const square = rect(-47,-47,94,94,"#fff",0);
+      ["#2687ae","#c47144","#2f785d","#7962ab"].forEach((color,i) => {
+        const a=()=>angle()+i*Math.PI/2;
+        const picture = rect(-45,-45,90,90,color,0)+rect(-27,-32,18,18,"#ffe79d",9)
+          + path("M-45 14 L-17 -3 L-6 6 L15 -19 L45 11 L45 45 L-45 45Z","none",0,"#173c57")
+          + rect(-45,25,90,20,"#56b7b7",0);
+        scene += g(square+picture,()=>{
+          const s=Math.sin(a()), c=Math.cos(a());
+          return "matrix("+[c,-.37*s,0,.93,172+s*47,79+.37*c*47].join(" ")+")";
+        },()=>Math.cos(a())>0?1:0);
+      });
+      scene += g(square+rect(-45,-45,90,90,"#47a18c",0)+rect(-26,-25,49,50,"#fed481",25),()=>{
+        const s=Math.sin(angle()), c=Math.cos(angle());
+        return "matrix("+[c,-.37*s,s,.37*c,172,79-.93*47].join(" ")+")";
+      });
+      scene += text(171,173,()=>t>5?"Save 3D model":"Drag to rotate",13);
+      route=[[0,84,119],[1,136,79,1],[4,231,80,1],[6,175,174,1]];
     };
     features["photo-flow-studio"] = () => {
       scene = rect(15, 8, 315, 140, "#a4dbf7", 6) + rect(15, 82, 315, 66, "#176984", 2)

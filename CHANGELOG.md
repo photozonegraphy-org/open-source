@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 3D Photo Cube Studio
+
+Added 3D Photo Cube Studio with six editable photo faces, an interactive player, a printable net, GLB and animation exports.
+
 ## Unreleased — Photo Flow Studio
 
 Added Photo Flow Studio with local motion brushes, three loop effects, multilingual controls and video, GIF and PNG downloads.
