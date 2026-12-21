@@ -1,0 +1,13 @@
+# PhotoZone Name Mosaic
+
+Free, open-source photo-to-text portrait maker for repeating a person's name or short phrase across a picture. Runs locally in a modern web browser.
+
+- [Website editor](https://photozonegraphy.com/tools/name-mosaic)
+- [Standalone editor](https://opensource.photozonegraphy.com/name-mosaic/)
+- [Source, setup and licenses](https://github.com/photozonegraphy-org/open-source/tree/main/name-mosaic)
+
+Open, paste or drop one JPEG, PNG or WebP image up to 40 MiB, 24 MP and 10,000 pixels per side. Maximum aspect ratio is 20:1 in either direction. Type up to 48 characters, choose a typeface, set the target density from 20 to 360 rows and adjust spacing, stagger, background, colors and contrast. The editor adjusts the actual count to fit whole names and limit processing. Bengali and Arabic text trigger script-specific fonts.
+
+Use Read name for a close-up and Fit to restore the whole picture. Drag to move, use the comparison slider or zoom up to 256×. Choose SVG for real text or download a self-contained HTML file for interactive offline zoom. PNG and WebP downloads support transparency and up to 8,192 pixels on the long edge within 34 MP. Dense lettering can become unreadable at small raster sizes.
+
+The original file is processed on the device. Name and sampled photo colors are part of the artwork. The website edition offers optional Save to Cloud for the rendered PNG.

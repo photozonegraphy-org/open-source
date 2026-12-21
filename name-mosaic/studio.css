@@ -1,0 +1,404 @@
+#nm-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(322px, 26vw, 402px);
+}
+#nm-center {
+  background: #f5f8fa;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+#nm-controls {
+  max-height: max(710px, 82vh);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bfccd6 transparent;
+}
+#nm-controls section {
+  padding: 17px;
+  display: grid;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+}
+#nm-controls h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+#nm-controls label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  font-weight: 700;
+}
+#nm-controls label :is(input, select):not([type="color"], [type="checkbox"]) {
+  width: 100%;
+  grid-column: 1/-1;
+}
+#nm-controls label.nm-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#nm-controls input[type="range"] {
+  margin: 0;
+  height: 20px;
+}
+#nm-controls input[type="number"] {
+  padding: 8px 10px;
+  background: white;
+  border: 1px solid #c6d3dc;
+}
+#nm-controls output {
+  font-weight: 750;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#nm-controls button,
+#nm-work .nm-row button {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.nm-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.nm-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+#nm-work h2 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+#nm-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: #142230;
+  height: clamp(360px, 54vh, 720px);
+  padding: 15px;
+  flex: 1 0 auto;
+}
+#nm-board {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 2px 12px #17334520;
+  touch-action: none;
+  user-select: none;
+}
+
+#nm-stage.nm-drag {
+  box-shadow: inset 0 0 0 4px #5deacd;
+}
+#nm-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 28%;
+  font-size: 12px;
+}
+#nm-head {
+  padding: 12px 14px;
+  background: white;
+}
+#nm-views,
+#nm-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#nm-work label.nm-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+#nm-strip {
+  padding: 11px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+#nm-state {
+  color: var(--accent);
+}
+#nm-size,
+#nm-controls p,
+.nm-hint,
+#nm-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+#nm-status {
+  padding: 12px 16px 0;
+  overflow-wrap: anywhere;
+}
+#nm-status.nm-bad {
+  color: #a32b1d;
+}
+#nm-presets {
+  padding: 12px 16px 6px;
+}
+#nm-presets button {
+  font-size: 12px;
+  padding: 7px 11px;
+}
+#nm-compare {
+  padding: 9px 16px;
+  font-size: 12px;
+}
+#nm-split {
+  flex: 1;
+  margin: 0 6px;
+}
+#lm .nm-hint {
+  padding: 4px 16px 14px;
+}
+#nm-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+#lm #nm-tabs button {
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 8px 1px;
+  min-height: 47px;
+  font-size: 12px;
+}
+#lm #nm-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+#nm-job {
+  padding: 19px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  max-width: 94vw;
+}
+#nm-job[open] {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+#nm-job::backdrop {
+  background: #0f2436bd;
+}
+#nm-progress {
+  width: min(300px, 70vw);
+  accent-color: var(--accent);
+}
+@media (max-width: 900px) {
+  #nm-work {
+    grid-template-columns: 1fr;
+  }
+  #nm-controls {
+    overflow: visible;
+    max-height: none;
+  }
+  #nm-center {
+    border-right: none;
+  }
+  #nm-stage {
+    height: clamp(230px, 47vh, 520px);
+    padding: 8px;
+  }
+}
+@media (max-width: 640px) {
+  #lm .lm-bar,
+  #nm-head,
+  #nm-strip,
+  #nm-presets {
+    padding: 8px;
+    gap: 5px;
+  }
+  #lm .lm-bar .lm-gap {
+    display: none;
+  }
+  #nm-name {
+    order: 2;
+    width: 100%;
+    max-width: 100%;
+  }
+  #lm .lm-bar button,
+  #lm #nm-views button,
+  #nm-presets button {
+    flex: auto;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  #nm-head .nm-check {
+    font-size: 11px;
+  }
+  #nm-views {
+    gap: 4px;
+  }
+  #nm-controls section {
+    padding: 13px;
+  }
+  #nm-stage {
+    height: clamp(238px, 41vh, 420px);
+  }
+  #lm .nm-hint {
+    padding: 0 9px 8px;
+  }
+  #nm-status {
+    padding: 8px 9px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  #nm-views {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #nm-framePane {
+    gap: 10px;
+  }
+}
+
+#nm-work * {
+  min-width: 0;
+}
+#nm-work #nm-board {
+  background: repeating-conic-gradient(#e2e7ec 0 25%, #fafcfe 0 50%) 0 0 / 22px 22px;
+}
+#nm-work #nm-surface {
+  width: auto;
+  padding: 6px 8px;
+}
+#nm-controls input[type="color"] {
+  width: 48px;
+  height: 30px;
+  padding: 1px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+#nm-work #nm-notice {
+  margin: 10px 12px 0;
+  color: #124f57;
+  background: #e3f5f3;
+  flex: 0 0 auto;
+  white-space: normal;
+}
+#nm-board:focus-visible {
+  outline: 2px solid #23cfaa;
+  outline-offset: 2px;
+}
+#nm-work #nm-strip {
+  flex-wrap: wrap;
+}
+#nm-controls select {
+  max-width: 100%;
+}
+#nm-work #nm-controls {
+  scrollbar-width: none;
+}
+#nm-controls::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 560px) {
+  #nm-work #nm-views {
+    display: flex;
+  }
+  #nm-head label {
+    margin-left: auto;
+  }
+}
+
+#nm-work #nm-board {
+  cursor: grab;
+  background: none;
+  max-width: 100%;
+  max-height: 100%;
+}
+#nm-work #nm-board:active {
+  cursor: grabbing;
+}
+#nm-work #nm-stage {
+  overflow: hidden;
+  padding: 0;
+  background: #172432;
+  min-width: 0;
+  min-height: 0;
+}
+#nm-work #nm-controls input[type="text"] {
+  background: #fff;
+  color: #142239;
+  border: 1px solid #a5bacb;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 18px;
+  font-weight: 650;
+  min-width: 0;
+}
+#nm-controls label.nm-check {
+  white-space: normal;
+}
+#nm-work #nm-read {
+  background: #086752;
+  border-color: #086752;
+  color: white;
+}
+#nm-level {
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#nm-state,
+#nm-size {
+  overflow-wrap: anywhere;
+}
+#nm-work #nm-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#nm-work #nm-zoom {
+  font-size: 13px;
+  gap: 4px;
+}
+#nm-work #nm-zoom button {
+  padding: 5px 9px;
+}
+#nm-work #nm-controls button {
+  white-space: normal;
+}
+#nm-work #nm-controls #nm-html {
+  font-size: 14px;
+  padding: 12px;
+}
+#nm-controls #nm-text:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+@media (max-width: 900px) {
+  #nm-work #nm-center {
+    min-width: 0;
+  }
+  #nm-work #nm-stage {
+    height: clamp(235px, 43vh, 480px);
+  }
+  #nm-zoom {
+    flex: 1;
+  }
+  #nm-work #nm-presets {
+    padding-top: 6px;
+  }
+  #nm-work .nm-hint {
+    display: none;
+  }
+}

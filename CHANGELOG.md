@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Name Mosaic
+
+Added photo portraits rendered in repeated names with live zoom, SVG text, offline HTML viewer and raster downloads.
+
 ## Unreleased — AI Photo Sticker Studio
 
 Added a sticker maker with local AI selection, distance-based outlines, transparent PNG and WebP downloads and multi-design PDF sheets.

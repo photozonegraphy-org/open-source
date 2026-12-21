@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PhotoZone Name Mosaic | Photo to Text Portrait Generator | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn a photo into thousands of copies of your name. Zoom into the lettering, customize fonts and colors, and download SVG, PNG, WebP or an offline zoom viewer."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/name-mosaic/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Name Mosaic technical reference"
+      href="https://opensource.photozonegraphy.com/name-mosaic/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/name-mosaic/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta
+      property="og:title"
+      content="PhotoZone Name Mosaic | Photo to Text Portrait Generator | PhotoZone"
+    />
+    <meta
+      property="og:description"
+      content="Turn a photo into thousands of copies of your name. Zoom into the lettering, customize fonts and colors, and download SVG, PNG, WebP or an offline zoom viewer."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/name-mosaic/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Name Mosaic showing a butterfly drawn in repeated words"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="PhotoZone Name Mosaic | Photo to Text Portrait Generator | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Turn a photo into thousands of copies of your name. Zoom into the lettering, customize fonts and colors, and download SVG, PNG, WebP or an offline zoom viewer."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/name-mosaic/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Name Mosaic",
+            "url": "https://opensource.photozonegraphy.com/name-mosaic/",
+            "description": "Turn a photo into thousands of copies of your name. Zoom into the lettering, customize fonts and colors, and download SVG, PNG, WebP or an offline zoom viewer.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/name-mosaic/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Photo to repeated name typography",
+              "Ten font choices",
+              "Zoom and pan up to 256×",
+              "Color and duotone mapping",
+              "SVG with text",
+              "Offline HTML zoom viewer",
+              "PNG and WebP downloads"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Name Mosaic",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/name-mosaic",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/name-mosaic/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/name-mosaic/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How can I turn my photo into my name?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Open photo, drop a file or paste an image. Enter your name or a phrase up to 48 characters. Try different fonts and adjust Target rows. Select Read name for a close-up, then Fit to see the whole composition."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there a photo behind the lettering?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The mosaic uses repeated, complete copies of your text. The editor samples colors along each row and applies them to the letters. There is no photo layer beneath them. Original and Compare use your source for preview only."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can someone else zoom into my name?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save the offline HTML viewer and open it in a browser. Scroll, pinch or use the zoom buttons up to 256×. Drag to pan or use arrow keys. Double-click to inspect a spot. The SVG download also keeps vector text."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What makes a good name portrait?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use a clear, closely cropped subject with distinct light and dark areas. Increase density for fine details. Use a heavier typeface to make the photo easier to see at a distance. For long phrases, try fewer rows or a condensed face."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which languages work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose from ten local typefaces. Bengali and Arabic characters trigger matching font subsets. For unsupported scripts, symbols or mixed languages the browser may substitute glyphs. Inspect your actual name in the exported file before sharing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my photo processed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor runs locally in the browser. It opens still JPEG, PNG and WebP files up to 40 MiB, 24 megapixels, 10,000 pixels per side and a 20:1 aspect ratio. Only Save to Cloud on the website sends the rendered PNG to PhotoZone Cloud. The name and the subject may be recognizable in shared artwork."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Name Mosaic",
+                "item": "https://opensource.photozonegraphy.com/name-mosaic/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/name-mosaic">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/name-mosaic">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Name Mosaic</h1>
+          <p>Turn a photo into your name, repeated in color. Zoom in to read the lettering.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PhotoZone Name Mosaic">
+        <div class="lm-bar">
+          <button class="primary" id="nm-open">Open photo</button>
+          <input id="nm-file" type="file" hidden accept="image/jpeg,image/png,image/webp" />
+          <button id="nm-example">Example</button>
+          <span id="nm-name"></span>
+          <div class="lm-gap"></div>
+          <button id="nm-undo">Undo</button>
+          <button id="nm-redo">Redo</button>
+          <button id="nm-reset">Reset style</button>
+          <button id="nm-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="nm-save">Download SVG</button>
+        </div>
+        <div id="nm-work">
+          <div id="nm-center">
+            <div class="nm-row" id="nm-head">
+              <div id="nm-views">
+                <button data-view="art">Mosaic</button>
+                <button data-view="split">Compare</button>
+                <button data-view="original">Original</button>
+              </div>
+              <div class="nm-row" id="nm-zoom">
+                <button id="nm-fit">Fit</button>
+                <button id="nm-minus" aria-label="Zoom out">−</button>
+                <output id="nm-level">1×</output>
+                <button id="nm-plus" aria-label="Zoom in">+</button>
+                <button id="nm-read">Read name</button>
+              </div>
+            </div>
+            <div id="nm-stage">
+              <canvas
+                id="nm-board"
+                tabindex="0"
+                aria-label="Name mosaic. Zoom with plus and minus. Use arrows to pan."
+              ></canvas>
+              <button id="nm-empty">Drop a photo here or choose a file</button>
+            </div>
+            <div class="nm-row" id="nm-compare" hidden>
+              <span>Original</span>
+              <input
+                id="nm-split"
+                aria-label="Comparison divider"
+                type="range"
+                value="50"
+                min="0"
+                max="100"
+              />
+              <span>Mosaic</span>
+            </div>
+            <div class="nm-row" id="nm-strip">
+              <strong id="nm-state"></strong>
+              <span id="nm-size"></span>
+            </div>
+            <div id="nm-status" role="status"></div>
+            <div id="nm-presets"></div>
+            <p class="nm-hint">
+              Each letter gets its color from your photo. Try a palette or choose Export for a shareable zoom
+              viewer.
+            </p>
+          </div>
+          <aside id="nm-controls">
+            <div id="nm-tabs">
+              <button id="nm-typeTab" aria-pressed="true">Name</button>
+              <button id="nm-toneTab">Color</button>
+              <button id="nm-exportTab">Export</button>
+            </div>
+            <section id="nm-typePane">
+              <label>
+                Your name or phrase
+                <input
+                  id="nm-text"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Enter your name"
+                  maxlength="48"
+                  spellcheck="false"
+                />
+              </label>
+              <label>
+                Typeface
+                <select id="nm-font"></select>
+              </label>
+              <p id="nm-auto" hidden></p>
+              <label class="nm-check">
+                <input type="checkbox" id="nm-upper" />
+                Uppercase lettering
+              </label>
+              <h2>Text density</h2>
+              <label>
+                Target rows
+                <output id="nm-rowsVal"></output>
+                <input type="range" id="nm-rows" min="20" max="360" />
+              </label>
+              <p>
+                More rows preserve finer photo detail. Fewer rows make each name larger. Use Read name to zoom
+                in.
+              </p>
+              <label>
+                Space between rows
+                <output id="nm-leadingVal"></output>
+                <input type="range" id="nm-leading" min="4" max="90" />
+              </label>
+              <label>
+                Space between names
+                <output id="nm-gapVal"></output>
+                <input type="range" id="nm-gap" min="4" max="120" />
+              </label>
+              <label class="nm-check">
+                <input type="checkbox" id="nm-stagger" />
+                Offset alternate rows
+              </label>
+              <p>
+                Spacing is relative to letter height and font size. The layout adjusts to keep every name
+                whole.
+              </p>
+            </section>
+            <section id="nm-tonePane" hidden>
+              <h2>Letter colors</h2>
+              <label>
+                Mapping
+                <select id="nm-mode">
+                  <option value="color">Photo colors</option>
+                  <option value="duo">Two-color blend</option>
+                </select>
+              </label>
+              <div class="nm-pair">
+                <label>
+                  Shadows
+                  <input type="color" id="nm-low" />
+                </label>
+                <label>
+                  Highlights
+                  <input type="color" id="nm-high" />
+                </label>
+              </div>
+              <label>
+                Background
+                <input type="color" id="nm-paper" />
+              </label>
+              <label class="nm-check">
+                <input type="checkbox" id="nm-clear" />
+                Transparent background
+              </label>
+              <label>
+                Minimum ink
+                <output id="nm-floorVal"></output>
+                <input type="range" id="nm-floor" min="0" max="45" />
+              </label>
+              <label>
+                Brightness
+                <output id="nm-exposureVal"></output>
+                <input type="range" id="nm-exposure" min="-50" max="50" />
+              </label>
+              <label>
+                Contrast
+                <output id="nm-contrastVal"></output>
+                <input type="range" id="nm-contrast" min="25" max="220" />
+              </label>
+              <label>
+                Saturation
+                <output id="nm-satVal"></output>
+                <input type="range" id="nm-sat" min="0" max="220" />
+              </label>
+              <label>
+                Midtones
+                <output id="nm-gammaVal"></output>
+                <input type="range" id="nm-gamma" min="40" max="210" />
+              </label>
+              <label>
+                Edge detail
+                <output id="nm-detailVal"></output>
+                <input type="range" id="nm-detail" min="0" max="120" />
+              </label>
+              <p>
+                Minimum ink keeps darker names visible. Transparent areas in your source still let the
+                background through.
+              </p>
+            </section>
+            <section id="nm-exportPane" hidden>
+              <h2>Keep the words sharp</h2>
+              <button class="primary" id="nm-html">Offline zoom viewer · HTML</button>
+              <p>
+                Open the downloaded file in a browser to zoom and pan offline. It includes a small viewer
+                script, the lettering, font and color samples.
+              </p>
+              <button id="nm-svg">Vector artwork · SVG</button>
+              <p>
+                Includes real text and the selected font. Open in a modern browser. Some design apps
+                substitute fonts or ignore gradients.
+              </p>
+              <h2>Image size</h2>
+              <label>
+                Longest edge
+                <select id="nm-res">
+                  <option>1600</option>
+                  <option>2048</option>
+                  <option selected>4096</option>
+                  <option>6000</option>
+                  <option>8192</option>
+                </select>
+              </label>
+              <p id="nm-advice"></p>
+              <div class="nm-pair">
+                <button id="nm-png">Save PNG</button>
+                <button id="nm-webp">Save WebP</button>
+              </div>
+              <p>
+                Image downloads are capped at 34 megapixels. All downloads show the full mosaic. Check the
+                spelling before sharing.
+              </p>
+            </section>
+          </aside>
+        </div>
+        <dialog id="nm-job" aria-label="Processing">
+          <strong id="nm-task" role="status"></strong>
+          <progress id="nm-progress" aria-label="Processing status"></progress>
+          <button id="nm-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How can I turn my photo into my name?</h2>
+          <p>
+            Choose Open photo, drop a file or paste an image. Enter your name or a phrase up to 48 characters.
+            Try different fonts and adjust Target rows. Select Read name for a close-up, then Fit to see the
+            whole composition.
+          </p>
+        </div>
+        <div>
+          <h2>Is there a photo behind the lettering?</h2>
+          <p>
+            The mosaic uses repeated, complete copies of your text. The editor samples colors along each row
+            and applies them to the letters. There is no photo layer beneath them. Original and Compare use
+            your source for preview only.
+          </p>
+        </div>
+        <div>
+          <h2>How can someone else zoom into my name?</h2>
+          <p>
+            Save the offline HTML viewer and open it in a browser. Scroll, pinch or use the zoom buttons up to
+            256×. Drag to pan or use arrow keys. Double-click to inspect a spot. The SVG download also keeps
+            vector text.
+          </p>
+        </div>
+        <div>
+          <h2>What makes a good name portrait?</h2>
+          <p>
+            Use a clear, closely cropped subject with distinct light and dark areas. Increase density for fine
+            details. Use a heavier typeface to make the photo easier to see at a distance. For long phrases,
+            try fewer rows or a condensed face.
+          </p>
+        </div>
+        <div>
+          <h2>Which languages work?</h2>
+          <p>
+            Choose from ten local typefaces. Bengali and Arabic characters trigger matching font subsets. For
+            unsupported scripts, symbols or mixed languages the browser may substitute glyphs. Inspect your
+            actual name in the exported file before sharing.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my photo processed?</h2>
+          <p>
+            The editor runs locally in the browser. It opens still JPEG, PNG and WebP files up to 40 MiB, 24
+            megapixels, 10,000 pixels per side and a 20:1 aspect ratio. Only Save to Cloud on the website
+            sends the rendered PNG to PhotoZone Cloud. The name and the subject may be recognizable in shared
+            artwork.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/name-mosaic/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/name-mosaic">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The bundled fonts and example photo have separate credits in
+            the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/photo-mosaic">Photo Mosaic Studio</a>
+            to create a mosaic from other photos or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

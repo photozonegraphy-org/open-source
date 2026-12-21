@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "name-mosaic": ["Open photo", "Enter name", "Zoom in", "Save SVG"],
     "ai-photo-relight": ["Open photo", "Estimate depth", "Move light", "Save photo"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
@@ -1171,6 +1172,21 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         scene+=g(sticker(),()=>at(224+50*(i%2),36+38*Math.floor(i/2),.53,-5),()=>t===0?1:Math.min(1,Math.max(0,(t-1.4-i*.38)*4)));
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
+      route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["name-mosaic"] = () => {
+      let words="";
+      const widths=[3,5,6,6,6,5,4,3,2,1];
+      widths.forEach((n,y)=>{
+        for(let x=-n;x<n;x++){
+          if(y<2&&Math.abs(x+.5)<2-y)continue;
+          words+=text((x+.5)*17,(y-4)*9,"MIA",7,y<3?"#ffd5c5":x<0?"#ff8484":"#ffa0a5");
+        }
+      });
+      const zoom=()=>1+.34*Math.sin(t*1.4)**2;
+      scene=rect(20,4,304,138,"#132639",5)
+        +g(words,()=>at(172,70,zoom()))
+        +text(172,170,()=>t>4?"Save the lettering as SVG":"A picture made of names",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
     };
     features["ai-photo-relight"] = () => {
