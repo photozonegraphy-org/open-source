@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photo Jigsaw | Make and Play a Free Picture Puzzle | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn a photo into a 6, 12, 24, 48 or 96-piece jigsaw. Play with hints, print a cut sheet or save a playable HTML puzzle to share offline. Photos stay in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-jigsaw/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo Jigsaw technical reference"
+      href="https://opensource.photozonegraphy.com/photo-jigsaw/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-jigsaw/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Photo Jigsaw | Make and Play a Free Picture Puzzle | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn a photo into a 6, 12, 24, 48 or 96-piece jigsaw. Play with hints, print a cut sheet or save a playable HTML puzzle to share offline. Photos stay in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/photo-jigsaw/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Alpine lake jigsaw with hot air balloons and a tray of interlocking pieces"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Photo Jigsaw | Make and Play a Free Picture Puzzle | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn a photo into a 6, 12, 24, 48 or 96-piece jigsaw. Play with hints, print a cut sheet or save a playable HTML puzzle to share offline. Photos stay in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/photo-jigsaw/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Jigsaw",
+            "url": "https://opensource.photozonegraphy.com/photo-jigsaw/",
+            "description": "Turn a photo into a 6, 12, 24, 48 or 96-piece jigsaw. Play with hints, print a cut sheet or save a playable HTML puzzle to share offline. Photos stay in your browser.",
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-jigsaw/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Daily 24-piece challenge",
+              "Local photo puzzle maker",
+              "Three original illustrated landscapes",
+              "Six to 96 pieces",
+              "Drag, tap and keyboard play",
+              "Guide image, hints, timer and sound",
+              "Printable PNG cut sheet",
+              "Offline playable HTML export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Jigsaw",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-jigsaw",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/photo-jigsaw/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-jigsaw/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I turn a photo into a jigsaw?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a JPEG, PNG or WebP, paste an image or drop it onto the game. Choose 6 to 96 pieces. Wide or tall photos have a crop control below the board. Changing the picture, crop or piece count starts a fresh puzzle."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I play on a phone or keyboard?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tap a piece, then tap the middle of its spot. On desktop you can also drag it into place. With a keyboard, tab to a piece, press Enter to select it, move with the arrow keys and press Enter again to place it. Escape cancels a selection."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I play without help?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Move Guide to zero to hide the faint picture. Edges filters the tray. Hint lights up a matching spot, while Place one completes a piece for you. The timer starts when you pick a piece. Use Pause to take a break."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the daily puzzle?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Everyone gets the same illustration, 24 interlocking pieces and initial shuffle for the current UTC date. Choose Daily puzzle to start. Compare times and hints with friends without an account or public leaderboard."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I send a puzzle to a friend?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save playable puzzle creates a single HTML file with a fresh game using the same cuts and starting shuffle. Send it directly to someone you trust. Open the file in a browser that allows local JavaScript. The file includes the full cropped picture, so share it only with permission. Progress resets on reload."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I make a paper puzzle?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Cut sheet PNG to download the picture with interlocking outlines. Print it on card, then cut along the dark lines. For larger pieces, select 6 or 12 before downloading."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where does my photo go?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The game reads your image in this browser without uploading it or saving a project. Images up to 32 MiB and 64 megapixels are supported when your browser can decode them. The game uses one still frame and flattens transparency onto white."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Jigsaw",
+                "item": "https://opensource.photozonegraphy.com/photo-jigsaw/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./game.css?v=1" />
+    <script defer src="./puzzle.js?v=1"></script>
+    <script defer src="./landscape.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-jigsaw">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-jigsaw">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Jigsaw</h1>
+          <p>Play an illustrated puzzle or make one from your own photo.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to play the puzzle.</noscript>
+      <section id="jigsaw" aria-label="Photo Jigsaw game">Preparing the puzzle…</section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I turn a photo into a jigsaw?</h2>
+          <p>
+            Open a JPEG, PNG or WebP, paste an image or drop it onto the game. Choose 6 to 96 pieces. Wide or
+            tall photos have a crop control below the board. Changing the picture, crop or piece count starts
+            a fresh puzzle.
+          </p>
+        </div>
+        <div>
+          <h2>How do I play on a phone or keyboard?</h2>
+          <p>
+            Tap a piece, then tap the middle of its spot. On desktop you can also drag it into place. With a
+            keyboard, tab to a piece, press Enter to select it, move with the arrow keys and press Enter again
+            to place it. Escape cancels a selection.
+          </p>
+        </div>
+        <div>
+          <h2>Can I play without help?</h2>
+          <p>
+            Move Guide to zero to hide the faint picture. Edges filters the tray. Hint lights up a matching
+            spot, while Place one completes a piece for you. The timer starts when you pick a piece. Use Pause
+            to take a break.
+          </p>
+        </div>
+        <div>
+          <h2>What is the daily puzzle?</h2>
+          <p>
+            Everyone gets the same illustration, 24 interlocking pieces and initial shuffle for the current
+            UTC date. Choose Daily puzzle to start. Compare times and hints with friends without an account or
+            public leaderboard.
+          </p>
+        </div>
+        <div>
+          <h2>How can I send a puzzle to a friend?</h2>
+          <p>
+            Save playable puzzle creates a single HTML file with a fresh game using the same cuts and starting
+            shuffle. Send it directly to someone you trust. Open the file in a browser that allows local
+            JavaScript. The file includes the full cropped picture, so share it only with permission. Progress
+            resets on reload.
+          </p>
+        </div>
+        <div>
+          <h2>How do I make a paper puzzle?</h2>
+          <p>
+            Choose Cut sheet PNG to download the picture with interlocking outlines. Print it on card, then
+            cut along the dark lines. For larger pieces, select 6 or 12 before downloading.
+          </p>
+        </div>
+        <div>
+          <h2>Where does my photo go?</h2>
+          <p>
+            The game reads your image in this browser without uploading it or saving a project. Images up to
+            32 MiB and 64 megapixels are supported when your browser can decode them. The game uses one still
+            frame and flattens transparency onto white.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-jigsaw">
+              MIT-licensed source and tests
+            </a>
+            for the puzzle generator, artwork and offline player. The
+            <a href="https://opensource.photozonegraphy.com/photo-jigsaw/">standalone edition</a>
+            can be self-hosted. For another way to play with pictures, try
+            <a href="https://photozonegraphy.com/tools/photo-kaleidoscope">Photo Kaleidoscope Studio</a>
+            or
+            <a href="https://photozonegraphy.com/tools/photo-music-box">Photo Music Box</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

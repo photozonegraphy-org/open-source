@@ -1,0 +1,9 @@
+# Photo Jigsaw by PhotoZone Graphy
+
+- Online game https://photozonegraphy.com/tools/photo-jigsaw
+- Standalone https://opensource.photozonegraphy.com/photo-jigsaw/
+- MIT source and tests https://github.com/photozonegraphy-org/open-source/tree/main/photo-jigsaw
+
+Free photo puzzle maker for browser play, printable puzzle outlines and sharing an offline HTML game. Play 6, 12, 24, 48 or 96 interlocking pieces. Three original illustrated scenes, daily 24-piece UTC puzzle, touch and keyboard play, guide image, timer, hints, sound, edge filtering and shuffle. Open, paste or drop a JPEG, PNG or WebP. Browser decoding limits apply. Maximum input 32 MiB and 64 megapixels. Wide or tall photos can be repositioned inside the crop.
+
+Photo processing stays on device. There is no progress sync or public leaderboard. The downloadable PNG and HTML both contain the cropped picture. The HTML requires a browser that permits local JavaScript.

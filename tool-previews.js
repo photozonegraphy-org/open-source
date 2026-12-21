@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
+    "photo-jigsaw": ["Pick photo", "Find edges", "Place pieces", "Play offline"],
     "photo-kaleidoscope": ["Open photo", "Set mirrors", "Twist", "Loop GIF"],
     "photo-music-box": ["Open photo", "Read color", "Play notes", "Save WAV"],
     "photo-delivery-checker": ["Add folder", "Check sizes", "Flag issues", "Save report"],
@@ -1133,6 +1134,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(43, 172, "Collect") + range(96, 168, 134, () => f(1, 6))
         + text(276, 172, () => Math.floor(3*f(1,4)) + " sets");
       route = [[0, 40, 27], [1, 86, 40, 1], [2, 86, 77, 1], [3, 86, 120, 1], [5, 260, 114], [7, 271, 170, 1], [8, 278, 166]];
+    };
+    features["photo-jigsaw"] = () => {
+      scene = rect(22, 8, 302, 138, "#132f41", 6);
+      const tiles = ["#57bfca", "#ffbb57", "#87d8dc", "#1a746b", "#f68450", "#229786"];
+      tiles.forEach((color, i) => {
+        const x = 68 + i%3 * 70, y = 20 + Math.floor(i/3) * 57;
+        const k = i === 1 ? f(2, 3) : i === 5 ? f(4, 5) : 1;
+        let piece = rect(0, 0, 69, 56, color, 2);
+        if(i%3) piece += rect(-10, 20, 20, 17, color, 8);
+        if(i>=3) piece += rect(26, -10, 18, 21, color, 8);
+        if(i===1) piece += rect(20, 9, 29, 29, "#fff6ba", 15);
+        if(i>=3) piece += rect(9, 34, 43, 5, "#ffffff85", 3);
+        scene += g(piece, () => "translate("+(x+(1-k)*(i===1?81:36))+" "+(y+(1-k)*10)+")");
+      });
+      scene += text(171, 174, () => t>5?"Puzzle solved":t>2?"5 / 6 pieces":"Match the shapes", 13);
+      route = [[0, 68, 86],[1, 244, 53,1],[3, 167, 48,1],[4, 281, 108,1],[5, 244, 103,1],[7, 171, 171]];
     };
     features["photo-kaleidoscope"] = () => {
       const petal = path("M0 0Q-28-38 0-70Q28-38 0 0", "#ffda81", 1, "#f57564")

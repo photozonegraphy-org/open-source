@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Jigsaw
+
+Added Photo Jigsaw with illustrated scenes, custom photos, printable puzzle sheets and playable offline HTML downloads.
+
 ## Unreleased — PDF Page Organizer
 
 Added PDF Page Organizer with local page sorting, extraction, rotation, interleaving and split PDF downloads.

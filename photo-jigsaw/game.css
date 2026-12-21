@@ -1,0 +1,367 @@
+/*
+MIT License
+
+Copyright (c) 2026 PhotoZone Graphy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+.j-offline {
+  margin: 0;
+  background: #f4f7fa;
+  font: 14px system-ui;
+  color: #172d3c;
+}
+.j-offline main {
+  width: min(96%, 1460px);
+  margin: 20px auto;
+}
+.j-offline h1 {
+  font-size: 25px;
+}
+#jigsaw {
+  --j-accent: #007059;
+  --j-line: #d5e0e8;
+  font-size: 14px;
+  color: #172d3c;
+  background: white;
+  border: 1px solid var(--j-line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+#jigsaw * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+#jigsaw [hidden] {
+  display: none !important;
+}
+#jigsaw.j-drop {
+  outline: 4px dashed var(--j-accent);
+}
+#jigsaw :is(button, select, input) {
+  max-width: 100%;
+  font: inherit;
+  accent-color: var(--j-accent);
+  cursor: pointer;
+  margin: 0;
+}
+#jigsaw :is(button, select) {
+  color: #163047;
+  font-weight: 700;
+  border-radius: 6px;
+  background: white;
+  border: 1px solid #c5d3df;
+  min-height: 38px;
+  padding: 7px 13px;
+  line-height: 1.3;
+}
+#jigsaw button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#jigsaw button:hover:enabled {
+  background: #f1f6fb;
+  border-color: #66899e;
+}
+#jigsaw :is(button.j-primary, button[aria-pressed="true"]) {
+  background: var(--j-accent);
+  border-color: var(--j-accent);
+  color: white;
+}
+#jigsaw button.j-primary:hover {
+  background: #075344;
+  color: white;
+}
+#jigsaw :focus-visible {
+  outline: 3px solid #cb710c;
+  outline-offset: 2px;
+}
+#jigsaw label,
+.j-controls,
+.j-stats,
+.j-feedback,
+.j-options,
+#j-crop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.j-controls,
+.j-stats,
+.j-feedback,
+#j-crop {
+  padding: 13px 18px;
+}
+.j-controls,
+.j-stats {
+  border-bottom: 1px solid var(--j-line);
+}
+.j-stats {
+  background: #f8fafc;
+  padding-block: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.j-gap {
+  flex: 1;
+}
+#j-progress {
+  width: clamp(85px, 12vw, 200px);
+  accent-color: var(--j-accent);
+  height: 11px;
+}
+#j-clock {
+  font:
+    700 16px ui-monospace,
+    monospace;
+  letter-spacing: 0.02em;
+  margin-inline: 12px 2px;
+}
+#jigsaw #j-guide {
+  width: 103px;
+}
+.j-space {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+  height: clamp(462px, 59vh, 740px);
+}
+.j-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #102231;
+  overflow: hidden;
+  container-type: size;
+  padding: 22px;
+}
+#j-board {
+  display: block;
+  width: min(100%, calc(100cqh * var(--jr)));
+  height: auto;
+  max-height: 100%;
+  box-shadow: 0 8px 24px #030d1a55;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+#j-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #0b2238ef;
+  color: white;
+  font-size: 20px;
+}
+#j-cover.j-done {
+  inset: auto 0 0;
+  background: #0b2238db;
+  padding: 12px;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+.j-side {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f1f5f9;
+}
+.j-options {
+  padding: 11px 14px;
+  background: white;
+  font-size: 13px;
+}
+.j-options:first-child {
+  border-bottom: 1px solid var(--j-line);
+}
+.j-options:last-child {
+  border-top: 1px solid var(--j-line);
+}
+#j-tray {
+  min-height: 0;
+  align-content: start;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(28%, 112px), 1fr));
+  gap: 7px;
+  padding: 14px;
+  overflow: auto;
+  flex: 1;
+}
+#jigsaw .j-piece {
+  padding: 2px;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background: #fff;
+  border: 1px solid #d3dfe8;
+  border-radius: 7px;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+#jigsaw .j-piece:hover {
+  background: white;
+  border-color: #008c70;
+}
+#jigsaw .j-piece[aria-pressed="true"] {
+  background: #ddf8f0;
+  box-shadow: inset 0 0 0 2px var(--j-accent);
+  border-color: var(--j-accent);
+}
+.j-piece canvas {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: clamp(76px, 10vh, 132px);
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #001f3633);
+  pointer-events: none;
+}
+.j-float {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  z-index: 2147483600;
+  filter: drop-shadow(0 4px 5px #041e3a70);
+  pointer-events: none;
+  opacity: 0.85;
+}
+.j-feedback {
+  background: #e7f6f2;
+  color: #035745;
+  min-height: 58px;
+  border-top: 1px solid var(--j-line);
+}
+#j-status {
+  flex: 1;
+  font-weight: 650;
+}
+.j-foot {
+  padding: 12px 18px;
+  color: #485d6f;
+  font-size: 13px;
+}
+#j-crop {
+  border-bottom: 1px solid var(--j-line);
+}
+@media (max-width: 930px) {
+  .j-space {
+    height: 485px;
+    grid-template-columns: minmax(0, 1.65fr) minmax(265px, 1fr);
+  }
+  .j-stage {
+    padding: 14px;
+  }
+  #jigsaw .j-controls .j-gap {
+    display: none;
+  }
+  .j-stats,
+  .j-controls {
+    padding: 10px;
+  }
+}
+@media (max-width: 760px) {
+  #jigsaw {
+    font-size: 13px;
+  }
+  .j-space {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .j-stage {
+    height: clamp(220px, min(73vw, 44svh), 430px);
+    padding: 9px;
+  }
+  .j-controls,
+  .j-stats,
+  .j-feedback {
+    gap: 6px;
+  }
+  #jigsaw :is(button, select) {
+    padding: 6px 9px;
+    min-height: 34px;
+  }
+  #jigsaw .j-controls :is(select, button) {
+    flex: auto;
+  }
+  #jigsaw #j-guide {
+    width: 70px;
+  }
+  #j-clock {
+    margin: 0;
+  }
+  #j-tray {
+    padding: 7px;
+    gap: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    flex: 0 0 auto;
+    align-content: start;
+    height: 164px;
+    background: #e5edf4;
+  }
+  #jigsaw .j-piece {
+    width: calc(25% - 4px);
+    padding: 0;
+    touch-action: pan-y;
+  }
+  .j-piece canvas {
+    height: 70px;
+  }
+  .j-options {
+    padding: 7px 10px;
+  }
+  #jigsaw .j-stats .j-gap {
+    display: none;
+  }
+  .j-feedback {
+    padding: 10px;
+  }
+  #jigsaw #j-share {
+    flex: 1 1 145px;
+  }
+  #j-cover {
+    flex-wrap: wrap;
+    font-size: 16px;
+  }
+}
+
+.j-bit {
+  position: absolute;
+  top: -15px;
+  width: 8px;
+  height: 13px;
+  pointer-events: none;
+}
+#j-tray {
+  grid-template-columns: repeat(auto-fill, minmax(min(28%, 112px), 1fr));
+}
+#j-cover.j-done {
+  z-index: 1;
+}
+@media (max-width: 1100px) {
+  #jigsaw .j-controls {
+    gap: 6px;
+  }
+  #jigsaw .j-controls :is(button, select) {
+    padding-inline: 8px;
+  }
+}
