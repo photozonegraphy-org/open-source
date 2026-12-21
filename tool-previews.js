@@ -101,6 +101,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-redactor": ["Open photo", "Cover face", "Hide details", "Review copy"],
     "document-scanner": ["Add photos", "Find edges", "Clean paper", "Save PDF"],
     "lens-usage-analyzer": ["Open folder", "Read EXIF", "Compare primes", "Save report"],
+    "photo-exposure-scopes": ["Open photo", "Read levels", "Find clipping", "Save report"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1216,6 +1217,17 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += g(rect(123, 49, 92, 26, "#fff", 4) + text(169, 66, "50 mm · 42", 12),null,()=>f(4,4.5))
         + text(172, 172, () => t > 6 ? "Export report" : "Focal length (mm)", 13);
       route = [[0, 48, 117], [1, 54, 98], [3, 140, 94], [4, 143, 60, 1], [6, 193, 172, 1]];
+    };
+    features["photo-exposure-scopes"] = () => {
+      scene = rect(18, 6, 310, 138, "#142637", 6);
+      for (let i = 0; i < 42; i++) {
+        const x=31+i*6.75;
+        scene += rect(x, () => 126-(7+Math.pow(Math.sin(i*.15),6)*78)*f(0.5,2), 5, () => (7+Math.pow(Math.sin(i*.15),6)*78)*f(.5,2), i<3?"#63a4fa":i>=39?"#fd6d7d":"#89e6d3",1);
+      }
+      scene += g(rect(283, 23, 2, 107, "#ff7683", 1) + text(243, 34, "High", 12, "#fff"), null, () => f(2,3))
+        + g(rect(50, 23, 2, 107, "#66aaff", 1) + text(80, 34, "Low", 12, "#fff"), null, () => f(3.5,4.5))
+        + text(172, 172, () => t>6?"Save report":"Inspect exposure", 13);
+      route = [[0, 62, 118], [1, 130, 92], [3, 283, 45, 1], [5, 50, 43, 1], [7, 188, 173, 1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

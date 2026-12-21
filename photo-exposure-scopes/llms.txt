@@ -1,0 +1,8 @@
+# Photo Exposure Scopes
+- Website https://photozonegraphy.com/tools/photo-exposure-scopes
+- Standalone https://opensource.photozonegraphy.com/photo-exposure-scopes/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/photo-exposure-scopes
+- Free local exposure analysis for photographers. Inspect a still JPEG, PNG or WebP up to 40 MiB, 32 MP and 12,000 pixels per side.
+- Analyze all visible pixels or a selected area using RGB and luma histograms, luma waveform, RGB parade, warning colors, zebra stripes and false color.
+- Adjust exposure from −4 to +4 EV and compare against the original. Measurements use decoded 8-bit sRGB. Clipped detail cannot be reconstructed.
+- Save a PNG report with the full photo preview, a CSV histogram, a full-frame diagnostic PNG or an adjusted JPEG or PNG.

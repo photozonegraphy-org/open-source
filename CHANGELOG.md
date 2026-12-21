@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Exposure Scopes
+
+Added Photo Exposure Scopes with regional RGB and luma analysis, clipping overlays, waveforms and downloadable reports.
+
 ## Unreleased — Lens Usage Analyzer
 
 Added Lens Usage Analyzer with local EXIF statistics, prime lens comparisons, a photo log and PNG and CSV exports.
