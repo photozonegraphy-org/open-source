@@ -97,6 +97,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
     "photo-kaleidoscope": ["Open photo", "Set mirrors", "Twist", "Loop GIF"],
     "photo-music-box": ["Open photo", "Read color", "Play notes", "Save WAV"],
+    "photo-delivery-checker": ["Add folder", "Check sizes", "Flag issues", "Save report"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1159,6 +1160,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         + label(40, 174, "Play") + range(88, 170, 145, scan)
         + text(277, 174, () => t > 7 ? "WAV" : "96 BPM");
       route = [[0, 30, 46], [1, 39, 171, 1], [2, 68, 54], [6, 278, 47], [8, 279, 173, 1]];
+    };
+    features["photo-delivery-checker"] = () => {
+      scene = rect(16, 6, 314, 136, "#142f43", 6);
+      ["2048 px", "GPS tags", "600 px"].forEach((value, i) => {
+        const y = 18 + 40 * i;
+        scene += rect(27, y, 292, 32, "#f3f7fb", 4) + text(86, y + 21, "IMG_00" + (41 + i), 12)
+          + g(text(177, y + 21, value, 12), null, () => f(1 + i, 1.4 + i))
+          + g(rect(232, y + 4, 78, 24, i ? "#ffe5bc" : "#bdebdc", 4)
+          + text(271, y + 21, i ? "Review" : "Pass", 12), null, () => f(2 + i, 2.5 + i));
+      });
+      scene += label(42, 173, "Check") + range(92, 168, 135, () => f(1, 5))
+        + text(276, 173, () => t > 6 ? "Save CSV" : Math.round(3 * f(1, 5)) + " / 3");
+      route = [[0, 37, 26], [1, 40, 172, 1], [2, 175, 33], [3, 175, 77], [4, 175, 116], [7, 271, 168, 1], [8, 275, 173]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

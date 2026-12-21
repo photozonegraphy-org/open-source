@@ -1,0 +1,8 @@
+# Photo Delivery Checker
+- Website https://photozonegraphy.com/tools/photo-delivery-checker
+- Standalone https://opensource.photozonegraphy.com/photo-delivery-checker/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/photo-delivery-checker
+- Free local browser tool for checking a client photo gallery against delivery requirements.
+- Up to 500 still JPEG, PNG or WebP files, 50 MiB and 48 MP per photo.
+- Checks format, dimensions, size, recognized GPS and owner tags, repeated filenames, exact duplicate files, estimated print PPI and cropping.
+- Exports a CSV report or a ZIP of rechecked JPEG copies. Reviews can miss damage and private details. Confirm the file list before delivery.

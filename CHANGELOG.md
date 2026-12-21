@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Delivery Checker
+
+Added Photo Delivery Checker with local gallery checks, print estimates, CSV reports and rechecked JPEG copies.
+
 ## Unreleased — Photo Music Box
 
 Added Photo Music Box with an editable melody grid, local synthesis and WAV, MIDI and PNG exports.

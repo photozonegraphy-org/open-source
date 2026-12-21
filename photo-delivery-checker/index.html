@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo Delivery Checker | Check Client Galleries | PhotoZone</title>
+    <meta
+      name="description"
+      content="Check up to 500 photos before delivery. Flag wrong dimensions, oversized files, duplicates, GPS tags and print cropping. Save a CSV or checked JPEG copies."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-delivery-checker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo delivery reference"
+      href="https://opensource.photozonegraphy.com/photo-delivery-checker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-delivery-checker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo Delivery Checker | Check Client Galleries | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Check up to 500 photos before delivery. Flag wrong dimensions, oversized files, duplicates, GPS tags and print cropping. Save a CSV or checked JPEG copies."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-delivery-checker/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Photo Delivery Checker showing file checks and delivery requirements"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Delivery Checker | Check Client Galleries | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Check up to 500 photos before delivery. Flag wrong dimensions, oversized files, duplicates, GPS tags and print cropping. Save a CSV or checked JPEG copies."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-delivery-checker/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Delivery Checker",
+            "url": "https://opensource.photozonegraphy.com/photo-delivery-checker/",
+            "description": "Check up to 500 photos before delivery. Flag wrong dimensions, oversized files, duplicates, GPS tags and print cropping. Save a CSV or checked JPEG copies.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-delivery-checker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "500 files per batch",
+              "Live size and format checks",
+              "GPS and duplicate warnings",
+              "Print PPI and crop estimates",
+              "CSV report",
+              "Rechecked JPEG copies in ZIP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Delivery Checker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-delivery-checker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/photo-delivery-checker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-delivery-checker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I check a client gallery before delivery?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add your export folder and set the actual client requirements. Review files that miss the size or format limits. Blocked files could not be checked as supported stills. Choose CSV report to keep the full checklist."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the tool detect corrupted and duplicate photos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It checks file signatures, basic structure and browser decoding. Some damage can still go unnoticed. A SHA-256 comparison detects byte-identical files, including renamed copies. Similar photos with different bytes require visual review."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I check an image for printing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter print dimensions in inches and a minimum pixels-per-inch target. The checker uses the image pixels needed to fill that rectangle, allowing rotation, and estimates how much area would be cropped. It does not certify color accuracy or sharpness."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it remove GPS data or change my original photos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The checks read recognized metadata tags in your browser. Preparing JPEGs renders fresh copies without copying source EXIF. The originals remain untouched. Neither photos nor reports are uploaded by the checker. The report includes filenames and tag flags, without GPS coordinates."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Delivery Checker",
+                "item": "https://opensource.photozonegraphy.com/photo-delivery-checker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../exif-extractor/vendor/exif-reader.js"></script>
+    <script defer src="../pdf-compressor/vendor/fflate.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-delivery-checker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-delivery-checker">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Delivery Checker</h1>
+          <p>Check a gallery against your client’s requirements before sending the files.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo delivery checker">
+        <div class="lm-bar">
+          <button id="pd-open" class="primary">Add photos</button>
+          <input type="file" id="pd-files" accept="image/jpeg,image/png,image/webp" hidden multiple />
+          <button id="pd-folder">Add folder</button>
+          <input id="pd-dir" type="file" webkitdirectory multiple hidden />
+          <button id="pd-demo">Try example</button>
+          <button id="pd-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <button id="pd-csv" disabled>CSV report</button>
+          <button id="pd-fix" disabled>Prepare JPEG copies</button>
+          <button id="pd-zip" class="primary" disabled>Download ZIP</button>
+        </div>
+        <div class="lm-row pd-notice">
+          <strong id="pd-summary"></strong>
+          <span id="pd-message" role="status">Drop photos here to check them.</span>
+          <progress id="pd-progress" hidden max="1"></progress>
+          <button id="pd-stop" hidden>Cancel</button>
+        </div>
+        <div class="pd-layout">
+          <div class="pd-main">
+            <div class="pd-stats">
+              <button data-view="" aria-pressed="true">
+                <span>All files</span>
+                <strong id="pd-count">0</strong>
+              </button>
+              <button data-view="Pass">
+                <span>Pass</span>
+                <strong id="pd-pass">0</strong>
+              </button>
+              <button data-view="Review">
+                <span>Review</span>
+                <strong id="pd-review">0</strong>
+              </button>
+              <button data-view="Blocked">
+                <span>Blocked</span>
+                <strong id="pd-blocked">0</strong>
+              </button>
+            </div>
+            <div class="lm-row pd-tools">
+              <h2>File checks</h2>
+              <span class="lm-gap"></span>
+              <input type="search" id="pd-search" placeholder="Find a file" aria-label="Search files" />
+              <select id="pd-filter" aria-label="Filter issues">
+                <option value="">All findings</option>
+                <option value="read">Read errors or animation</option>
+                <option value="format">Format</option>
+                <option value="dimensions">Dimensions</option>
+                <option value="size">File size</option>
+                <option value="metadata">Metadata</option>
+                <option value="duplicate">Identical files or missing hash</option>
+                <option value="name">Filename conflicts</option>
+                <option value="print">Print resolution</option>
+                <option value="crop">Print crop</option>
+              </select>
+              <select id="pd-sort" aria-label="Sort files">
+                <option value="priority">Issues first</option>
+                <option value="name">File name</option>
+                <option value="size">Largest first</option>
+                <option value="pixels">Fewest pixels</option>
+              </select>
+            </div>
+            <button id="pd-drop">
+              <svg
+                width="70"
+                height="62"
+                viewBox="0 0 70 62"
+                stroke="currentColor"
+                stroke-width="2"
+                fill="none"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="5" y="7" width="51" height="39" rx="4" />
+                <path d="m6 38 13-14 10 9 8-6 12 13" />
+                <circle cx="39" cy="18" r="4" />
+                <circle cx="51" cy="42" r="15" fill="white" />
+                <path d="m43 42 6 6 10-12" />
+              </svg>
+              <strong>Check a finished gallery</strong>
+              <span>Choose a folder or drop JPEG, PNG and WebP files</span>
+              <span>500 files · 50 MiB and 48 MP per photo</span>
+            </button>
+            <div id="pd-results" hidden>
+              <div id="pd-rows"></div>
+              <div class="lm-row pd-tools">
+                <span id="pd-page"></span>
+                <span class="lm-gap"></span>
+                <button id="pd-prev">Previous</button>
+                <button id="pd-next">Next</button>
+              </div>
+            </div>
+            <div class="pd-foot">
+              <h2>Delivery copies</h2>
+              <strong id="pd-total">No copies prepared</strong>
+              <p>
+                The checker re-encodes eligible photos as JPEGs, strips source metadata and tries to meet your
+                size limits without cropping or enlarging. Transparency becomes white. Only copies that pass a
+                second check enter the ZIP. Review the exclusions before delivery.
+              </p>
+              <p>
+                Filters change the view only. Remove files from this list to exclude them. Your originals stay
+                unchanged.
+              </p>
+            </div>
+          </div>
+          <aside id="pd-rules">
+            <section>
+              <h2>Delivery requirements</h2>
+              <label>
+                Starting point
+                <select id="pd-preset"></select>
+              </label>
+              <label>
+                File format
+                <select id="pd-type">
+                  <option value="any">JPEG, PNG or WebP</option>
+                  <option value="jpeg">JPEG only</option>
+                </select>
+              </label>
+              <label>
+                Maximum file size (MB)
+                <input id="pd-maxMB" type="number" min="0" max="50" step=".01" />
+              </label>
+              <div class="pd-pair">
+                <label>
+                  Min long edge (px)
+                  <input id="pd-minEdge" type="number" min="0" max="32000" />
+                </label>
+                <label>
+                  Max long edge (px)
+                  <input id="pd-maxEdge" type="number" min="0" max="32000" />
+                </label>
+              </div>
+              <p>Zero means no limit. 1 MB is 1,000,000 bytes.</p>
+            </section>
+            <section>
+              <h2>Flag for review</h2>
+              <label class="lm-check">
+                <input type="checkbox" id="pd-gps" />
+                GPS metadata
+              </label>
+              <label class="lm-check">
+                <input type="checkbox" id="pd-author" />
+                Owner, copyright or serial tags
+              </label>
+              <label class="lm-check">
+                <input type="checkbox" id="pd-dupes" />
+                Byte-identical files
+              </label>
+              <label class="lm-check">
+                <input type="checkbox" id="pd-names" />
+                Repeated filenames
+              </label>
+              <p>Metadata checks cover recognized tags. A pass cannot rule out every privacy risk.</p>
+            </section>
+            <section>
+              <label class="lm-check">
+                <input id="pd-paper" type="checkbox" />
+                Check print size
+              </label>
+              <div id="pd-print" hidden>
+                <div class="pd-pair">
+                  <label>
+                    Width (in)
+                    <input type="number" min=".1" max="200" step=".1" id="pd-width" />
+                  </label>
+                  <label>
+                    Height (in)
+                    <input type="number" min=".1" max="200" step=".1" id="pd-height" />
+                  </label>
+                </div>
+                <label>
+                  Minimum PPI
+                  <input type="number" id="pd-ppi" min="1" max="1200" />
+                </label>
+                <p>
+                  Uses the better orientation for a borderless print. More than 1% cropped area needs review.
+                </p>
+              </div>
+            </section>
+            <section>
+              <h2>JPEG copies</h2>
+              <label class="lm-check">
+                <input id="pd-keep" type="checkbox" />
+                Keep the first eligible file in each identical set
+              </label>
+              <p>By default, all flagged duplicates are skipped. This option uses import order.</p>
+              <label>
+                Starting quality
+                <output id="pd-q">92%</output>
+                <input type="range" id="pd-quality" min="60" max="100" value="92" />
+              </label>
+              <p>
+                Quality may drop to 60% to meet the file size limit. Each ZIP can contain up to 240 MiB of
+                JPEGs.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I check a client gallery before delivery?</h2>
+          <p>
+            Add your export folder and set the actual client requirements. Review files that miss the size or
+            format limits. Blocked files could not be checked as supported stills. Choose CSV report to keep
+            the full checklist.
+          </p>
+        </div>
+        <div>
+          <h2>Does the tool detect corrupted and duplicate photos?</h2>
+          <p>
+            It checks file signatures, basic structure and browser decoding. Some damage can still go
+            unnoticed. A SHA-256 comparison detects byte-identical files, including renamed copies. Similar
+            photos with different bytes require visual review.
+          </p>
+        </div>
+        <div>
+          <h2>Can I check an image for printing?</h2>
+          <p>
+            Enter print dimensions in inches and a minimum pixels-per-inch target. The checker uses the image
+            pixels needed to fill that rectangle, allowing rotation, and estimates how much area would be
+            cropped. It does not certify color accuracy or sharpness.
+          </p>
+        </div>
+        <div>
+          <h2>Does it remove GPS data or change my original photos?</h2>
+          <p>
+            The checks read recognized metadata tags in your browser. Preparing JPEGs renders fresh copies
+            without copying source EXIF. The originals remain untouched. Neither photos nor reports are
+            uploaded by the checker. The report includes filenames and tag flags, without GPS coordinates.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Check up to 500 files per batch. Still JPEG, PNG and WebP photos up to 50 MiB and 48 megapixels
+            each are supported. Use HTTPS or localhost for duplicate checks. The example includes two
+            identical photos and a JPEG named Station.png.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-delivery-checker">
+              MIT-licensed project
+            </a>
+            includes the validation rules, copy workflow and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/photo-delivery-checker/">standalone edition</a>
+            or self-host the files with the shared styles, font, example photos, ExifReader and fflate. Use
+            <a href="https://photozonegraphy.com/tools/multi-size-photo-exporter">
+              Multi-Size Photo Exporter
+            </a>
+            for manual crops or
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            to review metadata.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
