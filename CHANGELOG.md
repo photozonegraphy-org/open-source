@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Redactor
+
+Added Photo Redactor with local face detection, manual masks and review of flattened image exports.
+
 ## Unreleased — Photo Delivery Checker
 
 Added Photo Delivery Checker with local gallery checks, print estimates, CSV reports and rechecked JPEG copies.

@@ -1,0 +1,8 @@
+# Photo Redactor
+- Website https://photozonegraphy.com/tools/photo-redactor
+- Standalone https://opensource.photozonegraphy.com/photo-redactor/
+- Project https://github.com/photozonegraphy-org/open-source/tree/main/photo-redactor
+- Free browser editor for covering faces, license plates and private text in photos and screenshots.
+- Open, drop or paste a still PNG, JPEG or WebP up to 40 MiB and 32 MP. Maximum side 12,000 pixels.
+- Add up to 200 solid masks. Optional on-device face detection requires review and may miss people. Text and plates are covered manually.
+- Inspect the flattened full-size copy and download PNG, JPEG or WebP without source EXIF. The editor processes the image locally.
