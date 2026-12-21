@@ -1,0 +1,9 @@
+# AI Depth Type Studio by PhotoZone Graphy
+
+- [Website](https://photozonegraphy.com/tools/ai-depth-type)
+- [Standalone editor](https://opensource.photozonegraphy.com/ai-depth-type/)
+- [Source, license, requirements and test instructions](https://github.com/photozonegraphy-org/open-source/tree/main/ai-depth-type)
+
+Free browser editor for photo posters, covers, thumbnails and text behind subjects. Stack up to eight text layers with 21 font options, seven styles, gradients, rotation and outlines. Local Depth Anything V2 Small predicts relative scene depth. U²-NetP and MODNet isolate objects and people. Choose a model to load it. A manual mask brush and depth map import work without model downloads. Inspect fine edges before publishing.
+
+Open a still JPEG, PNG or WebP up to 24 MP and 40 MiB. Save a poster, transparent lettering PNG, depth or mask. Maps have a 960 px maximum edge. Photo editing takes place on device. Website Save to Cloud uploads the rendered poster on request. Keep a local export before closing the page.

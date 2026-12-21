@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-collage-maker": ["Add photos", "Find layout", "Adjust crop", "Save collage"],
     "photo-to-gif": ["Add photos", "Set timing", "Play loop", "Save GIF"],
     "gallery-wall-planner": ["Choose wall", "Set scale", "Arrange prints", "Save mockup"],
+    "ai-depth-type": ["Open photo", "AI depth", "Move text", "Save poster"],
     "ai-photo-relight": ["Open photo", "Estimate depth", "Move light", "Save photo"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
@@ -1112,6 +1113,16 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(171,171,()=>t>4?"Save room mockup":"Arrange your prints",13);
       route=[[0,25,105],[1,93,45,1],[2,161,58,1],[3,229,51,1],[5,172,167,1]];
+    };
+    features["ai-depth-type"] = () => {
+      scene=rect(20,4,304,138,"#88b9d2",5)
+        +rect(237,17,40,40,"#ffdc8d",20)
+        +path("M20 98 L75 48 121 90 173 44 244 103 292 63 324 93 V142 H20 Z","none",0,"#527497")
+        +g(text(172,60,"ALPINE",52,"#fff","middle",900),()=>"translate(0 "+(22+22*Math.sin(t*1.35))+")")
+        +path("M20 120 L83 82 125 105 222 55 324 122 V142 H20 Z","none",0,"#173d54")
+        +text(172,132,"MORAINE LAKE",10,"#fff")
+        +text(172,170,()=>t>4?"Export poster":"AI foreground mask",13);
+      route=[[0,64,102],[1,99,43,1],[2,173,52],[3,172,83,1],[4,174,48,1],[6,172,168,1]];
     };
     features["ai-photo-relight"] = () => {
       scene=rect(20,4,304,138,"#172a45",5);

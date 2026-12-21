@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Depth Type Studio | Put Text Behind Subjects for Free | PhotoZone</title>
+    <meta
+      name="description"
+      content="Put text behind people, products or mountains with free local AI. Design a layered photo poster, refine masks and save transparent lettering, PNG, JPEG or WebP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/ai-depth-type/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Depth typography technical reference"
+      href="https://opensource.photozonegraphy.com/ai-depth-type/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/ai-depth-type/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta
+      property="og:title"
+      content="AI Depth Type Studio | Put Text Behind Subjects for Free | PhotoZone"
+    />
+    <meta
+      property="og:description"
+      content="Put text behind people, products or mountains with free local AI. Design a layered photo poster, refine masks and save transparent lettering, PNG, JPEG or WebP."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/ai-depth-type/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="AI Depth Type Studio with layered lettering over a mountain lake"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI Depth Type Studio | Put Text Behind Subjects for Free | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Put text behind people, products or mountains with free local AI. Design a layered photo poster, refine masks and save transparent lettering, PNG, JPEG or WebP."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/ai-depth-type/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "AI Depth Type Studio",
+            "url": "https://opensource.photozonegraphy.com/ai-depth-type/",
+            "description": "Put text behind people, products or mountains with free local AI. Design a layered photo poster, refine masks and save transparent lettering, PNG, JPEG or WebP.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/ai-depth-type/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Local AI depth estimation",
+              "Portrait and object segmentation",
+              "Text behind subjects",
+              "Eight type layers and 21 font options",
+              "Mask brush and depth map import",
+              "Transparent lettering PNG",
+              "JPEG, PNG and WebP posters"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "AI Depth Type Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-depth-type",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/ai-depth-type/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/ai-depth-type/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I put text behind a person or product?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a photo and enter your title. In AI models choose MODNet for a portrait or U²-NetP for an object. Select Isolate subject. Drag the title on the image and adjust the edge softness. Use Mask to paint or erase missed areas."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I place type between mountains or buildings?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Estimate depth in AI models. The Back to front slider sets where the selected text sits in the scene. Nearer surfaces hide the letters. Raise the slider if too much disappears. To refine the depth cut, copy it to the shared mask and brush over the edges."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which models run locally?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Depth Anything V2 Small comes in Quick (27.3 MB) and Float (99.1 MB). U²-NetP (4.6 MB) and MODNet (6.6 MB) isolate subjects. Each loads on request with a shared runtime of about 12 MB. Estimates can miss hair, reflections or fine branches."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I design a poster without AI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Add up to eight text layers, choose among 21 font options and adjust color, gradient, stroke, spacing, shadow and rotation. Paint a subject mask by hand or import a matching grayscale depth map. The example uses a prepared estimate."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export just the lettering?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Transparent lettering PNG in Export for a reusable overlay with the same hidden areas as the poster. Download saves the entire design as JPEG, WebP or PNG. Depth and mask PNGs are grayscale with a maximum long edge of 960 pixels."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to my photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Editing runs in the browser. Open a still JPEG, PNG or WebP up to 40 MiB, 24 MP, 10,000 pixels per side and a 20:1 aspect ratio. Download before leaving or opening another photo. Only Save to Cloud in the website edition sends the rendered design to PhotoZone Cloud."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "AI Depth Type Studio",
+                "item": "https://opensource.photozonegraphy.com/ai-depth-type/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="../depth-map-generator/src/ai.js"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/ai-depth-type">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-depth-type">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>AI Depth Type Studio</h1>
+          <p>Layer type between people, objects and scenery. Move the words and watch the photo hide them.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="AI Depth Type Studio">
+        <div class="lm-bar">
+          <button class="primary" id="dt-open">Open photo</button>
+          <input id="dt-file" type="file" hidden accept="image/jpeg,image/png,image/webp" />
+          <button id="dt-example">Example</button>
+          <span id="dt-name"></span>
+          <div class="lm-gap"></div>
+          <button id="dt-undo">Undo</button>
+          <button id="dt-redo">Redo</button>
+          <button id="dt-reset">Reset type</button>
+          <button id="dt-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="dt-save">Download JPEG</button>
+        </div>
+        <div id="dt-work">
+          <div id="dt-center">
+            <div class="dt-row" id="dt-head">
+              <div id="dt-views">
+                <button data-view="edit">Result</button>
+                <button data-view="split">Compare</button>
+                <button data-view="original">Original</button>
+                <button data-view="depth">Depth</button>
+
+                <button data-view="mask">Mask</button>
+              </div>
+              <label class="dt-check">
+                <input type="checkbox" id="dt-pins" />
+                Show bounds
+              </label>
+              <label class="dt-check">
+                <input type="checkbox" id="dt-snap" checked />
+                Snap to center
+              </label>
+            </div>
+            <div id="dt-stage">
+              <canvas
+                id="dt-board"
+                tabindex="0"
+                aria-label="Drag a text layer or position it with the arrow keys."
+              ></canvas>
+              <button id="dt-empty">Drop a photo here or choose a file</button>
+            </div>
+            <div class="dt-row" id="dt-compare" hidden>
+              <span>Original</span>
+              <input
+                id="dt-split"
+                aria-label="Comparison divider"
+                type="range"
+                value="50"
+                min="0"
+                max="100"
+              />
+              <span>Poster</span>
+            </div>
+            <div class="dt-row" id="dt-strip">
+              <strong id="dt-state"></strong>
+              <span id="dt-dimensions"></span>
+            </div>
+            <div id="dt-status" role="status"></div>
+            <div id="dt-presets"></div>
+            <p class="dt-hint">
+              Drag a title to move it. Click open space to place the selected layer. Use the arrow keys for
+              fine adjustments. The styles above apply to one layer.
+            </p>
+          </div>
+          <aside id="dt-controls">
+            <div id="dt-tabs">
+              <button id="dt-typeTab">Type</button>
+              <button id="dt-aiTab">AI models</button>
+              <button id="dt-toneTab">Mask</button>
+              <button id="dt-exportTab">Export</button>
+            </div>
+            <section id="dt-typePane">
+              <div class="dt-row">
+                <h2>Text layers</h2>
+                <button id="dt-add">+ Add layer</button>
+              </div>
+              <select id="dt-layers" aria-label="Current text layer"></select>
+              <div class="dt-row">
+                <button id="dt-lower">Lower</button>
+                <button id="dt-raise">Raise</button>
+                <button id="dt-duplicate">Copy</button>
+                <button id="dt-remove">Delete</button>
+              </div>
+              <textarea
+                id="dt-text"
+                maxlength="220"
+                rows="2"
+                aria-label="Caption"
+                placeholder="Type your headline"
+              ></textarea>
+              <label>
+                Placement
+                <select id="dt-position">
+                  <option value="front">In front of photo</option>
+                  <option value="depth">At a depth</option>
+                  <option value="behind">Behind subject</option>
+                  <option value="inside">Inside subject</option>
+                </select>
+              </label>
+              <div id="dt-edge">
+                <label>
+                  Back → front
+                  <output id="dt-planeVal"></output>
+                  <input id="dt-plane" type="range" min="0" max="100" step="0.1" />
+                </label>
+                <label>
+                  Edge softness
+                  <output id="dt-featherVal"></output>
+                  <input id="dt-feather" type="range" min="0" max="100" step="0.1" />
+                </label>
+              </div>
+              <button id="dt-analyze">Choose a local AI model</button>
+              <div class="dt-pair">
+                <label>
+                  Typeface
+                  <select id="dt-font"></select>
+                </label>
+                <label>
+                  Alignment
+                  <select id="dt-align">
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Type size
+                <output id="dt-sizeVal"></output>
+                <input id="dt-size" type="range" min="1" max="90" step="0.5" />
+              </label>
+              <div class="dt-row">
+                <label class="dt-check">
+                  <input type="checkbox" id="dt-fill" />
+                  Fill
+                </label>
+                <input aria-label="Text color" type="color" id="dt-color" />
+                <label class="dt-check">
+                  <input type="checkbox" id="dt-gradient" />
+                  Gradient
+                </label>
+                <input aria-label="End color" id="dt-end" type="color" />
+              </div>
+              <div class="dt-row">
+                <button id="dt-centerText">Center on photo</button>
+                <label class="dt-check">
+                  <input id="dt-hidden" type="checkbox" />
+                  Hide layer
+                </label>
+              </div>
+              <label>
+                Rotation
+                <output id="dt-angleVal"></output>
+                <input id="dt-angle" type="range" min="-180" max="180" step="1" />
+              </label>
+              <label>
+                Letter spacing
+                <output id="dt-trackingVal"></output>
+                <input id="dt-tracking" type="range" min="-10" max="70" step="1" />
+              </label>
+              <label>
+                Line spacing
+                <output id="dt-leadingVal"></output>
+                <input id="dt-leading" type="range" min="60" max="200" step="1" />
+              </label>
+              <label>
+                Stroke color
+                <input type="color" id="dt-stroke" />
+              </label>
+              <label>
+                Outline width
+                <output id="dt-outlineVal"></output>
+                <input id="dt-outline" type="range" min="0" max="20" step="0.5" />
+              </label>
+              <label>
+                Shadow
+                <output id="dt-shadowVal"></output>
+                <input id="dt-shadow" type="range" min="0" max="80" step="1" />
+              </label>
+              <label>
+                Opacity
+                <output id="dt-opacityVal"></output>
+                <input id="dt-opacity" type="range" min="0" max="100" step="1" />
+              </label>
+            </section>
+            <section id="dt-aiPane" hidden>
+              <h2>Local depth estimation</h2>
+              <label>
+                Depth Anything V2 Small
+                <select id="dt-model">
+                  <option value="fast">Quick · 27.3 MB</option>
+                  <option value="full">Float · 99.1 MB</option>
+                </select>
+              </label>
+              <label>
+                Analysis detail
+                <select id="dt-detail">
+                  <option value="294">Fast · 294 px</option>
+                  <option value="392" selected>Standard · 392 px</option>
+                  <option value="518">Detailed · 518 px</option>
+                </select>
+              </label>
+              <label class="dt-check">
+                <input type="checkbox" id="dt-mirror" />
+                Average a mirrored second pass
+              </label>
+              <button class="primary" id="dt-depthRun">Estimate depth</button>
+              <button id="dt-import">Import depth map</button>
+              <input type="file" hidden id="dt-mapFile" accept="image/png,image/jpeg,image/webp" />
+              <p>
+                Use an aligned grayscale image with near surfaces in white. The map estimates relative depth.
+                Inspect hair, reflections and fine edges before sharing.
+              </p>
+              <h2>Subject isolation</h2>
+              <label>
+                Mask model
+                <select id="dt-maskModel">
+                  <option value="subject">U²-NetP · objects · 4.6 MB</option>
+                  <option value="portrait">MODNet · people · 6.6 MB</option>
+                </select>
+              </label>
+              <button id="dt-maskRun">Isolate subject</button>
+              <p>
+                The selected layer moves behind the subject. Depth and subject models run locally and share a
+                12 MB runtime. New estimates replace the corresponding map for all layers.
+              </p>
+            </section>
+            <section id="dt-tonePane" hidden>
+              <h2>Shared subject mask</h2>
+              <p id="dt-maskHelp"></p>
+              <button id="dt-toMask">Copy depth cut to mask</button>
+              <label class="dt-check">
+                <input type="checkbox" id="dt-invert" />
+                Invert mask
+              </label>
+              <div class="dt-row">
+                <button id="dt-paint">Paint</button>
+                <button id="dt-erase">Erase</button>
+                <button id="dt-finish">Finish</button>
+              </div>
+              <label>
+                Brush radius
+                <output id="dt-brushVal">5%</output>
+                <input type="range" min="1" max="25" value="5" id="dt-brush" />
+              </label>
+              <button id="dt-clearMask">Clear mask</button>
+            </section>
+            <section id="dt-exportPane" hidden>
+              <h2>Save your poster</h2>
+              <label>
+                Format
+                <select id="dt-format">
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label id="dt-qualityLabel">
+                Quality
+                <output id="dt-qualityVal">94%</output>
+                <input type="range" id="dt-quality" min="10" max="100" value="94" />
+              </label>
+              <label>
+                Longest edge
+                <select id="dt-res">
+                  <option value="0">Original size</option>
+                  <option>3840</option>
+                  <option>2048</option>
+                  <option>1600</option>
+                  <option>1080</option>
+                </select>
+              </label>
+              <p>
+                Download uses the poster without guides or labels. PNG and WebP preserve transparency. JPEG
+                uses white. Smaller presets never enlarge the source.
+              </p>
+              <button id="dt-overlay">Transparent lettering PNG</button>
+              <h2>Analysis maps</h2>
+              <button id="dt-saveDepth">Save depth PNG</button>
+              <button id="dt-saveMask">Save mask PNG</button>
+              <p>Maps export in grayscale up to 960 px on the long edge.</p>
+            </section>
+          </aside>
+        </div>
+        <dialog id="dt-job" aria-label="Processing">
+          <strong id="dt-task" role="status"></strong>
+          <progress id="dt-progress" aria-label="Processing status"></progress>
+          <button id="dt-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I put text behind a person or product?</h2>
+          <p>
+            Open a photo and enter your title. In AI models choose MODNet for a portrait or U²-NetP for an
+            object. Select Isolate subject. Drag the title on the image and adjust the edge softness. Use Mask
+            to paint or erase missed areas.
+          </p>
+        </div>
+        <div>
+          <h2>How do I place type between mountains or buildings?</h2>
+          <p>
+            Choose Estimate depth in AI models. The Back to front slider sets where the selected text sits in
+            the scene. Nearer surfaces hide the letters. Raise the slider if too much disappears. To refine
+            the depth cut, copy it to the shared mask and brush over the edges.
+          </p>
+        </div>
+        <div>
+          <h2>Which models run locally?</h2>
+          <p>
+            Depth Anything V2 Small comes in Quick (27.3 MB) and Float (99.1 MB). U²-NetP (4.6 MB) and MODNet
+            (6.6 MB) isolate subjects. Each loads on request with a shared runtime of about 12 MB. Estimates
+            can miss hair, reflections or fine branches.
+          </p>
+        </div>
+        <div>
+          <h2>Can I design a poster without AI?</h2>
+          <p>
+            Yes. Add up to eight text layers, choose among 21 font options and adjust color, gradient, stroke,
+            spacing, shadow and rotation. Paint a subject mask by hand or import a matching grayscale depth
+            map. The example uses a prepared estimate.
+          </p>
+        </div>
+        <div>
+          <h2>Can I export just the lettering?</h2>
+          <p>
+            Choose Transparent lettering PNG in Export for a reusable overlay with the same hidden areas as
+            the poster. Download saves the entire design as JPEG, WebP or PNG. Depth and mask PNGs are
+            grayscale with a maximum long edge of 960 pixels.
+          </p>
+        </div>
+        <div>
+          <h2>What happens to my photo?</h2>
+          <p>
+            Editing runs in the browser. Open a still JPEG, PNG or WebP up to 40 MiB, 24 MP, 10,000 pixels per
+            side and a 20:1 aspect ratio. Download before leaving or opening another photo. Only Save to Cloud
+            in the website edition sends the rendered design to PhotoZone Cloud.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/ai-depth-type/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-depth-type">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The models, runtime, example photograph and typefaces have
+            separate credits in the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/depth-map-generator">Depth Studio</a>
+            for depth correction or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

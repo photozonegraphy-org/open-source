@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI Depth Type Studio
+
+Added a layered poster editor with local depth and subject models, mask painting, live type styling and transparent overlays.
+
 ## Unreleased — AI Photo Relight Studio
 
 Added depth-guided photo relighting with three lights, optional local AI depth and subject models, live comparisons and image export.

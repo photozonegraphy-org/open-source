@@ -1,0 +1,341 @@
+#dt-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(322px, 26vw, 402px);
+}
+#dt-center {
+  background: #f5f8fa;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+#dt-controls {
+  max-height: max(710px, 82vh);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bfccd6 transparent;
+}
+#dt-controls section {
+  padding: 17px;
+  display: grid;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+}
+#dt-controls h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+#dt-controls label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  font-weight: 700;
+}
+#dt-controls label :is(input, select):not([type="color"], [type="checkbox"]) {
+  width: 100%;
+  grid-column: 1/-1;
+}
+#dt-controls label.dt-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#dt-controls input[type="range"] {
+  margin: 0;
+  height: 20px;
+}
+#dt-controls input[type="number"] {
+  padding: 8px 10px;
+  background: white;
+  border: 1px solid #c6d3dc;
+}
+#dt-controls output {
+  font-weight: 750;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#dt-controls button,
+#dt-work .dt-row button {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.dt-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.dt-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+#dt-work h2 {
+  font-size: 17px;
+  letter-spacing: -0.022em;
+}
+
+#dt-work h2 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+#dt-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: #142230;
+  height: clamp(360px, 54vh, 720px);
+  padding: 15px;
+  flex: 1 0 auto;
+}
+#dt-board {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 2px 12px #17334520;
+  touch-action: none;
+  user-select: none;
+}
+
+#dt-stage.dt-drag {
+  box-shadow: inset 0 0 0 4px #5deacd;
+}
+#dt-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 28%;
+  font-size: 12px;
+}
+#dt-head {
+  padding: 12px 14px;
+  background: white;
+}
+#dt-views,
+#dt-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#dt-work label.dt-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+#dt-strip {
+  padding: 11px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+#dt-state {
+  color: var(--accent);
+}
+#dt-dimensions,
+#dt-controls p,
+.dt-hint,
+#dt-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+#dt-status {
+  padding: 12px 16px 0;
+  overflow-wrap: anywhere;
+}
+#dt-status.dt-bad {
+  color: #a32b1d;
+}
+#dt-presets {
+  padding: 12px 16px 6px;
+}
+#dt-presets button {
+  font-size: 12px;
+  padding: 7px 11px;
+}
+#dt-compare {
+  padding: 9px 16px;
+  font-size: 12px;
+}
+#dt-split {
+  flex: 1;
+  margin: 0 6px;
+}
+#lm .dt-hint {
+  padding: 4px 16px 14px;
+}
+#dt-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+#lm #dt-tabs button {
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 8px 1px;
+  min-height: 47px;
+  font-size: 12px;
+}
+#lm #dt-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+#lm #dt-analyze,
+#lm #dt-maskRun {
+  background: #16334a;
+  color: white;
+  border-color: #16334a;
+  min-height: 40px;
+}
+#lm #dt-analyze:hover,
+#lm #dt-maskRun:hover {
+  background: #27536b;
+}
+#dt-job {
+  padding: 19px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  max-width: 94vw;
+}
+#dt-job[open] {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+#dt-job::backdrop {
+  background: #0f2436bd;
+}
+#dt-progress {
+  width: min(300px, 70vw);
+  accent-color: var(--accent);
+}
+@media (max-width: 900px) {
+  #dt-work {
+    grid-template-columns: 1fr;
+  }
+  #dt-controls {
+    overflow: visible;
+    max-height: none;
+  }
+  #dt-center {
+    border-right: none;
+  }
+  #dt-stage {
+    height: clamp(230px, 47vh, 520px);
+    padding: 8px;
+  }
+}
+@media (max-width: 640px) {
+  #lm .lm-bar,
+  #dt-head,
+  #dt-strip,
+  #dt-presets {
+    padding: 8px;
+    gap: 5px;
+  }
+  #lm .lm-bar .lm-gap {
+    display: none;
+  }
+  #dt-name {
+    order: 2;
+    width: 100%;
+    max-width: 100%;
+  }
+  #lm .lm-bar button,
+  #lm #dt-views button,
+  #dt-presets button {
+    flex: auto;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  #dt-head .dt-check {
+    font-size: 11px;
+  }
+  #dt-views {
+    gap: 4px;
+  }
+  #dt-controls section {
+    padding: 13px;
+  }
+  #dt-stage {
+    height: clamp(238px, 41vh, 420px);
+  }
+  #lm .dt-hint {
+    padding: 0 9px 8px;
+  }
+  #dt-status {
+    padding: 8px 9px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  #dt-views {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #dt-typePane {
+    gap: 10px;
+  }
+}
+
+#dt-work #dt-controls * {
+  min-width: 0;
+}
+#dt-work #dt-controls :is(select, textarea) {
+  border: 1px solid #c4d2db;
+  background: white;
+  color: #142a40;
+  border-radius: 5px;
+  padding: 8px;
+  font: inherit;
+  width: 100%;
+  max-width: 100%;
+}
+#dt-work textarea {
+  resize: vertical;
+}
+#dt-controls input[type="color"] {
+  width: 42px;
+  height: 30px;
+  padding: 1px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+#dt-edge {
+  display: grid;
+  gap: 11px;
+}
+#dt-work #dt-controls {
+  scrollbar-width: none;
+}
+#dt-controls::-webkit-scrollbar {
+  display: none;
+}
+#dt-typePane button {
+  flex: auto;
+}
+#dt-work #dt-typePane {
+  gap: 10px;
+}
+#dt-stage {
+  min-width: 0;
+}
+#dt-strip {
+  flex-wrap: wrap;
+}
+#dt-controls select:focus-visible,
+#dt-controls textarea:focus-visible,
+#dt-board:focus-visible {
+  outline: 2px solid #137e69;
+  outline-offset: 2px;
+}
