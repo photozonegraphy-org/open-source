@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDF Page Organizer | Merge, Split, Rotate & Reorder PDFs | PhotoZone</title>
+    <meta
+      name="description"
+      content="Merge PDFs, drag pages into order, rotate scans, extract pages or split a document into a ZIP. Preview and organize up to 300 pages in your browser for free."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/pdf-page-organizer/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="PDF organization reference"
+      href="https://opensource.photozonegraphy.com/pdf-page-organizer/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/pdf-page-organizer/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta
+      property="og:title"
+      content="PDF Page Organizer | Merge, Split, Rotate & Reorder PDFs | PhotoZone"
+    />
+    <meta
+      property="og:description"
+      content="Merge PDFs, drag pages into order, rotate scans, extract pages or split a document into a ZIP. Preview and organize up to 300 pages in your browser for free."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/pdf-page-organizer/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="PDF Page Organizer with page thumbnails, source labels and download options"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="PDF Page Organizer | Merge, Split, Rotate & Reorder PDFs | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Merge PDFs, drag pages into order, rotate scans, extract pages or split a document into a ZIP. Preview and organize up to 300 pages in your browser for free."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/pdf-page-organizer/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PDF Page Organizer",
+            "url": "https://opensource.photozonegraphy.com/pdf-page-organizer/",
+            "description": "Merge PDFs, drag pages into order, rotate scans, extract pages or split a document into a ZIP. Preview and organize up to 300 pages in your browser for free.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/pdf-page-organizer/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Merge up to 20 PDFs",
+              "Drag to reorder pages",
+              "Rotate, duplicate, reverse or remove pages",
+              "Extract selections",
+              "Split by size or custom page ranges",
+              "Interleave front and back scans"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PDF Page Organizer",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/pdf-page-organizer",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/pdf-page-organizer/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/pdf-page-organizer/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I merge and reorder PDFs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add PDFs in the order you want. The first import replaces the example. Drag thumbnails, or select several pages and use Move. Download All pages to create one new PDF. Your source files stay unchanged."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I extract pages or split one PDF into several?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select thumbnails or enter positions such as 1, 3-5. Choose Selected pages to save a PDF. Use Custom groups to split by ranges, for example 1-3; 4, 6; 5 makes three files in one ZIP. Positions refer to the current layout."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I put two-sided scans in order?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add the PDF of front sides first and the backs second. If the back stack starts with the last page, enable Reverse back stack first. Interleave stacks alternates the two by source. Inspect the result and undo if needed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my document uploaded or converted to images?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Files are read in this browser. The organizer copies PDF pages directly, preserving ordinary text and vector graphics. Thumbnails are previews. Use Clear to discard the working list. Downloaded files stay on your device."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PDF Page Organizer",
+                "item": "https://opensource.photozonegraphy.com/pdf-page-organizer/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../pdf-compressor/vendor/pdf-lib.min.js"></script>
+    <script defer src="../pdf-compressor/vendor/fflate.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/pdf-page-organizer">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-page-organizer">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PDF Page Organizer</h1>
+          <p>Combine files, rearrange pages and split documents into separate PDFs.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PDF Page Organizer">
+        <div class="lm-bar">
+          <button id="po-open" class="primary">Add PDFs</button>
+          <input type="file" multiple accept=".pdf,application/pdf" id="po-file" hidden />
+          <button id="po-demo">Example</button>
+          <button id="po-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <button id="po-undo" disabled>Undo</button>
+          <button id="po-redo" disabled>Redo</button>
+          <button id="po-download" class="primary" disabled>Download PDF</button>
+        </div>
+        <div class="lm-row po-note">
+          <b id="po-summary">No pages</b>
+          <span id="po-message" role="status">Preparing example…</span>
+          <span class="lm-gap"></span>
+          <button id="po-stop" hidden>Cancel</button>
+        </div>
+        <div id="po-work">
+          <div class="po-main">
+            <div class="lm-row po-actions">
+              <b id="po-count">0 selected</b>
+              <button id="po-all">All</button>
+              <button id="po-none">None</button>
+              <button id="po-invert">Invert</button>
+              <span class="lm-gap"></span>
+              <button id="po-ccw" aria-label="Rotate selection left">↶ 90°</button>
+              <button id="po-cw" aria-label="Rotate selection right">↷ 90°</button>
+              <button id="po-copy">Duplicate</button>
+              <button id="po-remove">Remove</button>
+            </div>
+            <div class="lm-row po-legend" id="po-sources" aria-label="Select by source"></div>
+            <div id="po-board">
+              <button id="po-empty" hidden>
+                <strong>Add your PDFs</strong>
+                <span>Choose files or drop them here</span>
+                <span>20 files · 80 MiB total · 300 pages</span>
+              </button>
+              <div id="po-grid" aria-label="Page order"></div>
+            </div>
+            <div class="lm-row po-foot">
+              <span>Click to select. Shift-click for a range. Drag to reorder or use Move.</span>
+              <span class="lm-gap"></span>
+              <label>
+                Size
+                <input
+                  id="po-size"
+                  type="range"
+                  min="122"
+                  max="270"
+                  value="182"
+                  aria-label="Thumbnail size"
+                />
+              </label>
+            </div>
+          </div>
+          <aside>
+            <section>
+              <h2>Choose pages</h2>
+              <div class="lm-row">
+                <button id="po-odd">Odd</button>
+                <button id="po-even">Even</button>
+                <button id="po-reverse">Reverse all</button>
+              </div>
+              <label>
+                Current page positions
+                <input
+                  type="text"
+                  id="po-range"
+                  placeholder="1, 3-5, 8"
+                  maxlength="1200"
+                  autocomplete="off"
+                />
+              </label>
+              <div class="po-pair">
+                <button id="po-select">Select</button>
+                <button id="po-keep">Keep in order</button>
+              </div>
+              <p>
+                Keep in order replaces the layout with the positions you enter. Use 5-1 to reverse a range or
+                repeat a page number.
+              </p>
+            </section>
+            <section>
+              <h2>Move selection</h2>
+              <div class="po-pair">
+                <button id="po-first">To start</button>
+                <button id="po-last">To end</button>
+              </div>
+              <div class="po-move">
+                <label>
+                  Start at position
+                  <input id="po-dest" type="number" min="1" value="1" />
+                </label>
+                <button id="po-move">Move</button>
+              </div>
+            </section>
+            <section>
+              <h2>Download settings</h2>
+              <label>
+                Output
+                <select id="po-format">
+                  <option value="all">All pages · PDF</option>
+                  <option value="selected">Selected pages · PDF</option>
+                  <option value="fixed">Split every N pages · ZIP</option>
+                  <option value="ranges">Custom groups · ZIP</option>
+                </select>
+              </label>
+              <label id="po-fixed-row" hidden>
+                Pages per file
+                <input id="po-fixed" type="number" min="1" max="300" value="1" />
+              </label>
+              <label id="po-groups-row" hidden>
+                Separate files with a semicolon
+                <input id="po-groups" type="text" placeholder="1-3; 4, 6; 5" maxlength="1800" />
+              </label>
+              <label>
+                File name
+                <input type="text" maxlength="80" id="po-name" value="organized" />
+              </label>
+              <strong id="po-plan"></strong>
+              <button id="po-save" class="primary">Download PDF</button>
+            </section>
+            <section>
+              <h2>Two-sided scans</h2>
+              <p>
+                Interleave the first two source stacks in their current order, one front followed by one back.
+                Use exactly two sources.
+              </p>
+              <label class="lm-check">
+                <input id="po-flip" type="checkbox" checked />
+                Reverse back stack first
+              </label>
+              <button id="po-weave">Interleave stacks</button>
+            </section>
+          </aside>
+        </div>
+        <dialog id="po-dialog" aria-label="Page preview">
+          <div class="lm-row">
+            <b id="po-caption"></b>
+            <span class="lm-gap"></span>
+            <button id="po-prev">Previous</button>
+            <button id="po-next">Next</button>
+            <button id="po-close">Close</button>
+          </div>
+          <div id="po-preview"></div>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I merge and reorder PDFs?</h2>
+          <p>
+            Add PDFs in the order you want. The first import replaces the example. Drag thumbnails, or select
+            several pages and use Move. Download All pages to create one new PDF. Your source files stay
+            unchanged.
+          </p>
+        </div>
+        <div>
+          <h2>Can I extract pages or split one PDF into several?</h2>
+          <p>
+            Select thumbnails or enter positions such as 1, 3-5. Choose Selected pages to save a PDF. Use
+            Custom groups to split by ranges, for example 1-3; 4, 6; 5 makes three files in one ZIP. Positions
+            refer to the current layout.
+          </p>
+        </div>
+        <div>
+          <h2>How do I put two-sided scans in order?</h2>
+          <p>
+            Add the PDF of front sides first and the backs second. If the back stack starts with the last
+            page, enable Reverse back stack first. Interleave stacks alternates the two by source. Inspect the
+            result and undo if needed.
+          </p>
+        </div>
+        <div>
+          <h2>Is my document uploaded or converted to images?</h2>
+          <p>
+            Files are read in this browser. The organizer copies PDF pages directly, preserving ordinary text
+            and vector graphics. Thumbnails are previews. Use Clear to discard the working list. Downloaded
+            files stay on your device.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Use up to 20 ordinary PDFs, 80 MiB combined and 300 source or output pages. ZIP exports support up
+            to 100 PDFs and 120 MiB of generated data. Encrypted files, interactive forms and signed documents
+            are unsupported. Bookmarks, attachments, internal links and document features may be lost or
+            behave differently. Check the result before sharing. Removing pages is not secure redaction.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-page-organizer">
+              MIT-licensed project
+            </a>
+            includes the page organizer, export logic and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/pdf-page-organizer/">standalone edition</a>
+            or self-host the files with the shared styles, font, PDF.js, pdf-lib and fflate. Use
+            <a href="https://photozonegraphy.com/tools/document-scanner">Document Scanner</a>
+            for paper copies or
+            <a href="https://photozonegraphy.com/tools/compress-pdf">PDF Compressor</a>
+            for smaller files.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

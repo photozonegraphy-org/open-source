@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PDF Page Organizer
+
+Added PDF Page Organizer with local page sorting, extraction, rotation, interleaving and split PDF downloads.
+
 ## Unreleased — Photo Exposure Scopes
 
 Added Photo Exposure Scopes with regional RGB and luma analysis, clipping overlays, waveforms and downloadable reports.

@@ -1,0 +1,356 @@
+#lm .po-note {
+  padding: 11px 16px;
+  background: var(--selected);
+  color: #005641;
+  overflow-wrap: anywhere;
+  gap: 13px;
+}
+#po-message.warn,
+#po-plan.warn,
+#lm #po-remove {
+  color: #982a28;
+}
+#po-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(310px, 24%, 380px);
+}
+#po-work aside {
+  border-left: 1px solid var(--line);
+}
+#po-work section {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+#po-work section + section {
+  border-top: 1px solid var(--line);
+}
+#po-work h2 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+#po-work p,
+.po-foot {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+#po-work label {
+  font-weight: 700;
+}
+#po-work label input:not([type="checkbox"], [type="range"]),
+#po-work select {
+  display: block;
+  padding: 8px 10px;
+  border: 1px solid #c6d3dc;
+  margin-top: 6px;
+  height: 39px;
+  width: 100%;
+  background: white;
+}
+.po-pair {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+}
+.po-move {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+.po-move label {
+  flex: 1;
+}
+#lm #po-move {
+  height: 39px;
+}
+#po-plan {
+  color: var(--accent);
+}
+.po-actions,
+.po-foot,
+.po-legend {
+  padding: 12px 15px;
+}
+#lm .po-actions button,
+#lm .po-legend button {
+  flex: none;
+}
+.po-actions {
+  border-bottom: 1px solid var(--line);
+}
+#lm .po-legend {
+  gap: 8px;
+  max-height: 128px;
+  overflow: auto;
+}
+#lm .po-legend button {
+  display: flex;
+  justify-content: start;
+  border: 0;
+  font-size: 12px;
+  min-height: 30px;
+  padding: 4px 8px;
+}
+.po-legend button span,
+#po-caption {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.po-dot {
+  background: var(--file);
+  border-radius: 3px;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+#po-board {
+  background: #edf1f5;
+  min-height: 370px;
+  max-height: 72vh;
+  overflow: auto;
+  border-block: 1px solid var(--line);
+  padding: 19px;
+}
+#po-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size, 182px)), 1fr));
+  gap: 19px 16px;
+}
+#lm #po-empty {
+  display: grid;
+  width: 100%;
+  padding: 100px 16px;
+  gap: 10px;
+  border: 1px dashed var(--accent);
+  background: white;
+  line-height: 1.6;
+}
+#po-empty strong {
+  font-size: 21px;
+}
+.po-card {
+  position: relative;
+  min-width: 0;
+  user-select: none;
+}
+#lm .po-card .po-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  padding: 10px;
+  width: 100%;
+  background: white;
+  box-shadow: 0 2px 4px #1728370c;
+  text-align: left;
+}
+#lm .po-card .po-tile:hover {
+  border-color: #7693a6;
+}
+#lm .po-card .po-tile[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+  background: #f2fbf7;
+}
+.po-sheet {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1/1.24;
+  background: #e7ebef;
+  overflow: hidden;
+}
+.po-sheet img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  pointer-events: none;
+}
+.po-tile > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  min-height: 27px;
+  padding-right: 26px;
+}
+.po-tile b {
+  font-size: 14px;
+  margin-right: auto;
+}
+.po-tick {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #8ca3af;
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px #182b4120;
+}
+.po-tile[aria-pressed="true"] .po-tick {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+#lm .po-preview-btn {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  min-height: 32px;
+  width: 32px;
+  padding: 6px;
+  border-color: transparent;
+}
+.po-card.before:before,
+.po-card.after:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.po-card.before:before {
+  left: -10px;
+}
+.po-card.after:after {
+  right: -10px;
+}
+#po-size {
+  vertical-align: middle;
+  width: 110px;
+}
+#po-dialog {
+  max-width: min(960px, 96vw);
+  width: 94%;
+  background: white;
+  color: var(--ink);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  max-height: 95dvh;
+}
+#po-dialog::backdrop {
+  background: #0c182bbb;
+}
+#po-dialog > .lm-row {
+  padding: 12px;
+}
+#po-preview {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: #203344;
+  color: white;
+  height: 78dvh;
+  overflow: auto;
+}
+#po-preview canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 73dvh;
+  width: auto;
+  height: auto;
+  background: white;
+}
+@media (max-width: 950px) {
+  #po-work {
+    grid-template-columns: 100%;
+  }
+  #po-work aside {
+    border: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  #po-work section {
+    border-top: 1px solid var(--line);
+  }
+  #po-board {
+    max-height: 64vh;
+  }
+}
+@media (max-width: 610px) {
+  #po-work aside {
+    display: block;
+  }
+  #po-board {
+    padding: 12px;
+  }
+  #po-grid {
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--size, 182px) * 0.7)), 1fr));
+  }
+  #lm .po-actions button {
+    padding: 7px 9px;
+  }
+  #lm .lm-gap {
+    display: none;
+  }
+  #lm #po-count {
+    width: 100%;
+  }
+  #lm .po-card .po-tile {
+    padding: 6px;
+  }
+  #lm #po-dialog button {
+    flex: auto;
+  }
+  #po-caption {
+    width: 100%;
+  }
+  #lm .lm-bar button {
+    flex: auto;
+  }
+}
+#lm .po-card .po-tile > span:last-child {
+  padding-right: 36px;
+  gap: 4px;
+}
+#lm .po-card .po-preview-btn {
+  padding: 0;
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+}
+#lm .po-legend button {
+  max-width: 100%;
+}
+#lm .po-sheet {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+#lm .po-sheet img {
+  min-width: 0;
+}
+#lm .po-card .po-tile {
+  position: relative;
+}
+#lm .po-tick {
+  top: 4px;
+  left: 4px;
+}
+
+@media (max-width: 610px) {
+  #lm #po-grid {
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, max(122px, calc(var(--size, 182px) * 0.7))), 1fr)
+    );
+  }
+  #lm .po-card .po-tile > span:last-child {
+    font-size: 11px;
+    gap: 3px;
+  }
+}

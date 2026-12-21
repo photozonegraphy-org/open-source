@@ -1,0 +1,9 @@
+# PhotoZone PDF Page Organizer
+
+- Website: https://photozonegraphy.com/tools/pdf-page-organizer
+- Standalone: https://opensource.photozonegraphy.com/pdf-page-organizer/
+- Source and documentation: https://github.com/photozonegraphy-org/open-source/tree/main/pdf-page-organizer
+
+Free browser tool for merging, sorting, rotating, reversing, duplicating, deleting and extracting PDF pages. Interleave two stacks of front and back scans, optionally reversing the backs. Supports selected-page PDF download, fixed-size splits and custom page groups in a ZIP. Works locally in the browser. No document upload or project autosave by this tool.
+
+Use ordinary static PDFs. Up to 20 files, 80 MiB combined, 300 source or output pages, 100 PDFs per ZIP and 120 MiB of generated PDFs. Forms, signatures and encrypted files are unsupported. Bookmarks, annotations and links may change. Page removal is unsuitable for secure redaction.

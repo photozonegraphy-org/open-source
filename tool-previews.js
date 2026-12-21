@@ -226,6 +226,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Align the verticals",
       "Export the correction",
     ],
+    "pdf-page-organizer": ["Add PDFs", "Drag pages", "Extract", "Download"],
     "pdf-to-text": [
       "Open a document",
       "Read the text layer",
@@ -1997,6 +1998,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         complete(295, 144, 8.1);
       route = [[0, 36, 107], [.7, 76, 35, 1], [1.4, 252, 15, 1],
         [2, 295, 142, 1], [2.7, 64, 163, 1], [4.8, 67, 157], [7.4, 71, 153], [8.3, 285, 143, 1]];
+    };
+    features["pdf-page-organizer"] = () => {
+      scene = rect(15, 8, 316, 136, "#eaf1f6", 6);
+      [0,1,2].forEach((i) => {
+        const fill = ["#126754","#385d9d","#bc5426"][i];
+        let sheet=rect(0,0,78,104,"#fff",4,"#cedbe3")
+          + rect(10,12,56,8,fill,1) + text(39,54,String(i+1),23,fill);
+        for(let j=0;j<3;j++) sheet+=rect(10,67+j*9,52-6*j,3,"#a3b4c6",1);
+        scene+=g(sheet,()=> "translate("+(39+i*95+(i===1?95:i===2?-95:0)*f(1,3))+" "+(24+(i===1?-12:i===2?12:0)*(f(.6,1)-f(3,3.5)))+")",()=> i===1?1-f(5,6):1);
+      });
+      scene+=text(171,173,()=> t>6?"Save PDF":t>3?"Remove page":"Reorder pages",13);
+      route=[[0,158,121],[1,170,65,1],[3,266,65,1],[5,269,112,1],[7,176,174,1]];
     };
     features["pdf-to-text"] = () => {
       frame = 6.1;
