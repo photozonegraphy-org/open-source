@@ -1,0 +1,11 @@
+# PhotoZone Cut Atlas
+
+Free, open-source scene cut detector and storyboard maker for videographers reviewing edited footage.
+
+- [Website](https://photozonegraphy.com/tools/cut-atlas)
+- [Standalone browser editor](https://opensource.photozonegraphy.com/cut-atlas/)
+- [Source, sample credits and tests](https://github.com/photozonegraphy-org/open-source/tree/main/cut-atlas)
+
+Open a seekable local video supported by your browser, up to two hours and 4 GiB. Detect likely hard cuts, review mean and median shot length, scrub a timeline of frame colors, loop shots, refine boundaries and mark selects. Annotate each shot. Export a printable offline storyboard, a PNG contact sheet of up to 60 shots, a CSV shot log, WebVTT notes, a full-resolution decoded frame or a color strip.
+
+The analysis samples up to 1,800 positions. Cut times are estimates relative to the file start. Inspect rapid edits, movement and gradual transitions manually. The tool does not render video clips. Analysis is local. The optional website Cloud action sends an exported contact sheet. Save your work before closing.

@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "cut-atlas": ["Open video", "Detect cuts", "Mark selects", "Export shots"],
     "paint-by-numbers": ["Open photo", "Trace shapes", "Fill colors", "Print kit"],
     "string-art": ["Crop photo", "Place pins", "Wind thread", "Save pattern"],
     "name-mosaic": ["Open photo", "Enter name", "Zoom in", "Save SVG"],
@@ -1175,6 +1176,26 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["cut-atlas"] = () => {
+      const shots = ["#537e91","#d78750","#325065","#257566","#b35b41"];
+      const frame = i => rect(0,0,86,45,shots[i],2)
+        +rect(47-i*6,6,13,13,"#ffda95",7)
+        +'<path d="M0 37 L28 16 L54 34 L70 22 L86 35 V45 H0Z" fill="#172837"/>';
+      scene=rect(14,5,316,139,"#122336",7);
+      for(let i=0;i<3;i++){
+        scene+=g(frame(i),()=>at(32+i*97,19,1))
+          +text(75+i*97,78,"SHOT 0"+(i+1),9,"#ffffff");
+      }
+      for(let i=0;i<50;i++){
+        scene+=rect(32+i*5.6,93,5.7,31,shots[Math.floor(i/10)],0);
+      }
+      for(let i=1;i<5;i++){
+        scene+=g(rect(32+i*56,88,2,41,"white",0),()=>at(0,0,1),()=>t===0||t>i*.68?1:0);
+      }
+      scene+=g(rect(0,86,3,46,"#ffe586",0),()=>at(32+(t*58)%278,0,1))
+        +text(172,170,()=>t>3?"Export the storyboard":"Find the cuts",13);
+      route=[[0,63,37],[1,101,112,1],[2,153,112,1],[3,164,42,1],[4,248,44,1],[6,172,168,1]];
     };
     features["paint-by-numbers"] = () => {
       const colors=["#8ad8e8","#ffb946","#137365","#37a983","#e88943"];

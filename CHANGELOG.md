@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Cut Atlas
+
+Added a video shot review tool with automatic cut suggestions, editable boundaries, color timelines, selects, storyboard exports and timed notes.
+
 ## Unreleased — PhotoZone Paint by Numbers Studio
 
 Added a photo-to-coloring-sheet editor with interactive painting, editable swatches, printable PDF kits and SVG, PNG and CSV exports.

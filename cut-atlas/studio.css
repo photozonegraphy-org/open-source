@@ -1,0 +1,358 @@
+#ca-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(310px, 25vw, 378px);
+  background: #fff;
+}
+#lm [hidden] {
+  display: none !important;
+}
+#ca-left {
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  background: #f6f9fb;
+  display: flex;
+  flex-direction: column;
+}
+#ca-stage {
+  height: clamp(310px, 46vh, 660px);
+  background: #0f1823;
+  position: relative;
+  min-height: 0;
+  flex: 1 0 auto;
+}
+#ca-stage #ca-board {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+  object-fit: contain;
+  background: #0f1823;
+}
+#ca-badge {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  color: #fff;
+  background: #0d1a2fbb;
+  font: 600 12px system-ui;
+  padding: 5px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+#ca-name {
+  max-width: 32%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+#lm.ca-drop {
+  outline: 3px solid var(--accent);
+}
+#lm .ca-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#ca-transport {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 16px;
+}
+#lm #ca-clock {
+  font:
+    600 15px ui-monospace,
+    Consolas,
+    monospace;
+}
+#ca-timeline,
+#ca-lower {
+  padding: 15px 18px;
+  font-size: 13px;
+}
+#ca-track {
+  position: relative;
+  overflow: hidden;
+  margin: 10px 0;
+  border-radius: 4px;
+  background: #d9e0e8;
+  height: 47px;
+}
+#ca-track canvas,
+#ca-track #ca-scrub,
+#ca-markers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+#ca-track #ca-scrub {
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+#ca-track:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#ca-needle,
+#ca-markers i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: white;
+  box-shadow: 0 0 2px #111;
+}
+#ca-needle {
+  width: 3px;
+  background: #ffe06d;
+  box-shadow: 0 0 0 1px #201d11;
+}
+#ca-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#ca-state,
+#ca-tools output {
+  color: var(--accent);
+  font-weight: 800;
+}
+#ca-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+#lm #ca-tabs button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 10px 4px;
+  min-height: 47px;
+}
+#lm #ca-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+#lm #ca-work button,
+#lm #ca-report button {
+  padding: 7px 11px;
+  font-size: 13px;
+  min-height: 35px;
+  white-space: normal;
+}
+#ca-tools section {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 15px;
+}
+#ca-tools label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+#ca-tools label :is(select, input[type="range"], input[type="text"]) {
+  grid-column: 1/-1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+#ca-tools input[type="text"] {
+  border: 1px solid #bbc9d6;
+  background: white;
+  padding: 11px;
+  color: #142338;
+  border-radius: 5px;
+}
+#ca-tools .ca-row button {
+  flex: 1;
+}
+#lm h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+#lm .ca-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+}
+#ca-tools p,
+#ca-range,
+#ca-count,
+#ca-duration {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+#ca-report {
+  padding: 10px 18px;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+#ca-status {
+  overflow-wrap: anywhere;
+  flex: 1 1 230px;
+}
+#ca-status.bad {
+  color: #a22230;
+}
+#ca-progress {
+  accent-color: #086752;
+  height: 11px;
+  width: min(230px, 50vw);
+}
+#ca-lower {
+  background: white;
+}
+#ca-shots {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(186px, 1fr));
+  gap: 12px;
+  max-height: 660px;
+  overflow: auto;
+  padding: 3px;
+}
+#lm #ca-shots button {
+  text-align: left;
+  padding: 0;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  white-space: normal;
+  background: white;
+  border: 1px solid #c3d2df;
+  border-radius: 6px;
+  color: var(--ink);
+}
+#lm #ca-shots button[aria-pressed="true"] {
+  outline: 2px solid #08735a;
+  outline-offset: 0;
+  background: #ecfaf6;
+}
+#ca-shots img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  object-fit: contain;
+  background: #111923;
+}
+#ca-shots b,
+#ca-shots small {
+  display: block;
+  padding: 6px 9px 0;
+  font-size: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#ca-shots small {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 2px 9px 8px;
+}
+@media (max-width: 880px) {
+  #ca-work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #ca-stage {
+    height: clamp(205px, 50vw, 410px);
+  }
+  #ca-left {
+    border: none;
+  }
+  #ca-name {
+    max-width: 50%;
+  }
+  #ca-clock {
+    order: -1;
+  }
+  #ca-tools section {
+    gap: 12px;
+  }
+  #ca-shots {
+    grid-template-columns: repeat(auto-fill, minmax(133px, 1fr));
+  }
+}
+@media (max-width: 630px) {
+  #lm .lm-bar {
+    padding: 9px;
+    gap: 6px;
+  }
+  #lm .lm-bar button,
+  #lm #ca-transport button {
+    font-size: 12px;
+    flex: auto;
+    padding: 6px 8px;
+  }
+  #lm .lm-gap {
+    display: none;
+  }
+  #ca-name {
+    width: 100%;
+    max-width: 100%;
+    order: 4;
+  }
+  #ca-transport,
+  #ca-timeline,
+  #ca-lower {
+    padding: 10px;
+  }
+  #ca-transport > .ca-row {
+    flex: auto;
+  }
+  #ca-stats {
+    font-size: 12px;
+  }
+  #ca-shots {
+    gap: 8px;
+  }
+  #ca-report {
+    padding: 10px;
+  }
+}
+
+#lm #ca-look {
+  width: auto;
+  min-height: 27px;
+  font-size: 12px;
+  padding: 3px 7px;
+  margin-right: auto;
+}
+#ca-scanning {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #101821;
+}
+#lm #ca-report #ca-progress {
+  width: min(190px, 42vw);
+}
+#lm #ca-report #ca-cancel {
+  min-height: 30px;
+  padding: 4px 10px;
+}
+#ca-stage {
+  height: clamp(280px, 42vh, 590px);
+}
+@media (max-width: 880px) {
+  #ca-stage {
+    height: clamp(205px, 50vw, 410px);
+  }
+}

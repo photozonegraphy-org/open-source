@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Video Scene Cut Detector & Storyboard Maker | PhotoZone</title>
+    <meta
+      name="description"
+      content="Detect video cuts, review shot lengths and explore a film color timeline. Export a printable storyboard, frames, shot list CSV and WebVTT notes in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/cut-atlas/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Cut Atlas technical reference"
+      href="https://opensource.photozonegraphy.com/cut-atlas/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/cut-atlas/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Video Scene Cut Detector & Storyboard Maker | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Detect video cuts, review shot lengths and explore a film color timeline. Export a printable storyboard, frames, shot list CSV and WebVTT notes in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/cut-atlas/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Cut Atlas showing a video, color timeline and shot thumbnails"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Video Scene Cut Detector & Storyboard Maker | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Detect video cuts, review shot lengths and explore a film color timeline. Export a printable storyboard, frames, shot list CSV and WebVTT notes in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/cut-atlas/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Cut Atlas",
+            "url": "https://opensource.photozonegraphy.com/cut-atlas/",
+            "description": "Detect video cuts, review shot lengths and explore a film color timeline. Export a printable storyboard, frames, shot list CSV and WebVTT notes in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/cut-atlas/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Scene cut detection",
+              "Shot length statistics",
+              "Video color timeline",
+              "Manual cut adjustment",
+              "Shot notes and selects",
+              "Offline storyboard",
+              "PNG contact sheet and frame export",
+              "CSV and WebVTT exports"
+            ],
+            "applicationSubCategory": "Video editing"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Cut Atlas",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/cut-atlas",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/cut-atlas/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/cut-atlas/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I find the cuts in an edited video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open or drop a local video. Cut Atlas compares the color distribution and spatial differences between sampled frames. Each card jumps to a shot. Play it on a loop and use the Shot tab to adjust its start."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How accurate are the cut times?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Times are estimates based on browser seeks. The scan samples up to 1,800 positions and checks strong changes more closely. Short inserts can fall between samples. Check dissolves, flashes and rapid camera movement manually. Times are elapsed seconds, not camera timecode."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which video files work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use a seekable local video up to 2 hours and 4 GiB. Try MP4 with H.264 or WebM with VP8 or VP9. Playback depends on the codecs installed in your browser. Convert unsupported footage to a smaller proxy first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make a storyboard for a client?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mark selects and add shot notes. Save the standalone HTML storyboard and open it offline to print or save as a PDF. The PNG sheet includes thumbnails and timing. CSV includes notes and timings. WebVTT places your notes along the original timeline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the color timeline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Frame slices show average colors from top to bottom for each sample. Mean color shows one color per sample. White ticks mark shot starts and the moving cursor tracks playback. Click anywhere on the strip to seek. The pacing summary uses all shots, including unselected ones."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my footage processed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The browser reads the local file on your device. The website can send an exported contact sheet to PhotoZone Cloud if you choose. Save notes before leaving. The page does not keep a project history after closing."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Cut Atlas",
+                "item": "https://opensource.photozonegraphy.com/cut-atlas/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/cut-atlas">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/cut-atlas">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Cut Atlas</h1>
+          <p>Find cuts, review the pace of an edit and build a storyboard from your footage.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PhotoZone Cut Atlas">
+        <div class="lm-bar">
+          <button class="primary" id="ca-open">Open video</button>
+          <input type="file" id="ca-file" accept="video/*,.mov,.m4v,.webm,.mp4" hidden />
+          <button id="ca-example">Example</button>
+          <span id="ca-name">Drop a video here</span>
+          <div class="lm-gap"></div>
+          <button id="ca-undo">Undo</button>
+          <button id="ca-redo">Redo</button>
+          <button id="ca-frame">Save frame</button>
+          <button class="primary" id="ca-boardExport">Export storyboard</button>
+        </div>
+        <div id="ca-work">
+          <div id="ca-left">
+            <div id="ca-stage">
+              <video
+                id="ca-board"
+                controls
+                playsinline
+                muted
+                preload="auto"
+                aria-label="Video preview"
+              ></video>
+              <canvas id="ca-scanning" width="800" height="450" aria-label="Sampling frames" hidden></canvas>
+              <span id="ca-badge">Preview</span>
+            </div>
+            <div class="ca-row" id="ca-transport">
+              <div class="ca-row">
+                <button id="ca-prev" aria-label="Previous shot">◀</button>
+                <button id="ca-loop" aria-pressed="false">Loop shot</button>
+                <button id="ca-next" aria-label="Next shot">▶</button>
+              </div>
+              <output id="ca-clock">00:00:00.000</output>
+              <div class="ca-row">
+                <button id="ca-split">+ Add cut</button>
+                <button id="ca-merge">Merge left</button>
+              </div>
+            </div>
+            <div id="ca-timeline">
+              <div class="ca-row">
+                <strong>Color timeline</strong>
+                <select id="ca-look" aria-label="Timeline display">
+                  <option value="slice">Frame slices</option>
+                  <option value="mean">Mean color</option>
+                </select>
+                <span id="ca-duration"></span>
+              </div>
+              <div id="ca-track">
+                <canvas
+                  id="ca-band"
+                  height="78"
+                  width="1400"
+                  aria-label="Sampled colors along the timeline"
+                ></canvas>
+                <div id="ca-markers"></div>
+                <div id="ca-needle"></div>
+                <input
+                  type="range"
+                  id="ca-scrub"
+                  min="0"
+                  max="1"
+                  step=".001"
+                  value="0"
+                  aria-label="Seek through video"
+                />
+              </div>
+              <div id="ca-stats">
+                <span id="ca-state">Waiting for video</span>
+                <span id="ca-mean"></span>
+                <span id="ca-median"></span>
+                <span id="ca-limits"></span>
+              </div>
+            </div>
+          </div>
+          <aside id="ca-tools">
+            <div id="ca-tabs">
+              <button id="ca-scanTab" aria-pressed="true">Detect</button>
+              <button id="ca-editTab">Shot</button>
+              <button id="ca-saveTab">Export</button>
+            </div>
+            <section id="ca-scanPane">
+              <h2>Cut detection</h2>
+              <label>
+                Sensitivity
+                <output id="ca-sensVal"></output>
+                <input type="range" id="ca-sens" min="0" max="100" value="60" />
+              </label>
+              <label>
+                Minimum shot length
+                <output id="ca-gapVal"></output>
+                <input type="range" id="ca-gap" min=".1" max="5" step=".1" value=".5" />
+              </label>
+              <label class="ca-check">
+                <input id="ca-flash" type="checkbox" checked />
+                Ignore brief flashes
+              </label>
+              <p>
+                Adjust these settings to preview a new cut list. Undo restores the previous list and its
+                notes.
+              </p>
+              <label>
+                Sampling rate
+                <select id="ca-rate">
+                  <option value="2">Quick · 2 samples/s</option>
+                  <option value="5" selected>Standard · 5 samples/s</option>
+                  <option value="12">Detailed · 12 samples/s</option>
+                </select>
+              </label>
+              <button id="ca-scan">Scan again</button>
+              <p id="ca-info">
+                A scan checks up to 1,800 frames, then refines likely cuts. Closely spaced edits, fast
+                movement and dissolves may need manual review.
+              </p>
+            </section>
+            <section id="ca-editPane" hidden>
+              <h2 id="ca-shotTitle">Shot details</h2>
+              <div id="ca-range"></div>
+              <label>
+                Shot note
+                <input type="text" id="ca-note" maxlength="180" placeholder="Wide shot, pickup needed…" />
+              </label>
+              <label class="ca-check">
+                <input id="ca-star" type="checkbox" />
+                Mark as a select
+              </label>
+              <div class="ca-row">
+                <button id="ca-in">Go to start</button>
+                <button id="ca-mid">Midpoint</button>
+              </div>
+              <h2>Adjust start</h2>
+              <div class="ca-row">
+                <button id="ca-earlier">−50 ms</button>
+                <button id="ca-later">+50 ms</button>
+              </div>
+              <button id="ca-move">Set start at playhead</button>
+              <p>
+                Moving a cut also changes the end of the previous shot. The first shot always starts at zero.
+              </p>
+            </section>
+            <section id="ca-savePane" hidden>
+              <h2>Review package</h2>
+              <label class="ca-check">
+                <input id="ca-only" type="checkbox" />
+                Export selects only
+              </label>
+              <label>
+                Storyboard columns
+                <select id="ca-cols">
+                  <option>2</option>
+                  <option selected>3</option>
+                  <option>4</option>
+                  <option>5</option>
+                </select>
+              </label>
+              <button id="ca-html" class="primary">Printable storyboard · HTML</button>
+              <button id="ca-png">Contact sheet · PNG</button>
+              <button id="ca-cloud" hidden>Save sheet to Cloud</button>
+              <div class="ca-row">
+                <button id="ca-csv">Shot list · CSV</button>
+                <button id="ca-vtt">Notes · VTT</button>
+              </div>
+              <p>
+                Storyboards use sampled thumbnails. Each PNG holds up to 60 shots. Choose HTML for longer
+                lists.
+              </p>
+              <h2>Full timeline</h2>
+              <button id="ca-strip">Color strip · PNG</button>
+              <p>
+                Save frame captures the current decoded picture. Exports use elapsed time in milliseconds.
+              </p>
+            </section>
+          </aside>
+        </div>
+        <div class="ca-row" id="ca-report">
+          <span id="ca-status" role="status">Opening example…</span>
+          <progress id="ca-progress" max="1" value="0" hidden></progress>
+          <button id="ca-cancel" hidden>Cancel</button>
+        </div>
+        <div id="ca-lower">
+          <div class="ca-row">
+            <h2>Shot board</h2>
+            <div class="ca-row">
+              <label class="ca-check">
+                <input id="ca-filter" type="checkbox" />
+                Show selects only
+              </label>
+              <span id="ca-count"></span>
+            </div>
+          </div>
+          <div id="ca-shots"></div>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I find the cuts in an edited video?</h2>
+          <p>
+            Open or drop a local video. Cut Atlas compares the color distribution and spatial differences
+            between sampled frames. Each card jumps to a shot. Play it on a loop and use the Shot tab to
+            adjust its start.
+          </p>
+        </div>
+        <div>
+          <h2>How accurate are the cut times?</h2>
+          <p>
+            Times are estimates based on browser seeks. The scan samples up to 1,800 positions and checks
+            strong changes more closely. Short inserts can fall between samples. Check dissolves, flashes and
+            rapid camera movement manually. Times are elapsed seconds, not camera timecode.
+          </p>
+        </div>
+        <div>
+          <h2>Which video files work?</h2>
+          <p>
+            Use a seekable local video up to 2 hours and 4 GiB. Try MP4 with H.264 or WebM with VP8 or VP9.
+            Playback depends on the codecs installed in your browser. Convert unsupported footage to a smaller
+            proxy first.
+          </p>
+        </div>
+        <div>
+          <h2>Can I make a storyboard for a client?</h2>
+          <p>
+            Mark selects and add shot notes. Save the standalone HTML storyboard and open it offline to print
+            or save as a PDF. The PNG sheet includes thumbnails and timing. CSV includes notes and timings.
+            WebVTT places your notes along the original timeline.
+          </p>
+        </div>
+        <div>
+          <h2>What is the color timeline?</h2>
+          <p>
+            Frame slices show average colors from top to bottom for each sample. Mean color shows one color
+            per sample. White ticks mark shot starts and the moving cursor tracks playback. Click anywhere on
+            the strip to seek. The pacing summary uses all shots, including unselected ones.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my footage processed?</h2>
+          <p>
+            The browser reads the local file on your device. The website can send an exported contact sheet to
+            PhotoZone Cloud if you choose. Save notes before leaving. The page does not keep a project history
+            after closing.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Inspect the detection algorithm, reproduce the example edit or host the editor yourself. The
+            <a href="https://opensource.photozonegraphy.com/cut-atlas/">standalone edition</a>
+            shares its browser engine with this site. Find the MIT-licensed code, test clips and credits in
+            the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/cut-atlas">
+              Cut Atlas repository folder
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More production tools</h2>
+          <p>
+            Plan your next shoot with
+            <a href="https://photozonegraphy.com/tools/shot-list-planner">Shot List Planner</a>
+            or smooth exposure jumps between stills with
+            <a href="https://photozonegraphy.com/tools/timelapse-deflicker">Time-Lapse Deflicker</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
