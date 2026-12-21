@@ -90,6 +90,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
+    "white-balance": ["Open photo", "Pick gray", "Fix cast", "Sync shoot"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1050,6 +1051,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(30, 174, "Checked") + range(97, 170, 135, () => f(1, 5)) +
         text(276, 174, () => Math.round(3 * f(1, 5)) + " / 3");
       route = [[0, 87, 23, 1], [1, 251, 23, 1], [2, 170, 50], [3.5, 170, 86], [5, 170, 122], [6.5, 265, 90, 1], [8, 266, 170, 1]];
+    };
+    features["white-balance"] = () => {
+      const correction = () => f(2.3, 4.3);
+      const landscape = (sky, hills, lake, gray) =>
+        rect(36, 8, 276, 136, sky, 5) +
+        rect(236, 21, 31, 31, "#fff4c9", 16) +
+        path("M36 89L108 28L174 85L218 52L312 109V140H36Z", "none", 0, hills) +
+        path("M36 100Q125 84 312 108V144H36Z", "none", 0, lake) +
+        rect(60, 88, 55, 39, gray, 2, white);
+      scene = landscape("#ffc579", "#8e624e", "#b79a73", "#cfaa79") +
+        g(landscape("#91c2e9", "#405970", "#3691a0", "#ababab"), null, correction) +
+        g(rect(75, 95, 24, 24, "none", 12, white) + path("M82 107h10M87 102v10", white, 1), null, () => f(1.2, 1.8)) +
+        g(rect(202, 111, 99, 24, "#0e3543", 4) + text(251, 127, "20 photos", 11, white), null, () => f(5, 5.6)) +
+        label(34, 174, "Warmth") + range(97, 170, 149, () => .83 - correction() * .47) +
+        text(279, 174, () => Math.round(66 - correction() * 94) + "");
+      route = [[0, 249, 54], [1.9, 87, 107, 1], [2.3, 87, 107, 1], [4.7, 149, 170], [6.3, 249, 123, 1], [8, 270, 122]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

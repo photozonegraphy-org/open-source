@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo White Balance Editor & Gray Card Picker | PhotoZone</title>
+    <meta
+      name="description"
+      content="Fix photo color casts with a neutral eyedropper, auto white balance and live RGB histogram. Apply one correction to up to 20 photos and export JPEG, PNG or WebP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/white-balance/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="White balance reference"
+      href="https://opensource.photozonegraphy.com/white-balance/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/white-balance/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo White Balance Editor & Gray Card Picker | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Fix photo color casts with a neutral eyedropper, auto white balance and live RGB histogram. Apply one correction to up to 20 photos and export JPEG, PNG or WebP."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/white-balance/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Grand Central Terminal before and after white balance correction"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo White Balance Editor & Gray Card Picker | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Fix photo color casts with a neutral eyedropper, auto white balance and live RGB histogram. Apply one correction to up to 20 photos and export JPEG, PNG or WebP."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/white-balance/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "White Balance Studio",
+            "url": "https://opensource.photozonegraphy.com/white-balance/",
+            "description": "Fix photo color casts with a neutral eyedropper, auto white balance and live RGB histogram. Apply one correction to up to 20 photos and export JPEG, PNG or WebP.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/white-balance/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Neutral eyedropper with five sample sizes",
+              "Multi-point gray card correction",
+              "Automatic white balance",
+              "Live split view, histogram and clipping indicators",
+              "Temperature, tint and exposure adjustments",
+              "Batch ZIP for up to 20 photos"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "White Balance Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/white-balance",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/white-balance/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/white-balance/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I use a gray card to correct a shoot?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open up to 20 photos taken in the same light, including a gray card frame. Select that frame and click the card. Use a larger sample to average noise. Check the other frames, remove the reference photo if needed and download the batch ZIP."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does automatic white balance work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Auto balance estimates a neutral point from lower-saturation pixels in the preview. It ignores very dark and near-clipped samples. A scene dominated by one color or lit by several light sources can mislead the estimate. A known neutral surface gives you more control."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I correct a yellow or green cast?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Move Warmth left to cool yellow light, or move Tint right to counter a green cast. These are relative adjustments to rendered pixels. They do not read or set camera Kelvin metadata. Check Compare and the RGB histogram as you work."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is included in the download?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the current result or a ZIP with the same correction applied to all selected photos. Choose original dimensions or a smaller long edge. Guides, clipping colors and sample markers are excluded. PNG and WebP support transparency. JPEG uses white behind transparent areas."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "White Balance Studio",
+                "item": "https://opensource.photozonegraphy.com/white-balance/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../exif-photo-border/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/white-balance">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/white-balance">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>White Balance Studio</h1>
+          <p>Correct a color cast with a neutral sample, then match the rest of your shoot.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="White Balance Studio">
+        <div class="lm-bar">
+          <button class="primary" id="wb-open">Open photos</button>
+          <input
+            type="file"
+            id="wb-file"
+            accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif"
+            multiple
+            hidden
+          />
+          <button id="wb-demo">Example</button>
+          <button id="wb-clear">Clear</button>
+          <span id="wb-summary">No photo</span>
+          <span class="lm-gap"></span>
+          <button id="wb-reset">Reset edits</button>
+          <button id="wb-zip" disabled>Batch ZIP</button>
+          <button class="primary" id="wb-download" disabled>Download JPEG</button>
+        </div>
+        <div id="wb-notice" class="lm-row">
+          <span id="wb-message" role="status">
+            Choose up to 20 photos. Adjustments apply to the entire batch.
+          </span>
+          <button id="wb-stop" hidden>Cancel</button>
+        </div>
+        <div class="wb-layout">
+          <div class="wb-main">
+            <div class="wb-row lm-row">
+              <div class="lm-group" aria-label="Preview mode">
+                <button id="wb-before">Original</button>
+                <button id="wb-split" aria-pressed="true">Compare</button>
+                <button id="wb-after">Result</button>
+              </div>
+              <span class="lm-gap"></span>
+              <label class="wb-check">
+                <input type="checkbox" id="wb-warn" />
+                Clipping
+              </label>
+              <button id="wb-pick" aria-pressed="true">Pick neutral</button>
+            </div>
+            <div id="wb-stage">
+              <button id="wb-empty">Choose or drop photos here</button>
+              <div id="wb-photo" hidden>
+                <canvas
+                  id="wb-grid"
+                  width="1"
+                  height="1"
+                  tabindex="0"
+                  aria-label="Photo preview. Pick a neutral area by clicking, or use arrow keys and Enter."
+                ></canvas>
+                <div id="wb-seam"></div>
+                <div id="wb-markers"></div>
+                <span id="wb-cross" hidden></span>
+                <span id="wb-a">Before</span>
+                <span id="wb-b">After</span>
+              </div>
+            </div>
+            <div class="wb-row lm-row" id="wb-divider">
+              <label for="wb-position">Before</label>
+              <input
+                type="range"
+                id="wb-position"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Comparison divider"
+              />
+              <label for="wb-position">After</label>
+            </div>
+            <div id="wb-track" class="lm-row" hidden>
+              <button id="wb-prev" aria-label="Previous photo">←</button>
+              <select id="wb-list" aria-label="Current photo"></select>
+              <button id="wb-next" aria-label="Next photo">→</button>
+              <button id="wb-remove">Remove</button>
+            </div>
+            <div class="wb-scope">
+              <div>
+                <div class="lm-row">
+                  <b>RGB histogram</b>
+                  <span class="lm-gap"></span>
+                  <span>Result preview</span>
+                </div>
+                <canvas
+                  id="wb-hist"
+                  width="512"
+                  height="120"
+                  role="img"
+                  aria-label="Result preview red, green and blue channel distributions"
+                ></canvas>
+              </div>
+              <div class="wb-stats">
+                <div>
+                  <b>Channel gains</b>
+                  <output id="wb-gains"></output>
+                </div>
+                <div>
+                  <b>Highlight limit</b>
+                  <output id="wb-high"></output>
+                </div>
+                <div>
+                  <b>Pure black</b>
+                  <output id="wb-low"></output>
+                </div>
+                <p>Clipping marks pixels at 255 in any channel in red and pure black in blue.</p>
+              </div>
+            </div>
+          </div>
+          <aside id="wb-controls" aria-label="White balance controls">
+            <fieldset>
+              <legend>White balance</legend>
+              <div class="lm-row">
+                <button class="primary" id="wb-auto">Auto balance</button>
+                <button id="wb-neutral">Clear balance</button>
+              </div>
+              <div id="wb-base">Original balance</div>
+              <label>
+                Sample area
+                <select id="wb-area">
+                  <option value="1">1 × 1 pixel</option>
+                  <option value="5">5 × 5 pixels</option>
+                  <option value="11" selected>11 × 11 pixels</option>
+                  <option value="31">31 × 31 pixels</option>
+                  <option value="61">61 × 61 pixels</option>
+                </select>
+              </label>
+              <label class="wb-check">
+                <input type="checkbox" id="wb-multi" />
+                Average up to five samples
+              </label>
+              <div id="wb-points"></div>
+              <p>Pick a surface that should be neutral gray or white. Avoid reflections and deep shadows.</p>
+              <label>
+                Correction strength
+                <output for="wb-strength" id="wb-strengthval"></output>
+                <input type="range" id="wb-strength" min="0" max="100" step="1" value="100" />
+              </label>
+              <label>
+                Warmth
+                <output for="wb-warmth" id="wb-warmthval"></output>
+                <input type="range" id="wb-warmth" min="-100" max="100" step="1" value="0" />
+              </label>
+              <label>
+                Tint
+                <output for="wb-tint" id="wb-tintval"></output>
+                <input type="range" id="wb-tint" min="-100" max="100" step="1" value="0" />
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Tone &amp; color</legend>
+              <label>
+                Exposure (EV)
+                <output for="wb-exposure" id="wb-exposureval"></output>
+                <input type="range" id="wb-exposure" min="-3" max="3" step="0.05" value="0" />
+              </label>
+              <label>
+                Saturation
+                <output for="wb-saturation" id="wb-saturationval"></output>
+                <input type="range" id="wb-saturation" min="0" max="180" step="1" value="100" />
+              </label>
+              <label>
+                Highlight roll-off
+                <output for="wb-protect" id="wb-protectval"></output>
+                <input type="range" id="wb-protect" min="0" max="100" step="1" value="0" />
+              </label>
+              <div class="lm-row">
+                <button data-look="0,0,100">Neutral</button>
+                <button data-look="-16,3,93">Cool</button>
+                <button data-look="20,5,106">Warm</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Export</legend>
+              <div class="wb-pair">
+                <label>
+                  Format
+                  <select id="wb-format">
+                    <option value="jpeg">JPEG</option>
+                    <option value="png">PNG</option>
+                    <option value="webp">WebP</option>
+                  </select>
+                </label>
+                <label>
+                  Long edge
+                  <select id="wb-edge">
+                    <option value="0">Original</option>
+                    <option>3840</option>
+                    <option>2048</option>
+                    <option>1600</option>
+                    <option>1080</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Quality
+                <output id="wb-qualityval" for="wb-quality"></output>
+                <input id="wb-quality" type="range" min="40" max="100" value="94" />
+              </label>
+              <p id="wb-dim"></p>
+              <p>
+                The same settings apply to all photos. JPEG uses a white matte. Exported copies omit source
+                EXIF.
+              </p>
+            </fieldset>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I use a gray card to correct a shoot?</h2>
+          <p>
+            Open up to 20 photos taken in the same light, including a gray card frame. Select that frame and
+            click the card. Use a larger sample to average noise. Check the other frames, remove the reference
+            photo if needed and download the batch ZIP.
+          </p>
+        </div>
+        <div>
+          <h2>How does automatic white balance work?</h2>
+          <p>
+            Auto balance estimates a neutral point from lower-saturation pixels in the preview. It ignores
+            very dark and near-clipped samples. A scene dominated by one color or lit by several light sources
+            can mislead the estimate. A known neutral surface gives you more control.
+          </p>
+        </div>
+        <div>
+          <h2>Can I correct a yellow or green cast?</h2>
+          <p>
+            Move Warmth left to cool yellow light, or move Tint right to counter a green cast. These are
+            relative adjustments to rendered pixels. They do not read or set camera Kelvin metadata. Check
+            Compare and the RGB histogram as you work.
+          </p>
+        </div>
+        <div>
+          <h2>What is included in the download?</h2>
+          <p>
+            Download the current result or a ZIP with the same correction applied to all selected photos.
+            Choose original dimensions or a smaller long edge. Guides, clipping colors and sample markers are
+            excluded. PNG and WebP support transparency. JPEG uses white behind transparent areas.
+          </p>
+        </div>
+        <div>
+          <h2>Which files can I open?</h2>
+          <p>
+            Choose JPEG, PNG, WebP or browser-supported AVIF up to 40 megapixels and 40 MB per file, 300 MB
+            per batch. The editor uses 8-bit sRGB canvas pixels. Develop camera RAW files first with the
+            <a href="https://photozonegraphy.com/tools/image-converter">Image Converter</a>
+            . Processing stays on your device.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/white-balance">
+              MIT-licensed project
+            </a>
+            includes the linear-light processing engine, color sampling code and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/white-balance/">standalone edition</a>
+            or self-host the files with the shared styles, font and JSZip library. Use
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            to review a shoot or inspect camera details with the
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

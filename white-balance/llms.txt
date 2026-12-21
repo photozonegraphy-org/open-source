@@ -1,0 +1,7 @@
+# White Balance Studio by PhotoZone Graphy
+
+[Website](https://photozonegraphy.com/tools/white-balance) · [Standalone](https://opensource.photozonegraphy.com/white-balance/) · [MIT source](https://github.com/photozonegraphy-org/open-source/tree/main/white-balance)
+
+Free browser photo white balance editor for photographers. Correct a yellow, blue, magenta or green cast with automatic estimation or a neutral gray card reference. Combine up to five sample points with five area sizes from 1 × 1 to 61 × 61 pixels. Adjust warmth, tint, strength, exposure, saturation and highlight roll-off with live comparison, a preview RGB histogram and clipping indicators.
+
+Apply one correction to up to 20 frames taken under the same lighting. Save one photo or a numbered ZIP of JPEG, PNG or WebP copies at original or reduced dimensions. The editor accepts JPEG, PNG, WebP and browser-supported AVIF up to 40 MP, 40 MB per image, 16,384 pixels per side and 300 MB per batch. Processing runs locally on rendered 8-bit sRGB pixels. Develop RAW images separately. It does not change camera Kelvin metadata. Mixed light may require separate edits.

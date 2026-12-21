@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — White Balance Studio
+
+Added White Balance Studio with automatic and sampled neutral correction, a live histogram, comparison view and batch ZIP export.
+
 ## Unreleased — Photo Backup Verifier
 
 Added Photo Backup Verifier with local folder comparison, SHA-256 chunk checks, reusable source manifests and CSV reports.
