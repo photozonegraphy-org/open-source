@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Face & Plate Blur
+
+Added Face & Plate Blur with local face and text scans, adjustable masks, crop, resize and encoded image review.
+
 ## Unreleased — 3D Voxel Photo Studio
 
 Added 3D Voxel Photo Studio with a live relief preview, custom depth maps and GLB, VOX, PNG and GIF exports.

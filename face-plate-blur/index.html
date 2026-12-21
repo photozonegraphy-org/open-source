@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blur Faces and Number Plates Online | PhotoZone</title>
+    <meta
+      name="description"
+      content="Find faces and plate text, blur or pixelate selected areas, and cover sensitive details with solid colors. Crop, resize and review your flattened photo locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/face-plate-blur/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Face and plate blur technical reference"
+      href="https://opensource.photozonegraphy.com/face-plate-blur/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/face-plate-blur/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Blur Faces and Number Plates Online | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Find faces and plate text, blur or pixelate selected areas, and cover sensitive details with solid colors. Crop, resize and review your flattened photo locally."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/face-plate-blur/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="A sample car and pedestrian with an opaque mask over the number plate and face"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Blur Faces and Number Plates Online | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Find faces and plate text, blur or pixelate selected areas, and cover sensitive details with solid colors. Crop, resize and review your flattened photo locally."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/face-plate-blur/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Face & Plate Blur",
+            "url": "https://opensource.photozonegraphy.com/face-plate-blur/",
+            "description": "Find faces and plate text, blur or pixelate selected areas, and cover sensitive details with solid colors. Crop, resize and review your flattened photo locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/face-plate-blur/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Local face and text detection",
+              "Blur density and opacity",
+              "Solid redaction and pixelation",
+              "Crop, rotate and resize",
+              "Flattened PNG, JPEG and WebP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Face & Plate Blur",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/face-plate-blur",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/face-plate-blur/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/face-plate-blur/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I hide a face or license plate?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a JPEG, PNG or WebP, drop a file or paste a screenshot. Use Find faces or Find plate text, then inspect the entire picture. Draw a box, oval or brush stroke over anything missed. Select a mask to move it, drag its corners to resize it or use exact pixel values."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can someone undo a blur?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The download has no removable redaction layer. Blur and pixelation still use the original colors and can leave clues about faces or characters. Low opacity exposes even more. Use solid boxes with a generous margin for private details. Keep your original private."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the protection percentage mean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It measures the share of your masks that use opaque replacement. For example, three solid boxes and one blur give 75%. Even 100% only describes the masks you added. It cannot detect missing coverage, guess who someone is or estimate the chance of identification."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does preview detail reduction measure?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select a blur or pixelated area to compare neighboring pixel colors before and after all masks at preview resolution. The percentage shows how much edge contrast fell inside that area. It can change with overlapping masks. A flat or very small patch may have too little detail to measure. Always inspect the actual export."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the local scan work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A face model suggests boxes around faces. A separate text detector finds possible number plate text without reading the characters. It may also cover signs. Small or angled plates, reflections, profiles and partially hidden faces can be missed. Increase the margin or draw extra boxes by hand."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I crop and export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Crop to draw a frame or set exact bounds. Choose a smaller long edge to resize proportionally. Review export shows the actual encoded PNG, JPEG or WebP. Check at 100% and confirm before downloading. Check the entire image again after any edit."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my photo uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor processes one still image at a time in browser memory. It has no server upload or project storage. The optional detectors download when requested. Clear the editor after use. The copy omits original EXIF, GPS and embedded thumbnails. Input limits are 40 MiB, 32 MP and 12,000 pixels per side."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Face & Plate Blur",
+                "item": "https://opensource.photozonegraphy.com/face-plate-blur/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../photo-delivery-checker/engine.js?v=1"></script>
+    <script defer src="../passport-photo/src/face.js"></script>
+    <script defer src="../photo-redactor/engine.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./plate-worker.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/face-plate-blur">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/face-plate-blur">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Face & Plate Blur</h1>
+          <p>Hide faces and number plates, then inspect the exact file you’ll share.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Face & Plate Blur">
+        <div class="lm-bar">
+          <button class="primary" id="rr-open">Open image</button>
+          <input type="file" hidden id="rr-file" accept="image/png,image/jpeg,image/webp" />
+          <button id="rr-demo">Example</button>
+          <button id="rr-clear">Clear</button>
+          <span id="rr-summary"></span>
+          <span class="lm-gap"></span>
+          <button id="rr-undo">Undo</button>
+          <button id="rr-redo">Redo</button>
+          <button class="primary" id="rr-review">Review export →</button>
+        </div>
+        <div class="rr-layout">
+          <div class="rr-main">
+            <div class="lm-row rr-tools">
+              <div class="lm-row" id="rr-tools">
+                <button data-mode="Rectangle">
+                  <svg viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" /></svg>
+                  Box
+                </button>
+                <button data-mode="Oval">
+                  <svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="8" ry="6" /></svg>
+                  Oval
+                </button>
+                <button data-mode="Brush">
+                  <svg viewBox="0 0 20 20"><path d="M3 17l1-5L14 2l4 4L8 16Z M4 12l4 4" /></svg>
+                  Brush
+                </button>
+                <button data-mode="Select">Select</button>
+                <button data-mode="Crop">Crop</button>
+                <span id="rr-diameter" hidden>
+                  <label>
+                    Size
+                    <input type="range" id="rr-size" min="2" max="400" value="40" />
+                    <output id="rr-sizeout">40 px</output>
+                  </label>
+                </span>
+              </div>
+              <span class="lm-gap"></span>
+              <button id="rr-pan" aria-pressed="false">Pan</button>
+              <button id="rr-minus" aria-label="Zoom out">−</button>
+              <button id="rr-fit" title="Fit image to window">Fit</button>
+              <button id="rr-plus" aria-label="Zoom in">+</button>
+              <button id="rr-actual" title="One image pixel per CSS pixel">100%</button>
+              <button id="rr-expand">Expand</button>
+            </div>
+            <div id="rr-stage">
+              <canvas
+                id="rr-view"
+                tabindex="0"
+                aria-label="Redaction canvas. Drag to cover an area. Arrow keys move the selected mask."
+              ></canvas>
+              <button id="rr-empty" hidden>Choose a photo or paste a screenshot</button>
+            </div>
+            <div class="lm-row rr-meta">
+              <strong id="rr-count"></strong>
+              <span id="rr-hint"></span>
+              <span class="lm-gap"></span>
+              <span id="rr-zoom"></span>
+            </div>
+            <div class="rr-rating" id="rr-rating">
+              <div class="lm-row">
+                <strong>Solid protection</strong>
+                <span class="lm-gap"></span>
+                <strong id="rr-score"></strong>
+              </div>
+              <progress id="rr-meter" max="100" value="0"></progress>
+              <p id="rr-note"></p>
+              <small>Counts solid masks only. This cannot tell if you missed a face or plate.</small>
+            </div>
+            <div id="rr-message" role="status"></div>
+          </div>
+          <aside>
+            <div id="rr-controls">
+              <section>
+                <div class="lm-row">
+                  <h2>Mask style</h2>
+                  <span class="lm-gap"></span>
+                  <button id="rr-secure">Make all solid</button>
+                </div>
+                <div class="rr-style">
+                  <button data-effect="solid" aria-pressed="true">Solid</button>
+                  <button data-effect="blur">Blur</button>
+                  <button data-effect="mosaic">Pixelate</button>
+                </div>
+                <div id="rr-soft" hidden>
+                  <label>
+                    <span id="rr-kind">Blur density</span>
+                    <output id="rr-densityout"></output>
+                    <input id="rr-density" type="range" min="2" max="200" value="32" />
+                  </label>
+                  <label>
+                    Opacity
+                    <output id="rr-opacityout"></output>
+                    <input id="rr-opacity" type="range" min="5" max="100" value="100" />
+                  </label>
+                  <div id="rr-metric" hidden>
+                    <strong>Preview detail reduction</strong>
+                    <strong id="rr-loss"></strong>
+                    <p>
+                      Change in edge contrast within this mask. Even a high percentage can leave text
+                      readable.
+                    </p>
+                  </div>
+                  <p class="rr-danger">
+                    Details may still be recognizable at 100% opacity. Use Solid for sensitive information.
+                  </p>
+                </div>
+                <div class="lm-row" id="rr-swatches">
+                  <button data-fill="#000000" aria-label="Black"></button>
+                  <button data-fill="#ffffff" aria-label="White"></button>
+                  <button data-fill="#536677" aria-label="Slate"></button>
+                  <button data-fill="#123e72" aria-label="Blue"></button>
+                  <input id="rr-color" type="color" value="#000000" aria-label="Custom cover color" />
+                </div>
+                <div class="lm-row">
+                  <button id="rr-all">Apply style to all</button>
+                  <button id="rr-new">New mask</button>
+                </div>
+                <p>
+                  <span id="rr-target"></span>
+                  Leave a margin around each detail.
+                </p>
+              </section>
+              <section>
+                <div class="lm-row"><h2>Local detection</h2></div>
+                <div class="lm-row">
+                  <button id="rr-detect">Find faces</button>
+                  <button id="rr-plates">Find plate text</button>
+                </div>
+                <label class="lm-check">
+                  <input type="checkbox" checked id="rr-detail" />
+                  Also scan four close-ups
+                </label>
+                <label>
+                  Extra coverage per side
+                  <output id="rr-padout">25%</output>
+                  <input id="rr-pad" type="range" min="0" max="60" value="25" />
+                </label>
+                <p>
+                  Optional downloads include faces (1.3 MB) or text (4.8 MB), plus about 12 MB of runtime per
+                  detector. Text detection can include signs and miss plates. Review every suggestion.
+                </p>
+              </section>
+              <section>
+                <div class="lm-row">
+                  <h2>Masks</h2>
+                  <span class="lm-gap"></span>
+                  <button id="rr-center">Add box</button>
+                  <button id="rr-delete">Remove</button>
+                </div>
+                <select id="rr-list" aria-label="Selected mask"></select>
+                <div id="rr-geometry" hidden>
+                  <div class="rr-pair">
+                    <label>
+                      Left (px)
+                      <input type="number" id="rr-x" step="1" />
+                    </label>
+                    <label>
+                      Top (px)
+                      <input type="number" id="rr-y" step="1" />
+                    </label>
+                    <label>
+                      Width (px)
+                      <input type="number" id="rr-w" step="1" />
+                    </label>
+                    <label>
+                      Height (px)
+                      <input type="number" id="rr-h" step="1" />
+                    </label>
+                  </div>
+                  <div class="lm-row">
+                    <button id="rr-grow">Grow 5 px</button>
+                    <button id="rr-copy">Duplicate</button>
+                  </div>
+                </div>
+              </section>
+              <section>
+                <h2>Crop & resize</h2>
+                <div class="lm-row">
+                  <button id="rr-crop">Draw crop</button>
+                  <button id="rr-full">Full image</button>
+                </div>
+                <div id="rr-cropfields" class="rr-pair">
+                  <label>
+                    Left (px)
+                    <input id="rr-cx" type="number" />
+                  </label>
+                  <label>
+                    Top (px)
+                    <input id="rr-cy" type="number" />
+                  </label>
+                  <label>
+                    Width (px)
+                    <input id="rr-cw" type="number" />
+                  </label>
+                  <label>
+                    Height (px)
+                    <input id="rr-ch" type="number" />
+                  </label>
+                </div>
+                <label>
+                  Long edge (px)
+                  <input type="number" min="1" id="rr-limit" placeholder="Original size" />
+                </label>
+                <div class="lm-row">
+                  <button id="rr-turn">Rotate 90°</button>
+                  <label class="lm-check">
+                    <input id="rr-mirror" type="checkbox" />
+                    Mirror
+                  </label>
+                </div>
+                <strong id="rr-sizeinfo"></strong>
+                <p>Rotation, mirror and resizing appear in Review export.</p>
+              </section>
+              <section>
+                <h2>Export</h2>
+                <label>
+                  File format
+                  <select id="rr-format">
+                    <option value="png">PNG · lossless</option>
+                    <option value="jpeg">JPEG</option>
+                    <option value="webp">WebP</option>
+                  </select>
+                </label>
+                <label id="rr-qualityrow" hidden>
+                  Quality
+                  <output id="rr-qout">94%</output>
+                  <input type="range" min="60" max="100" value="94" id="rr-quality" />
+                </label>
+                <p>
+                  Transparency is flattened onto white. The copy excludes original EXIF, thumbnails and edit
+                  history.
+                </p>
+                <button class="primary" id="rr-review2">Review export →</button>
+              </section>
+            </div>
+            <section id="rr-check" hidden>
+              <h2>Review the saved pixels</h2>
+              <strong id="rr-details"></strong>
+              <p>
+                Zoom in to check the edges of every cover. Look for reflections, faces, small text and codes
+                you may have missed.
+              </p>
+              <div hidden id="rr-risk" class="rr-danger">
+                <label class="lm-check">
+                  <input type="checkbox" id="rr-accept" />
+                  I understand blur or pixelation can leave identifiable details.
+                </label>
+              </div>
+              <label class="lm-check">
+                <input type="checkbox" id="rr-ok" />
+                I checked the exported image
+              </label>
+              <button class="primary" id="rr-download" disabled>Download copy</button>
+              <button id="rr-back">Back to editing</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I hide a face or license plate?</h2>
+          <p>
+            Open a JPEG, PNG or WebP, drop a file or paste a screenshot. Use Find faces or Find plate text,
+            then inspect the entire picture. Draw a box, oval or brush stroke over anything missed. Select a
+            mask to move it, drag its corners to resize it or use exact pixel values.
+          </p>
+        </div>
+        <div>
+          <h2>Can someone undo a blur?</h2>
+          <p>
+            The download has no removable redaction layer. Blur and pixelation still use the original colors
+            and can leave clues about faces or characters. Low opacity exposes even more. Use solid boxes with
+            a generous margin for private details. Keep your original private.
+          </p>
+        </div>
+        <div>
+          <h2>What does the protection percentage mean?</h2>
+          <p>
+            It measures the share of your masks that use opaque replacement. For example, three solid boxes
+            and one blur give 75%. Even 100% only describes the masks you added. It cannot detect missing
+            coverage, guess who someone is or estimate the chance of identification.
+          </p>
+        </div>
+        <div>
+          <h2>What does preview detail reduction measure?</h2>
+          <p>
+            Select a blur or pixelated area to compare neighboring pixel colors before and after all masks at
+            preview resolution. The percentage shows how much edge contrast fell inside that area. It can
+            change with overlapping masks. A flat or very small patch may have too little detail to measure.
+            Always inspect the actual export.
+          </p>
+        </div>
+        <div>
+          <h2>How does the local scan work?</h2>
+          <p>
+            A face model suggests boxes around faces. A separate text detector finds possible number plate
+            text without reading the characters. It may also cover signs. Small or angled plates, reflections,
+            profiles and partially hidden faces can be missed. Increase the margin or draw extra boxes by
+            hand.
+          </p>
+        </div>
+        <div>
+          <h2>How do I crop and export?</h2>
+          <p>
+            Use Crop to draw a frame or set exact bounds. Choose a smaller long edge to resize proportionally.
+            Review export shows the actual encoded PNG, JPEG or WebP. Check at 100% and confirm before
+            downloading. Check the entire image again after any edit.
+          </p>
+        </div>
+        <div>
+          <h2>Is my photo uploaded?</h2>
+          <p>
+            The editor processes one still image at a time in browser memory. It has no server upload or
+            project storage. The optional detectors download when requested. Clear the editor after use. The
+            copy omits original EXIF, GPS and embedded thumbnails. Input limits are 40 MiB, 32 MP and 12,000
+            pixels per side.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/face-plate-blur/">standalone edition</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/face-plate-blur">
+              editor, export code and tests
+            </a>
+            . See the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/face-plate-blur#credits">
+              model licenses and dependency notices
+            </a>
+            for details on self-hosting.
+          </p>
+        </div>
+        <div>
+          <h2>More privacy tools</h2>
+          <p>
+            For solid covers on documents and screenshots, use
+            <a href="https://photozonegraphy.com/tools/photo-redactor">Photo Redactor</a>
+            . Inspect file metadata with the
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

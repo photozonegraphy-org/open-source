@@ -1,0 +1,11 @@
+# PhotoZone Face & Plate Blur
+
+- Website https://photozonegraphy.com/tools/face-plate-blur
+- Standalone https://opensource.photozonegraphy.com/face-plate-blur/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/face-plate-blur
+
+Free browser editor for hiding faces, vehicle license plates and text in still JPEG, PNG and WebP files. One image at a time, up to 40 MiB, 32 MP, 12,000 px per side. No project upload or persistent photo storage by the tool.
+
+Optional local face and text detectors can miss subjects or mark unrelated text. Plate text suggestions use text detection without recognition. Review manually. Draw and adjust up to 200 masks. Use opaque color for sensitive details. Blur and pixelation have adjustable opacity and density and can preserve identifying clues. Percentage displays measure the share of solid masks and preview edge contrast loss. Neither establishes anonymity.
+
+Crop, rotate, mirror, downsize and inspect the actual encoded export before saving a flattened PNG, JPEG or WebP without source metadata. Keep originals private.

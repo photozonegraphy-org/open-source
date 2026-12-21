@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
+    "face-plate-blur": ["Open photo", "Find faces", "Cover plates", "Review export"],
     "voxel-photo-studio": ["Open photo", "Voxelize", "Rotate", "Save model"],
     "product-spin-studio": ["Add photos", "Align", "Spin", "Export HTML"],
     "lithophane-studio": ["Open photo", "Set shape", "Backlight", "Save 3MF"],
@@ -1139,6 +1140,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(43, 172, "Collect") + range(96, 168, 134, () => f(1, 6))
         + text(276, 172, () => Math.floor(3*f(1,4)) + " sets");
       route = [[0, 40, 27], [1, 86, 40, 1], [2, 86, 77, 1], [3, 86, 120, 1], [5, 260, 114], [7, 271, 170, 1], [8, 278, 166]];
+    };
+    features["face-plate-blur"] = () => {
+      scene=rect(15,8,316,137,"#e7f1fa",6)+rect(15,111,316,34,"#607585",3);
+      scene+=rect(65,32,130,60,"#1b877d",18)+rect(72,39,116,48,"#15384b",11)
+        +rect(48,70,164,55,"#0d7165",12)+rect(57,78,146,21,"#112e3c",8)
+        +rect(64,81,15,15,"#fff5d7",8)+rect(181,81,15,15,"#fff5d7",8)
+        +rect(91,97,78,20,"#fff",3)+text(130,111,"PZG 4827",12)
+        +rect(233,69,50,56,"#bf5636",14)+rect(240,37,36,36,"#e4a570",18)
+        +rect(246,51,4,4,"#1b3348",2)+rect(263,51,4,4,"#1b3348",2);
+      for(const [x,y,w,h,start] of [[235,32,46,46,1],[87,94,86,26,2.5]]){
+        scene+=g(rect(x,y,w,h,"#122333",1),()=>"translate("+x+" "+y+") scale("+Math.max(.001,Math.min(1,(t-start)*3))+" 1) translate("+(-x)+" "+(-y)+")",()=>t>start?1:0);
+      }
+      scene+=text(173,168,()=>t<2?"Find faces":t<4?"Cover plates":"Review export",13);
+      route=[[0,54,157],[1,235,32,1],[1.4,280,78,1],[2.5,87,94,1],[3,173,120,1],[4,180,165,1],[7,255,144]];
     };
     features["voxel-photo-studio"] = () => {
       scene=rect(15,8,316,139,"#18283a",6);
