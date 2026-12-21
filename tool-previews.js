@@ -96,6 +96,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-to-gif": ["Add photos", "Set timing", "Play loop", "Save GIF"],
     "gallery-wall-planner": ["Choose wall", "Set scale", "Arrange prints", "Save mockup"],
     "ai-depth-type": ["Open photo", "AI depth", "Move text", "Save poster"],
+    "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-photo-relight": ["Open photo", "Estimate depth", "Move light", "Save photo"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
@@ -1123,6 +1124,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         +text(172,132,"MORAINE LAKE",10,"#fff")
         +text(172,170,()=>t>4?"Export poster":"AI foreground mask",13);
       route=[[0,64,102],[1,99,43,1],[2,173,52],[3,172,83,1],[4,174,48,1],[6,172,168,1]];
+    };
+    features["ai-shadow-studio"] = () => {
+      scene=rect(20,4,304,138,"#d0e7ed",5)
+        +g(rect(0,-15,110,30,"#658793",14),()=>"translate(171 112) skewX("+(-54+22*Math.sin(t*1.2))+") scale("+(0.7+.23*Math.cos(t))+" 1)",()=>.63)
+        +rect(102,110,119,9,"#7a99a5",5)
+        +rect(138,34,47,20,"#182c3c",4)
+        +rect(105,46,113,67,"#253b50",7)
+        +rect(105,46,113,15,"#677f8d",4)
+        +rect(135,51,54,54,"#beced3",27)
+        +rect(139,55,46,46,"#0f2038",23)
+        +rect(145,61,34,34,"#1d5563",17)
+        +rect(150,65,10,10,"#c3eeff",5)
+        +text(172,170,()=>t>4?"Save PNG layers":"Adjust the cast shadow",13);
+      route=[[0,72,94],[1,155,72,1],[2,245,120],[3,274,101,1],[4,231,120,1],[6,172,168,1]];
     };
     features["ai-photo-relight"] = () => {
       scene=rect(20,4,304,138,"#172a45",5);

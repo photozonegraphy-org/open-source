@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI Shadow Studio
+
+Added a product photo shadow editor with on-device cutouts, cast and contact shadows, reflections, custom backgrounds and PNG layer exports.
+
 ## Unreleased — AI Depth Type Studio
 
 Added a layered poster editor with local depth and subject models, mask painting, live type styling and transparent overlays.

@@ -1,0 +1,9 @@
+# AI Shadow Studio by PhotoZone Graphy
+
+- [Website](https://photozonegraphy.com/tools/ai-shadow-studio)
+- [Standalone editor](https://opensource.photozonegraphy.com/ai-shadow-studio/)
+- [Source, tests and license](https://github.com/photozonegraphy-org/open-source/tree/main/ai-shadow-studio)
+
+Free browser photo editor for adding floor and wall shadows, contact shadows and fading reflections to products and portraits. Seven presets, editable masks, custom backdrops and six fixed canvas ratios plus original proportions. A transparent cutout needs no AI. Optional U²-NetP and MODNet models isolate objects or people locally. Shadows simulate a flat plane from the visible subject silhouette. Review edges and ground alignment before export.
+
+Open JPEG, PNG or WebP up to 24 MP and 40 MiB. Download a scene, aligned transparent PNG layers or a grayscale mask. The website offers an explicit Save to Cloud action. There is no persistent project storage.
