@@ -1,0 +1,11 @@
+# Multi-Size Photo Exporter by PhotoZone Graphy
+
+> Free batch photo resizing and focal-point cropping for photographers delivering several sizes of the same photos.
+
+- [Website](https://photozonegraphy.com/tools/multi-size-photo-exporter)
+- [Standalone tool](https://opensource.photozonegraphy.com/multi-size-photo-exporter/)
+- [Source, documentation and tests](https://github.com/photozonegraphy-org/open-source/tree/main/multi-size-photo-exporter)
+
+Choose up to 20 JPEG, PNG, WebP or browser-supported AVIF stills. Create up to 8 sizes each using 18 starting options, including a custom size. Use Fill for precise crops, Fit for proportional resizing or Pad to add margins. Share a focal point across crops of a photo or set it separately per size. Inspect live thumbnails and an encoded preview. Save one reusable size set locally.
+
+JPEG, WebP and PNG exports are re-encoded in the browser. Save one version or download a ZIP organized by size. Limits are 50 MiB and 64 MP per input, 16 MP per output and 240 MiB of encoded images per ZIP. Keep originals. This tool does not provide RAW development or CMYK printing.

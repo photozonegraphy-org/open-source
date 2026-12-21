@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Multi-Size Photo Exporter
+
+Added Multi-Size Photo Exporter with focal point crops, live previews, reusable sizes and batch ZIP downloads.
+
 ## Unreleased — Batch Photo Renamer
 
 Added Batch Photo Renamer with EXIF fields, live previews, paired sidecars and CSV and ZIP export.

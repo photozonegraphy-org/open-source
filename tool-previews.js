@@ -93,6 +93,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "white-balance": ["Open photo", "Pick gray", "Fix cast", "Sync shoot"],
     "black-and-white": ["Open photo", "Mix channels", "Dodge & burn", "Save prints"],
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
+    "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1096,6 +1097,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(38, 174, "Rename") + range(96, 170, 140, () => f(2, 5))
         + text(272, 174, () => Math.round(3 * f(2, 5)) + " / 3");
       route = [[0, 50, 60], [2, 180, 34, 1], [3, 180, 75, 1], [4, 180, 115, 1], [7, 264, 170, 1], [8, 260, 170]];
+    };
+    features["multi-size-photo-exporter"] = () => {
+      const landscape = (x, y, w, h) =>
+        rect(x, y, w, h, "#b7e2f3", 3)
+        + rect(x + w * .58, y + h * .12, 14, 14, "#fff6c6", 7)
+        + path(`M${x} ${y+h}v-${h*.32}l${w*.34} -${h*.33} ${w*.29} ${h*.32} ${w*.37} -${h*.19}V${y+h}Z`, "none", 0, "#175853");
+      scene = landscape(18, 22, 166, 118)
+        + rect(82, 25, 75, 112, "none", 1, "#ffffff")
+        + label(54, 166, "Focus")
+        + range(112, 162, 145, () => f(2, 6));
+      [[200, 15, 54, 54], [262, 15, 56, 70], [200, 77, 54, 96], [262, 93, 56, 35]].forEach(([x, y, w, h], i) => {
+        scene += g(landscape(x, y, w, h), null, () => f(2 + i, 2.5 + i));
+      });
+      route = [[0, 38, 94], [2, 120, 48, 1], [3, 225, 44], [4, 292, 46], [5, 223, 118], [6, 294, 111], [8, 256, 163, 1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

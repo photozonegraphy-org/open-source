@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Multi-Size Photo Exporter | Batch Resize & Crop | PhotoZone</title>
+    <meta
+      name="description"
+      content="Resize up to 20 photos into 8 sizes each. Set a focal point, preview every crop and download web, print and social versions in one ZIP. Free and local."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/multi-size-photo-exporter/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo export reference"
+      href="https://opensource.photozonegraphy.com/multi-size-photo-exporter/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/multi-size-photo-exporter/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Multi-Size Photo Exporter | Batch Resize & Crop | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Resize up to 20 photos into 8 sizes each. Set a focal point, preview every crop and download web, print and social versions in one ZIP. Free and local."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/multi-size-photo-exporter/preview.png"
+    />
+    <meta property="og:image:alt" content="Multi-Size Photo Exporter with four live crop previews" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Multi-Size Photo Exporter | Batch Resize & Crop | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Resize up to 20 photos into 8 sizes each. Set a focal point, preview every crop and download web, print and social versions in one ZIP. Free and local."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/multi-size-photo-exporter/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Multi-Size Photo Exporter",
+            "url": "https://opensource.photozonegraphy.com/multi-size-photo-exporter/",
+            "description": "Resize up to 20 photos into 8 sizes each. Set a focal point, preview every crop and download web, print and social versions in one ZIP. Free and local.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/multi-size-photo-exporter/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "20 photos and 8 versions per photo",
+              "18 starting sizes including custom dimensions",
+              "Shared and independent focal points",
+              "Live crop and encoded previews",
+              "JPEG, PNG and WebP export",
+              "ZIP folders by size"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Multi-Size Photo Exporter",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/multi-size-photo-exporter",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/multi-size-photo-exporter/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/multi-size-photo-exporter/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I export one photo in multiple sizes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add photos, then choose up to eight sizes. Start with a web gallery, square, portrait and vertical story. Edit the dimensions or add another preset. Review the thumbnails, then download a ZIP with one folder per size."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I keep the subject in every crop?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Set focus, click the subject on the original photo. Filled crops move toward that point without extending past the image edges. Use Adjust only this size for a separate crop and zoom. Check every version for faces and important details."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the difference between Fill, Fit and Pad?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Fill crops to an exact rectangle and can enlarge small originals. Fit keeps the whole photo inside the requested limits and can produce smaller dimensions. Pad uses an exact canvas with margins. Choose transparent margins for PNG or WebP."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do my photos leave this device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The tool decodes and exports photos in this browser. The sample photo loads from PhotoZone on request. Saving a size set stores only size labels and output settings. Exported versions are re-encoded and do not copy original EXIF tags. Keep your original files."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Multi-Size Photo Exporter",
+                "item": "https://opensource.photozonegraphy.com/multi-size-photo-exporter/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../pdf-compressor/vendor/fflate.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/multi-size-photo-exporter">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/multi-size-photo-exporter">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Multi-Size Photo Exporter</h1>
+          <p>Frame each photo once and export a full set of sizes for web, social and print.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Multi-size exporter">
+        <div class="lm-bar">
+          <button id="mx-open" class="primary">Add photos</button>
+          <input
+            id="mx-files"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+            hidden
+            multiple
+          />
+          <button id="mx-demo">Example</button>
+          <button id="mx-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <strong id="mx-summary"></strong>
+          <button id="mx-save">Save version</button>
+          <button id="mx-zip" class="primary">Download ZIP</button>
+        </div>
+        <div class="lm-row mx-notice">
+          <span id="mx-message" role="status">Drop photos here or choose Add photos.</span>
+          <span class="lm-gap"></span>
+          <button id="mx-stop" hidden>Cancel</button>
+        </div>
+        <div class="mx-layout">
+          <div class="mx-main">
+            <div class="lm-row mx-tools">
+              <div class="lm-group">
+                <button id="mx-source" aria-pressed="true">Set focus</button>
+                <button id="mx-result" aria-pressed="false">Export preview</button>
+              </div>
+              <span class="lm-gap"></span>
+              <label class="lm-check">
+                <input id="mx-grid" type="checkbox" checked />
+                Thirds
+              </label>
+              <button id="mx-center">Center</button>
+              <button id="mx-expand">Expand</button>
+            </div>
+            <div id="mx-stage">
+              <button id="mx-empty">
+                <svg
+                  aria-hidden="true"
+                  width="238"
+                  height="98"
+                  viewBox="0 0 238 98"
+                  style="max-width: 90%; max-height: 35%"
+                >
+                  <defs>
+                    <linearGradient id="mx-sky" x1="0" x2="0" y1="0" y2="1">
+                      <stop stop-color="#5597b6" />
+                      <stop offset="1" stop-color="#d7e8ea" />
+                    </linearGradient>
+                    <g id="mx-scene">
+                      <path fill="url(#mx-sky)" d="M0 0H140V96H0z" />
+                      <circle cx="77" cy="28" r="10" fill="#ffdc94" />
+                      <path fill="#52899d" d="M0 49 34 16l45 44 30-25 31 24v37H0Z" />
+                      <path fill="#295a70" d="M0 61 35 40l33 23 37-33 35 23v43H0Z" />
+                      <path fill="#163a4c" d="M0 54q45 31 80 13t60-15v44H0Z" />
+                      <path stroke="#98d9cf" fill="none" d="M0 84q42-11 71-5t69-3M15 88l39-3m23 0h50" />
+                    </g>
+                  </defs>
+                  <svg x="1" y="21" width="96" height="64" viewBox="0 0 140 96"><use href="#mx-scene" /></svg>
+                  <svg x="106" y="17" width="68" height="68" viewBox="29 0 96 96">
+                    <use href="#mx-scene" />
+                  </svg>
+                  <svg x="183" y="4" width="46" height="81" viewBox="50 0 54 96">
+                    <use href="#mx-scene" />
+                  </svg>
+                </svg>
+                <strong>Add photos to get started</strong>
+                <span>Drop or paste JPEG, PNG, WebP or AVIF</span>
+                <span>20 photos · 50 MiB and 64 MP each</span>
+              </button>
+              <canvas
+                id="mx-canvas"
+                tabindex="0"
+                aria-label="Set focal point by clicking or using arrow keys"
+                hidden
+              ></canvas>
+              <img id="mx-output" alt="Encoded output preview" hidden />
+            </div>
+            <div class="lm-row mx-tools mx-caption">
+              <b id="mx-info"></b>
+              <span class="lm-gap"></span>
+              <span id="mx-bytes" aria-live="polite"></span>
+            </div>
+            <div id="mx-focus" class="lm-row mx-controls">
+              <label>
+                Zoom
+                <input id="mx-zoom" type="range" min="100" max="300" value="100" />
+                <output id="mx-scale">100%</output>
+              </label>
+              <span class="lm-gap"></span>
+              <label class="lm-check">
+                <input type="checkbox" id="mx-own" />
+                Adjust only this size
+              </label>
+            </div>
+            <div class="lm-row mx-tools">
+              <strong>Photos</strong>
+              <span id="mx-current"></span>
+              <span class="lm-gap"></span>
+              <button id="mx-remove">Remove photo</button>
+            </div>
+            <div id="mx-strip"></div>
+            <p class="mx-help">
+              Click the subject or use arrow keys on the photo. Filled crops share a focal point and zoom for
+              each photo unless you adjust a size separately.
+            </p>
+            <details id="mx-skips" hidden>
+              <summary></summary>
+              <p></p>
+            </details>
+          </div>
+          <aside id="mx-panel" aria-label="Output settings">
+            <div class="lm-row mx-tools">
+              <strong>Export sizes</strong>
+              <span class="lm-gap"></span>
+              <button id="mx-reset">Reset sizes</button>
+            </div>
+            <div id="mx-list"></div>
+            <div class="lm-row mx-tools">
+              <select aria-label="Size to add" id="mx-preset"></select>
+              <button id="mx-add">+ Add size</button>
+            </div>
+            <div id="mx-fields">
+              <div class="lm-row">
+                <strong>Edit size</strong>
+                <span class="lm-gap"></span>
+                <button id="mx-delete">Remove size</button>
+              </div>
+              <label>
+                Folder label
+                <input type="text" maxlength="40" id="mx-name" />
+              </label>
+              <div class="mx-dim">
+                <label>
+                  Width (px)
+                  <input id="mx-w" type="number" min="1" max="8192" />
+                </label>
+                <button id="mx-swap" aria-label="Swap width and height">⇄</button>
+                <label>
+                  Height (px)
+                  <input id="mx-h" type="number" min="1" max="8192" />
+                </label>
+              </div>
+              <label>
+                Framing
+                <select id="mx-mode">
+                  <option value="crop">Fill · crop to exact size</option>
+                  <option value="fit">Fit inside · keep proportions</option>
+                  <option value="pad">Pad · exact size with margins</option>
+                </select>
+              </label>
+              <label class="lm-check" id="mx-enlarge">
+                <input id="mx-upscale" type="checkbox" />
+                Allow enlargement
+              </label>
+              <div class="mx-pair">
+                <label>
+                  Format
+                  <select id="mx-format">
+                    <option value="jpeg">JPEG</option>
+                    <option value="webp">WebP</option>
+                    <option value="png">PNG</option>
+                  </select>
+                </label>
+                <label>
+                  Background
+                  <input type="color" id="mx-background" />
+                </label>
+              </div>
+              <label class="lm-check" id="mx-transparent">
+                <input id="mx-alpha" type="checkbox" />
+                Transparent background
+              </label>
+              <label id="mx-lossy">
+                Quality
+                <output id="mx-q"></output>
+                <input id="mx-quality" type="range" min="1" max="100" />
+              </label>
+              <button id="mx-copy">Apply format and quality to all sizes</button>
+            </div>
+            <div class="mx-bottom">
+              <label>
+                File naming
+                <input id="mx-job" type="text" maxlength="38" placeholder="Use original names" />
+              </label>
+              <label>
+                Include in ZIP
+                <select id="mx-scope">
+                  <option value="all">All photos and sizes</option>
+                  <option value="one">Current photo in all sizes</option>
+                  <option value="size">All photos in current size</option>
+                </select>
+              </label>
+              <details>
+                <summary>Reusable size sets</summary>
+                <p>
+                  Save one set of sizes and format settings in this browser. Saving replaces the last set.
+                </p>
+                <div class="lm-row">
+                  <button id="mx-store">Save set</button>
+                  <button id="mx-load">Load</button>
+                  <button id="mx-forget">Forget</button>
+                </div>
+                <p id="mx-stored" role="status"></p>
+              </details>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I export one photo in multiple sizes?</h2>
+          <p>
+            Add photos, then choose up to eight sizes. Start with a web gallery, square, portrait and vertical
+            story. Edit the dimensions or add another preset. Review the thumbnails, then download a ZIP with
+            one folder per size.
+          </p>
+        </div>
+        <div>
+          <h2>How can I keep the subject in every crop?</h2>
+          <p>
+            In Set focus, click the subject on the original photo. Filled crops move toward that point without
+            extending past the image edges. Use Adjust only this size for a separate crop and zoom. Check
+            every version for faces and important details.
+          </p>
+        </div>
+        <div>
+          <h2>What is the difference between Fill, Fit and Pad?</h2>
+          <p>
+            Fill crops to an exact rectangle and can enlarge small originals. Fit keeps the whole photo inside
+            the requested limits and can produce smaller dimensions. Pad uses an exact canvas with margins.
+            Choose transparent margins for PNG or WebP.
+          </p>
+        </div>
+        <div>
+          <h2>Do my photos leave this device?</h2>
+          <p>
+            The tool decodes and exports photos in this browser. The sample photo loads from PhotoZone on
+            request. Saving a size set stores only size labels and output settings. Exported versions are
+            re-encoded and do not copy original EXIF tags. Keep your original files.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Choose up to 20 JPEG, PNG, WebP or browser-supported AVIF photos of up to 50 MiB and 64 megapixels
+            each. Use still images. Each output allows 1–8,192 pixels per side and up to 16 megapixels. ZIP
+            exports are limited to 240 MiB of encoded images. For print, confirm pixel dimensions, trim and
+            bleed with your lab.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/multi-size-photo-exporter">
+              MIT-licensed project
+            </a>
+            includes the crop calculations, interface and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/multi-size-photo-exporter/">standalone edition</a>
+            or self-host the files with the shared styles, font and fflate. Use
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            to review a shoot or prepare original filenames with
+            <a href="https://photozonegraphy.com/tools/batch-photo-renamer">Batch Photo Renamer</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
