@@ -1,0 +1,9 @@
+# 3D Lithophane Studio
+
+- Website https://photozonegraphy.com/tools/lithophane-studio
+- Standalone https://opensource.photozonegraphy.com/lithophane-studio/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/lithophane-studio
+
+Free browser lithophane maker from photos. Make flat panels, curved prints and cylindrical shades with adjustable wall thickness and a frame. Preview light transmission or inspect the model surface. Adjust crop, position, rotation, brightness, contrast, gamma, inversion, smoothing and sampling. Controls in English, Simplified Chinese and Spanish.
+
+Binary STL uses millimeter coordinates. 3MF declares millimeters. PNG downloads include the preview and a separate unwrapped thickness map. Light transmission is approximate. Verify dimensions and settings in a slicer before printing. The editor processes photos locally in memory. Maximum input 32 MiB and 48 megapixels.

@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
+    "lithophane-studio": ["Open photo", "Set shape", "Backlight", "Save 3MF"],
     "photo-cube-studio": ["Add photos", "Crop faces", "Rotate", "Save GLB"],
     "photo-flow-studio": ["Open photo", "Draw motion", "Freeze", "Save loop"],
     "photo-jigsaw": ["Pick photo", "Find edges", "Place pieces", "Play offline"],
@@ -1136,6 +1137,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(43, 172, "Collect") + range(96, 168, 134, () => f(1, 6))
         + text(276, 172, () => Math.floor(3*f(1,4)) + " sets");
       route = [[0, 40, 27], [1, 86, 40, 1], [2, 86, 77, 1], [3, 86, 120, 1], [5, 260, 114], [7, 271, 170, 1], [8, 278, 166]];
+    };
+    features["lithophane-studio"] = () => {
+      scene = rect(15,8,316,139,"#132334",6);
+      const panel = (sky,far,near) => rect(0,0,202,119,sky,2)
+        + rect(139,13,37,37,"#fff3c2",19)
+        + path("M0 81 L55 19 L95 69 L136 43 L202 86 V119 H0 Z","none",0,far)
+        + path("M0 96 L48 71 L91 93 L157 64 L202 85 V119 H0 Z","none",0,near);
+      const picture = rect(-6,-6,214,131,"#d5c9a9",3)
+        + panel("#ced3d7","#9caab0","#7e8992")
+        + g(panel("#ffda92","#a96b3e","#513727"),null,()=>f(2,3.2));
+      scene += g(picture,()=>"translate(173 78) scale("+(1-.3*Math.sin(Math.PI*f(3,6)))+" 1) skewY("+(-6*Math.sin(Math.PI*f(3,6)))+") translate(-101 -59)");
+      scene += text(173,174,()=>t<2?"Photo to thickness":t<5?"Backlight":"Export STL / 3MF",13);
+      route=[[0,55,136],[2,147,99,1],[4,231,91,1],[6,183,173,1]];
     };
     features["photo-cube-studio"] = () => {
       scene = rect(15, 8, 316, 142, "#e3ebf2", 6);

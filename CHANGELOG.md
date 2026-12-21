@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 3D Lithophane Studio
+
+Added 3D Lithophane Studio with shaped photo panels, simulated backlighting, thickness controls and binary STL and 3MF exports.
+
 ## Unreleased — 3D Photo Cube Studio
 
 Added 3D Photo Cube Studio with six editable photo faces, an interactive player, a printable net, GLB and animation exports.

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free 3D Lithophane Maker | Photo to STL or 3MF | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn a photo into a flat, curved or cylindrical lithophane. Preview the backlight, adjust print dimensions and thickness, then export STL or 3MF locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/lithophane-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Lithophane technical reference"
+      href="https://opensource.photozonegraphy.com/lithophane-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/lithophane-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free 3D Lithophane Maker | Photo to STL or 3MF | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn a photo into a flat, curved or cylindrical lithophane. Preview the backlight, adjust print dimensions and thickness, then export STL or 3MF locally."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/lithophane-studio/preview.png"
+    />
+    <meta property="og:image:alt" content="Backlit photo panel with lithophane print controls" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free 3D Lithophane Maker | Photo to STL or 3MF | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn a photo into a flat, curved or cylindrical lithophane. Preview the backlight, adjust print dimensions and thickness, then export STL or 3MF locally."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/lithophane-studio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "3D Lithophane Studio",
+            "url": "https://opensource.photozonegraphy.com/lithophane-studio/",
+            "description": "Turn a photo into a flat, curved or cylindrical lithophane. Preview the backlight, adjust print dimensions and thickness, then export STL or 3MF locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/lithophane-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "zh-Hans", "es"],
+            "featureList": [
+              "Flat, curved and cylindrical lithophanes",
+              "Interactive backlit and surface previews",
+              "Photo contrast and gamma",
+              "Millimeter dimensions",
+              "Binary STL and 3MF",
+              "Thickness map and preview PNG"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "3D Lithophane Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/lithophane-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/lithophane-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/lithophane-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is a lithophane?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A lithophane is a picture formed by varying the thickness of a translucent panel. Light passes more easily through the thin parts, revealing the image when the panel is lit from behind. The preview estimates this effect. It cannot predict a specific material or printer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I turn a photo into a 3D print?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a photo, choose flat, curved or cylindrical, and set the size in millimeters. Adjust thin and thick values, then review both the surface and the backlit preview. In Print file, choose STL or 3MF. Check the model in your slicer and test a small print first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is the print size measured?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Width measures the flat panel. Curved panels use the length along the smooth inner surface. Cylinders use the inner circumference. Model size shows the full bounding box including the raised surface. The frame replaces the outermost part of the design. Height follows the photo proportions. Very tall or wide photos use a centered crop that you can reposition."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I wrap a photo around a cylinder?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The wall wraps around the full circle and joins at the back, with open ends. Use one wrap or repeat the picture on opposite sides. Edges of a non-panoramic photo can look different where they meet. Inspect the joins by dragging the model."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which format should I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "3MF includes millimeter units. For binary STL, choose millimeters when importing. The PNG preview shows the current view. The grayscale thickness map represents the unwrapped design with thicker regions in white. The preview uses a lighter mesh to stay responsive. Export spacing is limited automatically for large models."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I have to upload my photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor processes the picture in your browser. Open, paste or drop a JPEG, PNG or WebP up to 32 MiB and 48 megapixels. The working image is capped at 1920 pixels along its long edge. Transparency is flattened onto white. Refreshing clears your work."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "3D Lithophane Studio",
+                "item": "https://opensource.photozonegraphy.com/lithophane-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../pdf-compressor/vendor/fflate.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./render.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/lithophane-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/lithophane-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>3D Lithophane Studio</h1>
+          <p>Make a photo glow through a 3D print. Shape the panel and preview the light.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="litho" aria-label="Lithophane Studio">
+        <div id="li-work">
+          <div class="l-bar">
+            <button id="li-open" class="primary"><span data-li="open">Open photo</span></button>
+            <input
+              hidden
+              type="file"
+              id="li-file"
+              accept="image/jpeg,image/png,image/webp,image/avif,image/bmp"
+            />
+            <select id="li-example" aria-label="Sample image">
+              <option value="" data-li="examples">Examples</option>
+              <option value="lake" data-li="lake">Moraine Lake</option>
+              <option value="cat" data-li="cat">Portrait</option>
+            </select>
+            <span id="li-name"></span>
+            <span class="lm-gap"></span>
+            <button id="li-reset" class=""><span data-li="reset">Reset</span></button>
+            <select aria-label="Language" id="li-lang">
+              <option value="en">English</option>
+              <option value="zh">简体中文</option>
+              <option value="es">Español</option>
+            </select>
+            <button id="li-export" class="primary"><span data-li="export">Export</span></button>
+          </div>
+          <div class="l-body">
+            <div class="l-left">
+              <div class="l-bar l-view">
+                <button id="li-lit" class=""><span data-li="lit">Backlit</span></button>
+                <button id="li-solid" class=""><span data-li="solid">Surface</span></button>
+                <span class="lm-gap"></span>
+                <button id="li-home" class=""><span data-li="home">Front view</span></button>
+              </div>
+              <div id="li-stage">
+                <canvas
+                  id="li-scene"
+                  width="1000"
+                  height="700"
+                  tabindex="0"
+                  aria-label="Drag or use arrow keys to rotate"
+                ></canvas>
+              </div>
+              <div class="l-bar l-foot">
+                <span><span data-li="drag">Drag to rotate · Scroll to zoom</span></span>
+                <label>
+                  <span data-li="zoom">Zoom</span>
+                  <input type="range" min="50" max="180" value="100" id="li-zoom" />
+                </label>
+              </div>
+              <div class="l-measures">
+                <div>
+                  <span data-li="dimensions">Model size</span>
+                  <strong id="li-dimensions"></strong>
+                </div>
+                <div>
+                  <span data-li="effective">Actual spacing</span>
+                  <strong id="li-effective"></strong>
+                </div>
+                <div>
+                  <span data-li="faces">Triangles</span>
+                  <strong id="li-faces"></strong>
+                </div>
+                <div>
+                  <span data-li="estimate">STL size</span>
+                  <strong id="li-estimate"></strong>
+                </div>
+              </div>
+            </div>
+            <aside>
+              <div class="l-tabs">
+                <button data-tab="panel"><span data-li="panel">Panel</span></button>
+                <button data-tab="photo"><span data-li="photo">Photo</span></button>
+                <button data-tab="print"><span data-li="print">Print file</span></button>
+              </div>
+              <section data-panel="panel">
+                <h2><span data-li="shape">Shape</span></h2>
+                <div class="l-trio">
+                  <button id="li-flat" class=""><span data-li="flat">Flat</span></button>
+                  <button id="li-arc" class=""><span data-li="arc">Curved</span></button>
+                  <button id="li-tube" class=""><span data-li="tube">Cylinder</span></button>
+                </div>
+                <div class="l-size">
+                  <label>
+                    <span id="li-sizeText"><span data-li="width">Width</span></span>
+                    (mm)
+                    <input type="number" min="40" max="300" step="1" value="140" id="li-width" />
+                  </label>
+                  <div>
+                    <span data-li="height">Height</span>
+                    <strong id="li-height"></strong>
+                  </div>
+                </div>
+                <p id="li-diam" hidden></p>
+                <label id="li-angleRow">
+                  <span data-li="angle">Bend angle</span>
+                  <output id="li-angleVal"></output>
+                  <input type="range" id="li-angle" min="15" max="240" value="80" step="5" />
+                </label>
+                <label id="li-pairRow">
+                  <input type="checkbox" id="li-pair" checked />
+                  <span data-li="pair">Repeat photo on both sides</span>
+                </label>
+                <label id="li-borderRow">
+                  <span data-li="border">Frame width</span>
+                  <output id="li-borderVal"></output>
+                  <input type="range" id="li-border" min="0" max="10" value="3" step="0.5" />
+                </label>
+                <h2><span data-li="wall">Wall thickness</span></h2>
+                <div class="l-grid">
+                  <label>
+                    <span data-li="min">Thin</span>
+                    (mm)
+                    <input id="li-min" type="number" step=".1" min="0.3" max="3" value="0.8" />
+                  </label>
+                  <label>
+                    <span data-li="max">Thick</span>
+                    (mm)
+                    <input id="li-max" type="number" step=".1" min="1" max="6" value="3.2" />
+                  </label>
+                </div>
+                <p>
+                  <span data-li="meaning">
+                    Bright pixels become thinner. The frame uses the thick setting.
+                  </span>
+                </p>
+                <h2><span data-li="light">Preview light</span></h2>
+                <div class="l-grid">
+                  <select id="li-tint" aria-label="Light color">
+                    <option value="warm" data-li="warm">Warm</option>
+                    <option value="day" data-li="day">Daylight</option>
+                    <option value="cool" data-li="cool">Cool</option>
+                  </select>
+                  <label id="li-powerRow">
+                    <span data-li="power">Intensity</span>
+                    <output id="li-powerVal"></output>
+                    <input type="range" id="li-power" min="20" max="200" value="100" step="5" />
+                  </label>
+                </div>
+                <p>
+                  <span data-li="simulation">
+                    Light is simulated. Material, printer and light source affect the result.
+                  </span>
+                </p>
+              </section>
+              <section data-panel="photo" hidden>
+                <h2><span data-li="tone">Photo adjustments</span></h2>
+                <div class="l-grid">
+                  <button id="li-turn" class=""><span data-li="turn">Rotate 90°</span></button>
+                  <label id="li-mirrorRow">
+                    <input type="checkbox" id="li-mirror" />
+                    <span data-li="mirror">Mirror</span>
+                  </label>
+                </div>
+                <label id="li-invertRow">
+                  <input type="checkbox" id="li-invert" />
+                  <span data-li="invert">Invert tones</span>
+                </label>
+                <label id="li-brightnessRow">
+                  <span data-li="brightness">Brightness</span>
+                  <output id="li-brightnessVal"></output>
+                  <input type="range" id="li-brightness" min="-50" max="50" value="0" step="1" />
+                </label>
+                <label id="li-contrastRow">
+                  <span data-li="contrast">Contrast</span>
+                  <output id="li-contrastVal"></output>
+                  <input type="range" id="li-contrast" min="20" max="200" value="110" step="1" />
+                </label>
+                <label id="li-gammaRow">
+                  <span data-li="gamma">Gamma</span>
+                  <output id="li-gammaVal"></output>
+                  <input type="range" id="li-gamma" min="0.35" max="2.5" value="1" step="0.05" />
+                </label>
+                <label id="li-smoothRow">
+                  <span data-li="smooth">Smoothing</span>
+                  <output id="li-smoothVal"></output>
+                  <input type="range" id="li-smooth" min="0" max="4" value="0" step="1" />
+                </label>
+                <label id="li-cropRow">
+                  <span data-li="crop">Crop zoom</span>
+                  <output id="li-cropVal"></output>
+                  <input type="range" id="li-crop" min="100" max="300" value="100" step="1" />
+                </label>
+                <label id="li-panXRow">
+                  <span data-li="panX">Horizontal position</span>
+                  <output id="li-panXVal"></output>
+                  <input type="range" id="li-panX" min="0" max="100" value="50" step="1" />
+                </label>
+                <label id="li-panYRow">
+                  <span data-li="panY">Vertical position</span>
+                  <output id="li-panYVal"></output>
+                  <input type="range" id="li-panY" min="0" max="100" value="50" step="1" />
+                </label>
+              </section>
+              <section data-panel="print" hidden>
+                <h2><span data-li="print">Print file</span></h2>
+                <label id="li-pitchRow">
+                  <span data-li="pitch">Target sample spacing</span>
+                  <output id="li-pitchVal"></output>
+                  <input type="range" id="li-pitch" min="0.15" max="1" value="0.35" step="0.05" />
+                </label>
+                <p>
+                  <span data-li="limit">
+                    Fine spacing increases file size. Very dense meshes are capped automatically.
+                  </span>
+                </p>
+                <select id="li-format" aria-label="Format">
+                  <option value="stl">STL · Binary</option>
+                  <option value="3mf">3MF · mm</option>
+                  <option value="png" data-li="png">PNG · Current view</option>
+                  <option value="map" data-li="map">PNG · Thickness map</option>
+                </select>
+                <button id="li-save" class="primary"><span data-li="save">Download</span></button>
+                <p>
+                  <span data-li="note">
+                    3MF includes units. Import STL in millimeters. Inspect the model in a slicer and test a
+                    small print before printing full size.
+                  </span>
+                </p>
+                <p>
+                  <span data-li="mapnote">
+                    White is thick, black is thin. Light settings only affect the preview.
+                  </span>
+                </p>
+              </section>
+            </aside>
+          </div>
+        </div>
+        <div class="l-bar l-status">
+          <span role="status" id="li-status"></span>
+          <progress hidden id="li-progress" max="1"></progress>
+          <button hidden id="li-cancel"><span data-li="cancel">Cancel</span></button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>What is a lithophane?</h2>
+          <p>
+            A lithophane is a picture formed by varying the thickness of a translucent panel. Light passes
+            more easily through the thin parts, revealing the image when the panel is lit from behind. The
+            preview estimates this effect. It cannot predict a specific material or printer.
+          </p>
+        </div>
+        <div>
+          <h2>How do I turn a photo into a 3D print?</h2>
+          <p>
+            Open a photo, choose flat, curved or cylindrical, and set the size in millimeters. Adjust thin and
+            thick values, then review both the surface and the backlit preview. In Print file, choose STL or
+            3MF. Check the model in your slicer and test a small print first.
+          </p>
+        </div>
+        <div>
+          <h2>How is the print size measured?</h2>
+          <p>
+            Width measures the flat panel. Curved panels use the length along the smooth inner surface.
+            Cylinders use the inner circumference. Model size shows the full bounding box including the raised
+            surface. The frame replaces the outermost part of the design. Height follows the photo
+            proportions. Very tall or wide photos use a centered crop that you can reposition.
+          </p>
+        </div>
+        <div>
+          <h2>Can I wrap a photo around a cylinder?</h2>
+          <p>
+            Yes. The wall wraps around the full circle and joins at the back, with open ends. Use one wrap or
+            repeat the picture on opposite sides. Edges of a non-panoramic photo can look different where they
+            meet. Inspect the joins by dragging the model.
+          </p>
+        </div>
+        <div>
+          <h2>Which format should I use?</h2>
+          <p>
+            3MF includes millimeter units. For binary STL, choose millimeters when importing. The PNG preview
+            shows the current view. The grayscale thickness map represents the unwrapped design with thicker
+            regions in white. The preview uses a lighter mesh to stay responsive. Export spacing is limited
+            automatically for large models.
+          </p>
+        </div>
+        <div>
+          <h2>Do I have to upload my photo?</h2>
+          <p>
+            The editor processes the picture in your browser. Open, paste or drop a JPEG, PNG or WebP up to 32
+            MiB and 48 megapixels. The working image is capped at 1920 pixels along its long edge.
+            Transparency is flattened onto white. Refreshing clears your work.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/lithophane-studio/">standalone editor</a>
+            or review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/lithophane-studio">
+              MIT-licensed mesh generator and tests
+            </a>
+            . Sample images are Moraine Lake by Gorgo and Chelsea by Stefan van der Walt.
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/lithophane-studio#credits">
+              Credits and dependencies
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More 3D tools</h2>
+          <p>
+            Try
+            <a href="https://photozonegraphy.com/tools/depth-map-generator">Depth Studio</a>
+            for a raised relief based on scene depth or
+            <a href="https://photozonegraphy.com/tools/photo-cube-studio">Photo Cube Studio</a>
+            for a textured 3D cube.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
