@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo Carousel Splitter for Panoramas & Grids | PhotoZone</title>
+    <meta
+      name="description"
+      content="Split a photo into 2 to 20 carousel slides or grid tiles. Drag to crop, preview each swipe and download numbered JPEG, PNG or WebP files in a ZIP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-carousel-splitter/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Carousel splitter reference"
+      href="https://opensource.photozonegraphy.com/photo-carousel-splitter/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-carousel-splitter/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo Carousel Splitter for Panoramas & Grids | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Split a photo into 2 to 20 carousel slides or grid tiles. Drag to crop, preview each swipe and download numbered JPEG, PNG or WebP files in a ZIP."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-carousel-splitter/preview.png"
+    />
+    <meta property="og:image:alt" content="Mountain lake panorama split into three portrait slides" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Carousel Splitter for Panoramas & Grids | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Split a photo into 2 to 20 carousel slides or grid tiles. Drag to crop, preview each swipe and download numbered JPEG, PNG or WebP files in a ZIP."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-carousel-splitter/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Carousel Splitter",
+            "url": "https://opensource.photozonegraphy.com/photo-carousel-splitter/",
+            "description": "Split a photo into 2 to 20 carousel slides or grid tiles. Drag to crop, preview each swipe and download numbered JPEG, PNG or WebP files in a ZIP.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-carousel-splitter/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "2 to 20 carousel slides or grid tiles",
+              "Live pan, zoom, flip and rotation",
+              "Swipe preview and crop guides",
+              "Custom pixel sizes",
+              "Reverse numbering",
+              "JPEG, PNG and WebP ZIP export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Carousel Splitter",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-carousel-splitter",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-carousel-splitter/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-carousel-splitter/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I split one photo into a seamless carousel?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a photo and choose a single row with two or more columns. Choose a shape such as 4:5 or square, then drag the image to keep faces clear of the cuts. Check Swipe preview and post the files in numbered order with the same crop."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make a 3 × 3 profile grid?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose the 3 × 3 preset for nine square tiles. Number from the last tile if your destination places the newest post first. Check thumbnail crops, spacing and pinned posts before publishing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I keep the whole picture?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Fit inside and set zoom to 100%. Empty areas use the matte color or transparency. Match photo ratio estimates the tile height to the nearest pixel. Suggest split finds the closest single-row count for the current tile shape."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What resolution should I export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The default portrait tile is 1,080 × 1,350 pixels. Three of these tiles span 3,240 × 1,350 pixels. Use the scale readout to check for enlargement. PNG avoids additional lossy compression. JPEG and WebP may show compression near tile edges."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Carousel Splitter",
+                "item": "https://opensource.photozonegraphy.com/photo-carousel-splitter/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../exif-photo-border/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-carousel-splitter">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-carousel-splitter">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Carousel Splitter</h1>
+          <p>Turn one photo into a continuous swipe or a grid of numbered tiles.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo Carousel Splitter">
+        <div class="lm-bar">
+          <button class="primary" id="sc-open">Open photo</button>
+          <input
+            type="file"
+            id="sc-file"
+            hidden
+            accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif"
+          />
+          <button id="sc-demo">Example</button>
+          <button id="sc-clear" disabled>Clear</button>
+          <span id="sc-summary">No photo</span>
+          <span class="lm-gap"></span>
+          <button id="sc-reset">Reset</button>
+          <button id="sc-single" disabled>Save tile</button>
+          <button id="sc-download" class="primary" disabled>Download ZIP</button>
+        </div>
+        <div class="sc-layout">
+          <div class="sc-main">
+            <div class="lm-row sc-tools">
+              <div class="lm-group" aria-label="View">
+                <button id="sc-edit" aria-pressed="true">Split view</button>
+                <button id="sc-preview" aria-pressed="false">Swipe preview</button>
+              </div>
+              <span class="lm-gap"></span>
+              <label class="sc-check">
+                <input type="checkbox" id="sc-guides" checked />
+                Cuts
+              </label>
+              <label class="sc-check">
+                <input type="checkbox" id="sc-thirds" />
+                Thirds
+              </label>
+              <button id="sc-center">Center</button>
+            </div>
+            <div id="sc-stage">
+              <button id="sc-empty">Choose or drop a photo here</button>
+              <canvas
+                id="sc-canvas"
+                tabindex="0"
+                role="img"
+                aria-label="Photo framing. Drag or use arrow keys to reposition. Use plus or minus to zoom."
+                hidden
+              ></canvas>
+              <div id="sc-swipe" tabindex="0" aria-label="Swipe through tiles" hidden></div>
+            </div>
+            <div class="sc-readout">
+              <strong id="sc-dim"></strong>
+              <span id="sc-detail"></span>
+            </div>
+            <div class="lm-row sc-tools">
+              <strong id="sc-index">Tiles</strong>
+              <span class="lm-gap"></span>
+              <button id="sc-prev" aria-label="Previous tile">←</button>
+              <button id="sc-next" aria-label="Next tile">→</button>
+            </div>
+            <div id="sc-grid" role="group" aria-label="Tiles in download order"></div>
+            <p id="sc-hint">Drag the photo to reframe it. Choose a tile below to save it separately.</p>
+          </div>
+          <aside id="sc-controls" aria-label="Split settings">
+            <fieldset>
+              <legend>Layout</legend>
+              <div class="sc-presets">
+                <button data-set="3,1,4:5">3 portraits</button>
+                <button data-set="2,1,1:1">2 squares</button>
+                <button data-set="3,3,1:1">3 × 3 grid</button>
+              </div>
+              <div class="sc-pair">
+                <label>
+                  Across
+                  <select id="sc-cols">
+                    <option>1</option>
+                    <option>2</option>
+                    <option selected>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                    <option>7</option>
+                    <option>8</option>
+                    <option>9</option>
+                    <option>10</option>
+                    <option>11</option>
+                    <option>12</option>
+                    <option>13</option>
+                    <option>14</option>
+                    <option>15</option>
+                    <option>16</option>
+                    <option>17</option>
+                    <option>18</option>
+                    <option>19</option>
+                    <option>20</option>
+                  </select>
+                </label>
+                <label>
+                  Down
+                  <select id="sc-rows">
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Tile shape
+                <select id="sc-ratio">
+                  <option value="4:5">Portrait · 4:5</option>
+                  <option value="1:1">Square · 1:1</option>
+                  <option value="3:4">Portrait · 3:4</option>
+                  <option value="9:16">Vertical · 9:16</option>
+                  <option value="3:2">Classic · 3:2</option>
+                  <option value="16:9">Wide · 16:9</option>
+                  <option value="free">Match photo ratio</option>
+                  <option value="custom">Custom pixels</option>
+                </select>
+              </label>
+              <div class="sc-pair">
+                <label>
+                  Tile width (px)
+                  <input type="number" id="sc-width" min="128" max="2160" value="1080" />
+                </label>
+                <label>
+                  Tile height (px)
+                  <input type="number" id="sc-height" min="128" max="2160" value="1350" disabled />
+                </label>
+              </div>
+              <div class="lm-row">
+                <button id="sc-suggest">Suggest split</button>
+                <span id="sc-total"></span>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Framing</legend>
+              <div class="sc-pair">
+                <label>
+                  Placement
+                  <select id="sc-fit">
+                    <option value="cover">Fill and crop</option>
+                    <option value="contain">Fit inside</option>
+                  </select>
+                </label>
+                <label>
+                  Background
+                  <select id="sc-bg">
+                    <option value="solid">Solid color</option>
+                    <option value="transparent">Transparent</option>
+                  </select>
+                </label>
+              </div>
+              <div class="lm-row">
+                <label class="sc-check">
+                  Matte
+                  <input type="color" id="sc-color" value="#ffffff" />
+                </label>
+                <button id="sc-rotate">Rotate 90°</button>
+                <button id="sc-flip" aria-pressed="false">Flip</button>
+              </div>
+              <label>
+                Zoom
+                <output id="sc-zoomval" for="sc-zoom"></output>
+                <input type="range" id="sc-zoom" min="100" max="400" value="100" step="0.1" />
+              </label>
+              <label>
+                Horizontal
+                <output id="sc-xval" for="sc-x"></output>
+                <input type="range" id="sc-x" min="-100" max="100" value="0" step="0.1" />
+              </label>
+              <label>
+                Vertical
+                <output id="sc-yval" for="sc-y"></output>
+                <input type="range" id="sc-y" min="-100" max="100" value="0" step="0.1" />
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Download settings</legend>
+              <div class="sc-pair">
+                <label>
+                  File format
+                  <select id="sc-format">
+                    <option value="jpeg">JPEG</option>
+                    <option value="png">PNG</option>
+                    <option value="webp">WebP</option>
+                  </select>
+                </label>
+                <label>
+                  Quality
+                  <output for="sc-quality" id="sc-qualityval"></output>
+                  <input type="range" id="sc-quality" min="50" max="100" value="94" />
+                </label>
+              </div>
+              <label>
+                Filename prefix
+                <input type="text" id="sc-name" maxlength="45" value="carousel" />
+              </label>
+              <label class="sc-check">
+                <input type="checkbox" id="sc-reverse" />
+                Number from the last tile
+              </label>
+              <p>Exports follow the numbered strip. Guides and numbers stay out of the images.</p>
+            </fieldset>
+          </aside>
+        </div>
+        <div class="sc-foot lm-row">
+          <span id="sc-message" role="status">Open or drop a JPEG, PNG, WebP or supported AVIF photo.</span>
+          <span class="lm-gap"></span>
+          <button id="sc-cancel" hidden>Cancel export</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I split one photo into a seamless carousel?</h2>
+          <p>
+            Open a photo and choose a single row with two or more columns. Choose a shape such as 4:5 or
+            square, then drag the image to keep faces clear of the cuts. Check Swipe preview and post the
+            files in numbered order with the same crop.
+          </p>
+        </div>
+        <div>
+          <h2>Can I make a 3 × 3 profile grid?</h2>
+          <p>
+            Choose the 3 × 3 preset for nine square tiles. Number from the last tile if your destination
+            places the newest post first. Check thumbnail crops, spacing and pinned posts before publishing.
+          </p>
+        </div>
+        <div>
+          <h2>How can I keep the whole picture?</h2>
+          <p>
+            Choose Fit inside and set zoom to 100%. Empty areas use the matte color or transparency. Match
+            photo ratio estimates the tile height to the nearest pixel. Suggest split finds the closest
+            single-row count for the current tile shape.
+          </p>
+        </div>
+        <div>
+          <h2>What resolution should I export?</h2>
+          <p>
+            The default portrait tile is 1,080 × 1,350 pixels. Three of these tiles span 3,240 × 1,350 pixels.
+            Use the scale readout to check for enlargement. PNG avoids additional lossy compression. JPEG and
+            WebP may show compression near tile edges.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my photos processed?</h2>
+          <p>
+            Splitting and encoding happen in this browser. Your original stays unchanged. Use a JPEG, PNG,
+            WebP or browser-supported AVIF up to 50 MB and 60 megapixels. Output is limited to 60 megapixels
+            across all tiles.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-carousel-splitter">
+              MIT-licensed project
+            </a>
+            includes the framing calculations, tile renderer and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/photo-carousel-splitter/">standalone edition</a>
+            or self-host the files with the shared styles, font and JSZip library. Use
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            to review a shoot or inspect camera details with the
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

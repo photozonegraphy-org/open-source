@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Carousel Splitter
+
+Added Photo Carousel Splitter with live crop controls, grid and swipe previews, numbered tiles and ZIP export.
+
 ## Unreleased — Photo Proof Gallery Maker
 
 Added Photo Proof Gallery Maker with offline client review, watermarked previews, shortlist matching and CSV and ZIP exports.

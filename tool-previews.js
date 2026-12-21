@@ -88,6 +88,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "nd-filter-calculator": ["Meter shot", "Add filter", "Calculate", "Time shot"],
     "camera-clock-sync": ["Add cameras", "Match shots", "Align clocks", "Save copies"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
+    "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -999,6 +1000,28 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(40, 174, "Picks") + range(85, 170, 146, () => (f(3.2, 3.5) + f(5, 5.3)) / 2) +
         text(274, 174, () => Math.round(f(3.2, 3.5) + f(5, 5.3)) + " / 2");
       route = [[0, 70, 80], [1.8, 170, 106], [3.2, 101, 58, 1], [5, 294, 58, 1], [7, 266, 170, 1], [8.4, 258, 170]];
+    };
+    features["photo-carousel-splitter"] = () => {
+      scene = rect(10, 4, 326, 148, "#132633", 7);
+      const pieces = [
+        "M0 88L42 36L83 66V116H0Z",
+        "M0 66L46 10L83 55V116H0Z",
+        "M0 55L24 26L83 66V116H0Z",
+      ];
+      pieces.forEach((d, i) => {
+        const art = rect(0, 0, 83, 116, "#accfe8", 0) +
+          (i === 2 ? rect(46, 10, 20, 20, "#fff5cf", 10) : "") +
+          path(d, "none", 0, "#41627b") +
+          rect(0, 85, 83, 31, "#32878a", 0) +
+          g(text(42, 104, "0" + (i + 1), 12, white), null, () => f(2.6, 3.1));
+        scene += g(art, () => {
+          const x = 49 + i * 83 + (i - 1) * 10 * f(2, 3);
+          const lift = f(3.3 + i, 3.7 + i) - f(4 + i, 4.4 + i);
+          return "translate(" + x + " " + (22 - 12 * lift) + ")";
+        });
+      });
+      scene += label(32, 174, "Slides") + range(84, 170, 147, () => f(2, 6)) + text(270, 174, "3 × 1");
+      route = [[0, 68, 96], [2, 132, 80, 1], [2.7, 215, 80, 1], [3.5, 78, 98], [4.5, 172, 98], [5.5, 264, 98], [7.4, 266, 170, 1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

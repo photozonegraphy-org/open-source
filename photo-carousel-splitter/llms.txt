@@ -1,0 +1,9 @@
+# Photo Carousel Splitter by PhotoZone Graphy
+
+[Website](https://photozonegraphy.com/tools/photo-carousel-splitter) · [Standalone](https://opensource.photozonegraphy.com/photo-carousel-splitter/) · [MIT source](https://github.com/photozonegraphy-org/open-source/tree/main/photo-carousel-splitter)
+
+Free client-side panorama splitter and photo grid maker for photographers and social media creators. Split one JPEG, PNG, WebP or supported AVIF into 2–20 numbered tiles. Choose 4:5, square, 3:4, 9:16, 3:2, 16:9, match-photo or custom pixel dimensions. Adjust framing with live drag, zoom, rotate, flip, background color, transparency and crop guides.
+
+Preview the sequence by swiping. Save one tile or a ZIP of JPEG, PNG or WebP files. Reverse numbering is available for profile grids. The default is three 1080 × 1350 portrait tiles. Source limit 50 MB and 60 MP. Tile sides 128–2160 px. Total output up to 60 MP. Choose PNG to avoid lossy compression after rendering. Destination platforms may crop or recompress files.
+
+No account or upload of personal images required. The editor opens with a sample photo. No social account connection or automatic publishing.
