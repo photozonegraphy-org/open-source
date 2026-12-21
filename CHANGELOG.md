@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Long Exposure and ND Filter Calculator
+
+Added Long Exposure and ND Filter Calculator with filter stacking, a target duration solver, EXIF settings import, a Bulb timer and field cards.
+
 ## Unreleased — Depth of Field Calculator
 
 Added Depth of Field Calculator with a live focus illustration, hyperfocal distance, subject range planning, EXIF import and field card export.

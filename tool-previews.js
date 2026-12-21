@@ -85,6 +85,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-mosaic": ["Open a photo", "Add tile photos", "Match colors", "Save mosaic"],
     "double-exposure": ["Open portrait", "Add landscape", "Blend exposures", "Save photo"],
     "depth-of-field": ["Choose lens", "Set aperture", "Check focus", "Save settings"],
+    "nd-filter-calculator": ["Meter shot", "Add filter", "Calculate", "Time shot"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -947,6 +948,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene+=rect(162,109,154,22,"#fff",4)+text(171,125,()=>"Near "+(near()/1000).toFixed(2)+" m");
       scene+=label(22,170,"Aperture")+range(99,166,160,()=>f(1,5))+label(278,170,"Save");
       route=[[0,154,77,1],[1,98,165,1],[5,259,165,1],[6,237,119],[7.5,301,168,1]];
+    };
+    features["nd-filter-calculator"] = () => {
+      scene=rect(22,6,304,138,"#112f40",7);
+      const stops=()=>Math.round(10*f(1,3.6));
+      scene+=text(40,33,()=>"Test   1/8 s",13,"#fff")+text(40,62,()=>stops()+" stops",15,"#a0efd6");
+      scene+=text(40,103,()=>((2**stops())/8).toString()+" s",26,"#fff");
+      scene+=dot(245,75,50,"#1c4555","#98ded1");
+      for(let i=0;i<24;i++){
+        const angle=Math.PI*i/12;
+        scene+=dot(245+43*Math.sin(angle),75-43*Math.cos(angle),1.7,"#85e6c8");
+      }
+      scene+=text(213,81,()=>String(Math.round(128*(1-f(4,7.7)))).padStart(3,"0")+" s",18,"#fff");
+      scene+=label(30,174,"Filter")+range(90,170,144,()=>stops()/10)+label(253,174,"Timer");
+      route=[[0,73,35],[1,90,170,1],[3.6,236,170,1],[4,271,169,1],[7.7,271,97]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

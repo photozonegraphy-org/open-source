@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ND Filter Calculator and Long Exposure Timer | PhotoZone</title>
+    <meta
+      name="description"
+      content="Calculate shutter time for stacked ND filters, aperture and ISO changes. Read a test photo, find the filter for a target exposure and time Bulb shots locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/nd-filter-calculator/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="ND filter reference"
+      href="https://opensource.photozonegraphy.com/nd-filter-calculator/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/nd-filter-calculator/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="ND Filter Calculator and Long Exposure Timer | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Calculate shutter time for stacked ND filters, aperture and ISO changes. Read a test photo, find the filter for a target exposure and time Bulb shots locally."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/nd-filter-calculator/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Long exposure calculator with ND filter settings and a Bulb timer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ND Filter Calculator and Long Exposure Timer | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Calculate shutter time for stacked ND filters, aperture and ISO changes. Read a test photo, find the filter for a target exposure and time Bulb shots locally."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/nd-filter-calculator/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Long Exposure and ND Filter Calculator",
+            "url": "https://opensource.photozonegraphy.com/nd-filter-calculator/",
+            "description": "Calculate shutter time for stacked ND filters, aperture and ISO changes. Read a test photo, find the filter for a target exposure and time Bulb shots locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/nd-filter-calculator/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Stacked ND filters",
+              "Optical density and filter factor conversion",
+              "Aperture, ISO and EV compensation",
+              "Target shutter calculator",
+              "Bulb timer and delayed start",
+              "Local EXIF import",
+              "PNG field card and CSV comparison"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Long Exposure and ND Filter Calculator",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/nd-filter-calculator",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/nd-filter-calculator/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/nd-filter-calculator/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I calculate long exposures with an ND filter?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Meter a test shot without filters. Enter its shutter time, aperture and ISO. Select the filter strength. At unchanged settings each full stop doubles the shutter time. With 10 stops, a 1/30 second reading becomes about 34.13 seconds."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do stops, optical density and filter factors differ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Stops are powers of two. Optical density is the base-10 logarithm of the exposure multiplier. A nominal 10-stop filter is often labelled ND1000. Ten exact stops multiply exposure by 1,024. Enter a factor of 1,000 or density 3 for exactly 1,000 times the test exposure."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I find the right filter for 30 seconds?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Set your final aperture and ISO, then enter 30 in Find a filter. The calculator shows the required total stops and the time for the nearest whole stop. If the target is shorter than the unfiltered exposure, try a wider aperture or higher ISO first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the timer operate my camera?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Open and close the shutter yourself. The timer accepts exposures from one second to 24 hours. An optional delay gives you time to get ready. Keep the device awake and the tab visible. Changing light, actual filter strength and film reciprocity failure may require a different shutter time."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Long Exposure and ND Filter Calculator",
+                "item": "https://opensource.photozonegraphy.com/nd-filter-calculator/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../exif-photo-border/vendor/exif-reader.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/nd-filter-calculator">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/nd-filter-calculator">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Long Exposure and ND Filter Calculator</h1>
+          <p>Turn an unfiltered test shot into a shutter time, then time the exposure.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Long Exposure and ND Filter Calculator">
+        <div class="lm-bar">
+          <button id="nd-open" class="primary">Read test photo</button>
+          <input id="nd-file" hidden type="file" accept="image/jpeg,image/png,image/webp,.tiff,.tif" />
+          <label>
+            Example
+            <select id="nd-example">
+              <option value="coast">Seascape</option>
+              <option value="falls">Waterfall</option>
+              <option value="city">City lights</option>
+              <option value="cloud">Cloud trails</option>
+              <option value="custom" disabled>Custom</option>
+            </select>
+          </label>
+          <span class="lm-gap"></span>
+          <button id="nd-reset">Reset</button>
+          <button id="nd-csv">Export CSV</button>
+          <button id="nd-print">Print / PDF</button>
+          <button id="nd-download">Save field card</button>
+        </div>
+        <div id="nd-message" role="status">
+          Drop an unfiltered test photo here to read shutter speed, aperture and ISO on this device.
+        </div>
+        <div class="nd-layout">
+          <aside id="nd-panel">
+            <div class="nd-top">
+              <h2>Test shot</h2>
+              <button id="nd-solve">Find a filter ↓</button>
+            </div>
+            <div class="nd-pair">
+              <label>
+                Shutter speed
+                <select id="nd-shutter"></select>
+              </label>
+              <label>
+                Seconds or fraction
+                <input type="text" maxlength="28" id="nd-base" value="1/30" autocomplete="off" />
+              </label>
+              <label>
+                Aperture (f-number)
+                <input type="number" id="nd-fromN" step="any" value="8" />
+              </label>
+              <label>
+                ISO
+                <input type="number" id="nd-fromISO" step="any" value="100" />
+              </label>
+            </div>
+            <div class="nd-top nd-border">
+              <h2>Filter stack</h2>
+              <button id="nd-none">Remove filters</button>
+            </div>
+            <div id="nd-picks">
+              <button data-nd="3">3</button>
+              <button data-nd="6">6</button>
+              <button data-nd="8">8</button>
+              <button data-nd="10">10</button>
+              <button data-nd="12">12</button>
+              <button data-nd="15">15</button>
+            </div>
+            <div class="nd-pair">
+              <label>
+                First filter
+                <input id="nd-nd" type="number" step="any" value="10" />
+              </label>
+              <label>
+                Unit
+                <select id="nd-unit">
+                  <option value="stops">Stops</option>
+                  <option value="factor">Filter factor</option>
+                  <option value="density">Optical density</option>
+                </select>
+              </label>
+              <label>
+                Second filter (stops)
+                <input id="nd-extra" type="number" step="any" value="0" />
+              </label>
+              <label>
+                Adjustment (EV)
+                <input type="number" id="nd-ev" step="any" value="0" />
+              </label>
+            </div>
+            <p>Quick buttons set the first filter in stops. Positive EV makes the final image brighter.</p>
+            <div class="nd-top nd-border">
+              <h2>Final shot</h2>
+              <label class="nd-check">
+                <input type="checkbox" id="nd-link" checked />
+                Match test shot
+              </label>
+            </div>
+            <div class="nd-pair">
+              <label>
+                Aperture (f-number)
+                <input type="number" id="nd-toN" step="any" disabled value="8" />
+              </label>
+              <label>
+                ISO
+                <input id="nd-toISO" type="number" step="any" value="100" disabled />
+              </label>
+            </div>
+          </aside>
+          <div id="nd-main">
+            <div id="nd-error" role="alert"></div>
+            <div id="nd-hero">
+              <svg viewBox="0 0 500 270" id="nd-scene" aria-hidden="true">
+                <defs>
+                  <linearGradient id="nd-sky" x2="0" y2="1">
+                    <stop stop-color="#12364b" />
+                    <stop offset=".5" stop-color="#427590" />
+                    <stop offset="1" stop-color="#faaf82" />
+                  </linearGradient>
+                  <linearGradient id="nd-sea" x2="0" y2="1">
+                    <stop stop-color="#477c86" />
+                    <stop offset="1" stop-color="#0a273c" />
+                  </linearGradient>
+                  <linearGradient id="nd-fade">
+                    <stop stop-color="#102c3d" />
+                    <stop offset=".6" stop-color="#102c3d" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="nd-glow">
+                    <stop stop-color="#fff4bd" stop-opacity="0" />
+                    <stop offset="1" stop-color="#fff4bd" stop-opacity=".65" />
+                  </linearGradient>
+                  <filter id="nd-blur" x="-20%" y="-30%" width="140%" height="160%">
+                    <feGaussianBlur id="nd-smear" stdDeviation="8 1" />
+                  </filter>
+                </defs>
+                <rect width="500" height="200" fill="url(#nd-sky)" />
+                <circle cx="220" cy="154" r="26" fill="#ffe3a8" />
+                <path
+                  d="M120 137L235 127 190 136M228 111L362 100 341 109M412 142L500 130V144"
+                  fill="#fbe1cc"
+                  opacity=".27"
+                />
+                <path d="M0 159L160 161 221 180 352 163 419 171 505 146V200H0Z" fill="#34576d" />
+                <rect y="183" width="500" height="87" fill="url(#nd-sea)" />
+                <g filter="url(#nd-blur)">
+                  <path d="M109 183h8" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M188 206h37" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M267 229h66" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M346 252h25" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M425 189h54" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M504 212h13" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M173 235h42" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M252 258h71" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M331 195h30" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M410 218h59" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M489 241h18" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M158 264h47" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M237 201h76" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M316 224h35" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M395 247h64" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M474 184h23" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M143 207h52" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M222 230h11" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M301 253h40" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M380 190h69" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M459 213h28" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M128 236h57" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M207 259h16" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M286 196h45" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M365 219h74" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M444 242h33" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M113 265h62" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M192 202h21" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M271 225h50" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M350 248h9" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M429 185h38" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M508 208h67" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M177 231h26" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M256 254h55" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M335 191h14" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M414 214h43" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M493 237h72" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M162 260h31" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M241 197h60" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M320 220h19" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M399 243h48" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M478 266h77" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M147 203h36" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M226 226h65" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M305 249h24" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M384 186h53" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M463 209h12" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M132 232h41" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M211 255h70" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M290 192h29" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M369 215h58" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M448 238h17" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M117 261h46" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M196 198h75" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M275 221h34" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M354 244h63" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M433 267h22" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M512 204h51" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M181 227h10" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M260 250h39" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M339 187h68" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M418 210h27" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M497 233h56" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M166 256h15" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M245 193h44" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M324 216h73" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M403 239h32" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M482 262h61" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M151 199h20" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M230 222h49" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M309 245h8" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M388 268h37" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M467 205h66" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M136 228h25" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M215 251h54" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M294 188h13" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M373 211h42" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M452 234h71" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M121 257h30" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M200 194h59" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M279 217h18" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M358 240h47" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M437 263h76" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M516 200h35" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M185 223h64" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M264 246h23" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M343 183h52" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M422 206h11" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M501 229h40" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M170 252h69" stroke="#88bcbd" opacity=".67" stroke-width="3" />
+                  <path d="M249 189h28" stroke="#113445" opacity=".67" stroke-width="1" />
+                  <path d="M328 212h57" stroke="#88bcbd" opacity=".67" stroke-width="2" />
+                  <path d="M407 235h16" stroke="#113445" opacity=".67" stroke-width="3" />
+                  <path d="M486 258h45" stroke="#88bcbd" opacity=".67" stroke-width="1" />
+                  <path d="M155 195h74" stroke="#113445" opacity=".67" stroke-width="2" />
+                  <path d="M204 185h10" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M220 189h17" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M211 193h24" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M202 197h31" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M218 201h38" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M209 205h45" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M200 209h52" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M216 213h14" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M207 217h21" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M198 221h28" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M214 225h35" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M205 229h42" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M196 233h49" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M212 237h11" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M203 241h18" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M194 245h25" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M210 249h32" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M201 253h39" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M192 257h46" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M208 261h53" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M199 265h15" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                  <path d="M190 269h22" stroke="#ffd8a7" stroke-width="2" opacity=".7" />
+                </g>
+                <path
+                  d="M294 191L314 180 335 174 340 166 396 160 413 164 455 151 488 168 500 165V206L451 200 400 210 380 194Z"
+                  fill="#142f41"
+                />
+                <g transform="translate(374,68)">
+                  <path id="nd-beam" d="M-10 3L-278-39 -275 30 -10 9Z" fill="url(#nd-glow)" />
+                  <path d="M-11 13H11L18 104H-18Z" fill="#f4e6d7" />
+                  <path d="M-13 36H13L15 54H-15ZM-16 74H16L17 92H-17Z" fill="#b75447" />
+                  <path d="M1 13H11L18 104H6Z" fill="#23334e" opacity=".35" />
+                  <path
+                    d="M-13-4L0-14 13-4ZM-16 12H16V18H-16ZM-2-20H1V-10H-2ZM-3 95H3V104H-3ZM-2 26H2V32H-2ZM-2 61H2V67H-2Z"
+                    fill="#102637"
+                  />
+                  <rect
+                    x="-10"
+                    y="-4"
+                    width="20"
+                    height="16"
+                    fill="#ffda87"
+                    stroke="#162f40"
+                    stroke-width="3"
+                  />
+                  <path d="M-16 11V6H16V11M-4-3V10M4-3V10" stroke="#142838" fill="none" />
+                </g>
+                <path d="M396 168V148H437V168Z" fill="#ebdac9" />
+                <path d="M391 148L404 137H431L443 148Z" fill="#9e4d40" />
+                <path d="M401 154h7v6h-7ZM413 154h7v6h-7Z" fill="#edac52" />
+                <path d="M257 270L292 249 345 243 376 222 412 228 486 202 500 207V270Z" fill="#0a2130" />
+                <rect width="500" height="270" fill="url(#nd-fade)" />
+              </svg>
+              <div>
+                <span>Filtered shutter time</span>
+                <strong id="nd-summary" aria-live="polite"></strong>
+                <span id="nd-detail"></span>
+              </div>
+            </div>
+            <div id="nd-stats"></div>
+            <section id="nd-timer">
+              <div class="nd-top">
+                <h2>Bulb timer</h2>
+                <label class="nd-check">
+                  <input type="checkbox" id="nd-sound" checked />
+                  Sound
+                </label>
+              </div>
+              <div id="nd-counter">
+                <output id="nd-clock" aria-live="off">00:00:00.0</output>
+                <div id="nd-phase" role="status"></div>
+              </div>
+              <progress id="nd-progress" max="1" value="0" aria-label="Exposure progress"></progress>
+              <div class="nd-top">
+                <label class="nd-check">
+                  Delay
+                  <select id="nd-delay">
+                    <option value="0">None</option>
+                    <option value="2">2 s</option>
+                    <option value="5">5 s</option>
+                    <option value="10">10 s</option>
+                  </select>
+                </label>
+                <div class="nd-top">
+                  <button id="nd-stop" disabled>Cancel</button>
+                  <button class="primary" id="nd-start">Start timer</button>
+                </div>
+              </div>
+              <p>
+                Operate your camera manually. Keep this tab visible and the screen awake. Background tabs can
+                delay alerts. Settings changes only affect the next timer.
+              </p>
+            </section>
+            <div id="nd-bracket"></div>
+          </div>
+        </div>
+        <section id="nd-zone">
+          <div>
+            <h2>Find a filter</h2>
+            <p>Choose a target shutter time for the final aperture and ISO. This replaces both filters.</p>
+          </div>
+          <label>
+            Target seconds
+            <input id="nd-target" type="text" value="30" maxlength="28" />
+          </label>
+          <div id="nd-advice" role="status"></div>
+          <button id="nd-apply">Use nearest stop</button>
+        </section>
+        <section id="nd-compare">
+          <div class="nd-top">
+            <h2>Filter comparison</h2>
+            <button id="nd-pin">Pin current setup</button>
+          </div>
+          <div id="nd-saved" hidden></div>
+          <p>Each row replaces the full stack. Choose a filter to apply it.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Stops</th>
+                <th>Factor</th>
+                <th>Density</th>
+                <th>Light through</th>
+                <th>Shutter</th>
+              </tr>
+            </thead>
+            <tbody id="nd-table"></tbody>
+          </table>
+        </section>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I calculate long exposures with an ND filter?</h2>
+          <p>
+            Meter a test shot without filters. Enter its shutter time, aperture and ISO. Select the filter
+            strength. At unchanged settings each full stop doubles the shutter time. With 10 stops, a 1/30
+            second reading becomes about 34.13 seconds.
+          </p>
+        </div>
+        <div>
+          <h2>How do stops, optical density and filter factors differ?</h2>
+          <p>
+            Stops are powers of two. Optical density is the base-10 logarithm of the exposure multiplier. A
+            nominal 10-stop filter is often labelled ND1000. Ten exact stops multiply exposure by 1,024. Enter
+            a factor of 1,000 or density 3 for exactly 1,000 times the test exposure.
+          </p>
+        </div>
+        <div>
+          <h2>How can I find the right filter for 30 seconds?</h2>
+          <p>
+            Set your final aperture and ISO, then enter 30 in Find a filter. The calculator shows the required
+            total stops and the time for the nearest whole stop. If the target is shorter than the unfiltered
+            exposure, try a wider aperture or higher ISO first.
+          </p>
+        </div>
+        <div>
+          <h2>Does the timer operate my camera?</h2>
+          <p>
+            No. Open and close the shutter yourself. The timer accepts exposures from one second to 24 hours.
+            An optional delay gives you time to get ready. Keep the device awake and the tab visible. Changing
+            light, actual filter strength and film reciprocity failure may require a different shutter time.
+          </p>
+        </div>
+        <div>
+          <h2>Does my photo leave this device?</h2>
+          <p>
+            The calculator reads supported EXIF tags locally with ExifReader. It does not upload your photo.
+            Confirm the imported shutter speed, aperture and ISO. Enter missing values manually. A field card
+            saves the calculated settings as a PNG.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/nd-filter-calculator">
+              MIT-licensed project
+            </a>
+            includes the exposure calculations, timer and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/nd-filter-calculator/">standalone edition</a>
+            or self-host the files with the shared styles and font. Use
+            <a href="https://photozonegraphy.com/tools/depth-of-field">Depth of Field Calculator</a>
+            to plan focus or inspect camera details with the
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

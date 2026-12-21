@@ -1,0 +1,11 @@
+# Long Exposure and ND Filter Calculator
+
+- Website edition https://photozonegraphy.com/tools/nd-filter-calculator
+- Standalone edition https://opensource.photozonegraphy.com/nd-filter-calculator/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/nd-filter-calculator
+
+Free tool for photographers to convert an unfiltered test shot into a long exposure. The first filter accepts stops, filter factor or optical density. Add a second filter in stops. Adjust aperture, ISO and brightness independently. Find the filter strength for a target time and compare shutter speeds across a range of filters.
+
+The timer supports one second to 24 hours with an optional delay and sound. The photographer operates the camera manually. Background tabs and device sleep can delay alerts. Test on location.
+
+Read shutter speed, aperture and ISO from supported EXIF data locally. Export a PNG field card, a CSV comparison table or a printout. The calculator requires no login. The illustrated water is a visual cue only.
