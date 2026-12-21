@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Private Text Redactor
+
+Added local text redaction with pattern matching, custom terms, replacement labels and review before export.
+
 ## Unreleased — PDF Redactor
 
 Added local PDF redaction with solid masks, text search, image-only rebuilding and per-page review.

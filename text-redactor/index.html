@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redact Personal Information from Text and Logs | PhotoZone</title>
+    <meta
+      name="description"
+      content="Remove emails, phone numbers, IP addresses, URLs and custom names from text locally. Review replacements before copying or downloading a plain text file."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/text-redactor/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Text redaction technical reference"
+      href="https://opensource.photozonegraphy.com/text-redactor/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/text-redactor/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Redact Personal Information from Text and Logs | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Remove emails, phone numbers, IP addresses, URLs and custom names from text locally. Review replacements before copying or downloading a plain text file."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/text-redactor/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Text redaction editor replacing contact details in a sample support ticket"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Redact Personal Information from Text and Logs | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Remove emails, phone numbers, IP addresses, URLs and custom names from text locally. Review replacements before copying or downloading a plain text file."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/text-redactor/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Private Text Redactor",
+            "url": "https://opensource.photozonegraphy.com/text-redactor/",
+            "description": "Remove emails, phone numbers, IP addresses, URLs and custom names from text locally. Review replacements before copying or downloading a plain text file.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/text-redactor/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "10 detection categories",
+              "Custom phrases",
+              "Consistent numbered labels",
+              "Per-match review",
+              "Local UTF-8 text export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Private Text Redactor",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/text-redactor",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/text-redactor/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/text-redactor/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I clean text before sharing it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paste a conversation, support ticket or log. Click a highlighted replacement to find the matching original. Add names, addresses or private phrases under custom terms. Read the full result and check the confirmation box before copying or downloading."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which details can the editor find?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The rules look for email addresses, phone numbers, long numbers, IP addresses, web links, @handles, numeric dates, UUIDs, secret fields and custom terms. Secret fields can cover an entire line. Names and street addresses need custom terms. Rules can miss unusual formats and flag harmless text."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do the numbered labels mean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Identical matches share a label within the current result, so conversations remain readable. To avoid showing which values recur, choose a single redaction label or solid blocks. Deleting matches can join words. Check the output in context."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I keep a particular match?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose it in Review matches and select Keep this match. Kept values appear in the output. Editing the source, custom terms or detection rules resets these exceptions. Hide original conceals the input and terms on screen. Use Clear all when finished."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the download contain?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The tool saves only the edited plain text as redacted.txt. It does not include a table of original values. Files must be UTF-8 text up to 1 MiB and 250,000 characters. Line endings may change. JSON, logs and CSV are handled as text, so check syntax before reuse."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the text uploaded or saved?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor runs in a sandboxed frame and keeps its working text in browser memory. It has no upload, account or saved draft. Clipboard history, downloaded files and browser extensions are outside the editor’s control. Redaction cannot guarantee anonymity. Review the remaining context before sharing."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Private Text Redactor",
+                "item": "https://opensource.photozonegraphy.com/text-redactor/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <script defer src="./editor.js?v=2"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/text-redactor">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/text-redactor">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Private Text Redactor</h1>
+          <p>Clean personal details from messages, reports and logs before sharing.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <iframe
+        id="text-editor"
+        title="Private text editor"
+        style="display: block; width: 100%; border: 1px solid #d6dfe6; border-radius: 11px; background: white"
+        height="800"
+        sandbox="allow-scripts allow-downloads"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I clean text before sharing it?</h2>
+          <p>
+            Paste a conversation, support ticket or log. Click a highlighted replacement to find the matching
+            original. Add names, addresses or private phrases under custom terms. Read the full result and
+            check the confirmation box before copying or downloading.
+          </p>
+        </div>
+        <div>
+          <h2>Which details can the editor find?</h2>
+          <p>
+            The rules look for email addresses, phone numbers, long numbers, IP addresses, web links,
+            @handles, numeric dates, UUIDs, secret fields and custom terms. Secret fields can cover an entire
+            line. Names and street addresses need custom terms. Rules can miss unusual formats and flag
+            harmless text.
+          </p>
+        </div>
+        <div>
+          <h2>What do the numbered labels mean?</h2>
+          <p>
+            Identical matches share a label within the current result, so conversations remain readable. To
+            avoid showing which values recur, choose a single redaction label or solid blocks. Deleting
+            matches can join words. Check the output in context.
+          </p>
+        </div>
+        <div>
+          <h2>Can I keep a particular match?</h2>
+          <p>
+            Choose it in Review matches and select Keep this match. Kept values appear in the output. Editing
+            the source, custom terms or detection rules resets these exceptions. Hide original conceals the
+            input and terms on screen. Use Clear all when finished.
+          </p>
+        </div>
+        <div>
+          <h2>What does the download contain?</h2>
+          <p>
+            The tool saves only the edited plain text as redacted.txt. It does not include a table of original
+            values. Files must be UTF-8 text up to 1 MiB and 250,000 characters. Line endings may change.
+            JSON, logs and CSV are handled as text, so check syntax before reuse.
+          </p>
+        </div>
+        <div>
+          <h2>Is the text uploaded or saved?</h2>
+          <p>
+            The editor runs in a sandboxed frame and keeps its working text in browser memory. It has no
+            upload, account or saved draft. Clipboard history, downloaded files and browser extensions are
+            outside the editor’s control. Redaction cannot guarantee anonymity. Review the remaining context
+            before sharing.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/text-redactor/">standalone editor</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/text-redactor">
+              MIT-licensed rules, editor and tests
+            </a>
+            . See the repository for self-hosting instructions and font licensing.
+          </p>
+        </div>
+        <div>
+          <h2>Redact other formats</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/pdf-redactor">PDF Redactor</a>
+            for documents or
+            <a href="https://photozonegraphy.com/tools/photo-redactor">Photo Redactor</a>
+            for screenshots and photos.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

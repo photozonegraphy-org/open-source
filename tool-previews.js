@@ -318,6 +318,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     ],
     "json-workbench": ["Paste API data", "Format JSON", "Compare values", "Copy patch"],
     "csv-cleaner": ["Open CSV files", "Match columns", "Remove duplicates", "Save clean data"],
+    "text-redactor": ["Paste text", "Find details", "Replace", "Copy result"],
     "text-diff": ["Open two files", "Find edits", "Choose revisions", "Save merged text"],
     "meeting-planner": ["Add cities", "Compare clocks", "Find a time", "Save event"],
     "flashcard-studio": ["Make cards", "Recall", "Check answer", "Review"] ,
@@ -2430,6 +2431,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       });
       scene+=label(37,176,"Merge")+label(142,176,"Clean")+label(257,176,"Save");
       route=[[0,58,40],[1,65,169,1],[2,138,98],[3.6,163,169,1],[5,116,114],[7,272,169,1]];
+    };
+    features["text-redactor"] = () => {
+      scene = rect(15, 8, 316, 137, "#eaf1f6", 6)
+        + rect(35, 21, 276, 109, "#fff", 4, "#cad5dd")
+        + text(106, 41, "SUPPORT TICKET", 11, "#116650");
+      ["Alex", "a@example.org", "192.0.2.1"].forEach((label, i) => {
+        const y = 60 + i * 25, start = 1 + .9 * i;
+        scene += text(80, y + 3, ["Name", "Email", "IP"][i], 11, "#536678")
+          + g(text(197, y + 3, label, 12), () => "translate(0 0)", () => 1-f(start, start+.35))
+          + g(rect(127, y-11, 140, 19, "#d3f2e6", 3) + text(197,y+3,["[TERM_1]", "[EMAIL_1]", "[IP_1]"][i], 12, "#065641"),
+            () => "translate(0 0)", () => f(start,start+.35));
+      });
+      scene += text(171,171,()=>t>4?"Copy result":t>1?"Replace details":"Paste text",13);
+      route = [[0,80,135],[1,186,60,1],[2,202,84,1],[3,168,110,1],[5,177,170,1],[7,260,150]];
     };
     features["text-diff"] = () => {
       scene=rect(30,8,142,144,"#edf3f7",5)+rect(178,8,142,144,"#edf3f7",5);

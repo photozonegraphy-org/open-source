@@ -1,0 +1,11 @@
+# PhotoZone Private Text Redactor
+
+- Website https://photozonegraphy.com/tools/text-redactor
+- Standalone https://opensource.photozonegraphy.com/text-redactor/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/text-redactor
+
+A free local browser editor for removing personal details from messages, notes, support tickets and logs before sharing. Accepts pasted text or one UTF-8 file up to 1 MiB and 250,000 UTF-16 code units. No document upload or saved project.
+
+Rules cover emails, phone numbers, long numbers, IP addresses, web links, handles, numeric dates, UUIDs, common secret fields and up to 60 custom terms. Select a phrase to mark repeated occurrences. Compare the original and edited text and review each match. Copy or save the reviewed plain text as redacted.txt.
+
+Rules can miss sensitive details. Add names and private project details manually. Inspect context and any kept matches. Numbered labels indicate repeated values. The editor does not guarantee anonymity or preserve structured file syntax.

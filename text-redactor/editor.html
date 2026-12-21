@@ -1,0 +1,104 @@
+<section id="lm" aria-label="Private text redaction">
+  <div class="lm-bar">
+    <button class="primary" id="open">Open text file</button>
+    <input type="file" id="file" hidden accept=".txt,.log,.csv,.md,.json,.tsv,.xml,text/plain" />
+    <button id="demo">Example</button>
+    <button id="clear">Clear all</button>
+    <span class="lm-gap"></span>
+    <button id="hide" aria-pressed="false">Hide original</button>
+    <button id="copy" disabled>Copy result</button>
+    <button class="primary" id="save" disabled>Download TXT</button>
+  </div>
+  <div class="grid">
+    <div class="workspace">
+      <div id="panels">
+        <section id="original">
+          <div class="bar">
+            <h2>Original</h2>
+            <small id="chars"></small>
+          </div>
+          <textarea
+            id="input"
+            aria-label="Original text"
+            placeholder="Paste a message, support ticket or log here…"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            dir="auto"
+          ></textarea>
+          <div class="tail"><button id="mark" disabled>Hide selected text everywhere</button></div>
+        </section>
+        <section id="result">
+          <div class="bar">
+            <h2>Redacted copy</h2>
+            <small id="summary"></small>
+          </div>
+          <pre id="preview" tabindex="0" aria-label="Redacted plain text" dir="auto"></pre>
+          <div class="tail">
+            <label>
+              Replace with
+              <select id="mode">
+                <option value="labels">Numbered labels</option>
+                <option value="plain">[REDACTED]</option>
+                <option value="blocks">Solid blocks</option>
+                <option value="remove">Delete matches</option>
+              </select>
+            </label>
+          </div>
+        </section>
+      </div>
+      <section id="review">
+        <div class="lm-row">
+          <h2>Review matches</h2>
+          <span class="lm-gap"></span>
+          <select id="jump" aria-label="Choose a match"></select>
+          <button id="prev" aria-label="Previous match">←</button>
+          <button id="next" aria-label="Next match">→</button>
+        </div>
+        <div class="lm-row">
+          <strong id="which"></strong>
+          <span class="lm-gap"></span>
+          <button id="toggle">Keep this match</button>
+          <button id="restore">Redact all again</button>
+        </div>
+        <p id="warning"></p>
+        <label class="lm-check">
+          <input type="checkbox" id="approve" />
+          I checked the entire result for missed details.
+        </label>
+      </section>
+    </div>
+    <aside>
+      <section>
+        <div class="bar">
+          <h2>Look for</h2>
+          <button id="all">Enable all</button>
+        </div>
+        <div id="types"></div>
+        <p>
+          Secret fields cover the entire line, including values after a password, token or authorization
+          label.
+        </p>
+      </section>
+      <section id="custom">
+        <label for="terms">Names and custom phrases</label>
+        <textarea
+          id="terms"
+          rows="4"
+          placeholder="One term per line"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          autocorrect="off"
+        ></textarea>
+        <label class="lm-check">
+          <input type="checkbox" id="exact" />
+          Match case for custom terms
+        </label>
+        <p>Include names, addresses and private project details. Up to 60 terms.</p>
+      </section>
+    </aside>
+  </div>
+  <div id="status" role="status">Starting editor…</div>
+</section>
