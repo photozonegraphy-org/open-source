@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Music Box
+
+Added Photo Music Box with an editable melody grid, local synthesis and WAV, MIDI and PNG exports.
+
 ## Unreleased — Photo Kaleidoscope Studio
 
 Added Photo Kaleidoscope Studio with mirrored photo patterns, live controls, reusable recipes and still, GIF and video exports.

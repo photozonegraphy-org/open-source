@@ -1,0 +1,11 @@
+# Photo Music Box by PhotoZone Graphy
+
+> Free image-to-music tool for making editable melodies from the colors, light and contrast in a photo.
+
+- [Website](https://photozonegraphy.com/tools/photo-music-box)
+- [Standalone instrument](https://opensource.photozonegraphy.com/photo-music-box/)
+- [Source, documentation and tests](https://github.com/photozonegraphy-org/open-source/tree/main/photo-music-box)
+
+Use a movable strip to scan the image in four directions. Choose among six synthesized instruments, eight scales, twelve keys and three octave settings. Set 16, 32, 48 or 64 steps and 50–180 BPM. Adjust note density, bass, drums, swing and echo. Edit individual notes and rests with a pointer or keyboard.
+
+Download a 44.1 kHz mono WAV, a standard MIDI sequence or a PNG combining the photo and melody grid. MIDI playback depends on the receiving instrument and excludes echo. User photos are processed locally without a model or audio sample download. The example images are served by PhotoZone. Still image limits are 40 MiB and 48 megapixels.

@@ -96,6 +96,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
     "photo-kaleidoscope": ["Open photo", "Set mirrors", "Twist", "Loop GIF"],
+    "photo-music-box": ["Open photo", "Read color", "Play notes", "Save WAV"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1142,6 +1143,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         + label(264, 93, "Spiral") + range(222, 113, 100, () => f(3, 6))
         + rect(222, 138, 100, 30, "#006c55") + text(272, 158, "Loop GIF", 12, "#fff");
       route = [[0, 240, 59], [2, 321, 59, 1], [3, 222, 113], [5, 296, 113, 1], [7, 271, 156, 1], [8, 276, 161]];
+    };
+    features["photo-music-box"] = () => {
+      const scan = () => f(1, 7);
+      scene = rect(15, 5, 316, 145, "#102338", 6)
+        + rect(24, 13, 298, 59, "#78c9ef", 2)
+        + dot(241, 32, 13, "#ffe59e")
+        + path("M24 72V57L86 22L140 54L175 36L223 62L285 40L322 60V72Z", "none", 0, "#266477")
+        + path("M24 72V65L102 48L167 67L238 50L322 69V72Z", "none", 0, "#25866d");
+      [0, 2, 4, 5, 3, 2, 1, 3, 0, 2, 4, 2, 5, 3, 2, 0].forEach((n, i) => {
+        scene += rect(26 + 18.5*i, 134 - n * 10, 15, 7,
+          () => i <= 16 * scan() ? "#82efd0" : "#33516d", 1);
+      });
+      scene += rect(() => 24 + 294 * scan(), 13, 3, 129, "#fff", 1)
+        + label(40, 174, "Play") + range(88, 170, 145, scan)
+        + text(277, 174, () => t > 7 ? "WAV" : "96 BPM");
+      route = [[0, 30, 46], [1, 39, 171, 1], [2, 68, 54], [6, 278, 47], [8, 279, 173, 1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

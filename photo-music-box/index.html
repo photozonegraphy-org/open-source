@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photo Music Box | Turn a Photo into Music, WAV & MIDI | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn colors, light and contrast into music. Play your photo, edit its melody and save a WAV, MIDI file or illustrated photo score. Free, private and browser-based."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-music-box/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo music reference"
+      href="https://opensource.photozonegraphy.com/photo-music-box/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-music-box/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Photo Music Box | Turn a Photo into Music, WAV & MIDI | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn colors, light and contrast into music. Play your photo, edit its melody and save a WAV, MIDI file or illustrated photo score. Free, private and browser-based."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/photo-music-box/preview.png" />
+    <meta property="og:image:alt" content="Photo Music Box with a lake, color strip and melody grid" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Photo Music Box | Turn a Photo into Music, WAV & MIDI | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn colors, light and contrast into music. Play your photo, edit its melody and save a WAV, MIDI file or illustrated photo score. Free, private and browser-based."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/photo-music-box/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Music Box",
+            "url": "https://opensource.photozonegraphy.com/photo-music-box/",
+            "description": "Turn colors, light and contrast into music. Play your photo, edit its melody and save a WAV, MIDI file or illustrated photo score. Free, private and browser-based.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-music-box/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Photo sonification by brightness, hue or contrast",
+              "6 instruments, 8 scales and 12 keys",
+              "16 to 64 steps",
+              "Editable melody grid",
+              "Bass, drums, swing and echo",
+              "WAV, MIDI and illustrated PNG downloads"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Music Box",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-music-box",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/photo-music-box/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-music-box/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I turn an image into music?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a still photo and press Play. Drag across the photo to move the sampled strip. Each step reads one slice. Brighter areas play higher notes by default. Try Hue or Contrast for a different interpretation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I change the melody?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose an instrument, key and scale. Click a cell in the note grid to set the pitch or click an active note to leave a rest. Add drums, bass, swing or echo. The Remix button changes musical settings and keeps your manual notes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use the music in a video or music editor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download WAV for the sound you hear at full export level. Choose MIDI for editable note timing, pitches, instruments and tempo. Your music software supplies the sounds. Echo is part of WAV only. The PNG photo score combines the image with its melody grid."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my photo uploaded or stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor reads your photo in this browser and synthesizes audio locally. It does not upload or persist your photo. The bundled examples load from PhotoZone. No music samples or AI models are downloaded."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Music Box",
+                "item": "https://opensource.photozonegraphy.com/photo-music-box/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-music-box">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-music-box">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Music Box</h1>
+          <p>Play the colors in your photo. Move the scan line, edit the notes and save your tune.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo Music Box">
+        <div class="lm-bar">
+          <button id="mb-open" class="primary">Open photo</button>
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" id="mb-file" hidden />
+          <select id="mb-example" aria-label="Example photo">
+            <option value="">Examples</option>
+            <option value="0">Moraine Lake</option>
+            <option value="1">Butterfly</option>
+            <option value="2">Delicate Arch</option>
+            <option value="3">Grand Central</option>
+          </select>
+          <button id="mb-random">Remix</button>
+          <button id="mb-reset">Reset</button>
+          <span class="lm-gap"></span>
+          <select id="mb-format" aria-label="Download format">
+            <option value="wav">WAV audio</option>
+            <option value="mid">MIDI sequence</option>
+            <option value="png">Photo score · PNG</option>
+          </select>
+          <button id="mb-download" class="primary" disabled>Download</button>
+        </div>
+        <div class="mb-layout">
+          <div class="mb-main">
+            <div class="mb-player lm-row">
+              <button id="mb-play" disabled>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path id="mb-icon" d="M3 1v14L15 8Z" />
+                </svg>
+                <span id="mb-label">Play</span>
+              </button>
+              <button id="mb-stop" aria-label="Stop and rewind" title="Stop">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                  <rect x="1" y="1" width="12" height="12" rx="1" />
+                </svg>
+              </button>
+              <label class="lm-check">
+                <input id="mb-loop" type="checkbox" checked />
+                Loop
+              </label>
+              <input id="mb-seek" type="range" min="0" max="1000" value="0" aria-label="Playhead" />
+              <output id="mb-clock">0:00</output>
+              <label class="lm-row">
+                Volume
+                <input id="mb-volume" type="range" min="0" max="100" value="55" />
+              </label>
+            </div>
+            <div id="mb-stage">
+              <div id="mb-image">
+                <canvas
+                  id="mb-view"
+                  width="640"
+                  height="420"
+                  tabindex="0"
+                  aria-label="Move the sampled strip by clicking or using arrow keys"
+                ></canvas>
+                <div id="mb-region"><div id="mb-line"></div></div>
+              </div>
+            </div>
+            <div class="lm-row mb-meta">
+              <b id="mb-name"></b>
+              <span class="lm-gap"></span>
+              <span id="mb-color"></span>
+              <span id="mb-note"></span>
+            </div>
+            <div class="lm-row mb-rollhead">
+              <h2>Melody</h2>
+              <span id="mb-summary"></span>
+              <span class="lm-gap"></span>
+              <button id="mb-undo" disabled>Undo note</button>
+              <button id="mb-revert" disabled>Restore notes</button>
+            </div>
+            <div id="mb-scroll">
+              <div id="mb-wrap">
+                <canvas
+                  id="mb-roll"
+                  width="960"
+                  height="246"
+                  tabindex="0"
+                  aria-label="Melody editor. Use arrows to move, Enter to place a note and Delete for a rest."
+                ></canvas>
+                <div id="mb-cursor"></div>
+              </div>
+            </div>
+            <p class="mb-help">
+              Click the photo to move the scan. Click the grid to place a note, click it again for a rest. Use
+              arrows and Enter for keyboard editing.
+            </p>
+          </div>
+          <aside id="mb-controls">
+            <section>
+              <h2>Sound</h2>
+              <label>
+                Style
+                <select id="mb-preset"></select>
+              </label>
+              <label>
+                Instrument
+                <select id="mb-voice"></select>
+              </label>
+              <div class="mb-pair">
+                <label>
+                  Key
+                  <select id="mb-root"></select>
+                </label>
+                <label>
+                  Octave
+                  <select id="mb-octave">
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Scale
+                <select id="mb-scale"></select>
+              </label>
+              <label class="mb-range">
+                Tempo
+                <output id="mb-tempo-out"></output>
+                <input type="range" id="mb-tempo" min="50" max="180" />
+              </label>
+            </section>
+            <section>
+              <h2>Photo scan</h2>
+              <div class="mb-pair">
+                <label>
+                  Pitch from
+                  <select id="mb-mode">
+                    <option value="light">Brightness</option>
+                    <option value="color">Hue</option>
+                    <option value="edge">Contrast</option>
+                  </select>
+                </label>
+                <label>
+                  Direction
+                  <select id="mb-direction">
+                    <option value="right">Right →</option>
+                    <option value="left">Left ←</option>
+                    <option value="down">Down ↓</option>
+                    <option value="up">Up ↑</option>
+                  </select>
+                </label>
+              </div>
+              <label class="mb-range">
+                Scan position
+                <output id="mb-position-out"></output>
+                <input type="range" id="mb-position" min="0" max="100" />
+              </label>
+              <label class="mb-range">
+                Strip width
+                <output id="mb-band-out"></output>
+                <input type="range" id="mb-band" min="1" max="100" />
+              </label>
+              <label class="mb-range">
+                Note density
+                <output id="mb-density-out"></output>
+                <input type="range" id="mb-density" min="0" max="100" />
+              </label>
+              <div class="lm-row">
+                <label class="lm-check">
+                  <input id="mb-normalize" type="checkbox" />
+                  Stretch range
+                </label>
+                <label class="lm-check">
+                  <input id="mb-flip" type="checkbox" />
+                  Invert pitch
+                </label>
+              </div>
+              <label>
+                Length
+                <select id="mb-steps">
+                  <option value="16">2 bars · 16 steps</option>
+                  <option value="32">4 bars · 32 steps</option>
+                  <option value="48">6 bars · 48 steps</option>
+                  <option value="64">8 bars · 64 steps</option>
+                </select>
+              </label>
+            </section>
+            <section>
+              <h2>Arrangement</h2>
+              <label class="mb-range">
+                Bass
+                <output id="mb-bass-out"></output>
+                <input type="range" id="mb-bass" min="0" max="100" />
+              </label>
+              <label class="mb-range">
+                Drums
+                <output id="mb-beat-out"></output>
+                <input type="range" id="mb-beat" min="0" max="100" />
+              </label>
+              <label class="mb-range">
+                Swing
+                <output id="mb-swing-out"></output>
+                <input type="range" id="mb-swing" min="0" max="40" />
+              </label>
+              <label class="mb-range">
+                Echo
+                <output id="mb-echo-out"></output>
+                <input type="range" id="mb-echo" min="0" max="60" />
+              </label>
+              <p>
+                Manual notes stay in their step and scale position across changes. Reset or open a new photo
+                to start fresh.
+              </p>
+            </section>
+          </aside>
+        </div>
+        <div id="mb-message" role="status">Opening example photo…</div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I turn an image into music?</h2>
+          <p>
+            Open a still photo and press Play. Drag across the photo to move the sampled strip. Each step
+            reads one slice. Brighter areas play higher notes by default. Try Hue or Contrast for a different
+            interpretation.
+          </p>
+        </div>
+        <div>
+          <h2>How can I change the melody?</h2>
+          <p>
+            Choose an instrument, key and scale. Click a cell in the note grid to set the pitch or click an
+            active note to leave a rest. Add drums, bass, swing or echo. The Remix button changes musical
+            settings and keeps your manual notes.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use the music in a video or music editor?</h2>
+          <p>
+            Download WAV for the sound you hear at full export level. Choose MIDI for editable note timing,
+            pitches, instruments and tempo. Your music software supplies the sounds. Echo is part of WAV only.
+            The PNG photo score combines the image with its melody grid.
+          </p>
+        </div>
+        <div>
+          <h2>Is my photo uploaded or stored?</h2>
+          <p>
+            The editor reads your photo in this browser and synthesizes audio locally. It does not upload or
+            persist your photo. The bundled examples load from PhotoZone. No music samples or AI models are
+            downloaded.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Open a still JPEG, PNG, WebP or supported AVIF up to 40 MiB and 48 megapixels. The scan uses a
+            reduced copy and composites transparency over a dark background. A four-beat bar contains eight
+            steps. Playback volume affects monitoring only.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-music-box">
+              MIT-licensed project
+            </a>
+            includes the image scanner, synthesizer, MIDI writer and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/photo-music-box/">standalone edition</a>
+            or self-host the files with the shared styles, font and example photos. Try
+            <a href="https://photozonegraphy.com/tools/photo-kaleidoscope">Photo Kaleidoscope Studio</a>
+            or
+            <a href="https://photozonegraphy.com/tools/photo-mosaic">Photo Mosaic</a>
+            for more creative edits.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
