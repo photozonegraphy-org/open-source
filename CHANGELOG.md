@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Flow Studio
+
+Added Photo Flow Studio with local motion brushes, three loop effects, multilingual controls and video, GIF and PNG downloads.
+
 ## Unreleased — Photo Jigsaw
 
 Added Photo Jigsaw with illustrated scenes, custom photos, printable puzzle sheets and playable offline HTML downloads.

@@ -1,0 +1,12 @@
+# Photo Flow Studio
+
+- Website https://photozonegraphy.com/tools/photo-flow-studio
+- Standalone https://opensource.photozonegraphy.com/photo-flow-studio/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/photo-flow-studio
+
+Free browser photo animation editor for water, cloud and fabric effects. English, Simplified Chinese and Spanish controls. Draw motion arrows and paint freeze, unfreeze and erase masks. View the motion map, adjust travel, reverse direction, scrub the timeline or reuse JSON motion settings without the picture. Uses local pixel displacement with a fixed camera. For 2.5D camera motion see PhotoZone Depth Motion Studio.
+
+- 简体中文：为照片中的水面、云层或布料添加循环动画，冻结需要保持静止的区域。
+- Español — Anima el agua, las nubes o las telas de una foto. Dibuja flechas y congela los detalles que deben permanecer fijos.
+
+Uses browser memory without a photo upload. Maximum input 32 MiB and 64 MP. GIF up to 640 px and 20 fps. MP4 or WebM up to 1600 px when supported by the browser. PNG exports a single frame. Loops last 1 to 8 seconds. No automatic subject detection or generative reconstruction.

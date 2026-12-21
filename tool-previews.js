@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
+    "photo-flow-studio": ["Open photo", "Draw motion", "Freeze", "Save loop"],
     "photo-jigsaw": ["Pick photo", "Find edges", "Place pieces", "Play offline"],
     "photo-kaleidoscope": ["Open photo", "Set mirrors", "Twist", "Loop GIF"],
     "photo-music-box": ["Open photo", "Read color", "Play notes", "Save WAV"],
@@ -1134,6 +1135,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(43, 172, "Collect") + range(96, 168, 134, () => f(1, 6))
         + text(276, 172, () => Math.floor(3*f(1,4)) + " sets");
       route = [[0, 40, 27], [1, 86, 40, 1], [2, 86, 77, 1], [3, 86, 120, 1], [5, 260, 114], [7, 271, 170, 1], [8, 278, 166]];
+    };
+    features["photo-flow-studio"] = () => {
+      scene = rect(15, 8, 315, 140, "#a4dbf7", 6) + rect(15, 82, 315, 66, "#176984", 2)
+        + rect(233, 20, 39, 39, "#ffdb75", 20);
+      for (let i = 0; i < 11; i++) {
+        const h = 14 + 36*Math.abs(Math.sin(i*5));
+        scene += rect(15+i*28, 82-h, 35, h, "#286052", 4);
+      }
+      for (let i = 0; i < 22; i++) {
+        const x=30+(i*53)%246;
+        scene += g(rect(0,0,20+i%5*4,3,"#a1e4e2",2),
+          ()=>"translate("+(x+f(1,2)*12*Math.sin(t*4+i))+" "+(88+i*13%55)+")");
+      }
+      scene += g(rect(70,112,157,4,"#ffe097",2)+text(227,121,"➜",23,"#ffe097"),()=>"translate(0 0)",()=>f(0,1)-f(3,4));
+      scene += text(171,174,()=>t<2?"Draw motion":t<5?"Water ripples":"Save loop",13);
+      route = [[0,70,114],[2,229,114,1],[4,274,72],[6,191,174,1]];
     };
     features["photo-jigsaw"] = () => {
       scene = rect(22, 8, 302, 138, "#132f41", 6);

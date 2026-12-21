@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photo Flow Studio | Animate a Still Photo into a Loop | PhotoZone</title>
+    <meta
+      name="description"
+      content="Animate water, skies and fabric in a still photo. Paint motion arrows, freeze details and export a looping GIF, MP4, WebM or PNG in your browser for free."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-flow-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo animation technical reference"
+      href="https://opensource.photozonegraphy.com/photo-flow-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-flow-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Photo Flow Studio | Animate a Still Photo into a Loop | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Animate water, skies and fabric in a still photo. Paint motion arrows, freeze details and export a looping GIF, MP4, WebM or PNG in your browser for free."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-flow-studio/preview.png"
+    />
+    <meta property="og:image:alt" content="Motion arrows on the reflections at Moraine Lake" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Photo Flow Studio | Animate a Still Photo into a Loop | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Animate water, skies and fabric in a still photo. Paint motion arrows, freeze details and export a looping GIF, MP4, WebM or PNG in your browser for free."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-flow-studio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Flow Studio",
+            "url": "https://opensource.photozonegraphy.com/photo-flow-studio/",
+            "description": "Animate water, skies and fabric in a still photo. Paint motion arrows, freeze details and export a looping GIF, MP4, WebM or PNG in your browser for free.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-flow-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "zh-Hans", "es"],
+            "featureList": [
+              "Local photo animation",
+              "Motion arrows",
+              "Freeze and unfreeze brush",
+              "Ripple, flow and sway loops",
+              "Live preview and timeline",
+              "MP4, WebM, GIF and PNG export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Flow Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-flow-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/photo-flow-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-flow-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I animate part of a photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, drop or paste a photo. Draw a motion arrow in the direction of travel. Drag Freeze over rocks, buildings or faces that should stay still. See the result live and switch off Show edits to hide the guides."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which effect should I choose?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Continuous flow blends two moving copies for clouds and streams. Water ripples varies displacement across the image for reflections. Sway moves back and forth for cloth or foliage. Use a smaller travel distance near detailed edges to reduce ghosting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I animate water without moving the shoreline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with Water, which moves the lower part of the frame. Paint Freeze over the shoreline. These presets use fixed regions, so check the preview and adapt them to your picture. The tool animates existing pixels and cannot reconstruct hidden detail."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I reuse my edits on another photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save preset downloads your strokes, freeze mask instructions, direction, motion style, duration and travel settings as JSON. Open another photo and load the preset. Positions scale to the new frame. Use Motion map to check the affected areas."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I save a looping GIF or video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a format, size and frame rate, then download one cycle. GIF repeats automatically. Enable repeat in your player for MP4 or WebM. Video encoding depends on browser support. GIF is limited to 640 px and 20 fps. PNG saves the current animation frame. Guides stay out of exports."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does my picture leave my device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor processes your photo in browser memory. No account, model download or photo upload is required. Reloading or opening another image clears the edits. JPEG, PNG and WebP are recommended. Inputs are limited to 32 MiB and 64 megapixels. Working images are limited to 1920 pixels on the long side. Transparency is flattened on white."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does this differ from Depth Motion Studio?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Photo Flow animates hand-selected regions while the camera stays fixed. Depth Motion Studio uses a depth map for camera movement and perspective. Try it for an interactive parallax scene."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Flow Studio",
+                "item": "https://opensource.photozonegraphy.com/photo-flow-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./flow.css?v=1" />
+    <script defer src="../depth-motion-studio/src/export.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-flow-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-flow-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Flow Studio</h1>
+          <p>Draw motion into a still photo. Keep the rest perfectly still.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="flow" aria-label="Photo Flow Studio">
+        <div id="fl-work">
+          <div class="fbar">
+            <button class="primary" id="fl-open" data-key="open">Open photo</button>
+            <input
+              hidden
+              id="fl-file"
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/avif,image/bmp"
+            />
+            <button id="fl-example" data-key="lake">Lake example</button>
+            <strong id="fl-name" data-key="drop">Drop or paste a photo here</strong>
+            <span class="lm-gap"></span>
+            <button id="fl-undo" data-key="undo">Undo</button>
+            <button id="fl-redo" data-key="redo">Redo</button>
+            <button id="fl-clear" data-key="clear">Clear edits</button>
+            <select id="fl-lang" aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh">简体中文</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+          <div class="f-layout">
+            <div class="f-view">
+              <div class="f-stage" id="fl-stage">
+                <div class="f-image">
+                  <canvas id="fl-c" width="800" height="600"></canvas>
+                  <canvas id="fl-overlay" width="800" height="600" aria-label="Motion brush"></canvas>
+                </div>
+              </div>
+              <div class="fbar f-play">
+                <button id="fl-toggle" data-key="pause">Pause</button>
+                <input type="range" id="fl-pos" min="0" max="1000" value="0" aria-label="Playback position" />
+                <output id="fl-time"></output>
+                <label>
+                  <input type="checkbox" id="fl-original" />
+                  <span data-key="original">Original</span>
+                </label>
+                <label>
+                  <input type="checkbox" id="fl-marks" checked />
+                  <span data-key="marks">Show edits</span>
+                </label>
+              </div>
+              <div class="f-meters">
+                <label>
+                  <input type="checkbox" id="fl-map" />
+                  <span data-key="map">Motion map</span>
+                </label>
+                <span id="fl-resolution"></span>
+                <span>
+                  <b><span data-key="region">Moving area</span></b>
+                  <span id="fl-area"></span>
+                </span>
+              </div>
+              <div class="f-output">
+                <h2><span data-key="export">Export</span></h2>
+                <div class="f-export">
+                  <label>
+                    <span data-key="format">Format</span>
+                    <select id="fl-format">
+                      <option value="MP4">MP4</option>
+                      <option value="WebM">WebM</option>
+                      <option>GIF</option>
+                      <option value="PNG" data-key="frame">PNG · current frame</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span data-key="res">Long edge</span>
+                    <select id="fl-max">
+                      <option>480</option>
+                      <option>640</option>
+                      <option>960</option>
+                      <option selected>1280</option>
+                      <option>1600</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span data-key="fps">Frames per second</span>
+                    <select id="fl-fps">
+                      <option>12</option>
+                      <option>15</option>
+                      <option>20</option>
+                      <option selected>24</option>
+                      <option>30</option>
+                    </select>
+                  </label>
+                  <button class="primary" id="fl-download" data-key="save">Download</button>
+                </div>
+                <div class="f-meta">
+                  <strong id="fl-plan"></strong>
+                  <small>
+                    <span data-key="assist">
+                      GIF is limited to 640 px and 20 fps. Video support depends on your browser.
+                    </span>
+                  </small>
+                </div>
+              </div>
+            </div>
+            <aside>
+              <section>
+                <h2><span data-key="panel">Paint motion</span></h2>
+                <div class="f-tools">
+                  <button data-tool="arrow" data-key="arrow">Motion arrow</button>
+                  <button data-tool="hold" data-key="hold">Freeze</button>
+                  <button data-tool="release" data-key="release">Unfreeze</button>
+                  <button data-tool="erase" data-key="erase">Erase motion</button>
+                </div>
+                <p id="fl-tip" data-key="draw">
+                  Drag an arrow along the direction of motion. Radius controls how far it reaches.
+                </p>
+                <label>
+                  <span data-key="size">Brush radius</span>
+                  <output id="fl-rv"></output>
+                  <input id="fl-radius" type="range" min="2" max="40" value="12" />
+                </label>
+              </section>
+              <section>
+                <h2><span data-key="quick">Quick start</span></h2>
+                <div class="f-presets">
+                  <button id="fl-water" data-key="water">Water</button>
+                  <button id="fl-sky" data-key="sky">Sky</button>
+                  <button id="fl-wind" data-key="wind">Breeze</button>
+                </div>
+                <p><span data-key="preset">Presets replace the strokes. Undo restores them.</span></p>
+              </section>
+              <section>
+                <h2><span data-key="motion">Loop settings</span></h2>
+                <select id="fl-mode" aria-label="Motion style">
+                  <option value="flow" data-key="flow">Continuous flow</option>
+                  <option value="wave" data-key="wave">Water ripples</option>
+                  <option value="swing" data-key="swing">Sway</option>
+                </select>
+                <label>
+                  <span data-key="strength">Travel</span>
+                  <output id="fl-av"></output>
+                  <input id="fl-amount" type="range" min="0" max="16" value="6" step=".5" />
+                </label>
+                <label>
+                  <span data-key="duration">Duration</span>
+                  <output id="fl-dv"></output>
+                  <input id="fl-seconds" type="range" min="1" max="8" value="3" />
+                </label>
+                <label>
+                  <input type="checkbox" id="fl-reverse" />
+                  <span data-key="reverse">Reverse</span>
+                </label>
+              </section>
+              <section>
+                <h2 data-key="recipe">Motion presets</h2>
+                <div class="f-tools">
+                  <button id="fl-saveRecipe" data-key="saveRecipe">Save preset</button>
+                  <button id="fl-loadRecipe" data-key="loadRecipe">Load preset</button>
+                </div>
+                <input id="fl-json" type="file" hidden accept=".json,application/json" />
+                <p data-key="recipeHint">
+                  Reuse your strokes and settings on another photo. The JSON file contains no image.
+                </p>
+              </section>
+            </aside>
+          </div>
+        </div>
+        <div class="fbar f-bottom">
+          <span id="fl-status" role="status"></span>
+          <progress id="fl-progress" hidden max="1"></progress>
+          <button id="fl-cancel" hidden data-key="cancel">Cancel</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I animate part of a photo?</h2>
+          <p>
+            Open, drop or paste a photo. Draw a motion arrow in the direction of travel. Drag Freeze over
+            rocks, buildings or faces that should stay still. See the result live and switch off Show edits to
+            hide the guides.
+          </p>
+        </div>
+        <div>
+          <h2>Which effect should I choose?</h2>
+          <p>
+            Continuous flow blends two moving copies for clouds and streams. Water ripples varies displacement
+            across the image for reflections. Sway moves back and forth for cloth or foliage. Use a smaller
+            travel distance near detailed edges to reduce ghosting.
+          </p>
+        </div>
+        <div>
+          <h2>Can I animate water without moving the shoreline?</h2>
+          <p>
+            Start with Water, which moves the lower part of the frame. Paint Freeze over the shoreline. These
+            presets use fixed regions, so check the preview and adapt them to your picture. The tool animates
+            existing pixels and cannot reconstruct hidden detail.
+          </p>
+        </div>
+        <div>
+          <h2>Can I reuse my edits on another photo?</h2>
+          <p>
+            Save preset downloads your strokes, freeze mask instructions, direction, motion style, duration
+            and travel settings as JSON. Open another photo and load the preset. Positions scale to the new
+            frame. Use Motion map to check the affected areas.
+          </p>
+        </div>
+        <div>
+          <h2>How do I save a looping GIF or video?</h2>
+          <p>
+            Choose a format, size and frame rate, then download one cycle. GIF repeats automatically. Enable
+            repeat in your player for MP4 or WebM. Video encoding depends on browser support. GIF is limited
+            to 640 px and 20 fps. PNG saves the current animation frame. Guides stay out of exports.
+          </p>
+        </div>
+        <div>
+          <h2>Does my picture leave my device?</h2>
+          <p>
+            The editor processes your photo in browser memory. No account, model download or photo upload is
+            required. Reloading or opening another image clears the edits. JPEG, PNG and WebP are recommended.
+            Inputs are limited to 32 MiB and 64 megapixels. Working images are limited to 1920 pixels on the
+            long side. Transparency is flattened on white.
+          </p>
+        </div>
+        <div>
+          <h2>How does this differ from Depth Motion Studio?</h2>
+          <p>
+            Photo Flow animates hand-selected regions while the camera stays fixed. Depth Motion Studio uses a
+            depth map for camera movement and perspective. Try it for an interactive parallax scene.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/photo-flow-studio/">standalone editor</a>
+            , inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-flow-studio">
+              MIT-licensed motion engine and tests
+            </a>
+            or self-host it with the shared encoder and styles. The sample shows Moraine Lake by Gorgo.
+            <a href="https://opensource.photozonegraphy.com/depth-motion-studio/THIRD_PARTY_NOTICES.md">
+              Credits and dependency licenses
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Explore other animation tools</h2>
+          <p>
+            Move through a still scene in
+            <a href="https://photozonegraphy.com/tools/depth-motion-studio">Depth Motion Studio</a>
+            or build a spinning pattern in
+            <a href="https://photozonegraphy.com/tools/photo-kaleidoscope">Photo Kaleidoscope Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
