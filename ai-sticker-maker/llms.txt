@@ -1,0 +1,9 @@
+# AI Photo Sticker Studio by PhotoZone Graphy
+
+- [Website](https://photozonegraphy.com/tools/ai-sticker-maker)
+- [Standalone sticker maker](https://opensource.photozonegraphy.com/ai-sticker-maker/)
+- [Source, tests and licenses](https://github.com/photozonegraphy-org/open-source/tree/main/ai-sticker-maker)
+
+Free browser photo sticker maker for people, pets, products and transparent artwork. Optional on-device U²-NetP and MODNet models isolate objects and people. The editor also supports manual mask painting, grayscale mask import, eight styles, double outlines, gradients and transparent PNG or WebP export up to 3,072 px.
+
+Keep up to 12 design copies on one sheet, with optional repeating and trimming guides. Save a PDF or sheet PNG for A4, A5, US Letter or 4 × 6 inch paper. The artwork is raster and has no vector cutting path. Input limits include 24 MP and 40 MiB. Editing runs locally. Website Save to Cloud sends the selected single sticker on request. Download the sheet before leaving.

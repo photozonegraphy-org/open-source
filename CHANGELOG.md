@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI Photo Sticker Studio
+
+Added a sticker maker with local AI selection, distance-based outlines, transparent PNG and WebP downloads and multi-design PDF sheets.
+
 ## Unreleased — AI Pop-Out Photo Studio
 
 Added a pop-out photo editor with local AI masks, adjustable frames, directional reveals, custom backdrops and separate PNG layers.

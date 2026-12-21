@@ -98,6 +98,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-depth-type": ["Open photo", "AI depth", "Move text", "Save poster"],
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
+    "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
     "ai-photo-relight": ["Open photo", "Estimate depth", "Move light", "Save photo"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
@@ -1154,6 +1155,23 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
           ()=>"translate("+(27+slide())+" -6)")
         +text(172,170,()=>t>4?"Export PNG layers":"AI subject mask",13);
       route=[[0,68,82],[1,192,37,1],[2,181,64],[3,231,88,1],[4,174,107,1],[6,172,168,1]];
+    };
+    features["ai-sticker-maker"] = () => {
+      const sticker=()=>rect(-42,-24,84,55,"#fff",10)
+        +rect(-16,-34,32,14,"#fff",4)
+        +rect(-36,-19,72,45,"#18364c",5)
+        +rect(-12,-29,24,11,"#18364c",4)
+        +rect(-18,-16,36,36,"#b9d9db",18)
+        +rect(-14,-12,28,28,"#126968",14)
+        +rect(-8,-7,8,8,"white",4);
+      scene=rect(16,4,312,142,"#ddedea",6)
+        +rect(196,12,107,124,"#fff",3)
+        +g(sticker(),()=>"translate("+(90+11*Math.sin(t*2))+" 71) rotate("+(8*Math.sin(t*2))+") scale(1.45)");
+      for(let i=0;i<6;i++){
+        scene+=g(sticker(),()=>at(224+50*(i%2),36+38*Math.floor(i/2),.53,-5),()=>t===0?1:Math.min(1,Math.max(0,(t-1.4-i*.38)*4)));
+      }
+      scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
+      route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
     };
     features["ai-photo-relight"] = () => {
       scene=rect(20,4,304,138,"#172a45",5);

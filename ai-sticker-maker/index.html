@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Photo Sticker Studio | Free Sticker Maker and Print Sheets | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn photos into stickers with local AI. Customize outlines, export transparent PNG or WebP stickers and arrange multiple designs on a printable PDF sheet."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/ai-sticker-maker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Sticker Studio technical reference"
+      href="https://opensource.photozonegraphy.com/ai-sticker-maker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/ai-sticker-maker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta
+      property="og:title"
+      content="AI Photo Sticker Studio | Free Sticker Maker and Print Sheets | PhotoZone"
+    />
+    <meta
+      property="og:description"
+      content="Turn photos into stickers with local AI. Customize outlines, export transparent PNG or WebP stickers and arrange multiple designs on a printable PDF sheet."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/ai-sticker-maker/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="AI Photo Sticker Studio showing a camera sticker with a white border"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="AI Photo Sticker Studio | Free Sticker Maker and Print Sheets | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Turn photos into stickers with local AI. Customize outlines, export transparent PNG or WebP stickers and arrange multiple designs on a printable PDF sheet."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/ai-sticker-maker/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "AI Photo Sticker Studio",
+            "url": "https://opensource.photozonegraphy.com/ai-sticker-maker/",
+            "description": "Turn photos into stickers with local AI. Customize outlines, export transparent PNG or WebP stickers and arrange multiple designs on a printable PDF sheet.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/ai-sticker-maker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Local AI subject isolation",
+              "Eight sticker styles",
+              "Gradient and double outlines",
+              "Mask painting",
+              "Transparent PNG and WebP",
+              "Mixed sticker sheets",
+              "PDF and sheet PNG export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "AI Photo Sticker Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-sticker-maker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/ai-sticker-maker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/ai-sticker-maker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a sticker from a photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, drop or paste a JPEG, PNG or WebP. Under Cutout run U²-NetP for an object or MODNet for a portrait. A transparent image can go straight to Style. Choose a border or adjust the outline, gradient and drop shadow yourself."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I correct the edges?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Under Cutout use Paint to keep areas and Erase to remove them. Choose Finish to review. Mask bias and edge contrast adjust faint edges. Hair, reflections and small disconnected details may need correction. You can also import an aligned grayscale mask."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I print different designs on one page?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Add to sheet for each design, then open another photo or create another style. The sheet keeps up to 12 copies for this session. Choose A4, US Letter, A5 or 4 × 6 inches. Adjust the sticker box size, margins and gap. Print the PDF at actual size."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this a cutting machine file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The print sheet contains raster artwork. Optional square guides help with hand trimming. The outline follows the selection visually and does not create a vector cutting path."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I get a transparent sticker?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Save a PNG or WebP from 320 to 3,072 pixels on the long side. The preview surface stays out of the file. You can also save the subject and paper separately, download a grayscale mask or save a full sheet as PDF or PNG."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do the AI models run on my device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. U²-NetP (4.6 MB) and MODNet (6.6 MB) load on request with a shared runtime of about 12 MB. Manual masking works without either model. Only Save to Cloud on the website sends the rendered sticker to PhotoZone Cloud. Download before leaving."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "AI Photo Sticker Studio",
+                "item": "https://opensource.photozonegraphy.com/ai-sticker-maker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="../depth-map-generator/src/ai.js"></script>
+    <script defer src="../exif-photo-border/vendor/pdf-lib.min.js"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/ai-sticker-maker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-sticker-maker">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>AI Photo Sticker Studio</h1>
+          <p>Cut out a photo, style the edges and build a sheet of stickers to print.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="AI Photo Sticker Studio">
+        <div class="lm-bar">
+          <button class="primary" id="sk-open">Open photo</button>
+          <input id="sk-file" type="file" hidden accept="image/jpeg,image/png,image/webp" />
+          <button id="sk-example">Example</button>
+          <span id="sk-name"></span>
+          <div class="lm-gap"></div>
+          <button id="sk-undo">Undo</button>
+          <button id="sk-redo">Redo</button>
+          <button id="sk-reset">Reset style</button>
+          <button id="sk-add" class="primary">Add to sheet</button>
+          <button id="sk-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="sk-save">Download JPEG</button>
+        </div>
+        <div id="sk-work">
+          <div id="sk-center">
+            <div class="sk-row" id="sk-head">
+              <div id="sk-views">
+                <button data-view="edit">Result</button>
+                <button data-view="split">Compare</button>
+                <button data-view="original">Original</button>
+                <button data-view="outline">Paper</button>
+
+                <button data-view="mask">Mask</button>
+                <button id="sk-sheetCount" data-view="sheet">Sheet (0)</button>
+              </div>
+              <label class="sk-check">
+                Preview
+                <select id="sk-surface">
+                  <option value="grid">Grid</option>
+                  <option value="deep">Dark</option>
+                  <option value="light">White</option>
+                  <option value="blue">Blue</option>
+                </select>
+              </label>
+            </div>
+            <div id="sk-stage">
+              <canvas
+                id="sk-board"
+                tabindex="0"
+                aria-label="Sticker preview and mask painting surface"
+              ></canvas>
+              <button id="sk-empty">Drop a photo here or choose a file</button>
+            </div>
+            <div class="sk-row" id="sk-compare" hidden>
+              <span>Cutout</span>
+              <input
+                id="sk-split"
+                aria-label="Comparison divider"
+                type="range"
+                value="50"
+                min="0"
+                max="100"
+              />
+              <span>Sticker</span>
+            </div>
+            <div class="sk-row" id="sk-strip">
+              <strong id="sk-state"></strong>
+              <span id="sk-size"></span>
+            </div>
+            <div id="sk-status" role="status"></div>
+            <button id="sk-notice" hidden></button>
+            <div id="sk-presets"></div>
+            <p class="sk-hint">
+              Choose a style to try it on the current photo. Add a copy to the sheet before opening another
+              image.
+            </p>
+          </div>
+          <aside id="sk-controls">
+            <div id="sk-tabs">
+              <button id="sk-cutTab">Cutout</button>
+              <button id="sk-frameTab">Style</button>
+              <button id="sk-sheetTab">Sheet</button>
+              <button id="sk-exportTab">Export</button>
+            </div>
+            <section id="sk-cutPane">
+              <h2>Isolate the subject</h2>
+              <label>
+                Local AI model
+                <select id="sk-maskModel">
+                  <option value="subject">U²-NetP · products · 4.6 MB</option>
+                  <option value="portrait">MODNet · people · 6.6 MB</option>
+                </select>
+              </label>
+              <button id="sk-maskRun">Isolate subject with AI</button>
+              <p>
+                Runs on your device. Only the model you choose and a shared 12 MB runtime load on request.
+                Transparent cutouts work without AI.
+              </p>
+              <h2>Refine selection</h2>
+              <div class="sk-row">
+                <button id="sk-paint">Paint</button>
+                <button id="sk-erase">Erase</button>
+                <button id="sk-finish">Finish</button>
+              </div>
+              <p>
+                Paint to keep an area or erase to exclude it. The mask follows the original photo. Choose
+                Finish to review the sticker.
+              </p>
+              <label>
+                Brush radius
+                <output id="sk-brushVal">4%</output>
+                <input type="range" min="0.5" step="0.5" max="22" value="4" id="sk-brush" />
+              </label>
+              <label>
+                Mask bias
+                <output id="sk-edgeVal"></output>
+                <input type="range" id="sk-edge" min="-40" max="40" step="1" />
+              </label>
+              <label>
+                Edge contrast
+                <output id="sk-contrastVal"></output>
+                <input type="range" id="sk-contrast" min="0" max="100" step="1" />
+              </label>
+              <div class="sk-row">
+                <button id="sk-clean">Reduce fringe</button>
+                <button id="sk-soft">Original softness</button>
+              </div>
+              <button id="sk-largest">Keep largest area</button>
+              <label class="sk-check">
+                <input type="checkbox" id="sk-invert" />
+                Invert selection
+              </label>
+              <div class="sk-row">
+                <button id="sk-import">Import mask</button>
+                <button id="sk-clearMask">Reset mask</button>
+              </div>
+              <input type="file" hidden id="sk-mapFile" accept="image/png,image/jpeg,image/webp" />
+              <p>
+                Use a matching grayscale mask. White keeps the subject. Original transparency is preserved.
+              </p>
+            </section>
+
+            <section id="sk-framePane" hidden>
+              <h2>Sticker outline</h2>
+              <label>
+                Border width
+                <output id="sk-rimVal"></output>
+                <input id="sk-rim" type="range" min="0" max="10" step="0.1" value="0" />
+              </label>
+              <div class="sk-pair">
+                <label>
+                  Border
+                  <input id="sk-color" type="color" />
+                </label>
+                <label>
+                  End color
+                  <input id="sk-second" type="color" />
+                </label>
+              </div>
+              <label class="sk-check">
+                <input type="checkbox" id="sk-gradient" />
+                Use gradient
+              </label>
+              <label>
+                Outer line
+                <output id="sk-lineVal"></output>
+                <input id="sk-line" type="range" min="0" max="4" step="0.1" value="0" />
+              </label>
+              <label>
+                Line color
+                <input id="sk-ink" type="color" />
+              </label>
+              <label class="sk-check">
+                <input type="checkbox" id="sk-fill" />
+                Fill enclosed holes with sticker paper
+              </label>
+              <label>
+                Drop shadow
+                <output id="sk-shadowVal"></output>
+                <input id="sk-shadow" type="range" min="0" max="75" step="1" value="0" />
+              </label>
+              <label>
+                Clear space
+                <output id="sk-padVal"></output>
+                <input id="sk-pad" type="range" min="0" max="15" step="0.5" value="0" />
+              </label>
+              <h2>Photo appearance</h2>
+              <label>
+                Brightness
+                <output id="sk-brightnessVal"></output>
+                <input id="sk-brightness" type="range" min="25" max="175" step="1" value="25" />
+              </label>
+              <label>
+                Contrast
+                <output id="sk-contrastPhotoVal"></output>
+                <input id="sk-contrastPhoto" type="range" min="40" max="175" step="1" value="40" />
+              </label>
+              <label>
+                Saturation
+                <output id="sk-saturationVal"></output>
+                <input id="sk-saturation" type="range" min="0" max="200" step="1" value="0" />
+              </label>
+              <p>
+                Widths are relative to the longer side of the selected subject. For printing on white paper,
+                try Double line to show the outside edge.
+              </p>
+            </section>
+            <section id="sk-sheetPane" hidden>
+              <div class="sk-row">
+                <h2>Print sheet</h2>
+                <button id="sk-clear">Clear sheet</button>
+              </div>
+              <div id="sk-tray"></div>
+              <p id="sk-plan" role="status"></p>
+              <div class="sk-row">
+                <button id="sk-print" class="primary">Sheet PDF</button>
+                <button id="sk-sheetPng">Sheet PNG</button>
+              </div>
+              <label>
+                Paper
+                <select id="sk-paper">
+                  <option>A4</option>
+                  <option value="Letter">US Letter</option>
+                  <option>A5</option>
+                  <option value="Photo">4 × 6 in</option>
+                </select>
+              </label>
+              <label class="sk-check">
+                <input type="checkbox" id="sk-landscape" />
+                Landscape
+              </label>
+              <label>
+                Sticker box
+                <output id="sk-sideVal"></output>
+                <input id="sk-side" type="range" min="15" max="120" step="1" value="50" />
+              </label>
+              <label>
+                Minimum margin
+                <output id="sk-marginVal"></output>
+                <input id="sk-margin" type="range" min="3" max="25" step="1" value="10" />
+              </label>
+              <label>
+                Between boxes
+                <output id="sk-gapVal"></output>
+                <input id="sk-gap" type="range" min="0" max="15" step="0.5" value="4" />
+              </label>
+              <label class="sk-check">
+                <input type="checkbox" id="sk-repeat" checked />
+                Repeat designs to fill page
+              </label>
+              <label class="sk-check">
+                <input type="checkbox" id="sk-guideLines" />
+                Draw square trimming guides
+              </label>
+              <p>
+                Add up to 12 copies. Choose a thumbnail to remove it. The box includes clear space and shadow.
+                Print the PDF at actual size. Guides are for hand trimming.
+              </p>
+            </section>
+            <section id="sk-exportPane" hidden>
+              <h2>Single sticker</h2>
+              <label>
+                Format
+                <select id="sk-format">
+                  <option value="png">PNG · transparent</option>
+                  <option value="webp">WebP · transparent</option>
+                </select>
+              </label>
+              <label id="sk-qualityLabel">
+                Quality
+                <output id="sk-qualityVal">94%</output>
+                <input id="sk-quality" type="range" min="10" max="100" value="94" />
+              </label>
+              <label>
+                Longest edge
+                <select id="sk-res">
+                  <option>320</option>
+                  <option>512</option>
+                  <option>768</option>
+                  <option>1024</option>
+                  <option selected>1600</option>
+                  <option>2048</option>
+                  <option>3072</option>
+                </select>
+              </label>
+              <label class="sk-check">
+                <input type="checkbox" id="sk-square" />
+                Pad to square
+              </label>
+              <p>
+                Use Sticker PNG or WebP above to save. Preview backgrounds never appear in the file. Enlarging
+                a small source can soften details.
+              </p>
+              <h2>Separate PNGs</h2>
+              <button id="sk-cutout">Subject only</button>
+              <button id="sk-outlineOnly">Sticker paper only</button>
+              <button id="sk-saveMask">Original selection mask</button>
+              <p>
+                Subject and paper use the same dimensions without a shadow. The grayscale mask uses the source
+                proportions up to 1,024 px on its long edge.
+              </p>
+            </section>
+          </aside>
+        </div>
+        <dialog id="sk-job" aria-label="Processing">
+          <strong id="sk-task" role="status"></strong>
+          <progress id="sk-progress" aria-label="Processing status"></progress>
+          <button id="sk-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make a sticker from a photo?</h2>
+          <p>
+            Open, drop or paste a JPEG, PNG or WebP. Under Cutout run U²-NetP for an object or MODNet for a
+            portrait. A transparent image can go straight to Style. Choose a border or adjust the outline,
+            gradient and drop shadow yourself.
+          </p>
+        </div>
+        <div>
+          <h2>How do I correct the edges?</h2>
+          <p>
+            Under Cutout use Paint to keep areas and Erase to remove them. Choose Finish to review. Mask bias
+            and edge contrast adjust faint edges. Hair, reflections and small disconnected details may need
+            correction. You can also import an aligned grayscale mask.
+          </p>
+        </div>
+        <div>
+          <h2>Can I print different designs on one page?</h2>
+          <p>
+            Use Add to sheet for each design, then open another photo or create another style. The sheet keeps
+            up to 12 copies for this session. Choose A4, US Letter, A5 or 4 × 6 inches. Adjust the sticker box
+            size, margins and gap. Print the PDF at actual size.
+          </p>
+        </div>
+        <div>
+          <h2>Is this a cutting machine file?</h2>
+          <p>
+            No. The print sheet contains raster artwork. Optional square guides help with hand trimming. The
+            outline follows the selection visually and does not create a vector cutting path.
+          </p>
+        </div>
+        <div>
+          <h2>Can I get a transparent sticker?</h2>
+          <p>
+            Yes. Save a PNG or WebP from 320 to 3,072 pixels on the long side. The preview surface stays out
+            of the file. You can also save the subject and paper separately, download a grayscale mask or save
+            a full sheet as PDF or PNG.
+          </p>
+        </div>
+        <div>
+          <h2>Do the AI models run on my device?</h2>
+          <p>
+            Yes. U²-NetP (4.6 MB) and MODNet (6.6 MB) load on request with a shared runtime of about 12 MB.
+            Manual masking works without either model. Only Save to Cloud on the website sends the rendered
+            sticker to PhotoZone Cloud. Download before leaving.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/ai-sticker-maker/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-sticker-maker">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The models, runtime, UI font and dependencies have separate
+            credits in the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/ai-photo-relight">AI Photo Relight Studio</a>
+            to adjust subject lighting or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
