@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Video Reframe Studio
+
+Added animated video cropping with a draggable frame, six aspect ratios, pan and zoom keyframes, live output preview, trimming and MP4, WebM and still exports.
+
 ## Unreleased — PhotoZone Cinemagraph Studio
 
 Added selective video loops with paintable motion masks, a custom still frame, crossfades, reverse and ping-pong playback, and GIF, MP4 and WebM exports.

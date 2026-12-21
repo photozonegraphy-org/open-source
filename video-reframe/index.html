@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Video Reframer | Landscape to Vertical Video | PhotoZone</title>
+    <meta
+      name="description"
+      content="Crop landscape video to vertical 9:16, portrait 4:5 or square. Animate pan and zoom with keyframes, trim and export MP4 or WebM in your browser for free."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/video-reframe/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Video Reframe Studio technical reference"
+      href="https://opensource.photozonegraphy.com/video-reframe/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/video-reframe/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Video Reframer | Landscape to Vertical Video | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Crop landscape video to vertical 9:16, portrait 4:5 or square. Animate pan and zoom with keyframes, trim and export MP4 or WebM in your browser for free."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/video-reframe/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Video Reframe Studio showing a vertical crop following a balloon over a mountain lake"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Video Reframer | Landscape to Vertical Video | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Crop landscape video to vertical 9:16, portrait 4:5 or square. Animate pan and zoom with keyframes, trim and export MP4 or WebM in your browser for free."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/video-reframe/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Video Reframe Studio",
+            "url": "https://opensource.photozonegraphy.com/video-reframe/",
+            "description": "Crop landscape video to vertical 9:16, portrait 4:5 or square. Animate pan and zoom with keyframes, trim and export MP4 or WebM in your browser for free.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/video-reframe/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Landscape to vertical video",
+              "Six crop ratios",
+              "Keyframed pan and zoom",
+              "Side-by-side preview",
+              "Trim and audio controls",
+              "MP4, WebM and PNG exports"
+            ],
+            "applicationSubCategory": "Video editing"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Video Reframe Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/video-reframe",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/video-reframe/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/video-reframe/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I convert a landscape video to vertical?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open or drop a video and choose 9:16. Drag the crop on the source to place your subject. Compare the output beside it. Choose a 1920-pixel long edge for 1080 × 1920 vertical video. For a 1080 × 1350 portrait post, choose 4:5 and 1350."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I follow a moving subject?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Frame your subject, press + Keyframe, then scrub forward and drag the crop again. Each edit adds or updates a keyframe while animation is active. Use Linear for steady movement, Ease in and out for a softer stop or Hold for an instant cut. This is manual framing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use one crop for the whole clip?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Clear keyframes at the position you like. Drag or adjust the center and zoom for the whole clip. Arrow keys move the crop when the source canvas has focus. Shift moves it farther. The optional guides stay out of downloads."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I trim and export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Set the in and out times in seconds or use Start here and End here. Export up to 60 seconds at a time as MP4 or WebM. Choose Save PNG for a still of the displayed crop. Exporting at a larger size cannot recover detail lost through cropping."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will my audio stay in sync?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Keep audio includes the primary audio track when the browser can process it. Preview mute only controls listening. If the soundtrack is unsupported, try another format or choose Mute for export. Review your download before sharing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I reframe video without uploading?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Local previews and exports run on this device. Only the optional website Cloud action sends your rendered file. Use a current Chrome or Edge browser over HTTPS. Codec support and memory vary. Try H.264 MP4 or VP8 WebM, up to 12 megapixels per source frame."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Video Reframe Studio",
+                "item": "https://opensource.photozonegraphy.com/video-reframe/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../video-reframe/vendor/media.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/video-reframe">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/video-reframe">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Video Reframe Studio</h1>
+          <p>
+            Turn a wide shot into a vertical clip. Move the frame with your subject and preview both views
+            together.
+          </p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PhotoZone Video Reframe Studio">
+        <div class="lm-bar">
+          <button class="primary" id="vr-open">Open video</button>
+          <input id="vr-file" type="file" hidden accept="video/*,.mov,.m4v,.mp4,.webm,.mkv" />
+          <button id="vr-example">Example</button>
+          <span id="vr-name">Drop a clip here</span>
+          <div class="lm-gap"></div>
+          <span id="vr-spec"></span>
+          <button id="vr-undo">Undo</button>
+          <button id="vr-redo">Redo</button>
+          <button id="vr-reset">Reset</button>
+          <button id="vr-clear">Close</button>
+        </div>
+        <div id="vr-work">
+          <div id="vr-left">
+            <div id="vr-transport" class="vr-row">
+              <div class="vr-row">
+                <button id="vr-both" aria-pressed="true">Side by side</button>
+                <button id="vr-source" aria-pressed="false">Source</button>
+                <button id="vr-result" aria-pressed="false">Output</button>
+              </div>
+              <select id="vr-guide" aria-label="Preview guides">
+                <option value="thirds">Rule of thirds</option>
+                <option value="safe">10% safe margin</option>
+                <option value="center">Crosshair</option>
+                <option value="none">No guides</option>
+              </select>
+            </div>
+            <div id="vr-stage" data-view="both">
+              <div id="vr-inputPane">
+                <canvas
+                  id="vr-board"
+                  width="16"
+                  height="9"
+                  tabindex="0"
+                  aria-label="Drag the crop or use the arrow keys to reposition"
+                ></canvas>
+                <span>Source</span>
+              </div>
+              <div id="vr-outPane">
+                <canvas id="vr-out" width="9" height="16" aria-label="Reframed preview"></canvas>
+                <span id="vr-state">Output</span>
+              </div>
+            </div>
+            <div id="vr-report" class="vr-row">
+              <span id="vr-status" role="status">Open a video to begin.</span>
+              <progress id="vr-progress" hidden></progress>
+              <button id="vr-cancel" hidden>Cancel</button>
+            </div>
+            <div id="vr-timeline">
+              <div class="vr-row">
+                <div class="vr-row">
+                  <button id="vr-play">Play</button>
+                  <button id="vr-mute">Unmute</button>
+                  <button id="vr-prev" aria-label="Previous keyframe">◆ ←</button>
+                  <button id="vr-next" aria-label="Next keyframe">→ ◆</button>
+                </div>
+                <span id="vr-clock">00:00:00.000</span>
+                <button id="vr-key">+ Keyframe</button>
+              </div>
+              <div id="vr-film">
+                <canvas id="vr-strip" width="1200" height="68"></canvas>
+                <div id="vr-region"></div>
+                <div id="vr-pins"></div>
+                <i id="vr-needle"></i>
+                <input
+                  type="range"
+                  id="vr-scrub"
+                  step=".001"
+                  min="0"
+                  max="1"
+                  value="0"
+                  aria-label="Playhead in seconds"
+                />
+              </div>
+              <div id="vr-chips" class="vr-row"></div>
+              <div class="vr-row">
+                <label>
+                  In (s)
+                  <input type="number" id="vr-start" min="0" step=".001" value="0" />
+                </label>
+                <button id="vr-in">Start here</button>
+                <label>
+                  Out (s)
+                  <input type="number" id="vr-end" min="0" step=".001" value="0" />
+                </label>
+                <button id="vr-finish">End here</button>
+                <button id="vr-all">Full clip</button>
+              </div>
+            </div>
+          </div>
+          <aside id="vr-tools">
+            <section>
+              <h2>Framing</h2>
+              <div id="vr-aspects">
+                <button data-aspect="9:16" aria-pressed="true">9:16</button>
+                <button data-aspect="4:5" aria-pressed="false">4:5</button>
+                <button data-aspect="1:1" aria-pressed="false">1:1</button>
+                <button data-aspect="16:9" aria-pressed="false">16:9</button>
+                <button data-aspect="3:2" aria-pressed="false">3:2</button>
+                <button data-aspect="2.39:1" aria-pressed="false">2.39:1</button>
+              </div>
+              <label>
+                Zoom
+                <output id="vr-zoomVal">100%</output>
+                <input type="range" id="vr-zoom" min="100" max="400" step="1" value="100" />
+              </label>
+              <label>
+                Horizontal center
+                <output id="vr-xVal">50%</output>
+                <input type="range" id="vr-x" min="0" max="100" step="0.1" value="50" />
+              </label>
+              <label>
+                Vertical center
+                <output id="vr-yVal">50%</output>
+                <input type="range" id="vr-y" min="0" max="100" step="0.1" value="50" />
+              </label>
+              <div class="vr-row">
+                <button id="vr-center">Center</button>
+                <button id="vr-clearKeys">Clear keyframes</button>
+              </div>
+              <label>
+                Between keyframes
+                <select id="vr-ease">
+                  <option value="smooth">Ease in and out</option>
+                  <option value="linear">Linear</option>
+                  <option value="hold">Hold, then cut</option>
+                </select>
+              </label>
+              <p id="vr-hint">Drag the crop to compose the shot. Add a keyframe to start animating.</p>
+            </section>
+            <section>
+              <h2>Export video</h2>
+              <div class="vr-pair">
+                <label>
+                  Format
+                  <select id="vr-format">
+                    <option value="mp4">MP4 · H.264</option>
+                    <option value="webm">WebM · VP8</option>
+                  </select>
+                </label>
+                <label>
+                  Longest side
+                  <select id="vr-size">
+                    <option>1920</option>
+                    <option>1350</option>
+                    <option>1280</option>
+                    <option>1080</option>
+                    <option>720</option>
+                    <option>480</option>
+                  </select>
+                </label>
+              </div>
+              <div class="vr-pair">
+                <label>
+                  Sound
+                  <select id="vr-audio">
+                    <option value="keep">Keep audio</option>
+                    <option value="mute">Mute</option>
+                  </select>
+                </label>
+                <label>
+                  Quality
+                  <select id="vr-quality">
+                    <option value="2">High</option>
+                    <option value="3">Very high</option>
+                    <option value="1">Compact</option>
+                  </select>
+                </label>
+              </div>
+              <p id="vr-summary"></p>
+              <button class="primary" id="vr-download" disabled>Download MP4</button>
+              <div class="vr-row">
+                <button id="vr-photo">Save PNG</button>
+                <button id="vr-cloud" hidden>Save to Cloud</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I convert a landscape video to vertical?</h2>
+          <p>
+            Open or drop a video and choose 9:16. Drag the crop on the source to place your subject. Compare the
+            output beside it. Choose a 1920-pixel long edge for 1080 × 1920 vertical video. For a 1080 × 1350
+            portrait post, choose 4:5 and 1350.
+          </p>
+        </div>
+        <div>
+          <h2>How do I follow a moving subject?</h2>
+          <p>
+            Frame your subject, press + Keyframe, then scrub forward and drag the crop again. Each edit adds or
+            updates a keyframe while animation is active. Use Linear for steady movement, Ease in and out for a
+            softer stop or Hold for an instant cut. This is manual framing.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use one crop for the whole clip?</h2>
+          <p>
+            Clear keyframes at the position you like. Drag or adjust the center and zoom for the whole clip.
+            Arrow keys move the crop when the source canvas has focus. Shift moves it farther. The optional
+            guides stay out of downloads.
+          </p>
+        </div>
+        <div>
+          <h2>How do I trim and export?</h2>
+          <p>
+            Set the in and out times in seconds or use Start here and End here. Export up to 60 seconds at a time
+            as MP4 or WebM. Choose Save PNG for a still of the displayed crop. Exporting at a larger size cannot
+            recover detail lost through cropping.
+          </p>
+        </div>
+        <div>
+          <h2>Will my audio stay in sync?</h2>
+          <p>
+            Keep audio includes the primary audio track when the browser can process it. Preview mute only
+            controls listening. If the soundtrack is unsupported, try another format or choose Mute for export.
+            Review your download before sharing.
+          </p>
+        </div>
+        <div>
+          <h2>Can I reframe video without uploading?</h2>
+          <p>
+            Local previews and exports run on this device. Only the optional website Cloud action sends your
+            rendered file. Use a current Chrome or Edge browser over HTTPS. Codec support and memory vary. Try
+            H.264 MP4 or VP8 WebM, up to 12 megapixels per source frame.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Inspect the crop and interpolation code, reproduce our export tests or host the editor yourself. The
+            <a href="https://opensource.photozonegraphy.com/video-reframe/">standalone edition</a>
+            shares its browser engine with this site. Find the MIT-licensed code, test scripts and credits in the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/video-reframe">
+              Video Reframe Studio repository folder
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More production tools</h2>
+          <p>
+            Create a moving photo with
+            <a href="https://photozonegraphy.com/tools/cinemagraph-maker">Cinemagraph Studio</a>
+            or save a single image with
+            <a href="https://photozonegraphy.com/tools/frame-extractor">Frame Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

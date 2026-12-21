@@ -1,0 +1,11 @@
+# PhotoZone Video Reframe Studio
+
+- Website: https://photozonegraphy.com/tools/video-reframe
+- Standalone: https://opensource.photozonegraphy.com/video-reframe/
+- Source and tests: https://github.com/photozonegraphy-org/open-source/tree/main/video-reframe
+
+Free browser-based video crop and reframe tool for videographers. Convert landscape shots to 9:16 vertical, 4:5 portrait or 1:1 square. Also supports 16:9, 3:2 and 2.39:1. Drag the crop over the source and use manual keyframes to pan or zoom. Choose eased movement, linear motion or hard cuts. Preview both shots side by side with optional composition guides.
+
+Trim up to 60 seconds per video export. Save H.264 MP4 or VP8 WebM with the primary soundtrack when supported, or mute the export. Save a cropped still as PNG. Maximum long edge is 1920 pixels. Crops may be enlarged. Browser codec support and device memory vary. Manual framing does not track objects automatically.
+
+Video processing runs locally without sign-in. Only the optional website Cloud save sends the rendered clip.

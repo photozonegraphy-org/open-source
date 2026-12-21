@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "video-reframe": ["Open clip", "Set a vertical crop", "Move with keyframes", "Save video"],
     "cinemagraph-maker": ["Open video", "Freeze a frame", "Paint motion", "Export loop"],
     "video-long-exposure": ["Open a clip", "Choose a range", "Blend trails", "Save a still"],
     "frame-extractor": ["Open video", "Step by frame", "Compare detail", "Save PNG"],
@@ -1179,6 +1180,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["video-reframe"] = () => {
+      const x=()=>64+118*(.5-.5*Math.cos(t*1.05));
+      const balloon=rect(-12,-15,24,25,"#fa5630",12)+rect(-5,-15,10,25,"#ffc04e",5)+rect(-4,12,8,6,"#663e27",1);
+      const hills='<path d="M12 112L68 58L138 102L176 70L231 112V127H12Z" fill="#285361"/>';
+      scene=rect(12,9,219,118,"#91d4e6",3)+hills
+        +g(balloon,()=>at(x(),50,1))
+        +g('<rect x="-30" y="10" width="60" height="116" stroke="#fff" stroke-width="3" fill="none" />',()=>at(x(),0,1))
+        +rect(250,9,70,118,"#91d4e6",3)
+        +'<path d="M250 98 L280 69 L320 101 V127 H250Z" fill="#285361"/>'
+        +g(balloon,()=>at(285,50,1))
+        +text(170,163,()=>t>3?"Export vertical video":"Follow the subject",13);
+      route=[[0,67,75],[1,90,62,1],[2,143,64,1],[3,184,54,1],[4,282,85,1],[6,165,161,1]];
     };
     features["cinemagraph-maker"] = () => {
       scene=rect(30,6,282,135,"#183539",9)
