@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Kaleidoscope Studio
+
+Added Photo Kaleidoscope Studio with mirrored photo patterns, live controls, reusable recipes and still, GIF and video exports.
+
 ## Unreleased — Client Select Matcher
 
 Added Client Select Matcher with Photo Proof Gallery imports, duplicate review, RAW and sidecar collection, ZIP downloads and CSV reports.

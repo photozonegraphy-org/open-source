@@ -1,0 +1,11 @@
+# Photo Kaleidoscope Studio by PhotoZone Graphy
+
+> Free browser editor for mirrored photo art, kaleidoscope wallpapers and looping animations.
+
+- [Website](https://photozonegraphy.com/tools/photo-kaleidoscope)
+- [Standalone tool](https://opensource.photozonegraphy.com/photo-kaleidoscope/)
+- [Source, tests and instructions](https://github.com/photozonegraphy-org/open-source/tree/main/photo-kaleidoscope)
+
+Drag across a photo to choose the sample. Explore eight patterns, 2–32 mirror pairs, spiral distortion, rings, color controls and five aspect ratios. Keyboard controls, undo and redo, a timeline, reusable JSON recipes and local rendering are included.
+
+Open a JPEG, PNG, WebP or supported AVIF up to 40 MiB and 48 MP. The working source uses up to 3,072 px. Export PNG, JPEG or WebP stills up to 4,096 px or 2–12 second animations as GIF up to 640 px or MP4 and WebM up to 1,920 px where supported. Video playback needs repeat enabled for continuous looping. The editor processes user photos on the device. Example images and the optional animation encoder are served by PhotoZone.

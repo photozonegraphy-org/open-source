@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
+    "photo-kaleidoscope": ["Open photo", "Set mirrors", "Twist", "Loop GIF"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1125,6 +1126,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(43, 172, "Collect") + range(96, 168, 134, () => f(1, 6))
         + text(276, 172, () => Math.floor(3*f(1,4)) + " sets");
       route = [[0, 40, 27], [1, 86, 40, 1], [2, 86, 77, 1], [3, 86, 120, 1], [5, 260, 114], [7, 271, 170, 1], [8, 278, 166]];
+    };
+    features["photo-kaleidoscope"] = () => {
+      const petal = path("M0 0Q-28-38 0-70Q28-38 0 0", "#ffda81", 1, "#f57564")
+        + path("M0-8Q-14-33 0-57Q14-33 0-8", "#64d5ca", 2, "#153a5c")
+        + dot(0, -37, 6, "#ffd685");
+      let flower = "";
+      for (let i = 0; i < 12; i++) {
+        flower += g(petal, () => at(0, 0, 1, 30 * i + 32 * f(3, 6)), () => f(.12 * i, .12 * i + .5));
+      }
+      scene = rect(12, 4, 194, 176, "#101c32", 8)
+        + g(flower, () => at(109, 92, 1 + .1 * Math.sin(t * 2), 65 * f(1, 7)))
+        + dot(109, 92, 11, "#ffd685") + dot(109, 92, 6, "#16304c")
+        + label(264, 38, "Mirrors") + range(222, 58, 100, () => f(0, 2))
+        + label(264, 93, "Spiral") + range(222, 113, 100, () => f(3, 6))
+        + rect(222, 138, 100, 30, "#006c55") + text(272, 158, "Loop GIF", 12, "#fff");
+      route = [[0, 240, 59], [2, 321, 59, 1], [3, 222, 113], [5, 296, 113, 1], [7, 271, 156, 1], [8, 276, 161]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

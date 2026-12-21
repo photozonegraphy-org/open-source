@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo Kaleidoscope Maker | Mirrored Art & GIF Loops | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn a photo into kaleidoscope art with 8 live patterns, 2–32 mirror pairs, spirals, rings and color controls. Save a still, animated GIF or video in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-kaleidoscope/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo kaleidoscope reference"
+      href="https://opensource.photozonegraphy.com/photo-kaleidoscope/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-kaleidoscope/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta
+      property="og:title"
+      content="Free Photo Kaleidoscope Maker | Mirrored Art & GIF Loops | PhotoZone"
+    />
+    <meta
+      property="og:description"
+      content="Turn a photo into kaleidoscope art with 8 live patterns, 2–32 mirror pairs, spirals, rings and color controls. Save a still, animated GIF or video in your browser."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-kaleidoscope/preview.png"
+    />
+    <meta property="og:image:alt" content="Photo Kaleidoscope Studio with butterfly patterns" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Free Photo Kaleidoscope Maker | Mirrored Art & GIF Loops | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Turn a photo into kaleidoscope art with 8 live patterns, 2–32 mirror pairs, spirals, rings and color controls. Save a still, animated GIF or video in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-kaleidoscope/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Kaleidoscope Studio",
+            "url": "https://opensource.photozonegraphy.com/photo-kaleidoscope/",
+            "description": "Turn a photo into kaleidoscope art with 8 live patterns, 2–32 mirror pairs, spirals, rings and color controls. Save a still, animated GIF or video in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-kaleidoscope/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "8 live presets",
+              "2 to 32 mirror pairs",
+              "Draggable sampling and color adjustments",
+              "2 to 12 second loops",
+              "PNG, JPEG, WebP, GIF and supported video formats",
+              "Reusable JSON recipes"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Kaleidoscope Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-kaleidoscope",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/photo-kaleidoscope/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-kaleidoscope/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How can I turn a photo into a kaleidoscope?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a JPEG, PNG, WebP or browser-supported AVIF, or try a sample. Drag the point across contrasting colors. Pick a pattern and adjust mirror pairs, zoom and sample angle. The editor reflects image edges so you can explore the whole photo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I make a seamless animated loop?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Press Play and open Motion. Set steps, source drift, zoom pulse and duration. Choose GIF, MP4 or WebM and download a full cycle. Motion repeats at the boundary. Set your video player to repeat MP4 or WebM files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use the same pattern on another photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save a recipe to download the settings, including the relative sample position. Load it with another image for the same geometry with different textures. Recipes contain no photo pixels."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does PhotoZone upload the photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor renders and encodes your work on this device. Example photos and animation encoding code load from PhotoZone. The editor does not send your chosen photo to a server or store it in browser storage."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Kaleidoscope Studio",
+                "item": "https://opensource.photozonegraphy.com/photo-kaleidoscope/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-kaleidoscope">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-kaleidoscope">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Kaleidoscope Studio</h1>
+          <p>Explore mirrored patterns, then save a still or a looping animation.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo kaleidoscope editor">
+        <div class="lm-bar">
+          <button id="kl-open" class="primary">Open photo</button>
+          <input id="kl-file" hidden type="file" accept="image/jpeg,image/png,image/webp,image/avif" />
+          <select id="kl-example" aria-label="Example photo">
+            <option value="">Examples</option>
+            <option value="0">Butterfly</option>
+            <option value="1">Moraine Lake</option>
+            <option value="2">Delicate Arch</option>
+            <option value="3">Grand Central</option>
+          </select>
+          <button id="kl-shuffle">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              width="17"
+              height="17"
+              aria-hidden="true"
+            >
+              <path d="M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3c6 0 6-12 12-12h3m-4-4 4 4-4 4" />
+            </svg>
+            Surprise me
+          </button>
+          <button id="kl-undo">Undo</button>
+          <button id="kl-redo">Redo</button>
+          <button id="kl-reset">Reset</button>
+          <span class="lm-gap"></span>
+          <select id="kl-format" aria-label="Export format">
+            <option value="png">PNG</option>
+            <option value="jpeg">JPEG</option>
+            <option value="webp">WebP</option>
+            <option value="gif">GIF loop</option>
+            <option value="mp4">MP4 loop</option>
+            <option value="webm">WebM loop</option>
+          </select>
+          <select id="kl-size" aria-label="Long edge"></select>
+          <button class="primary" id="kl-download" disabled>Download</button>
+        </div>
+        <div class="kl-layout">
+          <aside class="kl-left">
+            <section>
+              <h2>Source photo</h2>
+              <div id="kl-source-area">
+                <canvas
+                  id="kl-source"
+                  width="320"
+                  height="210"
+                  tabindex="0"
+                  aria-label="Move the sampling point by clicking or pressing arrow keys"
+                ></canvas>
+              </div>
+              <strong id="kl-name"></strong>
+              <p>Drag on either image to explore. Drop or paste a photo to replace this one.</p>
+            </section>
+            <section>
+              <h2>Patterns</h2>
+              <div id="kl-looks"></div>
+            </section>
+          </aside>
+          <div class="kl-center">
+            <div id="kl-stage">
+              <canvas
+                id="kl-view"
+                width="720"
+                height="720"
+                tabindex="0"
+                aria-label="Live pattern. Drag or press arrow keys to move the source point."
+              ></canvas>
+              <button id="kl-expand" aria-label="Expand preview" title="Expand preview">
+                <svg
+                  width="18"
+                  height="18"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="1.7"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+                </svg>
+              </button>
+            </div>
+            <div class="lm-row kl-player">
+              <button id="kl-play" disabled>Play</button>
+              <input aria-label="Loop position" type="range" min="0" max="1000" value="0" id="kl-time" />
+              <output id="kl-clock">0.0 / 6 s</output>
+            </div>
+            <div class="lm-row kl-strip">
+              <span id="kl-summary"></span>
+              <span class="lm-gap"></span>
+              <select id="kl-ratio" aria-label="Aspect ratio">
+                <option>1:1</option>
+                <option>4:5</option>
+                <option>9:16</option>
+                <option>16:9</option>
+                <option>3:2</option>
+              </select>
+            </div>
+          </div>
+          <aside class="kl-right">
+            <div class="lm-group">
+              <button id="kl-pattern" aria-pressed="true">Pattern</button>
+              <button id="kl-motion" aria-pressed="false">Motion</button>
+            </div>
+            <section id="kl-shape">
+              <label class="kl-slider">
+                Mirror pairs
+                <output id="kl-petals-out"></output>
+                <input type="range" id="kl-petals" min="2" max="32" step="1" />
+              </label>
+              <label class="kl-slider">
+                Zoom
+                <output id="kl-zoom-out"></output>
+                <input type="range" id="kl-zoom" min="35" max="320" step="1" />
+              </label>
+              <label class="kl-slider">
+                Sample angle
+                <output id="kl-direction-out"></output>
+                <input type="range" id="kl-direction" min="-180" max="180" step="1" />
+              </label>
+              <label class="kl-slider">
+                Rotation
+                <output id="kl-angle-out"></output>
+                <input type="range" id="kl-angle" min="-180" max="180" step="1" />
+              </label>
+              <label class="kl-slider">
+                Spiral
+                <output id="kl-twist-out"></output>
+                <input type="range" id="kl-twist" min="-360" max="360" step="1" />
+              </label>
+              <label class="kl-slider">
+                Rings
+                <output id="kl-rings-out"></output>
+                <input type="range" id="kl-rings" min="0" max="8" step="1" />
+              </label>
+              <h2>Color</h2>
+              <label class="kl-slider">
+                Hue shift
+                <output id="kl-hue-out"></output>
+                <input type="range" id="kl-hue" min="-180" max="180" step="1" />
+              </label>
+              <label class="kl-slider">
+                Saturation
+                <output id="kl-saturation-out"></output>
+                <input type="range" id="kl-saturation" min="0" max="200" step="1" />
+              </label>
+              <label class="kl-slider">
+                Contrast
+                <output id="kl-contrast-out"></output>
+                <input type="range" id="kl-contrast" min="50" max="170" step="1" />
+              </label>
+              <label class="kl-slider">
+                Edge shade
+                <output id="kl-shade-out"></output>
+                <input type="range" id="kl-shade" min="0" max="100" step="1" />
+              </label>
+            </section>
+            <section id="kl-animate" hidden>
+              <h2>Loop movement</h2>
+              <label class="kl-slider">
+                Steps per loop
+                <output id="kl-spin-out"></output>
+                <input type="range" id="kl-spin" min="-4" max="4" step="1" />
+              </label>
+              <label class="kl-slider">
+                Source drift
+                <output id="kl-orbit-out"></output>
+                <input type="range" id="kl-orbit" min="0" max="40" step="1" />
+              </label>
+              <label class="kl-slider">
+                Zoom pulse
+                <output id="kl-pulse-out"></output>
+                <input type="range" id="kl-pulse" min="0" max="60" step="1" />
+              </label>
+              <label class="kl-slider">
+                Duration
+                <output id="kl-duration-out"></output>
+                <input type="range" id="kl-duration" min="2" max="12" step="1" />
+              </label>
+              <p>
+                One step rotates by one mirror pair. Negative steps reverse the direction. Set drift and pulse
+                to zero for pure rotation.
+              </p>
+              <label>
+                Animation frame rate
+                <select id="kl-fps">
+                  <option value="10">10 fps</option>
+                  <option value="15" selected>15 fps</option>
+                  <option value="20">20 fps</option>
+                  <option value="24">24 fps</option>
+                  <option value="30">30 fps</option>
+                </select>
+              </label>
+              <p>
+                GIF uses up to 20 fps. Choose a loop format in the toolbar to export a full cycle. Playback
+                starts from the current position.
+              </p>
+            </section>
+            <section>
+              <h2>Pattern recipe</h2>
+              <div class="lm-row">
+                <button id="kl-recipe">Save recipe</button>
+                <button id="kl-load">Load</button>
+                <input id="kl-settings" hidden type="file" accept=".json" />
+              </div>
+              <p>Saves settings in a JSON file. Keep your photo separately.</p>
+            </section>
+          </aside>
+        </div>
+        <div class="lm-row kl-notice">
+          <span id="kl-message" role="status">Loading the example photo…</span>
+          <progress id="kl-progress" hidden max="1"></progress>
+          <button id="kl-stop" hidden>Cancel</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How can I turn a photo into a kaleidoscope?</h2>
+          <p>
+            Open a JPEG, PNG, WebP or browser-supported AVIF, or try a sample. Drag the point across
+            contrasting colors. Pick a pattern and adjust mirror pairs, zoom and sample angle. The editor
+            reflects image edges so you can explore the whole photo.
+          </p>
+        </div>
+        <div>
+          <h2>How do I make a seamless animated loop?</h2>
+          <p>
+            Press Play and open Motion. Set steps, source drift, zoom pulse and duration. Choose GIF, MP4 or
+            WebM and download a full cycle. Motion repeats at the boundary. Set your video player to repeat
+            MP4 or WebM files.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use the same pattern on another photo?</h2>
+          <p>
+            Save a recipe to download the settings, including the relative sample position. Load it with
+            another image for the same geometry with different textures. Recipes contain no photo pixels.
+          </p>
+        </div>
+        <div>
+          <h2>Does PhotoZone upload the photo?</h2>
+          <p>
+            The editor renders and encodes your work on this device. Example photos and animation encoding
+            code load from PhotoZone. The editor does not send your chosen photo to a server or store it in
+            browser storage.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Use a still photo up to 40 MiB and 48 megapixels. The editor samples up to 3,072 pixels on the
+            long edge. Transparent areas use a dark background. Export stills up to 4,096 px, GIFs up to 640
+            px and videos up to 1,920 px on supported devices. Video requires compatible browser codecs.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-kaleidoscope">
+              MIT-licensed project
+            </a>
+            includes the mirror renderer, interface and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/photo-kaleidoscope/">standalone edition</a>
+            or self-host the files with the shared styles, font, example photos and animation encoder. Try
+            <a href="https://photozonegraphy.com/tools/double-exposure">Double Exposure</a>
+            or
+            <a href="https://photozonegraphy.com/tools/photo-mosaic">Photo Mosaic</a>
+            for more creative edits.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
