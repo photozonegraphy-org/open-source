@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Social Media Image Resizer | 32 Photo Sizes in One ZIP | PhotoZone</title>
+    <meta
+      name="description"
+      content="Crop one photo for Instagram, TikTok, Facebook, YouTube and more. Preview 32 social media sizes, adjust each crop, then download your images together in one ZIP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/social-image-resizer/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Social media resizing technical reference"
+      href="https://opensource.photozonegraphy.com/social-image-resizer/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/social-image-resizer/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Social Media Image Resizer | 32 Photo Sizes in One ZIP | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Crop one photo for Instagram, TikTok, Facebook, YouTube and more. Preview 32 social media sizes, adjust each crop, then download your images together in one ZIP."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/social-image-resizer/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Social image crops in portrait, landscape, square and vertical formats"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Social Media Image Resizer | 32 Photo Sizes in One ZIP | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Crop one photo for Instagram, TikTok, Facebook, YouTube and more. Preview 32 social media sizes, adjust each crop, then download your images together in one ZIP."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/social-image-resizer/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Social Media Image Resizer",
+            "url": "https://opensource.photozonegraphy.com/social-image-resizer/",
+            "description": "Crop one photo for Instagram, TikTok, Facebook, YouTube and more. Preview 32 social media sizes, adjust each crop, then download your images together in one ZIP.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/social-image-resizer/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "32 presets for eight platforms",
+              "Shared and independent crops",
+              "Optional AI subject framing",
+              "Custom sizes",
+              "Blurred or solid margins",
+              "ZIP downloads by platform",
+              "JPEG, PNG and WebP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Social Media Image Resizer",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/social-image-resizer",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/social-image-resizer/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/social-image-resizer/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How can I resize one photo for multiple social media platforms?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Drop a JPEG, PNG or WebP into the editor. Eight versions appear together. Choose sizes to mix 32 presets for Instagram, Facebook, X, LinkedIn, Pinterest, YouTube, TikTok and Bluesky. Download a ZIP organized by platform or save individual files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I keep my subject inside every crop?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tap the subject in the original photo to change the shared focus. Drag a single preview to reposition that version independently. Use Edit to zoom or fit. Relink all restores shared framing. The optional on-device AI model estimates subject coverage for each aspect ratio. Check all crops, especially groups and extreme banner shapes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I keep the full image without stretching it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a fit option to preserve the whole photo with a solid matte, blurred fill or transparent margins. Choose PNG or WebP for transparency. JPEG uses the selected matte color. An enlargement notice means the output needs more pixels than the source provides."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the social sizes guaranteed to fit every device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "These are export starting points. Apps change layouts, crop previews differently and may recompress uploads. Check banners and profile photos in the publishing app. Round profile guides and composition lines are for preview only. Custom sizes support 64 to 6,000 pixels per side and up to 12 megapixels."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my photos stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor processes one image locally, up to 40 MiB, 32 MP and 12,000 pixels per side. Save set locally remembers dimensions and platform choices only. The website edition sends rendered files to PhotoZone Cloud only if you choose that option. Your original remains unchanged."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I reduce file sizes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose JPEG or WebP and optionally set a target in KiB for each file. The editor tests actual encoded sizes without reducing the requested dimensions. If an output cannot meet the target, increase the limit or choose smaller dimensions. PNG is lossless."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Social Media Image Resizer",
+                "item": "https://opensource.photozonegraphy.com/social-image-resizer/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="../business-card-maker/vendor/jszip.min.js"></script>
+    <script defer src="../bg-remover/src/ai.js"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/social-image-resizer">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/social-image-resizer">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Social Media Image Resizer</h1>
+          <p>Drop one photo. Preview every crop and download your social posts together.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Social media image resizer">
+        <div class="lm-bar">
+          <button id="sr-open" class="primary">Open photo</button>
+          <input id="sr-file" hidden type="file" accept="image/jpeg,image/png,image/webp" />
+          <button id="sr-example">Example</button>
+          <span id="sr-name"></span>
+          <span class="lm-gap"></span>
+          <button id="sr-sizes">Choose sizes</button>
+          <button id="sr-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="sr-zip">Download ZIP</button>
+        </div>
+        <div id="sr-shell">
+          <aside id="sr-controls">
+            <section>
+              <div class="sr-row">
+                <h2>Original photo</h2>
+                <span class="lm-gap"></span>
+                <button id="sr-center">Center</button>
+              </div>
+              <div id="sr-source">
+                <canvas
+                  id="sr-main"
+                  tabindex="0"
+                  aria-label="Shared focus. Click your subject or move with the arrow keys."
+                ></canvas>
+              </div>
+              <strong id="sr-drop">Drop one photo here or paste an image</strong>
+              <p>Click the subject to reframe all linked crops. Drag any preview to adjust just that size.</p>
+              <button id="sr-ai">Find subject with AI</button>
+              <p>Optional · U²-NetP runs on this device. First use downloads about 15.3 MB.</p>
+              <div id="sr-message" role="status"></div>
+            </section>
+            <button id="sr-settings" aria-expanded="false" aria-controls="sr-framing sr-export">
+              Framing &amp; export settings
+            </button>
+            <section id="sr-framing">
+              <div class="sr-row">
+                <h2>Framing</h2>
+                <span class="lm-gap"></span>
+                <button id="sr-reset">Relink all</button>
+              </div>
+              <label>
+                Linked sizes
+                <select id="sr-mode">
+                  <option>Crop</option>
+                  <option value="Matte">Fit with solid color</option>
+                  <option value="Blur">Fit with blurred edges</option>
+                  <option value="Clear">Fit with transparency</option>
+                </select>
+              </label>
+              <label class="sr-range">
+                Zoom
+                <output id="sr-zval"></output>
+                <input id="sr-zoom" type="range" min="100" max="300" value="100" />
+              </label>
+              <div class="sr-row">
+                <label class="sr-inline">
+                  Matte
+                  <input type="color" value="#ffffff" id="sr-matte" />
+                </label>
+                <label class="sr-inline">
+                  <input id="sr-guides" type="checkbox" checked />
+                  Crop guides
+                </label>
+              </div>
+            </section>
+            <section id="sr-export">
+              <h2>Export settings</h2>
+              <label>
+                File name
+                <input id="sr-prefix" type="text" maxlength="64" placeholder="Original file name" />
+              </label>
+              <label>
+                Format
+                <select id="sr-format">
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG · lossless</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <div id="sr-lossy">
+                <label class="sr-range">
+                  Maximum quality
+                  <output id="sr-qval">92%</output>
+                  <input id="sr-quality" type="range" min="1" max="100" value="92" />
+                </label>
+                <label>
+                  Target per file (KiB)
+                  <input id="sr-limit" type="number" min="1" max="100000" step="1" placeholder="Optional" />
+                </label>
+              </div>
+              <p>JPEG replaces transparency with the matte color. Guides never appear in the exports.</p>
+            </section>
+          </aside>
+          <div id="sr-results">
+            <div class="sr-row sr-title">
+              <div>
+                <h2 id="sr-count"></h2>
+                <p id="sr-stats"></p>
+              </div>
+              <div class="lm-gap"></div>
+              <select aria-label="Choose a size set" id="sr-pack"></select>
+            </div>
+            <div id="sr-cards"></div>
+          </div>
+        </div>
+        <dialog id="sr-chooser" aria-label="Choose output sizes">
+          <div class="sr-row">
+            <h2>Choose output sizes</h2>
+            <span class="lm-gap"></span>
+            <button id="sr-cancel">Cancel</button>
+          </div>
+          <div class="sr-row">
+            <input
+              type="search"
+              id="sr-search"
+              placeholder="Search platform, use or pixels"
+              aria-label="Search sizes"
+            />
+            <button id="sr-all">Select all</button>
+            <button id="sr-none">Clear</button>
+          </div>
+          <div id="sr-choices"></div>
+          <div class="sr-row sr-custom">
+            <label>
+              Width
+              <input type="number" min="64" max="6000" id="sr-w" value="1080" />
+            </label>
+            <label>
+              Height
+              <input type="number" min="64" max="6000" id="sr-h" value="1350" />
+            </label>
+            <button id="sr-add">Add custom</button>
+          </div>
+          <div id="sr-choiceNote" role="status"></div>
+          <div class="sr-row">
+            <button id="sr-store">Save set locally</button>
+            <button id="sr-recall">Load set</button>
+            <span class="lm-gap"></span>
+            <button class="primary" id="sr-use">Use sizes</button>
+          </div>
+        </dialog>
+        <dialog id="sr-edit" aria-labelledby="sr-label">
+          <div class="sr-row">
+            <h2 id="sr-label"></h2>
+            <span class="lm-gap"></span>
+            <button id="sr-abort">Cancel</button>
+          </div>
+          <div id="sr-focus">
+            <canvas id="sr-single" tabindex="0" aria-label="Drag photo or use arrows to adjust crop"></canvas>
+          </div>
+          <p id="sr-info"></p>
+          <label>
+            Frame
+            <select id="sr-fit"></select>
+          </label>
+          <label class="sr-range">
+            Zoom
+            <output id="sr-zoomed"></output>
+            <input id="sr-mag" type="range" min="100" max="300" />
+          </label>
+          <div class="sr-row">
+            <button id="sr-mid">Center</button>
+            <button id="sr-link">Use linked framing</button>
+            <span class="lm-gap"></span>
+            <button id="sr-done" class="primary">Apply</button>
+          </div>
+        </dialog>
+        <dialog id="sr-job" aria-labelledby="sr-action">
+          <h2 id="sr-action">Preparing files</h2>
+          <progress id="sr-progress" aria-label="Export progress"></progress>
+          <div id="sr-detail" role="status"></div>
+          <button id="sr-stop">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How can I resize one photo for multiple social media platforms?</h2>
+          <p>
+            Drop a JPEG, PNG or WebP into the editor. Eight versions appear together. Choose sizes to mix 32
+            presets for Instagram, Facebook, X, LinkedIn, Pinterest, YouTube, TikTok and Bluesky. Download a
+            ZIP organized by platform or save individual files.
+          </p>
+        </div>
+        <div>
+          <h2>How do I keep my subject inside every crop?</h2>
+          <p>
+            Tap the subject in the original photo to change the shared focus. Drag a single preview to
+            reposition that version independently. Use Edit to zoom or fit. Relink all restores shared
+            framing. The optional on-device AI model estimates subject coverage for each aspect ratio. Check
+            all crops, especially groups and extreme banner shapes.
+          </p>
+        </div>
+        <div>
+          <h2>Can I keep the full image without stretching it?</h2>
+          <p>
+            Choose a fit option to preserve the whole photo with a solid matte, blurred fill or transparent
+            margins. Choose PNG or WebP for transparency. JPEG uses the selected matte color. An enlargement
+            notice means the output needs more pixels than the source provides.
+          </p>
+        </div>
+        <div>
+          <h2>Are the social sizes guaranteed to fit every device?</h2>
+          <p>
+            These are export starting points. Apps change layouts, crop previews differently and may
+            recompress uploads. Check banners and profile photos in the publishing app. Round profile guides
+            and composition lines are for preview only. Custom sizes support 64 to 6,000 pixels per side and
+            up to 12 megapixels.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my photos stored?</h2>
+          <p>
+            The editor processes one image locally, up to 40 MiB, 32 MP and 12,000 pixels per side. Save set
+            locally remembers dimensions and platform choices only. The website edition sends rendered files
+            to PhotoZone Cloud only if you choose that option. Your original remains unchanged.
+          </p>
+        </div>
+        <div>
+          <h2>How can I reduce file sizes?</h2>
+          <p>
+            Choose JPEG or WebP and optionally set a target in KiB for each file. The editor tests actual
+            encoded sizes without reducing the requested dimensions. If an output cannot meet the target,
+            increase the limit or choose smaller dimensions. PNG is lossless.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/social-image-resizer/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/social-image-resizer">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The ZIP library and optional AI model have separate licenses.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/multi-size-photo-exporter">
+              Multi-Size Photo Exporter
+            </a>
+            for batches of photos or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

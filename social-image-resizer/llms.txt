@@ -1,0 +1,11 @@
+# PhotoZone Social Media Image Resizer
+
+- [Standalone editor](https://opensource.photozonegraphy.com/social-image-resizer/)
+- [Website edition](https://photozonegraphy.com/tools/social-image-resizer)
+- [Source code, dimensions, licenses and tests](https://github.com/photozonegraphy-org/open-source/tree/main/social-image-resizer)
+
+Free browser editor for turning one still photograph into several social media images at once. Drop, paste or choose a JPEG, PNG or WebP up to 40 MiB, 32 MP and 12,000 pixels per side. Eight live previews open by default. Select any of 32 sizes across Instagram, Facebook, X, LinkedIn, Pinterest, YouTube, TikTok and Bluesky. Add up to eight custom dimensions and save size choices in local browser storage.
+
+Click the subject, optionally run local U²-NetP subject detection or adjust individual crops. Choose zoom, solid margins, blurred fill or transparent margins. Save JPEG, PNG or WebP files separately or download a ZIP with folders by platform. JPEG and WebP support target sizes. Social apps may crop or recompress uploads. Check previews before publishing.
+
+Photos are processed locally for downloads. AI weights and runtime load on request. The website edition also offers explicit Save to Cloud for exported images. This tool does not publish directly to social networks.

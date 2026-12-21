@@ -91,6 +91,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "selective-color": ["Sample hue", "Shift color", "Compare", "Export"],
     "photo-workbench": ["Crop photo", "Resize", "Edit colors", "Compress"],
     "before-after-slider": ["Add photos", "Align", "Slide", "Export"],
+    "social-image-resizer": ["Drop photo", "Frame subject", "Resize all", "Download ZIP"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
@@ -1057,6 +1058,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         + text(reveal+1, 77, "↔", 14, "#ffffff")
         + text(171, 171, () => t > 5 ? "Share comparison" : "Before  /  After", 13);
       route = [[0,42,75],[1.9,303,75,1],[3.8,37,75,1],[5.7,303,75,1],[7,171,168]];
+    };
+    features["social-image-resizer"] = () => {
+      scene = rect(10, 6, 326, 139, "#e7eff5", 6);
+      [[29, 97, 97], [138, 62, 109], [213, 106, 62]].forEach(([x, w, h], i) => {
+        const y = 74-h/2;
+        const photo = rect(x, y, w, h, "#6ab6da", 3)
+          + rect(x+w/2-11, y+h*.32-11, 22, 22, "#ffe691", 12)
+          + rect(x, y+h*.61, w, h*.39, "#177963", 0);
+        scene += g(photo, () => "translate(0 " + 14*(1-f(i*.7,i*.7+.6)) + ")", () => f(i*.7,i*.7+.6));
+      });
+      scene += text(172, 170, () => t>4 ? "Download ZIP" : "One photo · 32 sizes", 13);
+      route = [[0,40,112],[1,74,53,1],[2,169,54],[3,261,71,1],[5,165,168,1],[7,280,112]];
     };
     features["photo-proof-gallery"] = () => {
       scene = rect(18, 6, 310, 142, "#122633", 7) + text(34, 28, "CLIENT PROOFS", 11, white, "start");

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Social Media Image Resizer
+
+Added one-photo social media resizing with 32 presets, individual crop adjustments, optional local AI subject framing and ZIP export.
+
 ## Unreleased — Before and After Slider Maker
 
 Added a two-photo comparison editor with manual and two-point alignment, draggable reveals, animated exports and offline HTML.
