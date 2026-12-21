@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Black and White Darkroom
+
+Added Black and White Darkroom with 12 print looks, live channel mixing, per-frame dodge and burn brushes and batch ZIP export.
+
 ## Unreleased — White Balance Studio
 
 Added White Balance Studio with automatic and sampled neutral correction, a live histogram, comparison view and batch ZIP export.

@@ -1,0 +1,7 @@
+# Black and White Darkroom by PhotoZone Graphy
+
+[Website](https://photozonegraphy.com/tools/black-and-white) · [Standalone editor](https://opensource.photozonegraphy.com/black-and-white/) · [MIT source](https://github.com/photozonegraphy-org/open-source/tree/main/black-and-white)
+
+Free black and white photo editor for photographers. Compare 12 monochrome print looks, adjust RGB channel weights and color filters, then use local dodge, burn and erase brushes with per-photo undo and redo. Edit exposure, contrast, highlights, shadows, lifted blacks, grain, vignette and cool or warm toning. A draggable before-and-after comparison, histogram and clipping indicators help review edits.
+
+Apply one shared look to up to 20 photos with separate local brush corrections. Export individual files or a numbered ZIP of JPEG, PNG or WebP images. JPEG, PNG, WebP and browser-supported AVIF inputs up to 40 MB and 40 MP each, 300 MB per batch. Processing uses 8-bit sRGB browser pixels. Develop RAW files separately. The sample loads on startup. Personal photos stay on the device.

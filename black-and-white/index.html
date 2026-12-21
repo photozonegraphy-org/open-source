@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Black and White Photo Editor with Dodge and Burn | PhotoZone</title>
+    <meta
+      name="description"
+      content="Convert photos to black and white with 12 live looks, RGB filters, dodge and burn brushes, grain and toning. Edit up to 20 images locally and download a ZIP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/black-and-white/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Black and white editor reference"
+      href="https://opensource.photozonegraphy.com/black-and-white/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/black-and-white/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Black and White Photo Editor with Dodge and Burn | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Convert photos to black and white with 12 live looks, RGB filters, dodge and burn brushes, grain and toning. Edit up to 20 images locally and download a ZIP."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/black-and-white/preview.png" />
+    <meta property="og:image:alt" content="Moraine Lake before and after monochrome conversion" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Black and White Photo Editor with Dodge and Burn | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Convert photos to black and white with 12 live looks, RGB filters, dodge and burn brushes, grain and toning. Edit up to 20 images locally and download a ZIP."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/black-and-white/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Black and White Darkroom",
+            "url": "https://opensource.photozonegraphy.com/black-and-white/",
+            "description": "Convert photos to black and white with 12 live looks, RGB filters, dodge and burn brushes, grain and toning. Edit up to 20 images locally and download a ZIP.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/black-and-white/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "12 monochrome print looks",
+              "RGB channel mixer and color filters",
+              "Local dodge, burn and erase brushes",
+              "Split preview and tone histogram",
+              "Grain, toning and vignette",
+              "Batch ZIP of up to 20 photos"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Black and White Darkroom",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/black-and-white",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/black-and-white/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/black-and-white/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a black and white photograph?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a JPEG, PNG, WebP or browser-supported AVIF file. Compare the 12 print looks on your own photo, adjust the red, green and blue mix, then fine-tune the tones. Choose Result to see the full print."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I darken a blue sky?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Try the Orange filter or Red glass look. Giving red more weight than blue makes blue areas darker relative to warmer ones. The channel weights are normalized. Use the histogram and clipping warnings to check the result."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do dodge and burn do?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Dodge lightens and Burn darkens the areas you paint. Adjust brush size and strength, then drag on the photo. Erase softens local corrections. Undo, redo and clear affect the current photo. Choosing a new print look keeps the brush work."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I edit a whole shoot at once?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open up to 20 photos together. The channel mix, print tones and finish are shared. Each photo keeps its own brush strokes. Download the current print or a ZIP of numbered JPEG, PNG or WebP files. Preview markers and warnings are excluded."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Black and White Darkroom",
+                "item": "https://opensource.photozonegraphy.com/black-and-white/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../exif-photo-border/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/black-and-white">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/black-and-white">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Black and White Darkroom</h1>
+          <p>Shape the light with color filters, then dodge and burn the details.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Black and White Darkroom">
+        <div class="lm-bar">
+          <button class="primary" id="dk-open">Open photos</button>
+          <input
+            type="file"
+            id="dk-file"
+            accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif"
+            multiple
+            hidden
+          />
+          <button id="dk-demo">Example</button>
+          <button id="dk-clear">Clear</button>
+          <span id="dk-summary">No photo</span>
+          <span class="lm-gap"></span>
+          <button id="dk-reset">Reset look</button>
+          <button id="dk-zip" disabled>Batch ZIP</button>
+          <button class="primary" id="dk-download" disabled>Download JPEG</button>
+        </div>
+        <div id="dk-notice" class="lm-row">
+          <span id="dk-message" role="status">
+            Choose up to 20 photos. Looks apply to the batch. Brush edits stay on one photo.
+          </span>
+          <button id="dk-stop" hidden>Cancel</button>
+        </div>
+        <div class="dk-layout">
+          <div class="dk-main">
+            <div class="dk-row lm-row">
+              <div class="lm-group" aria-label="Preview mode">
+                <button id="dk-before">Original</button>
+                <button id="dk-split" aria-pressed="true">Compare</button>
+                <button id="dk-after">Result</button>
+              </div>
+              <span class="lm-gap"></span>
+              <label class="dk-check">
+                <input type="checkbox" id="dk-warn" />
+                Clipping
+              </label>
+              <div class="lm-group" aria-label="Brush tools">
+                <button id="dk-dodge">Dodge</button>
+                <button id="dk-burn">Burn</button>
+                <button id="dk-erase">Erase</button>
+              </div>
+            </div>
+            <div id="dk-brush" hidden>
+              <label>
+                Size
+                <output for="dk-radius" id="dk-radiusval"></output>
+                <input type="range" id="dk-radius" min="1" max="50" value="14" step="1" />
+              </label>
+              <label>
+                Strength
+                <output for="dk-flow" id="dk-flowval"></output>
+                <input type="range" id="dk-flow" min="5" max="100" value="30" step="5" />
+              </label>
+              <div class="lm-row">
+                <button id="dk-undo">Undo</button>
+                <button id="dk-redo">Redo</button>
+                <button id="dk-wipe">Clear brush</button>
+                <button id="dk-done">Done</button>
+              </div>
+            </div>
+            <div id="dk-stage">
+              <button id="dk-empty">Choose or drop photos here</button>
+              <div id="dk-photo" hidden>
+                <canvas
+                  id="dk-grid"
+                  width="1"
+                  height="1"
+                  tabindex="0"
+                  aria-label="Photo preview. Choose a brush and paint, or use arrow keys and Enter."
+                ></canvas>
+                <div id="dk-seam"></div>
+                <span id="dk-cross" hidden></span>
+                <span id="dk-a">Before</span>
+                <span id="dk-b">After</span>
+              </div>
+            </div>
+            <div class="dk-row lm-row" id="dk-divider">
+              <label for="dk-position">Before</label>
+              <input
+                type="range"
+                id="dk-position"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Comparison divider"
+              />
+              <label for="dk-position">After</label>
+            </div>
+            <div id="dk-track" class="lm-row" hidden>
+              <button id="dk-prev" aria-label="Previous photo">←</button>
+              <select id="dk-list" aria-label="Current photo"></select>
+              <button id="dk-next" aria-label="Next photo">→</button>
+              <button id="dk-remove">Remove</button>
+            </div>
+            <div id="dk-print">
+              <div class="lm-row">
+                <strong>Print looks</strong>
+                <span id="dk-active"></span>
+                <span class="lm-gap"></span>
+                <button id="dk-left" aria-label="Earlier looks">←</button>
+                <button id="dk-right" aria-label="More looks">→</button>
+              </div>
+              <div id="dk-strip"></div>
+            </div>
+            <div class="dk-scope">
+              <div>
+                <div class="lm-row">
+                  <b>Tone histogram</b>
+                  <span class="lm-gap"></span>
+                  <span>Result preview</span>
+                </div>
+                <canvas
+                  id="dk-hist"
+                  width="512"
+                  height="120"
+                  role="img"
+                  aria-label="Distribution of preview tones"
+                ></canvas>
+              </div>
+              <div class="dk-stats">
+                <div>
+                  <b>Channel mix</b>
+                  <output id="dk-gains"></output>
+                </div>
+                <div>
+                  <b>Highlight limit</b>
+                  <output id="dk-high"></output>
+                </div>
+                <div>
+                  <b>Pure black</b>
+                  <output id="dk-low"></output>
+                </div>
+                <p>Clipping marks highlights at the channel limit in red and pure black in blue.</p>
+              </div>
+            </div>
+          </div>
+          <aside id="dk-controls" aria-label="Darkroom settings">
+            <fieldset>
+              <legend>Color filters</legend>
+              <p>Give a color more weight to make it lighter in the print.</p>
+              <label>
+                Red
+                <output for="dk-red" id="dk-redval"></output>
+                <input type="range" id="dk-red" min="0" max="100" value="21" step="1" />
+              </label>
+              <label>
+                Green
+                <output for="dk-green" id="dk-greenval"></output>
+                <input type="range" id="dk-green" min="0" max="100" value="72" step="1" />
+              </label>
+              <label>
+                Blue
+                <output for="dk-blue" id="dk-blueval"></output>
+                <input type="range" id="dk-blue" min="0" max="100" value="7" step="1" />
+              </label>
+              <div class="lm-row">
+                <button data-mix="21,72,7">Standard</button>
+                <button data-mix="49,46,5">Yellow</button>
+                <button data-mix="67,31,2">Orange</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Print tones</legend>
+              <label>
+                Exposure (EV)
+                <output for="dk-exposure" id="dk-exposureval"></output>
+                <input type="range" id="dk-exposure" min="-3" max="3" value="0" step="0.05" />
+              </label>
+              <label>
+                Contrast
+                <output for="dk-contrast" id="dk-contrastval"></output>
+                <input type="range" id="dk-contrast" min="-100" max="100" value="0" step="1" />
+              </label>
+              <label>
+                Shadows
+                <output for="dk-shadows" id="dk-shadowsval"></output>
+                <input type="range" id="dk-shadows" min="-100" max="100" value="0" step="1" />
+              </label>
+              <label>
+                Highlights
+                <output for="dk-highlights" id="dk-highlightsval"></output>
+                <input type="range" id="dk-highlights" min="-100" max="100" value="0" step="1" />
+              </label>
+              <label>
+                Lift blacks
+                <output for="dk-fade" id="dk-fadeval"></output>
+                <input type="range" id="dk-fade" min="0" max="40" value="0" step="1" />
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Finish</legend>
+              <label>
+                Cool / warm tone
+                <output for="dk-tone" id="dk-toneval"></output>
+                <input type="range" id="dk-tone" min="-100" max="100" value="0" step="1" />
+              </label>
+              <label>
+                Grain
+                <output for="dk-grain" id="dk-grainval"></output>
+                <input type="range" id="dk-grain" min="0" max="100" value="0" step="1" />
+              </label>
+              <label>
+                Vignette
+                <output for="dk-vignette" id="dk-vignetteval"></output>
+                <input type="range" id="dk-vignette" min="0" max="100" value="0" step="1" />
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Export</legend>
+              <div class="dk-pair">
+                <label>
+                  Format
+                  <select id="dk-format">
+                    <option value="jpeg">JPEG</option>
+                    <option value="png">PNG</option>
+                    <option value="webp">WebP</option>
+                  </select>
+                </label>
+                <label>
+                  Long edge
+                  <select id="dk-edge">
+                    <option value="0">Original</option>
+                    <option>3840</option>
+                    <option>2048</option>
+                    <option>1600</option>
+                    <option>1080</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Quality
+                <output id="dk-qualityval" for="dk-quality"></output>
+                <input id="dk-quality" type="range" min="40" max="100" value="94" />
+              </label>
+              <p id="dk-dim"></p>
+              <p>
+                Looks apply to all photos. Brush strokes stay on each frame. JPEG uses a white matte. Exported
+                copies omit source EXIF.
+              </p>
+            </fieldset>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make a black and white photograph?</h2>
+          <p>
+            Open a JPEG, PNG, WebP or browser-supported AVIF file. Compare the 12 print looks on your own
+            photo, adjust the red, green and blue mix, then fine-tune the tones. Choose Result to see the full
+            print.
+          </p>
+        </div>
+        <div>
+          <h2>How can I darken a blue sky?</h2>
+          <p>
+            Try the Orange filter or Red glass look. Giving red more weight than blue makes blue areas darker
+            relative to warmer ones. The channel weights are normalized. Use the histogram and clipping
+            warnings to check the result.
+          </p>
+        </div>
+        <div>
+          <h2>What do dodge and burn do?</h2>
+          <p>
+            Dodge lightens and Burn darkens the areas you paint. Adjust brush size and strength, then drag on
+            the photo. Erase softens local corrections. Undo, redo and clear affect the current photo.
+            Choosing a new print look keeps the brush work.
+          </p>
+        </div>
+        <div>
+          <h2>Can I edit a whole shoot at once?</h2>
+          <p>
+            Open up to 20 photos together. The channel mix, print tones and finish are shared. Each photo
+            keeps its own brush strokes. Download the current print or a ZIP of numbered JPEG, PNG or WebP
+            files. Preview markers and warnings are excluded.
+          </p>
+        </div>
+        <div>
+          <h2>Which files can I open?</h2>
+          <p>
+            Choose JPEG, PNG, WebP or browser-supported AVIF up to 40 megapixels and 40 MB per file, 300 MB
+            per batch. The editor uses 8-bit sRGB canvas pixels. Develop camera RAW files first with the
+            <a href="https://photozonegraphy.com/tools/image-converter">Image Converter</a>
+            . Processing stays on your device.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/black-and-white">
+              MIT-licensed project
+            </a>
+            includes the monochrome rendering engine, local brush controls and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/black-and-white/">standalone edition</a>
+            or self-host the files with the shared styles, font and JSZip library. Use
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            to review a shoot or inspect camera details with the
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

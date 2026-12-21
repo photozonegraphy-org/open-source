@@ -91,6 +91,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
     "white-balance": ["Open photo", "Pick gray", "Fix cast", "Sync shoot"],
+    "black-and-white": ["Open photo", "Mix channels", "Dodge & burn", "Save prints"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1067,6 +1068,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         label(34, 174, "Warmth") + range(97, 170, 149, () => .83 - correction() * .47) +
         text(279, 174, () => Math.round(66 - correction() * 94) + "");
       route = [[0, 249, 54], [1.9, 87, 107, 1], [2.3, 87, 107, 1], [4.7, 149, 170], [6.3, 249, 123, 1], [8, 270, 122]];
+    };
+    features["black-and-white"] = () => {
+      const hills = (sky, rock, shade, lake) =>
+        rect(37, 5, 275, 141, sky, 5) +
+        rect(230, 20, 33, 33, white, 17) +
+        path("M37 84L116 22L174 87L205 53L312 108V141H37Z", "none", 0, rock) +
+        path("M116 22L112 86L174 87ZM205 53L212 102L312 108Z", "none", 0, shade) +
+        path("M37 86L151 84L312 108V145H37Z", "none", 0, lake);
+      scene = hills("#a5d6e8", "#6d929a", "#375473", "#007962") +
+        g(hills("#cdd2d5", "#666b6d", "#232526", "#3e4041"), null, () => f(1.2, 2.3)) +
+        g(path("M37 86L151 84L312 108V145H37Z", "none", 0, "#889193"), null, () => f(3.5, 5)) +
+        g(rect(0, 0, 34, 34, "none", 17, white), () => "translate(" + (52 + 184 * f(3, 5)) + " 95)", () => f(2.5, 3) - f(5, 5.5)) +
+        g(rect(218, 112, 82, 24, "#162939", 4) + text(259, 128, "Print ZIP", 11, white), null, () => f(5.6, 6)) +
+        label(36, 174, "Contrast") + range(100, 170, 135, () => .25 + .52 * f(1, 2.5)) +
+        text(275, 174, () => "+" + Math.round(52 * f(1, 2.5)));
+      route = [[0, 80, 76], [1.1, 151, 170, 1], [2.5, 205, 170], [3, 69, 112, 1], [5, 253, 112], [6.6, 260, 122, 1], [8, 261, 128]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);
