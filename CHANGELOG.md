@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo to GIF Maker
+
+Added an on-device GIF maker with a sortable timeline, individual frame timing, transitions, crop controls and animated GIF export.
+
 ## Unreleased — Photo Collage Maker
 
 Added a local collage editor with crop-aware layout selection, custom grids, drag-to-swap, captions and JPEG, PNG and WebP export.

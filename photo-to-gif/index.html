@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo to GIF Maker | Animate up to 60 Photos | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn photos into a GIF online. Reorder up to 60 images, adjust frame delays, crop, add captions and preview ping-pong loops or stop motion in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-to-gif/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo to GIF technical reference"
+      href="https://opensource.photozonegraphy.com/photo-to-gif/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-to-gif/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo to GIF Maker | Animate up to 60 Photos | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn photos into a GIF online. Reorder up to 60 images, adjust frame delays, crop, add captions and preview ping-pong loops or stop motion in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/photo-to-gif/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Photo to GIF Maker showing an editable photo timeline and playback controls"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo to GIF Maker | Animate up to 60 Photos | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn photos into a GIF online. Reorder up to 60 images, adjust frame delays, crop, add captions and preview ping-pong loops or stop motion in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/photo-to-gif/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo to GIF Maker",
+            "url": "https://opensource.photozonegraphy.com/photo-to-gif/",
+            "description": "Turn photos into a GIF online. Reorder up to 60 images, adjust frame delays, crop, add captions and preview ping-pong loops or stop motion in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-to-gif/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "2 to 60 photos",
+              "Individual frame timing",
+              "Forward, backward and ping-pong playback",
+              "Four transition styles",
+              "Adjustable GIF palettes",
+              "GIF and PNG export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo to GIF Maker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-to-gif",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/photo-to-gif/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-to-gif/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make an animated GIF from photos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Drop, paste or choose 2 to 60 JPEG, PNG or WebP photos. The first import replaces the example. Add more shots, drag thumbnails into order or sort by file name. Select Play to check the sequence and Download GIF to render it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I slow down one frame?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a thumbnail and open Frame. Set a hold between 40 and 10,000 milliseconds in steps of 10. Clear it to use the default. Playback includes burst, stop motion and slideshow speeds. GIF viewers may vary in playback timing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I make a seamless loop?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Try ping-pong to play forward and back without doubling the endpoints. Choose crossfade, wipe or slide to connect consecutive photos. With continuous looping, transitions also connect the final photo to the first. For fast bursts, try a simple cut."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I align a stop-motion sequence?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enable the previous-photo overlay while paused. Select a frame, crop or rotate it, then drag the preview to align the subject. The overlay is a guide. It never appears in the GIF or saved PNG."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I reduce GIF size?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a smaller canvas, fewer transition frames or a smaller color palette. Each dimension can range from 64 to 1,600 pixels with a maximum of 1.6 megapixels per frame. The rendered sequence is limited to 120 million pixels in total. GIF colors may differ from the full-color preview."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do my photos leave this device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Downloads are generated in your browser. The optional Save to Cloud button on the website sends the finished GIF to PhotoZone Cloud. Use still photos up to 40 MiB, 32 megapixels and 12,000 pixels per side, with a combined limit of 240 MiB. Clearing or reloading discards your project."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo to GIF Maker",
+                "item": "https://opensource.photozonegraphy.com/photo-to-gif/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-to-gif">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-to-gif">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo to GIF Maker</h1>
+          <p>Turn a burst, a stop-motion sequence or a set of favorite photos into a looping GIF.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo to GIF Maker">
+        <div class="lm-bar">
+          <button class="primary" id="pg-open">Add photos</button>
+          <input id="pg-file" type="file" hidden multiple accept="image/jpeg,image/png,image/webp" />
+          <button id="pg-example">Example</button>
+          <button id="pg-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <button id="pg-undo">Undo</button>
+          <button id="pg-redo">Redo</button>
+          <button id="pg-still">Save frame</button>
+          <button id="pg-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="pg-download">Download GIF</button>
+        </div>
+        <div id="pg-work">
+          <div id="pg-center">
+            <div class="pg-row" id="pg-meta">
+              <strong id="pg-count"></strong>
+              <span id="pg-stats"></span>
+            </div>
+            <div id="pg-stage">
+              <canvas
+                tabindex="0"
+                aria-label="Animation preview. Drag to adjust the crop, arrows to nudge and space to play."
+                id="pg-board"
+              ></canvas>
+              <button id="pg-empty">Drop photos here or choose files</button>
+            </div>
+            <div class="pg-row" id="pg-transport">
+              <button aria-label="Previous photo" id="pg-prev">‹</button>
+              <button id="pg-play" class="primary">Play</button>
+              <button aria-label="Next photo" id="pg-next">›</button>
+              <input aria-label="Animation position" type="range" min="0" step="10" id="pg-seek" value="0" />
+              <output id="pg-time"></output>
+            </div>
+            <div id="pg-panel">
+              <div class="pg-row">
+                <h2>Timeline</h2>
+                <div class="lm-gap"></div>
+                <button id="pg-sort">Sort by name</button>
+                <button id="pg-reverse">Reverse</button>
+              </div>
+              <div id="pg-strip" aria-label="Sequence of photos"></div>
+              <div class="pg-row" id="pg-actions">
+                <span id="pg-name"></span>
+                <div class="lm-gap"></div>
+                <button id="pg-earlier">Earlier</button>
+                <button id="pg-later">Later</button>
+                <button id="pg-copy">Duplicate</button>
+                <button id="pg-remove">Remove</button>
+              </div>
+            </div>
+            <div role="status" id="pg-status"></div>
+          </div>
+          <aside id="pg-controls">
+            <div id="pg-tabs" class="pg-row">
+              <button id="pg-loopTab" aria-controls="pg-loop">Playback</button>
+              <button id="pg-frameTab" aria-controls="pg-frame">Frame</button>
+              <button id="pg-exportTab" aria-controls="pg-export">Export</button>
+            </div>
+            <section id="pg-loop">
+              <h2>Sequence</h2>
+              <label>
+                Direction
+                <select id="pg-order">
+                  <option value="forward">Forward</option>
+                  <option value="reverse">Backward</option>
+                  <option value="bounce">Ping-pong</option>
+                </select>
+              </label>
+              <label class="pg-check">
+                <input type="checkbox" id="pg-repeat" />
+                Loop continuously
+              </label>
+              <label>
+                Default hold
+                <output id="pg-delayVal"></output>
+                <input id="pg-delay" type="range" min="40" max="3000" step="10" />
+              </label>
+              <div class="pg-row" id="pg-speeds">
+                <button data-ms="80">Burst</button>
+                <button data-ms="160">Stop motion</button>
+                <button data-ms="1200">Slideshow</button>
+              </div>
+              <button id="pg-all">Use default timing for all</button>
+              <label>
+                Transition
+                <select id="pg-effect">
+                  <option value="cut">Cut</option>
+                  <option value="fade">Crossfade</option>
+                  <option value="wipe">Wipe right</option>
+                  <option value="slide">Slide left</option>
+                </select>
+              </label>
+              <label id="pg-blends">
+                Transition frames
+                <output id="pg-stepsVal"></output>
+                <input id="pg-steps" type="range" min="1" max="8" />
+              </label>
+              <p>Transitions use part of each hold. Short holds allow fewer transition frames.</p>
+              <label class="pg-check">
+                <input type="checkbox" id="pg-onion" />
+                Overlay previous photo when paused
+              </label>
+              <p>Use the overlay to align a stop-motion sequence. It stays out of your downloads.</p>
+            </section>
+            <section id="pg-frame" hidden>
+              <div class="pg-row">
+                <h2 id="pg-current">Frame</h2>
+                <button id="pg-reset">Reset framing</button>
+              </div>
+              <label>
+                Hold (ms)
+                <input id="pg-ms" type="number" min="40" max="10000" step="10" placeholder="Use default" />
+              </label>
+              <div class="pg-pair">
+                <button id="pg-fill">Crop to fill</button>
+                <button id="pg-fit">Fit whole photo</button>
+              </div>
+              <label>
+                Zoom
+                <output id="pg-zoomVal"></output>
+                <input type="range" min="100" max="400" id="pg-zoom" />
+              </label>
+              <div class="pg-pair">
+                <button id="pg-rotate">Rotate 90°</button>
+                <button id="pg-flip">Mirror</button>
+              </div>
+              <button id="pg-apply">Copy framing to all</button>
+              <label>
+                Caption
+                <input type="text" maxlength="80" id="pg-caption" placeholder="Text on this frame" />
+              </label>
+              <p>
+                Drag the preview to move a cropped image. Use arrow keys for small adjustments or Shift for
+                larger steps.
+              </p>
+            </section>
+            <section id="pg-export" hidden>
+              <h2>Output size</h2>
+              <label>
+                Canvas
+                <select id="pg-preset">
+                  <option value="640x480">Landscape · 640 × 480</option>
+                  <option value="480x360">Small · 480 × 360</option>
+                  <option value="720x720">Square · 720 × 720</option>
+                  <option value="720x900">Portrait · 720 × 900</option>
+                  <option value="720x1280">Story · 720 × 1280</option>
+                  <option value="1280x720">Widescreen · 1280 × 720</option>
+                  <option value="custom">Custom pixels</option>
+                </select>
+              </label>
+              <div class="pg-pair">
+                <label>
+                  Width
+                  <input id="pg-w" type="number" min="64" max="1600" />
+                </label>
+                <label>
+                  Height
+                  <input id="pg-h" type="number" min="64" max="1600" />
+                </label>
+              </div>
+              <label class="pg-check">
+                Background
+                <input type="color" id="pg-bg" />
+              </label>
+              <label>
+                Palette
+                <select id="pg-palette">
+                  <option value="local">Per frame · varied scenes</option>
+                  <option value="shared">Shared · consistent colors</option>
+                </select>
+              </label>
+              <label>
+                Color limit
+                <select id="pg-colors">
+                  <option>256</option>
+                  <option>128</option>
+                  <option>64</option>
+                  <option>32</option>
+                  <option>16</option>
+                </select>
+              </label>
+              <label class="pg-check">
+                <input id="pg-dither" type="checkbox" />
+                Ordered dithering
+              </label>
+              <label>
+                File name
+                <input id="pg-prefix" type="text" maxlength="70" value="animation" />
+              </label>
+              <p>
+                The live preview uses full color. GIF export reduces the palette. Save frame creates a PNG of
+                the selected photo.
+              </p>
+            </section>
+            <div id="pg-warning" role="alert"></div>
+          </aside>
+        </div>
+        <dialog id="pg-dialog" aria-label="Progress">
+          <strong id="pg-task" role="status"></strong>
+          <progress id="pg-progress" aria-label="Progress"></progress>
+          <button id="pg-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make an animated GIF from photos?</h2>
+          <p>
+            Drop, paste or choose 2 to 60 JPEG, PNG or WebP photos. The first import replaces the example. Add
+            more shots, drag thumbnails into order or sort by file name. Select Play to check the sequence and
+            Download GIF to render it.
+          </p>
+        </div>
+        <div>
+          <h2>Can I slow down one frame?</h2>
+          <p>
+            Choose a thumbnail and open Frame. Set a hold between 40 and 10,000 milliseconds in steps of 10.
+            Clear it to use the default. Playback includes burst, stop motion and slideshow speeds. GIF
+            viewers may vary in playback timing.
+          </p>
+        </div>
+        <div>
+          <h2>How do I make a seamless loop?</h2>
+          <p>
+            Try ping-pong to play forward and back without doubling the endpoints. Choose crossfade, wipe or
+            slide to connect consecutive photos. With continuous looping, transitions also connect the final
+            photo to the first. For fast bursts, try a simple cut.
+          </p>
+        </div>
+        <div>
+          <h2>How can I align a stop-motion sequence?</h2>
+          <p>
+            Enable the previous-photo overlay while paused. Select a frame, crop or rotate it, then drag the
+            preview to align the subject. The overlay is a guide. It never appears in the GIF or saved PNG.
+          </p>
+        </div>
+        <div>
+          <h2>How do I reduce GIF size?</h2>
+          <p>
+            Choose a smaller canvas, fewer transition frames or a smaller color palette. Each dimension can
+            range from 64 to 1,600 pixels with a maximum of 1.6 megapixels per frame. The rendered sequence is
+            limited to 120 million pixels in total. GIF colors may differ from the full-color preview.
+          </p>
+        </div>
+        <div>
+          <h2>Do my photos leave this device?</h2>
+          <p>
+            Downloads are generated in your browser. The optional Save to Cloud button on the website sends
+            the finished GIF to PhotoZone Cloud. Use still photos up to 40 MiB, 32 megapixels and 12,000
+            pixels per side, with a combined limit of 240 MiB. Clearing or reloading discards your project.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/photo-to-gif/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-to-gif">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The GIF encoder, example photographs and typeface have separate
+            credits in the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/social-image-resizer">Social Media Image Resizer</a>
+            for platform sizes or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

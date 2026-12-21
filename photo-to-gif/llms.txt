@@ -1,0 +1,9 @@
+# PhotoZone Photo to GIF Maker
+
+- [Standalone editor](https://opensource.photozonegraphy.com/photo-to-gif/)
+- [Website edition](https://photozonegraphy.com/tools/photo-to-gif)
+- [Source, tests and licenses](https://github.com/photozonegraphy-org/open-source/tree/main/photo-to-gif)
+
+Free browser editor that turns 2 to 60 JPEG, PNG or WebP photos into one animated GIF. Designed for stop motion, camera bursts, looping slideshows and ping-pong animations. Drop photos, reorder the timeline, adjust individual frame holds, select cut, crossfade, wipe or slide transitions and preview playback. Align individual photos with a previous-frame overlay, crop, zoom, mirror, rotate or add captions.
+
+Export a GIF or save a selected frame as PNG. Choose a shared or per-frame palette, 16 to 256 colors and optional ordered dithering. Output dimensions are limited to 64–1,600 pixels per side, 1.6 megapixels per frame and 120 million pixels overall. Local downloads require no sign-in. The website edition can save the finished GIF to PhotoZone Cloud on request.

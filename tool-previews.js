@@ -93,6 +93,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "before-after-slider": ["Add photos", "Align", "Slide", "Export"],
     "social-image-resizer": ["Drop photo", "Frame subject", "Resize all", "Download ZIP"],
     "photo-collage-maker": ["Add photos", "Find layout", "Adjust crop", "Save collage"],
+    "photo-to-gif": ["Add photos", "Set timing", "Play loop", "Save GIF"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
@@ -1083,6 +1084,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       });
       scene += text(171,170,()=>t>4?"Save collage":"Auto layout",13);
       route = [[0,23,98],[1,100,58,1],[2,250,28],[3,250,93],[4,137,53,1],[6,175,167,1]];
+    };
+    features["photo-to-gif"] = () => {
+      const frame = Math.floor(t*3) % 6;
+      scene = rect(51, 2, 242, 109, "#b4daf0", 6)
+        + rect(51,78,242,33,"#2a8573",3)
+        + rect(80+frame*30,50-32*Math.sin(frame*Math.PI/5),26,26,"#e65a34",13);
+      for(let i=0;i<6;i++){
+        const x=51+41*i;
+        scene += rect(x,118,37,26,i===frame?"#005d4d":"#deedf6",4)
+          + rect(x+5+i*4,130-8*Math.sin(i*Math.PI/5),7,7,"#ef7242",4);
+      }
+      scene += text(171,170,()=>t>4?"Export GIF":"Adjust frame timing",13);
+      route = [[0,23,98],[1,85,128,1],[2,150,138],[3,215,134],[4,263,132,1],[6,175,167,1]];
     };
     features["photo-proof-gallery"] = () => {
       scene = rect(18, 6, 310, 142, "#122633", 7) + text(34, 28, "CLIENT PROOFS", 11, white, "start");
