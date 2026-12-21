@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photography Shot List Planner | 8 Templates | PhotoZone</title>
+    <meta
+      name="description"
+      content="Build a timed photography shot list with eight editable templates, reference images and a mobile checklist. Save the plan, export CSV or print a PDF."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/shot-list-planner/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Shot list technical reference"
+      href="https://opensource.photozonegraphy.com/shot-list-planner/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/shot-list-planner/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photography Shot List Planner | 8 Templates | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Build a timed photography shot list with eight editable templates, reference images and a mobile checklist. Save the plan, export CSV or print a PDF."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/shot-list-planner/preview.png"
+    />
+    <meta property="og:image:alt" content="Portrait shoot schedule with a timed checklist and shot details" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photography Shot List Planner | 8 Templates | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Build a timed photography shot list with eight editable templates, reference images and a mobile checklist. Save the plan, export CSV or print a PDF."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/shot-list-planner/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photography Shot List Planner",
+            "url": "https://opensource.photozonegraphy.com/shot-list-planner/",
+            "description": "Build a timed photography shot list with eight editable templates, reference images and a mobile checklist. Save the plan, export CSV or print a PDF.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/shot-list-planner/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "8 editable shoot templates",
+              "Up to 300 entries",
+              "Live schedule and checklist",
+              "Reference photos",
+              "Printable plan and CSV"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photography Shot List Planner",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/shot-list-planner",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/shot-list-planner/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/shot-list-planner/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a photography shot list?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a template, start a blank list or paste one idea per line. Add locations, lens choices, reference photos and directions. Use Up and Down to change the order. The schedule includes every row, including travel and breaks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which shoots have templates?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with a portrait session, wedding, product catalog, real estate, event, food and menu, family or landscape shoot. Each plan can contain up to 300 entries. Edit each duration from 1 to 720 minutes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does on-set mode work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Switch to On-set mode for a larger checklist. Filter to remaining must-haves, search by location or gear and tick each entry as you finish it. Time left is the sum of unchecked durations. The schedule uses local clock times without time zone changes. +1d means the next day."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I share a shoot plan or print a PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save plan downloads editable JSON with reduced reference photos and progress. Open it on another device using Open plan. CSV includes notes and timing. Print / PDF uses the browser print dialog and includes references. Exports always include the full list, even when a filter is active."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my references stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The planner reads your JPEG, PNG or WebP on this device and keeps a reduced JPEG in memory. Use files up to 20 MiB each. Saved plans include those copies, so share them only with the intended crew. Save before closing the tab to keep changes."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photography Shot List Planner",
+                "item": "https://opensource.photozonegraphy.com/shot-list-planner/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/shot-list-planner">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/shot-list-planner">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photography Shot List Planner</h1>
+          <p>Plan the timing, framing and gear for each shot. Check off the essentials as you shoot.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photography shot list">
+        <div class="lm-bar">
+          <button id="sp-new">New list</button>
+          <select id="sp-preset" aria-label="Start from template">
+            <option value="">Use a template…</option>
+          </select>
+          <button id="sp-open">Open plan</button>
+          <input id="sp-file" type="file" accept=".json,application/json" hidden />
+          <button id="sp-undo">Undo</button>
+          <button id="sp-redo">Redo</button>
+          <div class="lm-gap"></div>
+          <button id="sp-save" class="primary">Save plan</button>
+          <button id="sp-csv">CSV</button>
+          <button id="sp-print">Print / PDF</button>
+        </div>
+        <div id="sp-status" role="status"></div>
+        <div id="sp-meta">
+          <label>
+            Shoot name
+            <input id="sp-name" type="text" maxlength="100" placeholder="Untitled shoot" />
+          </label>
+          <label>
+            Photographer / team
+            <input id="sp-crew" type="text" maxlength="100" placeholder="Name or studio" />
+          </label>
+          <label>
+            Shoot date
+            <input id="sp-date" type="date" min="0001-01-01" max="9999-12-31" />
+          </label>
+          <label>
+            Start time
+            <input id="sp-start" type="time" />
+          </label>
+        </div>
+        <div id="sp-band">
+          <div>
+            <span>Schedule</span>
+            <strong id="sp-time"></strong>
+          </div>
+          <div>
+            <span>Time left in plan</span>
+            <strong id="sp-left"></strong>
+          </div>
+          <div>
+            <span>Must-haves left</span>
+            <strong id="sp-must"></strong>
+          </div>
+          <div>
+            <span>Completed</span>
+            <strong id="sp-count"></strong>
+            <progress id="sp-progress" aria-label="Checklist progress"></progress>
+          </div>
+          <button id="sp-field" aria-pressed="false">On-set mode</button>
+        </div>
+        <div id="sp-columns">
+          <div id="sp-list">
+            <div class="sp-row sp-tools">
+              <h2>Shot list</h2>
+              <input
+                type="search"
+                placeholder="Search shots, gear, notes…"
+                id="sp-query"
+                aria-label="Search shot list"
+              />
+              <select id="sp-filter" aria-label="Filter shots">
+                <option value="all">All shots</option>
+                <option value="open">Remaining</option>
+                <option value="must">Must-haves left</option>
+                <option value="done">Completed</option>
+              </select>
+              <button id="sp-add" class="primary">+ Add shot</button>
+            </div>
+            <div id="sp-rows"></div>
+            <div class="sp-row sp-tools" id="sp-bottom">
+              <button id="sp-bulk">Paste a list</button>
+              <button id="sp-clear">Reset checks</button>
+              <div class="lm-gap"></div>
+              <span id="sp-showing"></span>
+            </div>
+          </div>
+          <aside id="sp-side">
+            <div class="sp-row">
+              <h2 id="sp-heading">Shot details</h2>
+              <div class="lm-gap"></div>
+              <button id="sp-back">Back to list ↑</button>
+            </div>
+            <div id="sp-editor">
+              <label>
+                Shot or activity
+                <input id="sp-title" type="text" maxlength="110" placeholder="Describe the shot" />
+              </label>
+              <div class="sp-pair">
+                <label>
+                  Duration (min)
+                  <input type="number" min="1" max="720" id="sp-minutes" />
+                </label>
+                <label>
+                  Framing / activity
+                  <select id="sp-type"></select>
+                </label>
+              </div>
+              <label>
+                Location
+                <input
+                  type="text"
+                  id="sp-location"
+                  maxlength="80"
+                  list="sp-places"
+                  placeholder="Studio or meeting point"
+                />
+              </label>
+              <datalist id="sp-places"></datalist>
+              <label>
+                Lens / equipment
+                <input type="text" id="sp-lens" maxlength="48" placeholder="85 mm, reflector" />
+              </label>
+              <label>
+                Direction and notes
+                <textarea
+                  rows="3"
+                  id="sp-notes"
+                  maxlength="600"
+                  placeholder="Lighting, poses, people and props"
+                ></textarea>
+              </label>
+              <label class="sp-check">
+                <input type="checkbox" id="sp-priority" />
+                Must-have shot
+              </label>
+              <div id="sp-drop">
+                <button id="sp-zoom" hidden><img id="sp-photo" alt="Enlarge reference" /></button>
+                <div>
+                  <button id="sp-attach">Add reference photo</button>
+                  <button id="sp-detach" hidden>Remove photo</button>
+                  <p>Drop a JPEG, PNG or WebP here. A reduced copy is saved in your plan.</p>
+                </div>
+                <input type="file" hidden id="sp-image" accept="image/jpeg,image/png,image/webp" />
+              </div>
+              <div class="sp-row">
+                <button id="sp-up">↑ Up</button>
+                <button id="sp-down">↓ Down</button>
+                <button id="sp-duplicate">Duplicate</button>
+                <button id="sp-delete">Delete</button>
+              </div>
+            </div>
+            <p id="sp-empty">Add or select a shot to edit its details.</p>
+          </aside>
+        </div>
+        <dialog id="sp-dialog">
+          <h2>Paste a shot list</h2>
+          <p>Enter one shot per line. Each starts at 10 minutes.</p>
+          <textarea id="sp-paste" rows="9" maxlength="34000" aria-label="Shot names"></textarea>
+          <p id="sp-error" role="alert"></p>
+          <div class="sp-row">
+            <button id="sp-cancel">Cancel</button>
+            <button id="sp-insert" class="primary">Add to schedule</button>
+          </div>
+        </dialog>
+        <dialog id="sp-view">
+          <img alt="Shot reference" id="sp-large" />
+          <button id="sp-close">Close</button>
+        </dialog>
+        <div id="sp-paper" hidden></div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make a photography shot list?</h2>
+          <p>
+            Choose a template, start a blank list or paste one idea per line. Add locations, lens choices,
+            reference photos and directions. Use Up and Down to change the order. The schedule includes every
+            row, including travel and breaks.
+          </p>
+        </div>
+        <div>
+          <h2>Which shoots have templates?</h2>
+          <p>
+            Start with a portrait session, wedding, product catalog, real estate, event, food and menu, family
+            or landscape shoot. Each plan can contain up to 300 entries. Edit each duration from 1 to 720
+            minutes.
+          </p>
+        </div>
+        <div>
+          <h2>How does on-set mode work?</h2>
+          <p>
+            Switch to On-set mode for a larger checklist. Filter to remaining must-haves, search by location
+            or gear and tick each entry as you finish it. Time left is the sum of unchecked durations. The
+            schedule uses local clock times without time zone changes. +1d means the next day.
+          </p>
+        </div>
+        <div>
+          <h2>Can I share a shoot plan or print a PDF?</h2>
+          <p>
+            Save plan downloads editable JSON with reduced reference photos and progress. Open it on another
+            device using Open plan. CSV includes notes and timing. Print / PDF uses the browser print dialog
+            and includes references. Exports always include the full list, even when a filter is active.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my references stored?</h2>
+          <p>
+            The planner reads your JPEG, PNG or WebP on this device and keeps a reduced JPEG in memory. Use
+            files up to 20 MiB each. Saved plans include those copies, so share them only with the intended
+            crew. Save before closing the tab to keep changes.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/shot-list-planner/">standalone planner</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/shot-list-planner">
+              source, documentation and automated tests
+            </a>
+            . The planner is MIT licensed and runs in the browser.
+          </p>
+        </div>
+        <div>
+          <h2>After the shoot</h2>
+          <p>
+            Review frames in
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling Studio</a>
+            or share a selection with
+            <a href="https://photozonegraphy.com/tools/photo-proof-gallery">Photo Proof Gallery Maker</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

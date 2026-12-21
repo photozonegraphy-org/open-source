@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photography Shot List Planner
+
+Added eight editable shoot plans with live timing, photo references, on-set checklists, project files and CSV export.
+
 ## Unreleased — Bill Splitter
 
 Added equal, weighted and exact expense splits, settlement suggestions, project files and CSV export.

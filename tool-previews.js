@@ -87,6 +87,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "depth-of-field": ["Choose lens", "Set aperture", "Check focus", "Save settings"],
     "nd-filter-calculator": ["Meter shot", "Add filter", "Calculate", "Time shot"],
     "camera-clock-sync": ["Add cameras", "Match shots", "Align clocks", "Save copies"],
+    "shot-list-planner": ["Pick a shoot", "Plan shots", "Check off", "Print list"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
@@ -1002,6 +1003,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene+=text(31,126,()=>f(2.2,4.7)<1?"Camera B   +00:02:17":"Camera clocks aligned",13,"#cdf9e8");
       scene+=label(22,172,"Offset")+range(80,167,143,()=>1-f(2.2,4.7))+label(249,172,"ZIP");
       route=[[0,135,80],[1.8,220,167,1],[2.2,220,167,1],[4.7,81,167,1],[5.5,86,83],[7.5,260,169,1]];
+    };
+    features["shot-list-planner"] = () => {
+      scene = rect(14, 6, 318, 140, "#e8eff5", 6) + rect(38, 16, 270, 120, "#fff", 4)
+        + rect(38, 16, 270, 28, "#142f40", 3) + text(132, 35, "PORTRAIT SESSION", 12, "#ffffff");
+      ["Headshot", "Walking", "Backlight"].forEach((label, i) => {
+        const y = 63 + i * 28, start = 1.5 + i * 1.3;
+        scene += text(83, y, ["16:00", "16:15", "16:25"][i], 12, "#476580")
+          + text(170, y, label, 12) + rect(249, y - 12, 16, 16, "#dce9e7", 3)
+          + g(rect(249, y - 12, 16, 16, "#00735a", 3) + text(257, y, "✓", 12, "#fff"),
+            () => "translate(0 0)", () => f(start, start + .2));
+      });
+      scene += text(171, 171, () => t > 4.4 ? "3 of 3 complete" : "Shot list", 13);
+      route = [[0,65,35],[1.5,257,58,1],[2.8,257,86,1],[4.1,257,114,1],[5.6,170,170,1],[7,280,156]];
     };
     features["photo-proof-gallery"] = () => {
       scene = rect(18, 6, 310, 142, "#122633", 7) + text(34, 28, "CLIENT PROOFS", 11, white, "start");

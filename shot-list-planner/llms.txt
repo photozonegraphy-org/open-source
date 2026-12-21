@@ -1,0 +1,11 @@
+# Photography Shot List Planner
+
+- Website https://photozonegraphy.com/tools/shot-list-planner
+- Standalone https://opensource.photozonegraphy.com/shot-list-planner/
+- MIT source and tests https://github.com/photozonegraphy-org/open-source/tree/main/shot-list-planner
+
+Free browser tool for photographers planning and tracking a shoot. Start blank, paste one shot per line or edit any of eight templates for portraits, weddings, products, real estate, events, food, families and landscapes.
+
+Schedule up to 300 entries with 1–720 minutes per entry. Record framing, location, equipment, priorities, notes and reduced JPEG, PNG or WebP references. Track remaining shots and minutes. Filter unfinished essentials in on-set mode.
+
+Use JSON to save progress and reduced JPEG copies, CSV to share timing and notes, or browser print for a checklist with images. Save before leaving the page. No automatic draft storage. Day offsets use a fixed 24-hour clock.
