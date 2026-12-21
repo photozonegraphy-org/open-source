@@ -1,0 +1,9 @@
+# Batch Photo Renamer by PhotoZone Graphy
+
+> Rename copies of up to 2,000 photos and companion files locally in the browser. Keep matching RAW, JPEG and sidecar names in sequence. No upload is required.
+
+- [Website](https://photozonegraphy.com/tools/batch-photo-renamer)
+- [Standalone tool](https://opensource.photozonegraphy.com/batch-photo-renamer/)
+- [Source, documentation and tests](https://github.com/photozonegraphy-org/open-source/tree/main/batch-photo-renamer)
+
+Six presets, 13 fields, EXIF capture order, camera and lens names, manual date fallback, folder grouping, custom numbering, live preview, duplicate handling, optional saved settings, CSV mapping and independent ZIP downloads. Use Add folder for separate memory cards. Each file and each part is limited to 250 MiB of source data. Metadata availability varies. Files retain all embedded information. External catalog links and sidecar references are unchanged. Originals are never renamed in place.

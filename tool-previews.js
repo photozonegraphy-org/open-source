@@ -92,6 +92,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
     "white-balance": ["Open photo", "Pick gray", "Fix cast", "Sync shoot"],
     "black-and-white": ["Open photo", "Mix channels", "Dodge & burn", "Save prints"],
+    "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1084,6 +1085,17 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         label(36, 174, "Contrast") + range(100, 170, 135, () => .25 + .52 * f(1, 2.5)) +
         text(275, 174, () => "+" + Math.round(52 * f(1, 2.5)));
       route = [[0, 80, 76], [1.1, 151, 170, 1], [2.5, 205, 170], [3, 69, 112, 1], [5, 253, 112], [6.6, 260, 122, 1], [8, 261, 128]];
+    };
+    features["batch-photo-renamer"] = () => {
+      scene = rect(18, 6, 310, 140, "#132d40", 7);
+      ["CR3", "JPG", "XMP"].forEach((ext, i) => {
+        const y = 20 + i * 41;
+        scene += rect(32, y, 282, 32, "#ecf4f9", 3) + text(65, y + 21, ext, 12)
+          + text(210, y + 21, () => f(2 + i, 2.4 + i) > .5 ? "Studio_0001." + ext : "IMG_0421." + ext, 13);
+      });
+      scene += label(38, 174, "Rename") + range(96, 170, 140, () => f(2, 5))
+        + text(272, 174, () => Math.round(3 * f(2, 5)) + " / 3");
+      route = [[0, 50, 60], [2, 180, 34, 1], [3, 180, 75, 1], [4, 180, 115, 1], [7, 264, 170, 1], [8, 260, 170]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

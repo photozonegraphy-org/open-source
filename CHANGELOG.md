@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Batch Photo Renamer
+
+Added Batch Photo Renamer with EXIF fields, live previews, paired sidecars and CSV and ZIP export.
+
 ## Unreleased — Black and White Darkroom
 
 Added Black and White Darkroom with 12 print looks, live channel mixing, per-frame dodge and burn brushes and batch ZIP export.

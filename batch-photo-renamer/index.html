@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Batch Photo Renamer for RAW, JPEG & XMP Files | PhotoZone</title>
+    <meta
+      name="description"
+      content="Rename up to 2,000 photos locally with EXIF dates, camera names and custom sequences. Keep RAW, JPEG and XMP files together and export renamed copies in ZIP files."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/batch-photo-renamer/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Batch renaming reference"
+      href="https://opensource.photozonegraphy.com/batch-photo-renamer/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/batch-photo-renamer/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Batch Photo Renamer for RAW, JPEG & XMP Files | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Rename up to 2,000 photos locally with EXIF dates, camera names and custom sequences. Keep RAW, JPEG and XMP files together and export renamed copies in ZIP files."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/batch-photo-renamer/preview.png"
+    />
+    <meta property="og:image:alt" content="Batch Photo Renamer showing original and proposed filenames" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Batch Photo Renamer for RAW, JPEG & XMP Files | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Rename up to 2,000 photos locally with EXIF dates, camera names and custom sequences. Keep RAW, JPEG and XMP files together and export renamed copies in ZIP files."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/batch-photo-renamer/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Batch Photo Renamer",
+            "url": "https://opensource.photozonegraphy.com/batch-photo-renamer/",
+            "description": "Rename up to 2,000 photos locally with EXIF dates, camera names and custom sequences. Keep RAW, JPEG and XMP files together and export renamed copies in ZIP files.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/batch-photo-renamer/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Up to 2,000 files",
+              "13 pattern fields and custom sequences",
+              "EXIF capture date and camera model",
+              "RAW, JPEG and sidecar grouping",
+              "Live collision review",
+              "CSV mapping and byte-preserving ZIP copies"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Batch Photo Renamer",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/batch-photo-renamer",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/batch-photo-renamer/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/batch-photo-renamer/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I rename a shoot for client delivery?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add files or choose the shoot folder. Enter a project name, select a pattern and set the first number and digit count. Check the preview, export the CSV mapping and download every listed ZIP part. Extract into a fresh folder."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will RAW, JPEG and XMP files stay paired?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Matching stems in the same folder share one sequence number by default. For example, IMG_0421.CR3, IMG_0421.JPG and IMG_0421.CR3.xmp can become Studio_0001.CR3, Studio_0001.JPG and Studio_0001.CR3.xmp. Review repeated filenames from different cameras. File references inside sidecars and catalogs are unchanged."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which date does the renamer use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor looks for EXIF DateTimeOriginal near the start of supported files and uses the recorded camera time without timezone conversion. A matching companion can provide the date. If none is found, keep the undated label, use the local modification time or choose a shoot date. A manual date does not supply a time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can files overwrite each other?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The preview assigns unique output paths, even for names that differ only by case. It adds a numbered suffix when needed. Invalid filename characters are replaced and very long names are shortened. Your source files are never edited."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Batch Photo Renamer",
+                "item": "https://opensource.photozonegraphy.com/batch-photo-renamer/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../exif-extractor/vendor/exif-reader.js"></script>
+    <script defer src="../pdf-compressor/vendor/fflate.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/batch-photo-renamer">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/batch-photo-renamer">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Batch Photo Renamer</h1>
+          <p>Name a shoot in sequence and keep RAW files, JPEGs and sidecars together.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Batch photo renamer">
+        <div class="lm-bar">
+          <button class="primary" id="rn-open">Add files</button>
+          <input id="rn-files" type="file" multiple hidden />
+          <button id="rn-folder">Add folder</button>
+          <input id="rn-dir" webkitdirectory type="file" multiple hidden />
+          <button id="rn-demo">Try example</button>
+          <button id="rn-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <button id="rn-csv" disabled>Export CSV</button>
+          <select id="rn-part" aria-label="ZIP part" hidden></select>
+          <button id="rn-download" class="primary" disabled>Download ZIP</button>
+        </div>
+        <div class="rn-status lm-row">
+          <strong id="rn-summary"></strong>
+          <span id="rn-message" role="status">
+            Choose a folder or drop files below. Your originals stay unchanged.
+          </span>
+          <button id="rn-stop" hidden>Cancel</button>
+        </div>
+        <div class="rn-layout">
+          <div class="rn-main">
+            <div id="rn-example">
+              <div>
+                <span>Original</span>
+                <b id="rn-from">IMG_0421.CR3</b>
+              </div>
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                aria-hidden="true"
+              >
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+              <div>
+                <span>Renamed copy</span>
+                <b id="rn-to"></b>
+              </div>
+            </div>
+            <button id="rn-empty">
+              <svg
+                width="54"
+                height="48"
+                viewBox="0 0 54 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="39" height="30" rx="3" transform="rotate(-8 23 20)" />
+                <rect x="10" y="11" width="40" height="32" rx="3" fill="#fff" />
+                <circle cx="39" cy="20" r="3" />
+                <path d="M10 37l13-14 10 11 6-5 11 10" />
+              </svg>
+              <strong>Drop photos and sidecars here</strong>
+              <span>JPEG, RAW, HEIC, PNG, TIFF, XMP and more</span>
+              <span>Up to 2,000 files · 250 MiB per file</span>
+            </button>
+            <div id="rn-results" hidden>
+              <div class="lm-row rn-tools">
+                <strong>Rename preview</strong>
+                <span class="lm-gap"></span>
+                <input
+                  type="search"
+                  id="rn-search"
+                  aria-label="Search input and output names"
+                  placeholder="Find a filename"
+                />
+                <select id="rn-filter" aria-label="Filter preview">
+                  <option value="">All files</option>
+                  <option value="paired">Companions</option>
+                  <option value="missing">No EXIF date</option>
+                  <option value="suffix">Numbered conflicts</option>
+                  <option value="conflict">Time conflicts</option>
+                </select>
+              </div>
+              <div id="rn-review"></div>
+              <div id="rn-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Original</th>
+                      <th>New filename</th>
+                      <th>Date source</th>
+                      <th>ZIP</th>
+                      <th>Remove</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rn-grid"></tbody>
+                </table>
+              </div>
+              <div class="lm-row rn-tools">
+                <span id="rn-page"></span>
+                <span class="lm-gap"></span>
+                <button id="rn-prev">Previous</button>
+                <button id="rn-next">Next</button>
+              </div>
+              <p class="rn-note">
+                Filters change only this preview. CSV includes all files. ZIP includes the selected part. Each
+                part is an independent archive.
+              </p>
+            </div>
+            <details id="rn-skipped" hidden>
+              <summary></summary>
+              <ul></ul>
+            </details>
+            <div class="rn-note">
+              <b>Before delivery</b>
+              <p>
+                Check the new names and metadata. The files keep their original contents, including GPS and
+                edit instructions. Sidecar contents and catalog links are not rewritten.
+              </p>
+            </div>
+          </div>
+          <aside id="rn-options" aria-label="Naming settings">
+            <div class="lm-row rn-head">
+              <strong>Naming settings</strong>
+              <span class="lm-gap"></span>
+              <button id="rn-reset">Reset</button>
+            </div>
+            <fieldset>
+              <legend>Filename</legend>
+              <details id="rn-profile">
+                <summary>Reuse naming settings</summary>
+                <div class="rn-extra">
+                  <p>
+                    Save one setup in this browser, including project, photographer, date and starting number.
+                    Saving replaces the previous setup. Photos and file lists stay out of storage.
+                  </p>
+                  <div class="lm-row">
+                    <button id="rn-save">Save setup</button>
+                    <button id="rn-restore" disabled>Load</button>
+                    <button id="rn-forget" disabled>Forget</button>
+                  </div>
+                  <p role="status" id="rn-saved"></p>
+                </div>
+              </details>
+
+              <label>
+                Preset
+                <select id="rn-preset">
+                  <option value="{job}_{seq}">Project and number</option>
+                  <option value="{date}_{job}_{seq}">Dated shoot</option>
+                  <option value="{date}_{time}_{camera}_{seq}">Multiple cameras</option>
+                  <option value="{author}_{job}_{num}">Client delivery</option>
+                  <option value="{folder}_{original}">Folder and original</option>
+                  <option value="{original}">Original stem</option>
+                  <option value="">Custom pattern</option>
+                </select>
+              </label>
+              <div class="rn-pair">
+                <label>
+                  Project
+                  <input type="text" maxlength="55" id="rn-job" value="Studio" />
+                </label>
+                <label>
+                  Photographer
+                  <input type="text" maxlength="55" placeholder="Your name" id="rn-author" />
+                </label>
+              </div>
+              <label>
+                Pattern
+                <input type="text" id="rn-pattern" maxlength="180" spellcheck="false" value="{job}_{seq}" />
+              </label>
+              <div id="rn-tokens" aria-label="Insert pattern fields"></div>
+              <p>The extension is automatic. Select a field above to insert it at the cursor.</p>
+            </fieldset>
+            <fieldset>
+              <legend>Sequence</legend>
+              <div class="rn-trio">
+                <label>
+                  Start
+                  <input type="number" min="0" max="99999999" value="1" id="rn-start" />
+                </label>
+                <label>
+                  Step
+                  <input type="number" min="1" max="9999" value="1" id="rn-step" />
+                </label>
+                <label>
+                  Digits
+                  <input type="number" min="1" max="9" value="4" id="rn-pad" />
+                </label>
+              </div>
+              <label>
+                Order
+                <select id="rn-order">
+                  <option value="name">Filename · natural</option>
+                  <option value="time">Capture time · oldest first</option>
+                  <option value="reverse">Filename · reverse</option>
+                  <option value="input">Import order</option>
+                </select>
+              </label>
+              <label class="rn-check">
+                <input type="checkbox" id="rn-group" checked />
+                Keep matching files together
+              </label>
+              <p>
+                Same folder and stem share a number. Select each camera folder separately if filenames repeat.
+              </p>
+            </fieldset>
+            <fieldset>
+              <legend>Dates and folders</legend>
+              <label>
+                Missing capture time
+                <select id="rn-fallback">
+                  <option value="undated">Mark undated</option>
+                  <option value="modified">File modification time</option>
+                  <option value="manual">Choose shoot date</option>
+                </select>
+              </label>
+              <label id="rn-dateRow" hidden>
+                Shoot date
+                <input type="date" id="rn-manual" />
+              </label>
+              <label>
+                Output folders
+                <select id="rn-folders">
+                  <option value="flat">One folder</option>
+                  <option value="date">By date</option>
+                  <option value="year">By year</option>
+                  <option value="camera">By camera</option>
+                  <option value="folder">By parent folder</option>
+                </select>
+              </label>
+              <details>
+                <summary>Text cleanup and case</summary>
+                <div class="rn-extra">
+                  <div class="rn-pair">
+                    <label>
+                      Find in original
+                      <input id="rn-find" type="text" maxlength="55" />
+                    </label>
+                    <label>
+                      Replace with
+                      <input type="text" id="rn-replacement" maxlength="55" />
+                    </label>
+                  </div>
+                  <p>Find and replace applies only to {original}.</p>
+                  <div class="rn-pair">
+                    <label>
+                      Name case
+                      <select id="rn-letter">
+                        <option value="keep">Keep</option>
+                        <option value="lower">lowercase</option>
+                        <option value="upper">UPPERCASE</option>
+                      </select>
+                    </label>
+                    <label>
+                      Extension
+                      <select id="rn-extension">
+                        <option value="keep">Keep</option>
+                        <option value="lower">lowercase</option>
+                        <option value="upper">UPPERCASE</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label>
+                    Spaces
+                    <select id="rn-spaces">
+                      <option value="dash">Hyphens</option>
+                      <option value="underscore">Underscores</option>
+                      <option value="keep">Keep spaces</option>
+                    </select>
+                  </label>
+                </div>
+              </details>
+            </fieldset>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I rename a shoot for client delivery?</h2>
+          <p>
+            Add files or choose the shoot folder. Enter a project name, select a pattern and set the first
+            number and digit count. Check the preview, export the CSV mapping and download every listed ZIP
+            part. Extract into a fresh folder.
+          </p>
+        </div>
+        <div>
+          <h2>Will RAW, JPEG and XMP files stay paired?</h2>
+          <p>
+            Matching stems in the same folder share one sequence number by default. For example, IMG_0421.CR3,
+            IMG_0421.JPG and IMG_0421.CR3.xmp can become Studio_0001.CR3, Studio_0001.JPG and
+            Studio_0001.CR3.xmp. Review repeated filenames from different cameras. File references inside
+            sidecars and catalogs are unchanged.
+          </p>
+        </div>
+        <div>
+          <h2>Which date does the renamer use?</h2>
+          <p>
+            The editor looks for EXIF DateTimeOriginal near the start of supported files and uses the recorded
+            camera time without timezone conversion. A matching companion can provide the date. If none is
+            found, keep the undated label, use the local modification time or choose a shoot date. A manual
+            date does not supply a time.
+          </p>
+        </div>
+        <div>
+          <h2>Can files overwrite each other?</h2>
+          <p>
+            The preview assigns unique output paths, even for names that differ only by case. It adds a
+            numbered suffix when needed. Invalid filename characters are replaced and very long names are
+            shortened. Your source files are never edited.
+          </p>
+        </div>
+        <div>
+          <h2>Which files and sizes work?</h2>
+          <p>
+            Add up to 2,000 photos and sidecars, 250 MiB per file. Each independent ZIP holds up to 250 MiB of
+            source data. Very large companion groups can span archives. RAW files can be renamed without a
+            decoder. Metadata and thumbnail support vary. All processing runs on your device.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/batch-photo-renamer">
+              MIT-licensed project
+            </a>
+            includes the naming engine, conflict checks and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/batch-photo-renamer/">standalone edition</a>
+            or self-host the files with the shared styles, font, ExifReader and fflate. Use
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            to review a shoot or inspect camera details with the
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
