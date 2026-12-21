@@ -1,0 +1,12 @@
+# Client Select Matcher by PhotoZone Graphy
+
+> Find RAW originals and related sidecars from a client selection. For photographers receiving returned JPEGs, a list of favorites, a feedback spreadsheet or a PhotoZone proof gallery reply.
+
+- [Website](https://photozonegraphy.com/tools/client-select-matcher)
+- [Standalone tool](https://opensource.photozonegraphy.com/client-select-matcher/)
+- [Source, documentation and tests](https://github.com/photozonegraphy-org/open-source/tree/main/client-select-matcher)
+- [Photo Proof Gallery](https://photozonegraphy.com/tools/photo-proof-gallery)
+
+Process up to 1,000 picks against 10,000 files locally. Choose original folders separately. Import TXT, CSV, TSV or PhotoZone shortlist JSON, paste names or use returned photo filenames. Compare stems across extensions. Optional rules strip proof prefixes and suffixes or match frame numbers. Resolve ambiguous candidates manually. Review unverified, missing and repeated requests. Save CSV reports, matched stems, unresolved picks or ZIP copies of the ready sets.
+
+PhotoZone JSON requires the exact original gallery inputs for local fingerprint checks. A corresponding RAW is identified by filename. Verify before delivery. No RAW development or metadata removal. Original files remain unchanged. Each file and independent ZIP part is limited to 250 MiB of source data.

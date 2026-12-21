@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Client Select Matcher
+
+Added Client Select Matcher with Photo Proof Gallery imports, duplicate review, RAW and sidecar collection, ZIP downloads and CSV reports.
+
 ## Unreleased — Multi-Size Photo Exporter
 
 Added Multi-Size Photo Exporter with focal point crops, live previews, reusable sizes and batch ZIP downloads.

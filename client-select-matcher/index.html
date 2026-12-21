@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Client Select Matcher | Match JPEG Picks to RAW Photos | PhotoZone</title>
+    <meta
+      name="description"
+      content="Match up to 1,000 client picks against 10,000 photo files. Find RAW originals and XMP sidecars, review duplicate names and download a ZIP or CSV locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/client-select-matcher/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Client select matching reference"
+      href="https://opensource.photozonegraphy.com/client-select-matcher/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/client-select-matcher/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Client Select Matcher | Match JPEG Picks to RAW Photos | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Match up to 1,000 client picks against 10,000 photo files. Find RAW originals and XMP sidecars, review duplicate names and download a ZIP or CSV locally."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/client-select-matcher/preview.png"
+    />
+    <meta property="og:image:alt" content="Client Select Matcher with resolved and missing picks" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Client Select Matcher | Match JPEG Picks to RAW Photos | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Match up to 1,000 client picks against 10,000 photo files. Find RAW originals and XMP sidecars, review duplicate names and download a ZIP or CSV locally."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/client-select-matcher/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Client Select Matcher",
+            "url": "https://opensource.photozonegraphy.com/client-select-matcher/",
+            "description": "Match up to 1,000 client picks against 10,000 photo files. Find RAW originals and XMP sidecars, review duplicate names and download a ZIP or CSV locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/client-select-matcher/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "10,000 source files and 1,000 requests",
+              "JPEG to RAW matching",
+              "XMP and compound sidecars",
+              "PhotoZone proof shortlist fingerprints",
+              "Manual duplicate resolution",
+              "ZIP parts and CSV reports"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Client Select Matcher",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/client-select-matcher",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/client-select-matcher/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/client-select-matcher/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I find the RAW files for a client’s JPEG picks?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add your shoot folder, then paste filenames or choose Use returned photo names. This reads names only and replaces the current list. Choose RAW only. For example, IMG_0421.jpg can find IMG_0421.CR3 and its matching XMP sidecar. Check the preview before downloading. File names alone cannot prove that two images show the same scene."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if the same frame number appears on several cameras?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add each card separately. When more than one source matches, choose the right folder for that pick. Unresolved requests stay out of the ZIP. Enable number matching only for actual frame numbers. Gallery positions are not camera frame numbers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use a PhotoZone shortlist?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Import the returned JSON, add the original JPEG, PNG or WebP files used to create the proof gallery and choose Check fingerprints. The SHA-256 check identifies those files even if renamed. RAW only can then look up a matching RAW by the current proof filename. This second step depends on matching names. A feedback CSV also works without scanning."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files are saved or uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Matching runs on your device. The example loads sample images from PhotoZone on request. The matcher does not upload photos or save your list in browser storage. ZIP copies retain file contents. Sidecar references and editing catalogs are unchanged."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Client Select Matcher",
+                "item": "https://opensource.photozonegraphy.com/client-select-matcher/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../pdf-compressor/vendor/fflate.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/client-select-matcher">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/client-select-matcher">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Client Select Matcher</h1>
+          <p>Find the originals behind a client’s shortlist and collect the matching files.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Client select matcher">
+        <div class="lm-bar">
+          <button class="primary" id="cm-folder">Add shoot folder</button>
+          <input type="file" webkitdirectory hidden multiple id="cm-dir" />
+          <button id="cm-open">Add files</button>
+          <input type="file" hidden multiple id="cm-files" />
+          <button id="cm-demo">Try example</button>
+          <button id="cm-clear">Clear all</button>
+          <span class="lm-gap"></span>
+          <button id="cm-csv" disabled>Match report</button>
+          <select id="cm-part" aria-label="ZIP part" hidden></select>
+          <button id="cm-zip" class="primary" disabled>Download ZIP</button>
+        </div>
+        <div class="lm-row cm-notice">
+          <b id="cm-summary"></b>
+          <span id="cm-message" role="status">Add your originals and a client list to begin.</span>
+          <span class="lm-gap"></span>
+          <button id="cm-stop" hidden>Cancel</button>
+        </div>
+        <div class="cm-layout">
+          <aside id="cm-side">
+            <section>
+              <div class="lm-row">
+                <h2>Client picks</h2>
+                <span class="lm-gap"></span>
+                <button id="cm-import">Import list</button>
+                <input id="cm-list" type="file" accept=".txt,.csv,.tsv,.json" hidden />
+              </div>
+              <button id="cm-returned">Use returned photo names</button>
+              <input
+                type="file"
+                multiple
+                hidden
+                accept="image/jpeg,image/png,image/webp,image/avif,.heic,.tiff,.tif"
+                id="cm-photos"
+              />
+              <textarea
+                id="cm-picks"
+                aria-label="Client filenames"
+                rows="6"
+                spellcheck="false"
+                placeholder="IMG_0421.jpg&#10;IMG_0428.jpg&#10;DSC_5710"
+              ></textarea>
+              <div id="cm-proof" hidden>
+                <b id="cm-proofname"></b>
+                <p id="cm-progress"></p>
+                <button id="cm-scan">Check fingerprints</button>
+              </div>
+              <div class="lm-row">
+                <button id="cm-reset">Clear list</button>
+                <span class="lm-gap"></span>
+                <span id="cm-count"></span>
+              </div>
+              <p>
+                Use the names of returned photos or paste a list with line breaks or commas. Import TXT, CSV,
+                TSV or a
+                <a href="https://photozonegraphy.com/tools/photo-proof-gallery">Photo Proof Gallery</a>
+                shortlist JSON.
+              </p>
+            </section>
+            <section>
+              <h2>Matching rules</h2>
+              <label>
+                Collect
+                <select id="cm-kind">
+                  <option value="all">RAW and rendered files</option>
+                  <option value="raw">RAW only</option>
+                  <option value="image">Rendered files only</option>
+                </select>
+              </label>
+              <label class="lm-check">
+                <input type="checkbox" id="cm-sidecar" checked />
+                Include companion sidecars
+              </label>
+              <div id="cm-rules">
+                <label class="lm-check">
+                  <input type="checkbox" id="cm-numbers" />
+                  Match numbers like 421 to IMG_0421
+                </label>
+                <div class="cm-pair">
+                  <label>
+                    Ignore prefix
+                    <input id="cm-prefix" type="text" maxlength="60" placeholder="Proof-" />
+                  </label>
+                  <label>
+                    Ignore suffix
+                    <input id="cm-suffix" type="text" maxlength="60" placeholder="-edit" />
+                  </label>
+                </div>
+                <p>Applies to client names before matching. Extensions and letter case are ignored.</p>
+              </div>
+            </section>
+            <section>
+              <h2>Source folders</h2>
+              <div id="cm-batches"></div>
+              <p>
+                Choose each card separately. Files added together share one source. Use Add shoot folder to
+                preserve subfolders.
+              </p>
+              <details id="cm-skip" hidden>
+                <summary></summary>
+                <p></p>
+              </details>
+            </section>
+          </aside>
+          <div id="cm-main">
+            <div class="cm-stats">
+              <div>
+                <span>Ready</span>
+                <strong id="cm-ready">0</strong>
+              </div>
+              <div>
+                <span>Choose a source</span>
+                <strong id="cm-choose">0</strong>
+              </div>
+              <div>
+                <span>Not found</span>
+                <strong id="cm-missing">0</strong>
+              </div>
+              <div>
+                <span>Repeated</span>
+                <strong id="cm-repeat">0</strong>
+              </div>
+            </div>
+            <div class="lm-row cm-tools">
+              <h2>Match review</h2>
+              <span class="lm-gap"></span>
+              <input
+                id="cm-search"
+                type="search"
+                placeholder="Find a name or note"
+                aria-label="Search matches"
+              />
+              <select id="cm-filter" aria-label="Filter matches">
+                <option value="">All picks</option>
+                <option>Ready</option>
+                <option>Choose</option>
+                <option>Missing</option>
+                <option>Unverified</option>
+                <option>Repeat</option>
+              </select>
+            </div>
+            <div id="cm-empty">
+              <button id="cm-drop">
+                <svg
+                  width="65"
+                  height="56"
+                  viewBox="0 0 65 56"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="6" width="43" height="32" rx="3" />
+                  <rect x="15" y="15" width="44" height="33" rx="3" fill="white" />
+                  <path d="m16 42 14-14 11 10 6-6 12 12" />
+                  <circle cx="48" cy="23" r="3" />
+                </svg>
+                <strong>Drop original files here</strong>
+                <span>RAW, JPEG, TIFF, HEIC, XMP and more</span>
+                <span>10,000 files · 1,000 picks · 250 MiB per file</span>
+              </button>
+              <p id="cm-hint"></p>
+            </div>
+            <div id="cm-results" hidden>
+              <div id="cm-rows"></div>
+              <div class="lm-row cm-tools">
+                <span id="cm-page"></span>
+                <span class="lm-gap"></span>
+                <button id="cm-prev">Previous</button>
+                <button id="cm-next">Next</button>
+              </div>
+            </div>
+            <div class="cm-foot">
+              <div class="lm-row">
+                <strong id="cm-total">Nothing to export</strong>
+                <span class="lm-gap"></span>
+                <button id="cm-names" disabled>Save matched names</button>
+                <button id="cm-unresolved">Save unresolved list</button>
+              </div>
+              <p>
+                Only Ready sets go into the ZIP. Filters affect the review list only. The CSV covers all
+                requests. Extract each ZIP part into a fresh folder. Originals keep their embedded metadata,
+                including GPS.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I find the RAW files for a client’s JPEG picks?</h2>
+          <p>
+            Add your shoot folder, then paste filenames or choose Use returned photo names. This reads names
+            only and replaces the current list. Choose RAW only. For example, IMG_0421.jpg can find
+            IMG_0421.CR3 and its matching XMP sidecar. Check the preview before downloading. File names alone
+            cannot prove that two images show the same scene.
+          </p>
+        </div>
+        <div>
+          <h2>What if the same frame number appears on several cameras?</h2>
+          <p>
+            Add each card separately. When more than one source matches, choose the right folder for that
+            pick. Unresolved requests stay out of the ZIP. Enable number matching only for actual frame
+            numbers. Gallery positions are not camera frame numbers.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use a PhotoZone shortlist?</h2>
+          <p>
+            Import the returned JSON, add the original JPEG, PNG or WebP files used to create the proof
+            gallery and choose Check fingerprints. The SHA-256 check identifies those files even if renamed.
+            RAW only can then look up a matching RAW by the current proof filename. This second step depends
+            on matching names. A feedback CSV also works without scanning.
+          </p>
+        </div>
+        <div>
+          <h2>Which files are saved or uploaded?</h2>
+          <p>
+            Matching runs on your device. The example loads sample images from PhotoZone on request. The
+            matcher does not upload photos or save your list in browser storage. ZIP copies retain file
+            contents. Sidecar references and editing catalogs are unchanged.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Add up to 10,000 files, 250 MiB each, and 1,000 requests. Save matched names exports one filename
+            stem per ready set for use in your photo catalog. ZIP parts hold up to 250 MiB of source data.
+            Large sets can span parts. A numbered folder keeps each chosen set separate. Standard matching
+            works by name without decoding RAW files.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/client-select-matcher">
+              MIT-licensed project
+            </a>
+            includes the matching engine, interface and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/client-select-matcher/">standalone edition</a>
+            or self-host the files with the shared styles, font and fflate. Use
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            to review a shoot or prepare original filenames with
+            <a href="https://photozonegraphy.com/tools/batch-photo-renamer">Batch Photo Renamer</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

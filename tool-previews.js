@@ -94,6 +94,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "black-and-white": ["Open photo", "Mix channels", "Dodge & burn", "Save prints"],
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
+    "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1111,6 +1112,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         scene += g(landscape(x, y, w, h), null, () => f(2 + i, 2.5 + i));
       });
       route = [[0, 38, 94], [2, 120, 48, 1], [3, 225, 44], [4, 292, 46], [5, 223, 118], [6, 294, 111], [8, 256, 163, 1]];
+    };
+    features["client-select-matcher"] = () => {
+      scene = rect(15, 9, 316, 136, "#152e41", 7);
+      ["0421", "0428", "0510"].forEach((n, i) => {
+        const y = 20 + i * 41;
+        scene += rect(26, y, 118, 32, "#f0f6fc", 3) + text(85, y + 21, n + ".JPG", 12)
+          + g(path(`M155 ${y+16}h27m-6-6 6 6-6 6`, "#82ead0"), null, () => f(1+i, 1.5+i))
+          + g(rect(194, y, 124, 32, "#c9f5e7", 3) + text(256, y + 21, n + ".CR3", 12), null, () => f(1.5+i, 2+i))
+          + g(rect(277, y-4, 42, 15, "#17bb93", 3) + text(298, y+7, "XMP", 10), null, () => f(4+i/2, 4.4+i/2));
+      });
+      scene += label(43, 172, "Collect") + range(96, 168, 134, () => f(1, 6))
+        + text(276, 172, () => Math.floor(3*f(1,4)) + " sets");
+      route = [[0, 40, 27], [1, 86, 40, 1], [2, 86, 77, 1], [3, 86, 120, 1], [5, 260, 114], [7, 271, 170, 1], [8, 278, 166]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);
