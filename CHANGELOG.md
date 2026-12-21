@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Backup Verifier
+
+Added Photo Backup Verifier with local folder comparison, SHA-256 chunk checks, reusable source manifests and CSV reports.
+
 ## Unreleased — Photo Carousel Splitter
 
 Added Photo Carousel Splitter with live crop controls, grid and swipe previews, numbered tiles and ZIP export.

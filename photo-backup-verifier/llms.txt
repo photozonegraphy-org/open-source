@@ -1,0 +1,9 @@
+# Photo Backup Verifier by PhotoZone Graphy
+
+[Website](https://photozonegraphy.com/tools/photo-backup-verifier) · [Standalone app](https://opensource.photozonegraphy.com/photo-backup-verifier/) · [MIT source](https://github.com/photozonegraphy-org/open-source/tree/main/photo-backup-verifier)
+
+Free local folder comparison for camera cards and photo backups. Check up to 20,000 files on each side including RAW, JPEG, video and sidecar files. The browser compares relative paths, byte sizes and ordered SHA-256 digests of 16 MiB chunks. Identical content at another path is flagged as moved or renamed. Each backup copy counts once.
+
+Inspect missing, changed, extra, repeated, unreadable and empty files. Export a filtered CSV report or save an original file manifest as JSON for later checks without the source card. A manifest contains paths, sizes and checksums, not photos. It is not a backup.
+
+This read-only tool does not upload, copy or delete user files. It cannot confirm that locations are physically independent or that an image opens correctly. Only files exposed by the browser are checked. Folder selection support varies. Requires HTTPS or localhost and Web Crypto.

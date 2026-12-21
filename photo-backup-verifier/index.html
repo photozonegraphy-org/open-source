@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo Backup Verifier for SD Cards and RAW Files | PhotoZone</title>
+    <meta
+      name="description"
+      content="Compare camera card and backup folders locally. Find missing, changed or renamed photos, check RAW files and videos, and export CSV reports and reusable manifests."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-backup-verifier/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo backup verifier reference"
+      href="https://opensource.photozonegraphy.com/photo-backup-verifier/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-backup-verifier/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo Backup Verifier for SD Cards and RAW Files | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Compare camera card and backup folders locally. Find missing, changed or renamed photos, check RAW files and videos, and export CSV reports and reusable manifests."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-backup-verifier/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Photo Backup Verifier comparing original files with a backup folder"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Backup Verifier for SD Cards and RAW Files | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Compare camera card and backup folders locally. Find missing, changed or renamed photos, check RAW files and videos, and export CSV reports and reusable manifests."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-backup-verifier/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Backup Verifier",
+            "url": "https://opensource.photozonegraphy.com/photo-backup-verifier/",
+            "description": "Compare camera card and backup folders locally. Find missing, changed or renamed photos, check RAW files and videos, and export CSV reports and reusable manifests.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-backup-verifier/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Compare up to 20,000 files per side",
+              "SHA-256 chunk checks",
+              "RAW, JPEG, video and sidecar support",
+              "Missing, changed and moved file detection",
+              "Reusable source manifests",
+              "Filtered CSV export"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Backup Verifier",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-backup-verifier",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-backup-verifier/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-backup-verifier/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I check a camera card against my backup?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose the originals and the corresponding backup folder, then check the backup. Select equivalent folder levels. The top folder names are ignored. Subfolder names and case are preserved. The browser can only check files it can read and expose."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I check RAW files, videos and sidecars?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The verifier compares file contents without decoding images. It reads each selected file in 16 MiB chunks and compares the ordered SHA-256 digests and size. For larger files these are per-chunk checksums, not one whole-file checksum."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do moved, changed and missing mean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Moved means matching content at another path. Changed means the same path with different content. Missing means no remaining backup file matched. Exact paths take priority. A backup file can only satisfy one original. Empty and unreadable files need separate review."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I check the backup again later?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Index the originals and save a JSON manifest. Keep it somewhere trusted. Later, load the manifest and select a backup folder. The manifest lists paths, sizes and checksums. It contains no image data and cannot restore files. CSV exports reflect the filters in view."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Backup Verifier",
+                "item": "https://opensource.photozonegraphy.com/photo-backup-verifier/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-backup-verifier">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-backup-verifier">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Backup Verifier</h1>
+          <p>Compare a camera card with its backup. Find missing, changed and renamed files.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo backup verifier">
+        <div class="lm-bar">
+          <strong>Compare files</strong>
+          <span class="lm-gap"></span>
+          <button id="bv-demo">Try example</button>
+          <button id="bv-clear">Clear</button>
+        </div>
+        <div class="bv-sources">
+          <section class="bv-source" id="bv-source0">
+            <div class="bv-head">
+              <svg
+                viewBox="0 0 32 32"
+                width="34"
+                height="34"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M7 3h13l6 6v20H7ZM11 6v6m4-6v6m4-6v6M11 18h11v7H11Z" />
+              </svg>
+              <div>
+                <h2>Originals</h2>
+                <div id="bv-info0"></div>
+              </div>
+              <button id="bv-remove0" aria-label="Clear originals" hidden>Remove</button>
+            </div>
+            <div class="lm-row">
+              <input type="file" id="bv-dir0" multiple webkitdirectory hidden />
+              <button class="primary" id="bv-folder0">Choose folder</button>
+              <input type="file" id="bv-input0" multiple hidden />
+              <button id="bv-files0">Select files</button>
+              <button id="bv-load">Load manifest</button>
+              <input type="file" id="bv-manifest" hidden accept=".json,application/json" />
+            </div>
+            <p>
+              Choose the camera card or source folder. Include RAW files, sidecars and videos in one check.
+            </p>
+          </section>
+          <section class="bv-source" id="bv-source1">
+            <div class="bv-head">
+              <svg
+                viewBox="0 0 32 32"
+                width="34"
+                height="34"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect x="4" y="18" width="24" height="9" rx="2" />
+                <path d="M4 20 8 6h16l4 14M9 23h1m4 0h2" />
+              </svg>
+              <div>
+                <h2>Backup</h2>
+                <div id="bv-info1"></div>
+              </div>
+              <button id="bv-remove1" aria-label="Clear backup" hidden>Remove</button>
+            </div>
+            <div class="lm-row">
+              <input type="file" id="bv-dir1" multiple webkitdirectory hidden />
+              <button class="primary" id="bv-folder1">Choose folder</button>
+              <input type="file" id="bv-input1" multiple hidden />
+              <button id="bv-files1">Select files</button>
+            </div>
+            <p>
+              Use an independent copy. The browser cannot tell whether the two folders are on different
+              drives.
+            </p>
+          </section>
+        </div>
+        <div id="bv-runbar" class="lm-row">
+          <button class="primary" id="bv-run" disabled>Check backup</button>
+          <button id="bv-cancel" hidden>Stop</button>
+          <div class="bv-progress">
+            <strong id="bv-summary">Choose originals to begin</strong>
+            <span id="bv-message" role="status">
+              Select two folders to compare, or index just the originals for later.
+            </span>
+            <progress id="bv-progress" value="0" max="1" hidden aria-label="File check progress"></progress>
+          </div>
+        </div>
+        <section id="bv-results" hidden aria-label="Comparison results">
+          <div id="bv-counts" aria-label="Filter by status"></div>
+          <div class="lm-row bv-actions">
+            <input
+              id="bv-search"
+              type="search"
+              aria-label="Search relative paths"
+              placeholder="Search paths or filenames"
+            />
+            <select id="bv-type" aria-label="File type">
+              <option value="">All file types</option>
+              <option>RAW</option>
+              <option>Photo</option>
+              <option>Video</option>
+              <option>Sidecar</option>
+              <option>Other</option>
+            </select>
+            <label>
+              <input id="bv-duplicates" type="checkbox" />
+              Repeated content
+            </label>
+            <span class="lm-gap"></span>
+            <button id="bv-save">Save source manifest</button>
+            <button id="bv-csv">Export CSV</button>
+          </div>
+          <div id="bv-list">
+            <table>
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Original path</th>
+                  <th>Backup path</th>
+                  <th>Source / backup size</th>
+                  <th>Inspect</th>
+                </tr>
+              </thead>
+              <tbody id="bv-grid"></tbody>
+            </table>
+          </div>
+          <div class="lm-row bv-actions">
+            <span id="bv-page"></span>
+            <span class="lm-gap"></span>
+            <button id="bv-prev">Previous</button>
+            <button id="bv-next">Next</button>
+          </div>
+        </section>
+        <div id="bv-start">
+          <strong>What gets checked?</strong>
+          <div>
+            <p>
+              <b>01 &nbsp; File contents</b>
+              Every selected file is read in 16 MiB chunks and checked with SHA-256.
+            </p>
+            <p>
+              <b>02 &nbsp; File locations</b>
+              Compare relative paths and find identical copies that were renamed or moved.
+            </p>
+            <p>
+              <b>03 &nbsp; Missing copies</b>
+              Count each backup file once, even if several originals have identical contents.
+            </p>
+          </div>
+        </div>
+        <dialog id="bv-modal" aria-labelledby="bv-title">
+          <div class="lm-row">
+            <h2 id="bv-title">File details</h2>
+            <span class="lm-gap"></span>
+            <button id="bv-close">Close</button>
+          </div>
+          <div id="bv-data"></div>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I check a camera card against my backup?</h2>
+          <p>
+            Choose the originals and the corresponding backup folder, then check the backup. Select equivalent
+            folder levels. The top folder names are ignored. Subfolder names and case are preserved. The
+            browser can only check files it can read and expose.
+          </p>
+        </div>
+        <div>
+          <h2>Can I check RAW files, videos and sidecars?</h2>
+          <p>
+            Yes. The verifier compares file contents without decoding images. It reads each selected file in
+            16 MiB chunks and compares the ordered SHA-256 digests and size. For larger files these are
+            per-chunk checksums, not one whole-file checksum.
+          </p>
+        </div>
+        <div>
+          <h2>What do moved, changed and missing mean?</h2>
+          <p>
+            Moved means matching content at another path. Changed means the same path with different content.
+            Missing means no remaining backup file matched. Exact paths take priority. A backup file can only
+            satisfy one original. Empty and unreadable files need separate review.
+          </p>
+        </div>
+        <div>
+          <h2>How do I check the backup again later?</h2>
+          <p>
+            Index the originals and save a JSON manifest. Keep it somewhere trusted. Later, load the manifest
+            and select a backup folder. The manifest lists paths, sizes and checksums. It contains no image
+            data and cannot restore files. CSV exports reflect the filters in view.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Checks run locally on up to 20,000 files per side. Use HTTPS in a modern browser. Folder selection
+            depends on browser support. Loose files use filenames only. No files are copied or deleted.
+            Matching files can still share the same damage. Keep independent copies and test that important
+            photos open before reusing a card.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-backup-verifier">
+              MIT-licensed project
+            </a>
+            includes the comparison engine, manifest reader and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/photo-backup-verifier/">standalone edition</a>
+            or self-host the files with the shared styles and font. Use
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            to review a shoot or inspect camera details with the
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

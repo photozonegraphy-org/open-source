@@ -89,6 +89,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "camera-clock-sync": ["Add cameras", "Match shots", "Align clocks", "Save copies"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
+    "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -1022,6 +1023,33 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       });
       scene += label(32, 174, "Slides") + range(84, 170, 147, () => f(2, 6)) + text(270, 174, "3 × 1");
       route = [[0, 68, 96], [2, 132, 80, 1], [2.7, 215, 80, 1], [3.5, 78, 98], [4.5, 172, 98], [5.5, 264, 98], [7.4, 266, 170, 1]];
+    };
+    features["photo-backup-verifier"] = () => {
+      scene = rect(14, 4, 320, 146, "#132d3d", 7);
+      ["CARD", "BACKUP"].forEach((word, side) => {
+        const x = side ? 204 : 36;
+        scene += text(x + 50, 26, word, 11, white);
+        ["RAW", "JPG", "XMP"].forEach((file, i) => {
+          if (i === 1 && side) return;
+          const y = 38 + i * 35;
+          const row = rect(x, y, 100, 26, "#f0f7fd", 4) +
+            rect(x + 6, y + 5, 16, 16, ["#437bb6", "#cb7744", "#208675"][i], 2) +
+            text(x + 59, y + 17, "01." + file, 11);
+          scene += g(row, null, () => f(side * 0.7, side * 0.7 + 0.45));
+        });
+      });
+      [0, 1, 2].forEach((i) => {
+        const y = 51 + i * 35;
+        const t = 1.7 + i * 1.4;
+        scene += g(path("M140 " + y + "h60", "#64879c", 2) +
+          rect(159, y - 11, 22, 22, i === 1 ? "#ffd594" : "#92f3d5", 11) +
+          (i === 1 ? text(170, y + 5, "!", 14) : path("M164 " + y + "l4 4 8-9", "#125547", 2.5)),
+          null, () => f(t, t + 0.35));
+      });
+      scene += g(text(254, 90, "Missing", 12, "#ffe0ac"), null, () => f(3.4, 4));
+      scene += label(30, 174, "Checked") + range(97, 170, 135, () => f(1, 5)) +
+        text(276, 174, () => Math.round(3 * f(1, 5)) + " / 3");
+      route = [[0, 87, 23, 1], [1, 251, 23, 1], [2, 170, 50], [3.5, 170, 86], [5, 170, 122], [6.5, 265, 90, 1], [8, 266, 170, 1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);
