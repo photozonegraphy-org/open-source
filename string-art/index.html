@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo to String Art Generator & Pin Template | PhotoZone</title>
+    <meta
+      name="description"
+      content="Create string art from a photo with a continuous thread path. Replay each move, estimate thread length and download a numbered pin template, CSV, PNG or SVG."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/string-art/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="String Art Studio technical reference"
+      href="https://opensource.photozonegraphy.com/string-art/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/string-art/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo to String Art Generator & Pin Template | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Create string art from a photo with a continuous thread path. Replay each move, estimate thread length and download a numbered pin template, CSV, PNG or SVG."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/string-art/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone String Art Studio showing Delicate Arch drawn with straight threads"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo to String Art Generator & Pin Template | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Create string art from a photo with a continuous thread path. Replay each move, estimate thread length and download a numbered pin template, CSV, PNG or SVG."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/string-art/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone String Art Studio",
+            "url": "https://opensource.photozonegraphy.com/string-art/",
+            "description": "Create string art from a photo with a continuous thread path. Replay each move, estimate thread length and download a numbered pin template, CSV, PNG or SVG.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/string-art/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Continuous thread route",
+              "64 to 256 pins",
+              "Live photo crop and tone adjustments",
+              "Thread length estimate",
+              "Animated playback and winding guide",
+              "Numbered SVG pin template",
+              "CSV steps",
+              "Offline interactive winding guide",
+              "SVG and PNG artwork"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone String Art Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/string-art",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/string-art/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/string-art/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I turn a photo into string art?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, paste or drop a photo. Try a face against a plain light background. Center the subject with the crop controls and choose a pin count. The editor automatically looks for a single connected route. Use Contrast and Edge detail to emphasize features."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I follow the pin sequence?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start at pin 1 at the top. Count clockwise around the board. Open Build, choose Start and follow the highlighted line to the next pin. Press Next after winding each segment. The CSV lists the same moves, numbered from 1."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much thread do I need?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Set the circle diameter in millimeters. The estimate adds up the straight distances between pin centers. The extra allowance is a planning aid for wraps and knots. Actual length varies with the thickness of the pins and thread."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the template print at real size?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the pin layout SVG and print at actual size with scaling disabled. Check the 50 mm reference before marking the board. For a large circle use a matching paper size or a tiled poster printing workflow. Check the pin spacing against your materials."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why are there fewer lines than requested?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The line limit is a ceiling. The solver skips nearby pins and used connections. It stops when no remaining move from the current pin improves the estimate. Try a lighter strand strength or more pins for a longer route. The preview simulates tones. Physical thread, lighting and tension will affect the result."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my photo processed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor runs on your device. It accepts JPEG, PNG and WebP images up to 40 MiB and 24 megapixels, with at most 10,000 pixels per side and a maximum 20:1 aspect ratio. Downloads contain the design or instructions. Only Save to Cloud on the website sends a rendered PNG to PhotoZone Cloud."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone String Art Studio",
+                "item": "https://opensource.photozonegraphy.com/string-art/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/string-art">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/string-art">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone String Art Studio</h1>
+          <p>Draw a photo with one continuous thread. Follow each move or save the finished design.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PhotoZone String Art Studio">
+        <div class="lm-bar">
+          <button class="primary" id="sa-open">Open photo</button>
+          <input id="sa-file" type="file" hidden accept="image/jpeg,image/png,image/webp" />
+          <button id="sa-example">Example</button>
+          <span id="sa-name"></span>
+          <div class="lm-gap"></div>
+          <button id="sa-undo">Undo</button>
+          <button id="sa-redo">Redo</button>
+          <button id="sa-reset">Reset</button>
+          <button id="sa-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="sa-save">Download SVG</button>
+        </div>
+        <div id="sa-work">
+          <div id="sa-center">
+            <div class="sa-row" id="sa-head">
+              <div id="sa-views">
+                <button data-view="art">Thread</button>
+                <button data-view="split">Compare</button>
+                <button data-view="original">Original</button>
+              </div>
+              <div class="sa-row" id="sa-zoom">
+                <button id="sa-fit">Fit</button>
+                <button id="sa-minus" aria-label="Zoom out">−</button>
+                <output id="sa-level">1×</output>
+                <button id="sa-plus" aria-label="Zoom in">+</button>
+                <button id="sa-read">Replay</button>
+              </div>
+            </div>
+            <div id="sa-stage">
+              <canvas
+                id="sa-board"
+                tabindex="0"
+                aria-label="String art. Zoom with plus and minus. Use arrows to pan."
+              ></canvas>
+              <button id="sa-empty">Drop a photo here or choose a file</button>
+            </div>
+            <div class="sa-row" id="sa-compare" hidden>
+              <span>Original</span>
+              <input
+                id="sa-split"
+                aria-label="Comparison divider"
+                type="range"
+                value="50"
+                min="0"
+                max="100"
+              />
+              <span>Thread</span>
+            </div>
+            <div class="sa-row" id="sa-strip">
+              <strong id="sa-state"></strong>
+              <span id="sa-size"></span>
+            </div>
+            <div id="sa-status" role="status"></div>
+            <div id="sa-presets"></div>
+            <p class="sa-hint">
+              Scroll or pinch to zoom. Drag to pan. Open Build to follow the path pin by pin.
+            </p>
+          </div>
+          <aside id="sa-controls">
+            <div id="sa-tabs">
+              <button id="sa-typeTab" aria-pressed="true">Design</button>
+              <button id="sa-toneTab">Style</button>
+              <button id="sa-exportTab">Build</button>
+            </div>
+            <section id="sa-typePane">
+              <h2>Thread path</h2>
+              <label>
+                Pins
+                <output id="sa-pinsVal"></output>
+                <input type="range" id="sa-pins" min="64" max="256" step="8" />
+              </label>
+              <label>
+                Line limit
+                <output id="sa-linesVal"></output>
+                <input type="range" id="sa-lines" min="100" max="5000" step="100" />
+              </label>
+              <label>
+                Strand strength
+                <output id="sa-strengthVal"></output>
+                <input type="range" id="sa-strength" min="5" max="40" step="1" />
+              </label>
+              <label>
+                Minimum pin gap
+                <output id="sa-skipVal"></output>
+                <input type="range" id="sa-skip" min="2" max="30" step="1" />
+              </label>
+              <p>
+                One thread starts at the top. The path ends early if adding a line stops improving the
+                picture.
+              </p>
+              <h2>Photo crop</h2>
+              <label>
+                Magnification
+                <output id="sa-cropVal"></output>
+                <input type="range" id="sa-crop" min="100" max="400" step="1" />
+              </label>
+              <label>
+                Horizontal position
+                <output id="sa-xVal"></output>
+                <input type="range" id="sa-x" min="0" max="100" step="1" />
+              </label>
+              <label>
+                Vertical position
+                <output id="sa-yVal"></output>
+                <input type="range" id="sa-y" min="0" max="100" step="1" />
+              </label>
+              <p>Compare the circular crop with the result. Zoom the crop to move along both axes.</p>
+            </section>
+            <section id="sa-tonePane" hidden>
+              <h2>Photo tones</h2>
+              <label>
+                Contrast
+                <output id="sa-contrastVal"></output>
+                <input type="range" id="sa-contrast" min="20" max="220" step="1" />
+              </label>
+              <label>
+                Density
+                <output id="sa-densityVal"></output>
+                <input type="range" id="sa-density" min="-60" max="60" step="1" />
+              </label>
+              <label>
+                Edge detail
+                <output id="sa-detailVal"></output>
+                <input type="range" id="sa-detail" min="0" max="100" step="1" />
+              </label>
+              <label class="sa-check">
+                <input type="checkbox" id="sa-invert" />
+                Trace light areas instead of shadows
+              </label>
+              <h2>Finish</h2>
+              <div class="sa-pair">
+                <label>
+                  Thread
+                  <input type="color" id="sa-ink" />
+                </label>
+                <label>
+                  Board
+                  <input type="color" id="sa-paper" />
+                </label>
+              </div>
+              <label>
+                Line width
+                <output id="sa-weightVal"></output>
+                <input type="range" id="sa-weight" min="25" max="250" step="1" />
+              </label>
+              <label class="sa-check">
+                <input type="checkbox" id="sa-showPins" />
+                Show pins on artwork
+              </label>
+              <label class="sa-check">
+                <input type="checkbox" id="sa-clear" />
+                Transparent artwork background
+              </label>
+              <p>
+                Changing the colors or line width preserves your route. For light thread on dark boards try
+                the Midnight preset.
+              </p>
+            </section>
+            <section id="sa-exportPane" hidden>
+              <h2>Winding guide</h2>
+              <div id="sa-move" aria-live="polite"></div>
+              <label>
+                Lines completed
+                <output id="sa-count"></output>
+                <input id="sa-step" type="range" min="0" value="0" max="0" />
+              </label>
+              <div class="sa-row">
+                <button id="sa-start">Start</button>
+                <button id="sa-back">Back</button>
+                <button id="sa-next">Next</button>
+                <button id="sa-end">Finish</button>
+              </div>
+              <label>
+                Replay speed
+                <select id="sa-speed">
+                  <option value="2">2 lines / second</option>
+                  <option value="30">30 lines / second</option>
+                  <option value="250" selected>250 lines / second</option>
+                  <option value="750">750 lines / second</option>
+                </select>
+              </label>
+              <label>
+                Circle diameter
+                <output id="sa-diameterVal"></output>
+                <input type="range" id="sa-diameter" min="150" max="1000" step="5" />
+              </label>
+              <label>
+                Wrap allowance
+                <output id="sa-extraVal"></output>
+                <input type="range" id="sa-extra" min="0" max="40" step="1" />
+              </label>
+              <p id="sa-estimate"></p>
+              <button id="sa-html">Save offline guide · HTML</button>
+              <p>Use the guide without an internet connection. Note your line number to resume later.</p>
+              <button id="sa-template">Pin layout · SVG</button>
+              <button id="sa-csv">Download steps · CSV</button>
+              <p>
+                Pin 1 is at the top. Count clockwise. Print at actual size and verify the 50 mm reference.
+              </p>
+              <h2>Finished artwork</h2>
+              <label>
+                Image size
+                <select id="sa-res">
+                  <option>1024</option>
+                  <option selected>2048</option>
+                  <option>4096</option>
+                  <option>5600</option>
+                </select>
+              </label>
+              <button class="primary" id="sa-png">Download PNG</button>
+              <p>Artwork exports include the complete path. Pin labels appear on the template only.</p>
+            </section>
+          </aside>
+        </div>
+        <dialog id="sa-job" aria-label="Processing">
+          <strong id="sa-task" role="status"></strong>
+          <progress id="sa-progress" aria-label="Processing status"></progress>
+          <button id="sa-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I turn a photo into string art?</h2>
+          <p>
+            Open, paste or drop a photo. Try a face against a plain light background. Center the subject with
+            the crop controls and choose a pin count. The editor automatically looks for a single connected
+            route. Use Contrast and Edge detail to emphasize features.
+          </p>
+        </div>
+        <div>
+          <h2>How do I follow the pin sequence?</h2>
+          <p>
+            Start at pin 1 at the top. Count clockwise around the board. Open Build, choose Start and follow
+            the highlighted line to the next pin. Press Next after winding each segment. The CSV lists the
+            same moves, numbered from 1.
+          </p>
+        </div>
+        <div>
+          <h2>How much thread do I need?</h2>
+          <p>
+            Set the circle diameter in millimeters. The estimate adds up the straight distances between pin
+            centers. The extra allowance is a planning aid for wraps and knots. Actual length varies with the
+            thickness of the pins and thread.
+          </p>
+        </div>
+        <div>
+          <h2>Does the template print at real size?</h2>
+          <p>
+            Download the pin layout SVG and print at actual size with scaling disabled. Check the 50 mm
+            reference before marking the board. For a large circle use a matching paper size or a tiled poster
+            printing workflow. Check the pin spacing against your materials.
+          </p>
+        </div>
+        <div>
+          <h2>Why are there fewer lines than requested?</h2>
+          <p>
+            The line limit is a ceiling. The solver skips nearby pins and used connections. It stops when no
+            remaining move from the current pin improves the estimate. Try a lighter strand strength or more
+            pins for a longer route. The preview simulates tones. Physical thread, lighting and tension will
+            affect the result.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my photo processed?</h2>
+          <p>
+            The editor runs on your device. It accepts JPEG, PNG and WebP images up to 40 MiB and 24
+            megapixels, with at most 10,000 pixels per side and a maximum 20:1 aspect ratio. Downloads contain
+            the design or instructions. Only Save to Cloud on the website sends a rendered PNG to PhotoZone
+            Cloud.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/string-art/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/string-art">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The bundled fonts and example photo have separate credits in
+            the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/photo-mosaic">Photo Mosaic Studio</a>
+            to create a mosaic from other photos or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

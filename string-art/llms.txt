@@ -1,0 +1,13 @@
+# PhotoZone String Art Studio
+
+Free open-source photo-to-string-art generator for portraits, silhouettes and circular thread art.
+
+- [Website](https://photozonegraphy.com/tools/string-art)
+- [Standalone editor](https://opensource.photozonegraphy.com/string-art/)
+- [Source, documentation and tests](https://github.com/photozonegraphy-org/open-source/tree/main/string-art)
+
+Open a JPEG, PNG or WebP image, center the circular crop, select 64–256 pins and set a maximum of 100–5,000 lines. Adjust strand strength, pin gap, contrast, density, edge detail, thread and board colors. The path starts at pin 1 at the top, counts pins clockwise and stays connected. It may finish early.
+
+Use Build to estimate straight-line thread length, choose an allowance and follow the sequence. Download a real-size SVG pin layout with a 50 mm calibration line, a CSV winding sequence or an interactive offline HTML guide. Download the finished artwork as SVG or PNG up to 5,600 pixels square. Physical results and required thread length vary by material.
+
+The source image stays on the device. Save to Cloud is optional on the website and sends the rendered PNG.

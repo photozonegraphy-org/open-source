@@ -18,7 +18,7 @@
     <link rel="icon" href="./shared/branding/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./index.css?v=20261217a">
     <script defer src="./index.js?v=20261217a"></script>
-    <script defer src="./tool-previews.js?v=20261222names"></script>
+    <script defer src="./tool-previews.js?v=20261222thread"></script>
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -56,7 +56,7 @@
       "@type": "ItemList",
       "@id": "https://opensource.photozonegraphy.com/#catalog",
       "name": "Open-source tools",
-      "numberOfItems": 106,
+      "numberOfItems": 107,
       "itemListElement": [
         {"@type":"ListItem","position":1,"name":"Saliency Map Generator","url":"https://opensource.photozonegraphy.com/saliency-map-generator/"},
         {"@type":"ListItem","position":2,"name":"AeroZone GunnerShip","url":"https://opensource.photozonegraphy.com/aerozone-gunnership/"},
@@ -110,60 +110,61 @@
         {"@type":"ListItem","position":50,"name":"AI Shadow Studio","url":"https://opensource.photozonegraphy.com/ai-shadow-studio/"},
         {"@type":"ListItem","position":51,"name":"AI Pop-Out Photo Studio","url":"https://opensource.photozonegraphy.com/ai-pop-out/"},
         {"@type":"ListItem","position":52,"name":"AI Photo Sticker Studio","url":"https://opensource.photozonegraphy.com/ai-sticker-maker/"},
-        {"@type":"ListItem","position":53,"name":"PhotoZone Name Mosaic","url":"https://opensource.photozonegraphy.com/name-mosaic/"},
-        {"@type":"ListItem","position":54,"name":"AI Photo Relight Studio","url":"https://opensource.photozonegraphy.com/ai-photo-relight/"},
-        {"@type":"ListItem","position":55,"name":"Gallery Wall Planner","url":"https://opensource.photozonegraphy.com/gallery-wall-planner/"},
-        {"@type":"ListItem","position":56,"name":"Photo to GIF Maker","url":"https://opensource.photozonegraphy.com/photo-to-gif/"},
-        {"@type":"ListItem","position":57,"name":"Photo Collage Maker","url":"https://opensource.photozonegraphy.com/photo-collage-maker/"},
-        {"@type":"ListItem","position":58,"name":"Social Media Image Resizer","url":"https://opensource.photozonegraphy.com/social-image-resizer/"},
-        {"@type":"ListItem","position":59,"name":"Before and After Slider Maker","url":"https://opensource.photozonegraphy.com/before-after-slider/"},
-        {"@type":"ListItem","position":60,"name":"PhotoZone Photo Workbench","url":"https://opensource.photozonegraphy.com/photo-workbench/"},
-        {"@type":"ListItem","position":61,"name":"Selective Color Studio","url":"https://opensource.photozonegraphy.com/selective-color/"},
-        {"@type":"ListItem","position":62,"name":"Photography Shot List Planner","url":"https://opensource.photozonegraphy.com/shot-list-planner/"},
-        {"@type":"ListItem","position":63,"name":"Camera Clock Sync","url":"https://opensource.photozonegraphy.com/camera-clock-sync/"},
-        {"@type":"ListItem","position":64,"name":"Long Exposure and ND Filter Calculator","url":"https://opensource.photozonegraphy.com/nd-filter-calculator/"},
-        {"@type":"ListItem","position":65,"name":"Depth of Field Calculator","url":"https://opensource.photozonegraphy.com/depth-of-field/"},
-        {"@type":"ListItem","position":66,"name":"Double Exposure Studio","url":"https://opensource.photozonegraphy.com/double-exposure/"},
-        {"@type":"ListItem","position":67,"name":"Photo Mosaic Studio","url":"https://opensource.photozonegraphy.com/photo-mosaic/"},
-        {"@type":"ListItem","position":68,"name":"Stereo Photo Studio","url":"https://opensource.photozonegraphy.com/stereo-photo-studio/"},
-        {"@type":"ListItem","position":69,"name":"Starburst Filter Studio","url":"https://opensource.photozonegraphy.com/starburst-filter/"},
-        {"@type":"ListItem","position":70,"name":"360° Reframe Studio","url":"https://opensource.photozonegraphy.com/panorama-reframe/"},
-        {"@type":"ListItem","position":71,"name":"Slit-Scan Studio","url":"https://opensource.photozonegraphy.com/slit-scan-studio/"},
-        {"@type":"ListItem","position":72,"name":"Astro Star Reduction","url":"https://opensource.photozonegraphy.com/astro-star-reduction/"},
-        {"@type":"ListItem","position":73,"name":"Star Trails Cleaner","url":"https://opensource.photozonegraphy.com/star-trails-cleaner/"},
-        {"@type":"ListItem","position":74,"name":"Time-Lapse Deflicker","url":"https://opensource.photozonegraphy.com/timelapse-deflicker/"},
-        {"@type":"ListItem","position":75,"name":"Sensor Dust Remover","url":"https://opensource.photozonegraphy.com/sensor-dust-remover/"},
-        {"@type":"ListItem","position":76,"name":"Photo Print Studio","url":"https://opensource.photozonegraphy.com/photo-print-studio/"},
-        {"@type":"ListItem","position":77,"name":"EXIF Photo Border Generator","url":"https://opensource.photozonegraphy.com/exif-photo-border/"},
-        {"@type":"ListItem","position":78,"name":"CSV to PDF Converter","url":"https://opensource.photozonegraphy.com/csv-to-pdf/"},
-        {"@type":"ListItem","position":79,"name":"Passport Photo Maker","url":"https://opensource.photozonegraphy.com/passport-photo/"},
-        {"@type":"ListItem","position":80,"name":"Universal Image Converter","url":"https://opensource.photozonegraphy.com/image-converter/"},
-        {"@type":"ListItem","position":81,"name":"Color Palette Extractor","url":"https://opensource.photozonegraphy.com/color-palette-extractor/"},
-        {"@type":"ListItem","position":82,"name":"PDF Compressor","url":"https://opensource.photozonegraphy.com/pdf-compressor/"},
-        {"@type":"ListItem","position":83,"name":"PDF to Text","url":"https://opensource.photozonegraphy.com/pdf-to-text/"},
-        {"@type":"ListItem","position":84,"name":"PDF Page Organizer","url":"https://opensource.photozonegraphy.com/pdf-page-organizer/"},
-        {"@type":"ListItem","position":85,"name":"PDF Redactor","url":"https://opensource.photozonegraphy.com/pdf-redactor/"},
-        {"@type":"ListItem","position":86,"name":"Image to Text","url":"https://opensource.photozonegraphy.com/image-to-text/"},
-        {"@type":"ListItem","position":87,"name":"Background Blur","url":"https://opensource.photozonegraphy.com/bg-blur/"},
-        {"@type":"ListItem","position":88,"name":"Watermark Studio","url":"https://opensource.photozonegraphy.com/watermark/"},
-        {"@type":"ListItem","position":89,"name":"AI Background Remover","url":"https://opensource.photozonegraphy.com/bg-remover/"},
-        {"@type":"ListItem","position":90,"name":"EXIF Extractor and Remover","url":"https://opensource.photozonegraphy.com/exif-extractor/"},
-        {"@type":"ListItem","position":91,"name":"API Key Generator","url":"https://opensource.photozonegraphy.com/api-key-generator/"},
-        {"@type":"ListItem","position":92,"name":"Exam Study Planner","url":"https://opensource.photozonegraphy.com/study-planner/"},
-        {"@type":"ListItem","position":93,"name":"Grade and Final Exam Calculator","url":"https://opensource.photozonegraphy.com/grade-calculator/"},
-        {"@type":"ListItem","position":94,"name":"Flashcard and Quiz Studio","url":"https://opensource.photozonegraphy.com/flashcard-studio/"},
-        {"@type":"ListItem","position":95,"name":"World Clock and Meeting Planner","url":"https://opensource.photozonegraphy.com/meeting-planner/"},
-        {"@type":"ListItem","position":96,"name":"Text Diff and Merge","url":"https://opensource.photozonegraphy.com/text-diff/"},
-        {"@type":"ListItem","position":97,"name":"Bill Splitter","url":"https://opensource.photozonegraphy.com/bill-splitter/"},
-        {"@type":"ListItem","position":98,"name":"Private Text Redactor","url":"https://opensource.photozonegraphy.com/text-redactor/"},
-        {"@type":"ListItem","position":99,"name":"CSV Cleaner and Merger","url":"https://opensource.photozonegraphy.com/csv-cleaner/"},
-        {"@type":"ListItem","position":100,"name":"JSON Workbench","url":"https://opensource.photozonegraphy.com/json-workbench/"},
-        {"@type":"ListItem","position":101,"name":"QR Code Generator","url":"https://opensource.photozonegraphy.com/qr-generator/"},
-        {"@type":"ListItem","position":102,"name":"Image Compressor","url":"https://opensource.photozonegraphy.com/image-compressor/"},
-        {"@type":"ListItem","position":103,"name":"Image to PDF","url":"https://opensource.photozonegraphy.com/image-to-pdf/"},
-        {"@type":"ListItem","position":104,"name":"PDF to Image","url":"https://opensource.photozonegraphy.com/pdf-to-image/"},
-        {"@type":"ListItem","position":105,"name":"PhotoZone Open Source Studio","url":"https://opensource.photozonegraphy.com/pdf-image-studio/"},
-        {"@type":"ListItem","position":106,"name":"Text Case Converter","url":"https://opensource.photozonegraphy.com/text-case-converter/"}
+        {"@type":"ListItem","position":53,"name":"PhotoZone String Art Studio","url":"https://opensource.photozonegraphy.com/string-art/"},
+        {"@type":"ListItem","position":54,"name":"PhotoZone Name Mosaic","url":"https://opensource.photozonegraphy.com/name-mosaic/"},
+        {"@type":"ListItem","position":55,"name":"AI Photo Relight Studio","url":"https://opensource.photozonegraphy.com/ai-photo-relight/"},
+        {"@type":"ListItem","position":56,"name":"Gallery Wall Planner","url":"https://opensource.photozonegraphy.com/gallery-wall-planner/"},
+        {"@type":"ListItem","position":57,"name":"Photo to GIF Maker","url":"https://opensource.photozonegraphy.com/photo-to-gif/"},
+        {"@type":"ListItem","position":58,"name":"Photo Collage Maker","url":"https://opensource.photozonegraphy.com/photo-collage-maker/"},
+        {"@type":"ListItem","position":59,"name":"Social Media Image Resizer","url":"https://opensource.photozonegraphy.com/social-image-resizer/"},
+        {"@type":"ListItem","position":60,"name":"Before and After Slider Maker","url":"https://opensource.photozonegraphy.com/before-after-slider/"},
+        {"@type":"ListItem","position":61,"name":"PhotoZone Photo Workbench","url":"https://opensource.photozonegraphy.com/photo-workbench/"},
+        {"@type":"ListItem","position":62,"name":"Selective Color Studio","url":"https://opensource.photozonegraphy.com/selective-color/"},
+        {"@type":"ListItem","position":63,"name":"Photography Shot List Planner","url":"https://opensource.photozonegraphy.com/shot-list-planner/"},
+        {"@type":"ListItem","position":64,"name":"Camera Clock Sync","url":"https://opensource.photozonegraphy.com/camera-clock-sync/"},
+        {"@type":"ListItem","position":65,"name":"Long Exposure and ND Filter Calculator","url":"https://opensource.photozonegraphy.com/nd-filter-calculator/"},
+        {"@type":"ListItem","position":66,"name":"Depth of Field Calculator","url":"https://opensource.photozonegraphy.com/depth-of-field/"},
+        {"@type":"ListItem","position":67,"name":"Double Exposure Studio","url":"https://opensource.photozonegraphy.com/double-exposure/"},
+        {"@type":"ListItem","position":68,"name":"Photo Mosaic Studio","url":"https://opensource.photozonegraphy.com/photo-mosaic/"},
+        {"@type":"ListItem","position":69,"name":"Stereo Photo Studio","url":"https://opensource.photozonegraphy.com/stereo-photo-studio/"},
+        {"@type":"ListItem","position":70,"name":"Starburst Filter Studio","url":"https://opensource.photozonegraphy.com/starburst-filter/"},
+        {"@type":"ListItem","position":71,"name":"360° Reframe Studio","url":"https://opensource.photozonegraphy.com/panorama-reframe/"},
+        {"@type":"ListItem","position":72,"name":"Slit-Scan Studio","url":"https://opensource.photozonegraphy.com/slit-scan-studio/"},
+        {"@type":"ListItem","position":73,"name":"Astro Star Reduction","url":"https://opensource.photozonegraphy.com/astro-star-reduction/"},
+        {"@type":"ListItem","position":74,"name":"Star Trails Cleaner","url":"https://opensource.photozonegraphy.com/star-trails-cleaner/"},
+        {"@type":"ListItem","position":75,"name":"Time-Lapse Deflicker","url":"https://opensource.photozonegraphy.com/timelapse-deflicker/"},
+        {"@type":"ListItem","position":76,"name":"Sensor Dust Remover","url":"https://opensource.photozonegraphy.com/sensor-dust-remover/"},
+        {"@type":"ListItem","position":77,"name":"Photo Print Studio","url":"https://opensource.photozonegraphy.com/photo-print-studio/"},
+        {"@type":"ListItem","position":78,"name":"EXIF Photo Border Generator","url":"https://opensource.photozonegraphy.com/exif-photo-border/"},
+        {"@type":"ListItem","position":79,"name":"CSV to PDF Converter","url":"https://opensource.photozonegraphy.com/csv-to-pdf/"},
+        {"@type":"ListItem","position":80,"name":"Passport Photo Maker","url":"https://opensource.photozonegraphy.com/passport-photo/"},
+        {"@type":"ListItem","position":81,"name":"Universal Image Converter","url":"https://opensource.photozonegraphy.com/image-converter/"},
+        {"@type":"ListItem","position":82,"name":"Color Palette Extractor","url":"https://opensource.photozonegraphy.com/color-palette-extractor/"},
+        {"@type":"ListItem","position":83,"name":"PDF Compressor","url":"https://opensource.photozonegraphy.com/pdf-compressor/"},
+        {"@type":"ListItem","position":84,"name":"PDF to Text","url":"https://opensource.photozonegraphy.com/pdf-to-text/"},
+        {"@type":"ListItem","position":85,"name":"PDF Page Organizer","url":"https://opensource.photozonegraphy.com/pdf-page-organizer/"},
+        {"@type":"ListItem","position":86,"name":"PDF Redactor","url":"https://opensource.photozonegraphy.com/pdf-redactor/"},
+        {"@type":"ListItem","position":87,"name":"Image to Text","url":"https://opensource.photozonegraphy.com/image-to-text/"},
+        {"@type":"ListItem","position":88,"name":"Background Blur","url":"https://opensource.photozonegraphy.com/bg-blur/"},
+        {"@type":"ListItem","position":89,"name":"Watermark Studio","url":"https://opensource.photozonegraphy.com/watermark/"},
+        {"@type":"ListItem","position":90,"name":"AI Background Remover","url":"https://opensource.photozonegraphy.com/bg-remover/"},
+        {"@type":"ListItem","position":91,"name":"EXIF Extractor and Remover","url":"https://opensource.photozonegraphy.com/exif-extractor/"},
+        {"@type":"ListItem","position":92,"name":"API Key Generator","url":"https://opensource.photozonegraphy.com/api-key-generator/"},
+        {"@type":"ListItem","position":93,"name":"Exam Study Planner","url":"https://opensource.photozonegraphy.com/study-planner/"},
+        {"@type":"ListItem","position":94,"name":"Grade and Final Exam Calculator","url":"https://opensource.photozonegraphy.com/grade-calculator/"},
+        {"@type":"ListItem","position":95,"name":"Flashcard and Quiz Studio","url":"https://opensource.photozonegraphy.com/flashcard-studio/"},
+        {"@type":"ListItem","position":96,"name":"World Clock and Meeting Planner","url":"https://opensource.photozonegraphy.com/meeting-planner/"},
+        {"@type":"ListItem","position":97,"name":"Text Diff and Merge","url":"https://opensource.photozonegraphy.com/text-diff/"},
+        {"@type":"ListItem","position":98,"name":"Bill Splitter","url":"https://opensource.photozonegraphy.com/bill-splitter/"},
+        {"@type":"ListItem","position":99,"name":"Private Text Redactor","url":"https://opensource.photozonegraphy.com/text-redactor/"},
+        {"@type":"ListItem","position":100,"name":"CSV Cleaner and Merger","url":"https://opensource.photozonegraphy.com/csv-cleaner/"},
+        {"@type":"ListItem","position":101,"name":"JSON Workbench","url":"https://opensource.photozonegraphy.com/json-workbench/"},
+        {"@type":"ListItem","position":102,"name":"QR Code Generator","url":"https://opensource.photozonegraphy.com/qr-generator/"},
+        {"@type":"ListItem","position":103,"name":"Image Compressor","url":"https://opensource.photozonegraphy.com/image-compressor/"},
+        {"@type":"ListItem","position":104,"name":"Image to PDF","url":"https://opensource.photozonegraphy.com/image-to-pdf/"},
+        {"@type":"ListItem","position":105,"name":"PDF to Image","url":"https://opensource.photozonegraphy.com/pdf-to-image/"},
+        {"@type":"ListItem","position":106,"name":"PhotoZone Open Source Studio","url":"https://opensource.photozonegraphy.com/pdf-image-studio/"},
+        {"@type":"ListItem","position":107,"name":"Text Case Converter","url":"https://opensource.photozonegraphy.com/text-case-converter/"}
       ]
     },
     {
@@ -873,6 +874,18 @@
                         <div class="meta">
                             <span>Image editing</span>
                             <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-sticker-maker">Source &amp; docs</a></div>
+                        </div>
+                    </article>
+                    <article data-preview="string-art" data-keywords="photography photo portrait string art generator thread drawing design pin circle pattern DIY nail winding board print SVG PNG CSV" data-kind="Image editing">
+                        <div class="row">
+                            <h3><a href="./string-art/">PhotoZone String Art Studio</a></h3>
+                            <a class="launch" href="./string-art/" aria-label="Open PhotoZone String Art Studio">Open</a>
+                        </div>
+                        <button class="pzd-demo" type="button" hidden></button>
+                        <p>Turn a photo into a continuous thread drawing. Replay each move, print a numbered pin layout and download the winding sequence.</p>
+                        <div class="meta">
+                            <span>Image editing</span>
+                            <div class="links"><a href="https://github.com/photozonegraphy-org/open-source/tree/main/string-art">Source &amp; docs</a></div>
                         </div>
                     </article>
                     <article data-preview="name-mosaic" data-keywords="photography photo to text portrait typography word art text mosaic name picture lettering font zoom SVG PNG WebP HTML" data-kind="Image editing">

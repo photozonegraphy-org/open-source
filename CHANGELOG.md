@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone String Art Studio
+
+Added a photo-to-string-art editor with a continuous path, interactive winding guide, numbered pin layouts, length estimates and CSV, PNG and SVG export.
+
 ## Unreleased — PhotoZone Name Mosaic
 
 Added photo portraits rendered in repeated names with live zoom, SVG text, offline HTML viewer and raster downloads.

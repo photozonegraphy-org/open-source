@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "string-art": ["Crop photo", "Place pins", "Wind thread", "Save pattern"],
     "name-mosaic": ["Open photo", "Enter name", "Zoom in", "Save SVG"],
     "ai-photo-relight": ["Open photo", "Estimate depth", "Move light", "Save photo"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
@@ -1173,6 +1174,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["string-art"] = () => {
+      scene = rect(20, 4, 304, 138, "#edf3f7", 6);
+      const pin = i => [172 + 62*Math.sin(i*Math.PI/24), 73 - 62*Math.cos(i*Math.PI/24)];
+      for (let i=0; i<48; i++) {
+        const [x,y]=pin(i), [u,v]=pin(i*2+1);
+        scene += rect(x-1.45,y-1.45,2.9,2.9,"#126555",1.45);
+        scene += g(rect(0,-.46,Math.hypot(u-x,v-y),.92,"#153a5d",0),
+          ()=>at(x,y,1,Math.atan2(v-y,u-x)*180/Math.PI),
+          ()=>t===0 ? .8:Math.max(0,Math.min(.8,t*13-i)));
+      }
+      scene += text(172,170,()=>t>4?"Print the pin layout":"One continuous thread",13);
+      route=[[0,110,74],[1,172,11,1],[2,229,100,1],[3,119,43,1],[4,196,126,1],[6,172,168,1]];
     };
     features["name-mosaic"] = () => {
       let words="";
