@@ -1,0 +1,13 @@
+# PhotoZone Paint by Numbers Studio
+
+Free open-source photo to paint by numbers converter, printable coloring sheet maker and interactive painting activity.
+
+- [Website editor](https://photozonegraphy.com/tools/paint-by-numbers)
+- [Standalone editor](https://opensource.photozonegraphy.com/paint-by-numbers/)
+- [Code, setup, credits and tests](https://github.com/photozonegraphy-org/open-source/tree/main/paint-by-numbers)
+
+Open a JPEG, PNG or WebP. Choose Easy, Standard or Detailed. Set a limit of 4 to 24 colors, smooth the pattern, merge small patches, edit colors and adjust number and outline sizes. The editor shows the actual palette and connected region count. Paint with matching numbers, use automatic matching, erase, undo, redo and zoom in to find small regions.
+
+Download a three-page PDF kit for A4, A3 or US Letter paper with a numbered worksheet, matching reference and paint key. Export SVG, PNG up to 6,000 pixels on the long side, CSV with RGB and hex values, or a self-contained HTML activity with progress downloads. Physical paints and print colors can differ from the screen.
+
+The browser processes photos on the device. Only explicit Save to Cloud on the website uploads a rendered PNG. Save the interactive activity before closing to keep painting later.

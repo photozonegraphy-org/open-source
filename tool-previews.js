@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "paint-by-numbers": ["Open photo", "Trace shapes", "Fill colors", "Print kit"],
     "string-art": ["Crop photo", "Place pins", "Wind thread", "Save pattern"],
     "name-mosaic": ["Open photo", "Enter name", "Zoom in", "Save SVG"],
     "ai-photo-relight": ["Open photo", "Estimate depth", "Move light", "Save photo"],
@@ -1174,6 +1175,21 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["paint-by-numbers"] = () => {
+      const colors=["#8ad8e8","#ffb946","#137365","#37a983","#e88943"];
+      const shape=(path,i,x,y)=>'<path d="'+path+'" fill="white" stroke="#56768c"/>'
+        +text(x,y,String(i+1),10)
+        +g('<path d="'+path+'" fill="'+colors[i]+'"/>',()=>at(0,0,1),()=>t===0&&i<3?1:Math.min(1,Math.max(0,(t-1-i*.62)*5)));
+      scene=rect(16,4,312,138,"#ebf1f6",7)+rect(37,9,196,127,"white",4)
+        +shape("M44 16H226V87L159 46L86 92L44 76Z",0,86,44)
+        +shape("M132 40a14 14 0 1 0-28 0a14 14 0 1 0 28 0",1,118,43)
+        +shape("M86 92L159 46L226 87V109Z",2,164,77)
+        +shape("M44 76L86 92L226 109V129H44Z",3,105,112)
+        +shape("M44 129Q106 88 168 129Z",4,112,122);
+      colors.forEach((c,i)=>{scene+=rect(253,13+i*24,45,19,c,4)});
+      scene+=text(172,170,()=>t>4?"Print the kit":"Paint by number",13);
+      route=[[0,83,50],[1,275,22,1],[2,118,43,1],[3,162,77,1],[4,92,101,1],[6,172,168,1]];
     };
     features["string-art"] = () => {
       scene = rect(20, 4, 304, 138, "#edf3f7", 6);

@@ -1,0 +1,461 @@
+#pn-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(322px, 26vw, 402px);
+}
+#pn-center {
+  background: #f5f8fa;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+#pn-controls {
+  max-height: max(710px, 82vh);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bfccd6 transparent;
+}
+#pn-controls section {
+  padding: 17px;
+  display: grid;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+}
+#pn-controls h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+#pn-controls label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+  font-weight: 700;
+}
+#pn-controls label :is(input, select):not([type="color"], [type="checkbox"]) {
+  width: 100%;
+  grid-column: 1/-1;
+}
+#pn-controls label.pn-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#pn-controls input[type="range"] {
+  margin: 0;
+  height: 20px;
+}
+#pn-controls input[type="number"] {
+  padding: 8px 10px;
+  background: white;
+  border: 1px solid #c6d3dc;
+}
+#pn-controls output {
+  font-weight: 750;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#pn-controls button,
+#pn-work .pn-row button {
+  min-height: 34px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.pn-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pn-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+#pn-work h2 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+#pn-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  background: #142230;
+  height: clamp(360px, 54vh, 720px);
+  padding: 15px;
+  flex: 1 0 auto;
+}
+#pn-board {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 2px 12px #17334520;
+  touch-action: none;
+  user-select: none;
+}
+
+#pn-stage.pn-drag {
+  box-shadow: inset 0 0 0 4px #5deacd;
+}
+#pn-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 28%;
+  font-size: 12px;
+}
+#pn-head {
+  padding: 12px 14px;
+  background: white;
+}
+#pn-views,
+#pn-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#pn-work label.pn-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+#pn-strip {
+  padding: 11px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+#pn-state {
+  color: var(--accent);
+}
+#pn-stat,
+#pn-controls p,
+.pn-hint,
+#pn-status {
+  font-size: 12px;
+  color: var(--muted);
+}
+#pn-status {
+  padding: 12px 16px 0;
+  overflow-wrap: anywhere;
+}
+#pn-status.pn-bad {
+  color: #a32b1d;
+}
+#pn-presets {
+  padding: 12px 16px 6px;
+}
+#pn-presets button {
+  font-size: 12px;
+  padding: 7px 11px;
+}
+#pn-compare {
+  padding: 9px 16px;
+  font-size: 12px;
+}
+#pn-split {
+  flex: 1;
+  margin: 0 6px;
+}
+#lm .pn-hint {
+  padding: 4px 16px 14px;
+}
+#pn-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+#lm #pn-tabs button {
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 8px 1px;
+  min-height: 47px;
+  font-size: 12px;
+}
+#lm #pn-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+#pn-job {
+  padding: 19px;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  max-width: 94vw;
+}
+#pn-job[open] {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+#pn-job::backdrop {
+  background: #0f2436bd;
+}
+#pn-progress {
+  width: min(300px, 70vw);
+  accent-color: var(--accent);
+}
+@media (max-width: 900px) {
+  #pn-work {
+    grid-template-columns: 1fr;
+  }
+  #pn-controls {
+    overflow: visible;
+    max-height: none;
+  }
+  #pn-center {
+    border-right: none;
+  }
+  #pn-stage {
+    height: clamp(230px, 47vh, 520px);
+    padding: 8px;
+  }
+}
+@media (max-width: 640px) {
+  #lm .lm-bar,
+  #pn-head,
+  #pn-strip,
+  #pn-presets {
+    padding: 8px;
+    gap: 5px;
+  }
+  #lm .lm-bar .lm-gap {
+    display: none;
+  }
+  #pn-name {
+    order: 2;
+    width: 100%;
+    max-width: 100%;
+  }
+  #lm .lm-bar button,
+  #lm #pn-views button,
+  #pn-presets button {
+    flex: auto;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+  #pn-head .pn-check {
+    font-size: 11px;
+  }
+  #pn-views {
+    gap: 4px;
+  }
+  #pn-controls section {
+    padding: 13px;
+  }
+  #pn-stage {
+    height: clamp(238px, 41vh, 420px);
+  }
+  #lm .pn-hint {
+    padding: 0 9px 8px;
+  }
+  #pn-status {
+    padding: 8px 9px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  #pn-views {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #pn-framePane {
+    gap: 10px;
+  }
+}
+
+#pn-work * {
+  min-width: 0;
+}
+#pn-work #pn-board {
+  background: repeating-conic-gradient(#e2e7ec 0 25%, #fafcfe 0 50%) 0 0 / 22px 22px;
+}
+#pn-work #pn-surface {
+  width: auto;
+  padding: 6px 8px;
+}
+#pn-controls input[type="color"] {
+  width: 48px;
+  height: 30px;
+  padding: 1px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+#pn-work #pn-notice {
+  margin: 10px 12px 0;
+  color: #124f57;
+  background: #e3f5f3;
+  flex: 0 0 auto;
+  white-space: normal;
+}
+#pn-board:focus-visible {
+  outline: 2px solid #23cfaa;
+  outline-offset: 2px;
+}
+#pn-work #pn-strip {
+  flex-wrap: wrap;
+}
+#pn-controls select {
+  max-width: 100%;
+}
+#pn-work #pn-controls {
+  scrollbar-width: none;
+}
+#pn-controls::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 560px) {
+  #pn-work #pn-views {
+    display: flex;
+  }
+  #pn-head label {
+    margin-left: auto;
+  }
+}
+
+#pn-work #pn-board {
+  cursor: grab;
+  background: none;
+  max-width: 100%;
+  max-height: 100%;
+}
+#pn-work #pn-board:active {
+  cursor: grabbing;
+}
+#pn-work #pn-stage {
+  overflow: hidden;
+  padding: 0;
+  background: #172432;
+  min-width: 0;
+  min-height: 0;
+}
+
+#pn-controls label.pn-check {
+  white-space: normal;
+}
+
+#pn-level {
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+#pn-state,
+#pn-stat {
+  overflow-wrap: anywhere;
+}
+#pn-work #pn-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#pn-work #pn-zoom {
+  font-size: 13px;
+  gap: 4px;
+}
+#pn-work #pn-zoom button {
+  padding: 5px 9px;
+}
+#pn-work #pn-controls button {
+  white-space: normal;
+}
+
+@media (max-width: 900px) {
+  #pn-work #pn-center {
+    min-width: 0;
+  }
+  #pn-work #pn-stage {
+    height: clamp(235px, 43vh, 480px);
+  }
+  #pn-zoom {
+    flex: 1;
+  }
+  #pn-work #pn-presets {
+    padding-top: 6px;
+  }
+  #pn-work .pn-hint {
+    display: none;
+  }
+}
+
+#lm [hidden] {
+  display: none !important;
+}
+#pn-work #pn-stage {
+  background: #e1e8ef;
+}
+#pn-work #pn-board.paint {
+  cursor: crosshair;
+}
+#pn-work #pn-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 14px;
+}
+#pn-presets button.swatch {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 7px;
+  flex: 1 0 52px;
+  max-width: 80px;
+  min-height: 36px;
+  color: #122a3b;
+  font-size: 13px;
+}
+#pn-presets button.swatch i {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px solid #122a3b25;
+}
+#pn-presets button.swatch[aria-pressed="true"] {
+  outline: 2px solid #08745b;
+  outline-offset: -2px;
+}
+#pn-controls input[type="color"] {
+  width: 100%;
+  grid-column: 1/-1;
+  height: 36px;
+}
+#pn-meter {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--accent);
+}
+#pn-summary {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+#pn-work #pn-controls button.primary,
+#pn-work #pn-fill {
+  background: #086752;
+  color: white;
+}
+#pn-controls section {
+  gap: 10px;
+}
+#pn-work #pn-stage.pn-drag {
+  box-shadow: inset 0 0 0 4px #087459;
+}
+#pn-work #pn-levels button {
+  flex: 1;
+}
+@media (max-width: 580px) {
+  #pn-work #pn-presets button.swatch {
+    flex: 1 0 43px;
+    gap: 3px;
+    padding: 3px;
+  }
+  #pn-presets button.swatch i {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo to Paint by Numbers Generator | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn a photo into a free paint by numbers kit. Paint online, edit the palette or print a numbered worksheet, color reference and paint key as a PDF."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/paint-by-numbers/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Paint by Numbers Studio technical reference"
+      href="https://opensource.photozonegraphy.com/paint-by-numbers/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/paint-by-numbers/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo to Paint by Numbers Generator | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn a photo into a free paint by numbers kit. Paint online, edit the palette or print a numbered worksheet, color reference and paint key as a PDF."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/paint-by-numbers/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Paint by Numbers Studio showing a butterfly divided into numbered paint regions"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo to Paint by Numbers Generator | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn a photo into a free paint by numbers kit. Paint online, edit the palette or print a numbered worksheet, color reference and paint key as a PDF."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/paint-by-numbers/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Paint by Numbers Studio",
+            "url": "https://opensource.photozonegraphy.com/paint-by-numbers/",
+            "description": "Turn a photo into a free paint by numbers kit. Paint online, edit the palette or print a numbered worksheet, color reference and paint key as a PDF.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/paint-by-numbers/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Photo to numbered regions",
+              "4 to 24 color limit",
+              "Editable palette",
+              "Interactive painting",
+              "Offline HTML coloring page with progress export",
+              "Three-page PDF kit",
+              "Vector SVG and PNG artwork",
+              "CSV paint key"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Paint by Numbers Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/paint-by-numbers",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/paint-by-numbers/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/paint-by-numbers/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I turn a photo into a paint by numbers kit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, paste or drop a photo. Adjust the color limit and detail, then compare the reference with the numbered sheet. Download the print kit for a worksheet, reference and color key."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I paint in the browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Paint, pick a numbered color and tap a matching area. Drag to pan, pinch or scroll to zoom. Highlight remaining areas to find small shapes. Use Fill number to finish all regions for one color."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I change the paint colors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a swatch and edit its color. The same number changes in the reference, painted regions and exports. The key lists RGB and hex values as screen references. Physical pigments and printed colors can differ."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I make the numbers easier to read?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with Easy for large shapes. Increase minimum area or reduce detail if labels are too small. The editor places a label inside each connected region and limits its size to the available space. Choose larger paper or zoom in to inspect small regions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I save?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Export a three-page A4, Letter or A3 PDF kit, scalable SVG drawings, PNG images or a CSV color key. Choose My painting for a copy of your work. Changing the photo or rebuilding its regions starts a new painting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my photo processed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor runs on your device. It accepts JPEG, PNG and WebP images up to 40 MiB and 24 megapixels, with at most 10,000 pixels per side and a maximum 20:1 aspect ratio. Downloads contain the design or instructions. Only Save to Cloud on the website sends a rendered PNG to PhotoZone Cloud."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Paint by Numbers Studio",
+                "item": "https://opensource.photozonegraphy.com/paint-by-numbers/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="../exif-photo-border/vendor/pdf-lib.min.js"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/paint-by-numbers">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/paint-by-numbers">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Paint by Numbers Studio</h1>
+          <p>Turn a photo into a coloring sheet. Paint here or print your own kit.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PhotoZone Paint by Numbers Studio">
+        <div class="lm-bar">
+          <button class="primary" id="pn-open">Open photo</button>
+          <input id="pn-file" type="file" hidden accept="image/jpeg,image/png,image/webp" />
+          <button id="pn-example">Example</button>
+          <span id="pn-name"></span>
+          <div class="lm-gap"></div>
+          <button id="pn-undo">Undo</button>
+          <button id="pn-redo">Redo</button>
+          <button id="pn-reset">Reset</button>
+          <button id="pn-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="pn-save">Print kit · PDF</button>
+        </div>
+        <div id="pn-work">
+          <div id="pn-center">
+            <div class="pn-row" id="pn-head">
+              <div id="pn-views">
+                <button data-view="art">Reference</button>
+                <button data-view="sheet">Numbers</button>
+                <button data-view="paint">Paint</button>
+                <button data-view="split">Split</button>
+                <button data-view="original">Original</button>
+              </div>
+              <div class="pn-row" id="pn-zoom">
+                <button id="pn-fit">Fit</button>
+                <button id="pn-minus" aria-label="Zoom out">−</button>
+                <output id="pn-level">1×</output>
+                <button id="pn-plus" aria-label="Zoom in">+</button>
+              </div>
+            </div>
+            <div id="pn-stage">
+              <canvas
+                id="pn-board"
+                tabindex="0"
+                aria-label="Paint by numbers. Zoom with plus and minus. Use arrows to pan."
+              ></canvas>
+              <button id="pn-empty">Drop a photo here or choose a file</button>
+            </div>
+            <div class="pn-row" id="pn-compare" hidden>
+              <span>Numbers</span>
+              <input
+                id="pn-split"
+                aria-label="Comparison divider"
+                type="range"
+                value="50"
+                min="0"
+                max="100"
+              />
+              <span>Reference</span>
+            </div>
+            <div class="pn-row" id="pn-strip">
+              <strong id="pn-state"></strong>
+              <span id="pn-stat"></span>
+            </div>
+            <div id="pn-status" role="status"></div>
+            <div id="pn-presets"></div>
+            <p class="pn-hint">
+              Scroll or pinch to zoom. Drag to pan. In Paint, tap a shape to fill it with the selected color.
+            </p>
+          </div>
+          <aside id="pn-controls">
+            <div id="pn-tabs">
+              <button id="pn-typeTab" aria-pressed="true">Design</button>
+              <button id="pn-toneTab">Paint</button>
+              <button id="pn-exportTab">Export</button>
+            </div>
+            <section id="pn-typePane">
+              <h2>Pattern</h2>
+              <div id="pn-levels" class="pn-row">
+                <button id="pn-easy">Easy</button>
+                <button id="pn-normal">Standard</button>
+                <button id="pn-fine">Detailed</button>
+              </div>
+              <label>
+                Color limit
+                <output id="pn-colorsVal"></output>
+                <input type="range" id="pn-colors" min="4" max="24" step="1" />
+              </label>
+              <label>
+                Detail
+                <output id="pn-detailVal"></output>
+                <input type="range" id="pn-detail" min="100" max="340" step="20" />
+              </label>
+              <label>
+                Minimum area
+                <output id="pn-minVal"></output>
+                <input type="range" id="pn-min" min="12" max="220" step="4" />
+              </label>
+              <label>
+                Smoothing
+                <output id="pn-smoothVal"></output>
+                <input type="range" id="pn-smooth" min="0" max="5" step="1" />
+              </label>
+              <p>
+                Minimum area is measured in pattern cells. Larger areas simplify the drawing. A new pattern
+                resets paint progress.
+              </p>
+              <h2>Sheet style</h2>
+              <label>
+                Number size
+                <output id="pn-sizeVal"></output>
+                <input type="range" id="pn-size" min="50" max="160" step="5" />
+              </label>
+              <label>
+                Line width
+                <output id="pn-weightVal"></output>
+                <input type="range" id="pn-weight" min="25" max="200" step="5" />
+              </label>
+              <label>
+                Outline color
+                <input type="color" id="pn-ink" />
+              </label>
+              <label class="pn-check">
+                <input type="checkbox" id="pn-edges" />
+                Outline the color reference
+              </label>
+              <p id="pn-hint"></p>
+            </section>
+            <section id="pn-tonePane" hidden>
+              <h2>Paint by number</h2>
+              <div id="pn-summary"></div>
+              <progress id="pn-meter" aria-label="Painting progress"></progress>
+              <div class="pn-row">
+                <label>
+                  Edit paint
+                  <input type="color" id="pn-color" />
+                </label>
+                <button id="pn-restore">Restore color</button>
+              </div>
+              <label class="pn-check">
+                <input type="checkbox" id="pn-highlight" />
+                Highlight matching areas
+              </label>
+              <label class="pn-check">
+                <input type="checkbox" id="pn-assist" />
+                Use the correct color on tap
+              </label>
+              <div class="pn-pair">
+                <button id="pn-fill">Fill number</button>
+                <button id="pn-find">Next area</button>
+                <button id="pn-erase" aria-pressed="false">Eraser</button>
+                <button id="pn-clear">Clear paint</button>
+              </div>
+              <p>
+                Pick a numbered swatch below the picture. Undo and redo apply to painting and color edits.
+              </p>
+            </section>
+            <section id="pn-exportPane" hidden>
+              <h2>Printable kit</h2>
+              <label>
+                Paper
+                <select id="pn-paper">
+                  <option>A4</option>
+                  <option>Letter</option>
+                  <option>A3</option>
+                </select>
+              </label>
+              <button id="pn-pdf" class="primary">Download PDF kit</button>
+              <p>
+                Includes the numbered sheet, a full color reference and the paint key. Page orientation
+                follows the photo.
+              </p>
+              <h2>Interactive coloring page</h2>
+              <button id="pn-html">Save offline activity · HTML</button>
+              <p>
+                Includes your current colors and progress. Open in a browser to paint offline and save another
+                copy.
+              </p>
+              <h2>Digital artwork</h2>
+              <label>
+                Save
+                <select id="pn-kind">
+                  <option value="art">Color reference</option>
+                  <option value="sheet">Numbered sheet</option>
+                  <option value="blank">Outlines only</option>
+                  <option value="paint">My painting</option>
+                </select>
+              </label>
+              <label>
+                Long edge
+                <select id="pn-res">
+                  <option>1600</option>
+                  <option selected>3200</option>
+                  <option>4800</option>
+                  <option>6000</option>
+                </select>
+              </label>
+              <div class="pn-pair">
+                <button id="pn-svg">Save SVG</button>
+                <button id="pn-png">Save PNG</button>
+              </div>
+              <button id="pn-csv">Color key · CSV</button>
+              <p>Export your painting or save the offline activity before closing the tab.</p>
+            </section>
+          </aside>
+        </div>
+        <dialog id="pn-job" aria-label="Processing">
+          <strong id="pn-task" role="status"></strong>
+          <progress id="pn-progress" aria-label="Processing status"></progress>
+          <button id="pn-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I turn a photo into a paint by numbers kit?</h2>
+          <p>
+            Open, paste or drop a photo. Adjust the color limit and detail, then compare the reference with
+            the numbered sheet. Download the print kit for a worksheet, reference and color key.
+          </p>
+        </div>
+        <div>
+          <h2>How do I paint in the browser?</h2>
+          <p>
+            Choose Paint, pick a numbered color and tap a matching area. Drag to pan, pinch or scroll to zoom.
+            Highlight remaining areas to find small shapes. Use Fill number to finish all regions for one
+            color.
+          </p>
+        </div>
+        <div>
+          <h2>Can I change the paint colors?</h2>
+          <p>
+            Choose a swatch and edit its color. The same number changes in the reference, painted regions and
+            exports. The key lists RGB and hex values as screen references. Physical pigments and printed
+            colors can differ.
+          </p>
+        </div>
+        <div>
+          <h2>How can I make the numbers easier to read?</h2>
+          <p>
+            Start with Easy for large shapes. Increase minimum area or reduce detail if labels are too small.
+            The editor places a label inside each connected region and limits its size to the available space.
+            Choose larger paper or zoom in to inspect small regions.
+          </p>
+        </div>
+        <div>
+          <h2>What can I save?</h2>
+          <p>
+            Export a three-page A4, Letter or A3 PDF kit, scalable SVG drawings, PNG images or a CSV color
+            key. Choose My painting for a copy of your work. Changing the photo or rebuilding its regions
+            starts a new painting.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my photo processed?</h2>
+          <p>
+            The editor runs on your device. It accepts JPEG, PNG and WebP images up to 40 MiB and 24
+            megapixels, with at most 10,000 pixels per side and a maximum 20:1 aspect ratio. Downloads contain
+            the design or instructions. Only Save to Cloud on the website sends a rendered PNG to PhotoZone
+            Cloud.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/paint-by-numbers/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/paint-by-numbers">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The bundled fonts and example photo have separate credits in
+            the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/photo-mosaic">Photo Mosaic Studio</a>
+            to create a mosaic from other photos or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

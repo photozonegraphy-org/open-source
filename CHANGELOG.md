@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Paint by Numbers Studio
+
+Added a photo-to-coloring-sheet editor with interactive painting, editable swatches, printable PDF kits and SVG, PNG and CSV exports.
+
 ## Unreleased — PhotoZone String Art Studio
 
 Added a photo-to-string-art editor with a continuous path, interactive winding guide, numbered pin layouts, length estimates and CSV, PNG and SVG export.
