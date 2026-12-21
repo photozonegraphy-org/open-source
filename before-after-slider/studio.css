@@ -1,0 +1,293 @@
+#lm .lm-bar,
+.ba-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+#lm .lm-bar,
+.ba-views,
+.ba-tabs,
+.ba-control {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+}
+#ba-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(335px, 27vw, 410px);
+}
+#ba-panel {
+  border-left: 1px solid var(--line);
+}
+#lm .ba-tabs {
+  gap: 4px;
+  padding-inline: 10px;
+}
+#lm .ba-tabs button {
+  flex: 1 1 auto;
+  padding-inline: 7px;
+}
+#lm .ba-pane,
+#lm #ba-modal[open] {
+  display: grid;
+  gap: 13px;
+  align-content: start;
+  padding: 18px;
+}
+#lm h2 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+#lm h3 {
+  font-size: 15px;
+}
+#lm .ba-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+#lm label {
+  display: grid;
+  font-weight: 700;
+  gap: 6px;
+}
+#lm label :is(input:not([type="checkbox"]), select) {
+  width: 100%;
+  font-weight: 550;
+  margin: 0;
+}
+#lm input[type="number"],
+#lm input[type="color"] {
+  border: 1px solid #b9cbd5;
+  background: #fff;
+  padding: 7px;
+  min-height: 36px;
+}
+#lm input[type="color"] {
+  padding: 3px;
+  cursor: pointer;
+}
+#lm input[type="range"] {
+  min-height: 24px;
+  cursor: pointer;
+}
+#lm label.ba-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+#lm label.ba-check input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+#ba-work {
+  background: #f7f9fb;
+}
+.ba-views,
+.ba-control {
+  background: #fff;
+}
+#ba-stage {
+  height: clamp(375px, 52vh, 800px);
+  background: #192732;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 16px;
+}
+#lm.lm-big #ba-stage {
+  height: max(370px, calc(100dvh - 395px));
+}
+#lm #ba-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  box-shadow: 0 2px 11px #0004;
+  touch-action: none;
+}
+#ba-stage {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+#ba-control {
+  padding-inline: 20px;
+}
+#ba-pos {
+  flex: 1;
+}
+#ba-percent,
+#ba-adjust output {
+  font-variant-numeric: tabular-nums;
+  color: #006552;
+  font-weight: 750;
+}
+#ba-percent {
+  min-width: 42px;
+  text-align: center;
+}
+#ba-status,
+#lm .ba-pane p,
+#ba-info,
+#ba-progress {
+  line-height: 1.6;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#ba-status {
+  padding: 12px 16px;
+}
+#ba-status.error {
+  color: #a52d15;
+}
+#ba-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0 15px 16px;
+  gap: 12px;
+}
+#lm #ba-pair button {
+  display: flex;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 10px;
+}
+#ba-pair img {
+  width: 82px;
+  height: 61px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+#ba-pair span {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--accent);
+}
+#ba-pair strong {
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#ba-pair small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 550;
+}
+#ba-adjust label {
+  grid-template-columns: 1fr auto;
+  margin-bottom: 7px;
+}
+#ba-adjust input {
+  grid-column: 1/-1;
+}
+#ba-position .ba-row button {
+  flex: 1;
+}
+#ba-modal {
+  color: var(--ink);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  width: min(92vw, 420px);
+}
+#ba-modal::backdrop {
+  background: #0f2237b0;
+}
+#ba-progress {
+  background: #edf4f7;
+  padding: 10px;
+}
+#lm :focus-visible {
+  outline: 2px solid #206bab;
+  outline-offset: 2px;
+}
+@media (max-width: 1040px) {
+  #ba-grid {
+    grid-template-columns: minmax(0, 1fr) 312px;
+  }
+  #lm .ba-pane {
+    padding: 13px;
+  }
+  #lm .ba-row button {
+    padding: 8px;
+  }
+  #lm #ba-pair button {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: 1fr;
+  }
+  #ba-pair img {
+    width: 100%;
+    height: 63px;
+  }
+}
+@media (max-width: 840px) {
+  #ba-grid {
+    display: block;
+  }
+  #lm .lm-bar .lm-gap {
+    display: none;
+  }
+  #lm .lm-bar > * {
+    flex: auto;
+  }
+  #ba-panel {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  #lm .lm-bar,
+  .ba-row,
+  #ba-stage {
+    padding: 10px;
+  }
+  #ba-pair {
+    padding: 0 10px 10px;
+    gap: 8px;
+  }
+  #lm #ba-pair button {
+    padding: 7px;
+  }
+  #ba-views .lm-gap {
+    display: none;
+  }
+  #lm .ba-views button {
+    flex: auto;
+    font-size: 12px;
+    padding: 7px;
+  }
+  #lm .ba-views {
+    gap: 4px;
+  }
+  #ba-work {
+    display: contents;
+  }
+  #lm:not(.lm-big) {
+    overflow: clip;
+  }
+  #ba-stage,
+  #lm.lm-big #ba-stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: clamp(200px, 36dvh, 410px);
+  }
+  .lm-site #lm:not(.lm-big) #ba-stage {
+    top: 68px;
+  }
+  #ba-panel input {
+    scroll-margin-top: calc(36dvh + 75px);
+  }
+  #ba-status {
+    font-size: 12px;
+    padding: 10px;
+  }
+  #lm label :is(select, input[type="text"]) {
+    font-size: 16px;
+    padding: 7px;
+  }
+}

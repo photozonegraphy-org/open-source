@@ -1,0 +1,11 @@
+# PhotoZone Before and After Slider Maker
+
+- Website https://photozonegraphy.com/tools/before-after-slider
+- Standalone https://opensource.photozonegraphy.com/before-after-slider/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/before-after-slider
+
+Free browser tool for photographers comparing original and retouched photos. Align two images manually or by matching two landmarks. Inspect with overlay and difference views. Make a wipe, dissolve or spotlight comparison with captions, credits and a draggable divider.
+
+Interactive HTML embeds both framed JPEGs and a local viewer. Only share if both photographs are appropriate to distribute. Still exports include PNG, JPEG and WebP. Motion exports include animated GIF and, with compatible browser encoders, MP4 and WebM. The website offers optional Cloud saving for stills.
+
+Input per image up to 40 MiB and 24 MP. No RAW support or automatic draft storage. Alignment adjusts scale, rotation and translation.

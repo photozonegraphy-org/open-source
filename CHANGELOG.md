@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Before and After Slider Maker
+
+Added a two-photo comparison editor with manual and two-point alignment, draggable reveals, animated exports and offline HTML.
+
 ## Unreleased — PhotoZone Photo Workbench
 
 Added 100 editing tools, on-device cutouts, searchable fonts, crop, resizing and size-targeted exports in a single workspace.

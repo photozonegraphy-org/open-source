@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Before and After Photo Slider Maker | Free Editor | PhotoZone</title>
+    <meta
+      name="description"
+      content="Align two photos and create a before and after comparison. Export a draggable HTML slider, MP4, WebM, animated GIF or still image directly in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/before-after-slider/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo comparison technical reference"
+      href="https://opensource.photozonegraphy.com/before-after-slider/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/before-after-slider/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Before and After Photo Slider Maker | Free Editor | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Align two photos and create a before and after comparison. Export a draggable HTML slider, MP4, WebM, animated GIF or still image directly in your browser."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/before-after-slider/preview.png"
+    />
+    <meta property="og:image:alt" content="A photo comparison with a draggable divider over Moraine Lake" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Before and After Photo Slider Maker | Free Editor | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Align two photos and create a before and after comparison. Export a draggable HTML slider, MP4, WebM, animated GIF or still image directly in your browser."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/before-after-slider/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Before and After Slider Maker",
+            "url": "https://opensource.photozonegraphy.com/before-after-slider/",
+            "description": "Align two photos and create a before and after comparison. Export a draggable HTML slider, MP4, WebM, animated GIF or still image directly in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/before-after-slider/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Two-point photo alignment",
+              "Wipe, dissolve and spotlight",
+              "Custom captions and credits",
+              "Offline HTML viewer",
+              "MP4, WebM and GIF",
+              "PNG, JPEG and WebP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Before and After Slider Maker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/before-after-slider",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/before-after-slider/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/before-after-slider/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a before and after slider?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open two JPEG, PNG or WebP photos or replace each side separately. Put the original on the left and the edited version on the right. Choose a wipe, dissolve or spotlight reveal. Drag the photo or use the slider to set the starting position."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I line up two photos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Align photos to adjust each side by hand or match two landmarks in the same order. Choose points far apart for a more precise match. This corrects position, rotation and scale. Perspective changes and moving subjects may still require a different pair of photos."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I show clients an interactive comparison?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download Interactive HTML. It embeds both framed photos as JPEG images and includes a local slider and playback controls. Open the file in a browser without a connection. Anyone with the file can access both embedded photos. Share it only when both images are suitable to distribute."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make a video for a portfolio or social post?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a square, landscape or portrait frame and set the loop duration. Use MP4 or WebM where the browser supports video encoding. GIF provides a smaller frame size and fewer colors. PNG, JPEG and WebP save the current comparison as a still."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are the photos sent to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor reads your files locally. The website edition offers an optional Save to Cloud action for stills. Export before closing the page. The editor does not keep an automatic draft."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What files can I open?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use two still photos up to 40 MiB, 24 megapixels and 10,000 pixels per side each. Transparent areas are composited onto the chosen matte. The editor renders in an 8-bit browser canvas. Exporting above the source resolution cannot recover detail."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Before and After Slider Maker",
+                "item": "https://opensource.photozonegraphy.com/before-after-slider/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="../depth-motion-studio/src/export.js"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/before-after-slider">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/before-after-slider">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Before and After Slider Maker</h1>
+          <p>Show your edits with an interactive slider, a looping reveal or a still comparison.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Before and after editor">
+        <div class="lm-bar">
+          <button id="ba-open" class="primary">Open two photos</button>
+          <input id="ba-files" type="file" hidden multiple accept="image/jpeg,image/png,image/webp" />
+          <button id="ba-swap">Swap sides</button>
+          <button id="ba-example">Example</button>
+          <div class="lm-gap"></div>
+          <button id="ba-reset">Reset edits</button>
+          <button class="primary" id="ba-export">Export…</button>
+        </div>
+        <div id="ba-grid">
+          <div id="ba-work">
+            <div class="ba-row ba-views">
+              <button id="ba-result">Compare</button>
+              <button id="ba-ghost">Overlay</button>
+              <button id="ba-diff">Difference</button>
+              <div class="lm-gap"></div>
+              <button id="ba-expand">Expand</button>
+            </div>
+            <div id="ba-stage">
+              <canvas id="ba-canvas" aria-label="Drag to reveal the second photo"></canvas>
+            </div>
+            <div class="ba-row ba-control">
+              <button id="ba-play">Play</button>
+              <input
+                id="ba-pos"
+                type="range"
+                aria-label="Before image reveal"
+                min="0"
+                max="1000"
+                value="500"
+              />
+              <output id="ba-percent">50%</output>
+              <button id="ba-center">Center</button>
+            </div>
+            <div id="ba-status" role="status"></div>
+            <div id="ba-pair">
+              <button id="ba-left">
+                <img id="ba-img0" alt="" />
+                <span>
+                  Before · Replace
+                  <strong id="ba-name0">Choose photo</strong>
+                  <small id="ba-size0"></small>
+                </span>
+              </button>
+              <button id="ba-right">
+                <img id="ba-img1" alt="" />
+                <span>
+                  After · Replace
+                  <strong id="ba-name1">Choose photo</strong>
+                  <small id="ba-size1"></small>
+                </span>
+              </button>
+            </div>
+          </div>
+          <aside id="ba-panel">
+            <div class="ba-row ba-tabs">
+              <button id="ba-style">Design</button>
+              <button id="ba-align">Align photos</button>
+              <button id="ba-motion">Motion</button>
+            </div>
+            <div id="ba-design" class="ba-pane">
+              <h2>Comparison</h2>
+              <div class="ba-fields">
+                <label>
+                  Reveal
+                  <select id="ba-mode">
+                    <option>Wipe</option>
+                    <option>Dissolve</option>
+                    <option>Spotlight</option>
+                  </select>
+                </label>
+                <label>
+                  Direction
+                  <select id="ba-axis">
+                    <option>Vertical</option>
+                    <option>Horizontal</option>
+                  </select>
+                </label>
+                <label>
+                  Frame
+                  <select id="ba-ratio">
+                    <option value="Before">Match before</option>
+                    <option value="After">Match after</option>
+                    <option>1:1</option>
+                    <option>4:5</option>
+                    <option>9:16</option>
+                    <option>16:9</option>
+                    <option>3:2</option>
+                    <option>2:3</option>
+                    <option>4:3</option>
+                  </select>
+                </label>
+                <label>
+                  Matte
+                  <input type="color" id="ba-bg" value="#17242f" />
+                </label>
+              </div>
+              <div class="ba-row">
+                <h3>Divider</h3>
+                <span class="lm-gap"></span>
+                <input type="color" id="ba-color" value="#ffffff" aria-label="Divider color" />
+              </div>
+              <label>
+                Line width
+                <input type="range" id="ba-line" min="0" max="12" value="2" />
+              </label>
+              <label class="ba-check">
+                <input id="ba-handle" type="checkbox" checked />
+                Show drag handle
+              </label>
+              <h3>Captions</h3>
+              <label class="ba-check">
+                <input id="ba-labels" type="checkbox" checked />
+                Show before and after labels
+              </label>
+              <div class="ba-fields">
+                <label>
+                  Before
+                  <input id="ba-before" type="text" maxlength="40" value="Before" />
+                </label>
+                <label>
+                  After
+                  <input id="ba-after" type="text" maxlength="40" value="After" />
+                </label>
+              </div>
+              <label>
+                Photo credit
+                <input id="ba-credit" type="text" maxlength="72" placeholder="Your name or studio" />
+              </label>
+              <label>
+                Type size
+                <input type="range" id="ba-size" min="2" max="7" step=".25" value="3.4" />
+              </label>
+            </div>
+            <div id="ba-position" class="ba-pane" hidden>
+              <h2>Match the framing</h2>
+              <p>
+                Drag the selected photo on the canvas. Use Overlay to line up edges. Matching areas appear
+                dark in Difference.
+              </p>
+              <div class="ba-row">
+                <button id="ba-a">Before</button>
+                <button id="ba-b">After</button>
+              </div>
+              <label>
+                Fit
+                <select id="ba-fit">
+                  <option>Cover</option>
+                  <option>Contain</option>
+                </select>
+              </label>
+              <div id="ba-adjust"></div>
+              <button id="ba-restore">Reset selected photo</button>
+              <h3>Two-point alignment</h3>
+              <p>
+                Choose two landmarks visible in both photos. The editor moves, rotates and scales After to
+                match Before.
+              </p>
+              <button id="ba-match" class="primary">Match two points</button>
+              <button id="ba-revert" hidden>Undo point match</button>
+            </div>
+            <div id="ba-animation" class="ba-pane" hidden>
+              <h2>Playback</h2>
+              <label>
+                Loop duration
+                <select id="ba-seconds">
+                  <option value="2">2 seconds</option>
+                  <option value="4" selected>4 seconds</option>
+                  <option value="6">6 seconds</option>
+                  <option value="8">8 seconds</option>
+                </select>
+              </label>
+              <label>
+                Movement
+                <select id="ba-ease">
+                  <option>Smooth</option>
+                  <option>Linear</option>
+                </select>
+              </label>
+              <label>
+                Pause at each end
+                <input id="ba-hold" type="range" min="0" max="30" value="10" />
+              </label>
+              <button id="ba-preview">Preview loop</button>
+              <p>
+                Video and GIF exports make one complete round trip. The HTML viewer lets your audience drag
+                the slider or play a loop offline.
+              </p>
+            </div>
+          </aside>
+        </div>
+        <dialog id="ba-modal">
+          <div class="ba-row">
+            <h2>Export comparison</h2>
+            <span class="lm-gap"></span>
+            <button id="ba-close">Close</button>
+          </div>
+          <label>
+            Format
+            <select id="ba-format">
+              <option value="html">Interactive HTML</option>
+              <option>MP4</option>
+              <option>WebM</option>
+              <option>GIF</option>
+              <option value="png">PNG</option>
+              <option value="jpeg">JPEG</option>
+              <option value="webp">WebP</option>
+            </select>
+          </label>
+          <label>
+            Long edge (px)
+            <input type="number" id="ba-edge" value="1600" min="128" />
+          </label>
+          <label id="ba-qrow">
+            Image quality
+            <input type="range" id="ba-quality" min="50" max="100" value="93" />
+          </label>
+          <label id="ba-frow" hidden>
+            Frame rate
+            <select id="ba-fps">
+              <option>12</option>
+              <option selected>24</option>
+              <option>30</option>
+            </select>
+          </label>
+          <p id="ba-info"></p>
+          <div id="ba-progress" role="status"></div>
+          <div class="ba-row">
+            <button id="ba-save" class="primary">Download</button>
+            <button id="ba-cloud" hidden>Save to Cloud</button>
+          </div>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make a before and after slider?</h2>
+          <p>
+            Open two JPEG, PNG or WebP photos or replace each side separately. Put the original on the left
+            and the edited version on the right. Choose a wipe, dissolve or spotlight reveal. Drag the photo
+            or use the slider to set the starting position.
+          </p>
+        </div>
+        <div>
+          <h2>How do I line up two photos?</h2>
+          <p>
+            Use Align photos to adjust each side by hand or match two landmarks in the same order. Choose
+            points far apart for a more precise match. This corrects position, rotation and scale. Perspective
+            changes and moving subjects may still require a different pair of photos.
+          </p>
+        </div>
+        <div>
+          <h2>How do I show clients an interactive comparison?</h2>
+          <p>
+            Download Interactive HTML. It embeds both framed photos as JPEG images and includes a local slider
+            and playback controls. Open the file in a browser without a connection. Anyone with the file can
+            access both embedded photos. Share it only when both images are suitable to distribute.
+          </p>
+        </div>
+        <div>
+          <h2>Can I make a video for a portfolio or social post?</h2>
+          <p>
+            Choose a square, landscape or portrait frame and set the loop duration. Use MP4 or WebM where the
+            browser supports video encoding. GIF provides a smaller frame size and fewer colors. PNG, JPEG and
+            WebP save the current comparison as a still.
+          </p>
+        </div>
+        <div>
+          <h2>Are the photos sent to a server?</h2>
+          <p>
+            The editor reads your files locally. The website edition offers an optional Save to Cloud action
+            for stills. Export before closing the page. The editor does not keep an automatic draft.
+          </p>
+        </div>
+        <div>
+          <h2>What files can I open?</h2>
+          <p>
+            Use two still photos up to 40 MiB, 24 megapixels and 10,000 pixels per side each. Transparent
+            areas are composited onto the chosen matte. The editor renders in an 8-bit browser canvas.
+            Exporting above the source resolution cannot recover detail.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/before-after-slider/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/before-after-slider">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The video and GIF encoders have separate licenses.
+          </p>
+        </div>
+        <div>
+          <h2>Edit your photos</h2>
+          <p>
+            Prepare your edits in
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            or adjust colors in
+            <a href="https://photozonegraphy.com/tools/selective-color">Selective Color Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
