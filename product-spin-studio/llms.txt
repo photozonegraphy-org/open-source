@@ -1,0 +1,9 @@
+# 360° Product Spin Studio
+
+- Website https://photozonegraphy.com/tools/product-spin-studio
+- Standalone https://opensource.photozonegraphy.com/product-spin-studio/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/product-spin-studio
+
+Free browser editor for photographers and online sellers. Create a draggable turntable viewer from 2 to 72 product photos. Supports numeric ordering, drag-and-drop reordering, start-frame selection, partial turns, per-frame alignment, plain-background centering, overlay guides, cropping, color adjustments and text watermarking. English, Simplified Chinese and Spanish editor controls.
+
+Download an offline HTML player, ZIP of edited JPEGs, a PNG frame, GIF, MP4 or WebM. Browser encoding support varies. Photo processing stays local. Maximum 24 MiB and 48 MP per photo and 240 MiB per batch. This is multi-view photography. It cannot reconstruct hidden angles or create a 3D mesh from a single image.

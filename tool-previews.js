@@ -95,6 +95,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "batch-photo-renamer": ["Add files", "Pair RAW", "Apply pattern", "Save copies"],
     "multi-size-photo-exporter": ["Add photo", "Set focus", "Frame sizes", "Save ZIP"],
     "client-select-matcher": ["Client picks", "Find originals", "Pair XMP", "Save ZIP"],
+    "product-spin-studio": ["Add photos", "Align", "Spin", "Export HTML"],
     "lithophane-studio": ["Open photo", "Set shape", "Backlight", "Save 3MF"],
     "photo-cube-studio": ["Add photos", "Crop faces", "Rotate", "Save GLB"],
     "photo-flow-studio": ["Open photo", "Draw motion", "Freeze", "Save loop"],
@@ -1137,6 +1138,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene += label(43, 172, "Collect") + range(96, 168, 134, () => f(1, 6))
         + text(276, 172, () => Math.floor(3*f(1,4)) + " sets");
       route = [[0, 40, 27], [1, 86, 40, 1], [2, 86, 77, 1], [3, 86, 120, 1], [5, 260, 114], [7, 271, 170, 1], [8, 278, 166]];
+    };
+    features["product-spin-studio"] = () => {
+      scene=rect(15,8,316,139,"#edf2f6",6);
+      const tin=rect(0,0,90,109,"#103f46",8)
+        +rect(0,0,90,10,"#c38c55",4)+rect(0,102,90,7,"#c38c55",3)
+        +rect(33,47,24,24,"#ffcf7f",12)
+        +path("M0 77 L28 58 L49 72 L64 58 L90 72 L90 95 L0 95Z","none",0,"#ad5638")
+        +path("M0 87 L30 72 L48 85 L73 71 L90 82 L90 99 L0 99Z","none",0,"#082e39")
+        +g(text(45,37,"SUMMIT",14,"#ffedca"),()=>"translate("+(28*Math.sin(t*2))+" 0)",()=>Math.max(0,Math.cos(t*2)))
+        +g(rect(30,20,30,3,"#efcf9a",1)+rect(30,27,30,3,"#efcf9a",1)+rect(30,34,30,3,"#efcf9a",1),()=> "translate("+(-23*Math.sin(t*2))+" 0)",()=>Math.max(0,-Math.cos(t*2)));
+      scene+=g(tin,()=>"translate(127 21)") +range(80,165,180,()=> (1-Math.cos(t*2))/2);
+      route=[[0,75,110],[1,218,81,1],[2,124,81,1],[3,212,81,1],[4,132,81,1],[5,256,165,1],[7,90,165,1]];
     };
     features["lithophane-studio"] = () => {
       scene = rect(15,8,316,139,"#132334",6);

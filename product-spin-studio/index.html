@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>360° Product Viewer Maker | Photos to Interactive Spin | PhotoZone</title>
+    <meta
+      name="description"
+      content="Make a draggable 360° product viewer from 2–72 photos. Align frames, preview the spin and export interactive HTML, MP4, WebM, GIF, PNG or a ZIP of edited frames."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/product-spin-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Product spin technical reference"
+      href="https://opensource.photozonegraphy.com/product-spin-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/product-spin-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="360° Product Viewer Maker | Photos to Interactive Spin | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Make a draggable 360° product viewer from 2–72 photos. Align frames, preview the spin and export interactive HTML, MP4, WebM, GIF, PNG or a ZIP of edited frames."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/product-spin-studio/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Product turntable editor showing an illustrated coffee tin and a strip of numbered views"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="360° Product Viewer Maker | Photos to Interactive Spin | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Make a draggable 360° product viewer from 2–72 photos. Align frames, preview the spin and export interactive HTML, MP4, WebM, GIF, PNG or a ZIP of edited frames."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/product-spin-studio/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "360° Product Spin Studio",
+            "url": "https://opensource.photozonegraphy.com/product-spin-studio/",
+            "description": "Make a draggable 360° product viewer from 2–72 photos. Align frames, preview the spin and export interactive HTML, MP4, WebM, GIF, PNG or a ZIP of edited frames.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/product-spin-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": ["en", "zh-Hans", "es"],
+            "featureList": [
+              "2 to 72 photos",
+              "Touch and mouse spin",
+              "Automatic centering and manual alignment",
+              "Interactive HTML viewer",
+              "MP4, WebM, GIF, PNG and ZIP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "360° Product Spin Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/product-spin-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/product-spin-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/product-spin-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I photograph a product for a 360° spin?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Keep the camera, lighting, focus and exposure fixed. Turn the product in even steps. Try 24 views at 15° intervals or 36 at 10°. Leave out the last shot if it repeats the starting angle. For a partial turn choose Back and forth."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make a spin from just one picture?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This viewer plays a sequence of real angles. It needs 2 to 72 pictures and cannot reconstruct hidden surfaces. Use Open photos to replace the sequence, or Add frames to append another batch. A spin is a series of images, not a geometric model."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I stop the product wobbling?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Center all products on a plain or transparent backdrop. Check each result with the center guides or first-frame overlay. Fine-tune individual offsets, scale and tilt. Shadows or asymmetric products can throw off automatic centering."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I put the interactive spin on my store?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download HTML to package every edited view and the player in a single file. Open it in a browser with JavaScript enabled, or host it and place the resulting URL in an iframe. The viewer supports dragging, touch, arrow keys and playback. Check your storefront’s embedding rules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I download?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "HTML is interactive. MP4 and WebM contain one cycle. GIF repeats automatically. Video support depends on your browser. ZIP contains the edited views in order as numbered JPEGs. PNG captures the current frame. Preview guides never appear in downloads."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my product shots processed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your images stay in browser memory during editing. The editor has no upload or autosave step. Use ordinary JPEG, PNG or WebP files up to 24 MiB and 48 megapixels each, with 240 MiB total. Working images are downscaled to fit the batch memory budget. Transparency is composited onto the chosen canvas color."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "360° Product Spin Studio",
+                "item": "https://opensource.photozonegraphy.com/product-spin-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../pdf-compressor/vendor/fflate.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="../depth-motion-studio/src/export.js"></script>
+    <script defer src="./sample.js?v=1"></script>
+    <script defer src="./player.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/product-spin-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/product-spin-studio">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>360° Product Spin Studio</h1>
+          <p>
+            Turn a sequence of photos into a product view your customers can
+            rotate.,将一组照片制作成可交互旋转的商品展示。,Crea una vista giratoria de tu producto con una
+            serie de fotos.
+          </p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="spin" aria-label="360 product spin editor">
+        <div id="sp-work">
+          <div class="sbar">
+            <button id="sp-open" class="pri"><span data-sp="open">Open photos</span></button>
+            <button id="sp-add" class=""><span data-sp="add">Add frames</span></button>
+            <button id="sp-demo" class=""><span data-sp="demo">Example</span></button>
+            <input
+              id="sp-file"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif,image/bmp"
+              multiple
+              hidden
+            />
+            <span class="lm-gap"></span>
+            <button id="sp-undo" class=""><span data-sp="undo">Undo</span></button>
+            <button id="sp-redo" class=""><span data-sp="redo">Redo</span></button>
+            <select id="sp-lang" aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh">简体中文</option>
+              <option value="es">Español</option>
+            </select>
+            <button id="sp-save" class="pri"><span data-sp="save">Export</span></button>
+          </div>
+          <div class="s-body">
+            <div class="s-left">
+              <div class="s-stage">
+                <canvas
+                  id="sp-scene"
+                  tabindex="0"
+                  width="840"
+                  height="840"
+                  aria-label="Rotate with arrows"
+                ></canvas>
+                <span id="sp-degrees"></span>
+                <span id="sp-count"></span>
+              </div>
+              <div class="sbar s-nav">
+                <button id="sp-play" class="pri"><span data-sp="play">Play</span></button>
+                <button id="sp-prev" aria-label="Previous">←</button>
+                <input type="range" aria-label="Current frame" id="sp-seek" min="0" value="0" max="35" />
+                <button id="sp-next" aria-label="Next">→</button>
+                <strong id="sp-index"></strong>
+              </div>
+              <div class="s-meta">
+                <strong id="sp-name"></strong>
+                <span><span data-sp="controls">Drag to rotate · Use ← and → for one frame</span></span>
+              </div>
+              <div id="sp-tray" aria-label="Frames"></div>
+            </div>
+            <aside>
+              <div class="s-tabs">
+                <button data-tab="sequence"><span data-sp="sequence">Sequence</span></button>
+                <button data-tab="align"><span data-sp="align">Align</span></button>
+                <button data-tab="style"><span data-sp="style">Style</span></button>
+                <button data-tab="save"><span data-sp="save">Export</span></button>
+              </div>
+              <section data-panel="sequence">
+                <h2><span data-sp="order">Frame order</span></h2>
+                <div class="s-pair">
+                  <button id="sp-sort" class=""><span data-sp="sort">Sort by name</span></button>
+                  <button id="sp-reverse" class=""><span data-sp="reverse">Reverse</span></button>
+                  <button id="sp-earlier" class=""><span data-sp="earlier">Move left</span></button>
+                  <button id="sp-later" class=""><span data-sp="later">Move right</span></button>
+                  <button id="sp-first" class=""><span data-sp="first">Start here</span></button>
+                  <button id="sp-remove" class=""><span data-sp="remove">Remove</span></button>
+                </div>
+                <p>
+                  <span data-sp="help">Drag thumbnails to reorder. The first frame opens the viewer.</span>
+                </p>
+                <h2><span data-sp="loop">Playback</span></h2>
+                <label id="sp-durationRow">
+                  <span data-sp="duration">Loop duration</span>
+                  <output id="sp-durationVal"></output>
+                  <input type="range" id="sp-duration" min="1" max="15" value="4" step="1" />
+                </label>
+                <label>
+                  <input type="checkbox" id="sp-bounce" />
+                  <span data-sp="bounce">Back and forth</span>
+                </label>
+                <label>
+                  <input type="checkbox" id="sp-auto" />
+                  <span data-sp="auto">Autoplay in exported viewer</span>
+                </label>
+                <div class="s-stats">
+                  <strong id="sp-step"></strong>
+                  <p>
+                    <span data-sp="capture">
+                      Keep the camera still and turn the product in equal steps. Skip the final duplicate of
+                      the first angle.
+                    </span>
+                  </p>
+                </div>
+              </section>
+              <section data-panel="align" hidden>
+                <h2><span data-sp="individual">Current frame</span></h2>
+                <label>
+                  <input type="checkbox" id="sp-grid" />
+                  <span data-sp="grid">Center guides</span>
+                </label>
+                <label>
+                  <input type="checkbox" id="sp-ghost" />
+                  <span data-sp="ghost">Overlay first frame</span>
+                </label>
+                <label id="sp-dxRow">
+                  <span data-sp="dx">Horizontal</span>
+                  <output id="sp-dxVal"></output>
+                  <input type="range" id="sp-dx" min="-50" max="50" value="0" step="0.1" />
+                </label>
+                <label id="sp-dyRow">
+                  <span data-sp="dy">Vertical</span>
+                  <output id="sp-dyVal"></output>
+                  <input type="range" id="sp-dy" min="-50" max="50" value="0" step="0.1" />
+                </label>
+                <label id="sp-angleRow">
+                  <span data-sp="angle">Straighten</span>
+                  <output id="sp-angleVal"></output>
+                  <input type="range" id="sp-angle" min="-30" max="30" value="0" step="0.1" />
+                </label>
+                <label id="sp-scaleRow">
+                  <span data-sp="scale">Frame scale</span>
+                  <output id="sp-scaleVal"></output>
+                  <input type="range" id="sp-scale" min="50" max="180" value="100" step="1" />
+                </label>
+                <button id="sp-reset" class=""><span data-sp="reset">Reset frame</span></button>
+                <h2><span data-sp="appearance">All frames</span></h2>
+                <label id="sp-sensitivityRow">
+                  <span data-sp="sensitivity">Background tolerance</span>
+                  <output id="sp-sensitivityVal"></output>
+                  <input type="range" id="sp-sensitivity" min="5" max="120" value="36" step="1" />
+                </label>
+                <button id="sp-center" class=""><span data-sp="center">Center all products</span></button>
+                <p>
+                  <span data-sp="centernote">
+                    For solid or transparent backgrounds. Replaces frame offsets. Check shadows and off-center
+                    designs before exporting.
+                  </span>
+                </p>
+              </section>
+              <section data-panel="style" hidden>
+                <h2><span data-sp="appearance">All frames</span></h2>
+                <label>
+                  <span data-sp="aspect">Canvas ratio</span>
+                  <select id="sp-ratio">
+                    <option value="1">1 × 1</option>
+                    <option value="1.33333333">4 × 3</option>
+                    <option value="1.77777778">16 × 9</option>
+                    <option value="0.8">4 × 5</option>
+                    <option value="0.5625">9 × 16</option>
+                  </select>
+                </label>
+                <select aria-label="Fit" id="sp-fit">
+                  <option data-sp="fit" value="fit">Fit inside</option>
+                  <option data-sp="fill" value="fill">Fill canvas</option>
+                </select>
+                <label>
+                  <span data-sp="color">Canvas color</span>
+                  <input type="color" id="sp-color" value="#f1f3f5" />
+                </label>
+                <label id="sp-zoomRow">
+                  <span data-sp="zoom">Global zoom</span>
+                  <output id="sp-zoomVal"></output>
+                  <input type="range" id="sp-zoom" min="50" max="200" value="100" step="1" />
+                </label>
+                <label id="sp-brightRow">
+                  <span data-sp="bright">Brightness</span>
+                  <output id="sp-brightVal"></output>
+                  <input type="range" id="sp-bright" min="50" max="160" value="100" step="1" />
+                </label>
+                <label id="sp-contrastRow">
+                  <span data-sp="contrast">Contrast</span>
+                  <output id="sp-contrastVal"></output>
+                  <input type="range" id="sp-contrast" min="50" max="160" value="100" step="1" />
+                </label>
+                <label>
+                  <span data-sp="label">Text watermark</span>
+                  <input type="text" id="sp-label" maxlength="55" />
+                </label>
+                <button id="sp-resetstyle" class=""><span data-sp="resetstyle">Reset style</span></button>
+              </section>
+              <section data-panel="save" hidden>
+                <h2><span data-sp="save">Export</span></h2>
+                <label>
+                  <span data-sp="format">File type</span>
+                  <select id="sp-format">
+                    <option data-sp="html" value="html">HTML · Interactive spin</option>
+                    <option>MP4</option>
+                    <option>WebM</option>
+                    <option>GIF</option>
+                    <option data-sp="zip" value="zip">ZIP · Edited frames</option>
+                    <option data-sp="png" value="png">PNG · Current frame</option>
+                  </select>
+                </label>
+                <label>
+                  <span data-sp="width">Width</span>
+                  <select id="sp-width">
+                    <option value="360">360 px</option>
+                    <option value="480">480 px</option>
+                    <option value="640">640 px</option>
+                    <option value="800" selected>800 px</option>
+                    <option value="960">960 px</option>
+                    <option value="1280">1280 px</option>
+                    <option value="1600">1600 px</option>
+                  </select>
+                </label>
+                <label id="sp-fpsRow">
+                  <span data-sp="fps">Frames per second</span>
+                  <select id="sp-fps">
+                    <option>12</option>
+                    <option>15</option>
+                    <option>20</option>
+                    <option selected>24</option>
+                    <option>30</option>
+                  </select>
+                </label>
+                <label id="sp-qualityRow">
+                  <span data-sp="quality">JPEG quality</span>
+                  <output id="sp-qualityVal"></output>
+                  <input type="range" id="sp-quality" min="55" max="100" value="91" step="1" />
+                </label>
+                <div class="s-stats">
+                  <strong id="sp-plan"></strong>
+                  <p id="sp-detail"></p>
+                </div>
+                <button id="sp-download" class="pri"><span data-sp="download">Download</span></button>
+                <p><span data-sp="clean">Guides and the first-frame overlay stay out of downloads.</span></p>
+              </section>
+            </aside>
+          </div>
+        </div>
+        <div class="sbar s-status">
+          <span role="status" id="sp-status"></span>
+          <progress id="sp-progress" hidden max="1"></progress>
+          <button hidden id="sp-cancel"><span data-sp="cancel">Cancel</span></button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I photograph a product for a 360° spin?</h2>
+          <p>
+            Keep the camera, lighting, focus and exposure fixed. Turn the product in even steps. Try 24 views
+            at 15° intervals or 36 at 10°. Leave out the last shot if it repeats the starting angle. For a
+            partial turn choose Back and forth.
+          </p>
+        </div>
+        <div>
+          <h2>Can I make a spin from just one picture?</h2>
+          <p>
+            This viewer plays a sequence of real angles. It needs 2 to 72 pictures and cannot reconstruct
+            hidden surfaces. Use Open photos to replace the sequence, or Add frames to append another batch. A
+            spin is a series of images, not a geometric model.
+          </p>
+        </div>
+        <div>
+          <h2>How can I stop the product wobbling?</h2>
+          <p>
+            Use Center all products on a plain or transparent backdrop. Check each result with the center
+            guides or first-frame overlay. Fine-tune individual offsets, scale and tilt. Shadows or asymmetric
+            products can throw off automatic centering.
+          </p>
+        </div>
+        <div>
+          <h2>Can I put the interactive spin on my store?</h2>
+          <p>
+            Download HTML to package every edited view and the player in a single file. Open it in a browser
+            with JavaScript enabled, or host it and place the resulting URL in an iframe. The viewer supports
+            dragging, touch, arrow keys and playback. Check your storefront’s embedding rules.
+          </p>
+        </div>
+        <div>
+          <h2>What can I download?</h2>
+          <p>
+            HTML is interactive. MP4 and WebM contain one cycle. GIF repeats automatically. Video support
+            depends on your browser. ZIP contains the edited views in order as numbered JPEGs. PNG captures
+            the current frame. Preview guides never appear in downloads.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my product shots processed?</h2>
+          <p>
+            Your images stay in browser memory during editing. The editor has no upload or autosave step. Use
+            ordinary JPEG, PNG or WebP files up to 24 MiB and 48 megapixels each, with 240 MiB total. Working
+            images are downscaled to fit the batch memory budget. Transparency is composited onto the chosen
+            canvas color.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/product-spin-studio/">standalone edition</a>
+            or explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/product-spin-studio">
+              MIT-licensed viewer, original sample artwork and tests
+            </a>
+            . Self-host the editor with its shared assets or use the downloaded HTML viewer offline.
+            <a
+              href="https://github.com/photozonegraphy-org/open-source/tree/main/product-spin-studio#credits"
+            >
+              Dependency licenses
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More product photography tools</h2>
+          <p>
+            Prepare a transparent product photo in
+            <a href="https://photozonegraphy.com/tools/bg-remover">Background Remover</a>
+            or make a textured model in
+            <a href="https://photozonegraphy.com/tools/photo-cube-studio">3D Photo Cube Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

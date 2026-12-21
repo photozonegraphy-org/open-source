@@ -1,0 +1,322 @@
+#spin {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+  font-size: 14px;
+}
+#spin.s-drop {
+  outline: 3px dashed var(--accent);
+}
+#spin :is(button, input, select) {
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#spin :is(button, select, input[type="text"]) {
+  background: white;
+  border: 1px solid #c3d2de;
+  border-radius: 6px;
+  font-weight: 700;
+  min-height: 39px;
+  line-height: 1.3;
+  padding: 7px 12px;
+}
+#spin button:hover:enabled {
+  background: #edf5fa;
+  border-color: #7998ac;
+}
+#spin button.pri {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+#spin button.pri:hover {
+  background: #005841;
+  color: white;
+}
+#spin button[aria-pressed="true"] {
+  background: var(--selected);
+  color: #005b46;
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+#spin button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#spin :focus-visible {
+  outline: 3px solid #c46c10;
+  outline-offset: 2px;
+}
+#spin aside :is(input:not([type="checkbox"]), select) {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+#spin input[type="range"] {
+  height: 22px;
+}
+#spin input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  vertical-align: -3px;
+}
+#spin input[type="color"] {
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid #c3d2de;
+  background: white;
+}
+#spin input[type="text"] {
+  cursor: text;
+}
+#spin h2 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+#spin label {
+  font-weight: 700;
+}
+#spin p,
+.s-meta {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sbar,
+.s-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 17px;
+}
+.sbar {
+  border-bottom: 1px solid var(--line);
+}
+.s-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(345px, 28%, 445px);
+}
+.s-left {
+  display: flex;
+  flex-direction: column;
+}
+.s-stage {
+  flex: 1;
+  min-height: clamp(395px, 53vh, 770px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #e3e9ee;
+  container-type: size;
+  overflow: hidden;
+}
+#sp-scene {
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  width: min(100%, calc(100cqh * var(--ratio, 1)));
+  height: auto;
+  max-height: 100%;
+  aspect-ratio: var(--ratio, 1);
+}
+#sp-scene:active {
+  cursor: grabbing;
+}
+#sp-count,
+#sp-degrees {
+  position: absolute;
+  top: 16px;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 10px;
+  background: #ffffffea;
+  border: 1px solid #d2dce4;
+  border-radius: 5px;
+  font-weight: 750;
+  pointer-events: none;
+}
+#sp-count {
+  right: 16px;
+}
+#sp-degrees {
+  left: 16px;
+}
+#spin #sp-play {
+  min-width: 88px;
+}
+#sp-seek {
+  flex: 1;
+  min-width: 80px;
+}
+#sp-index {
+  font-variant-numeric: tabular-nums;
+  min-width: 55px;
+  text-align: center;
+}
+.s-meta {
+  justify-content: space-between;
+  padding-block: 10px;
+}
+#sp-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  color: var(--ink);
+}
+#sp-tray {
+  display: flex;
+  position: relative;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding: 0 12px 12px;
+}
+#spin #sp-tray button {
+  flex: 0 0 80px;
+  padding: 5px 4px;
+  font-size: 12px;
+}
+#sp-tray canvas {
+  width: 100%;
+  display: block;
+  border-radius: 3px;
+  background: #f1f3f5;
+  margin-bottom: 4px;
+  pointer-events: none;
+}
+#spin aside {
+  border-left: 1px solid var(--line);
+}
+.s-tabs {
+  display: flex;
+}
+#spin .s-tabs button {
+  flex: auto;
+  padding: 11px 5px;
+  min-height: 51px;
+  font-size: 13px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+#spin .s-tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--accent);
+}
+#spin aside section {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+#spin aside h2:not(:first-child) {
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+#spin aside output {
+  float: right;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.s-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.s-stats {
+  padding: 14px;
+  background: #f2f6fa;
+  display: grid;
+  gap: 7px;
+  border-radius: 7px;
+}
+#spin #sp-download {
+  min-height: 46px;
+}
+.s-status {
+  background: var(--selected);
+  color: #005641;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  font-weight: 700;
+}
+#sp-progress {
+  flex: 1;
+  accent-color: var(--accent);
+}
+@media (max-width: 1000px) {
+  #spin aside section {
+    padding: 14px;
+  }
+  .sbar {
+    padding: 10px;
+  }
+  .s-body {
+    grid-template-columns: minmax(0, 1fr) 332px;
+  }
+}
+@media (max-width: 815px) {
+  .s-body {
+    display: block;
+  }
+  .s-stage {
+    height: min(82vw, 48svh);
+    min-height: 0;
+    flex: none;
+  }
+  #spin aside {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  #spin #sp-tray button {
+    flex-basis: 64px;
+  }
+  #spin .s-tabs button {
+    min-height: 44px;
+  }
+  .sbar,
+  .s-meta {
+    gap: 6px;
+  }
+}
+@media (max-width: 570px) {
+  #spin {
+    font-size: 13px;
+  }
+  #spin .sbar :is(button, select) {
+    flex: auto;
+    min-height: 34px;
+    padding: 6px 8px;
+  }
+  #spin #sp-seek {
+    flex: 1 1 100%;
+    order: 5;
+  }
+  .s-meta {
+    font-size: 12px;
+  }
+  #spin .sbar .lm-gap {
+    display: none;
+  }
+  #spin .s-tabs button {
+    font-size: 12px;
+  }
+  #sp-count,
+  #sp-degrees {
+    top: 7px;
+    font-size: 12px;
+  }
+  #sp-count {
+    right: 7px;
+  }
+  #sp-degrees {
+    left: 7px;
+  }
+}

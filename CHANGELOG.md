@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 360° Product Spin Studio
+
+Added 360° Product Spin Studio with sequence alignment, a draggable offline player and video, GIF, PNG and ZIP downloads.
+
 ## Unreleased — 3D Lithophane Studio
 
 Added 3D Lithophane Studio with shaped photo panels, simulated backlighting, thickness controls and binary STL and 3MF exports.
