@@ -97,6 +97,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "gallery-wall-planner": ["Choose wall", "Set scale", "Arrange prints", "Save mockup"],
     "ai-depth-type": ["Open photo", "AI depth", "Move text", "Save poster"],
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
+    "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-photo-relight": ["Open photo", "Estimate depth", "Move light", "Save photo"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
@@ -1138,6 +1139,21 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         +rect(150,65,10,10,"#c3eeff",5)
         +text(172,170,()=>t>4?"Save PNG layers":"Adjust the cast shadow",13);
       route=[[0,72,94],[1,155,72,1],[2,245,120],[3,274,101,1],[4,231,120,1],[6,172,168,1]];
+    };
+    features["ai-pop-out"] = () => {
+      const slide=()=>12*Math.sin(t*1.5);
+      scene=rect(20,4,304,138,"#d9ebe8",6)
+        +g(rect(80,23,163,113,"#8598a1",4)
+          +rect(77,18,163,113,"#fff",4)
+          +rect(85,26,147,97,"#57959a",2)
+          +path("M85 105 L130 52 154 83 182 61 232 108 V123 H85 Z","#215360",0,"#215360"),
+          ()=>"rotate("+slide()+" 165 74)")
+        +g(path("M180 69 Q200 8 246 24 Q251 62 190 74 Q242 57 235 104 Q203 114 180 69","#562f24",3,"#ff9e38")
+          +path("M180 69 Q147 20 119 36 Q126 70 177 75 Q135 77 160 109 Q183 100 180 69","#562f24",3,"#f3b14d")
+          +path("M190 60 L167 88","#472f2d",6),
+          ()=>"translate("+(27+slide())+" -6)")
+        +text(172,170,()=>t>4?"Export PNG layers":"AI subject mask",13);
+      route=[[0,68,82],[1,192,37,1],[2,181,64],[3,231,88,1],[4,174,107,1],[6,172,168,1]];
     };
     features["ai-photo-relight"] = () => {
       scene=rect(20,4,304,138,"#172a45",5);

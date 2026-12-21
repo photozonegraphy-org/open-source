@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Pop-Out Photo Studio | Free 3D Frame Effect | PhotoZone</title>
+    <meta
+      name="description"
+      content="Make a subject pop out of a photo frame with local AI. Adjust borders, masks, tilt and shadows. Save a finished image or transparent PNG layers for free."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/ai-pop-out/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Pop-Out Studio technical reference"
+      href="https://opensource.photozonegraphy.com/ai-pop-out/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/ai-pop-out/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="AI Pop-Out Photo Studio | Free 3D Frame Effect | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Make a subject pop out of a photo frame with local AI. Adjust borders, masks, tilt and shadows. Save a finished image or transparent PNG layers for free."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/ai-pop-out/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="AI Pop-Out Photo Studio with a butterfly extending beyond the frame"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Pop-Out Photo Studio | Free 3D Frame Effect | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Make a subject pop out of a photo frame with local AI. Adjust borders, masks, tilt and shadows. Save a finished image or transparent PNG layers for free."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/ai-pop-out/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "AI Pop-Out Photo Studio",
+            "url": "https://opensource.photozonegraphy.com/ai-pop-out/",
+            "description": "Make a subject pop out of a photo frame with local AI. Adjust borders, masks, tilt and shadows. Save a finished image or transparent PNG layers for free.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/ai-pop-out/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "AI subject masking",
+              "Seven frame shapes and eight presets",
+              "3D pop-out photo effect",
+              "Brush correction",
+              "Custom backgrounds",
+              "Transparent PNG layer exports"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "AI Pop-Out Photo Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-pop-out",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/ai-pop-out/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/ai-pop-out/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a subject pop out of a photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a photo and choose Isolate subject with AI under Cutout. Use U²-NetP for objects or MODNet for people. Select Frame and drag its edge across the subject. Hold Shift while dragging to move the photo. Compare shows the same design with and without the foreground."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make the subject cross only one edge?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a half of the frame under Subject crosses. The boundary rotates with the frame. Use this to keep the bottom of a portrait inside the print while letting hair extend above it. For finer control, erase parts of the foreground mask."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I adjust?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with one of eight presets. Set the border, tilt, thickness and shadows. Change the canvas proportions, zoom and reposition the photo, mute the framed image, or add a gradient, a solid color or another photo behind the frame."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this a 3D reconstruction?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The effect layers a masked subject over a framed copy of the same photo. The editor draws a visible frame edge and shadows to suggest depth. It cannot restore a cropped wing, hair or other missing detail. Paint or erase the mask to correct imperfect edges."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I download?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save a complete design as PNG, JPEG or WebP. Export also offers matching PNG layers for the foreground, framed photo and backdrop, plus a separate grayscale mask at up to 1,024 pixels on its long edge."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need to upload my photo to use AI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Both models run on this device. Model weights and the shared runtime load only when requested. The example includes a prepared mask. You can also import a mask, paint one or use a transparent cutout. Only Save to Cloud on the website sends the finished design to PhotoZone Cloud."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "AI Pop-Out Photo Studio",
+                "item": "https://opensource.photozonegraphy.com/ai-pop-out/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="../depth-map-generator/src/ai.js"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/ai-pop-out">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-pop-out">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>AI Pop-Out Photo Studio</h1>
+          <p>Bring your subject through the frame. Adjust the border, angle and shadows as you edit.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="AI Pop-Out Photo Studio">
+        <div class="lm-bar">
+          <button class="primary" id="po-open">Open photo</button>
+          <input id="po-file" type="file" hidden accept="image/jpeg,image/png,image/webp" />
+          <button id="po-example">Example</button>
+          <span id="po-name"></span>
+          <div class="lm-gap"></div>
+          <button id="po-undo">Undo</button>
+          <button id="po-redo">Redo</button>
+          <button id="po-reset">Reset scene</button>
+          <button id="po-cloud" hidden>Save to Cloud</button>
+          <button class="primary" id="po-save">Download JPEG</button>
+        </div>
+        <div id="po-work">
+          <div id="po-center">
+            <div class="po-row" id="po-head">
+              <div id="po-views">
+                <button data-view="edit">Result</button>
+                <button data-view="split">Compare</button>
+                <button data-view="original">Original</button>
+                <button data-view="cutout">Foreground</button>
+
+                <button data-view="mask">Mask</button>
+              </div>
+              <label class="po-check">
+                Drag
+                <select id="po-drag">
+                  <option value="frame">Frame</option>
+                  <option value="move">Photo</option>
+                </select>
+              </label>
+            </div>
+            <div id="po-stage">
+              <canvas
+                id="po-board"
+                tabindex="0"
+                aria-label="Drag or use arrows to move the frame. Hold Shift to move the photo."
+              ></canvas>
+              <button id="po-empty">Drop a photo here or choose a file</button>
+            </div>
+            <div class="po-row" id="po-compare" hidden>
+              <span>Framed</span>
+              <input
+                id="po-split"
+                aria-label="Comparison divider"
+                type="range"
+                value="50"
+                min="0"
+                max="100"
+              />
+              <span>Pop-out</span>
+            </div>
+            <div class="po-row" id="po-strip">
+              <strong id="po-state"></strong>
+              <span id="po-size"></span>
+            </div>
+            <div id="po-status" role="status"></div>
+            <button id="po-notice" hidden></button>
+            <div id="po-presets"></div>
+            <p class="po-hint">
+              Drag the frame across the subject. Hold Shift or choose Photo to move the image instead. Use the
+              arrow keys for small adjustments.
+            </p>
+          </div>
+          <aside id="po-controls">
+            <div id="po-tabs">
+              <button id="po-cutTab">Cutout</button>
+              <button id="po-frameTab">Frame</button>
+              <button id="po-sceneTab">Scene</button>
+              <button id="po-exportTab">Export</button>
+            </div>
+            <section id="po-cutPane">
+              <h2>Isolate the subject</h2>
+              <label>
+                Local AI model
+                <select id="po-maskModel">
+                  <option value="subject">U²-NetP · products · 4.6 MB</option>
+                  <option value="portrait">MODNet · people · 6.6 MB</option>
+                </select>
+              </label>
+              <button id="po-maskRun">Isolate subject with AI</button>
+              <p>
+                Runs on your device. Only the model you choose and a shared 12 MB runtime load on request.
+                Transparent cutouts work without AI.
+              </p>
+              <h2>Refine selection</h2>
+              <div class="po-row">
+                <button id="po-paint">Paint</button>
+                <button id="po-erase">Erase</button>
+                <button id="po-finish">Finish</button>
+              </div>
+              <p>
+                Paint to keep an area or erase to exclude it. The mask follows the original photo. Choose
+                Finish to return to the scene.
+              </p>
+              <label>
+                Brush radius
+                <output id="po-brushVal">4%</output>
+                <input type="range" min="0.5" step="0.5" max="22" value="4" id="po-brush" />
+              </label>
+              <label>
+                Mask bias
+                <output id="po-edgeVal"></output>
+                <input type="range" id="po-edge" min="-40" max="40" step="1" />
+              </label>
+              <label>
+                Edge contrast
+                <output id="po-contrastVal"></output>
+                <input type="range" id="po-contrast" min="0" max="100" step="1" />
+              </label>
+              <div class="po-row">
+                <button id="po-clean">Reduce fringe</button>
+                <button id="po-soft">Original softness</button>
+              </div>
+              <label class="po-check">
+                <input type="checkbox" id="po-invert" />
+                Invert selection
+              </label>
+              <div class="po-row">
+                <button id="po-import">Import mask</button>
+                <button id="po-clearMask">Reset mask</button>
+              </div>
+              <input type="file" hidden id="po-mapFile" accept="image/png,image/jpeg,image/webp" />
+              <p>
+                Use a matching grayscale mask. White keeps the subject. Original transparency is preserved.
+              </p>
+            </section>
+            <section id="po-framePane" hidden>
+              <h2>Frame design</h2>
+              <label>
+                Shape
+                <select id="po-shape">
+                  <option value="round">Rounded rectangle</option>
+                  <option value="rect">Rectangle</option>
+                  <option value="instant">Instant print</option>
+                  <option value="ellipse">Ellipse</option>
+                  <option value="arch">Arch</option>
+                  <option value="hex">Hexagon</option>
+                  <option value="perspective">Tapered</option>
+                </select>
+              </label>
+              <label>
+                Subject crosses
+                <select id="po-direction">
+                  <option value="all">Any edge</option>
+                  <option value="top">Top half</option>
+                  <option value="bottom">Bottom half</option>
+                  <option value="left">Left half</option>
+                  <option value="right">Right half</option>
+                </select>
+              </label>
+              <button id="po-fit">Fit frame to subject</button>
+              <label>
+                Width
+                <output id="po-widthVal"></output>
+                <input type="range" id="po-width" min="15" max="120" step="1" />
+              </label>
+              <label>
+                Height
+                <output id="po-heightVal"></output>
+                <input type="range" id="po-height" min="15" max="120" step="1" />
+              </label>
+              <label>
+                Tilt
+                <output id="po-angleVal"></output>
+                <input type="range" id="po-angle" min="-90" max="90" step="1" />
+              </label>
+              <label>
+                Border
+                <output id="po-rimVal"></output>
+                <input type="range" id="po-rim" min="0" max="10" step="0.1" />
+              </label>
+              <div class="po-pair">
+                <label>
+                  Border color
+                  <input type="color" id="po-paper" />
+                </label>
+                <label>
+                  Side color
+                  <input type="color" id="po-side" />
+                </label>
+              </div>
+              <label>
+                Frame thickness
+                <output id="po-depthVal"></output>
+                <input type="range" id="po-depth" min="0" max="6" step="0.1" />
+              </label>
+              <label>
+                Frame shadow
+                <output id="po-dropVal"></output>
+                <input type="range" id="po-drop" min="0" max="100" step="1" />
+              </label>
+              <label>
+                Subject shadow
+                <output id="po-liftVal"></output>
+                <input type="range" id="po-lift" min="0" max="100" step="1" />
+              </label>
+              <label>
+                Horizontal center
+                <output id="po-xVal"></output>
+                <input type="range" id="po-x" min="0" max="100" step="1" />
+              </label>
+              <label>
+                Vertical center
+                <output id="po-yVal"></output>
+                <input type="range" id="po-y" min="0" max="100" step="1" />
+              </label>
+              <p>
+                The frame rotates independently. Drag it across the subject to choose how much appears
+                outside.
+              </p>
+            </section>
+            <section id="po-scenePane" hidden>
+              <h2>Composition</h2>
+              <label>
+                Canvas
+                <select id="po-ratio">
+                  <option value="original">Photo proportions</option>
+                  <option>1:1</option>
+                  <option>4:5</option>
+                  <option>3:2</option>
+                  <option>16:9</option>
+                  <option>9:16</option>
+                  <option>4:3</option>
+                </select>
+              </label>
+              <label>
+                Photo zoom
+                <output id="po-zoomVal"></output>
+                <input type="range" id="po-zoom" min="35" max="300" step="1" />
+              </label>
+              <label>
+                Horizontal position
+                <output id="po-pxVal"></output>
+                <input type="range" id="po-px" min="-100" max="200" step="1" />
+              </label>
+              <label>
+                Vertical position
+                <output id="po-pyVal"></output>
+                <input type="range" id="po-py" min="-100" max="200" step="1" />
+              </label>
+              <button id="po-resetPhoto">Reset photo position</button>
+              <h2>Inside the frame</h2>
+              <label>
+                Photo saturation
+                <output id="po-saturationVal"></output>
+                <input type="range" id="po-saturation" min="0" max="180" step="1" />
+              </label>
+              <label>
+                Darken photo
+                <output id="po-dimVal"></output>
+                <input type="range" id="po-dim" min="0" max="85" step="1" />
+              </label>
+              <p>Lower saturation or darken the framed image to emphasize the full-color subject.</p>
+              <h2>Backdrop</h2>
+              <label>
+                Surface
+                <select id="po-back">
+                  <option value="gradient">Gradient</option>
+                  <option value="solid">Solid</option>
+                  <option value="transparent">Transparent</option>
+                  <option value="photo">Uploaded photo</option>
+                </select>
+              </label>
+              <div class="po-pair">
+                <label>
+                  First
+                  <input type="color" id="po-top" />
+                </label>
+                <label>
+                  Second
+                  <input type="color" id="po-bottom" />
+                </label>
+              </div>
+              <label>
+                Gradient angle
+                <output id="po-axisVal"></output>
+                <input type="range" id="po-axis" min="-180" max="180" step="1" />
+              </label>
+              <button id="po-upload">Upload backdrop</button>
+              <input type="file" id="po-backgroundFile" hidden accept="image/png,image/jpeg,image/webp" />
+            </section>
+            <section id="po-exportPane" hidden>
+              <h2>Save scene</h2>
+              <label>
+                Format
+                <select id="po-format">
+                  <option value="png">PNG · transparency</option>
+                  <option value="jpeg">JPEG · white matte</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label id="po-qualityLabel">
+                Quality
+                <output id="po-qualityVal">94%</output>
+                <input id="po-quality" type="range" min="10" max="100" value="94" />
+              </label>
+              <label>
+                Longest edge
+                <select id="po-res">
+                  <option value="0">Match photo</option>
+                  <option>3840</option>
+                  <option>2048</option>
+                  <option>1600</option>
+                  <option>1080</option>
+                  <option>800</option>
+                </select>
+              </label>
+              <p>
+                Download saves the scene without guides. A custom ratio keeps the chosen long edge up to 24
+                MP. Original proportions never upscale the image.
+              </p>
+              <h2>Separate PNG layers</h2>
+              <button id="po-cutout">Foreground with shadow</button>
+              <button id="po-frameOnly">Frame with photo</button>
+              <button id="po-background">Backdrop</button>
+              <p>
+                Stack the foreground above the frame and the backdrop. All three files have matching canvas
+                dimensions.
+              </p>
+              <button id="po-saveMask">Grayscale mask</button>
+              <p>The mask matches the original photo proportions up to 1,024 px on the long side.</p>
+            </section>
+          </aside>
+        </div>
+        <dialog id="po-job" aria-label="Processing">
+          <strong id="po-task" role="status"></strong>
+          <progress id="po-progress" aria-label="Processing status"></progress>
+          <button id="po-cancel">Cancel</button>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make a subject pop out of a photo?</h2>
+          <p>
+            Open a photo and choose Isolate subject with AI under Cutout. Use U²-NetP for objects or MODNet
+            for people. Select Frame and drag its edge across the subject. Hold Shift while dragging to move
+            the photo. Compare shows the same design with and without the foreground.
+          </p>
+        </div>
+        <div>
+          <h2>Can I make the subject cross only one edge?</h2>
+          <p>
+            Choose a half of the frame under Subject crosses. The boundary rotates with the frame. Use this to
+            keep the bottom of a portrait inside the print while letting hair extend above it. For finer
+            control, erase parts of the foreground mask.
+          </p>
+        </div>
+        <div>
+          <h2>What can I adjust?</h2>
+          <p>
+            Start with one of eight presets. Set the border, tilt, thickness and shadows. Change the canvas
+            proportions, zoom and reposition the photo, mute the framed image, or add a gradient, a solid
+            color or another photo behind the frame.
+          </p>
+        </div>
+        <div>
+          <h2>Is this a 3D reconstruction?</h2>
+          <p>
+            The effect layers a masked subject over a framed copy of the same photo. The editor draws a
+            visible frame edge and shadows to suggest depth. It cannot restore a cropped wing, hair or other
+            missing detail. Paint or erase the mask to correct imperfect edges.
+          </p>
+        </div>
+        <div>
+          <h2>What can I download?</h2>
+          <p>
+            Save a complete design as PNG, JPEG or WebP. Export also offers matching PNG layers for the
+            foreground, framed photo and backdrop, plus a separate grayscale mask at up to 1,024 pixels on its
+            long edge.
+          </p>
+        </div>
+        <div>
+          <h2>Do I need to upload my photo to use AI?</h2>
+          <p>
+            No. Both models run on this device. Model weights and the shared runtime load only when requested.
+            The example includes a prepared mask. You can also import a mask, paint one or use a transparent
+            cutout. Only Save to Cloud on the website sends the finished design to PhotoZone Cloud.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/ai-pop-out/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-pop-out">
+              source, documentation and automated tests
+            </a>
+            . The editor code is MIT licensed. The models, runtime, UI font and dependencies have separate
+            credits in the documentation.
+          </p>
+        </div>
+        <div>
+          <h2>More photo tools</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/ai-photo-relight">AI Photo Relight Studio</a>
+            to adjust subject lighting or
+            <a href="https://photozonegraphy.com/tools/photo-workbench">Photo Workbench</a>
+            for retouching.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — AI Pop-Out Photo Studio
+
+Added a pop-out photo editor with local AI masks, adjustable frames, directional reveals, custom backdrops and separate PNG layers.
+
 ## Unreleased — AI Shadow Studio
 
 Added a product photo shadow editor with on-device cutouts, cast and contact shadows, reflections, custom backgrounds and PNG layer exports.

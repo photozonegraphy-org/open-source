@@ -1,0 +1,9 @@
+# AI Pop-Out Photo Studio by PhotoZone Graphy
+
+- [Website](https://photozonegraphy.com/tools/ai-pop-out)
+- [Standalone editor](https://opensource.photozonegraphy.com/ai-pop-out/)
+- [Source, tests, requirements and credits](https://github.com/photozonegraphy-org/open-source/tree/main/ai-pop-out)
+
+Free out-of-bounds photo editor. Make people, pets and objects appear to extend through a frame with a layered photo effect. Seven shapes, eight presets, independent frame and photo placement, adjustable shadows, directional reveal, custom backgrounds and six fixed aspect ratios plus original proportions. Save a composite or matching transparent PNG layers.
+
+On-device U²-NetP and MODNet estimate subject masks when requested. Manual selection, transparent cutouts and grayscale mask import also work. No hidden geometry or missing pixels are reconstructed. Review fine edges before exporting. Input is a still JPEG, PNG or WebP up to 24 MP and 40 MiB. The website offers optional Save to Cloud for the rendered photo.
