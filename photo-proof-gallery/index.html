@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Photo Proof Gallery Maker for Client Selections | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn up to 100 photos into a watermarked offline gallery. Collect client picks, star ratings and notes, then export a CSV or ZIP of selected originals."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/photo-proof-gallery/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Photo proof gallery reference"
+      href="https://opensource.photozonegraphy.com/photo-proof-gallery/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/photo-proof-gallery/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Photo Proof Gallery Maker for Client Selections | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn up to 100 photos into a watermarked offline gallery. Collect client picks, star ratings and notes, then export a CSV or ZIP of selected originals."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/photo-proof-gallery/preview.png"
+    />
+    <meta property="og:image:alt" content="Photo Proof Gallery Maker with a three-photo client gallery" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Photo Proof Gallery Maker for Client Selections | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn up to 100 photos into a watermarked offline gallery. Collect client picks, star ratings and notes, then export a CSV or ZIP of selected originals."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/photo-proof-gallery/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Photo Proof Gallery Maker",
+            "url": "https://opensource.photozonegraphy.com/photo-proof-gallery/",
+            "description": "Turn up to 100 photos into a watermarked offline gallery. Collect client picks, star ratings and notes, then export a CSV or ZIP of selected originals.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/photo-proof-gallery/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "featureList": [
+              "Up to 100 JPEG, PNG or WebP photos",
+              "Offline HTML client gallery",
+              "Watermarks and pick limits",
+              "Five-star ratings and notes",
+              "JSON shortlist and CSV review",
+              "Selected originals in ZIP"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Photo Proof Gallery Maker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-proof-gallery",
+            "license": "https://github.com/photozonegraphy-org/open-source/tree/main/photo-proof-gallery/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/photo-proof-gallery/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I share proofs with a client?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add JPEG, PNG or WebP files, arrange the photos and customize the message, watermark and pick limit. Preview as client, then download one HTML file. Send it by a trusted file transfer service. Some email providers block HTML attachments."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the client pick photos offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the gallery and open it in a desktop browser with JavaScript enabled. Open any photo to zoom, rate or comment. Use the arrow keys to browse and P to pick. Download the shortlist before closing. Resume with the saved JSON file or send it back to the photographer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get the selected originals?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Load the same original files, then import the returned shortlist. Photos are matched by file contents, so their order and names can change. Resaving a photo changes its contents. Export all feedback to CSV or download picked originals in a ZIP."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the gallery need an account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No account or gallery hosting is required. The file contains JPEG previews and a local review interface. There is no automatic synchronization or access control. Anyone with the file can copy the proofs."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Photo Proof Gallery Maker",
+                "item": "https://opensource.photozonegraphy.com/photo-proof-gallery/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../exif-photo-border/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./review.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/photo-proof-gallery">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-proof-gallery">
+          GitHub ↗
+        </a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Photo Proof Gallery Maker</h1>
+          <p>Send a gallery that opens offline. Match client picks to your originals.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Photo Proof Gallery Maker">
+        <div class="lm-bar">
+          <button class="primary" id="pg-open">Add photos</button>
+          <input
+            hidden
+            type="file"
+            multiple
+            accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.webp,.png"
+            id="pg-file"
+          />
+          <button id="pg-demo">Try example</button>
+          <button id="pg-clear" disabled>Clear</button>
+          <span id="pg-summary">0 photos</span>
+          <span class="lm-gap"></span>
+          <button id="pg-preview" disabled>Preview as client</button>
+          <button id="pg-download" class="primary" disabled>Download gallery</button>
+        </div>
+        <div id="pg-message" role="status">
+          Add up to 100 JPEG, PNG or WebP photos. Your files stay on this device.
+        </div>
+        <div class="pg-layout">
+          <div class="pg-work">
+            <div class="pg-top lm-row">
+              <strong>Gallery preview</strong>
+              <span class="lm-gap"></span>
+              <button id="pg-sort" disabled>Sort by filename</button>
+            </div>
+            <div id="pg-stage" class="pg-dark">
+              <div id="pg-brandview"></div>
+              <h2 id="pg-titleview"></h2>
+              <p id="pg-descview"></p>
+              <button id="pg-drop">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 80 58"
+                  width="80"
+                  height="58"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="7" y="11" width="47" height="36" rx="4" transform="rotate(-12 30 29)" />
+                  <rect x="21" y="11" width="51" height="39" rx="4" fill="#163743" />
+                  <circle cx="56" cy="23" r="4" />
+                  <path d="M22 44l15-15 12 12 7-6 15 11" />
+                </svg>
+                <strong>Drop photos here or choose files</strong>
+                <span>40 MB per photo · 300 MB total</span>
+              </button>
+              <div id="pg-grid"></div>
+            </div>
+            <section class="pg-review">
+              <h2>Client shortlist</h2>
+              <p>
+                Send the downloaded HTML file to your client. Ask them to open it in a browser and send back
+                their shortlist JSON. Import it here with the same original photos loaded.
+              </p>
+              <div class="lm-row">
+                <button id="pg-import" disabled>Import shortlist</button>
+                <input hidden type="file" accept=".json,application/json" id="pg-json" />
+                <button id="pg-csv" disabled>Export CSV</button>
+                <button id="pg-zip" disabled>Get picked originals (.zip)</button>
+              </div>
+              <div id="pg-report" role="status"></div>
+              <label id="pg-onlyrow" hidden>
+                <input type="checkbox" id="pg-only" />
+                Show picks only
+              </label>
+            </section>
+          </div>
+          <aside id="pg-settings" aria-label="Gallery options">
+            <fieldset>
+              <legend>Gallery details</legend>
+              <label>
+                Title
+                <input id="pg-title" maxlength="100" value="Your photo selection" />
+              </label>
+              <label>
+                Photographer or studio
+                <input id="pg-brand" maxlength="80" placeholder="Studio name" value="PhotoZone Graphy" />
+              </label>
+              <label>
+                Message to client
+                <textarea rows="2" id="pg-desc" maxlength="600">
+Pick your favorites and leave a note for any edits.</textarea>
+              </label>
+              <label>
+                Pick limit (0 for unlimited)
+                <input type="number" min="0" max="100" value="0" id="pg-limit" />
+              </label>
+              <div class="pg-pair">
+                <label>
+                  Theme
+                  <select id="pg-theme">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                  </select>
+                </label>
+                <label>
+                  Thumbnails
+                  <select id="pg-fit">
+                    <option value="contain">Fit photo</option>
+                    <option value="cover">Fill frame</option>
+                  </select>
+                </label>
+              </div>
+              <label class="pg-check">
+                <input id="pg-names" type="checkbox" />
+                Show filenames to client
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend>Proof watermark</legend>
+              <label>
+                Text
+                <input id="pg-mark" maxlength="80" value="PROOF" placeholder="Leave blank for none" />
+              </label>
+              <div class="pg-pair">
+                <label>
+                  Placement
+                  <select id="pg-place">
+                    <option value="bottom">Bottom</option>
+                    <option value="center">Center</option>
+                    <option value="repeat">Tiled</option>
+                  </select>
+                </label>
+                <label>
+                  Opacity
+                  <output for="pg-alpha" id="pg-opacity"></output>
+                  <input type="range" min="0" max="100" value="65" id="pg-alpha" />
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Gallery file</legend>
+              <div class="pg-pair">
+                <label>
+                  Long edge
+                  <select id="pg-edge">
+                    <option value="720">720 px</option>
+                    <option value="960">960 px</option>
+                    <option value="1200" selected>1,200 px</option>
+                    <option value="1600">1,600 px</option>
+                    <option value="2048">2,048 px</option>
+                  </select>
+                </label>
+                <label>
+                  JPEG quality
+                  <output for="pg-quality" id="pg-percent"></output>
+                  <input id="pg-quality" type="range" min="40" max="95" value="80" />
+                </label>
+              </div>
+              <p>
+                Proofs are flattened on white and can be copied. Share only with your client. The gallery has
+                an 80 MB limit.
+              </p>
+            </fieldset>
+          </aside>
+        </div>
+        <dialog id="pg-dialog" aria-label="Client preview">
+          <div class="lm-row">
+            <strong>Client preview</strong>
+            <span class="lm-gap"></span>
+            <button id="pg-close">Close preview</button>
+          </div>
+          <iframe
+            title="Client gallery"
+            sandbox="allow-scripts allow-downloads allow-modals"
+            id="pg-frame"
+          ></iframe>
+        </dialog>
+        <noscript>Enable JavaScript to create and review galleries.</noscript>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I share proofs with a client?</h2>
+          <p>
+            Add JPEG, PNG or WebP files, arrange the photos and customize the message, watermark and pick
+            limit. Preview as client, then download one HTML file. Send it by a trusted file transfer service.
+            Some email providers block HTML attachments.
+          </p>
+        </div>
+        <div>
+          <h2>How does the client pick photos offline?</h2>
+          <p>
+            Download the gallery and open it in a desktop browser with JavaScript enabled. Open any photo to
+            zoom, rate or comment. Use the arrow keys to browse and P to pick. Download the shortlist before
+            closing. Resume with the saved JSON file or send it back to the photographer.
+          </p>
+        </div>
+        <div>
+          <h2>How do I get the selected originals?</h2>
+          <p>
+            Load the same original files, then import the returned shortlist. Photos are matched by file
+            contents, so their order and names can change. Resaving a photo changes its contents. Export all
+            feedback to CSV or download picked originals in a ZIP.
+          </p>
+        </div>
+        <div>
+          <h2>Does the gallery need an account?</h2>
+          <p>
+            No account or gallery hosting is required. The file contains JPEG previews and a local review
+            interface. There is no automatic synchronization or access control. Anyone with the file can copy
+            the proofs.
+          </p>
+        </div>
+        <div>
+          <h2>What leaves this device?</h2>
+          <p>
+            The editor processes photos locally. It creates new JPEG previews without copying source EXIF. The
+            HTML contains proof images, gallery details, file fingerprints and optional filenames. The JSON
+            includes fingerprints, picks, ratings and notes. Original files in the ZIP retain their metadata,
+            including any GPS coordinates.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            The
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/photo-proof-gallery">
+              MIT-licensed project
+            </a>
+            includes the offline gallery viewer, shortlist importer and tests. Use the
+            <a href="https://opensource.photozonegraphy.com/photo-proof-gallery/">standalone edition</a>
+            or self-host the files with the shared styles, font and JSZip library. Use
+            <a href="https://photozonegraphy.com/tools/photo-culling">Photo Culling</a>
+            to review a shoot or inspect camera details with the
+            <a href="https://photozonegraphy.com/tools/exif-extractor">EXIF Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

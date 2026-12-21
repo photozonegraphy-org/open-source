@@ -1,0 +1,9 @@
+# Photo Proof Gallery Maker by PhotoZone Graphy
+
+[Website](https://photozonegraphy.com/tools/photo-proof-gallery) · [Standalone](https://opensource.photozonegraphy.com/photo-proof-gallery/) · [MIT source](https://github.com/photozonegraphy-org/open-source/tree/main/photo-proof-gallery)
+
+Free browser-based photo proofing for photographers and clients. Create a downloadable HTML gallery from up to 100 JPEG, PNG or WebP photos. Set a watermark, message, pick limit, theme and thumbnail fit. Proofs use JPEG quality 40–95 and a maximum edge from 720 to 2,048 pixels.
+
+Clients can open the downloaded gallery offline in a JavaScript-enabled browser, zoom, pick favorites, rate photos and add notes. Save or resume a shortlist using JSON. Send the JSON back manually. The photographer can reopen the same original files in any order and import the shortlist to get a feedback CSV or ZIP of picked originals.
+
+No upload of originals or automatic client sync. The gallery contains copyable previews and file fingerprints. It is not password protected. Original files in ZIP retain their metadata. No gallery hosting, account or subscription required.

@@ -87,6 +87,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "depth-of-field": ["Choose lens", "Set aperture", "Check focus", "Save settings"],
     "nd-filter-calculator": ["Meter shot", "Add filter", "Calculate", "Time shot"],
     "camera-clock-sync": ["Add cameras", "Match shots", "Align clocks", "Save copies"],
+    "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -976,6 +977,28 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene+=text(31,126,()=>f(2.2,4.7)<1?"Camera B   +00:02:17":"Camera clocks aligned",13,"#cdf9e8");
       scene+=label(22,172,"Offset")+range(80,167,143,()=>1-f(2.2,4.7))+label(249,172,"ZIP");
       route=[[0,135,80],[1.8,220,167,1],[2.2,220,167,1],[4.7,81,167,1],[5.5,86,83],[7.5,260,169,1]];
+    };
+    features["photo-proof-gallery"] = () => {
+      scene = rect(18, 6, 310, 142, "#122633", 7) + text(34, 28, "CLIENT PROOFS", 11, white, "start");
+      ["#9edce4", "#f7cf97", "#bbcfec"].forEach((sky, i) => {
+        const x = 32 + i * 96;
+        const mountain = i === 1 ? "#b76a3e" : "#376579";
+        const art = rect(0, 0, 86, 68, sky, 3) +
+          rect(52 - i * 12, 9, 14, 14, "#fff5ca", 7) +
+          path("M0 50L26 " + (14 + i * 7) + "L55 45L68 32L86 47V68H0Z", "none", 0, mountain) +
+          path("M0 58L40 45L86 61V68H0Z", "none", 0, "#244050") +
+          g(text(43, 60, "PROOF", 9, white), null, () => f(1.6, 2.4)) +
+          text(43, 88, "0" + (i + 1), 11, white);
+        scene += g(art, "translate(" + x + " 42)", () => f(i * 0.4, i * 0.4 + 0.5));
+        if (i !== 1) {
+          const t = i ? 5 : 3.2;
+          scene += g(rect(x + 58, 46, 24, 24, "#006c55", 12) +
+            path("M" + (x + 64) + " 58l4 4 8-9", white, 2.5), null, () => f(t, t + 0.2));
+        }
+      });
+      scene += label(40, 174, "Picks") + range(85, 170, 146, () => (f(3.2, 3.5) + f(5, 5.3)) / 2) +
+        text(274, 174, () => Math.round(f(3.2, 3.5) + f(5, 5.3)) + " / 2");
+      route = [[0, 70, 80], [1.8, 170, 106], [3.2, 101, 58, 1], [5, 294, 58, 1], [7, 266, 170, 1], [8.4, 258, 170]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

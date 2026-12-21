@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Photo Proof Gallery Maker
+
+Added Photo Proof Gallery Maker with offline client review, watermarked previews, shortlist matching and CSV and ZIP exports.
+
 ## Unreleased — Camera Clock Sync
 
 Added Camera Clock Sync with local EXIF timestamp correction, reference matching, two-point drift, timeline previews and ZIP export.
