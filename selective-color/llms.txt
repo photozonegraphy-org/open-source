@@ -1,0 +1,9 @@
+# PhotoZone Selective Color Studio
+
+- Website https://photozonegraphy.com/tools/selective-color
+- Standalone https://opensource.photozonegraphy.com/selective-color/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/selective-color
+
+Free browser photo editor for changing individual colors in still JPEG, PNG and WebP images. Adjust eight hue bands and one sampled range. Target shadows, midtones or highlights, preview a feathered selection and paint protection over areas to keep unchanged. Includes selective monochrome, eight looks, split comparison, preset JSON and PNG, JPEG or browser-supported WebP exports.
+
+The 8-bit sRGB preview scales to 1,320 pixels on the long edge. Exports use the full decoded dimensions. Maximum input 40 MiB, 32 MP and 12,000 pixels per side. No RAW editing or automatic draft storage. The editor processes selected photos locally.

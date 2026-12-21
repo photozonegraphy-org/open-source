@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Selective Color Editor | HSL Mixer for Photos | PhotoZone</title>
+    <meta
+      name="description"
+      content="Change individual colors in a photo with a live HSL mixer, eyedropper, protection brush and split preview. Export full-size PNG, JPEG or WebP in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/selective-color/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Selective color technical reference"
+      href="https://opensource.photozonegraphy.com/selective-color/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/selective-color/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Selective Color Editor | HSL Mixer for Photos | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Change individual colors in a photo with a live HSL mixer, eyedropper, protection brush and split preview. Export full-size PNG, JPEG or WebP in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/selective-color/preview.png" />
+    <meta property="og:image:alt" content="Butterfly photo with split comparison and color mixer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Selective Color Editor | HSL Mixer for Photos | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Change individual colors in a photo with a live HSL mixer, eyedropper, protection brush and split preview. Export full-size PNG, JPEG or WebP in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/selective-color/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "Selective Color Studio",
+            "url": "https://opensource.photozonegraphy.com/selective-color/",
+            "description": "Change individual colors in a photo with a live HSL mixer, eyedropper, protection brush and split preview. Export full-size PNG, JPEG or WebP in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/selective-color/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Eight color bands and one sampled range",
+              "Hue, saturation and lightness",
+              "Protection brush",
+              "Tone targeting",
+              "Split and mask views",
+              "Reusable presets",
+              "Full-size exports"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Selective Color Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/selective-color",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/selective-color/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/selective-color/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I change just one color in a photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a JPEG, PNG or WebP. Choose Sample color and click the area you want to adjust. Move Hue to change its color, Saturation to adjust intensity or Lightness to brighten or darken it. The sampler reads the original preview, even when you click the edited side."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I darken a blue sky without changing the foreground?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select Blue and reduce Lightness. Use Mask to see the selected range in white. Narrow the width or adjust feathering to soften its edges. Paint Protect over any blue objects that should stay unchanged. Restore removes protection."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I keep one color and turn the rest black and white?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select the color and enable Keep only this color. Choose All tones and 100% strength for a full effect. Protected areas keep their original color. Choose Result to review the complete edit."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I reuse a color grade on another photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save preset downloads the nine color ranges, tone selection, neutral protection and strength as JSON. Load the preset on another photograph. Brush strokes stay specific to the current photo. Eight built-in looks offer starting points for landscapes, portraits and more."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What resolution and formats can I export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open still images up to 40 MiB, 32 megapixels and 12,000 pixels on each side. The preview is scaled for interaction. Export applies the adjustments at the decoded photo dimensions. Choose PNG, JPEG or WebP in supported browsers. JPEG flattens transparency onto white."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the editor upload my photos?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Editing and export run in your browser. The editor requests its own scripts, styling, font and example photos. It does not upload your image. Work in an 8-bit sRGB workflow and keep your original file for full metadata and wide-gamut editing."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Selective Color Studio",
+                "item": "https://opensource.photozonegraphy.com/selective-color/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/selective-color">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/selective-color">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>Selective Color Studio</h1>
+          <p>
+            Adjust individual colors in your photo. Sample a hue, refine the range and protect details with a
+            brush.
+          </p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="Selective color editor">
+        <div class="lm-bar">
+          <button class="primary" id="sc-open">Open photo</button>
+          <input type="file" hidden id="sc-file" accept="image/jpeg,image/png,image/webp" />
+          <select id="sc-example" aria-label="Open example">
+            <option value="">Examples…</option>
+            <option>Butterfly</option>
+            <option>Moraine Lake</option>
+            <option>Delicate Arch</option>
+            <option>Grand Central</option>
+          </select>
+          <span id="sc-name">Open, drop or paste a photo</span>
+          <div class="lm-gap"></div>
+          <button id="sc-undo">Undo</button>
+          <button id="sc-redo">Redo</button>
+          <button id="sc-reset">Reset</button>
+          <button class="primary" id="sc-save">Export photo</button>
+        </div>
+        <div class="sc-grid">
+          <div id="sc-left">
+            <div class="sc-line sc-head">
+              <div class="sc-line" id="sc-views">
+                <button>Result</button>
+                <button>Split</button>
+                <button>Original</button>
+                <button>Mask</button>
+              </div>
+              <div class="lm-gap"></div>
+              <select id="sc-zoom" aria-label="Preview zoom">
+                <option value="1">Fit</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2×</option>
+                <option value="3">3×</option>
+                <option value="5">5×</option>
+              </select>
+              <button id="sc-expand">Expand</button>
+            </div>
+            <div id="sc-stage">
+              <div id="sc-holder">
+                <canvas id="sc-canvas" width="1" height="1" aria-label="Photo preview"></canvas>
+              </div>
+            </div>
+            <div id="sc-divider">
+              <span>Original</span>
+              <input type="range" id="sc-split" aria-label="Split position" min="0" max="100" value="50" />
+              <span>Edited</span>
+            </div>
+            <div class="sc-foot">
+              <div class="sc-line" id="sc-tools">
+                <button>Sample color</button>
+                <button>Protect</button>
+                <button>Restore</button>
+                <button>Pan</button>
+                <div class="lm-gap"></div>
+                <button id="sc-clear">Clear brush</button>
+              </div>
+              <div id="sc-brush" class="sc-line" hidden>
+                <label for="sc-size">Brush diameter</label>
+                <input id="sc-size" type="range" min="1" max="35" value="8" />
+                <output id="sc-diameter">8%</output>
+                <label>
+                  <input type="checkbox" id="sc-overlay" checked />
+                  Show protection
+                </label>
+              </div>
+              <p id="sc-tip"></p>
+              <div id="sc-status" role="status"></div>
+            </div>
+          </div>
+          <aside id="sc-panel">
+            <section>
+              <div class="sc-line">
+                <h2>Color mixer</h2>
+                <div class="lm-gap"></div>
+                <select id="sc-look" aria-label="Apply a look">
+                  <option value="">Choose a look…</option>
+                </select>
+              </div>
+              <div id="sc-colors"></div>
+              <div class="sc-line">
+                <strong id="sc-current"></strong>
+                <div class="lm-gap"></div>
+                <button id="sc-bandreset">Reset range</button>
+              </div>
+              <div id="sc-faders"></div>
+              <label class="sc-check">
+                <input id="sc-only" type="checkbox" />
+                Keep only this color
+              </label>
+              <p id="sc-isolated"></p>
+            </section>
+            <section>
+              <h3>Selection range</h3>
+              <canvas id="sc-spectrum" width="720" height="50" aria-label="Selected hue range"></canvas>
+              <div id="sc-range"></div>
+            </section>
+            <section>
+              <div class="sc-line">
+                <h3>Overall mix</h3>
+                <div class="lm-gap"></div>
+                <select id="sc-tone" aria-label="Tone range"></select>
+              </div>
+              <div id="sc-global"></div>
+              <div class="sc-line">
+                <button id="sc-write">Save preset</button>
+                <button id="sc-read">Load preset</button>
+                <input type="file" id="sc-json" accept=".json,application/json" hidden />
+              </div>
+            </section>
+          </aside>
+        </div>
+        <dialog id="sc-modal">
+          <h2>Export photo</h2>
+          <p id="sc-outsize"></p>
+          <label>
+            Format
+            <select id="sc-format">
+              <option value="png">PNG · lossless</option>
+              <option value="jpeg">JPEG · white background</option>
+              <option value="webp">WebP</option>
+            </select>
+          </label>
+          <label id="sc-qualityrow" hidden>
+            Quality
+            <output id="sc-qv">95%</output>
+            <input id="sc-quality" type="range" min="1" max="100" value="95" />
+          </label>
+          <p>
+            The full edited image is exported. The divider, mask view and brush overlay stay out of the file.
+          </p>
+          <div id="sc-progress" role="status"></div>
+          <div class="sc-line">
+            <button id="sc-cancel">Cancel</button>
+            <button class="primary" id="sc-download">Download</button>
+          </div>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I change just one color in a photo?</h2>
+          <p>
+            Open a JPEG, PNG or WebP. Choose Sample color and click the area you want to adjust. Move Hue to
+            change its color, Saturation to adjust intensity or Lightness to brighten or darken it. The
+            sampler reads the original preview, even when you click the edited side.
+          </p>
+        </div>
+        <div>
+          <h2>How can I darken a blue sky without changing the foreground?</h2>
+          <p>
+            Select Blue and reduce Lightness. Use Mask to see the selected range in white. Narrow the width or
+            adjust feathering to soften its edges. Paint Protect over any blue objects that should stay
+            unchanged. Restore removes protection.
+          </p>
+        </div>
+        <div>
+          <h2>How do I keep one color and turn the rest black and white?</h2>
+          <p>
+            Select the color and enable Keep only this color. Choose All tones and 100% strength for a full
+            effect. Protected areas keep their original color. Choose Result to review the complete edit.
+          </p>
+        </div>
+        <div>
+          <h2>Can I reuse a color grade on another photo?</h2>
+          <p>
+            Save preset downloads the nine color ranges, tone selection, neutral protection and strength as
+            JSON. Load the preset on another photograph. Brush strokes stay specific to the current photo.
+            Eight built-in looks offer starting points for landscapes, portraits and more.
+          </p>
+        </div>
+        <div>
+          <h2>What resolution and formats can I export?</h2>
+          <p>
+            Open still images up to 40 MiB, 32 megapixels and 12,000 pixels on each side. The preview is
+            scaled for interaction. Export applies the adjustments at the decoded photo dimensions. Choose
+            PNG, JPEG or WebP in supported browsers. JPEG flattens transparency onto white.
+          </p>
+        </div>
+        <div>
+          <h2>Does the editor upload my photos?</h2>
+          <p>
+            Editing and export run in your browser. The editor requests its own scripts, styling, font and
+            example photos. It does not upload your image. Work in an 8-bit sRGB workflow and keep your
+            original file for full metadata and wide-gamut editing.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/selective-color/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/selective-color">
+              source, documentation and automated tests
+            </a>
+            . The editor is MIT licensed and runs in the browser.
+          </p>
+        </div>
+        <div>
+          <h2>More color tools</h2>
+          <p>
+            Correct a cast with
+            <a href="https://photozonegraphy.com/tools/white-balance">White Balance Studio</a>
+            or match a reference in
+            <a href="https://photozonegraphy.com/tools/color-match-lut">Color Match &amp; LUT Studio</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

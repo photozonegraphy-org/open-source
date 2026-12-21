@@ -88,6 +88,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "nd-filter-calculator": ["Meter shot", "Add filter", "Calculate", "Time shot"],
     "camera-clock-sync": ["Add cameras", "Match shots", "Align clocks", "Save copies"],
     "shot-list-planner": ["Pick a shoot", "Plan shots", "Check off", "Print list"],
+    "selective-color": ["Sample hue", "Shift color", "Compare", "Export"],
     "photo-proof-gallery": ["Add photos", "Watermark", "Pick favorites", "Get shortlist"],
     "photo-carousel-splitter": ["Open photo", "Choose cuts", "Swipe slides", "Save tiles"],
     "photo-backup-verifier": ["Pick folders", "Check files", "Find changes", "Save report"],
@@ -1016,6 +1017,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       });
       scene += text(171, 171, () => t > 4.4 ? "3 of 3 complete" : "Shot list", 13);
       route = [[0,65,35],[1.5,257,58,1],[2.8,257,86,1],[4.1,257,114,1],[5.6,170,170,1],[7,280,156]];
+    };
+    features["selective-color"] = () => {
+      scene = rect(14, 6, 318, 140, "#172b39", 6);
+      ["#f05245", "#f79a32", "#efcb4c", "#54ae71", "#21bcae", "#4985cb", "#ab72dc", "#d56ca1"].forEach((c, i) => {
+        scene += rect(31 + 36 * i, 23, 29, 18, c, 6);
+      });
+      scene += rect(34, 60, 96, 66, "#4985cb", 5)
+        + g(rect(34, 60, 96, 66, "#17bba7", 5), () => "translate(0 0)", () => f(1.5, 3.5))
+        + text(223, 77, "BLUE HUE", 12, "#fff")
+        + rect(156, 99, 138, 5, "#819dac", 2)
+        + g(rect(260, 91, 12, 21, "#fff", 5), () => "translate(" + (-86 * f(1.5, 3.5)) + " 0)");
+      scene += text(171, 171, () => t > 4 ? "Blue to teal" : "Sample blue", 13);
+      route = [[0,70,96],[1,224,31,1],[1.5,266,101,1],[3.5,180,101,1],[5,72,98],[7,260,150]];
     };
     features["photo-proof-gallery"] = () => {
       scene = rect(18, 6, 310, 142, "#122633", 7) + text(34, 28, "CLIENT PROOFS", 11, white, "start");

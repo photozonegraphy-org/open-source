@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Selective Color Studio
+
+Added a targeted HSL mixer with sampled hues, tone ranges, protection strokes, split preview and full-size exports.
+
 ## Unreleased — Photography Shot List Planner
 
 Added eight editable shoot plans with live timing, photo references, on-set checklists, project files and CSV export.
