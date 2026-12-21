@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redact PDF Online | Black Out Text and Remove Hidden Data | PhotoZone</title>
+    <meta
+      name="description"
+      content="Redact a PDF locally. Cover private details, find emails and numbers, then review a new image-only PDF without the original text layer, attachments or metadata."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/pdf-redactor/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="PDF redaction technical reference"
+      href="https://opensource.photozonegraphy.com/pdf-redactor/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/pdf-redactor/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta
+      property="og:title"
+      content="Redact PDF Online | Black Out Text and Remove Hidden Data | PhotoZone"
+    />
+    <meta
+      property="og:description"
+      content="Redact a PDF locally. Cover private details, find emails and numbers, then review a new image-only PDF without the original text layer, attachments or metadata."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/pdf-redactor/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PDF Redactor with personal details covered in a sample travel expense report"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Redact PDF Online | Black Out Text and Remove Hidden Data | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Redact a PDF locally. Cover private details, find emails and numbers, then review a new image-only PDF without the original text layer, attachments or metadata."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/pdf-redactor/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PDF Redactor",
+            "url": "https://opensource.photozonegraphy.com/pdf-redactor/",
+            "description": "Redact a PDF locally. Cover private details, find emails and numbers, then review a new image-only PDF without the original text layer, attachments or metadata.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/pdf-redactor/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Manual and repeated solid redaction",
+              "Local text search",
+              "96 to 300 dpi",
+              "Image-only PDF",
+              "Per-page export review"
+            ]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PDF Redactor",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/pdf-redactor",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/pdf-redactor/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/pdf-redactor/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I black out sensitive details in a PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open one PDF and drag over names, signatures or private numbers. Use a solid color, leave a margin and check every edge. Move a cover, resize it from a corner or edit its position as a percentage of the page. Repeat on all copies the same relative area to every page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can a reader remove the black boxes?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The export draws solid covers into each rendered page before creating a new image-only PDF. The new file has no separate mask objects or original text underneath. Other information on the page can still identify someone. Share only the reviewed copy and keep the original private."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the automatic search find?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Search the embedded text for an email address, possible phone number, long number, web address or custom phrase. Use All form fields to cover interactive fields, including signature boxes. Matches can cover an entire text run. Broken fonts, unusual layouts, split lines and rotated text can give incomplete results. Add manual covers wherever needed."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it work on scanned PDFs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Draw boxes directly on the scan. Text search only works where embedded text exists. This editor does not perform OCR. Zoom in and review all pages, including stamps, faces and barcodes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is lost when I rebuild a PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The new PDF consists of page images. Searchable text, accessibility tags, attachments, interactive forms, working links, source metadata and digital signature validation are lost. Visible content such as form values or signatures may remain in the image unless you cover it. Keep the original if you need a verifiable record."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my PDF uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor works in this tab with no document upload or autosave. Open a single PDF up to 40 MiB and 80 pages without a password. Export is limited to 12 megapixels per page and 120 megapixels total. Try a lower resolution for a long file. The download uses a generic filename."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PDF Redactor",
+                "item": "https://opensource.photozonegraphy.com/pdf-redactor/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="../pdf-compressor/vendor/pdf-lib.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./sample.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/pdf-redactor">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-redactor">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PDF Redactor</h1>
+          <p>Cover private details and review a new image-only PDF before sharing.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PDF redaction editor">
+        <div id="pr-work">
+          <div id="pr-editbar" class="lm-bar">
+            <button class="primary" id="pr-open">Open PDF</button>
+            <input hidden type="file" id="pr-file" accept=".pdf,application/pdf" />
+            <button id="pr-demo">Example</button>
+            <button id="pr-clear">Clear</button>
+            <strong id="pr-summary"></strong>
+            <span class="lm-gap"></span>
+            <button id="pr-undo">Undo</button>
+            <button id="pr-redo">Redo</button>
+            <button class="primary" id="pr-build">Review export →</button>
+          </div>
+          <div class="lm-bar" id="pr-proofbar" hidden>
+            <strong>Review the rebuilt PDF</strong>
+            <span id="pr-info"></span>
+            <span class="lm-gap"></span>
+            <button id="pr-back">Back to editing</button>
+          </div>
+          <div class="pr-layout">
+            <div class="pr-main">
+              <div class="lm-bar">
+                <button id="pr-prev" aria-label="Previous page">←</button>
+                <select id="pr-page" aria-label="Page"></select>
+                <button id="pr-next" aria-label="Next page">→</button>
+                <span class="lm-gap"></span>
+                <button id="pr-minus" aria-label="Zoom out">−</button>
+                <button id="pr-fit">Fit</button>
+                <button id="pr-plus" aria-label="Zoom in">+</button>
+                <button id="pr-expand">Expand</button>
+              </div>
+              <div id="pr-stage">
+                <div id="pr-sheet" hidden>
+                  <canvas id="pr-canvas"></canvas>
+                  <div
+                    id="pr-layer"
+                    tabindex="0"
+                    aria-label="Draw rectangles over private details. Use arrows to move the selected cover."
+                  ></div>
+                </div>
+                <button id="pr-empty">Choose a PDF or drop it here</button>
+              </div>
+              <div class="lm-bar">
+                <strong id="pr-count"></strong>
+                <span class="lm-gap"></span>
+                <span id="pr-hint">Drag to cover. Move or resize with the corner handles.</span>
+              </div>
+            </div>
+            <aside>
+              <div id="pr-tools">
+                <section>
+                  <div class="lm-row">
+                    <h2>Solid covers</h2>
+                    <span class="lm-gap"></span>
+                    <button id="pr-add">Add box</button>
+                  </div>
+                  <div class="lm-row" id="pr-colors">
+                    <button data-color="#000000" aria-label="Black"></button>
+                    <button data-color="#ffffff" aria-label="White"></button>
+                    <button data-color="#193448" aria-label="Navy"></button>
+                    <input type="color" id="pr-color" value="#000000" aria-label="Custom color" />
+                    <span class="lm-gap"></span>
+                    <button id="pr-pan" aria-pressed="false">Pan</button>
+                  </div>
+                  <select id="pr-list" aria-label="Masks on this page"></select>
+                  <div id="pr-geometry" hidden>
+                    <div class="pr-pair">
+                      <label>
+                        Left (%)
+                        <input id="pr-x" type="number" step="0.1" />
+                      </label>
+                      <label>
+                        Top (%)
+                        <input id="pr-y" type="number" step="0.1" />
+                      </label>
+                      <label>
+                        Width (%)
+                        <input id="pr-w" type="number" step="0.1" />
+                      </label>
+                      <label>
+                        Height (%)
+                        <input id="pr-h" type="number" step="0.1" />
+                      </label>
+                    </div>
+                    <div class="lm-row">
+                      <button id="pr-grow">Grow</button>
+                      <button id="pr-repeat">Repeat on all</button>
+                      <button id="pr-remove">Remove</button>
+                    </div>
+                  </div>
+                </section>
+                <section>
+                  <h2>Find personal details</h2>
+                  <select id="pr-pattern" aria-label="Search type">
+                    <option value="email">Email addresses</option>
+                    <option value="phrase">Name or phrase</option>
+                    <option value="phone">Possible phone numbers</option>
+                    <option value="number">Long numbers</option>
+                    <option value="web">Web addresses</option>
+                    <option value="fields">All form fields</option>
+                  </select>
+                  <input
+                    id="pr-query"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Exact word or phrase"
+                    aria-label="Search phrase"
+                    hidden
+                    maxlength="200"
+                  />
+                  <label>
+                    Extra margin
+                    <output id="pr-padval">3 pt</output>
+                    <input id="pr-pad" type="range" min="0" max="15" value="3" />
+                  </label>
+                  <label class="lm-check">
+                    <input type="checkbox" id="pr-every" checked />
+                    Search all pages
+                  </label>
+                  <button id="pr-scan">Cover matches</button>
+                  <p>
+                    Text search covers matching text blocks. All form fields covers detected PDF controls,
+                    including empty fields. Check each page and mark scans by hand.
+                  </p>
+                </section>
+                <section>
+                  <h2>Rebuild document</h2>
+                  <label>
+                    Resolution
+                    <select id="pr-dpi">
+                      <option value="96">96 dpi · Compact</option>
+                      <option value="144" selected>144 dpi · Standard</option>
+                      <option value="200">200 dpi · High</option>
+                      <option value="300">300 dpi · Print</option>
+                    </select>
+                  </label>
+                  <label>
+                    Page images
+                    <select id="pr-encoding">
+                      <option value="png">PNG · Lossless</option>
+                      <option value="jpeg">JPEG · Smaller file</option>
+                    </select>
+                  </label>
+                  <p>
+                    Creates an image-only PDF. Text selection, links, form controls, accessibility tags and
+                    signature validation are lost.
+                  </p>
+                  <button id="pr-export" class="primary">Review export →</button>
+                </section>
+              </div>
+              <section id="pr-check" hidden>
+                <h2>Inspect every page</h2>
+                <p id="pr-audit"></p>
+                <p>
+                  Zoom in on each cover. Check for missed text, signatures, codes and visible form values.
+                </p>
+                <strong id="pr-checked"></strong>
+                <button id="pr-confirm">Mark page checked</button>
+                <button class="primary" id="pr-download" disabled>Download PDF</button>
+              </section>
+            </aside>
+          </div>
+        </div>
+        <div class="lm-row" id="pr-status">
+          <span role="status" id="pr-message">Loading the editor…</span>
+          <span class="lm-gap"></span>
+          <button hidden id="pr-stop">Cancel</button>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I black out sensitive details in a PDF?</h2>
+          <p>
+            Open one PDF and drag over names, signatures or private numbers. Use a solid color, leave a margin
+            and check every edge. Move a cover, resize it from a corner or edit its position as a percentage
+            of the page. Repeat on all copies the same relative area to every page.
+          </p>
+        </div>
+        <div>
+          <h2>Can a reader remove the black boxes?</h2>
+          <p>
+            The export draws solid covers into each rendered page before creating a new image-only PDF. The
+            new file has no separate mask objects or original text underneath. Other information on the page
+            can still identify someone. Share only the reviewed copy and keep the original private.
+          </p>
+        </div>
+        <div>
+          <h2>What does the automatic search find?</h2>
+          <p>
+            Search the embedded text for an email address, possible phone number, long number, web address or
+            custom phrase. Use All form fields to cover interactive fields, including signature boxes. Matches
+            can cover an entire text run. Broken fonts, unusual layouts, split lines and rotated text can give
+            incomplete results. Add manual covers wherever needed.
+          </p>
+        </div>
+        <div>
+          <h2>Does it work on scanned PDFs?</h2>
+          <p>
+            Draw boxes directly on the scan. Text search only works where embedded text exists. This editor
+            does not perform OCR. Zoom in and review all pages, including stamps, faces and barcodes.
+          </p>
+        </div>
+        <div>
+          <h2>What is lost when I rebuild a PDF?</h2>
+          <p>
+            The new PDF consists of page images. Searchable text, accessibility tags, attachments, interactive
+            forms, working links, source metadata and digital signature validation are lost. Visible content
+            such as form values or signatures may remain in the image unless you cover it. Keep the original
+            if you need a verifiable record.
+          </p>
+        </div>
+        <div>
+          <h2>Is my PDF uploaded?</h2>
+          <p>
+            The editor works in this tab with no document upload or autosave. Open a single PDF up to 40 MiB
+            and 80 pages without a password. Export is limited to 12 megapixels per page and 120 megapixels
+            total. Try a lower resolution for a long file. The download uses a generic filename.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/pdf-redactor/">standalone edition</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-redactor">
+              source, export tests and self-hosting instructions
+            </a>
+            . The editor uses PDF.js and pdf-lib. See
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/pdf-redactor#credits">
+              dependency licenses
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More document tools</h2>
+          <p>
+            Remove entire pages with
+            <a href="https://photozonegraphy.com/tools/pdf-page-organizer">PDF Page Organizer</a>
+            before redacting. For individual photos or screenshots, use
+            <a href="https://photozonegraphy.com/tools/photo-redactor">Photo Redactor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

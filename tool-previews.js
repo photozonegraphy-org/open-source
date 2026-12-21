@@ -233,6 +233,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Align the verticals",
       "Export the correction",
     ],
+    "pdf-redactor": ["Open PDF", "Find details", "Cover", "Check PDF"],
     "pdf-page-organizer": ["Add PDFs", "Drag pages", "Extract", "Download"],
     "pdf-to-text": [
       "Open a document",
@@ -2114,6 +2115,24 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         complete(295, 144, 8.1);
       route = [[0, 36, 107], [.7, 76, 35, 1], [1.4, 252, 15, 1],
         [2, 295, 142, 1], [2.7, 64, 163, 1], [4.8, 67, 157], [7.4, 71, 153], [8.3, 285, 143, 1]];
+    };
+    features["pdf-redactor"] = () => {
+      scene = rect(15, 8, 316, 136, "#eaf1f6", 6)
+        + rect(68, 17, 208, 118, "#fff", 3, "#cad5dd")
+        + text(122, 39, "FIELDWORK", 12, "#126754")
+        + rect(83, 46, 176, 2, "#cad5dd", 0);
+      ["Name", "Email", "Total"].forEach((label, i) => {
+        const y = 60 + i * 25;
+        scene += text(106, y + 6, label, 10, "#516579")
+          + rect(145, y - 1, 106 - 11 * i, 6, "#a3b5c5", 1);
+        if (i < 2) {
+          const start = 1 + 1.6 * i;
+          scene += g(rect(0, 0, 116 - 11 * i, 15, "#151c25", 0),
+            () => "translate(140 " + (y - 5) + ") scale(" + f(start, start + .8) + " 1)");
+        }
+      });
+      scene += text(171, 171, () => t > 4 ? "Review export" : t > 2 ? "Cover details" : "Find personal data", 13);
+      route = [[0,70,122],[1,140,55,1],[1.8,256,70,1],[2.6,140,80,1],[3.4,245,95,1],[5,170,170,1],[7,260,143]];
     };
     features["pdf-page-organizer"] = () => {
       scene = rect(15, 8, 316, 136, "#eaf1f6", 6);

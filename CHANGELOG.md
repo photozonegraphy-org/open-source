@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PDF Redactor
+
+Added local PDF redaction with solid masks, text search, image-only rebuilding and per-page review.
+
 ## Unreleased — Face & Plate Blur
 
 Added Face & Plate Blur with local face and text scans, adjustable masks, crop, resize and encoded image review.

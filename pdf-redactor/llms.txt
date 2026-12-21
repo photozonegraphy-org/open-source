@@ -1,0 +1,9 @@
+# PhotoZone PDF Redactor
+
+- Website https://photozonegraphy.com/tools/pdf-redactor
+- Standalone https://opensource.photozonegraphy.com/pdf-redactor/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/pdf-redactor
+
+Free local PDF redaction for one file at a time. Supports up to 80 pages, 40 MiB and 2,000 opaque covers. Drag to mark areas on text or scanned pages. Search embedded text for phrases, email addresses, phone numbers, long numbers and URLs. Cover detected PDF form widgets. No OCR. Automated matches can be incomplete or inaccurate.
+
+The tool renders covers into page images at 96 to 300 dpi and creates a new PDF. Original text layers, attachments, interactive forms and source metadata are excluded. Visible personal details must be covered manually if missed. The result loses text selection, accessibility tags and digital signature validation. Inspect and confirm every page before saving. The document is processed in the current browser tab.
