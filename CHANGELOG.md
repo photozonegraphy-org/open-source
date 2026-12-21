@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Cinemagraph Studio
+
+Added selective video loops with paintable motion masks, a custom still frame, crossfades, reverse and ping-pong playback, and GIF, MP4 and WebM exports.
+
 ## Unreleased — PhotoZone Video Long Exposure
 
 Added a video-to-photo tool with five frame blending modes, a feathered freeze area, live previews and full-resolution still exports.

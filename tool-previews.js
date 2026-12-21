@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "cinemagraph-maker": ["Open video", "Freeze a frame", "Paint motion", "Export loop"],
     "video-long-exposure": ["Open a clip", "Choose a range", "Blend trails", "Save a still"],
     "frame-extractor": ["Open video", "Step by frame", "Compare detail", "Save PNG"],
     "cut-atlas": ["Open video", "Detect cuts", "Mark selects", "Export shots"],
@@ -1178,6 +1179,22 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["cinemagraph-maker"] = () => {
+      scene=rect(30,6,282,135,"#183539",9)
+        +rect(58,11,124,124,"#97acb2",62)
+        +rect(62,15,116,116,"#091522",58)
+        +rect(93,46,54,54,"#ff6838",27)
+        +rect(117,70,6,6,"#fefbf1",3)
+        +rect(219,33,56,22,"#101924",4)
+        +rect(231,82,32,32,"#c2d2cd",16)
+        +'<path d="M198 28 L188 83 L160 99" stroke="#c0cbcc" stroke-width="5" fill="none" />';
+      const theta=()=>t<1?t*3:t<2.6?3:3+(t-2.6)*3;
+      scene+=g(rect(-5,-5,10,10,"#ffd478",5),()=>at(120+17*Math.cos(theta()),73+17*Math.sin(theta()),1))
+        +g(rect(93,46,54,54,"#36ebbe",27),()=>at(0,0,1),()=>t>1.6&&t<2.6?.65:0);
+      for(let i=0;i<8;i++)scene+=g(rect(224+i*6,38,4,12,"#54ecb7",1),()=>at(0,0,1),()=>i<(t<1?5+Math.sin(8*t)*3:6)?1:.2);
+      scene+=text(172,167,()=>t>2.6?"Loop only the record":"Paint where motion stays",13);
+      route=[[0,237,104],[1,178,81,1],[2,103,57,1],[2.6,128,93,1],[4,205,129],[6,172,165,1]];
     };
     features["video-long-exposure"] = () => {
       scene=rect(19,5,306,134,"#112942",7)+rect(236,15,21,21,"#fff1c1",11);

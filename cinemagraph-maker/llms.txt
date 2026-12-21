@@ -1,0 +1,9 @@
+# PhotoZone Cinemagraph Studio
+
+- Website: https://photozonegraphy.com/tools/cinemagraph-maker
+- Standalone: https://opensource.photozonegraphy.com/cinemagraph-maker/
+- Code and tests: https://github.com/photozonegraphy-org/open-source/tree/main/cinemagraph-maker
+
+Create a moving photograph from a video. Freeze one frame, paint where motion should continue and export one silent loop. The editor offers a brush, rectangle and ellipse, mask inversion, edge softness, undo and redo. Use Original and Motion mask to inspect the selection. Repeat, reverse, ping-pong and crossfade playback have adjustable timing.
+
+Choose up to six seconds of a video in a browser that supports WebCodecs. Export a silent MP4 or WebM up to 1920 pixels on the long edge, or a looping GIF up to 640 pixels. Video players need repeat enabled. A stationary camera works best because masks stay in screen coordinates. No motion tracking or AI models are required. Editing is local. Only the website's optional Cloud button sends a rendered file.

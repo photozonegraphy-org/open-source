@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Cinemagraph Maker | Video to Moving Photo | PhotoZone</title>
+    <meta
+      name="description"
+      content="Make a cinemagraph from video for free. Freeze the background, paint moving areas, blend a looping clip and export a silent MP4, WebM or GIF in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/cinemagraph-maker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Cinemagraph Studio technical reference"
+      href="https://opensource.photozonegraphy.com/cinemagraph-maker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/cinemagraph-maker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Cinemagraph Maker | Video to Moving Photo | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Make a cinemagraph from video for free. Freeze the background, paint moving areas, blend a looping clip and export a silent MP4, WebM or GIF in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/cinemagraph-maker/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Cinemagraph Studio showing a turntable with a spinning record"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Cinemagraph Maker | Video to Moving Photo | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Make a cinemagraph from video for free. Freeze the background, paint moving areas, blend a looping clip and export a silent MP4, WebM or GIF in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/cinemagraph-maker/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Cinemagraph Studio",
+            "url": "https://opensource.photozonegraphy.com/cinemagraph-maker/",
+            "description": "Make a cinemagraph from video for free. Freeze the background, paint moving areas, blend a looping clip and export a silent MP4, WebM or GIF in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/cinemagraph-maker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Selective motion brush",
+              "Feathered rectangle and ellipse masks",
+              "Custom frozen frame",
+              "Crossfade and ping-pong loops",
+              "Trim and playback speed",
+              "MP4, WebM and GIF exports"
+            ],
+            "applicationSubCategory": "Video editing"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Cinemagraph Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/cinemagraph-maker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/cinemagraph-maker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/cinemagraph-maker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a cinemagraph from video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a steady shot, set the start and length, then draw over the part that should move. Try a reflection, steam, or a spinning record. Use Freeze to erase movement. Check the green regions in Motion mask before saving."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I freeze the background?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The first sampled frame supplies the background by default. Scrub to another pose and choose Freeze this frame. In a crossfade, the first frame of the blend supplies the still. Changing the clip range or sample rate resets the still to the first sample."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which loop should I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Repeat suits periodic motion. Reverse plays the action backward. Ping-pong plays forward and back without repeating the end frames. Crossfade blends the tail into the beginning and shortens the loop by the overlap. It can soften a jump, but may create ghosting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does the edge move?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use a tripod and avoid camera movement. The mask stays in place on the screen. Adjust edge softness to hide a boundary, or use a smaller brush. Check Original to see what moves in the unmasked clip."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I download MP4, WebM or GIF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save a silent video up to 1920 pixels on its longest side or a looping GIF up to 640 pixels. Set your video player to repeat for continuous playback. Preview resolution is reduced for editing. A GIF uses fewer colors and timing is rounded to hundredths of a second."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does my footage stay private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Processing runs on this device. The website’s optional Save to Cloud sends the finished export. Choose a local H.264 MP4 or VP8 WebM in a current Chrome or Edge browser over HTTPS. Codec support varies. Select up to six seconds from a video with at most 500,000 frames and 12 megapixels per frame."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Cinemagraph Studio",
+                "item": "https://opensource.photozonegraphy.com/cinemagraph-maker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../cinemagraph-maker/vendor/media.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/cinemagraph-maker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/cinemagraph-maker">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Cinemagraph Studio</h1>
+          <p>Freeze a moment, then paint motion back into the parts you want to loop.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PhotoZone Cinemagraph Studio">
+        <div class="lm-bar">
+          <button class="primary" id="cg-open">Open video</button>
+          <input hidden id="cg-file" type="file" accept="video/*,.mov,.m4v,.mp4,.webm,.mkv" />
+          <button id="cg-example">Try example</button>
+          <span id="cg-name">Drop your clip here</span>
+          <div class="lm-gap"></div>
+          <span id="cg-spec"></span>
+          <button id="cg-reset">Reset</button>
+          <button id="cg-clear">Close video</button>
+        </div>
+        <div id="cg-work">
+          <div id="cg-left">
+            <div id="cg-transport" class="cg-row">
+              <div class="cg-row">
+                <button id="cg-result" aria-pressed="true">Loop</button>
+                <button id="cg-mask" aria-pressed="false">Motion mask</button>
+                <button id="cg-source" aria-pressed="false">Original</button>
+              </div>
+              <div class="cg-row">
+                <button id="cg-undo">Undo</button>
+                <button id="cg-redo">Redo</button>
+              </div>
+            </div>
+            <div id="cg-stage">
+              <canvas id="cg-board" width="1" height="1" aria-label="Paint motion on the video"></canvas>
+              <span id="cg-cursor" hidden></span>
+              <span id="cg-badge">Preview</span>
+            </div>
+            <div id="cg-report" class="cg-row">
+              <span id="cg-status" role="status">Open a video to begin.</span>
+              <progress id="cg-progress" hidden></progress>
+              <button id="cg-cancel" hidden>Cancel</button>
+              <button id="cg-retry" hidden>Retry</button>
+            </div>
+            <div id="cg-timeline">
+              <div class="cg-row">
+                <div class="cg-row">
+                  <button id="cg-play">Play</button>
+                  <button id="cg-prev" aria-label="Previous frame">−1</button>
+                  <button id="cg-next" aria-label="Next frame">+1</button>
+                </div>
+                <span id="cg-state">Waiting for video</span>
+                <button id="cg-pin">Freeze this frame</button>
+              </div>
+              <div id="cg-film">
+                <canvas id="cg-strip" width="1000" height="68"></canvas>
+                <i id="cg-needle"></i>
+                <input id="cg-scrub" type="range" min="0" max="1" value="0" aria-label="Current loop frame" />
+              </div>
+              <div class="cg-row">
+                <span id="cg-clock"></span>
+                <span id="cg-still"></span>
+              </div>
+              <div class="cg-pair">
+                <label>
+                  Start (s)
+                  <output id="cg-startVal"></output>
+                  <input type="range" id="cg-start" min="0" max="1" value="0" step="0.01" />
+                </label>
+                <label>
+                  Clip length (s)
+                  <output id="cg-durationVal"></output>
+                  <input type="range" id="cg-duration" min="0.1" max="6" value="3" step="0.01" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <aside id="cg-tools">
+            <section>
+              <h2>Motion mask</h2>
+              <div class="cg-row">
+                <button id="cg-add" aria-pressed="true">Add motion</button>
+                <button id="cg-erase" aria-pressed="false">Freeze</button>
+              </div>
+              <div class="cg-row" id="cg-shapes">
+                <button id="cg-brush" aria-pressed="true">Brush</button>
+                <button id="cg-rect" aria-pressed="false">Rectangle</button>
+                <button id="cg-oval" aria-pressed="false">Ellipse</button>
+              </div>
+              <label>
+                Brush size
+                <output id="cg-radiusVal"></output>
+                <input type="range" id="cg-radius" min="1" max="65" value="14" step="1" />
+              </label>
+              <label>
+                Edge softness
+                <output id="cg-featherVal"></output>
+                <input type="range" id="cg-feather" min="0" max="8" value="1" step="0.25" />
+              </label>
+              <div class="cg-row">
+                <button id="cg-fill">Move all</button>
+                <button id="cg-invert">Invert</button>
+                <button id="cg-empty">Clear mask</button>
+              </div>
+              <p id="cg-hint">Drag over the areas that should move. The rest stays on your frozen frame.</p>
+            </section>
+            <section>
+              <h2>Loop settings</h2>
+              <div class="cg-pair">
+                <label>
+                  Playback
+                  <select id="cg-mode">
+                    <option value="repeat">Repeat</option>
+                    <option value="bounce">Ping-pong</option>
+                    <option value="fade">Crossfade</option>
+                    <option value="reverse">Reverse</option>
+                  </select>
+                </label>
+                <label>
+                  Speed
+                  <select id="cg-speed">
+                    <option value=".5">0.5×</option>
+                    <option value=".75">0.75×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                  </select>
+                </label>
+              </div>
+              <div id="cg-fadeBox" hidden>
+                <label>
+                  Overlap
+                  <output id="cg-fadeVal"></output>
+                  <input type="range" id="cg-fade" min="5" max="45" value="20" step="1" />
+                </label>
+              </div>
+              <div class="cg-pair">
+                <label>
+                  Frame rate
+                  <select id="cg-fps">
+                    <option>8</option>
+                    <option>12</option>
+                    <option>15</option>
+                    <option selected>20</option>
+                    <option>24</option>
+                  </select>
+                </label>
+                <label>
+                  Format
+                  <select id="cg-format">
+                    <option value="mp4">MP4</option>
+                    <option value="webm">WebM</option>
+                    <option value="gif">GIF</option>
+                  </select>
+                </label>
+              </div>
+              <div class="cg-pair">
+                <label>
+                  Longest side
+                  <select id="cg-size">
+                    <option value="1920">1920 px</option>
+                    <option value="1280" selected>1280 px</option>
+                    <option value="960">960 px</option>
+                    <option value="640">640 px</option>
+                    <option value="480">480 px</option>
+                  </select>
+                </label>
+                <label>
+                  Quality
+                  <select id="cg-quality">
+                    <option value="1">Standard</option>
+                    <option value="2" selected>High</option>
+                    <option value="3">Maximum</option>
+                  </select>
+                </label>
+              </div>
+              <p id="cg-resolution">Silent animation</p>
+              <button class="primary" disabled id="cg-download">Download MP4</button>
+              <button id="cg-cloud" hidden>Save to Cloud</button>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I make a cinemagraph from video?</h2>
+          <p>
+            Choose a steady shot, set the start and length, then draw over the part that should move. Try a
+            reflection, steam, or a spinning record. Use Freeze to erase movement. Check the green regions in
+            Motion mask before saving.
+          </p>
+        </div>
+        <div>
+          <h2>How do I freeze the background?</h2>
+          <p>
+            The first sampled frame supplies the background by default. Scrub to another pose and choose Freeze
+            this frame. In a crossfade, the first frame of the blend supplies the still. Changing the clip range
+            or sample rate resets the still to the first sample.
+          </p>
+        </div>
+        <div>
+          <h2>Which loop should I use?</h2>
+          <p>
+            Repeat suits periodic motion. Reverse plays the action backward. Ping-pong plays forward and back
+            without repeating the end frames. Crossfade blends the tail into the beginning and shortens the loop
+            by the overlap. It can soften a jump, but may create ghosting.
+          </p>
+        </div>
+        <div>
+          <h2>Why does the edge move?</h2>
+          <p>
+            Use a tripod and avoid camera movement. The mask stays in place on the screen. Adjust edge softness
+            to hide a boundary, or use a smaller brush. Check Original to see what moves in the unmasked clip.
+          </p>
+        </div>
+        <div>
+          <h2>Can I download MP4, WebM or GIF?</h2>
+          <p>
+            Save a silent video up to 1920 pixels on its longest side or a looping GIF up to 640 pixels. Set
+            your video player to repeat for continuous playback. Preview resolution is reduced for editing. A
+            GIF uses fewer colors and timing is rounded to hundredths of a second.
+          </p>
+        </div>
+        <div>
+          <h2>Does my footage stay private?</h2>
+          <p>
+            Processing runs on this device. The website’s optional Save to Cloud sends the finished export.
+            Choose a local H.264 MP4 or VP8 WebM in a current Chrome or Edge browser over HTTPS. Codec support
+            varies. Select up to six seconds from a video with at most 500,000 frames and 12 megapixels per
+            frame.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Inspect the mask and loop code, reproduce our export tests or host the editor yourself. The
+            <a href="https://opensource.photozonegraphy.com/cinemagraph-maker/">standalone edition</a>
+            shares its browser engine with this site. Find the MIT-licensed code, test scripts and credits in
+            the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/cinemagraph-maker">
+              Cinemagraph Studio repository folder
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More production tools</h2>
+          <p>
+            Blend moving lights into one photograph with
+            <a href="https://photozonegraphy.com/tools/video-long-exposure">Video Long Exposure</a>
+            or save a single image with
+            <a href="https://photozonegraphy.com/tools/frame-extractor">Frame Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
