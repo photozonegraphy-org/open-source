@@ -86,6 +86,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "double-exposure": ["Open portrait", "Add landscape", "Blend exposures", "Save photo"],
     "depth-of-field": ["Choose lens", "Set aperture", "Check focus", "Save settings"],
     "nd-filter-calculator": ["Meter shot", "Add filter", "Calculate", "Time shot"],
+    "camera-clock-sync": ["Add cameras", "Match shots", "Align clocks", "Save copies"],
     "lens-correction": ["Mark a bowed edge", "Trace the curve", "Correct distortion", "Check straight lines"],
     "hdr-exposure-fusion": ["Short exposure", "Middle exposure", "Long exposure", "Blend light and shadow"],
     "luminosity-masks": ["Select the highlights", "Inspect the mask", "Refine its strength", "Adjust the light"],
@@ -962,6 +963,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       scene+=text(213,81,()=>String(Math.round(128*(1-f(4,7.7)))).padStart(3,"0")+" s",18,"#fff");
       scene+=label(30,174,"Filter")+range(90,170,144,()=>stops()/10)+label(253,174,"Timer");
       route=[[0,73,35],[1,90,170,1],[3.6,236,170,1],[4,271,169,1],[7.7,271,97]];
+    };
+    features["camera-clock-sync"] = () => {
+      scene=rect(18,6,310,137,"#112f40",7);
+      ["A","B"].forEach((v,i)=>{
+        const y=33+i*49;
+        scene+=text(31,y+5,()=>v,14,"#fff")+path("M60 "+y+"h242","#496776",2);
+        for(let j=0;j<3;j++){
+          scene+=g(rect(-15,-11,30,22,i?"#95bbfa":"#89e2c4",3)+path("M-12 7L-4-5 1 3 6-2 12 7","#22445b",2),()=>"translate("+(87+j*73+i*48*(1-f(2.2,4.7)))+" "+y+")",()=>f(.1+j*.2,.55+j*.2));
+        }
+      });
+      scene+=text(31,126,()=>f(2.2,4.7)<1?"Camera B   +00:02:17":"Camera clocks aligned",13,"#cdf9e8");
+      scene+=label(22,172,"Offset")+range(80,167,143,()=>1-f(2.2,4.7))+label(249,172,"ZIP");
+      route=[[0,135,80],[1.8,220,167,1],[2.2,220,167,1],[4.7,81,167,1],[5.5,86,83],[7.5,260,169,1]];
     };
     features["lens-correction"] = () => {
       const progress = () => f(3.6, 6.9);

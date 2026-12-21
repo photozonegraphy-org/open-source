@@ -1,0 +1,11 @@
+# Camera Clock Sync
+
+- Website edition https://photozonegraphy.com/tools/camera-clock-sync
+- Standalone edition https://opensource.photozonegraphy.com/camera-clock-sync/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/camera-clock-sync
+
+Free browser tool for photographers who need a single timeline from several cameras. Import each camera separately, enter a signed time shift, match a reference shot or use two readings to estimate linear clock drift. Check the recorded and corrected order. Save one JPEG or a chronological ZIP with a CSV report.
+
+Supports up to six sets and 200 JPEGs with a standard EXIF DateTimeOriginal field. Limits are 60 MB per file and 300 MB per batch. Capture time corrections use whole seconds. Original image data stays intact. Files without a supported timestamp are skipped and listed for review.
+
+Files stay in the browser. The tool preserves GPS, time-zone offsets, subsecond digits and XMP. It does not reconcile time zones or daylight saving changes. Review the results before using them in a photo archive. No account is required.

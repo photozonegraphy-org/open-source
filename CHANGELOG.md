@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Camera Clock Sync
+
+Added Camera Clock Sync with local EXIF timestamp correction, reference matching, two-point drift, timeline previews and ZIP export.
+
 ## Unreleased — Long Exposure and ND Filter Calculator
 
 Added Long Exposure and ND Filter Calculator with filter stacking, a target duration solver, EXIF settings import, a Bulb timer and field cards.
