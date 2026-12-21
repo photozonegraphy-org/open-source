@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Bill Splitter
+
+Added equal, weighted and exact expense splits, settlement suggestions, project files and CSV export.
+
 ## Unreleased — Private Text Redactor
 
 Added local text redaction with pattern matching, custom terms, replacement labels and review before export.

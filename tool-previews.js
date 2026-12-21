@@ -319,6 +319,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "json-workbench": ["Paste API data", "Format JSON", "Compare values", "Copy patch"],
     "csv-cleaner": ["Open CSV files", "Match columns", "Remove duplicates", "Save clean data"],
     "text-redactor": ["Paste text", "Find details", "Replace", "Copy result"],
+    "bill-splitter": ["Add friends", "Enter costs", "Split bill", "Settle up"],
     "text-diff": ["Open two files", "Find edits", "Choose revisions", "Save merged text"],
     "meeting-planner": ["Add cities", "Compare clocks", "Find a time", "Save event"],
     "flashcard-studio": ["Make cards", "Recall", "Check answer", "Review"] ,
@@ -2445,6 +2446,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       });
       scene += text(171,171,()=>t>4?"Copy result":t>1?"Replace details":"Paste text",13);
       route = [[0,80,135],[1,186,60,1],[2,202,84,1],[3,168,110,1],[5,177,170,1],[7,260,150]];
+    };
+    features["bill-splitter"] = () => {
+      scene = rect(15, 8, 316, 137, "#eaf1f6", 6) + rect(40, 21, 266, 108, "#fff", 3)
+        + text(170, 42, "DINNER", 12, "#126754");
+      ["Maya", "Noah", "Alex"].forEach((label, i) => {
+        const y = 60 + i * 24;
+        scene += text(86, y, label, 12)
+          + g(rect(125, y-9, 96, 9, "#147a65", 3), () => "translate(125 0) scale(" + f(.5+i, .9+i) + " 1) translate(-125 0)")
+          + text(267, y, () => t > i + 1 ? "$20" : "…", 12);
+      });
+      scene += text(171, 171, () => t > 4 ? "Settle up" : "Split $60", 13);
+      route = [[0,56,134],[2,160,63,1],[3,185,94],[5,170,170,1],[7,240,120]];
     };
     features["text-diff"] = () => {
       scene=rect(30,8,142,144,"#edf3f7",5)+rect(178,8,142,144,"#edf3f7",5);

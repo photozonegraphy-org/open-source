@@ -1,0 +1,11 @@
+# PhotoZone Bill Splitter
+
+- Website https://photozonegraphy.com/tools/bill-splitter
+- Standalone https://opensource.photozonegraphy.com/bill-splitter/
+- MIT source and tests https://github.com/photozonegraphy-org/open-source/tree/main/bill-splitter
+
+Free browser calculator for meals, trips, roommates and shared purchases. Supports 2 to 30 people, 1 to 100 expenses, multiple payers across expenses and 56 currency choices. Enter names and amounts, assign the payer and split each expense equally, by weights or by exact original amounts.
+
+Discount comes first. Tax and tip percentages each use the discounted amount. Results update locally and include individual balances and suggested payments. Integer allocation distributes remaining minor units by largest remainder.
+
+Copy a summary, print a breakdown, download CSV or reopen an editable JSON file. Use one currency per project. No currency conversion, payment processing or automatic saving.
