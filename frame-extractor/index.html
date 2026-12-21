@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Video Frame Extractor | Full-Resolution PNG & JPG | PhotoZone</title>
+    <meta
+      name="description"
+      content="Extract full-resolution stills from video for free. Step by frame or timestamp, compare sharpness and save 4K frames as PNG, JPEG, WebP or ZIP in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/frame-extractor/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Frame Extractor technical reference"
+      href="https://opensource.photozonegraphy.com/frame-extractor/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/frame-extractor/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Video Frame Extractor | Full-Resolution PNG & JPG | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Extract full-resolution stills from video for free. Step by frame or timestamp, compare sharpness and save 4K frames as PNG, JPEG, WebP or ZIP in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/frame-extractor/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Frame Extractor showing a video still and adjacent frames"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Video Frame Extractor | Full-Resolution PNG & JPG | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Extract full-resolution stills from video for free. Step by frame or timestamp, compare sharpness and save 4K frames as PNG, JPEG, WebP or ZIP in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/frame-extractor/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Frame Extractor",
+            "url": "https://opensource.photozonegraphy.com/frame-extractor/",
+            "description": "Extract full-resolution stills from video for free. Step by frame or timestamp, compare sharpness and save 4K frames as PNG, JPEG, WebP or ZIP in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/frame-extractor/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Frame number and timestamp search",
+              "Variable frame rate indexing",
+              "Adjacent frame comparison",
+              "Sharpness ranking",
+              "Pixel inspection",
+              "Full-resolution PNG, JPEG and WebP",
+              "Batch ZIP export"
+            ],
+            "applicationSubCategory": "Video editing"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Frame Extractor",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/frame-extractor",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/frame-extractor/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/frame-extractor/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I extract a high-quality photo from video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open an MP4, WebM or compatible MOV. Pause near the moment you want, step one frame at a time and choose Download PNG. The file uses the full decoded display dimensions, including rotation. A 3840 × 2160 video produces a 3840 × 2160 still. Zoom only changes the preview."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I select a specific frame?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter a frame number starting at 1, or type seconds or hours, minutes and seconds such as 00:01:23.456. Time starts at the first indexed video frame. We sort presentation timestamps so variable frame rates work without assuming a fixed frame duration. Check the frozen image before exporting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does Find sharpest measure?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It compares edge detail in up to seven adjacent previews. Grain or a scene change can increase the score. Inspect fine details at 100% before choosing a still. Use Keep nearby to save the alternatives together."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which format should I choose?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "PNG preserves the browser’s decoded 8-bit canvas pixels without another lossy compression step. JPEG and WebP offer smaller files with adjustable quality. Even at 100% they can change pixels. Video compression, motion blur and HDR detail cannot be restored. Colors may differ from your HDR player."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What video files can I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Try a recent Chrome or Edge browser with WebCodecs over HTTPS. H.264 MP4 and VP8 or VP9 WebM are good starting points. Container and codec support vary. The index accepts up to 500,000 frames and 36 megapixels per frame. Preview playback also depends on browser support."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I save several frames privately?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Keep up to 32 frames within a combined 64 megapixels and download a ZIP. Local processing keeps your video on this device. Only the website’s optional Save to Cloud sends the exported still. Save your picks before changing videos or closing this page."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Frame Extractor",
+                "item": "https://opensource.photozonegraphy.com/frame-extractor/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../frame-extractor/vendor/media.js?v=1"></script>
+    <script defer src="../exif-photo-border/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/frame-extractor">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/frame-extractor">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Frame Extractor</h1>
+          <p>Pick the exact moment. Export a full-resolution still straight from your video.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PhotoZone Frame Extractor">
+        <div class="lm-bar">
+          <button class="primary" id="fx-open">Open video</button>
+          <input type="file" id="fx-file" accept="video/*,.mov,.m4v,.webm,.mp4,.mkv" hidden />
+          <button id="fx-example">Example</button>
+          <span id="fx-name">Drop a video here</span>
+          <div class="lm-gap"></div>
+          <span id="fx-spec"></span>
+          <button id="fx-clear">Close video</button>
+        </div>
+        <div id="fx-work">
+          <div id="fx-left">
+            <div id="fx-stage">
+              <div
+                id="fx-view"
+                tabindex="0"
+                aria-label="Frame preview. Use arrow keys to step between frames."
+              >
+                <canvas id="fx-board"></canvas>
+              </div>
+              <video playsinline muted id="fx-movie" hidden></video>
+              <span id="fx-badge">Preview</span>
+            </div>
+            <div id="fx-transport" class="fx-row">
+              <div class="fx-row">
+                <button id="fx-play">Play</button>
+                <button data-step="-10" aria-label="Back ten frames">−10</button>
+                <button id="fx-prev" data-step="-1" aria-label="Previous frame">−1</button>
+                <button id="fx-next" data-step="1" aria-label="Next frame">+1</button>
+                <button data-step="10" aria-label="Forward ten frames">+10</button>
+              </div>
+              <output id="fx-clock">00:00:00.000</output>
+              <select id="fx-zoom" aria-label="Preview magnification">
+                <option value="0">Fit</option>
+                <option value="1">100%</option>
+                <option value="2">200%</option>
+                <option value="4">400%</option>
+              </select>
+            </div>
+            <div id="fx-timeline">
+              <div class="fx-row">
+                <strong id="fx-state">Waiting for video</strong>
+                <span id="fx-duration"></span>
+              </div>
+              <input
+                type="range"
+                id="fx-scrub"
+                min="0"
+                max="1"
+                step="1"
+                value="0"
+                aria-label="Frame position"
+              />
+              <div class="fx-row">
+                <strong>Nearby frames</strong>
+                <button id="fx-best" title="Compare edge detail in these previews">Find sharpest</button>
+              </div>
+              <div id="fx-strip" aria-label="Adjacent frames"></div>
+            </div>
+          </div>
+          <aside id="fx-tools">
+            <section>
+              <h2>Go to frame</h2>
+              <form id="fx-jump">
+                <label>
+                  Frame number
+                  <input id="fx-number" type="number" min="1" step="1" value="1" required />
+                </label>
+                <button>Go</button>
+              </form>
+              <form id="fx-seek">
+                <label>
+                  Time or seconds
+                  <input id="fx-time" type="text" value="00:00:00.000" required />
+                </label>
+                <button>Go</button>
+              </form>
+              <p>
+                Use ← and → to step. Hold Shift to jump ten frames. Zoom above 100% and drag to inspect
+                detail.
+              </p>
+            </section>
+            <section>
+              <h2>Save still</h2>
+              <label>
+                File format
+                <select id="fx-format">
+                  <option value="png">PNG · Lossless</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label id="fx-qualityRow" hidden>
+                Quality
+                <output id="fx-q">100%</output>
+                <input id="fx-quality" type="range" min="50" max="100" value="100" />
+              </label>
+              <p id="fx-resolution">Full decoded resolution</p>
+              <button id="fx-download" class="primary" disabled>Download PNG</button>
+              <div class="fx-row">
+                <button id="fx-mark">+ Keep frame</button>
+                <button id="fx-cloud" hidden>Save to Cloud</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+        <div id="fx-report" class="fx-row">
+          <span role="status" id="fx-status">Choose a video or try the example.</span>
+          <progress id="fx-progress" hidden></progress>
+          <button id="fx-cancel" hidden>Cancel</button>
+        </div>
+        <div id="fx-lower">
+          <div class="fx-row">
+            <h2 id="fx-count">Kept frames · 0</h2>
+            <div class="fx-row">
+              <button id="fx-burst">Keep nearby</button>
+              <button id="fx-empty">Clear picks</button>
+              <button id="fx-zip">Download ZIP</button>
+            </div>
+          </div>
+          <div id="fx-picks"></div>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I extract a high-quality photo from video?</h2>
+          <p>
+            Open an MP4, WebM or compatible MOV. Pause near the moment you want, step one frame at a time and
+            choose Download PNG. The file uses the full decoded display dimensions, including rotation. A 3840
+            × 2160 video produces a 3840 × 2160 still. Zoom only changes the preview.
+          </p>
+        </div>
+        <div>
+          <h2>How do I select a specific frame?</h2>
+          <p>
+            Enter a frame number starting at 1, or type seconds or hours, minutes and seconds such as
+            00:01:23.456. Time starts at the first indexed video frame. We sort presentation timestamps so
+            variable frame rates work without assuming a fixed frame duration. Check the frozen image before
+            exporting.
+          </p>
+        </div>
+        <div>
+          <h2>What does Find sharpest measure?</h2>
+          <p>
+            It compares edge detail in up to seven adjacent previews. Grain or a scene change can increase the
+            score. Inspect fine details at 100% before choosing a still. Use Keep nearby to save the
+            alternatives together.
+          </p>
+        </div>
+        <div>
+          <h2>Which format should I choose?</h2>
+          <p>
+            PNG preserves the browser’s decoded 8-bit canvas pixels without another lossy compression step.
+            JPEG and WebP offer smaller files with adjustable quality. Even at 100% they can change pixels.
+            Video compression, motion blur and HDR detail cannot be restored. Colors may differ from your HDR
+            player.
+          </p>
+        </div>
+        <div>
+          <h2>What video files can I use?</h2>
+          <p>
+            Try a recent Chrome or Edge browser with WebCodecs over HTTPS. H.264 MP4 and VP8 or VP9 WebM are
+            good starting points. Container and codec support vary. The index accepts up to 500,000 frames and
+            36 megapixels per frame. Preview playback also depends on browser support.
+          </p>
+        </div>
+        <div>
+          <h2>Can I save several frames privately?</h2>
+          <p>
+            Keep up to 32 frames within a combined 64 megapixels and download a ZIP. Local processing keeps
+            your video on this device. Only the website’s optional Save to Cloud sends the exported still.
+            Save your picks before changing videos or closing this page.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Inspect the frame selection logic, reproduce our export tests or host the editor yourself. The
+            <a href="https://opensource.photozonegraphy.com/frame-extractor/">standalone edition</a>
+            shares its browser engine with this site. Find the MIT-licensed code, test scripts and credits in
+            the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/frame-extractor">
+              Frame Extractor repository folder
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More production tools</h2>
+          <p>
+            Explore scene changes with
+            <a href="https://photozonegraphy.com/tools/cut-atlas">Cut Atlas</a>
+            or smooth exposure jumps between stills with
+            <a href="https://photozonegraphy.com/tools/timelapse-deflicker">Time-Lapse Deflicker</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+# PhotoZone Frame Extractor
+
+- Website: https://photozonegraphy.com/tools/frame-extractor
+- Standalone tool: https://opensource.photozonegraphy.com/frame-extractor/
+- Code, tests and third-party notices: https://github.com/photozonegraphy-org/open-source/tree/main/frame-extractor
+
+Use this tool to extract a specific video frame, capture a thumbnail or compare stills around a moment. Open a local video in a recent browser with WebCodecs. Jump to a one-based frame number or elapsed timestamp. Compare up to seven adjacent previews and inspect the full decoded still at up to 400% magnification. Find sharpest ranks local edge contrast and can favor noise.
+
+Export a full display-resolution PNG, JPEG or WebP. PNG is lossless relative to the 8-bit canvas. A 4K UHD frame exports at 3840 by 2160. This cannot reconstruct information lost through compression or preserve HDR precision. Codec availability and memory vary by device. Index limit is 500,000 frames, with a maximum of 36 MP per still. ZIP batches support up to 32 picks within a 64 MP budget.
+
+The website and standalone app process footage in the browser. The optional website Cloud action sends only a chosen still. No sign-in is required for local exports.

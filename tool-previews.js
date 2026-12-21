@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "frame-extractor": ["Open video", "Step by frame", "Compare detail", "Save PNG"],
     "cut-atlas": ["Open video", "Detect cuts", "Mark selects", "Export shots"],
     "paint-by-numbers": ["Open photo", "Trace shapes", "Fill colors", "Print kit"],
     "string-art": ["Crop photo", "Place pins", "Wind thread", "Save pattern"],
@@ -1176,6 +1177,25 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["frame-extractor"] = () => {
+      const still = i => rect(0,0,108,58,"#8ad4dd",2)
+        +rect(15+i*11,10,17,17,"#fff2b0",9)
+        +'<path d="M0 45 L31 19 L70 50 L90 31 L108 47 V58 H0Z" fill="#1d5769"/>'
+        +'<path d="M0 53 L55 32 L108 56 V58 H0Z" fill="#163149"/>';
+      scene=rect(14,5,316,139,"#122336",7)
+        +g(still(3),()=>at(89,13,1.54))
+        +text(172,169,()=>t>3.8?"Save full-resolution PNG":"Choose a frame",13);
+      for(let i=0;i<5;i++){
+        scene+=g(still(i),()=>at(39+i*54,109,.46));
+      }
+      const frame=()=>t===0?3:Math.min(3,Math.floor(t*1.2));
+      scene+=g(rect(0,0,50,3,"#62f6ba",1),()=>at(39+frame()*54,138,1));
+      for(let i=0;i<3;i++){
+        scene+=g(still(i),()=>at(89,13,1.54),()=>frame()===i?1:0);
+      }
+      scene+=g(rect(0,0,53,23,"#fafafa",4)+text(26,15,"PNG",11),()=>at(258,18,1),()=>t>3.8?1:0);
+      route=[[0,60,119],[1,119,119,1],[2,171,119,1],[3,223,119,1],[4,280,28,1],[6,172,165,1]];
     };
     features["cut-atlas"] = () => {
       const shots = ["#537e91","#d78750","#325065","#257566","#b35b41"];

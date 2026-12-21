@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Frame Extractor
+
+Added timestamp and frame-number selection, adjacent frame comparisons, full-resolution still exports and ZIP downloads.
+
 ## Unreleased — PhotoZone Cut Atlas
 
 Added a video shot review tool with automatic cut suggestions, editable boundaries, color timelines, selects, storyboard exports and timed notes.
