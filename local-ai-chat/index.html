@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Local AI Chat in Your Browser | PhotoZone</title>
+    <meta
+      name="description"
+      content="Chat with a local AI model in your browser. Draft emails, study, convert units, calculate percentages and search your notes with quoted passages. Free, no API key."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/local-ai-chat/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Local AI Chat technical reference"
+      href="https://opensource.photozonegraphy.com/local-ai-chat/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/local-ai-chat/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Local AI Chat in Your Browser | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Chat with a local AI model in your browser. Draft emails, study, convert units, calculate percentages and search your notes with quoted passages. Free, no API key."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/local-ai-chat/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Local AI Chat with model selection and local tools" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Local AI Chat in Your Browser | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Chat with a local AI model in your browser. Draft emails, study, convert units, calculate percentages and search your notes with quoted passages. Free, no API key."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/local-ai-chat/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Local AI Chat",
+            "url": "https://opensource.photozonegraphy.com/local-ai-chat/",
+            "description": "Chat with a local AI model in your browser. Draft emails, study, convert units, calculate percentages and search your notes with quoted passages. Free, no API key.",
+            "applicationCategory": "ProductivityApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/local-ai-chat/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "On-device Qwen chat",
+              "Writing and study modes",
+              "Streamed replies",
+              "Unit conversion and arithmetic",
+              "Calendar calculations and time zones",
+              "Source excerpts with line numbers",
+              "Text transcript download"
+            ],
+            "applicationSubCategory": "Local AI assistant"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Local AI Chat",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/local-ai-chat",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/local-ai-chat/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/local-ai-chat/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How can I chat without an account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Quick or Larger, then press Load to start the model download. After it loads, ask a question, request a rewrite or continue the conversation in the same tab. No API key is required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I trust every answer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Language models can invent facts, references and numbers. This chat cannot browse the web or check current events. It flags some requests for live information. Check important answers independently. For medical, financial or legal decisions, consult a qualified professional."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What works without a model?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Try 15% of 240, (45 + 15) / 3, 5 miles to km or 72 F to C. Supported expressions run through a local calculator or unit converter. Try 14 days from today, what day is 2028-02-29, or what time is it in Tokyo. Calendar and time-zone answers use the device clock."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Notes only work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paste plain text or import a UTF-8 TXT or Markdown file. Search by keyword to see up to four matching excerpts and line numbers. Results quote your text directly and do not generate new claims. A match may be unrelated to the question. Review the surrounding text."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which model should I choose?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Quick uses Qwen2.5 0.5B Instruct. Larger uses Qwen2.5 1.5B Instruct and needs more memory. The initial transfer is about 542 MB or 1.61 GB including the shared runtime. Working memory can be much higher. Start with Quick on a computer with limited free memory. Use an updated desktop browser with WebAssembly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my conversations stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The chat keeps messages and source text in this tab’s memory. Save chat creates a plain text file with the conversation, including any quoted excerpts. New chat clears the thread and notes. The browser may cache downloaded models. Remove cached models clears this tool’s model cache on this site."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is sent over the network?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Model files are fetched from Hugging Face on request. PhotoZone serves the runtime, page and shared assets. The website edition also loads standard site services such as analytics. The chat engine does not send messages or notes to an AI service. Avoid entering sensitive information on a shared device."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I run the open-source version?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The source includes the chat interface, worker, local calculators, keyword search and test scripts. The project documentation covers setup, third-party licenses and operating limits."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Local AI Chat",
+                "item": "https://opensource.photozonegraphy.com/local-ai-chat/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Local chat workspace" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/local-ai-chat">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/local-ai-chat">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Local AI Chat</h1>
+          <p>Ask everyday questions, draft messages and search your notes in this browser.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to use local chat.</noscript>
+      <section id="lm" aria-label="Chat workspace">
+        <div id="ac-top">
+          <div>
+            <span id="ac-dot"></span>
+            <strong id="ac-state">Local tools ready</strong>
+            <span id="ac-details">No model loaded</span>
+          </div>
+          <div>
+            <button id="ac-export" disabled>Save chat</button>
+            <button id="ac-clear" disabled>New chat</button>
+          </div>
+        </div>
+        <div id="ac-grid">
+          <aside id="ac-options" aria-label="Chat options">
+            <div class="ac-box">
+              <h2>Language model</h2>
+              <label for="ac-model">Choose a download</label>
+              <select id="ac-model">
+                <option value="0">Quick · 542 MB</option>
+                <option value="1">Larger · 1.61 GB</option>
+              </select>
+              <p id="ac-spec"></p>
+              <button class="ac-main" id="ac-load">Load Quick</button>
+              <progress id="ac-progress" max="100" hidden aria-label="Loading model"></progress>
+              <p id="ac-status" role="status">Local tools work immediately. Load a model for conversation.</p>
+              <details>
+                <summary>Downloads &amp; storage</summary>
+                <p>
+                  The first load requests model files from Hugging Face and the runtime from PhotoZone. Your
+                  prompts stay in this tab. Model files may be cached for reuse. Unload releases the worker.
+                </p>
+                <button id="ac-forget">Remove cached models</button>
+              </details>
+            </div>
+            <div class="ac-box">
+              <h2>Reply settings</h2>
+              <label for="ac-style">Style</label>
+              <select id="ac-style">
+                <option value="brief">Concise</option>
+                <option value="steps">Step by step</option>
+                <option value="write">Writing help</option>
+                <option value="learn">Study coach</option>
+              </select>
+              <label for="ac-length">Maximum reply</label>
+              <select id="ac-length">
+                <option value="96">Short · 96 tokens</option>
+                <option selected value="256">Standard · 256 tokens</option>
+                <option value="512">Long · 512 tokens</option>
+              </select>
+              <p>
+                Recent conversation fits within a 2,048-token prompt. Save anything you want to keep before
+                reloading.
+              </p>
+            </div>
+          </aside>
+          <div id="ac-main">
+            <div id="ac-tabs" role="group" aria-label="Answer mode">
+              <button aria-pressed="true" id="ac-chat">Chat</button>
+              <button aria-pressed="false" id="ac-notesTab">Notes only</button>
+              <span id="ac-mode">Local replies · No web browsing</span>
+            </div>
+            <div id="ac-source" hidden>
+              <div class="ac-row">
+                <label for="ac-notes">Source text</label>
+                <button id="ac-import">Open TXT or MD</button>
+                <input id="ac-file" type="file" hidden accept=".txt,.md,text/plain,text/markdown" />
+                <button id="ac-sample">Try sample</button>
+                <button id="ac-reset">Clear notes</button>
+              </div>
+              <textarea
+                id="ac-notes"
+                rows="4"
+                maxlength="100000"
+                placeholder="Paste your notes here. Search returns matching lines with line numbers."
+                spellcheck="false"
+                autocomplete="off"
+                dir="auto"
+              ></textarea>
+              <p id="ac-sourceStatus" role="status">Search uses your keywords. No AI download required.</p>
+            </div>
+            <div id="ac-stream" data-track="Chat transcript" tabindex="0" aria-label="Conversation">
+              <div id="ac-welcome">
+                <h2>What can I help with?</h2>
+                <p>
+                  Write, study or plan with a local model. Try the calculator, unit converter or notes search
+                  right away.
+                </p>
+                <div id="ac-starters">
+                  <button
+                    data-text="Draft a friendly email asking a client to choose their five favorite portraits by Friday."
+                  >
+                    <strong>Draft a message</strong>
+                    <span>Ask a client to choose five portraits</span>
+                  </button>
+                  <button data-text="Explain how aperture affects depth of field with one example.">
+                    <strong>Explain a topic</strong>
+                    <span>How aperture affects depth of field</span>
+                  </button>
+                  <button data-text="What is 15% of 240?">
+                    <strong>Calculate</strong>
+                    <span>What is 15% of 240?</span>
+                  </button>
+                  <button id="ac-try">
+                    <strong>Search notes</strong>
+                    <span>Find a date in a sample brief</span>
+                  </button>
+                </div>
+              </div>
+              <div id="ac-thread"></div>
+            </div>
+            <form id="ac-form">
+              <div id="ac-promptBox">
+                <textarea
+                  id="ac-question"
+                  rows="2"
+                  maxlength="4800"
+                  placeholder="Ask a question or describe a task…"
+                  aria-label="Your message"
+                  dir="auto"
+                  spellcheck="false"
+                  autocomplete="off"
+                ></textarea>
+                <div class="ac-row">
+                  <span id="ac-count">0 / 4,800</span>
+                  <span id="ac-hint">Shift + Enter for a new line</span>
+                  <button type="button" id="ac-stop" hidden>Stop</button>
+                  <button type="submit" id="ac-send" class="ac-main" disabled>
+                    Send
+                    <svg
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M10 18V3M3 10l7-7 7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <p id="ac-feedback" role="status">
+                AI can be wrong. Verify important facts with a reliable source.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How can I chat without an account?</h2>
+          <p>
+            Choose Quick or Larger, then press Load to start the model download. After it loads, ask a question,
+            request a rewrite or continue the conversation in the same tab. No API key is required.
+          </p>
+        </div>
+        <div>
+          <h2>Can I trust every answer?</h2>
+          <p>
+            Language models can invent facts, references and numbers. This chat cannot browse the web or check
+            current events. It flags some requests for live information. Check important answers independently.
+            For medical, financial or legal decisions, consult a qualified professional.
+          </p>
+        </div>
+        <div>
+          <h2>What works without a model?</h2>
+          <p>
+            Try 15% of 240, (45 + 15) / 3, 5 miles to km or 72 F to C. Supported expressions run through a local
+            calculator or unit converter. Try 14 days from today, what day is 2028-02-29, or what time is it in
+            Tokyo. Calendar and time-zone answers use the device clock.
+          </p>
+        </div>
+        <div>
+          <h2>How does Notes only work?</h2>
+          <p>
+            Paste plain text or import a UTF-8 TXT or Markdown file. Search by keyword to see up to four matching
+            excerpts and line numbers. Results quote your text directly and do not generate new claims. A match
+            may be unrelated to the question. Review the surrounding text.
+          </p>
+        </div>
+        <div>
+          <h2>Which model should I choose?</h2>
+          <p>
+            Quick uses Qwen2.5 0.5B Instruct. Larger uses Qwen2.5 1.5B Instruct and needs more memory. The initial
+            transfer is about 542 MB or 1.61 GB including the shared runtime. Working memory can be much higher.
+            Start with Quick on a computer with limited free memory. Use an updated desktop browser with
+            WebAssembly.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my conversations stored?</h2>
+          <p>
+            The chat keeps messages and source text in this tab’s memory. Save chat creates a plain text file with
+            the conversation, including any quoted excerpts. New chat clears the thread and notes. The browser may
+            cache downloaded models. Remove cached models clears this tool’s model cache on this site.
+          </p>
+        </div>
+        <div>
+          <h2>What is sent over the network?</h2>
+          <p>
+            Model files are fetched from Hugging Face on request. PhotoZone serves the runtime, page and shared
+            assets. The website edition also loads standard site services such as analytics. The chat engine does
+            not send messages or notes to an AI service. Avoid entering sensitive information on a shared device.
+          </p>
+        </div>
+        <div>
+          <h2>Can I run the open-source version?</h2>
+          <p>
+            Yes. The source includes the chat interface, worker, local calculators, keyword search and test
+            scripts. The project documentation covers setup, third-party licenses and operating limits.
+          </p>
+          <p>
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/local-ai-chat">
+              Source and tests
+            </a>
+            ·
+            <a href="https://opensource.photozonegraphy.com/local-ai-chat/">Standalone chat</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

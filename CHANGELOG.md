@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Local AI Chat
+
+Added browser chat with on-demand Qwen models, local calculations, keyword search with quoted lines, streaming replies and transcript downloads.
+
 ## Unreleased — PhotoZone Subtitle Studio
 
 Added a local SRT and WebVTT editor with script timing, overlap and reading speed checks, style controls and short captioned video exports.

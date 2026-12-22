@@ -1,0 +1,15 @@
+# PhotoZone Local AI Chat
+
+Free browser chat for everyday questions, drafting, explanations and studying. No API key or account is required. The website and standalone versions share the same open-source client.
+
+- Website https://photozonegraphy.com/tools/local-ai-chat
+- Standalone https://opensource.photozonegraphy.com/local-ai-chat/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/local-ai-chat
+
+Users explicitly load Qwen2.5 Instruct on their device for conversation. The Quick 0.5B model uses about 542 MB on first load. Larger 1.5B takes about 1.61 GB. Downloads come from Hugging Face and PhotoZone. Working memory requirements are higher than transfer sizes. A supported desktop browser with WebAssembly is recommended.
+
+The assistant streams replies and supports concise explanations, step-by-step help, writing and study modes. It can use up to six recent turns in a 2,048-token prompt. Model answers can be inaccurate. There is no web search or guaranteed fact checking.
+
+Arithmetic, unit conversions, calendar calculations, time zones and Notes only work without downloading a model. Notes only returns exact keyword excerpts from pasted text or UTF-8 TXT or MD input with line numbers. It does not generate an answer.
+
+The chat engine does not send conversations or notes to a remote inference service. Chat history lives in tab memory. Save chat exports plain text including any quoted notes. Website services include analytics. Browser storage may cache model files. Users can unload a model or remove the named model cache.

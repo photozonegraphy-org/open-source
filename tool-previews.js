@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "local-ai-chat": ["Choose model", "Ask locally", "Read a reply", "Save chat"],
     "subtitle-studio": ["Open video", "Time captions", "Style text", "Export video"],
     "video-reframe": ["Open clip", "Set a vertical crop", "Move with keyframes", "Save video"],
     "cinemagraph-maker": ["Open video", "Freeze a frame", "Paint motion", "Export loop"],
@@ -1181,6 +1182,17 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["local-ai-chat"] = () => {
+      const query="What is 15% of 240?", reply="15% of 240 = 36";
+      scene=rect(28,6,276,133,"#f2f6fa",6)
+        +rect(42,17,8,8,teal,4)+text(59,25,"On this device",11,teal,"start")
+        +rect(106,36,186,36,"#193449",9)
+        +text(199,59,()=>query.slice(0,Math.floor(t*13)),13,white)
+        +rect(42,82,174,36,white,9)
+        +text(129,105,()=>t<2?"…":reply.slice(0,Math.floor((t-2)*11)),14,teal)
+        +text(165,163,()=>t<3?"Ask a question":"Local calculator",13);
+      route=[[0,52,22],[1,196,54,1],[2,278,62,1],[3,131,101],[5,211,107,1],[6,166,163,1]];
     };
     features["subtitle-studio"] = () => {
       const sun=rect(-13,-13,26,26,"#ffdb82",13);
