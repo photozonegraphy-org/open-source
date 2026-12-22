@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Text editor controls</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./assets/css/style.css?v=2" />
+    <script defer src="./src/text-case-converter.js?v=2"></script>
+    <script defer src="./src/editor.js?v=2"></script>
+    <script defer src="./assets/js/proof.js?v=2"></script>
+    <script defer src="./assets/js/app.js?v=2"></script>
+  </head>
+  <body class="tc-frame">
+    <main class="lm-wrap">
+      <section id="lm" aria-label="Text editing studio" data-track="Text editor">
+        <div class="lm-row tc-top">
+          <button id="tc-open">Open text</button>
+          <input
+            id="tc-file"
+            type="file"
+            accept=".txt,.md,.csv,text/plain,text/markdown"
+            hidden
+            aria-label="Open text file"
+          />
+          <button id="tc-example">Example</button>
+          <button id="tc-undo" disabled>Undo</button>
+          <button id="tc-redo" disabled>Redo</button>
+          <button id="tc-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <button id="tc-save">Download TXT</button>
+          <button class="primary" id="tc-copy">Copy text</button>
+        </div>
+        <div class="tc-layout">
+          <section class="tc-writing" aria-label="Editor">
+            <div class="tc-cases">
+              <button data-case="upper">UPPERCASE</button>
+              <button data-case="lower">lowercase</button>
+              <button data-case="sentence">Sentence case</button>
+              <button data-case="title">Title Case</button>
+              <button data-case="headline">Headline</button>
+              <button data-case="swap">sWAP cASE</button>
+            </div>
+            <div class="lm-row tc-filters">
+              <select id="tc-extra" aria-label="More transformations">
+                <optgroup label="Letter case">
+                  <option value="initials">Capitalize initials</option>
+                  <option value="alternate">aLtErNaTiNg</option>
+                </optgroup>
+                <optgroup label="Names and code">
+                  <option value="camel">camelCase</option>
+                  <option value="pascal">PascalCase</option>
+                  <option value="snake">snake_case</option>
+                  <option value="constant">CONSTANT_CASE</option>
+                  <option value="kebab">kebab-case</option>
+                  <option value="dot">dot.case</option>
+                  <option value="slug">URL slug</option>
+                </optgroup>
+                <optgroup label="Clean up text">
+                  <option value="spaces">Fix spaces</option>
+                  <option value="trim">Trim lines</option>
+                  <option value="blank">Remove blank lines</option>
+                  <option value="join">Join lines</option>
+                  <option value="unique">Remove duplicate lines</option>
+                  <option value="sort">Sort lines A–Z</option>
+                  <option value="reverse">Reverse lines</option>
+                  <option value="plain">Straighten punctuation</option>
+                  <option value="normalize">Unicode NFC</option>
+                </optgroup>
+              </select>
+              <button id="tc-apply">Apply</button>
+              <span class="lm-gap"></span>
+              <span id="tc-target">Whole text</span>
+            </div>
+            <details class="tc-options">
+              <summary>Case options</summary>
+              <div class="lm-row">
+                <label>
+                  Letter casing
+                  <select id="tc-locale">
+                    <option value="en">Default</option>
+                    <option value="tr">Turkish</option>
+                    <option value="az">Azerbaijani</option>
+                    <option value="lt">Lithuanian</option>
+                    <option value="el">Greek</option>
+                    <option value="de">German</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                    <option value="nl">Dutch</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="bn">Bengali</option>
+                    <option value="hi">Hindi</option>
+                    <option value="ar">Arabic</option>
+                    <option value="ja">Japanese</option>
+                    <option value="zh">Chinese</option>
+                    <option value="th">Thai</option>
+                  </select>
+                </label>
+                <label class="lm-check">
+                  <input type="checkbox" id="tc-protect" checked />
+                  Keep URLs, emails and handles
+                </label>
+                <label class="lm-check">
+                  <input type="checkbox" id="tc-acronyms" />
+                  Keep short capitals
+                </label>
+              </div>
+              <small>
+                Protection applies to letter case. Naming formats and cleanup process the entire selection.
+                Headline rules are English.
+              </small>
+            </details>
+            <label for="tc-text" class="tc-label">Your text</label>
+            <textarea
+              id="tc-text"
+              rows="12"
+              placeholder="Type, paste or drop a text file. Select a passage to transform just that part."
+              dir="auto"
+              spellcheck="false"
+              translate="no"
+              autocapitalize="off"
+              autocomplete="off"
+            ></textarea>
+            <div id="tc-counts"></div>
+            <details id="tc-replace">
+              <summary>Find and replace</summary>
+              <div class="tc-pair">
+                <label>
+                  Find
+                  <input type="text" id="tc-find" autocomplete="off" />
+                </label>
+                <label>
+                  Replace with
+                  <input type="text" id="tc-with" autocomplete="off" />
+                </label>
+              </div>
+              <div class="lm-row">
+                <label class="lm-check">
+                  <input type="checkbox" id="tc-match" />
+                  Match case
+                </label>
+                <label class="lm-check">
+                  <input type="checkbox" id="tc-whole" />
+                  Whole words
+                </label>
+                <span id="tc-found"></span>
+              </div>
+              <div class="lm-row">
+                <button id="tc-next">Find next</button>
+                <button id="tc-one">Replace</button>
+                <button id="tc-all">Replace all</button>
+              </div>
+            </details>
+            <div id="tc-status" role="status"></div>
+          </section>
+          <section class="tc-side" aria-label="Writing tools">
+            <div class="tc-tabs">
+              <button data-tab="review" aria-pressed="true">Review</button>
+              <button data-tab="words" aria-pressed="false">Word choice</button>
+              <button data-tab="stats" aria-pressed="false">Insights</button>
+            </div>
+            <div id="tc-review">
+              <div class="lm-row">
+                <h2>Writing check</h2>
+                <span class="lm-gap"></span>
+                <select id="tc-lang" aria-label="Review language">
+                  <option value="us">English (US)</option>
+                  <option value="gb">English (UK)</option>
+                  <option value="off">Review off</option>
+                </select>
+              </div>
+              <div class="lm-row tc-types">
+                <button data-kind="All" aria-pressed="true">All</button>
+                <button data-kind="Spelling" aria-pressed="false">Spelling</button>
+                <button data-kind="Grammar" aria-pressed="false">Grammar</button>
+                <button data-kind="Style" aria-pressed="false">Style</button>
+                <button data-kind="Spacing" aria-pressed="false">Spacing</button>
+              </div>
+              <div id="tc-state" role="status"></div>
+              <div id="tc-issues"></div>
+              <div class="lm-row tc-tools">
+                <button id="tc-spacing">Fix spacing</button>
+                <button id="tc-restore">Reset ignored</button>
+              </div>
+              <small>
+                Check suggestions in context. English review covers the first 20,000 characters, up to 15 spelling
+                flags per pass.
+              </small>
+            </div>
+            <div id="tc-words" hidden>
+              <h2>Word choice</h2>
+              <p>Select a word in your text to explore alternatives. Choose one to replace just that word.</p>
+              <label>
+                Selected word or lookup
+                <input type="text" autocomplete="off" id="tc-lookup" placeholder="Try “important” or “photo”" />
+              </label>
+              <div id="tc-alts"></div>
+              <h3>Frequent words</h3>
+              <div id="tc-freq" class="lm-row"></div>
+            </div>
+            <div id="tc-stats" hidden>
+              <h2>Text insights</h2>
+              <dl id="tc-metrics"></dl>
+              <p id="tc-method"></p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -329,10 +329,10 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       "Add it to the PDF",
     ],
     "text-case-converter": [
+      "Select a passage",
       "Change capitalization",
-      "Apply title case",
-      "Switch to uppercase",
-      "Switch to lowercase",
+      "Review spelling",
+      "Accept a correction",
     ],
     "business-card-maker": [
       "Choose a color pair",
@@ -2383,44 +2383,13 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     };
     features["text-case-converter"] = () => {
       frame = 4.6;
-      const words = ["Golden Hour", "GOLDEN HOUR", "golden hour"];
-      scene =
-        paper(28, 16, 292, 149) +
-        label(46, 40, "Source") +
-        text(46, 66, "gOLden HoUr", 20, ink, "start") +
-        path("M46 80H302", line, 1) +
-        repeat(3, (i) =>
-          chip(
-            46 + 88 * i,
-            91,
-            80,
-            ["Title", "UPPER", "lower"][i],
-            () => (Math.floor(t / 2.7) === i ? teal : "#eef3f7"),
-            () => (Math.floor(t / 2.7) === i ? white : ink),
-          ),
-        ) +
-        text(
-          46,
-          146,
-          () =>
-            words[Math.min(2, Math.floor(t / 2.7))].slice(
-              0,
-              Math.floor(
-                14 * f(Math.min(2, Math.floor(t / 2.7)) * 2.7, Math.min(2, Math.floor(t / 2.7)) * 2.7 + 1.4),
-              ),
-            ),
-          19,
-          teal,
-          "start",
-        );
-      route = [
-        [0, 64, 54],
-        [1, 76, 102, 1],
-        [2.7, 174, 102, 1],
-        [5.4, 262, 102, 1],
-        [8, 209, 136],
-        [9, 310, 112],
-      ];
+      const words = ["the golden hour", "The Golden Hour", "GOLDEN HOUR", "We recieve photos", "We receive photos"];
+      scene = paper(28,16,292,149) + label(46,40,"Text editor")
+        + text(46,69,()=>words[Math.min(4,Math.floor(t/1.6))],19,ink,"start")
+        + path("M46 80H302",line,1)
+        + repeat(3,i=>chip(46+88*i,91,80,["Title","UPPER","Review"][i],()=>Math.min(2,Math.floor(t/1.6))===i?teal:"#eef3f7",()=>Math.min(2,Math.floor(t/1.6))===i?white:ink))
+        + text(46,146,()=>t<4.8?"Change the selected text":t<6.4?"Spelling suggestion":"Correction applied",13,teal,"start");
+      route=[[0,63,59],[1.6,85,103,1],[3.2,175,103,1],[4.8,258,103,1],[6.4,107,142,1],[8,275,71]];
     };
 
     features["passport-photo"] = () => {

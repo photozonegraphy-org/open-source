@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Text Case Converter studio
+
+Added a selection-aware editor, case and naming formats, local US and UK spelling, English grammar rules, wording suggestions, file import and text insights. The four original npm methods remain unchanged.
+
 ## Unreleased — PhotoZone Email Header Analyzer
 
 Added an Email Header Analyzer with local EML import, reported authentication results, sender comparisons and a delivery timeline.

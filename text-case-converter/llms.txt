@@ -1,0 +1,9 @@
+# PhotoZone Text Case Converter
+
+- [Standalone](https://opensource.photozonegraphy.com/text-case-converter/)
+- [Website](https://photozonegraphy.com/tools/text-case-converter)
+- [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/text-case-converter)
+
+Browser text editor with 15 case and naming formats, nine cleanup operations, selection editing, undo and redo, literal find and replace, local US and UK English spelling, grammar and style rules, a curated word alternative list, word frequencies and text counts. Open UTF-8 TXT, Markdown or CSV as plain text. Download TXT.
+
+The editor processes writing locally. Review covers the first 20,000 UTF-16 units of a draft up to 100,000 units and flags up to 15 spelling issues per pass. Suggestions need human review. There is no external grammar or AI service. The original npm library exposes upper, lower, title and sentence functions separately.
