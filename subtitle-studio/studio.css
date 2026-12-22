@@ -1,0 +1,411 @@
+#ss-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(330px, 28vw, 410px);
+  background: #fff;
+}
+#lm [hidden] {
+  display: none !important;
+}
+#ss-left {
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  background: #f6f9fb;
+  display: flex;
+  flex-direction: column;
+}
+#ss-stage {
+  height: clamp(310px, 47vh, 640px);
+  background: #0f1823;
+  position: relative;
+  min-height: 0;
+  flex: 1 0 auto;
+}
+#ss-badge {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  color: #fff;
+  background: #0d1a2fbb;
+  font: 600 12px system-ui;
+  padding: 5px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+#ss-name {
+  max-width: 32%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+#lm.ss-drop {
+  outline: 3px solid var(--accent);
+}
+#lm .ss-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#ss-transport {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 16px;
+}
+#lm #ss-clock {
+  font:
+    600 15px ui-monospace,
+    Consolas,
+    monospace;
+}
+#ss-timeline,
+#ss-lower {
+  padding: 15px 18px;
+  font-size: 13px;
+}
+#ss-state,
+#ss-tools output {
+  color: var(--accent);
+  font-weight: 800;
+}
+#lm #ss-work button,
+#lm #ss-report button {
+  padding: 7px 11px;
+  font-size: 13px;
+  min-height: 35px;
+  white-space: normal;
+}
+#ss-tools section {
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+#ss-tools label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+#ss-tools label :is(select, input[type="range"], input:not([type="range"])) {
+  grid-column: 1/-1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+#ss-tools input:not([type="range"]) {
+  border: 1px solid #bbc9d6;
+  background: white;
+  padding: 11px;
+  color: #142338;
+  border-radius: 5px;
+}
+#ss-tools .ss-row button {
+  flex: 1;
+}
+#lm h2 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+#ss-tools p,
+#ss-duration {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+#ss-report {
+  padding: 10px 18px;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+#ss-status {
+  overflow-wrap: anywhere;
+  flex: 1 1 230px;
+}
+#ss-status.bad {
+  color: #a22230;
+}
+#ss-progress {
+  accent-color: #086752;
+  height: 11px;
+  width: min(230px, 50vw);
+}
+#ss-lower {
+  background: white;
+}
+
+#ss-stage {
+  overflow: hidden;
+}
+#ss-board {
+  position: absolute;
+  inset: 0;
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+
+#ss-duration {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#ss-tools section + section {
+  border-top: 1px solid var(--line);
+}
+#lm #ss-tools #ss-download {
+  font-size: 16px;
+  min-height: 46px;
+}
+#ss-name {
+  overflow-wrap: anywhere;
+}
+#ss-tools,
+#ss-tools label {
+  min-width: 0;
+}
+
+#ss-tools input[type="range"],
+#ss-timeline input {
+  cursor: pointer;
+  accent-color: var(--accent);
+  min-width: 0;
+}
+#ss-work button[aria-pressed="true"] {
+  background: #def4ee;
+  color: #00634d;
+  border-color: #097963;
+}
+#lm .ss-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+#ss-tools select {
+  min-height: 39px;
+  font-size: 14px;
+  padding: 8px;
+}
+#ss-tools output,
+#ss-state {
+  font-variant-numeric: tabular-nums;
+}
+
+#ss-timeline {
+  display: grid;
+  gap: 13px;
+  background: #fff;
+}
+
+#ss-timeline input {
+  grid-column: 1/-1;
+  margin: 0;
+  width: 100%;
+}
+
+#ss-film {
+  position: relative;
+  border-radius: 4px;
+  background: #132237;
+  height: 36px;
+  overflow: hidden;
+}
+#ss-film canvas,
+#ss-film #ss-scrub {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#ss-film #ss-scrub {
+  opacity: 0;
+  cursor: ew-resize;
+}
+#ss-film:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#ss-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #fce487;
+  box-shadow: 0 0 2px black;
+  pointer-events: none;
+}
+
+#ss-report {
+  background: #eff6f6;
+}
+#ss-tools p {
+  margin: 0;
+}
+
+#ss-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+#lm #ss-tabs button {
+  flex: 1;
+  min-height: 46px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 7px 4px;
+}
+#lm #ss-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+#ss-tools textarea,
+#lm #ss-search {
+  min-width: 0;
+  font: inherit;
+  background: #fff;
+  color: #112538;
+  border: 1px solid #b9cad9;
+  padding: 9px;
+  border-radius: 5px;
+  grid-column: 1/-1;
+  line-height: 1.45;
+  resize: vertical;
+  width: 100%;
+}
+#ss-tools #ss-text {
+  font-size: 16px;
+  font-weight: 500;
+}
+#lm #ss-tools input[type="color"] {
+  padding: 3px;
+  min-height: 37px;
+}
+#lm #ss-speed {
+  width: auto;
+  min-height: 35px;
+  padding: 5px;
+  font-size: 13px;
+}
+#lm #ss-search {
+  width: min(270px, 100%);
+  margin-right: auto;
+}
+#ss-tools .ss-row h2 {
+  margin-right: auto;
+}
+#lm #ss-tools .ss-row #ss-add {
+  flex: none;
+}
+#ss-lower {
+  border-top: 1px solid var(--line);
+}
+#lm #ss-lower button {
+  font-size: 13px;
+  min-height: 35px;
+  padding: 7px 11px;
+}
+#ss-list {
+  max-height: 410px;
+  overflow: auto;
+  margin: 14px 0;
+  border-block: 1px solid var(--line);
+}
+#lm #ss-list button {
+  display: grid;
+  grid-template-columns: 44px 215px minmax(0, 1fr) minmax(95px, auto);
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  justify-items: start;
+  align-items: center;
+  white-space: normal;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  min-height: 52px;
+  font-size: 14px;
+}
+#ss-list span {
+  overflow-wrap: anywhere;
+}
+#ss-list time {
+  font:
+    13px ui-monospace,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+#ss-list small,
+#ss-info.warn {
+  color: #964f0e;
+}
+#lm #ss-list button[aria-pressed="true"],
+#lm #ss-issues[aria-pressed="true"] {
+  background: #e0f5ee;
+  color: #075d49;
+  box-shadow: inset 3px 0 #087d62;
+}
+#ss-list button.active time {
+  color: #077b56;
+  font-weight: 800;
+}
+#ss-list p {
+  padding: 12px;
+}
+#ss-board {
+  cursor: ns-resize;
+  touch-action: pan-x;
+}
+@media (max-width: 940px) {
+  #ss-list time {
+    font-size: 12px;
+  }
+  #lm #ss-list button {
+    grid-template-columns: 34px 1fr;
+  }
+  #ss-list button span,
+  #ss-list small {
+    grid-column: 2;
+  }
+  #ss-stage {
+    height: clamp(210px, 54vw, 440px);
+  }
+  #ss-left {
+    border: none;
+  }
+  #ss-work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 630px) {
+  #lm .lm-bar {
+    padding: 9px;
+    gap: 6px;
+  }
+  #lm .lm-bar button,
+  #lm #ss-transport button {
+    font-size: 12px;
+    flex: auto;
+    padding: 6px 8px;
+  }
+  #lm .lm-gap {
+    display: none;
+  }
+  #ss-name {
+    width: 100%;
+    max-width: 100%;
+    order: 4;
+  }
+  #ss-transport,
+  #ss-timeline,
+  #ss-report {
+    padding: 10px;
+  }
+  #ss-transport > .ss-row {
+    flex: auto;
+  }
+}

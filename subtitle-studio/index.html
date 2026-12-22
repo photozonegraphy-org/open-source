@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Subtitle Editor | Sync SRT, WebVTT & Caption Video | PhotoZone</title>
+    <meta
+      name="description"
+      content="Edit SRT and WebVTT subtitles, sync timing, style captions and burn them into MP4 or WebM video for free in your browser. Export SRT, VTT or plain text."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/subtitle-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Subtitle Studio technical reference"
+      href="https://opensource.photozonegraphy.com/subtitle-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/subtitle-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Subtitle Editor | Sync SRT, WebVTT & Caption Video | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Edit SRT and WebVTT subtitles, sync timing, style captions and burn them into MP4 or WebM video for free in your browser. Export SRT, VTT or plain text."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/subtitle-studio/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Subtitle Studio showing timed subtitles on a mountain lake video"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Subtitle Editor | Sync SRT, WebVTT & Caption Video | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Edit SRT and WebVTT subtitles, sync timing, style captions and burn them into MP4 or WebM video for free in your browser. Export SRT, VTT or plain text."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/subtitle-studio/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Subtitle Studio",
+            "url": "https://opensource.photozonegraphy.com/subtitle-studio/",
+            "description": "Edit SRT and WebVTT subtitles, sync timing, style captions and burn them into MP4 or WebM video for free in your browser. Export SRT, VTT or plain text.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/subtitle-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "SRT and WebVTT editing",
+              "Subtitle timing shift and drift correction",
+              "Caption review",
+              "Script timing",
+              "Caption styling",
+              "Burned-in MP4 and WebM",
+              "Plain text export"
+            ],
+            "applicationSubCategory": "Video editing"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Subtitle Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/subtitle-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/subtitle-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/subtitle-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I add subtitles to a video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open your video, then import a UTF-8 SRT or WebVTT file. You can also type captions with Add here or paste a script in Sync. This editor uses your words and does not transcribe speech."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I fix subtitles that appear too early or late?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select a row to jump to it. Set its start and end in seconds or use the playhead buttons. To delay every caption by half a second, set Shift to 500 milliseconds in Sync. Adjust Timing scale if the gap grows over time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I change caption appearance?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Style, choose a preset or change font, size, outline and background. Drag vertically on the preview to move all captions. The editor wraps text to fit. For a permanent result, download a video with captions burned in."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert SRT to WebVTT without a video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Import your subtitle file, open Export and choose WebVTT, SRT or plain text. Timed exports include all captions. Styling, WebVTT positioning, cue identifiers and notes are omitted. TXT contains just the words."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does Needs review mean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This filter flags overlaps, empty captions, more than two typed lines, text outside the video and captions above 20 characters per second. These are editing suggestions. Review the actual video for readability and line wrapping."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my footage uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor processes files on your device. Only the optional website Cloud action sends a finished video. Use Chrome or Edge over HTTPS for video. Try H.264 MP4 or VP8 WebM. Codec support varies. Each video export covers up to 60 seconds. Subtitle files can contain up to 3,000 captions."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Subtitle Studio",
+                "item": "https://opensource.photozonegraphy.com/subtitle-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../video-reframe/vendor/media.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/subtitle-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/subtitle-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Subtitle Studio</h1>
+          <p>Write, time and style captions. Save a subtitle file or burn the words into your video.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open the editor.</noscript>
+      <section id="lm" aria-label="PhotoZone Subtitle Studio">
+        <div class="lm-bar">
+          <button class="primary" id="ss-open">Open video</button>
+          <input type="file" accept="video/*,.mp4,.mov,.webm,.m4v" hidden id="ss-file" />
+          <button id="ss-import">Import subtitles</button>
+          <input type="file" accept=".srt,.vtt,.txt,text/plain,text/vtt" hidden id="ss-sub" />
+          <button id="ss-example">Example</button>
+          <span id="ss-name">Drop a video or subtitles</span>
+          <div class="lm-gap"></div>
+          <button id="ss-undo">Undo</button>
+          <button id="ss-redo">Redo</button>
+        </div>
+        <div id="ss-work">
+          <div id="ss-left">
+            <div id="ss-stage">
+              <canvas id="ss-board" width="960" height="540" aria-label="Preview of video with captions"></canvas>
+              <span id="ss-badge"></span>
+            </div>
+            <div class="ss-row" id="ss-transport">
+              <div class="ss-row">
+                <button id="ss-play">Play</button>
+                <button id="ss-mute">Unmute</button>
+                <select id="ss-speed" aria-label="Preview playback speed">
+                  <option value=".5">0.5×</option>
+                  <option value=".75">0.75×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                </select>
+              </div>
+              <span id="ss-clock">00:00:00.000</span>
+              <button id="ss-hide" aria-pressed="false">Hide captions</button>
+            </div>
+            <div id="ss-timeline">
+              <div id="ss-film">
+                <canvas id="ss-band" width="1400" height="56"></canvas>
+                <i id="ss-needle"></i>
+                <input
+                  type="range"
+                  min="0"
+                  max="10000"
+                  value="0"
+                  id="ss-scrub"
+                  aria-label="Playhead in milliseconds"
+                />
+              </div>
+              <div class="ss-row">
+                <span id="ss-state">0 captions</span>
+                <span id="ss-duration"></span>
+              </div>
+            </div>
+            <div id="ss-report" class="ss-row">
+              <span id="ss-status" role="status">Choose a video or subtitle file.</span>
+              <progress id="ss-progress" hidden></progress>
+              <button id="ss-cancel" hidden>Cancel</button>
+            </div>
+          </div>
+          <aside id="ss-tools">
+            <div id="ss-tabs">
+              <button data-tab="0" aria-pressed="true">Edit</button>
+              <button data-tab="1" aria-pressed="false">Style</button>
+              <button data-tab="2" aria-pressed="false">Sync</button>
+              <button data-tab="3" aria-pressed="false">Export</button>
+            </div>
+            <section>
+              <div class="ss-row">
+                <h2 id="ss-title">Caption</h2>
+                <button class="primary" id="ss-add">+ Add here</button>
+              </div>
+              <label>
+                Caption text
+                <textarea
+                  id="ss-text"
+                  rows="3"
+                  maxlength="1000"
+                  dir="auto"
+                  placeholder="Type a caption…"
+                ></textarea>
+              </label>
+              <div class="ss-pair">
+                <label>
+                  Start (s)
+                  <input type="number" id="ss-start" min="0" step=".001" />
+                </label>
+                <label>
+                  End (s)
+                  <input type="number" id="ss-end" min="0" step=".001" />
+                </label>
+              </div>
+              <div class="ss-row">
+                <button id="ss-in">Start here</button>
+                <button id="ss-out">End here</button>
+              </div>
+              <div class="ss-row">
+                <button id="ss-back">−100 ms</button>
+                <button id="ss-forward">+100 ms</button>
+              </div>
+              <p id="ss-info"></p>
+              <div class="ss-row">
+                <button id="ss-split">Split here</button>
+                <button id="ss-merge">Merge next</button>
+              </div>
+              <div class="ss-row">
+                <button id="ss-preview">Play caption</button>
+                <button id="ss-remove">Delete</button>
+              </div>
+              <p>Select a row to seek. Place the playhead and text cursor before splitting.</p>
+            </section>
+            <section hidden>
+              <h2>Caption appearance</h2>
+              <label>
+                Preset
+                <select id="ss-preset">
+                  <option>Classic</option>
+                  <option>Documentary</option>
+                  <option>Yellow outline</option>
+                  <option>Minimal</option>
+                </select>
+              </label>
+              <div class="ss-pair">
+                <label>
+                  Typeface
+                  <select id="ss-font">
+                    <option value="sans-serif">Sans serif</option>
+                    <option value="serif">Serif</option>
+                    <option value="monospace">Monospace</option>
+                  </select>
+                </label>
+                <label>
+                  Weight
+                  <select id="ss-weight">
+                    <option value="700">Bold</option>
+                    <option value="400">Regular</option>
+                  </select>
+                </label>
+              </div>
+              <div class="ss-pair">
+                <label>
+                  Text color
+                  <input id="ss-color" type="color" value="#ffffff" />
+                </label>
+                <label>
+                  Background
+                  <input id="ss-bg" type="color" value="#090e18" />
+                </label>
+              </div>
+              <label>
+                Background opacity
+                <output id="ss-opacityVal"></output>
+                <input type="range" id="ss-opacity" min="0" max="100" value="78" />
+              </label>
+              <label>
+                Size
+                <output id="ss-sizeVal"></output>
+                <input type="range" id="ss-size" min="3" max="12" value="6" />
+              </label>
+              <label>
+                Vertical position
+                <output id="ss-positionVal"></output>
+                <input type="range" id="ss-position" min="0" max="100" value="90" />
+              </label>
+              <label>
+                Outline
+                <output id="ss-outlineVal"></output>
+                <input type="range" id="ss-outline" min="0" max="12" value="0" />
+              </label>
+              <p>Applies to the whole video. Downloaded subtitle files contain text and timing only.</p>
+            </section>
+            <section hidden>
+              <h2>Adjust all timings</h2>
+              <label>
+                Shift (milliseconds)
+                <input type="number" id="ss-offset" value="0" step="50" />
+              </label>
+              <label>
+                Timing scale (%)
+                <input id="ss-scale" type="number" value="100" min="1" max="500" step=".01" />
+              </label>
+              <button id="ss-apply">Apply to all</button>
+              <p>
+                Scale from time zero, then shift. Positive values delay captions. Negative timestamps are
+                rejected.
+              </p>
+              <h2>Start from a script</h2>
+              <label>
+                One caption per line
+                <textarea id="ss-script" rows="4" placeholder="Paste your script" dir="auto"></textarea>
+              </label>
+              <label>
+                Seconds per line
+                <input id="ss-seconds" type="number" min=".1" max="60" step=".1" value="3" />
+              </label>
+              <button id="ss-insert">Insert at playhead</button>
+            </section>
+            <section hidden>
+              <h2>Subtitle files</h2>
+              <div class="ss-row">
+                <button id="ss-srt">SRT</button>
+                <button id="ss-vtt">WebVTT</button>
+                <button id="ss-txt">TXT</button>
+              </div>
+              <p>Export the whole track. TXT omits timestamps.</p>
+              <h2>Burn captions into video</h2>
+              <div class="ss-pair">
+                <label>
+                  From (s)
+                  <input type="number" id="ss-from" min="0" value="0" step=".001" />
+                </label>
+                <label>
+                  To (s)
+                  <input type="number" id="ss-to" min="0" step=".001" />
+                </label>
+              </div>
+              <div class="ss-pair">
+                <label>
+                  Format
+                  <select id="ss-format">
+                    <option value="mp4">MP4</option>
+                    <option value="webm">WebM</option>
+                  </select>
+                </label>
+                <label>
+                  Max side
+                  <select id="ss-edge">
+                    <option>1920</option>
+                    <option>1280</option>
+                    <option>720</option>
+                    <option>480</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Sound
+                <select id="ss-audio">
+                  <option value="keep">Keep audio</option>
+                  <option value="mute">Mute</option>
+                </select>
+              </label>
+              <p>
+                Up to 60 seconds per export. Captions become part of the image. Preview visibility and sound
+                buttons do not affect export.
+              </p>
+              <button id="ss-download" class="primary">Download video</button>
+              <button id="ss-cloud" hidden>Save to Cloud</button>
+            </section>
+          </aside>
+        </div>
+        <div id="ss-lower">
+          <div class="ss-row">
+            <h2>Caption list</h2>
+            <input id="ss-search" type="search" aria-label="Search captions" placeholder="Search captions" />
+            <button id="ss-issues" aria-pressed="false">Needs review</button>
+            <button id="ss-clear">Clear captions</button>
+            <button id="ss-close">Close video</button>
+          </div>
+          <div id="ss-list"></div>
+          <div class="ss-row">
+            <button id="ss-prev">Previous</button>
+            <span id="ss-page"></span>
+            <button id="ss-next">Next</button>
+          </div>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I add subtitles to a video?</h2>
+          <p>
+            Open your video, then import a UTF-8 SRT or WebVTT file. You can also type captions with Add here or
+            paste a script in Sync. This editor uses your words and does not transcribe speech.
+          </p>
+        </div>
+        <div>
+          <h2>How do I fix subtitles that appear too early or late?</h2>
+          <p>
+            Select a row to jump to it. Set its start and end in seconds or use the playhead buttons. To delay
+            every caption by half a second, set Shift to 500 milliseconds in Sync. Adjust Timing scale if the gap
+            grows over time.
+          </p>
+        </div>
+        <div>
+          <h2>How do I change caption appearance?</h2>
+          <p>
+            In Style, choose a preset or change font, size, outline and background. Drag vertically on the preview
+            to move all captions. The editor wraps text to fit. For a permanent result, download a video with
+            captions burned in.
+          </p>
+        </div>
+        <div>
+          <h2>Can I convert SRT to WebVTT without a video?</h2>
+          <p>
+            Yes. Import your subtitle file, open Export and choose WebVTT, SRT or plain text. Timed exports
+            include all captions. Styling, WebVTT positioning, cue identifiers and notes are omitted. TXT contains
+            just the words.
+          </p>
+        </div>
+        <div>
+          <h2>What does Needs review mean?</h2>
+          <p>
+            This filter flags overlaps, empty captions, more than two typed lines, text outside the video and
+            captions above 20 characters per second. These are editing suggestions. Review the actual video for
+            readability and line wrapping.
+          </p>
+        </div>
+        <div>
+          <h2>Is my footage uploaded?</h2>
+          <p>
+            The editor processes files on your device. Only the optional website Cloud action sends a finished
+            video. Use Chrome or Edge over HTTPS for video. Try H.264 MP4 or VP8 WebM. Codec support varies. Each
+            video export covers up to 60 seconds. Subtitle files can contain up to 3,000 captions.
+          </p>
+        </div>
+        <div>
+          <h2>Open source by PhotoZone Graphy</h2>
+          <p>
+            Inspect the subtitle parser and rendering code, reproduce our export tests or host the editor
+            yourself. The
+            <a href="https://opensource.photozonegraphy.com/subtitle-studio/">standalone edition</a>
+            shares its browser engine with this site. Find the MIT-licensed code, test scripts and credits in the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/subtitle-studio">
+              Subtitle Studio repository folder
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>More production tools</h2>
+          <p>
+            Crop and animate a shot with
+            <a href="https://photozonegraphy.com/tools/video-reframe">Video Reframe Studio</a>
+            or save a single image with
+            <a href="https://photozonegraphy.com/tools/frame-extractor">Frame Extractor</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

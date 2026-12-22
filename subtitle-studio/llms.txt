@@ -1,0 +1,13 @@
+# PhotoZone Subtitle Studio
+
+Free, open-source subtitle editor and short video caption renderer. Users provide the script or existing captions. There is no automatic transcription.
+
+- Website https://photozonegraphy.com/tools/subtitle-studio
+- Standalone https://opensource.photozonegraphy.com/subtitle-studio/
+- Source, tests and licenses https://github.com/photozonegraphy-org/open-source/tree/main/subtitle-studio
+
+Import UTF-8 SRT, WebVTT or TXT, write captions by hand, paste a script with a fixed duration per line, or convert subtitle files without a video. Edit timing to the millisecond, shift all captions, correct timing drift, split and merge, search, undo and check overlaps or reading speed. Text files contain the full track. SRT and WebVTT preserve timing. TXT omits timing. Formatting, cue identifiers, notes and positions are discarded.
+
+Preview captions on local footage. Set text size, font, weight, outline, color, background opacity and vertical placement. Burn captions into MP4 or WebM with sound or mute. Export up to 60 seconds per video at a maximum long edge of 1920 pixels. Subtitle input supports up to 3000 cues and 2 MiB. Browser codec support varies. Use Chrome or Edge over HTTPS.
+
+Files are processed on the device. Only choosing Save to Cloud on the website sends the rendered video. Download work before leaving.

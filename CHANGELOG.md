@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Subtitle Studio
+
+Added a local SRT and WebVTT editor with script timing, overlap and reading speed checks, style controls and short captioned video exports.
+
 ## Unreleased — PhotoZone Video Reframe Studio
 
 Added animated video cropping with a draggable frame, six aspect ratios, pan and zoom keyframes, live output preview, trimming and MP4, WebM and still exports.

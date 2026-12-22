@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "subtitle-studio": ["Open video", "Time captions", "Style text", "Export video"],
     "video-reframe": ["Open clip", "Set a vertical crop", "Move with keyframes", "Save video"],
     "cinemagraph-maker": ["Open video", "Freeze a frame", "Paint motion", "Export loop"],
     "video-long-exposure": ["Open a clip", "Choose a range", "Blend trails", "Save a still"],
@@ -1180,6 +1181,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["subtitle-studio"] = () => {
+      const sun=rect(-13,-13,26,26,"#ffdb82",13);
+      scene=rect(40,6,250,112,"#91d4e6",4)
+        +g(sun,()=>at(200+t*6,62-6*t,1))
+        +'<path d="M40 75L112 26L164 71L188 52L290 88V118H40Z" fill="#285361"/>'
+        +rect(40,84,250,34,"#397f96",0)
+        +rect(75,80,180,26,"#102131",2)
+        +text(165,98,()=>t<2?"At first light":t<4?"the lake is still.":"A new day begins.",14,"#fff")
+        +rect(40,124,80,14,"#1b826a",2)+rect(124,124,80,14,"#2974a5",2)+rect(208,124,82,14,"#1b826a",2)
+        +g(rect(-1,0,3,24,"#182432",1),()=>at(40+Math.min(250,t*42),119,1))
+        +text(165,163,()=>t>4?"SRT · WebVTT · Video":"Sync subtitles",13);
+      route=[[0,52,131],[2,122,131,1],[3,165,95],[4,209,131,1],[6,169,161,1]];
     };
     features["video-reframe"] = () => {
       const x=()=>64+118*(.5-.5*Math.cos(t*1.05));
