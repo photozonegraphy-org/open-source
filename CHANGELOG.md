@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Email Signature Studio
+
+Added six email signature layouts, local logo cropping, rich clipboard, vCards and team ZIP export from CSV.
+
 ## Unreleased — PhotoZone DMARC Report Analyzer
 
 Added local DMARC aggregate report analysis, compressed imports, sender and alignment breakdowns and filtered exports.

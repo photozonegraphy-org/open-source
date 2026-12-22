@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Email Signature Maker for Gmail and Outlook | PhotoZone</title>
+    <meta
+      name="description"
+      content="Make a free email signature with a logo, photo and clickable links. Try six layouts, copy formatted HTML for Gmail or Outlook and create team signatures from CSV."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/email-signature-maker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Email Signature Studio technical reference"
+      href="https://opensource.photozonegraphy.com/email-signature-maker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/email-signature-maker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Email Signature Maker for Gmail and Outlook | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Make a free email signature with a logo, photo and clickable links. Try six layouts, copy formatted HTML for Gmail or Outlook and create team signatures from CSV."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/email-signature-maker/preview.png"
+    />
+    <meta property="og:image:alt" content="PhotoZone Email Signature Studio preview and contact fields" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Email Signature Maker for Gmail and Outlook | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Make a free email signature with a logo, photo and clickable links. Try six layouts, copy formatted HTML for Gmail or Outlook and create team signatures from CSV."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/email-signature-maker/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Email Signature Studio",
+            "url": "https://opensource.photozonegraphy.com/email-signature-maker/",
+            "description": "Make a free email signature with a logo, photo and clickable links. Try six layouts, copy formatted HTML for Gmail or Outlook and create team signatures from CSV.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/email-signature-maker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Six signature layouts",
+              "Logo crop and initials",
+              "Rich text and HTML clipboard",
+              "Mobile and dark paper previews",
+              "CSV team batches up to 100 people",
+              "HTML, plain text, vCard and project exports"
+            ],
+            "applicationSubCategory": "Email signatures",
+            "softwareRequirements": "Modern browser with JavaScript. Rich copy requires clipboard access."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Email Signature Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/email-signature-maker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/email-signature-maker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/email-signature-maker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make an email signature?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose New signature, add your contact details and select a design. Add a portrait, company logo or initials. Choose Copy signature in the Signature view, then paste into your email settings. Send yourself a test message before using it with clients."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use the signature in Gmail?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Gmail on desktop, open Settings, See all settings, General and Signature. Create a signature, paste the formatted version, choose the defaults for new messages and replies, then save. Gmail limits signatures to 10,000 characters. The editor shows the generated HTML length as a guide."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I add my signature to Outlook?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In new Outlook, open Settings, Accounts and Signatures. Choose the account and paste your signature into its editor. Save and check the defaults. Classic Outlook and other mail apps may arrange these controls differently."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is my photo missing after pasting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Some mail apps remove embedded images. Download your cropped PNG under Logo and insert it using the mail app’s image control. You can also provide a public HTTPS image URL. This editor uses initials in place of remote images. A recipient’s mail app can contact the image host or block the request."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make signatures for a team?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the sample CSV under Team. Keep the name and email columns and add optional fields as needed. Import up to 100 contacts, preview each person and download a ZIP containing an HTML signature, plain text and a vCard per contact. A selected image is shared by everyone in the batch."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files can I keep?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The project JSON includes your personal contact fields, design and selected cropped image or hosted URL. A saved crop is flattened and cannot restore the uncropped original. Team lists stay out of project files. Use HTML for formatted signatures, text for simple replies and vCard for importing contact details."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will every inbox look the same?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Fonts, image handling, spacing and dark mode depend on the recipient’s client. Mobile and Dark paper help you review layout and contrast. The preview uses a browser. Verify the result in your usual mail apps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where do my details go?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The generator processes contact details, images and CSV rows in this browser. The website includes shared analytics. Copying writes to your clipboard. Downloaded files contain personal information. Keep them private and use only logos and photos you have permission to share."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Email Signature Studio",
+                "item": "https://opensource.photozonegraphy.com/email-signature-maker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="../business-card-maker/vendor/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Email Signature Studio" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/email-signature-maker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/email-signature-maker">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Email Signature Studio</h1>
+          <p>Design a signature for yourself or create a matching set for your team.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Edited on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to design an email signature.</noscript>
+      <section id="lm" aria-label="Email signature studio">
+        <div class="es-bar">
+          <button id="es-empty">New signature</button>
+          <button id="es-example">Example</button>
+          <span class="lm-gap"></span>
+          <input type="file" id="es-json" hidden accept=".json" />
+          <button id="es-open">Open project</button>
+          <button id="es-save">Save project</button>
+        </div>
+        <div class="es-wrap">
+          <div class="es-editor">
+            <nav class="es-tabs" aria-label="Edit signature">
+              <button data-tab="contact">Contact</button>
+              <button data-tab="design">Design</button>
+              <button data-tab="logo">Logo</button>
+              <button data-tab="links">Links</button>
+              <button data-tab="team">Team</button>
+            </nav>
+            <section id="es-contact">
+              <h2>Contact details</h2>
+              <label>
+                Full name
+                <input
+                  id="es-name"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="300"
+                  placeholder="Your name"
+                />
+              </label>
+              <label>
+                Job title
+                <input id="es-role" type="text" autocomplete="off" spellcheck="false" maxlength="300" />
+              </label>
+              <label>
+                Company or studio
+                <input id="es-company" type="text" autocomplete="off" spellcheck="false" maxlength="300" />
+              </label>
+              <label>
+                Email
+                <input
+                  id="es-email"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="300"
+                  inputmode="email"
+                />
+              </label>
+              <label>
+                Phone
+                <input
+                  id="es-phone"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="300"
+                  inputmode="tel"
+                />
+              </label>
+              <label>
+                Website
+                <input
+                  id="es-website"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  maxlength="300"
+                  inputmode="url"
+                />
+              </label>
+              <label>
+                Location
+                <input id="es-location" type="text" autocomplete="off" spellcheck="false" maxlength="300" />
+              </label>
+              <button data-go="design">Choose a layout →</button>
+            </section>
+            <section id="es-design" hidden>
+              <h2>Layout</h2>
+              <div id="es-choices"></div>
+              <label>
+                Typeface
+                <select id="es-font"></select>
+              </label>
+              <label>
+                <span>
+                  Text size
+                  <output id="es-sizeval" for="es-size"></output>
+                </span>
+                <input id="es-size" type="range" min="11" max="19" value="14" />
+              </label>
+              <div class="es-colors">
+                <label>
+                  Accent
+                  <input id="es-accent" type="color" />
+                </label>
+                <label>
+                  Text
+                  <input id="es-ink" type="color" />
+                </label>
+                <label>
+                  Paper
+                  <input id="es-paper" type="color" />
+                </label>
+              </div>
+              <div id="es-palette"></div>
+              <label class="es-check">
+                <input type="checkbox" id="es-bold" />
+                Bold name
+              </label>
+              <label class="es-check">
+                <input type="checkbox" id="es-under" />
+                Underline links
+              </label>
+              <label class="es-check">
+                <input type="checkbox" id="es-rule" />
+                Divider on supported layouts
+              </label>
+              <label class="es-check">
+                <input type="checkbox" id="es-fill" />
+                Use paper color and padding
+              </label>
+              <button id="es-reset">Reset design</button>
+            </section>
+            <section id="es-logo" hidden>
+              <h2>Photo or company mark</h2>
+              <label>
+                Show
+                <select id="es-mark">
+                  <option value="initials">Initials</option>
+                  <option value="image">Local photo or logo</option>
+                  <option value="url">Hosted image</option>
+                  <option value="none">Text only</option>
+                </select>
+              </label>
+              <div id="es-remote" hidden>
+                <label>
+                  HTTPS image address
+                  <input
+                    id="es-remoteurl"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    maxlength="300"
+                    inputmode="url"
+                    placeholder="https://example.com/logo.png"
+                  />
+                </label>
+                <p>
+                  Use a square image you control. The preview uses initials. Opening the exported HTML or pasting
+                  it into a mail app can request the image from that host.
+                </p>
+              </div>
+              <input id="es-image" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden />
+              <button id="es-upload">Choose image</button>
+              <button id="es-delete" hidden>Remove</button>
+              <p>
+                Drop or paste a JPEG, PNG, WebP or AVIF. Up to 16 MiB and 32 megapixels. The crop is processed
+                locally.
+              </p>
+              <div id="es-crop" hidden>
+                <canvas
+                  id="es-canvas"
+                  width="240"
+                  height="240"
+                  aria-label="Drag to adjust the crop, or use the position sliders"
+                ></canvas>
+                <label>
+                  Image fit
+                  <select id="es-fit">
+                    <option value="cover">Fill square</option>
+                    <option value="contain">Fit whole logo</option>
+                  </select>
+                </label>
+                <label>
+                  <span>
+                    Zoom
+                    <output id="es-zoomval" for="es-zoom"></output>
+                  </span>
+                  <input id="es-zoom" type="range" min="100" max="300" value="100" />
+                </label>
+                <label>
+                  <span>
+                    Horizontal
+                    <output id="es-xval" for="es-x"></output>
+                  </span>
+                  <input id="es-x" type="range" min="0" max="100" value="50" />
+                </label>
+                <label>
+                  <span>
+                    Vertical
+                    <output id="es-yval" for="es-y"></output>
+                  </span>
+                  <input id="es-y" type="range" min="0" max="100" value="50" />
+                </label>
+                <label class="es-check">
+                  <input type="checkbox" id="es-circle" />
+                  Circular crop
+                </label>
+                <button id="es-center">Reset crop</button>
+                <button id="es-png">Download PNG</button>
+              </div>
+              <label>
+                <span>
+                  Mark size
+                  <output id="es-logoSizeval" for="es-logoSize"></output>
+                </span>
+                <input id="es-logoSize" type="range" min="40" max="120" value="76" />
+              </label>
+            </section>
+            <section id="es-links" hidden>
+              <h2>Profiles and action</h2>
+              <label>
+                LinkedIn URL
+                <input id="es-linkedin" type="text" autocomplete="off" spellcheck="false" maxlength="300" />
+              </label>
+              <label>
+                Instagram URL
+                <input id="es-instagram" type="text" autocomplete="off" spellcheck="false" maxlength="300" />
+              </label>
+              <label>
+                Portfolio URL
+                <input id="es-portfolio" type="text" autocomplete="off" spellcheck="false" maxlength="300" />
+              </label>
+              <label>
+                Button label
+                <input id="es-cta" type="text" autocomplete="off" spellcheck="false" maxlength="300" />
+              </label>
+              <label>
+                Button URL
+                <input id="es-link" type="text" autocomplete="off" spellcheck="false" maxlength="300" />
+              </label>
+              <label>
+                Footer note
+                <textarea
+                  id="es-note"
+                  rows="3"
+                  maxlength="500"
+                  placeholder="Office hours or a short disclaimer"
+                ></textarea>
+              </label>
+              <p>Links use HTTPS. Clear both button fields to remove the call to action.</p>
+            </section>
+            <section id="es-team" hidden>
+              <h2>Team signatures</h2>
+              <p>
+                Import up to 100 contacts as a UTF-8 CSV. Use the sample’s headings. Only name and email are
+                required. All personal fields and links come from the file.
+              </p>
+              <div class="es-inline">
+                <button id="es-sample">Sample CSV</button>
+                <button id="es-import" class="primary">Open CSV</button>
+              </div>
+              <input type="file" id="es-csv" accept=".csv,text/csv" hidden />
+              <div id="es-batch" hidden>
+                <label>
+                  Preview contact
+                  <select id="es-person"></select>
+                </label>
+                <p id="es-count"></p>
+                <button id="es-zip" class="primary">Download team ZIP</button>
+                <button id="es-forget">Clear list</button>
+              </div>
+              <p>
+                A shared logo appears on every signature. Choose initials for a different mark per person. Each
+                contact gets HTML, text and a vCard. Team records stay out of project files.
+              </p>
+            </section>
+          </div>
+          <div class="es-preview">
+            <div class="es-inline es-heading">
+              <h2>Live preview</h2>
+              <span class="lm-gap"></span>
+              <button id="es-mobile">Mobile</button>
+              <button id="es-dark">Dark paper</button>
+              <button id="es-hide">Hide images</button>
+            </div>
+            <div id="es-board">
+              <div id="es-letter">
+                <div class="es-mail">
+                  <span>New message</span>
+                  <span id="es-width">Desktop</span>
+                </div>
+                <div class="es-content">
+                  <div class="es-mail">To &nbsp; client@example.com</div>
+                  <div class="es-body">
+                    Thanks for getting in touch.
+                    <br />
+                    Best wishes,
+                  </div>
+                  <iframe
+                    title="Signature preview"
+                    id="es-frame"
+                    sandbox="allow-same-origin"
+                    tabindex="-1"
+                    referrerpolicy="no-referrer"
+                  ></iframe>
+                  <pre id="es-plain" hidden></pre>
+                  <div id="es-invalid" hidden></div>
+                </div>
+              </div>
+            </div>
+            <div class="es-inline es-meta">
+              <button data-view="rich">Signature</button>
+              <button data-view="text">Plain text</button>
+              <button data-view="code">HTML</button>
+              <span class="lm-gap"></span>
+              <span id="es-info"></span>
+            </div>
+            <div id="es-warn" hidden></div>
+            <div class="es-inline es-actions">
+              <button id="es-copy" class="primary">Copy signature</button>
+              <button id="es-copytext">Copy text</button>
+              <span class="lm-gap"></span>
+              <select id="es-format" aria-label="Download format">
+                <option value="html">HTML</option>
+                <option value="txt">Plain text</option>
+                <option value="vcf">vCard</option>
+              </select>
+              <button id="es-download">Download</button>
+            </div>
+            <p id="es-status" role="status"></p>
+            <details>
+              <summary>Install in Gmail or Outlook</summary>
+              <p>
+                Copy the signature and paste it into your mail app’s signature editor. In Gmail use Settings → See
+                all settings → General → Signature. In new Outlook use Settings → Accounts → Signatures. Choose
+                defaults, save and send yourself a test email.
+              </p>
+              <p>
+                Mail apps may strip embedded images or alter spacing and colors. Insert your downloaded PNG in the
+                mail app if needed. Dark paper is a contrast preview. Each app handles dark mode differently.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I make an email signature?</h2>
+          <p>
+            Choose New signature, add your contact details and select a design. Add a portrait, company logo or
+            initials. Choose Copy signature in the Signature view, then paste into your email settings. Send
+            yourself a test message before using it with clients.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use the signature in Gmail?</h2>
+          <p>
+            In Gmail on desktop, open Settings, See all settings, General and Signature. Create a signature, paste
+            the formatted version, choose the defaults for new messages and replies, then save. Gmail limits
+            signatures to 10,000 characters. The editor shows the generated HTML length as a guide.
+          </p>
+        </div>
+        <div>
+          <h2>How do I add my signature to Outlook?</h2>
+          <p>
+            In new Outlook, open Settings, Accounts and Signatures. Choose the account and paste your signature
+            into its editor. Save and check the defaults. Classic Outlook and other mail apps may arrange these
+            controls differently.
+          </p>
+        </div>
+        <div>
+          <h2>Why is my photo missing after pasting?</h2>
+          <p>
+            Some mail apps remove embedded images. Download your cropped PNG under Logo and insert it using the
+            mail app’s image control. You can also provide a public HTTPS image URL. This editor uses initials in
+            place of remote images. A recipient’s mail app can contact the image host or block the request.
+          </p>
+        </div>
+        <div>
+          <h2>Can I make signatures for a team?</h2>
+          <p>
+            Download the sample CSV under Team. Keep the name and email columns and add optional fields as needed.
+            Import up to 100 contacts, preview each person and download a ZIP containing an HTML signature, plain
+            text and a vCard per contact. A selected image is shared by everyone in the batch.
+          </p>
+        </div>
+        <div>
+          <h2>Which files can I keep?</h2>
+          <p>
+            The project JSON includes your personal contact fields, design and selected cropped image or hosted
+            URL. A saved crop is flattened and cannot restore the uncropped original. Team lists stay out of
+            project files. Use HTML for formatted signatures, text for simple replies and vCard for importing
+            contact details.
+          </p>
+        </div>
+        <div>
+          <h2>Will every inbox look the same?</h2>
+          <p>
+            Fonts, image handling, spacing and dark mode depend on the recipient’s client. Mobile and Dark paper
+            help you review layout and contrast. The preview uses a browser. Verify the result in your usual mail
+            apps.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my details go?</h2>
+          <p>
+            The generator processes contact details, images and CSV rows in this browser. The website includes
+            shared analytics. Copying writes to your clipboard. Downloaded files contain personal information.
+            Keep them private and use only logos and photos you have permission to share.
+          </p>
+        </div>
+        <div>
+          <h2>Installation guides</h2>
+          <p>
+            See the official
+            <a href="https://support.google.com/mail/answer/8395?hl=en">Gmail signature instructions</a>
+            and
+            <a
+              href="https://support.microsoft.com/en-us/outlook/mail/how-to-add-and-change-an-email-signature-in-outlook"
+            >
+              Outlook signature instructions
+            </a>
+            . For a printed version of your details try
+            <a href="https://photozonegraphy.com/tools/business-card-maker">Business Card Studio</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source email signature editor</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/email-signature-maker/">standalone editor</a>
+            or review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/email-signature-maker">
+              HTML templates, contact file generator, tests and licenses
+            </a>
+            . You can host the editor with the shared assets in the PhotoZone repository.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

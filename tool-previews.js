@@ -105,6 +105,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "static-site-checker": ["Open ZIP", "Check paths", "Review links", "Export sitemap"],
     "mail-server": ["Choose a host", "Check DNS", "Start Mox", "Verify mail"],
     "dmarc-analyzer": ["Open XML", "Read senders", "Review alignment", "Export results"],
+    "email-signature-maker": ["Add details", "Choose layout", "Style logo", "Copy signature"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1268,6 +1269,16 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
           +g(rect(0,0,width,10,["#00745c","#2868a2","#477491"][i],3),()=>"translate(93 "+(37+i*32)+") scale("+Math.min(1,Math.max(.01,(t-i*.55)*.9))+" 1)")).join("")
         +text(165,158,()=>t<2?"Read mail reports":t<4?"Compare alignment":"Review failed sources",13);
       route=[[0,53,43],[1,101,41,1],[2,219,69],[3,190,105,1],[5,269,42,1],[6,168,151,1]];
+    };
+    features["email-signature-maker"] = () => {
+      scene=rect(26,9,278,130,"#ebf1f6",7)+rect(39,19,252,108,"#fff",5)
+       +rect(52,29,99,5,"#d5dfe9",2)+rect(52,41,210,4,"#dee6ee",2)
+       +g(rect(54,63,46,46,"#166456",4)+text(77,92,"ME",14,"#ffffff"),()=>at(0,0,Math.min(1,t*2)))
+       +rect(113,59,2,55,"#166456",0)
+       +[98,126,114,76].map((w,i)=>g(rect(0,0,w,i===0?7:4,i===0?"#193249":i===1?"#166456":"#7991a4",2),()=>"translate(128 "+(62+i*13)+") scale("+Math.min(1,Math.max(.001,t*1.2-i*.45))+" 1)")).join("")
+       +g(rect(125,102,82,15,"#166456",3)+text(166,113,"Book a call",10,"#ffffff"),()=>at(0,0,t>3?1:0))
+       +text(165,158,()=>t<2?"Add your details":t<4?"Style your signature":"Copy into email",13);
+      route=[[0,50,110],[1,79,82,1],[2,150,61],[3,171,110,1],[4,232,62],[6,221,152,1]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

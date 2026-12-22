@@ -1,0 +1,5 @@
+# PhotoZone Email Signature Studio
+Free HTML email signature generator with six layouts, seven font stacks, image cropping, contact links, initials, rich clipboard, vCard and CSV team exports for up to 100 people. Browser previews and local processing. Mail clients may change styling or strip embedded images.
+- [Standalone](https://opensource.photozonegraphy.com/email-signature-maker/)
+- [Website](https://photozonegraphy.com/tools/email-signature-maker)
+- [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/email-signature-maker)
