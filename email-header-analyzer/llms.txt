@@ -1,0 +1,9 @@
+# PhotoZone Email Header Analyzer
+
+- [Standalone](https://opensource.photozonegraphy.com/email-header-analyzer/)
+- [Website](https://photozonegraphy.com/tools/email-header-analyzer)
+- [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/email-header-analyzer)
+
+Free browser-based email header inspector. Paste original email headers or import an EML or TXT file. Compare From, Reply-To and Return-Path domains, select separate reported SPF, DKIM, DMARC and ARC results, search fields and examine recorded delivery hops and delays in UTC. Header limit 256 KiB. The downloadable JSON summary omits raw fields and addresses.
+
+The tool works locally and does not connect to a mailbox or authenticate a sender. Pasted results may be forged. Verify unexpected requests through an independent channel. Avoid sharing raw messages, links or account access codes.

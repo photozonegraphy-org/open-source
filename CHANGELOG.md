@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Email Header Analyzer
+
+Added an Email Header Analyzer with local EML import, reported authentication results, sender comparisons and a delivery timeline.
+
 ## Unreleased — PhotoZone Link & QR Checker
 
 Added a local link and QR checker with hostname comparison, nested URL inspection and warnings about misleading addresses.

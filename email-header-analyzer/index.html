@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Email Header Analyzer for SPF, DKIM and DMARC | PhotoZone</title>
+    <meta
+      name="description"
+      content="Analyze email headers and EML files locally. Compare sender and reply domains, read reported SPF, DKIM and DMARC results and trace delivery delays."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/email-header-analyzer/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Email Header Analyzer technical reference"
+      href="https://opensource.photozonegraphy.com/email-header-analyzer/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/email-header-analyzer/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Email Header Analyzer for SPF, DKIM and DMARC | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Analyze email headers and EML files locally. Compare sender and reply domains, read reported SPF, DKIM and DMARC results and trace delivery delays."
+    />
+    <meta
+      property="og:image"
+      content="https://opensource.photozonegraphy.com/email-header-analyzer/preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Email Header Analyzer with a sender comparison and reported authentication results"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Email Header Analyzer for SPF, DKIM and DMARC | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Analyze email headers and EML files locally. Compare sender and reply domains, read reported SPF, DKIM and DMARC results and trace delivery delays."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/email-header-analyzer/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Email Header Analyzer",
+            "url": "https://opensource.photozonegraphy.com/email-header-analyzer/",
+            "description": "Analyze email headers and EML files locally. Compare sender and reply domains, read reported SPF, DKIM and DMARC results and trace delivery delays.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/email-header-analyzer/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Local EML and TXT import",
+              "Reported SPF, DKIM, DMARC and ARC outcomes",
+              "Sender and reply domain comparison",
+              "Received timeline with UTC timestamps",
+              "Searchable header fields",
+              "Summary JSON without raw headers"
+            ],
+            "applicationSubCategory": "Email header inspection",
+            "softwareRequirements": "Modern browser with JavaScript."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Email Header Analyzer",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/email-header-analyzer",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/email-header-analyzer/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/email-header-analyzer/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I find the original headers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Gmail on a computer, open the message, choose More and then Show original. Paste the header block above the first blank line, or upload the saved EML. Other mail apps may call this View source or Message details."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does this verify SPF, DKIM or DMARC?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The analyzer reads results already recorded in Authentication-Results. SPF relates to the sending system and an envelope identity. DKIM concerns a domain signature. DMARC uses alignment with the visible From domain. This page does not query DNS, validate signatures or authenticate the sender."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which authentication report should I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose the service your receiving provider identifies as its own. Fields may be supplied by an untrusted party. Reports stay separate because different servers can see different conditions. A missing result is unknown."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do From and Reply-To differ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The visible author and the address used for replies can have different domains. This is common for mailing lists and help desks. Check unexpected payment or sign-in requests through an independent channel."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can headers show where delivery slowed down?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The Delivery tab reads Received fields in reverse order. Compare the UTC timestamps and the gaps between adjacent hops. Clocks can differ and earlier entries can be forged. This is a reconstruction of the recorded route."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is my email uploaded or stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Processing happens in this browser. The checker reads a limited prefix of an EML or TXT file and analyzes up to 256 KiB of headers. It ignores message content after the first blank line and keeps no history. The optional JSON summary omits raw header values."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Email Header Analyzer",
+                "item": "https://opensource.photozonegraphy.com/email-header-analyzer/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../eml-viewer/vendor/postal-mime.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Email Header Analyzer" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/email-header-analyzer">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/email-header-analyzer">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Email Header Analyzer</h1>
+          <p>Compare sender domains, review authentication results and trace delivery delays.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <section id="lm" aria-label="Email header analyzer" data-track="Email header analyzer">
+        <div class="eh-input">
+          <div class="lm-row">
+            <h2>Message source</h2>
+            <span class="lm-gap"></span>
+            <button id="eh-sample">Example</button>
+            <button id="eh-clear">Clear</button>
+          </div>
+          <div id="eh-drop">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <rect x="2" y="6" width="28" height="20" rx="3" />
+              <path d="m3 8 13 10L29 8" />
+            </svg>
+            <div>
+              <strong>Drop an EML or TXT file</strong>
+              <small>Only the header block is analyzed</small>
+            </div>
+            <button id="eh-open">Choose file</button>
+            <input
+              id="eh-file"
+              type="file"
+              accept=".eml,.txt,message/rfc822,text/plain"
+              aria-label="Message file"
+              hidden
+            />
+          </div>
+          <label for="eh-raw">Or paste original headers</label>
+          <textarea
+            id="eh-raw"
+            rows="11"
+            dir="ltr"
+            placeholder="From: …&#10;Received: …&#10;Authentication-Results: …"
+            translate="no"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          ></textarea>
+          <label for="eh-expected">
+            Expected sender domain
+            <span>Optional</span>
+          </label>
+          <input
+            type="text"
+            id="eh-expected"
+            dir="ltr"
+            placeholder="studio.example"
+            autocomplete="off"
+            spellcheck="false"
+            autocapitalize="off"
+          />
+          <button id="eh-run" class="primary">Analyze headers</button>
+          <div id="eh-status" role="status">Loading analyzer…</div>
+        </div>
+        <div class="eh-view">
+          <div class="eh-tabs" role="group" aria-label="Report section">
+            <button data-tab="overview" aria-pressed="true">Overview</button>
+            <button data-tab="route" aria-pressed="false">Delivery</button>
+            <button data-tab="fields" aria-pressed="false">Fields</button>
+          </div>
+          <div class="eh-pad">
+            <div id="eh-empty" hidden>
+              <h2>Inspect a message</h2>
+              <p>
+                Open the original message source in your mail app. Copy the headers above the first empty line or
+                save the message as an EML file.
+              </p>
+            </div>
+            <div id="eh-report">
+              <div id="eh-overview">
+                <div class="lm-row">
+                  <h2>Reported checks</h2>
+                  <span class="lm-gap"></span>
+                  <label class="eh-picker">
+                    Source
+                    <select id="eh-source"></select>
+                  </label>
+                </div>
+                <div id="eh-checks"></div>
+                <div class="eh-caution">
+                  These results come from the supplied text. Confirm the reporting service with your mail
+                  provider. Even a pass cannot establish that a message is safe.
+                </div>
+                <h3>Domain comparison</h3>
+                <dl id="eh-domains"></dl>
+                <h3>Review notes</h3>
+                <div id="eh-notes"></div>
+              </div>
+              <div id="eh-route" hidden>
+                <h2>Delivery timeline</h2>
+                <p>
+                  Oldest recorded hop first, in reverse header order. Times are shown in UTC. Each interval
+                  compares adjacent server timestamps.
+                </p>
+                <div id="eh-hops"></div>
+              </div>
+              <div id="eh-fields" hidden>
+                <h2>Original fields</h2>
+                <label for="eh-filter">Search header names or values</label>
+                <input
+                  id="eh-filter"
+                  type="text"
+                  placeholder="Received, Reply-To, Message-ID…"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <small id="eh-count" role="status"></small>
+                <div id="eh-list" translate="no"></div>
+              </div>
+              <div class="eh-end">
+                <button id="eh-save">Download summary</button>
+                <small>
+                  JSON includes counts, reported outcomes and review labels. Addresses and original values are
+                  omitted.
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to inspect email headers locally.</noscript>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I find the original headers?</h2>
+          <p>
+            In Gmail on a computer, open the message, choose More and then Show original. Paste the header block
+            above the first blank line, or upload the saved EML. Other mail apps may call this View source or
+            Message details.
+          </p>
+        </div>
+        <div>
+          <h2>Does this verify SPF, DKIM or DMARC?</h2>
+          <p>
+            The analyzer reads results already recorded in Authentication-Results. SPF relates to the sending
+            system and an envelope identity. DKIM concerns a domain signature. DMARC uses alignment with the
+            visible From domain. This page does not query DNS, validate signatures or authenticate the sender.
+          </p>
+        </div>
+        <div>
+          <h2>Which authentication report should I use?</h2>
+          <p>
+            Choose the service your receiving provider identifies as its own. Fields may be supplied by an
+            untrusted party. Reports stay separate because different servers can see different conditions. A
+            missing result is unknown.
+          </p>
+        </div>
+        <div>
+          <h2>Why do From and Reply-To differ?</h2>
+          <p>
+            The visible author and the address used for replies can have different domains. This is common for
+            mailing lists and help desks. Check unexpected payment or sign-in requests through an independent
+            channel.
+          </p>
+        </div>
+        <div>
+          <h2>Can headers show where delivery slowed down?</h2>
+          <p>
+            The Delivery tab reads Received fields in reverse order. Compare the UTC timestamps and the gaps
+            between adjacent hops. Clocks can differ and earlier entries can be forged. This is a reconstruction
+            of the recorded route.
+          </p>
+        </div>
+        <div>
+          <h2>Is my email uploaded or stored?</h2>
+          <p>
+            Processing happens in this browser. The checker reads a limited prefix of an EML or TXT file and
+            analyzes up to 256 KiB of headers. It ignores message content after the first blank line and keeps no
+            history. The optional JSON summary omits raw header values.
+          </p>
+        </div>
+        <div>
+          <h2>How to read the evidence</h2>
+          <p>
+            See
+            <a href="https://support.google.com/mail/answer/29436?hl=en">Gmail’s header guide</a>
+            , the
+            <a href="https://www.rfc-editor.org/rfc/rfc8601.html">Authentication-Results standard</a>
+            and the
+            <a href="https://www.rfc-editor.org/rfc/rfc5321.html#section-4.4">SMTP trace rules</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source email tools</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/email-header-analyzer/">standalone edition</a>
+            or review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/email-header-analyzer">
+              source, tests and licenses
+            </a>
+            . Read full messages in
+            <a href="https://photozonegraphy.com/tools/eml-viewer">EML Viewer</a>
+            or inspect aggregate XML in
+            <a href="https://photozonegraphy.com/tools/dmarc-analyzer">DMARC Report Analyzer</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

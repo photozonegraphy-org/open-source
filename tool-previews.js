@@ -114,6 +114,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "time-tracker": ["Start timer", "Log work", "Review hours", "Draft invoice"],
     "password-generator": ["Pick a format", "Adjust rules", "Generate", "Copy and clear"],
     "link-checker": ["Paste a link", "Read host", "Compare", "Review warnings"],
+    "email-header-analyzer": ["Open email", "Compare domains", "Read results", "Trace delivery"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1363,6 +1364,13 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +text(165,107,()=>t<1.3?"Inspect":t<3.6?"other.test":"Domain mismatch",17,"#fff")
        +text(165,158,()=>t<1.3?"Paste a suspicious link":t<3.6?"Find the actual hostname":"Review before signing in",13);
       route=[[0,52,41],[1,259,37],[1.3,178,98,1],[3.5,175,82,1],[5,211,104],[6,240,86]];
+    };
+    features["email-header-analyzer"] = () => {
+      scene=rect(20,9,290,130,"#edf3f7",7)+rect(32,20,266,32,"#143248",4)
+       +text(165,41,()=>t<1?"Open message.eml":t<4?"From   studio.example":"Delivery timeline",13,"#fff")
+       +["SPF","DKIM","DMARC"].map((label,i)=>g(rect(0,0,80,55,"#fff",4)+text(40,21,()=>t<4?label:"Hop "+(i+1),12,"#445461")+text(40,42,()=>t<1.3+i*.65?"—":t<4?i===2?"Fail":"Pass":["09:02","09:04","09:05"][i],13,i===2&&t<4?"#ae3225":"#09614b"),()=>at(35+90*i,64,1))).join("")
+       +text(165,158,()=>t<1?"Read email headers":t<4?"Inspect reported checks":"Compare server times",13);
+      route=[[0,50,38],[1,200,35,1],[2,74,94],[3,247,98,1],[4,196,32,1],[5,160,108],[6,271,105]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)
