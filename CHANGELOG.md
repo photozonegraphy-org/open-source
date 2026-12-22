@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Mail Server
+
+Added a downloadable Mox mail lab and custom-domain setup with preflight checks and a separate public activation step.
+
 ## Unreleased — PhotoZone Halftone Studio
 
 Added live halftone screening, custom angles and ink colors, separate vector plates and raster exports.

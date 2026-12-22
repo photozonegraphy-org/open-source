@@ -103,6 +103,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
     "static-site-checker": ["Open ZIP", "Check paths", "Review links", "Export sitemap"],
+    "mail-server": ["Choose a host", "Check DNS", "Start Mox", "Verify mail"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1246,6 +1247,17 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         +g(rect(14,135,301,3,teal,1),()=>at(0,0,Math.min(1,t/3)))
         +text(165,161,()=>t<2?"Check local links":t<4?"Locate missing files":"Export sitemap.xml",13);
       route=[[0,48,30],[1,181,27],[2,244,85,1],[3,94,89],[4.2,236,89,1],[6,181,157,1]];
+    };
+    features["mail-server"] = () => {
+      const envelope=rect(-19,-13,38,26,"#ffffff",4)+path("M-17 -10 L0 2 L17 -10","#05735d",2,"none");
+      scene=rect(21,15,288,119,"#eaf3f7",8)
+        +path("M53 75H278","#7197a8",2,"none")
+        +rect(35,53,49,44,"#31546a",6)+rect(246,53,49,44,"#31546a",6)
+        +rect(128,32,74,86,"#006c55",8)
+        +[0,1,2].map(i=>rect(139,45+i*23,52,14,"#dff7ee",2)+rect(146,50+i*23,8,4,"#008167",2)).join("")
+        +g(envelope,()=>at(59+211*Math.min(1,Math.max(0,(t-1)/3.5)),75-17*Math.sin(Math.PI*Math.min(1,Math.max(0,(t-1)/3.5))),1))
+        +text(165,159,()=>t<1.5?"Set up a mailbox":t<3.5?"Test SMTP delivery":"Check the IMAP inbox",13);
+      route=[[0,84,118],[1,57,81,1],[2,131,89],[3,181,57],[4,266,82,1],[6,192,154,1]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

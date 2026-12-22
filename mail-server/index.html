@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Self-Hosted Email Server Setup and Local Mail Lab | PhotoZone</title>
+    <meta
+      name="description"
+      content="Test SMTP, IMAP and webmail locally or prepare a self-hosted email server for your custom domain. Download a Linux setup kit with DNS and port checks."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/mail-server/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Mail Server technical reference"
+      href="https://opensource.photozonegraphy.com/mail-server/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/mail-server/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Self-Hosted Email Server Setup and Local Mail Lab | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Test SMTP, IMAP and webmail locally or prepare a self-hosted email server for your custom domain. Download a Linux setup kit with DNS and port checks."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/mail-server/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Mail Server mail lab and domain setup" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Self-Hosted Email Server Setup and Local Mail Lab | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Test SMTP, IMAP and webmail locally or prepare a self-hosted email server for your custom domain. Download a Linux setup kit with DNS and port checks."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/mail-server/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Mail Server",
+            "url": "https://opensource.photozonegraphy.com/mail-server/",
+            "description": "Test SMTP, IMAP and webmail locally or prepare a self-hosted email server for your custom domain. Download a Linux setup kit with DNS and port checks.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Linux, Windows with WSL 2 for the local lab",
+            "image": "https://opensource.photozonegraphy.com/mail-server/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Loopback mail lab",
+              "SMTP submission and IMAP delivery test",
+              "Webmail availability check",
+              "Custom domain and IPv4 planning",
+              "Host and DNS preflight",
+              "Separate service activation"
+            ],
+            "applicationSubCategory": "Email hosting",
+            "softwareRequirements": "Ubuntu 24.04 or newer, Python 3.12+, Linux x86-64 or ARM64"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Mail Server",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/mail-server",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/mail-server/LICENSE",
+            "programmingLanguage": ["JavaScript", "Python"],
+            "url": "https://opensource.photozonegraphy.com/mail-server/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I host email on my own computer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, when the machine and network support it. This browser tool creates a ZIP with a Python launcher, setup plan and instructions. Your device runs Mox after you start the kit. Closing this page has no effect on the running server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I try webmail before changing DNS?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start the local lab on Ubuntu 24.04 or newer. Windows users can use Ubuntu in WSL 2. The temporary server binds to IPv4 loopback. A synthetic email passes through authenticated SMTP submission and IMAP. Once the webmail check passes, open the local link in the terminal. Test messages stay on that server."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does a public mailbox require?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use a dedicated always-on Ubuntu system with systemd, Python 3.12+, sudo, dnsutils and iproute2. The kit targets Linux x86-64 and ARM64 with one global-scope IPv4 interface. You need your own unused mail domain, static public IPv4, matching A and PTR records and inbound and outbound TCP 25. Behind a router you also need control of forwarding with source addresses preserved."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if my internet provider blocks port 25?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the local lab or choose an eligible server or managed email host. Changing the submission port cannot make other mail servers deliver to a blocked port. This kit does not configure an external relay or a tunnel for SMTP."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I protect my domain and existing email?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The on-device checks look for MX and SPF records before setup. Keep current services intact. This kit is for new installations. Review DNS at the authoritative provider, reserve MX for the final step, use the public DKIM values generated by Mox and verify SPF and DMARC. Keep configuration, credentials, keys, setup logs and backups private."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a successful setup guarantee delivery?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Test with another mailbox you own, check the TLS certificate and authentication headers, and monitor your queue and reputation. Public hosting requires ongoing updates, abuse prevention, uptime and tested backups. Local success cannot establish external reachability or inbox placement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What leaves my device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The generator builds the ZIP in this tab without submitting your form to a mail service. The website includes shared analytics. When started, setup downloads Go and Mox dependencies and verifies the toolchain digest. Public setup also performs DNS and connectivity checks. The mail server contacts external services to operate."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I stop the server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For a lab, press Ctrl+C in its terminal. A normal exit removes the temporary mailbox. A public service is persistent. Follow START.txt for service shutdown and protect the existing mail data before migration or recovery."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Mail Server",
+                "item": "https://opensource.photozonegraphy.com/mail-server/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../business-card-maker/vendor/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./kit.js?v=2"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Mail Server" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/mail-server">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/mail-server">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Mail Server</h1>
+          <p>Try a local inbox or prepare your own Linux mail server for a custom domain.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Local trial by default
+        </small>
+      </div>
+      <noscript>Enable JavaScript to prepare the server kit.</noscript>
+      <section id="lm" aria-label="Mail server setup">
+        <div class="mx-top">
+          <div class="mx-switch" aria-label="Server mode">
+            <button data-mode="lab" aria-pressed="true">Local mail lab</button>
+            <button data-mode="public" aria-pressed="false">Custom domain</button>
+          </div>
+          <span class="lm-gap"></span>
+          <a href="#guide">Requirements</a>
+          <button id="mx-reset">Reset</button>
+        </div>
+        <div class="mx-split">
+          <div class="mx-config">
+            <div id="mx-lab">
+              <h2>Try a real inbox on this computer</h2>
+              <p>
+                Start a temporary Mox server. A test message travels from SMTP submission to your IMAP inbox. You
+                can then send test mail in webmail.
+              </p>
+              <ol class="mx-steps">
+                <li>
+                  <strong>Choose your system</strong>
+                  <label>
+                    <span>Run the lab on</span>
+                    <select id="mx-os">
+                      <option value="linux">Ubuntu 24.04 or newer</option>
+                      <option value="windows">Windows with Ubuntu in WSL 2</option>
+                    </select>
+                  </label>
+                  <p id="mx-osinfo"></p>
+                  <a
+                    id="mx-wsl"
+                    hidden
+                    href="https://learn.microsoft.com/en-us/windows/wsl/install"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Install WSL and Ubuntu ↗
+                  </a>
+                </li>
+                <li>
+                  <strong>Download and extract the kit</strong>
+                  <p>
+                    Review the Python source. Start as a regular user and type
+                    <b>yes</b>
+                    to fetch Go and build Mox. Allow several minutes and 3 GiB of free build space.
+                  </p>
+                </li>
+                <li>
+                  <strong>Wait for the delivery check</strong>
+                  <p>
+                    The terminal prints the local webmail address and disposable login after a successful test.
+                    Ctrl+C closes the server and discards the session.
+                  </p>
+                </li>
+              </ol>
+              <div class="mx-note">
+                Use test data on a trusted single-user device. The lab uses known test credentials. Never expose
+                it to a network.
+              </div>
+            </div>
+            <div id="mx-public" hidden>
+              <h2>Set up a new mail domain</h2>
+              <p>
+                For a dedicated Ubuntu 24.04+ systemd host. Keep existing mail and DNS intact. This setup stops if
+                it detects existing MX or SPF records.
+              </p>
+              <div class="mx-fields">
+                <label>
+                  Domain
+                  <input
+                    id="mx-domain"
+                    placeholder="yourdomain.com"
+                    maxlength="232"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                </label>
+                <label>
+                  Server label
+                  <input id="mx-label" value="mail" maxlength="63" autocomplete="off" spellcheck="false" />
+                </label>
+                <label>
+                  First mailbox
+                  <input id="mx-user" value="hello" maxlength="40" autocomplete="off" spellcheck="false" />
+                </label>
+                <label>
+                  Static public IPv4
+                  <input
+                    id="mx-ip"
+                    placeholder="Public WAN address"
+                    autocomplete="off"
+                    maxlength="15"
+                    inputmode="decimal"
+                  />
+                </label>
+                <label class="wide">
+                  Connection
+                  <select id="mx-network">
+                    <option value="direct">Public IPv4 on the device</option>
+                    <option value="router">Behind my own router with port forwarding</option>
+                  </select>
+                </label>
+              </div>
+              <p id="mx-error" role="status"></p>
+              <h3>Confirm before preparing a public kit</h3>
+              <div id="mx-checks"></div>
+              <div class="mx-note" id="mx-advice"></div>
+            </div>
+          </div>
+          <div class="mx-review">
+            <div class="mx-heading">
+              <h2 id="mx-title">Local mail lab</h2>
+              <span id="mx-badge">Loopback only</span>
+            </div>
+            <div id="mx-map" aria-label="Mail route">
+              <svg viewBox="0 0 440 78" role="img" aria-label="Route between mail submission, server and inbox">
+                <path d="M61 40H381" fill="none" stroke="#8babbd" stroke-dasharray="4 5" stroke-width="2" />
+                <path d="m133 35 6 5-6 5m170-10 6 5-6 5" stroke="#5e8ba4" stroke-width="2" fill="none" />
+                <g fill="#fff" stroke="#bed4de">
+                  <rect x="31" y="11" width="58" height="56" rx="12" />
+                  <rect x="351" y="11" width="58" height="56" rx="12" />
+                </g>
+                <rect x="186" y="5" width="68" height="68" rx="14" fill="#006c55" />
+                <g fill="none" stroke-width="2.2" stroke-linejoin="round">
+                  <path
+                    stroke="#173f5b"
+                    d="M45 29h30v21H45z M45 29l15 12 15-12M365 44l6-17h18l6 17v8h-30zM365 43h10l2 3h6l2-3h10"
+                  />
+                  <path
+                    stroke="#fff"
+                    d="M203 24h34v12h-34zM203 42h34v12h-34z M209 30h4m-4 18h4M223 30h8m-8 18h8"
+                  />
+                </g>
+              </svg>
+              <div>
+                <span id="mx-from">Submit</span>
+                <span>Mox</span>
+                <span id="mx-to">Read mail</span>
+              </div>
+            </div>
+            <div class="mx-tabs">
+              <button data-tab="overview">Settings</button>
+              <button data-tab="dns">DNS &amp; ports</button>
+              <button data-tab="steps">Instructions</button>
+            </div>
+            <div id="mx-detail" tabindex="0"></div>
+            <div class="mx-actions">
+              <button class="primary" id="mx-download">Download lab kit</button>
+              <button id="mx-copy">Copy guide</button>
+            </div>
+            <p id="mx-status" role="status"></p>
+            <p class="mx-fine">
+              Mox v0.0.17 · Go 1.27.5 · Linux x86-64 or ARM64. The ZIP includes readable setup code. No passwords
+              or server keys are requested here.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>Can I host email on my own computer?</h2>
+          <p>
+            Yes, when the machine and network support it. This browser tool creates a ZIP with a Python launcher,
+            setup plan and instructions. Your device runs Mox after you start the kit. Closing this page has no
+            effect on the running server.
+          </p>
+        </div>
+        <div>
+          <h2>How can I try webmail before changing DNS?</h2>
+          <p>
+            Start the local lab on Ubuntu 24.04 or newer. Windows users can use Ubuntu in WSL 2. The temporary
+            server binds to IPv4 loopback. A synthetic email passes through authenticated SMTP submission and
+            IMAP. Once the webmail check passes, open the local link in the terminal. Test messages stay on that
+            server.
+          </p>
+        </div>
+        <div>
+          <h2>What does a public mailbox require?</h2>
+          <p>
+            Use a dedicated always-on Ubuntu system with systemd, Python 3.12+, sudo, dnsutils and iproute2. The
+            kit targets Linux x86-64 and ARM64 with one global-scope IPv4 interface. You need your own unused mail
+            domain, static public IPv4, matching A and PTR records and inbound and outbound TCP 25. Behind a
+            router you also need control of forwarding with source addresses preserved.
+          </p>
+        </div>
+        <div>
+          <h2>What if my internet provider blocks port 25?</h2>
+          <p>
+            Use the local lab or choose an eligible server or managed email host. Changing the submission port
+            cannot make other mail servers deliver to a blocked port. This kit does not configure an external
+            relay or a tunnel for SMTP.
+          </p>
+        </div>
+        <div>
+          <h2>How do I protect my domain and existing email?</h2>
+          <p>
+            The on-device checks look for MX and SPF records before setup. Keep current services intact. This kit
+            is for new installations. Review DNS at the authoritative provider, reserve MX for the final step, use
+            the public DKIM values generated by Mox and verify SPF and DMARC. Keep configuration, credentials,
+            keys, setup logs and backups private.
+          </p>
+        </div>
+        <div>
+          <h2>Does a successful setup guarantee delivery?</h2>
+          <p>
+            No. Test with another mailbox you own, check the TLS certificate and authentication headers, and
+            monitor your queue and reputation. Public hosting requires ongoing updates, abuse prevention, uptime
+            and tested backups. Local success cannot establish external reachability or inbox placement.
+          </p>
+        </div>
+        <div>
+          <h2>What leaves my device?</h2>
+          <p>
+            The generator builds the ZIP in this tab without submitting your form to a mail service. The website
+            includes shared analytics. When started, setup downloads Go and Mox dependencies and verifies the
+            toolchain digest. Public setup also performs DNS and connectivity checks. The mail server contacts
+            external services to operate.
+          </p>
+        </div>
+        <div>
+          <h2>How do I stop the server?</h2>
+          <p>
+            For a lab, press Ctrl+C in its terminal. A normal exit removes the temporary mailbox. A public service
+            is persistent. Follow START.txt for service shutdown and protect the existing mail data before
+            migration or recovery.
+          </p>
+        </div>
+        <div>
+          <h2>Open-source mail hosting</h2>
+          <p>
+            See the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/mail-server">
+              setup source, tests and licenses
+            </a>
+            or open the
+            <a href="https://opensource.photozonegraphy.com/mail-server/">standalone kit builder</a>
+            . Mox is an independent mail server. The kit builds it on your machine.
+          </p>
+        </div>
+        <div>
+          <h2>Before you go live</h2>
+          <p>
+            Read the
+            <a href="https://github.com/mjl-/mox#quickstart">Mox installation notes</a>
+            ,
+            <a href="https://www.xmox.nl/commands/">server and backup commands</a>
+            and
+            <a href="https://support.google.com/mail/answer/81126">Gmail sender guidelines</a>
+            . Check upstream releases before deploying.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

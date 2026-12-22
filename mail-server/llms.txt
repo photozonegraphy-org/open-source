@@ -1,0 +1,5 @@
+# PhotoZone Mail Server
+Prepare a temporary local Mox mail lab on Ubuntu or Windows with Ubuntu in WSL 2. Test authenticated SMTP delivery to IMAP and open webmail. New custom domains require a dedicated Ubuntu host, public IPv4, control of reverse DNS and SMTP connectivity. Public service activation and DNS are separate manual steps.
+- [Setup kit](https://photozonegraphy.com/tools/mail-server)
+- [Standalone](https://opensource.photozonegraphy.com/mail-server/)
+- [Source and limitations](https://github.com/photozonegraphy-org/open-source/tree/main/mail-server)

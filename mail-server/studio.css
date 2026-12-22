@@ -1,0 +1,243 @@
+#lm {
+  font-size: 14px;
+}
+#lm [hidden] {
+  display: none !important;
+}
+.mx-top,
+.mx-switch,
+.mx-heading,
+.mx-actions,
+.mx-tabs {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mx-top {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.mx-top a {
+  font-size: 13px;
+  margin-right: 10px;
+}
+.mx-split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+.mx-config,
+.mx-review {
+  padding: clamp(18px, 2.6vw, 42px);
+}
+.mx-review {
+  background: #f6f9fc;
+  border-left: 1px solid var(--line);
+}
+#lm .mx-split h2 {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+#lm .mx-split h3 {
+  font-size: 15px;
+  margin: 20px 0 10px;
+}
+#lm .mx-split p {
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 9px 0 14px;
+}
+.mx-steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  margin: 22px 0;
+}
+.mx-steps li {
+  padding: 0 0 8px 45px;
+  position: relative;
+}
+.mx-steps li:before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e3f3ec;
+  color: var(--accent);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.mx-steps strong {
+  font-size: 16px;
+}
+#lm .mx-config label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 750;
+}
+#lm .mx-config input:not([type="checkbox"]),
+#lm .mx-config select {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid #b8c9d4;
+  padding: 11px;
+  background: white;
+  color: var(--ink);
+}
+#lm .mx-steps label {
+  margin: 14px 0;
+}
+.mx-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.mx-fields .wide {
+  grid-column: 1/-1;
+}
+#lm #mx-checks label {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-block: 12px;
+  font-weight: 600;
+}
+#mx-checks input {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 2px 0;
+}
+#lm #mx-error {
+  color: #9a3b18;
+  font-size: 13px;
+}
+.mx-note {
+  padding: 13px 16px;
+  border-left: 3px solid #b87312;
+  color: #5b4125;
+  background: #fff6e8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.mx-heading {
+  justify-content: space-between;
+}
+#mx-badge {
+  font-weight: 750;
+  font-size: 12px;
+  color: #006a54;
+}
+#mx-map {
+  margin: 15px auto 20px;
+  max-width: 470px;
+  text-align: center;
+}
+#mx-map svg {
+  display: block;
+  width: 100%;
+}
+#mx-map div {
+  display: grid;
+  grid-template-columns: 27% 46% 27%;
+  font-size: 12px;
+  font-weight: 750;
+}
+#lm .mx-tabs {
+  gap: 0;
+  border-bottom: 1px solid #cedde5;
+}
+#lm .mx-tabs button {
+  flex: auto;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  padding: 10px 4px;
+  font-size: 13px;
+}
+#lm .mx-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+#mx-detail {
+  margin: 8px 0 20px;
+  max-height: 365px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+#mx-detail div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 15px;
+  padding: 11px 2px;
+  border-bottom: 1px solid #dce5eb;
+  font-size: 13px;
+  color: var(--muted);
+}
+#mx-detail strong {
+  color: var(--ink);
+}
+#mx-detail pre {
+  white-space: pre-wrap;
+  font:
+    13px/1.65 ui-monospace,
+    monospace;
+}
+#lm #mx-download {
+  flex: 1;
+  padding-block: 13px;
+}
+#lm #mx-status {
+  color: var(--accent);
+  font-size: 13px;
+}
+#lm .mx-fine {
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  .mx-split {
+    grid-template-columns: 1fr;
+  }
+  .mx-review {
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+@media (max-width: 510px) {
+  .mx-fields {
+    grid-template-columns: 1fr;
+  }
+  .mx-top {
+    padding: 10px;
+  }
+  .mx-switch,
+  .mx-top .lm-gap {
+    width: 100%;
+    flex: auto;
+  }
+  .mx-switch button {
+    flex: 1;
+  }
+  #lm .mx-tabs button,
+  #lm .mx-top button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .mx-steps li {
+    padding-left: 36px;
+  }
+  .mx-actions button {
+    width: 100%;
+    flex: auto;
+  }
+}
