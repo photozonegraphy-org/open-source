@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone EML Viewer
+
+Added a local EML reader with inbox search, header inspection, text and JSON exports and attachment downloads.
+
 ## Unreleased — PhotoZone Email Signature Studio
 
 Added six email signature layouts, local logo cropping, rich clipboard, vCards and team ZIP export from CSV.

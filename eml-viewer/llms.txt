@@ -1,0 +1,12 @@
+# PhotoZone EML Viewer
+
+Free browser-based reader for saved .eml email messages. No mailbox sign-in.
+Website https://photozonegraphy.com/tools/eml-viewer
+Standalone https://opensource.photozonegraphy.com/eml-viewer/
+Source https://github.com/photozonegraphy-org/open-source/tree/main/eml-viewer
+
+- Search up to 50 messages by subject, contact, filename or message text. Limit 25 MiB per file and 60 MiB combined.
+- Read a simplified view without remote images or active links. Compare plain text, filter headers and inspect the first 256 KiB of source.
+- Export a transcript or JSON with metadata. Save attachments separately or in a ZIP for one message.
+- The viewer processes files in browser memory. The website edition includes site analytics.
+- No MSG, PST or MBOX import, decryption, sender authentication or malware scanning. Large previews may be truncated.

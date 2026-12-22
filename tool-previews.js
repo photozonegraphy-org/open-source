@@ -106,6 +106,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "mail-server": ["Choose a host", "Check DNS", "Start Mox", "Verify mail"],
     "dmarc-analyzer": ["Open XML", "Read senders", "Review alignment", "Export results"],
     "email-signature-maker": ["Add details", "Choose layout", "Style logo", "Copy signature"],
+    "eml-viewer": ["Open EML", "Read mail", "View headers", "Save files"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1279,6 +1280,17 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +g(rect(125,102,82,15,"#166456",3)+text(166,113,"Book a call",10,"#ffffff"),()=>at(0,0,t>3?1:0))
        +text(165,158,()=>t<2?"Add your details":t<4?"Style your signature":"Copy into email",13);
       route=[[0,50,110],[1,79,82,1],[2,150,61],[3,171,110,1],[4,232,62],[6,221,152,1]];
+    };
+    features["eml-viewer"] = () => {
+      scene=rect(20,10,290,127,"#e8eef3",7)+rect(111,19,190,109,"#fff",4)
+        +[0,1,2].map(i=>rect(28,19+i*37,76,32,i===1&&t>1?"#126958":"#fff",4)+rect(35,28+i*37,40,4,i===1&&t>1?"#fff":"#567085",2)+rect(35,37+i*37,61,3,"#b0c4cf",1)).join("")
+        +g(rect(122,30,19,19,"#197563",10)+rect(149,32,64,6,"#22384b",3)+rect(149,42,89,3,"#c6d8df",1)
+        +[158,116,146].map((w,i)=>rect(123,61+i*10,w,4,"#abc0ce",1)).join("")
+        +rect(123,96,80,22,"#e0f3ef",4)+text(163,111,"Brief.pdf",11,"#14604e"),()=>at(0,0,t>1?1:0))
+        +g(rect(117,24,176,95,"#fff",4)+[0,1,2,3].map(i=>rect(126,33+i*21,37,6,"#176558",2)+rect(174,33+i*21,108-i*8,6,"#c3d3df",2)).join(""),()=>at(0,0,t>2.7&&t<4?1:0))
+        +g(rect(214,96,74,22,"#125f51",4)+text(251,111,"Saved",11,"#fff"),()=>at(0,0,t>5?1:0))
+        +text(165,158,()=>t<1?"Open saved emails":t<2.7?"Read without remote images":t<4?"Inspect headers":"Extract attachments",13);
+      route=[[0,60,112],[1,63,74,1],[2,159,61],[2.7,212,42,1],[4,245,79],[5,165,109,1],[6,251,110]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

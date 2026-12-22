@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free EML Viewer and Email Attachment Extractor | PhotoZone</title>
+    <meta
+      name="description"
+      content="Open EML files in your browser for free. Search up to 50 saved emails, read messages without remote images, inspect headers and download attachments as a ZIP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/eml-viewer/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="EML Viewer technical reference"
+      href="https://opensource.photozonegraphy.com/eml-viewer/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/eml-viewer/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free EML Viewer and Email Attachment Extractor | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Open EML files in your browser for free. Search up to 50 saved emails, read messages without remote images, inspect headers and download attachments as a ZIP."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/eml-viewer/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone EML Viewer with sample inbox and file downloads" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free EML Viewer and Email Attachment Extractor | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Open EML files in your browser for free. Search up to 50 saved emails, read messages without remote images, inspect headers and download attachments as a ZIP."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/eml-viewer/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone EML Viewer",
+            "url": "https://opensource.photozonegraphy.com/eml-viewer/",
+            "description": "Open EML files in your browser for free. Search up to 50 saved emails, read messages without remote images, inspect headers and download attachments as a ZIP.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/eml-viewer/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Search up to 50 EML files",
+              "Inert reading view",
+              "Plain text and source preview",
+              "Filter email headers",
+              "Download individual attachments or ZIP",
+              "Export text and JSON"
+            ],
+            "applicationSubCategory": "EML reader",
+            "softwareRequirements": "Modern browser with JavaScript. Copy requires clipboard access."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone EML Viewer",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/eml-viewer",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/eml-viewer/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/eml-viewer/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I open an EML file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Open emails or drop one or more .eml files into the reader. The first successful import replaces the example inbox. EML stores a single email. Export individual messages first if you have an Outlook MSG, PST or MBOX archive."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I find a client message?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Search across filenames, subjects, sender and recipient details, message text and attachment names. Each word must match somewhere in the message. Select With files to see only emails with attachments or embedded files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does my newsletter look different?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Reader rebuilds basic text, lists, quotes and tables. It ignores images, links, styles and interactive content. Text uses the plain version when available. Both versions can differ. Source shows up to the first 256 KiB as UTF-8, including any original transfer encoding."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I download the attachments?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open Files to save one item or a ZIP for the selected email. Filenames are cleaned, duplicates numbered and uncommon extensions given a .bin suffix. The viewer does not scan files for malware. Only save files you trust."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I inspect the sender?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Headers lists message fields, including repeated Received lines. Filter for Reply-To, Return-Path or Authentication-Results to inspect them. The contents of a saved email can be changed. The viewer cannot verify a sender or authenticate the message."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does export include?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Text saves a readable transcript with contact fields and attachment names. JSON also includes header values and file details. Both contain private information. Neither includes attachment bytes. Keep your original EML for a complete copy."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the limits?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open up to 50 messages, 25 MiB each and 60 MiB combined. Long previews are limited to one million characters. Complex HTML may be shortened. The viewer does not decrypt protected mail."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my email stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The reader works in this tab without uploading mail or saving an inbox to browser storage. Clear removes the messages from the reader. Downloads and clipboard copies remain on your device. The website edition includes site analytics. For sensitive mail you can self-host the standalone edition."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone EML Viewer",
+                "item": "https://opensource.photozonegraphy.com/eml-viewer/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../eml-viewer/vendor/postal-mime.min.js"></script>
+    <script defer src="../business-card-maker/vendor/jszip.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="EML Viewer" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/eml-viewer">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/eml-viewer">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone EML Viewer</h1>
+          <p>Read saved emails, inspect headers and extract attachments.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Messages stay on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to open saved emails.</noscript>
+      <section id="lm" aria-label="EML reader">
+        <div class="lm-row em-bar">
+          <input type="file" hidden multiple id="em-input" accept=".eml,message/rfc822" />
+          <button class="primary" id="em-open">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="2" y="5" width="20" height="15" rx="2" />
+              <path d="m3 6 9 7 9-7" />
+            </svg>
+            Open emails
+          </button>
+          <button id="em-example">Sample inbox</button>
+          <span id="em-status" role="status" class="lm-gap">
+            Loading reader… If this remains, reload to retry.
+          </span>
+          <button id="em-expand" aria-pressed="false">Expand</button>
+          <button id="em-clear">Clear</button>
+        </div>
+        <div id="em-errors" hidden role="alert"></div>
+        <div class="em-layout">
+          <aside aria-label="Messages" class="em-sidebar">
+            <div class="em-filters">
+              <div class="lm-row">
+                <h2 class="lm-gap">Inbox</h2>
+                <span id="em-count"></span>
+              </div>
+              <input
+                type="search"
+                id="em-search"
+                maxlength="180"
+                aria-label="Search saved emails"
+                placeholder="Search mail and filenames"
+              />
+              <div class="lm-row">
+                <select id="em-sort" aria-label="Sort messages">
+                  <option value="date">Newest first</option>
+                  <option value="sender">Sender A–Z</option>
+                  <option value="file">Import order</option>
+                </select>
+                <label class="lm-check">
+                  <input type="checkbox" id="em-only" />
+                  With files
+                </label>
+              </div>
+            </div>
+            <div id="em-list"></div>
+            <button id="em-drop">
+              Drop .eml files here
+              <small>25 MiB each · 60 MiB total · 50 messages</small>
+            </button>
+          </aside>
+          <div id="em-empty" hidden></div>
+          <div id="em-reader" aria-label="Selected email">
+            <div class="em-title">
+              <div class="lm-row">
+                <span id="em-filename" class="lm-gap"></span>
+                <button id="em-prev" aria-label="Previous email">←</button>
+                <button id="em-next" aria-label="Next email">→</button>
+                <button id="em-remove">Remove</button>
+              </div>
+              <h2 id="em-subject" dir="auto"></h2>
+              <div class="lm-row">
+                <span id="em-avatar" aria-hidden="true"></span>
+                <div class="lm-gap">
+                  <b id="em-from" dir="auto"></b>
+                  <p id="em-to" dir="auto"></p>
+                </div>
+                <span id="em-date"></span>
+              </div>
+            </div>
+            <div class="lm-row em-tabs" aria-label="Reading options">
+              <button data-tab="message" aria-pressed="true">Reader</button>
+              <button data-tab="plain">Text</button>
+              <button data-tab="headers">Headers</button>
+              <button data-tab="source">Source</button>
+              <button data-tab="files" id="em-filetab">Files</button>
+              <span class="lm-gap"></span>
+              <select id="em-size" aria-label="Reading size">
+                <option value="14">Small</option>
+                <option value="16" selected>Normal</option>
+                <option value="19">Large</option>
+                <option value="23">Larger</option>
+              </select>
+            </div>
+            <div class="em-pane" id="em-pane" tabindex="0">
+              <div id="em-message" dir="auto"></div>
+              <pre id="em-plain" dir="auto" hidden></pre>
+              <div id="em-headers" hidden>
+                <input
+                  type="search"
+                  id="em-find"
+                  aria-label="Filter headers"
+                  placeholder="Filter headers by field or value"
+                />
+                <dl id="em-fields"></dl>
+              </div>
+              <div id="em-source" hidden>
+                <small>Original source · first 256 KiB decoded as UTF-8</small>
+                <pre id="em-raw"></pre>
+              </div>
+              <div id="em-files" hidden>
+                <div class="lm-row">
+                  <h3 class="lm-gap">Attachments and inline files</h3>
+                  <button id="em-zip" class="primary">Save ZIP</button>
+                </div>
+                <p>Files are unscanned. Only download items you trust. Uncommon extensions get a .bin suffix.</p>
+                <div id="em-parts"></div>
+              </div>
+            </div>
+            <div class="lm-row em-actions">
+              <span class="lm-gap">Images hidden · Links inactive</span>
+              <button id="em-copy">Copy text</button>
+              <button id="em-txt">Save TXT</button>
+              <button id="em-json">Save JSON</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I open an EML file?</h2>
+          <p>
+            Choose Open emails or drop one or more .eml files into the reader. The first successful import
+            replaces the example inbox. EML stores a single email. Export individual messages first if you have an
+            Outlook MSG, PST or MBOX archive.
+          </p>
+        </div>
+        <div>
+          <h2>How can I find a client message?</h2>
+          <p>
+            Search across filenames, subjects, sender and recipient details, message text and attachment names.
+            Each word must match somewhere in the message. Select With files to see only emails with attachments
+            or embedded files.
+          </p>
+        </div>
+        <div>
+          <h2>Why does my newsletter look different?</h2>
+          <p>
+            Reader rebuilds basic text, lists, quotes and tables. It ignores images, links, styles and interactive
+            content. Text uses the plain version when available. Both versions can differ. Source shows up to the
+            first 256 KiB as UTF-8, including any original transfer encoding.
+          </p>
+        </div>
+        <div>
+          <h2>Can I download the attachments?</h2>
+          <p>
+            Open Files to save one item or a ZIP for the selected email. Filenames are cleaned, duplicates
+            numbered and uncommon extensions given a .bin suffix. The viewer does not scan files for malware. Only
+            save files you trust.
+          </p>
+        </div>
+        <div>
+          <h2>Can I inspect the sender?</h2>
+          <p>
+            Headers lists message fields, including repeated Received lines. Filter for Reply-To, Return-Path or
+            Authentication-Results to inspect them. The contents of a saved email can be changed. The viewer
+            cannot verify a sender or authenticate the message.
+          </p>
+        </div>
+        <div>
+          <h2>What does export include?</h2>
+          <p>
+            Text saves a readable transcript with contact fields and attachment names. JSON also includes header
+            values and file details. Both contain private information. Neither includes attachment bytes. Keep
+            your original EML for a complete copy.
+          </p>
+        </div>
+        <div>
+          <h2>What are the limits?</h2>
+          <p>
+            Open up to 50 messages, 25 MiB each and 60 MiB combined. Long previews are limited to one million
+            characters. Complex HTML may be shortened. The viewer does not decrypt protected mail.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my email stored?</h2>
+          <p>
+            The reader works in this tab without uploading mail or saving an inbox to browser storage. Clear
+            removes the messages from the reader. Downloads and clipboard copies remain on your device. The
+            website edition includes site analytics. For sensitive mail you can self-host the standalone edition.
+          </p>
+        </div>
+        <div>
+          <h2>More email tools</h2>
+          <p>
+            Design a sign-off in
+            <a href="https://photozonegraphy.com/tools/email-signature-maker">Email Signature Studio</a>
+            or review domain reports with the
+            <a href="https://photozonegraphy.com/tools/dmarc-analyzer">DMARC Report Analyzer</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source EML Viewer</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/eml-viewer/">standalone viewer</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/eml-viewer">
+              source, tests and licenses
+            </a>
+            . The reader uses
+            <a href="https://github.com/postalsys/postal-mime">PostalMime</a>
+            to decode email and JSZip to package files in your browser.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
