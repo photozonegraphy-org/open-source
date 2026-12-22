@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone AI Transcriber
+
+Added English speech recognition with two on-device Whisper models, microphone recording, waveform navigation, timed transcript editing and subtitle exports.
+
 ## Unreleased — PhotoZone Local AI Chat
 
 Added browser chat with on-demand Qwen models, local calculations, keyword search with quoted lines, streaming replies and transcript downloads.

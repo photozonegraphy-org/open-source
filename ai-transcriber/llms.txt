@@ -1,0 +1,13 @@
+# PhotoZone AI Transcriber
+
+Free English speech-to-text tool for voice notes, interviews, lectures and recordings with a compatible audio track.
+
+- Website https://photozonegraphy.com/tools/ai-transcriber
+- Standalone https://opensource.photozonegraphy.com/ai-transcriber/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/ai-transcriber
+
+Drop a recording or record using microphone permission. Choose Whisper Tiny English (about 44 MB) or Base English (about 80 MB). The shared runtime adds about 23 MB. Models download from Hugging Face on demand and run in a local browser worker. The tool does not upload audio or transcripts to an inference service.
+
+Features include waveform seeking, playback speed, quiet speech boost, silence filtering, time-range recognition, segment replay, split and merge, undo and redo, search, review flags, TXT, timestamped text, SRT, WebVTT, JSON and mono WAV export. Import timed captions into PhotoZone Subtitle Studio.
+
+Inputs are limited to 20 minutes and 150 MiB. Browser codec support varies. English speech only. No speaker recognition or translation. Recognition and timestamps can be inaccurate. Verify important words and names against the source. Download work before leaving the tab.

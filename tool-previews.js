@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "ai-transcriber": ["Open audio", "Run Whisper", "Edit transcript", "Save subtitles"],
     "local-ai-chat": ["Choose model", "Ask locally", "Read a reply", "Save chat"],
     "subtitle-studio": ["Open video", "Time captions", "Style text", "Export video"],
     "video-reframe": ["Open clip", "Set a vertical crop", "Move with keyframes", "Save video"],
@@ -1182,6 +1183,19 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["ai-transcriber"] = () => {
+      const phrase="Bring your camera at nine.";
+      const bars=Array.from({length:49},(_,i)=>{
+        const h=8+Math.abs(Math.sin(i*.43)*Math.cos(i*2.1))*43;
+        return rect(32+i*5.5,44-h/2,3,h,"#72e1c6",1);
+      }).join("");
+      scene=rect(21,7,288,74,ink,5)+bars
+        +g(rect(-1,0,2,64,"#ffdb82",1),()=>at(33+Math.min(264,t*63),12,1))
+        +rect(21,89,288,45,"#eef5f9",5)
+        +text(165,116,()=>phrase.slice(0,Math.max(0,Math.floor((t-.55)*7))),14,ink)
+        +text(165,161,()=>t<4?"Whisper · Local AI":"Export TXT · SRT · VTT",13,teal);
+      route=[[0,40,58],[1,92,50,1],[2,155,42],[3,211,49],[4,209,110,1],[6,162,158,1]];
     };
     features["local-ai-chat"] = () => {
       const query="What is 15% of 240?", reply="15% of 240 = 36";

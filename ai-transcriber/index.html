@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free AI Audio and Video to Text Transcriber | PhotoZone</title>
+    <meta
+      name="description"
+      content="Transcribe English audio and video to text in your browser with local Whisper AI. Record voice notes, replay and edit timestamps, then export TXT, SRT or WebVTT."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/ai-transcriber/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="AI Transcriber technical reference"
+      href="https://opensource.photozonegraphy.com/ai-transcriber/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/ai-transcriber/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free AI Audio and Video to Text Transcriber | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Transcribe English audio and video to text in your browser with local Whisper AI. Record voice notes, replay and edit timestamps, then export TXT, SRT or WebVTT."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/ai-transcriber/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone AI Transcriber showing a waveform and editable timed transcript"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free AI Audio and Video to Text Transcriber | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Transcribe English audio and video to text in your browser with local Whisper AI. Record voice notes, replay and edit timestamps, then export TXT, SRT or WebVTT."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/ai-transcriber/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone AI Transcriber",
+            "url": "https://opensource.photozonegraphy.com/ai-transcriber/",
+            "description": "Transcribe English audio and video to text in your browser with local Whisper AI. Record voice notes, replay and edit timestamps, then export TXT, SRT or WebVTT.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/ai-transcriber/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Local Whisper speech recognition",
+              "Microphone recording",
+              "English audio and video to text",
+              "Timed transcript editing",
+              "Waveform playback",
+              "SRT, WebVTT, TXT, JSON and WAV download"
+            ],
+            "applicationSubCategory": "Audio transcription"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone AI Transcriber",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/ai-transcriber",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/ai-transcriber/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/ai-transcriber/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I transcribe audio or video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a recording or drop a file, choose a model and press Transcribe. A compatible browser decodes the audio locally. Click any segment’s time to replay it and edit its text or timing. Save your work before leaving. There is no automatic transcript history."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What files can I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Try WAV, MP3, M4A, MP4 or WebM files with English speech, up to 20 minutes and 150 MiB. Codec support varies. The tool extracts mono audio for playback and recognition. If decoding fails, convert the audio to PCM WAV first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which Whisper model should I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tiny has a smaller download and suits short notes. Try Base on harder recordings if you have more available memory. The shared runtime adds about 23 MB on first use. Processing speed depends on your CPU. The browser may cache model files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I fix a section?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the waveform to seek. Set the start and end or type seconds. Transcribing again replaces entire segments that overlap the selected interval after confirmation. Undo restores the previous transcript. To split a row, select a time inside it and place the text cursor between words."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How accurate are the words and timestamps?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Whisper can miss words, repeat phrases or invent text in background noise. Check names, numbers and timestamps against playback. Needs review flags empty, fast, repeated or long segments. These flags cannot verify accuracy. The tool does not identify speakers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I record with a microphone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Record microphone on HTTPS or localhost and allow microphone access. Stop to review the audio before transcribing. Only record with permission. Save WAV downloads the processed mono recording at 16 kHz."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the AI upload my recordings?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The tool runs speech recognition on your device. It requests model files from Hugging Face and the runtime from PhotoZone. The website edition includes site services such as analytics. No audio or transcripts are sent to a transcription service."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I use the transcript elsewhere?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download plain or timestamped TXT, SRT, WebVTT or JSON with millisecond times. Open the captions in Subtitle Studio or search the transcript in Local AI Chat’s Notes only mode. The source, tests and setup instructions are available in the open-source project."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone AI Transcriber",
+                "item": "https://opensource.photozonegraphy.com/ai-transcriber/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../subtitle-studio/engine.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Transcription page" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/ai-transcriber">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-transcriber">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone AI Transcriber</h1>
+          <p>Turn English recordings into editable text and timed captions.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to transcribe audio.</noscript>
+      <section id="lm" data-track="Transcriber workspace" aria-label="Transcription workspace">
+        <div id="tr-top" class="tr-row">
+          <button id="tr-open" class="tr-primary">Open audio or video</button>
+          <input type="file" id="tr-file" accept="audio/*,video/*,.m4a,.webm,.mp4,.wav,.mp3" hidden />
+          <button id="tr-record">
+            <i></i>
+            Record microphone
+          </button>
+          <button id="tr-stop" hidden>Stop recording</button>
+          <span id="tr-name">No recording selected</span>
+          <button id="tr-wav">Save WAV</button>
+          <button id="tr-clear">Clear</button>
+        </div>
+        <div id="tr-grid">
+          <div id="tr-left">
+            <div id="tr-wave">
+              <canvas
+                width="1800"
+                height="320"
+                id="tr-canvas"
+                aria-label="Waveform of the selected recording"
+              ></canvas>
+              <div id="tr-drop">
+                <svg
+                  width="40"
+                  height="32"
+                  viewBox="0 0 40 32"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 14v4M10 7v18M17 2v28M24 10v12M31 5v22M38 14v4" />
+                </svg>
+                <strong>Drop a recording here</strong>
+                <span>WAV, MP3, M4A and compatible MP4 or WebM files</span>
+                <small>Up to 20 minutes and 150 MiB · English speech</small>
+              </div>
+              <input
+                id="tr-seek"
+                type="range"
+                min="0"
+                max="1000"
+                step="1"
+                value="0"
+                aria-label="Seek in recording"
+              />
+            </div>
+            <audio id="tr-audio" preload="metadata"></audio>
+            <div class="tr-row" id="tr-controls">
+              <button id="tr-prev" aria-label="Back five seconds">−5 s</button>
+              <button id="tr-play">Play</button>
+              <button id="tr-next" aria-label="Forward five seconds">+5 s</button>
+              <span id="tr-clock">00:00.000 / 00:00.000</span>
+              <select id="tr-speed" aria-label="Playback speed">
+                <option value=".5">0.5×</option>
+                <option value=".75">0.75×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.25">1.25×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2×</option>
+              </select>
+            </div>
+            <div class="tr-row" id="tr-status">
+              <span id="tr-message" role="status">
+                Choose a file or record speech. The model loads when you press Transcribe.
+              </span>
+              <progress id="tr-progress" max="100" hidden aria-label="Transcription progress"></progress>
+              <button id="tr-cancel" hidden>Cancel</button>
+            </div>
+            <div id="tr-editor">
+              <div class="tr-row">
+                <h2>Transcript</h2>
+                <span id="tr-stats">0 words</span>
+                <button id="tr-undo">Undo</button>
+                <button id="tr-redo">Redo</button>
+              </div>
+              <div class="tr-row">
+                <input
+                  id="tr-query"
+                  type="search"
+                  aria-label="Search transcript"
+                  placeholder="Search transcript"
+                />
+                <button id="tr-review" aria-pressed="false">Needs review</button>
+                <button id="tr-add">+ Add here</button>
+              </div>
+              <div id="tr-list" data-track="Transcript editor"></div>
+              <div class="tr-row" id="tr-pages">
+                <button id="tr-earlier">Previous</button>
+                <span id="tr-count"></span>
+                <button id="tr-later">Next</button>
+              </div>
+            </div>
+          </div>
+          <aside id="tr-settings">
+            <div class="tr-box">
+              <h2>Speech recognition</h2>
+              <label for="tr-model">English model</label>
+              <select id="tr-model">
+                <option value="0">Whisper Tiny · 44 MB</option>
+                <option value="1">Whisper Base · 80 MB</option>
+              </select>
+              <p id="tr-modelInfo"></p>
+              <label class="tr-check">
+                <input type="checkbox" id="tr-boost" checked />
+                Boost quiet speech
+              </label>
+              <label for="tr-gate">Silence threshold</label>
+              <select id="tr-gate">
+                <option value="-62">Sensitive · −62 dB</option>
+                <option value="-52" selected>Normal · −52 dB</option>
+                <option value="-38">Noisy room · −38 dB</option>
+              </select>
+              <div class="tr-pair">
+                <label>
+                  From (s)
+                  <input type="number" min="0" id="tr-from" step=".001" value="0" />
+                </label>
+                <label>
+                  To (s)
+                  <input type="number" min="0" id="tr-to" step=".001" />
+                </label>
+              </div>
+              <div class="tr-row">
+                <button id="tr-in">Start here</button>
+                <button id="tr-out">End here</button>
+                <button id="tr-all">Full clip</button>
+              </div>
+              <button id="tr-run" class="tr-primary">Transcribe</button>
+              <details>
+                <summary>Model storage</summary>
+                <p id="tr-cache">Models download from Hugging Face. Browsers can cache them for later use.</p>
+                <div class="tr-row">
+                  <button id="tr-unload">Unload</button>
+                  <button id="tr-delete">Remove cached models</button>
+                </div>
+              </details>
+            </div>
+            <div class="tr-box">
+              <h2>Export transcript</h2>
+              <label for="tr-format">File format</label>
+              <select id="tr-format">
+                <option value="txt">Plain text · TXT</option>
+                <option value="timed">Timestamped text · TXT</option>
+                <option value="srt">SubRip · SRT</option>
+                <option value="vtt">WebVTT · VTT</option>
+                <option value="json">Segments · JSON</option>
+              </select>
+              <div class="tr-row">
+                <button id="tr-copy">Copy</button>
+                <button id="tr-download">Download</button>
+              </div>
+              <p>
+                Check words and timing before sharing. To add captions to a video, import your SRT or VTT into
+                <a href="../subtitle-studio/">Subtitle Studio</a>
+                .
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I transcribe audio or video?</h2>
+          <p>
+            Open a recording or drop a file, choose a model and press Transcribe. A compatible browser decodes the
+            audio locally. Click any segment’s time to replay it and edit its text or timing. Save your work
+            before leaving. There is no automatic transcript history.
+          </p>
+        </div>
+        <div>
+          <h2>What files can I use?</h2>
+          <p>
+            Try WAV, MP3, M4A, MP4 or WebM files with English speech, up to 20 minutes and 150 MiB. Codec support
+            varies. The tool extracts mono audio for playback and recognition. If decoding fails, convert the
+            audio to PCM WAV first.
+          </p>
+        </div>
+        <div>
+          <h2>Which Whisper model should I use?</h2>
+          <p>
+            Tiny has a smaller download and suits short notes. Try Base on harder recordings if you have more
+            available memory. The shared runtime adds about 23 MB on first use. Processing speed depends on your
+            CPU. The browser may cache model files.
+          </p>
+        </div>
+        <div>
+          <h2>How do I fix a section?</h2>
+          <p>
+            Use the waveform to seek. Set the start and end or type seconds. Transcribing again replaces entire
+            segments that overlap the selected interval after confirmation. Undo restores the previous transcript.
+            To split a row, select a time inside it and place the text cursor between words.
+          </p>
+        </div>
+        <div>
+          <h2>How accurate are the words and timestamps?</h2>
+          <p>
+            Whisper can miss words, repeat phrases or invent text in background noise. Check names, numbers and
+            timestamps against playback. Needs review flags empty, fast, repeated or long segments. These flags
+            cannot verify accuracy. The tool does not identify speakers.
+          </p>
+        </div>
+        <div>
+          <h2>Can I record with a microphone?</h2>
+          <p>
+            Use Record microphone on HTTPS or localhost and allow microphone access. Stop to review the audio
+            before transcribing. Only record with permission. Save WAV downloads the processed mono recording at
+            16 kHz.
+          </p>
+        </div>
+        <div>
+          <h2>Does the AI upload my recordings?</h2>
+          <p>
+            The tool runs speech recognition on your device. It requests model files from Hugging Face and the
+            runtime from PhotoZone. The website edition includes site services such as analytics. No audio or
+            transcripts are sent to a transcription service.
+          </p>
+        </div>
+        <div>
+          <h2>How can I use the transcript elsewhere?</h2>
+          <p>
+            Download plain or timestamped TXT, SRT, WebVTT or JSON with millisecond times. Open the captions in
+            Subtitle Studio or search the transcript in Local AI Chat’s Notes only mode. The source, tests and
+            setup instructions are available in the open-source project.
+          </p>
+          <p>
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/ai-transcriber">
+              Source and tests
+            </a>
+            ·
+            <a href="../local-ai-chat/">Local AI Chat</a>
+            ·
+            <a href="../subtitle-studio/">Subtitle Studio</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
