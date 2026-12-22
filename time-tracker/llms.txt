@@ -1,0 +1,12 @@
+# PhotoZone Time Tracker
+
+Free browser timer and timesheet calculator for photographers, freelancers and other project work.
+
+- [Website](https://photozonegraphy.com/tools/time-tracker)
+- [Standalone](https://opensource.photozonegraphy.com/time-tracker/)
+- [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/time-tracker)
+- [Invoice Maker](https://photozonegraphy.com/tools/invoice-maker)
+
+Track one active timer with pause and resume, enter net durations or overnight shifts with unpaid breaks, and filter completed sessions by week, dates, client, project or billing status. Each log supports 5,000 entries and one of 55 currencies. Charges round per session. There is no currency conversion. Export filtered CSV, full JSON backups or an Invoice Maker draft for up to 100 unbilled sessions from one named client. Import that draft manually and check the invoice before sending. Billing status changes separately.
+
+Time logs stay in the tab by default. Optional browser storage can restore active timers on the same origin. No cross-device synchronization. Overnight work belongs to the starting day. Timer accuracy depends on the device clock.

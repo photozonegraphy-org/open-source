@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Time Tracker
+
+Added a browser time tracker with pause and resume, weekly reports, optional device storage, timesheet CSV and Invoice Maker drafts.
+
 ## Unreleased — PhotoZone Invoice & Quote Maker
 
 Added a local invoice and quote editor with itemized calculations, project files, logo support and multi-page PDF export.

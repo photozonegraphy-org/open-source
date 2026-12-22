@@ -111,6 +111,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "contact-converter": ["Open CSV", "Map fields", "Merge contacts", "Save VCF"],
     "label-maker": ["Choose data", "Design labels", "Skip used slots", "Save PDF"],
     "invoice-maker": ["Enter client", "Add services", "Check totals", "Save PDF"],
+    "time-tracker": ["Start timer", "Log work", "Review hours", "Draft invoice"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1332,6 +1333,15 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +g(rect(67,97,72,25,"#12624f",4)+text(103,114,"PDF",12,"#fff"),()=>at(0,0,t>4?1:0))
        +text(165,158,()=>t<1?"Enter client details":t<3?"Add line items":t<4?"Check the balance":"Download the invoice",13);
       route=[[0,54,50],[.6,127,29,1],[1.5,138,52],[2.6,149,84,1],[3.5,219,110],[5,101,107,1],[6,160,120]];
+    };
+    features["time-tracker"] = () => {
+      scene=rect(22,10,286,128,"#ecf2f6",7)+rect(32,19,266,47,"#163347",5)
+       +text(105,48,()=>"0"+Math.min(2,Math.floor(t*.75))+":"+String(Math.floor(Math.min(3,t)*45)%60).padStart(2,"0")+":00",18,"#fff")
+       +rect(213,28,74,29,"#88e3cf",4)+text(250,47,()=>t<.8?"Start":t<3?"Stop":"Saved",12,"#133b36")
+       +[28,44,20,36,49,16,9].map((h,i)=>g(rect(0,-h,21,h,i===4?"#106d59":"#86b9ae",3),()=>at(41+i*35,126,Math.min(1,Math.max(0,(t-1-i*.35)*2))))).join("")
+       +g(rect(162,77,128,43,"#fff",4)+text(226,103,"Draft invoice",13,"#16534b"),()=>at(0,0,t>4.3?1:0))
+       +text(165,158,()=>t<1?"Start the timer":t<3?"Track billable work":t<4.4?"Review the week":"Export to Invoice Maker",13);
+      route=[[0,119,88],[.8,245,42,1],[2,116,44],[3,253,42,1],[4,112,111],[5,217,103,1],[6,284,81]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

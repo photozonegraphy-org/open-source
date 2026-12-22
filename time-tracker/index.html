@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Time Tracker and Weekly Timesheet Calculator | PhotoZone</title>
+    <meta
+      name="description"
+      content="Track billable hours, breaks and client projects with a free online timer. Build weekly timesheets, export CSV and prepare invoice drafts in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/time-tracker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Time Tracker technical reference"
+      href="https://opensource.photozonegraphy.com/time-tracker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/time-tracker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Time Tracker and Weekly Timesheet Calculator | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Track billable hours, breaks and client projects with a free online timer. Build weekly timesheets, export CSV and prepare invoice drafts in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/time-tracker/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Time Tracker with weekly timesheets and a live timer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Time Tracker and Weekly Timesheet Calculator | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Track billable hours, breaks and client projects with a free online timer. Build weekly timesheets, export CSV and prepare invoice drafts in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/time-tracker/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Time Tracker",
+            "url": "https://opensource.photozonegraphy.com/time-tracker/",
+            "description": "Track billable hours, breaks and client projects with a free online timer. Build weekly timesheets, export CSV and prepare invoice drafts in your browser.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/time-tracker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Live timer with pause and resume",
+              "Manual shifts and break deductions",
+              "Weekly timesheets",
+              "5,000 entries per log",
+              "55 currencies",
+              "Project and client filters",
+              "CSV reports",
+              "Invoice Maker draft export",
+              "Optional browser storage and JSON backups"
+            ],
+            "applicationSubCategory": "Time tracking and timesheets",
+            "softwareRequirements": "Modern browser with JavaScript."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Time Tracker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/time-tracker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/time-tracker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/time-tracker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I track work and breaks?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Describe the task, set an hourly rate and start the timer. Pause for breaks and stop to log the session. The timer uses your device clock, including time asleep or away. Keep the tab open or enable device storage first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I add past shifts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Manual entry. Enter a net duration or two clock times and unpaid break minutes. An overnight shift belongs to its start date. Clock entries use wall time, so enter a duration to account for a daylight saving change. Overlapping entries count separately."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I review a timesheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Filter by date, client, project and billing status. Week controls run Monday through Sunday. CSV includes all matching completed entries across pages. Save a JSON backup to keep the full editable log."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are charges calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each billable entry uses whole seconds and its own hourly rate. Charges round to the nearest currency unit of precision per entry, with halves rounded up. Start a new log to change currency. The 55 choices do not convert exchange rates."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I invoice a client?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose one named client and download Invoice draft. Open that JSON file in Invoice Maker. Each unbilled session becomes one item at its rounded charge. Review the details, set the invoice number and complete your business information. Mark entries billed here after invoicing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my time log saved?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "By default your log stays in this tab. Remember on this device stores it in this browser until you switch that option off or clear site data. Anyone using this browser profile can see stored entries. Save backups before clearing data or changing devices."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Time Tracker",
+                "item": "https://opensource.photozonegraphy.com/time-tracker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../business-card-maker/vendor/papaparse.min.js"></script>
+    <script defer src="../invoice-maker/engine.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Time Tracker" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/time-tracker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/time-tracker">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Time Tracker</h1>
+          <p>Track client work, review your hours and turn billable time into an invoice.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to track time on this device.</noscript>
+      <section id="lm" data-track="Time Tracker" aria-label="Time tracker">
+        <div class="lm-row tt-top">
+          <button id="tt-new">New timesheet</button>
+          <button id="tt-load">Open backup</button>
+          <input hidden type="file" accept=".json,application/json" id="tt-file" aria-label="Open backup JSON" />
+          <button id="tt-save">Save backup</button>
+          <span class="lm-gap"></span>
+          <label class="lm-check">
+            <input type="checkbox" id="tt-remember" />
+            Remember on this device
+          </label>
+        </div>
+        <div id="tt-status" role="status"></div>
+        <div id="tt-error" role="alert" hidden></div>
+        <div class="tt-layout">
+          <section class="tt-form" aria-label="Record work">
+            <div class="tt-tabs">
+              <button data-tab="timer" aria-pressed="true">Timer</button>
+              <button data-tab="manual" aria-pressed="false">Manual entry</button>
+            </div>
+            <div class="tt-pad">
+              <div id="tt-timer">
+                <div class="tt-dial">
+                  <div class="lm-row">
+                    <span id="tt-state">Ready</span>
+                    <span class="lm-gap"></span>
+                    <span id="tt-running"></span>
+                  </div>
+                  <div id="tt-clock" role="timer">00:00:00</div>
+                  <div id="tt-cost"></div>
+                </div>
+              </div>
+              <div class="tt-fields">
+                <label class="tt-wide">
+                  Task
+                  <input id="tt-task" maxlength="150" placeholder="What are you working on?" autocomplete="off" />
+                </label>
+                <label>
+                  Client
+                  <input id="tt-client" list="tt-clients" maxlength="90" placeholder="Optional" />
+                </label>
+                <datalist id="tt-clients"></datalist>
+                <label>
+                  Project
+                  <input id="tt-project" list="tt-projects" maxlength="90" placeholder="Optional" />
+                </label>
+                <datalist id="tt-projects"></datalist>
+                <label class="lm-check tt-wide">
+                  <input id="tt-bill" type="checkbox" checked />
+                  Billable work
+                </label>
+                <label>
+                  Rate per hour
+                  <input inputmode="decimal" id="tt-rate" value="0" maxlength="20" />
+                </label>
+                <label>
+                  Log currency
+                  <select id="tt-currency"></select>
+                </label>
+              </div>
+              <div id="tt-manual" hidden>
+                <div class="tt-fields">
+                  <label>
+                    Work date
+                    <input id="tt-date" type="date" min="1900-01-01" max="2199-12-31" />
+                  </label>
+                  <label>
+                    Enter time as
+                    <select id="tt-kind">
+                      <option value="duration">Duration</option>
+                      <option value="range">Start and end</option>
+                    </select>
+                  </label>
+                </div>
+                <label id="tt-length">
+                  Hours : minutes : seconds
+                  <input id="tt-duration" value="01:00:00" maxlength="9" />
+                </label>
+                <div id="tt-range" hidden>
+                  <div class="tt-fields">
+                    <label>
+                      From
+                      <input id="tt-start" type="time" value="09:00" />
+                    </label>
+                    <label>
+                      To
+                      <input id="tt-end" type="time" value="17:00" />
+                    </label>
+                  </div>
+                  <label>
+                    Break in minutes
+                    <input id="tt-break" type="number" min="0" max="1439" value="0" />
+                  </label>
+                  <small>An earlier end time means the next day.</small>
+                </div>
+                <label class="lm-check">
+                  <input type="checkbox" id="tt-billed" />
+                  Already billed
+                </label>
+                <p id="tt-estimate"></p>
+              </div>
+              <div class="tt-actions">
+                <button class="primary" id="tt-action">Start timer</button>
+                <button id="tt-pause" hidden>Pause</button>
+                <button id="tt-cancel" hidden>Cancel</button>
+              </div>
+              <small id="tt-note"></small>
+            </div>
+          </section>
+          <section class="tt-report tt-pad" aria-label="Work report">
+            <div class="lm-row">
+              <h2>Timesheet</h2>
+              <span class="lm-gap"></span>
+              <button id="tt-prev" aria-label="Previous week">←</button>
+              <button id="tt-week">This week</button>
+              <button id="tt-next" aria-label="Next week">→</button>
+              <button id="tt-reset">Show all</button>
+            </div>
+            <div class="tt-filters">
+              <label>
+                From
+                <input id="tt-from" type="date" min="1900-01-01" max="2199-12-31" />
+              </label>
+              <label>
+                Through
+                <input id="tt-to" type="date" min="1900-01-01" max="2199-12-31" />
+              </label>
+              <label>
+                Client
+                <select id="tt-byclient"></select>
+              </label>
+              <label>
+                Project
+                <select id="tt-byproject"></select>
+              </label>
+              <label>
+                Billing
+                <select id="tt-filter">
+                  <option value="">Any status</option>
+                  <option value="open">Unbilled</option>
+                  <option value="done">Billed</option>
+                  <option value="free">Non-billable</option>
+                </select>
+              </label>
+            </div>
+            <div class="tt-summary">
+              <div>
+                Total time
+                <strong id="tt-total"></strong>
+              </div>
+              <div>
+                Billable time
+                <strong id="tt-hours"></strong>
+              </div>
+              <div>
+                Billable value
+                <strong id="tt-value"></strong>
+              </div>
+              <div>
+                Unbilled
+                <strong id="tt-open"></strong>
+              </div>
+            </div>
+            <div id="tt-chart" aria-label="Time by day"></div>
+            <details id="tt-summary">
+              <summary id="tt-summary-label">Time by client and project</summary>
+              <div id="tt-breakdown"></div>
+            </details>
+            <div class="lm-row tt-head">
+              <strong id="tt-count"></strong>
+              <button id="tt-undo" disabled>Undo</button>
+              <span class="lm-gap"></span>
+              <button id="tt-csv">Export CSV</button>
+              <button id="tt-draft" class="primary">Invoice draft</button>
+            </div>
+            <p id="tt-hint"></p>
+            <div id="tt-list"></div>
+            <div id="tt-pager" class="lm-row" hidden>
+              <button id="tt-back">Previous</button>
+              <span id="tt-page"></span>
+              <button id="tt-more">Next</button>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I track work and breaks?</h2>
+          <p>
+            Describe the task, set an hourly rate and start the timer. Pause for breaks and stop to log the
+            session. The timer uses your device clock, including time asleep or away. Keep the tab open or enable
+            device storage first.
+          </p>
+        </div>
+        <div>
+          <h2>Can I add past shifts?</h2>
+          <p>
+            Choose Manual entry. Enter a net duration or two clock times and unpaid break minutes. An overnight
+            shift belongs to its start date. Clock entries use wall time, so enter a duration to account for a
+            daylight saving change. Overlapping entries count separately.
+          </p>
+        </div>
+        <div>
+          <h2>How do I review a timesheet?</h2>
+          <p>
+            Filter by date, client, project and billing status. Week controls run Monday through Sunday. CSV
+            includes all matching completed entries across pages. Save a JSON backup to keep the full editable
+            log.
+          </p>
+        </div>
+        <div>
+          <h2>How are charges calculated?</h2>
+          <p>
+            Each billable entry uses whole seconds and its own hourly rate. Charges round to the nearest currency
+            unit of precision per entry, with halves rounded up. Start a new log to change currency. The 55
+            choices do not convert exchange rates.
+          </p>
+        </div>
+        <div>
+          <h2>How do I invoice a client?</h2>
+          <p>
+            Choose one named client and download Invoice draft. Open that JSON file in Invoice Maker. Each
+            unbilled session becomes one item at its rounded charge. Review the details, set the invoice number
+            and complete your business information. Mark entries billed here after invoicing.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my time log saved?</h2>
+          <p>
+            By default your log stays in this tab. Remember on this device stores it in this browser until you
+            switch that option off or clear site data. Anyone using this browser profile can see stored entries.
+            Save backups before clearing data or changing devices.
+          </p>
+        </div>
+        <div>
+          <h2>Client work</h2>
+          <p>
+            Download a draft with up to 100 sessions and
+            <a href="https://photozonegraphy.com/tools/invoice-maker" target="_blank" rel="noopener">
+              open Invoice Maker
+            </a>
+            in another tab to finish it. Schedule work in
+            <a href="https://photozonegraphy.com/tools/calendar-event-maker">Calendar Event Maker</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source time tracker</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/time-tracker/">standalone tracker</a>
+            or explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/time-tracker">
+              source, tests and MIT license
+            </a>
+            . The two sites keep separate logs. Transfer entries with a backup.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
