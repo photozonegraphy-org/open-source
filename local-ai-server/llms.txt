@@ -1,0 +1,9 @@
+# PhotoZone Local AI Server
+
+- Website https://photozonegraphy.com/tools/local-ai-server
+- Standalone https://opensource.photozonegraphy.com/local-ai-server/
+- Source and docs https://github.com/photozonegraphy-org/open-source/tree/main/local-ai-server
+
+Downloadable personal AI API kit. Requires Node.js 22+ and Ollama on a Windows, macOS or Linux computer. Nine local Qwen2.5 and Qwen2.5 Coder choices. No model weights bundled. A private local dashboard manages downloads, prompts, tests, resource limits, API keys, revocation and an optional custom domain. Supports local text chat completions, SSE and a model list. Desktop setup and a running local process are required.
+
+Manual DNS and HTTPS proxy configuration is required for remote access. Prompt screening is heuristic. The gateway provides no command execution, tools or unauthenticated public chat. Review the source and model licensing before using it.

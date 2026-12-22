@@ -1,0 +1,11 @@
+[
+  ["qwen2.5:0.5b", "398 MB", "Short replies · lowest download", 2],
+  ["qwen2.5:1.5b", "986 MB", "Everyday chat · lightweight", 3],
+  ["qwen2.5:3b", "1.9 GB", "Writing and summaries", 5],
+  ["qwen2.5:7b", "4.7 GB", "General assistant", 8],
+  ["qwen2.5:14b", "9 GB", "Longer reasoning tasks", 14],
+  ["qwen2.5:32b", "20 GB", "High-memory workstations", 28],
+  ["qwen2.5-coder:1.5b", "986 MB", "Small code questions", 3],
+  ["qwen2.5-coder:7b", "4.7 GB", "Programming and debugging", 8],
+  ["qwen2.5-coder:14b", "9 GB", "Larger coding tasks", 14]
+]

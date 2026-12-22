@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Local AI Server
+
+Added a configurable local Ollama server kit with a private browser dashboard, API key controls, streaming chat, model downloads and optional HTTPS proxy configuration.
+
 ## Unreleased — PhotoZone Static Site Checker
 
 Added local folder and ZIP checks, file and line references, link and asset inventories, CSV and JSON reports and sitemap generation.

@@ -100,6 +100,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
     "static-site-checker": ["Open ZIP", "Check paths", "Review links", "Export sitemap"],
+    "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
     "ai-transcriber": ["Open audio", "Run Whisper", "Edit transcript", "Save subtitles"],
     "local-ai-chat": ["Choose model", "Ask locally", "Read a reply", "Save chat"],
@@ -1197,6 +1198,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         +g(rect(14,135,301,3,teal,1),()=>at(0,0,Math.min(1,t/3)))
         +text(165,161,()=>t<2?"Check local links":t<4?"Locate missing files":"Export sitemap.xml",13);
       route=[[0,48,30],[1,181,27],[2,244,85,1],[3,94,89],[4.2,236,89,1],[6,181,157,1]];
+    };
+    features["local-ai-server"] = () => {
+      scene=rect(12,9,306,127,ink,6)
+        +text(28,32,"Local AI Server",14,white,"start")
+        +text(300,32,()=>t<2?"Starting":"Local only",11,"#a5f1dc","end")
+        +text(28,58,"Qwen2.5 · 1.5B",12,white,"start")
+        +rect(28,68,270,5,"#456276",2)
+        +Array.from({length:27},(_,i)=>g(rect(28+10*i,68,10,5,"#86e2c7",1),()=>at(0,0,t>i/12?1:0))).join("")
+        +text(28,95,()=>t>2.6?"API key    ••••••••••••":"Downloading model",12,white,"start")
+        +text(28,118,()=>t>4?"200 OK    Hello from your PC":"127.0.0.1:8787",12,"#b5f7e2","start")
+        +text(165,162,()=>t<2?"Choose a model":t<4?"Create a key":"Send a local request",13);
+      route=[[0,105,52],[1,200,66],[2.7,195,89,1],[4,250,115,1],[6,192,155,1]];
     };
     features["web-playground"] = () => {
       const html="<h1>Hello</h1>", style="color: teal", js="showSite()";

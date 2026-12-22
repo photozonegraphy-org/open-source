@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Private dashboard · PhotoZone Local AI Server</title>
+    <link rel="stylesheet" href="/panel.css" />
+    <script defer src="/panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <strong>
+          PhotoZone
+          <span>Local AI Server</span>
+        </strong>
+        <button id="refresh">Refresh</button>
+        <button id="pause">Pause API</button>
+      </div>
+    </header>
+    <main>
+      <div class="summary">
+        <div>
+          <small>API endpoint</small>
+          <code id="endpoint">Connecting…</code>
+        </div>
+        <div>
+          <small>Ollama</small>
+          <b id="runtime">Checking</b>
+        </div>
+        <div>
+          <small>In progress</small>
+          <b id="active">—</b>
+        </div>
+        <div>
+          <small>Completed</small>
+          <b id="completed">—</b>
+        </div>
+        <div>
+          <small>Blocked / failed</small>
+          <b id="blocked">—</b>
+        </div>
+        <div>
+          <small>Output tokens</small>
+          <b id="tokens">—</b>
+        </div>
+      </div>
+      <nav aria-label="Dashboard">
+        <button data-tab="start">Model &amp; test</button>
+        <button data-tab="settings">Prompt &amp; limits</button>
+        <button data-tab="keys">API keys</button>
+        <button data-tab="connect">Connect apps</button>
+        <button data-tab="publish">Custom domain</button>
+      </nav>
+      <p id="notice" role="status">Connecting to this device…</p>
+      <section id="start">
+        <div class="card">
+          <h2>1. Choose a local model</h2>
+          <p id="help">
+            Start Ollama on this computer, then refresh.
+            <a href="https://ollama.com/download" target="_blank" rel="noreferrer">Install Ollama</a>
+          </p>
+          <label>
+            Model
+            <select id="model"></select>
+          </label>
+          <p id="description"></p>
+          <div class="actions">
+            <button id="device">Check memory</button>
+            <button id="choose">Use model</button>
+          </div>
+          <p id="hardware">Reads available memory and CPU count only when clicked. Stays on this device.</p>
+          <hr />
+          <b id="chosen"></b>
+          <p id="job"></p>
+          <progress id="meter" max="100" hidden></progress>
+          <div class="actions">
+            <button class="primary" id="pull">Download model</button>
+            <button id="cancel" hidden>Cancel download</button>
+          </div>
+          <p>
+            Downloads are managed by Ollama. Review the model license before use. Local models can give incorrect
+            answers.
+          </p>
+        </div>
+        <div class="card">
+          <h2>2. Test a message</h2>
+          <label>
+            Input
+            <textarea id="question" rows="4">Give me three short names for a photography studio.</textarea>
+          </label>
+          <div class="actions">
+            <button class="primary" id="ask">Send test</button>
+            <button id="stop" hidden>Stop</button>
+            <button id="clear">Clear</button>
+          </div>
+          <pre id="reply" aria-live="polite">Results appear here. Each test starts a new conversation.</pre>
+          <p>The dashboard test uses your saved limits and prompt. It stays available while the API is paused.</p>
+          <button data-go="keys">3. Create an API key →</button>
+        </div>
+      </section>
+      <section id="settings" hidden>
+        <div class="card">
+          <h2>Instructions</h2>
+          <p>
+            Save changes to apply them to new requests. Never include passwords, keys or confidential data in a
+            prompt.
+          </p>
+          <label>
+            Starting point
+            <select id="preset">
+              <option value="">Custom prompt</option>
+              <option>Support</option>
+              <option>Code review</option>
+              <option>Writing</option>
+            </select>
+          </label>
+          <label>
+            Main prompt
+            <textarea id="prompt" maxlength="2500" rows="6"></textarea>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="guard" />
+            Screen common prompt injection phrases
+          </label>
+          <label>
+            Blocked phrases · one per line
+            <textarea id="denied" maxlength="1000" rows="3"></textarea>
+          </label>
+          <p>
+            These filters can miss attacks or block legitimate requests. Client system prompts and tool calls are
+            always rejected. Treat outputs as untrusted text.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Resource limits</h2>
+          <div class="grid">
+            <label>
+              Context tokens
+              <input id="context" type="number" min="2048" max="16384" />
+            </label>
+            <label>
+              Max reply tokens
+              <input id="output" type="number" min="16" max="4096" />
+            </label>
+            <label>
+              Temperature
+              <input id="temperature" type="number" min="0" max="1.5" step="0.1" />
+            </label>
+            <label>
+              Calls / key / minute
+              <input id="rpm" type="number" min="1" max="120" />
+            </label>
+            <label>
+              Input characters
+              <input id="maxChars" type="number" min="100" max="32000" />
+            </label>
+            <label>
+              Parallel generations
+              <input id="parallel" type="number" min="1" max="4" />
+            </label>
+            <label>
+              Keep loaded · min
+              <input id="keep" type="number" min="0" max="60" />
+            </label>
+            <label>
+              Timeout · seconds
+              <input id="timeout" type="number" min="15" max="600" />
+            </label>
+          </div>
+          <p>
+            Response tokens must fit half the context or less. A conservative byte limit also applies to the full
+            conversation. Higher context and concurrency increase memory use.
+          </p>
+          <button id="save" class="primary">Save settings</button>
+        </div>
+      </section>
+      <section id="keys" hidden>
+        <div class="card">
+          <h2>Create a key</h2>
+          <label>
+            App name
+            <input id="label" maxlength="48" placeholder="My local project" autocomplete="off" />
+          </label>
+          <label>
+            Expires in days
+            <input type="number" min="1" max="365" value="30" id="days" />
+          </label>
+          <label class="check">
+            <input type="checkbox" id="remote" />
+            Allow use through the configured domain
+          </label>
+          <button class="primary" id="create">Generate API key</button>
+          <div id="secret" hidden>
+            <p>Copy this key now. It disappears when you leave this tab or after 60 seconds.</p>
+            <pre id="raw"></pre>
+            <button id="copy">Copy key</button>
+            <button id="hide">Hide now</button>
+          </div>
+          <p>
+            The server saves only a digest of each key. Keep keys in an environment variable or secret store.
+            Never embed them in a public website.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Access list</h2>
+          <p>To rotate a key, create a replacement, update your app and revoke the old key.</p>
+          <div id="list"></div>
+        </div>
+      </section>
+      <section id="connect" hidden>
+        <div class="card">
+          <h2>Connect a client</h2>
+          <p>
+            Set
+            <code>PZ_API_KEY</code>
+            privately in your terminal or IDE. Use the active model ID or the alias
+            <code>photozone</code>
+            .
+          </p>
+          <label>
+            Endpoint
+            <select id="target"></select>
+          </label>
+          <label>
+            Example
+            <select id="language">
+              <option>JavaScript · Node.js</option>
+              <option>Python 3</option>
+              <option>curl · Bash</option>
+              <option>PowerShell</option>
+              <option>VS Code · REST Client</option>
+            </select>
+          </label>
+          <p>
+            For VS Code, open the extracted folder and use request.http with the REST Client extension or run
+            example.mjs with Node.js. Restart the editor if it cannot see the variable.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Request</h2>
+          <pre id="snippet"></pre>
+          <button id="copyCode">Copy example</button>
+          <p>
+            Supports GET /v1/models and POST /v1/chat/completions for text, including SSE streaming. Calls must
+            come from a backend or terminal. Client system messages, tools, images and cross-origin browser calls
+            are unsupported.
+          </p>
+        </div>
+      </section>
+      <section id="publish" hidden>
+        <div class="card">
+          <h2>Optional HTTPS domain</h2>
+          <p id="domainState"></p>
+          <label>
+            Hostname you control
+            <input id="domain" placeholder="ai.example.com" autocomplete="off" />
+          </label>
+          <label class="check">
+            <input id="consent" type="checkbox" />
+            I understand that an HTTPS proxy can make this API reachable over the internet.
+          </label>
+          <div class="actions">
+            <button class="primary" id="enable">Enable &amp; get Caddyfile</button>
+            <button id="disable">Disable domain</button>
+          </div>
+          <p>
+            This permission resets every time the gateway restarts. Only domain-enabled keys work remotely.
+            Disabling also stops active remote generations. It leaves DNS and the proxy unchanged.
+          </p>
+        </div>
+        <div class="card">
+          <h2>Connect your domain</h2>
+          <ol>
+            <li>
+              Use a dedicated hostname. Point its DNS to your server. You need a reachable public address and
+              working inbound HTTP and HTTPS for this setup.
+            </li>
+            <li>
+              Install
+              <a href="https://caddyserver.com/docs/install" rel="noreferrer" target="_blank">Caddy</a>
+              on the same computer. Review the downloaded Caddyfile. Keep Ollama and both local ports private.
+            </li>
+            <li>
+              From the file’s folder, run
+              <code>caddy run --config Caddyfile</code>
+              or merge the site into your existing configuration. Check TLS and authentication before inviting
+              users.
+            </li>
+          </ol>
+          <p>
+            Only expose Caddy’s public ports. Never forward 8787, 8788 or 11434. If your ISP uses carrier-grade
+            NAT, this direct setup may be unavailable. The dashboard stays local.
+          </p>
+        </div>
+      </section>
+      <footer>
+        This window controls your local gateway. Keep its launcher link private. Closing the browser leaves the
+        process running. Stop the gateway with Ctrl+C in the launcher. Ollama runs separately.
+      </footer>
+    </main>
+  </body>
+</html>

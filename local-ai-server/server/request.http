@@ -1,0 +1,9 @@
+GET http://127.0.0.1:8787/v1/models
+Authorization: Bearer {{$processEnv PZ_API_KEY}}
+
+###
+POST http://127.0.0.1:8787/v1/chat/completions
+Authorization: Bearer {{$processEnv PZ_API_KEY}}
+Content-Type: application/json
+
+{"model":"photozone","messages":[{"role":"user","content":"Hello"}]}

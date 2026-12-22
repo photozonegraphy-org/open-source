@@ -1,0 +1,1 @@
+{ "model": "qwen2.5:1.5b", "context": 4096, "output": 512, "rpm": 12, "temperature": 0.4 }

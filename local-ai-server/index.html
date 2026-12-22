@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local AI Server Setup for Ollama and Chat APIs | PhotoZone</title>
+    <meta
+      name="description"
+      content="Set up a local AI chat API with 9 Ollama model options, a private browser dashboard, expiring keys, prompt controls and optional custom domain configuration."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/local-ai-server/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Local AI Server technical reference"
+      href="https://opensource.photozonegraphy.com/local-ai-server/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/local-ai-server/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Local AI Server Setup for Ollama and Chat APIs | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Set up a local AI chat API with 9 Ollama model options, a private browser dashboard, expiring keys, prompt controls and optional custom domain configuration."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/local-ai-server/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Local AI Server setup and model settings" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Local AI Server Setup for Ollama and Chat APIs | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Set up a local AI chat API with 9 Ollama model options, a private browser dashboard, expiring keys, prompt controls and optional custom domain configuration."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/local-ai-server/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Local AI Server",
+            "url": "https://opensource.photozonegraphy.com/local-ai-server/",
+            "description": "Set up a local AI chat API with 9 Ollama model options, a private browser dashboard, expiring keys, prompt controls and optional custom domain configuration.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Windows, macOS, Linux",
+            "image": "https://opensource.photozonegraphy.com/local-ai-server/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "9 local model choices",
+              "Private dashboard",
+              "Expiring API keys",
+              "Prompt and resource limits",
+              "Streaming chat API",
+              "Optional Caddyfile for a custom domain"
+            ],
+            "applicationSubCategory": "Web development",
+            "softwareRequirements": "Node.js 22 or newer and Ollama"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Local AI Server",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/local-ai-server",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/local-ai-server/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/local-ai-server/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What runs on my device?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the kit, install Node.js and Ollama and open the launcher. Your browser shows a dashboard served from your computer. The gateway keeps settings and API key digests in your user profile. Model files are managed by Ollama. No PhotoZone account is required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use it without internet access?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Install the runtimes and download a model first. Local chat requests go to the Ollama service on your computer. Model downloads, updates, public DNS and certificate setup need a connection. The public setup page loads PhotoZone resources and the website edition includes analytics."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I customize?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Change the model, main prompt, temperature, context window, response cap, input size, timeout, concurrency, model keep-alive and request limits. Check available memory on demand. Pause API calls or revoke individual keys in the dashboard."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it prevent prompt injection?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The gateway keeps the system role on the server and accepts text conversations only. You can screen common injection phrases and block specific terms. Filters can miss attacks and produce false positives. Keep secrets out of prompts and review every response before using it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I host it on my own domain?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, if you control DNS and can run an HTTPS proxy on the same computer. Domain access requires explicit approval on each start and a domain-enabled API key. It does not register a domain or change your firewall. Never expose the dashboard or Ollama directly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which clients work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the text chat completions and model list endpoints from a backend, script or terminal. The downloadable kit includes examples for Node.js and the VS Code REST Client. The API supports streaming. Integrations that require tools, client system messages or image input are outside this version."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Local AI Server",
+                "item": "https://opensource.photozonegraphy.com/local-ai-server/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../exif-photo-border/vendor/jszip/jszip.min.js"></script>
+
+    <script defer src="./kit.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Local AI Server" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/local-ai-server">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/local-ai-server">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Local AI Server</h1>
+          <p>Turn your computer into a local AI server with a private browser dashboard.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Local access by default
+        </small>
+      </div>
+      <noscript>Enable JavaScript to customize the kit. You can also download the default kit below.</noscript>
+      <section id="lm" aria-label="Configure local AI server">
+        <div class="la-banner">
+          <div>
+            <strong>Set up your own chat API</strong>
+            <p>Pick a model here. Manage keys, prompts and access in the private dashboard on your computer.</p>
+          </div>
+          <div class="la-network" aria-hidden="true">
+            <div>
+              <svg viewBox="0 0 32 32"><path d="M11 9 4 16l7 7m10-14 7 7-7 7M18 5l-4 22" /></svg>
+              Your app
+            </div>
+            <i></i>
+            <div>
+              <svg viewBox="0 0 32 32">
+                <rect x="3" y="5" width="26" height="9" rx="2" />
+                <rect x="3" y="18" width="26" height="9" rx="2" />
+                <path d="M7 9h4M7 22h4m11 0h3M22 9h3" />
+              </svg>
+              Local API
+            </div>
+            <i></i>
+            <div>
+              <svg viewBox="0 0 32 32">
+                <rect x="6" y="6" width="20" height="20" rx="2" />
+                <path
+                  d="M11 2v4m5-4v4m5-4v4m9 5h-4m4 5h-4m4 5h-4M11 30v-4m5 4v-4m5 4v-4M2 11h4m-4 5h4m-4 5h4M12 12h8v8h-8z"
+                />
+              </svg>
+              Ollama
+            </div>
+          </div>
+        </div>
+        <div class="la-layout">
+          <div class="la-config">
+            <h2>Server defaults</h2>
+            <div class="la-switch" role="group" aria-label="Model task">
+              <button data-mode="chat" aria-pressed="true">General chat</button>
+              <button data-mode="code" aria-pressed="false">Coding</button>
+            </div>
+            <label>
+              Local model
+              <select id="la-model"></select>
+            </label>
+            <div class="la-summary">
+              <div>
+                <small>Model download</small>
+                <strong id="la-size">986 MB</strong>
+              </div>
+              <div>
+                <small>Suggested free memory</small>
+                <strong id="la-ram">~3 GB</strong>
+              </div>
+            </div>
+            <p id="la-use"></p>
+            <p>
+              Rough planning estimates at a modest context size. Actual memory use varies with hardware, context
+              and concurrent requests. Check your device in the local dashboard.
+            </p>
+            <div class="la-grid">
+              <label>
+                Context length
+                <select id="la-context">
+                  <option>2048</option>
+                  <option selected>4096</option>
+                  <option>8192</option>
+                  <option>16384</option>
+                </select>
+              </label>
+              <label>
+                Response tokens
+                <select id="la-output">
+                  <option>128</option>
+                  <option>256</option>
+                  <option selected>512</option>
+                  <option>1024</option>
+                  <option>2048</option>
+                  <option>4096</option>
+                </select>
+              </label>
+              <label>
+                Temperature
+                <select id="la-temp">
+                  <option value="0">0 · Focused</option>
+                  <option value="0.2">0.2 · Precise</option>
+                  <option value="0.4" selected>0.4 · Balanced</option>
+                  <option value="0.8">0.8 · Creative</option>
+                </select>
+              </label>
+              <label>
+                Calls per key / minute
+                <select id="la-limit">
+                  <option>5</option>
+                  <option selected>12</option>
+                  <option>30</option>
+                  <option>60</option>
+                  <option>120</option>
+                </select>
+              </label>
+            </div>
+            <p>These defaults apply on first launch. Saved dashboard settings take priority on later starts.</p>
+            <button id="la-download" class="primary">Download configured server ZIP</button>
+            <p role="status" id="la-status">
+              Source files and launchers only. Download the model separately on your device.
+            </p>
+            <a id="la-standard" href="./server.zip">Default ZIP</a>
+            ·
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/local-ai-server/server">
+              Review source
+            </a>
+          </div>
+          <div class="la-steps">
+            <h2>Start your server</h2>
+            <label>
+              Operating system
+              <select id="la-os">
+                <option>Windows</option>
+                <option>macOS</option>
+                <option>Linux</option>
+              </select>
+            </label>
+            <ol>
+              <li>
+                <h3>Install the two requirements</h3>
+                <p>
+                  Use Node.js LTS 22 or newer and the Ollama desktop runtime. Start Ollama before opening the
+                  dashboard. Skip any software already installed.
+                </p>
+                <div class="la-links">
+                  <a href="https://nodejs.org/en/download" target="_blank" rel="noreferrer">Get Node.js ↗</a>
+                  <a href="https://ollama.com/download" target="_blank" rel="noreferrer">Get Ollama ↗</a>
+                </div>
+              </li>
+              <li>
+                <h3>Extract the ZIP and start the launcher</h3>
+                <p id="la-instructions">
+                  Double-click Start PhotoZone.cmd. Keep the window open. The private dashboard opens in your
+                  browser.
+                </p>
+                <details>
+                  <summary>Terminal or VS Code</summary>
+                  <p>Open the extracted folder in your terminal or VS Code and run this command.</p>
+                  <code>node gateway.cjs</code>
+                </details>
+              </li>
+              <li>
+                <h3>Download and test your model</h3>
+                <p id="la-install"></p>
+              </li>
+              <li>
+                <h3>Create your first API key</h3>
+                <p>
+                  In API keys, choose an expiry and copy the new key once. Store it privately. Connect apps
+                  includes working client examples for this base URL.
+                </p>
+                <code>http://127.0.0.1:8787/v1</code>
+              </li>
+              <li>
+                <h3>Optional · Connect a domain</h3>
+                <p>
+                  Enable a hostname in your local dashboard and use the generated Caddyfile. DNS, HTTPS and
+                  network setup are separate. Keep the dashboard and Ollama private.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>What runs on my device?</h2>
+          <p>
+            Download the kit, install Node.js and Ollama and open the launcher. Your browser shows a dashboard
+            served from your computer. The gateway keeps settings and API key digests in your user profile. Model
+            files are managed by Ollama. No PhotoZone account is required.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use it without internet access?</h2>
+          <p>
+            Install the runtimes and download a model first. Local chat requests go to the Ollama service on your
+            computer. Model downloads, updates, public DNS and certificate setup need a connection. The public
+            setup page loads PhotoZone resources and the website edition includes analytics.
+          </p>
+        </div>
+        <div>
+          <h2>What can I customize?</h2>
+          <p>
+            Change the model, main prompt, temperature, context window, response cap, input size, timeout,
+            concurrency, model keep-alive and request limits. Check available memory on demand. Pause API calls or
+            revoke individual keys in the dashboard.
+          </p>
+        </div>
+        <div>
+          <h2>Does it prevent prompt injection?</h2>
+          <p>
+            The gateway keeps the system role on the server and accepts text conversations only. You can screen
+            common injection phrases and block specific terms. Filters can miss attacks and produce false
+            positives. Keep secrets out of prompts and review every response before using it.
+          </p>
+        </div>
+        <div>
+          <h2>Can I host it on my own domain?</h2>
+          <p>
+            Yes, if you control DNS and can run an HTTPS proxy on the same computer. Domain access requires
+            explicit approval on each start and a domain-enabled API key. It does not register a domain or change
+            your firewall. Never expose the dashboard or Ollama directly.
+          </p>
+        </div>
+        <div>
+          <h2>Which clients work?</h2>
+          <p>
+            Use the text chat completions and model list endpoints from a backend, script or terminal. The
+            downloadable kit includes examples for Node.js and the VS Code REST Client. The API supports
+            streaming. Integrations that require tools, client system messages or image input are outside this
+            version.
+          </p>
+        </div>
+        <div>
+          <h2>Choose the right model</h2>
+          <p>
+            See the
+            <a href="https://ollama.com/library/qwen2.5/tags">Qwen2.5</a>
+            and
+            <a href="https://ollama.com/library/qwen2.5-coder/tags">Qwen2.5 Coder</a>
+            listings for download sizes and individual license terms. For a conversation without installing a
+            server, try
+            <a href="https://photozonegraphy.com/tools/local-ai-chat">Local AI Chat</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source server kit</h2>
+          <p>
+            Inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/local-ai-server">
+              gateway code, tests and installation guide
+            </a>
+            or use the
+            <a href="https://opensource.photozonegraphy.com/local-ai-server/">standalone configurator</a>
+            . PhotoZone’s server code is MIT licensed. Model weights and runtimes are distributed separately.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
