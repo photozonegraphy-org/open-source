@@ -12,6 +12,12 @@ A local, text-only API gateway for Ollama with a private dashboard. The free ser
 6. Send a test message. Under **API keys** choose a name and expiry. Copy the key once into a private secret store. Never paste it into a public webpage, project, URL, prompt or source repository. Avoid entering secrets into shell history.
 7. Stop the gateway using Ctrl+C in the launcher. Closing a browser tab leaves it running. Ollama runs separately and manages its own models. Remove unused models through Ollama.
 
+## Prompt Lab
+
+Open **Compare prompts in Prompt Lab** from Model & test in the private dashboard. This page uses the active server model and settings. Set up two prompts and import a project or CSV, then run one case or all cases. Each pair uses two independent dashboard test requests and counts against the dashboard quota. When the limit is reached the client waits and retries for about a minute. The Stop control cancels an active batch. Pause API leaves dashboard tests available. Review the rule matches manually before choosing a prompt.
+
+Use the [hosted editor](https://photozonegraphy.com/tools/prompt-lab) for manual scoring. The public editor never needs the dashboard link or an API key. Save a project file to transfer work between the two. The kit contains the shared editor sources. To build from the repository, keep the sibling prompt-lab folder available.
+
 ## Connect applications
 
 Use the base URL `http://127.0.0.1:8787/v1` on this computer. Supply the key as an HTTP bearer token. Configure PZ_API_KEY privately in your IDE or shell environment, then run `node example.mjs "Explain a CSS grid"`. The included request.http works with the VS Code REST Client extension. The dashboard has additional client snippets for Python, JavaScript, PowerShell and Bash.

@@ -282,7 +282,12 @@ async function start({
       throw e;
     }
   });
+  const lab = require("./lab.cjs");
   const assets = new Map([
+    ["/prompt-lab/client.js", ["lab-client.js", "text/javascript"]],
+    ["/prompt-lab/engine.js", ["engine.js", "text/javascript", lab.dir]],
+    ["/prompt-lab/app.js", ["app.js", "text/javascript", lab.dir]],
+    ["/prompt-lab/studio.css", ["studio.css", "text/css", lab.dir]],
     ["/", ["dashboard.html", "text/html"]],
     ["/panel.js", ["panel.js", "text/javascript"]],
     ["/panel.css", ["panel.css", "text/css"]],
@@ -295,10 +300,14 @@ async function start({
       "Dashboard is local only.",
       403,
     );
+    if (req.method === "GET" && req.url === "/prompt-lab/") {
+      res.setHeader("Content-Type", "text/html; charset=utf-8");
+      return res.end(lab.render());
+    }
     if (req.method === "GET" && assets.has(req.url)) {
-      const [name, type] = assets.get(req.url);
+      const [name, type, folder = __dirname] = assets.get(req.url);
       res.setHeader("Content-Type", type + "; charset=utf-8");
-      return res.end(fs.readFileSync(path.join(__dirname, name)));
+      return res.end(fs.readFileSync(path.join(folder, name)));
     }
     requireOK(
       req.method === "POST" && h.origin === adminURL() && equal(h.authorization || "", "Bearer " + token),

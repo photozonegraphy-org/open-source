@@ -81,9 +81,12 @@ async function test() {
       });
       const expected = await JSZip.loadAsync(fs.readFileSync(path.join(dir, "server.zip")));
       assert.deepEqual(Object.keys(z.files).sort(), Object.keys(expected.files).sort());
-      for (const name of Object.keys(z.files))
-        if (name !== "setup.json")
+      for (const name of Object.keys(z.files)) {
+        assert.equal(z.files[name].dir, expected.files[name].dir);
+        if (name !== "setup.json" && !z.files[name].dir)
           assert.deepEqual(await z.file(name).async("nodebuffer"), await expected.file(name).async("nodebuffer"));
+      }
+      assert(z.file("prompt-lab/engine.js") && z.file("lab-client.js"));
       assert(z.file("start.command").unixPermissions & 0o100);
       assert(z.file("Start PhotoZone.cmd"));
       console.log("Setup and ZIP verified", target, b.version());

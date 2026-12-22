@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free AI Prompt A/B Tester with CSV and JSON Checks | PhotoZone</title>
+    <meta
+      name="description"
+      content="Compare two AI prompts across up to 50 test cases. Check replies for required text, length and JSON fields. Export scores or run batches with Local AI Server."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/prompt-lab/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Prompt Lab technical reference"
+      href="https://opensource.photozonegraphy.com/prompt-lab/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/prompt-lab/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free AI Prompt A/B Tester with CSV and JSON Checks | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Compare two AI prompts across up to 50 test cases. Check replies for required text, length and JSON fields. Export scores or run batches with Local AI Server."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/prompt-lab/preview.png" />
+    <meta property="og:image:alt" content="Two gallery delivery prompts compared with response checks" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free AI Prompt A/B Tester with CSV and JSON Checks | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Compare two AI prompts across up to 50 test cases. Check replies for required text, length and JSON fields. Export scores or run batches with Local AI Server."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/prompt-lab/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Prompt Lab",
+            "url": "https://opensource.photozonegraphy.com/prompt-lab/",
+            "description": "Compare two AI prompts across up to 50 test cases. Check replies for required text, length and JSON fields. Export scores or run batches with Local AI Server.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/prompt-lab/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Two prompt versions",
+              "Up to 50 test cases",
+              "CSV import",
+              "Dynamic variables",
+              "Text, word and JSON checks",
+              "CSV results and JSON projects",
+              "Optional batching in PhotoZone Local AI Server"
+            ],
+            "applicationSubCategory": "AI development tools"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Prompt Lab",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/prompt-lab",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/prompt-lab/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/prompt-lab/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I compare two AI prompts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Write two versions of a prompt and use the same test inputs for both. Copy the filled prompts into your chat tool, paste the replies and check the results side by side. The gallery starter includes written examples so you can explore the checks before using a model."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I run a local batch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the latest Local AI Server kit. In its private dashboard, choose Model & test and open Prompt Lab. Import your saved project, review the prompts and choose Run this case or Run all. Each case uses two independent requests with the saved model and server settings. The hosted page only supports manual replies."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I add CSV test data?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use a variable such as {{client}} in either prompt. Download the CSV template, add rows and import it. Use UTF-8 text, unique headers matching variable names and the optional case_name column. Each project supports up to 50 cases and 12 active variables. CSV import replaces the previous cases and responses."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are replies scored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Checks cover required or forbidden phrases, exact text, prefixes, word limits, valid JSON and required top-level fields. All configured checks must pass. Missing replies and replies without checks are excluded from pass rates. These rules do not establish factual accuracy or safety."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens when I edit a prompt?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Changing one prompt clears its replies across all cases. Changing a variable clears affected responses in that case. Editing checks rescores existing responses. Save a project before experimenting if you need to keep an earlier result."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where are my prompts stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor works in browser memory. Project JSON includes prompts, inputs and replies. Results CSV includes check details that may contain input values. Keep both private. The public website includes shared analytics. Use the local dashboard for sensitive work and avoid including secrets."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Prompt Lab",
+                "item": "https://opensource.photozonegraphy.com/prompt-lab/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Prompt Lab" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/prompt-lab">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/prompt-lab">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Prompt Lab</h1>
+          <p>Compare two prompts using the same inputs and see which replies meet your requirements.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          No API key needed
+        </small>
+      </div>
+      <noscript>Enable JavaScript to compare prompts.</noscript>
+      <!--lab-start-->
+      <section id="pl" aria-label="Prompt comparison workspace">
+        <div class="pl-bar">
+          <label class="pl-starter">
+            Starter
+            <select id="pl-example">
+              <option value="0">Gallery delivery</option>
+              <option value="1">Ticket routing</option>
+              <option value="2">Structured extraction</option>
+              <option value="3">Release summary</option>
+              <option value="4">Product description</option>
+              <option value="5">Blank project</option>
+            </select>
+          </label>
+          <button id="pl-reset">Reload starter</button>
+          <button id="pl-open">Open project</button>
+          <div class="pl-gap"></div>
+          <button id="pl-save">Save project</button>
+          <button id="pl-csv" class="pl-main">Export results CSV</button>
+          <input hidden id="pl-upload" type="file" accept=".json,application/json" />
+          <input hidden id="pl-table" type="file" accept=".csv,text/csv" />
+        </div>
+        <div class="pl-mode">
+          <strong id="pl-mode">Manual comparison</strong>
+          <span id="pl-help">Copy each prompt into your AI of choice, then paste the replies below.</span>
+          <div class="pl-gap"></div>
+          <a id="pl-link" href="https://photozonegraphy.com/tools/local-ai-server">
+            Run batches with Local AI Server ↗
+          </a>
+          <div id="pl-runbar" hidden>
+            <button id="pl-run">Run this case</button>
+            <button id="pl-all">Run all</button>
+            <button id="pl-stop" hidden>Stop</button>
+          </div>
+        </div>
+        <div class="pl-layout">
+          <div class="pl-side">
+            <div class="pl-block">
+              <div class="pl-line">
+                <h2>Test cases</h2>
+                <div class="pl-gap"></div>
+                <button id="pl-add">+ Add</button>
+              </div>
+              <div id="pl-cases" role="group" aria-label="Select a case"></div>
+              <div class="pl-line">
+                <button id="pl-duplicate">Duplicate</button>
+                <button id="pl-remove">Remove</button>
+              </div>
+              <div class="pl-line">
+                <button id="pl-import">Import CSV</button>
+                <button id="pl-sample">CSV template</button>
+              </div>
+            </div>
+            <div class="pl-block">
+              <h2>Case inputs</h2>
+              <label>
+                Case name
+                <input type="text" maxlength="80" id="pl-name" />
+              </label>
+              <div id="pl-fields"></div>
+              <p>
+                Add a variable like
+                <code>{{topic}}</code>
+                to a prompt or rule to create its input.
+              </p>
+            </div>
+          </div>
+          <div class="pl-board">
+            <div class="pl-line pl-switch">
+              <input
+                type="text"
+                id="pl-title"
+                aria-label="Project name"
+                maxlength="100"
+                placeholder="Name this comparison"
+              />
+              <div class="pl-gap"></div>
+              <div class="pl-swap">
+                <button data-view="edit" aria-pressed="true">Compare</button>
+                <button data-view="rules" aria-pressed="false">Checks</button>
+                <button data-view="report" aria-pressed="false">Results</button>
+              </div>
+            </div>
+            <p id="pl-status" role="status"></p>
+            <div id="pl-edit">
+              <div class="pl-pair">
+                <section class="pl-card pl-A" aria-label="Version A">
+                  <div class="pl-line">
+                    <span class="pl-tag">A</span>
+                    <h3>Prompt A</h3>
+                    <div class="pl-gap"></div>
+                    <button id="pl-copyA">Copy filled prompt</button>
+                  </div>
+                  <textarea rows="5" id="pl-promptA" aria-label="Prompt A" maxlength="5000"></textarea>
+                  <details>
+                    <summary>
+                      Filled prompt
+                      <small id="pl-infoA"></small>
+                    </summary>
+                    <pre id="pl-previewA"></pre>
+                  </details>
+                  <div class="pl-line pl-answer">
+                    <h3>Response A</h3>
+                    <span id="pl-sourceA"></span>
+                    <div class="pl-gap"></div>
+                    <button id="pl-clearA">Clear</button>
+                  </div>
+                  <textarea
+                    rows="5"
+                    placeholder="Paste a reply here…"
+                    aria-label="Response A"
+                    id="pl-replyA"
+                    maxlength="32000"
+                  ></textarea>
+                  <div class="pl-line">
+                    <strong id="pl-scoreA" class="pl-score"></strong>
+                    <div class="pl-gap"></div>
+                    <small id="pl-lengthA"></small>
+                  </div>
+                  <ul id="pl-testsA"></ul>
+                </section>
+                <section class="pl-card pl-B" aria-label="Version B">
+                  <div class="pl-line">
+                    <span class="pl-tag">B</span>
+                    <h3>Prompt B</h3>
+                    <div class="pl-gap"></div>
+                    <button id="pl-copyB">Copy filled prompt</button>
+                  </div>
+                  <textarea rows="5" id="pl-promptB" aria-label="Prompt B" maxlength="5000"></textarea>
+                  <details>
+                    <summary>
+                      Filled prompt
+                      <small id="pl-infoB"></small>
+                    </summary>
+                    <pre id="pl-previewB"></pre>
+                  </details>
+                  <div class="pl-line pl-answer">
+                    <h3>Response B</h3>
+                    <span id="pl-sourceB"></span>
+                    <div class="pl-gap"></div>
+                    <button id="pl-clearB">Clear</button>
+                  </div>
+                  <textarea
+                    rows="5"
+                    placeholder="Paste a reply here…"
+                    aria-label="Response B"
+                    id="pl-replyB"
+                    maxlength="32000"
+                  ></textarea>
+                  <div class="pl-line">
+                    <strong id="pl-scoreB" class="pl-score"></strong>
+                    <div class="pl-gap"></div>
+                    <small id="pl-lengthB"></small>
+                  </div>
+                  <ul id="pl-testsB"></ul>
+                </section>
+              </div>
+              <div class="pl-line pl-bottom">
+                <button id="pl-ruleslink">Edit checks</button>
+                <button id="pl-empty">Clear all replies</button>
+                <div class="pl-gap"></div>
+                <button id="pl-next">Next case →</button>
+              </div>
+            </div>
+            <div id="pl-rules" hidden>
+              <h2>Response checks</h2>
+              <p>
+                One set of rules applies to both prompts across all cases. Use variables for expected answers.
+                Changing rules rescores existing replies immediately.
+              </p>
+              <div class="pl-pair">
+                <label>
+                  Must contain · one phrase per line
+                  <textarea rows="4" id="pl-include" maxlength="1500"></textarea>
+                </label>
+                <label>
+                  Must exclude · one phrase per line
+                  <textarea rows="4" id="pl-exclude" maxlength="1500"></textarea>
+                </label>
+                <label>
+                  Exact answer
+                  <input id="pl-exact" type="text" maxlength="1500" placeholder="{{expected}}" />
+                </label>
+                <label>
+                  Starts with
+                  <input id="pl-prefix" type="text" maxlength="1500" />
+                </label>
+                <label>
+                  Maximum words · 0 disables
+                  <input id="pl-limit" type="number" min="0" max="5000" value="0" />
+                </label>
+                <label>
+                  Required JSON fields · comma separated
+                  <input id="pl-keys" type="text" maxlength="1500" placeholder="title, category" />
+                </label>
+                <label class="pl-check">
+                  <input id="pl-sensitive" type="checkbox" />
+                  Match letter case in text checks
+                </label>
+                <label class="pl-check">
+                  <input id="pl-json" type="checkbox" />
+                  Require valid JSON
+                </label>
+              </div>
+              <p>
+                JSON field names always match case exactly. Word counts split on whitespace. Manual review is
+                still needed for meaning, safety and factual accuracy.
+              </p>
+              <button class="pl-main" id="pl-back">Back to comparison</button>
+            </div>
+            <div id="pl-report" hidden>
+              <div id="pl-summary" class="pl-pair"></div>
+              <div class="pl-line">
+                <h2>Case results</h2>
+                <div class="pl-gap"></div>
+                <select id="pl-filter" aria-label="Filter results">
+                  <option value="">All results</option>
+                  <option>Pass</option>
+                  <option>Fail</option>
+                  <option>Pending</option>
+                  <option>Unscored</option>
+                  <option>Missing input</option>
+                </select>
+              </div>
+              <p>Pass rates count only scored replies. Select a result to return to its case.</p>
+              <div id="pl-rows"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!--lab-end-->
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I compare two AI prompts?</h2>
+          <p>
+            Write two versions of a prompt and use the same test inputs for both. Copy the filled prompts into
+            your chat tool, paste the replies and check the results side by side. The gallery starter includes
+            written examples so you can explore the checks before using a model.
+          </p>
+        </div>
+        <div>
+          <h2>How do I run a local batch?</h2>
+          <p>
+            Download the latest Local AI Server kit. In its private dashboard, choose Model & test and open Prompt
+            Lab. Import your saved project, review the prompts and choose Run this case or Run all. Each case uses
+            two independent requests with the saved model and server settings. The hosted page only supports
+            manual replies.
+          </p>
+        </div>
+        <div>
+          <h2>How do I add CSV test data?</h2>
+          <p>
+            Use a variable such as {{client}} in either prompt. Download the CSV template, add rows and import it.
+            Use UTF-8 text, unique headers matching variable names and the optional case_name column. Each project
+            supports up to 50 cases and 12 active variables. CSV import replaces the previous cases and responses.
+          </p>
+        </div>
+        <div>
+          <h2>How are replies scored?</h2>
+          <p>
+            Checks cover required or forbidden phrases, exact text, prefixes, word limits, valid JSON and required
+            top-level fields. All configured checks must pass. Missing replies and replies without checks are
+            excluded from pass rates. These rules do not establish factual accuracy or safety.
+          </p>
+        </div>
+        <div>
+          <h2>What happens when I edit a prompt?</h2>
+          <p>
+            Changing one prompt clears its replies across all cases. Changing a variable clears affected responses
+            in that case. Editing checks rescores existing responses. Save a project before experimenting if you
+            need to keep an earlier result.
+          </p>
+        </div>
+        <div>
+          <h2>Where are my prompts stored?</h2>
+          <p>
+            The editor works in browser memory. Project JSON includes prompts, inputs and replies. Results CSV
+            includes check details that may contain input values. Keep both private. The public website includes
+            shared analytics. Use the local dashboard for sensitive work and avoid including secrets.
+          </p>
+        </div>
+        <div>
+          <h2>Try a local model</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/local-ai-chat">Local AI Chat</a>
+            for a single conversation or get
+            <a href="https://photozonegraphy.com/tools/local-ai-server">Local AI Server</a>
+            for batch testing on your computer. Use
+            <a href="https://photozonegraphy.com/tools/json-workbench">JSON Workbench</a>
+            to inspect structured replies.
+          </p>
+        </div>
+        <div>
+          <h2>Open-source evaluation tools</h2>
+          <p>
+            The
+            <a href="https://opensource.photozonegraphy.com/prompt-lab/">standalone editor</a>
+            shares the same scoring engine with the local dashboard. Review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/prompt-lab">
+              MIT-licensed source, rule definitions and tests
+            </a>
+            to reproduce checks or build your own workflow.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

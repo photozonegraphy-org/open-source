@@ -4,6 +4,8 @@ const fs = require("node:fs"),
   path = require("node:path");
 const names = [
   "gateway.cjs",
+  "lab.cjs",
+  "lab-client.js",
   "policy.cjs",
   "panel.js",
   "panel.css",
@@ -17,8 +19,20 @@ const names = [
 ];
 async function build() {
   const zip = new JSZip();
-  for (const name of [...names, "LICENSE", "README.md"]) {
-    const file = path.join(__dirname, names.includes(name) ? "server" : "", name);
+  for (const name of [
+    ...names,
+    "LICENSE",
+    "README.md",
+    "prompt-lab/index.html",
+    "prompt-lab/app.js",
+    "prompt-lab/engine.js",
+    "prompt-lab/studio.css",
+  ]) {
+    const file = path.join(
+      __dirname,
+      names.includes(name) ? "server" : name.startsWith("prompt-lab/") ? ".." : "",
+      name,
+    );
     const data = fs.readFileSync(file, "utf8");
     zip.file(name, name.endsWith(".cmd") ? data.replace(/\r?\n/g, "\r\n") : data.replaceAll("\r\n", "\n"), {
       date: new Date("2026-01-01T00:00:00Z"),

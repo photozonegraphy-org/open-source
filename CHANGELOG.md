@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Prompt Lab
+
+Added two-prompt comparisons, case variables, response checks, CSV and JSON workflows, and private batch tests in the Local AI Server dashboard.
+
 ## Unreleased — PhotoZone Local AI Server
 
 Added a configurable local Ollama server kit with a private browser dashboard, API key controls, streaming chat, model downloads and optional HTTPS proxy configuration.

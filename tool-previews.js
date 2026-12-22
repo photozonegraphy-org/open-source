@@ -101,6 +101,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
     "static-site-checker": ["Open ZIP", "Check paths", "Review links", "Export sitemap"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
+    "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
     "ai-transcriber": ["Open audio", "Run Whisper", "Edit transcript", "Save subtitles"],
     "local-ai-chat": ["Choose model", "Ask locally", "Read a reply", "Save chat"],
@@ -1210,6 +1211,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         +text(28,118,()=>t>4?"200 OK    Hello from your PC":"127.0.0.1:8787",12,"#b5f7e2","start")
         +text(165,162,()=>t<2?"Choose a model":t<4?"Create a key":"Send a local request",13);
       route=[[0,105,52],[1,200,66],[2.7,195,89,1],[4,250,115,1],[6,192,155,1]];
+    };
+    features["prompt-lab"] = () => {
+      scene=rect(10,9,309,31,ink,5)+text(26,30,"Gallery note · 3 cases",13,white,"start")
+        +[0,1].map((v)=>{
+          const x=10+v*157;
+          const line=v?"Download by Friday":"Your photos are ready";
+          return rect(x,47,151,90,"#eff4f9",5)+text(x+12,68,"Prompt "+(v?"B":"A"),13,ink,"start")
+            +text(x+12,92,()=>line.slice(0,Math.max(0,Math.floor((t-v)*12))),11,ink,"start")
+            +g(text(x+12,119,v?"3 / 3 passed":"1 / 3 passed",12,v?teal:"#a74720","start"),()=>at(0,0,t>3+v*.45?1:0));
+        }).join("")
+        +text(165,162,()=>t<2?"Compare two prompts":t<4?"Check the replies":"Export results CSV",13);
+      route=[[0,67,22],[1,64,58],[2,222,58],[3,70,114,1],[4,225,114,1],[6,190,158,1]];
     };
     features["web-playground"] = () => {
       const html="<h1>Hello</h1>", style="color: teal", js="showSite()";

@@ -1,0 +1,10 @@
+# PhotoZone Prompt Lab
+
+- Public editor https://photozonegraphy.com/tools/prompt-lab
+- Standalone https://opensource.photozonegraphy.com/prompt-lab/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/prompt-lab
+- Local model runner https://photozonegraphy.com/tools/local-ai-server
+
+Compare two prompt versions across up to 50 cases with up to 12 active variables. Choose a gallery delivery, support classification, structured extraction, release summary or product description starter, or begin blank. Import CSV test inputs. Evaluate required and excluded phrases, exact responses, prefixes, word limits, JSON syntax and top-level field names. Export CSV results and editable JSON projects.
+
+The public editor uses manually supplied replies. The gallery responses are examples. Automatic inference requires the private dashboard in the current Local AI Server kit, Node.js and Ollama with an installed model. Hosted use does not require an API key. Scores measure rule compliance only. Review model outputs for accuracy.
