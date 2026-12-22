@@ -84,6 +84,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "stereo-photo-studio": ["Open two views", "Match the subject", "Align the pair", "Save in 3D"],
     "photo-mosaic": ["Open a photo", "Add tile photos", "Match colors", "Save mosaic"],
     "reflection-studio": ["Open photo", "Place line", "Shape ripples", "Export loop"],
+    "low-poly-studio": ["Open photo", "Build mesh", "Edit points", "Export SVG"],
     "double-exposure": ["Open portrait", "Add landscape", "Blend exposures", "Save photo"],
     "depth-of-field": ["Choose lens", "Set aperture", "Check focus", "Save settings"],
     "nd-filter-calculator": ["Meter shot", "Add filter", "Calculate", "Time shot"],
@@ -988,6 +989,20 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         +g(rect(25,81,281,1.5,white,0)+rect(147,77,36,10,white,3),()=>at(0,0,t<2.2?1:0))
         +text(165,163,()=>t<2?"Place the waterline":t<4?"Animate ripples":"Save a water loop",13);
       route=[[0,160,77],[1,163,82,1],[2,118,98],[4,258,117,1],[6,176,152,1]];
+    };
+    features["low-poly-studio"] = () => {
+      const facets=[
+        ["M26 134 94 49 130 134Z","#3a7787"],["M94 49 153 83 130 134Z","#65aba2"],
+        ["M130 134 196 22 208 134Z","#287081"],["M196 22 267 92 208 134Z","#184058"],
+        ["M208 134 278 70 305 134Z","#4d958b"],["M26 134 153 104 208 134Z","#173854"],
+        ["M153 104 305 134 208 134Z","#4c909f"],["M196 22 177 55 206 51Z","#fff"],
+        ["M196 22 225 51 206 51Z","#dbf6ff"]];
+      scene=rect(25,7,281,128,"#d6edf9",4)
+       +path("M26 134 94 49 153 83 196 22 267 92 278 70 305 134Z","#92c3d4",1,"#92c3d4")
+       +facets.map(([d,col],i)=>g(path(d,"#fff",1,col),()=>at(0,0,Math.min(1,Math.max(0,(t-.3-i*.23)*3))))).join("")
+       +[[94,49],[153,83],[196,22],[208,134],[278,70],[153,104]].map(([x,y])=>g(rect(x-3,y-3,6,6,"#ffae38",2),()=>at(0,0,t>2.5&&t<4.5?1:0))).join("")
+       +text(165,163,()=>t<2?"Build a triangle mesh":t<4.5?"Refine the points":"Export SVG paths",13);
+      route=[[0,47,117],[1,94,49,1],[2,196,22,1],[3,152,83,1],[4,153,104,1],[6,236,151,1]];
     };
     features["double-exposure"] = () => {
       const mix=()=>f(1,4.6)*(1-.4*f(5.5,7.5));

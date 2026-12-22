@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Low Poly Studio
+
+Added editable triangle art, eight styles, reusable points and SVG, PNG, JPEG and WebP export.
+
 ## Unreleased — PhotoZone Reflection Studio
 
 Added water ripples, mirror and glass presets, canvas extension, foreground protection, recipe files, still images and animation export.

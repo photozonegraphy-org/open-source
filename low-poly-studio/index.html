@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Low Poly Art Generator from Photos | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn a photo into low poly art in your browser. Refine an editable triangle mesh, try eight color styles and download vector SVG, transparent PNG, JPEG or WebP."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/low-poly-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Low Poly Studio technical reference"
+      href="https://opensource.photozonegraphy.com/low-poly-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/low-poly-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Low Poly Art Generator from Photos | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn a photo into low poly art in your browser. Refine an editable triangle mesh, try eight color styles and download vector SVG, transparent PNG, JPEG or WebP."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/low-poly-studio/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Butterfly photo rendered as geometric triangle art in PhotoZone Low Poly Studio"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Low Poly Art Generator from Photos | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn a photo into low poly art in your browser. Refine an editable triangle mesh, try eight color styles and download vector SVG, transparent PNG, JPEG or WebP."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/low-poly-studio/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Low Poly Studio",
+            "url": "https://opensource.photozonegraphy.com/low-poly-studio/",
+            "description": "Turn a photo into low poly art in your browser. Refine an editable triangle mesh, try eight color styles and download vector SVG, transparent PNG, JPEG or WebP.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/low-poly-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Edge-aware Delaunay triangulation",
+              "Up to 4,000 generated points and 5,000 total points",
+              "Manual vertex editing",
+              "Eight live styles",
+              "Wireframe and duotone",
+              "SVG paths, PNG, WebP and JPEG",
+              "Reusable mesh settings"
+            ],
+            "applicationSubCategory": "Image editing"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Low Poly Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/low-poly-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/low-poly-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/low-poly-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I turn a photo into low poly art?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, drop or paste a photo. Increase Generated points to make smaller triangles, or lower it for a bolder silhouette. Edge emphasis concentrates points around local changes in color and transparency. Use Shuffle to try a different arrangement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I sharpen a particular detail?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Result, enable Points. Add points around the outline of an eye, a wing or a ridge. Drag a point or select it and use the arrow keys. Shift moves it farther. Reduce the pick radius to add points closer together. Delete removes the selected point. Use Compare to drag the original across the result."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I edit the exported SVG?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Choose Export and SVG for individual colored triangle paths in a scalable drawing. It contains no embedded photograph. For a transparent line overlay, use Wireframe only and Transparent canvas. Thin seams can differ between vector viewers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I reuse the pattern on another photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Under Mesh, save the settings file. Open another photo and load that JSON file. The mesh stretches to the new frame and each triangle samples its new color. Use similar framing for a close match. Presets change colors and outlines while keeping your points."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What are the resolution limits?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use JPEG, PNG, WebP or browser-supported AVIF up to 40 MiB, 48 megapixels and a 20 to 1 aspect ratio. Colors are sampled at up to 1,152 pixels on the long edge. PNG, JPEG and WebP are drawn from the same geometry at up to 4,096 pixels. Exporting larger keeps edges crisp but cannot recover missing photo detail."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does my photo leave the browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mesh generation and downloads run on your device. The website edition includes site analytics and an optional Save to Cloud action that sends the selected export. Settings files store the pattern and style. Reloading clears the editing session."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Low Poly Studio",
+                "item": "https://opensource.photozonegraphy.com/low-poly-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Low Poly Studio" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/low-poly-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/low-poly-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Low Poly Studio</h1>
+          <p>Turn a photo into triangle art. Shape the details and export editable vectors.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to generate triangle art in your browser.</noscript>
+      <section id="lm" aria-label="Low poly photo editor">
+        <div class="lm-bar">
+          <input hidden id="lp-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" />
+          <button id="lp-open" class="primary">Open photo</button>
+          <select id="lp-example" aria-label="Choose sample photo">
+            <option value="">Examples</option>
+            <option value="0">Butterfly</option>
+            <option value="1">Moraine Lake</option>
+            <option value="2">Delicate Arch</option>
+            <option value="3">Grand Central</option>
+          </select>
+          <span id="lp-name">Drop or paste a photo</span>
+          <span class="lm-gap"></span>
+          <button id="lp-undo" disabled>Undo</button>
+          <button id="lp-redo" disabled>Redo</button>
+          <button id="lp-reset">Reset</button>
+          <button id="lp-download" class="primary" disabled>Download PNG</button>
+        </div>
+        <div class="lp-layout">
+          <div class="lp-main">
+            <div class="lp-tools">
+              <button data-view="art">Result</button>
+              <button data-view="split">Compare</button>
+              <button data-view="source">Original</button>
+              <span class="lm-gap"></span>
+              <button id="lp-guides">Points</button>
+              <button id="lp-expand">Expand</button>
+            </div>
+            <div id="lp-stage">
+              <div id="lp-frame">
+                <canvas
+                  id="lp-view"
+                  tabindex="0"
+                  aria-label="Photo preview. In Result, click to insert a point or drag an existing one. Use arrow keys to move a selected point and Delete to remove it."
+                ></canvas>
+              </div>
+            </div>
+            <div class="lp-tools lp-transport">
+              <span id="lp-summary"></span>
+              <span class="lm-gap"></span>
+              <label id="lp-splitrow" hidden>
+                Split
+                <input id="lp-split" type="range" min="0" max="100" value="50" />
+              </label>
+              <button id="lp-edit">Add / move</button>
+              <button id="lp-remove">Remove point</button>
+            </div>
+            <div id="lp-looks" aria-label="Color presets"></div>
+            <div class="lp-notice"><span id="lp-message" role="status">Loading example…</span></div>
+          </div>
+          <aside class="lp-side">
+            <div class="lp-tabs">
+              <button data-panel="mesh">Mesh</button>
+              <button data-panel="color">Color</button>
+              <button data-panel="lines">Lines</button>
+              <button data-panel="output">Export</button>
+            </div>
+            <section id="lp-mesh">
+              <h2>Triangle detail</h2>
+              <label>
+                <span class="lp-label">
+                  Generated points
+                  <output id="lp-countval" for="lp-count"></output>
+                </span>
+                <input id="lp-count" type="range" min="60" max="4000" step="10" />
+              </label>
+              <label>
+                <span class="lp-label">
+                  Edge emphasis
+                  <output id="lp-focusval" for="lp-focus"></output>
+                </span>
+                <input id="lp-focus" type="range" min="0" max="100" step="1" />
+              </label>
+              <div class="lp-line">
+                <button id="lp-shuffle">Shuffle points</button>
+                <button id="lp-rebuild">Rebuild</button>
+              </div>
+              <p>
+                Higher emphasis puts more detail along edges. Changing these settings replaces manual edits. Undo
+                brings them back.
+              </p>
+              <h2>Refine by hand</h2>
+              <p>
+                Click the image to add detail or drag a point to reshape nearby triangles. Select Remove point to
+                simplify a region. Boundary points stay fixed.
+              </p>
+              <label>
+                <span class="lp-label">
+                  Pick radius (px)
+                  <output id="lp-radiusval" for="lp-radius"></output>
+                </span>
+                <input id="lp-radius" type="range" min="3" max="22" step="1" />
+              </label>
+              <details>
+                <summary>Save or reuse a mesh</summary>
+                <p>
+                  Save your points and style without the photo. Load them over a photo with a matching
+                  composition.
+                </p>
+                <div class="lp-line">
+                  <button id="lp-recipe">Save settings</button>
+                  <button id="lp-import">Load settings</button>
+                  <input type="file" accept=".json" id="lp-json" hidden />
+                </div>
+              </details>
+            </section>
+            <section id="lp-color" hidden>
+              <h2>Facet colors</h2>
+              <label>
+                <span class="lp-label">
+                  Facet variation
+                  <output id="lp-shadeval" for="lp-shade"></output>
+                </span>
+                <input id="lp-shade" type="range" min="0" max="100" step="1" />
+              </label>
+              <label>
+                <span class="lp-label">
+                  Contrast
+                  <output id="lp-contrastval" for="lp-contrast"></output>
+                </span>
+                <input id="lp-contrast" type="range" min="0" max="200" step="1" />
+              </label>
+              <label>
+                <span class="lp-label">
+                  Brightness
+                  <output id="lp-lightval" for="lp-light"></output>
+                </span>
+                <input id="lp-light" type="range" min="-60" max="60" step="1" />
+              </label>
+              <label>
+                <span class="lp-label">
+                  Levels per channel
+                  <output id="lp-levelsval" for="lp-levels"></output>
+                </span>
+                <input id="lp-levels" type="range" min="2" max="256" step="1" />
+              </label>
+              <label>
+                <span class="lp-label">
+                  Saturation
+                  <output id="lp-saturationval" for="lp-saturation"></output>
+                </span>
+                <input id="lp-saturation" type="range" min="0" max="220" step="1" />
+              </label>
+              <label class="lp-check">
+                <input id="lp-duo" type="checkbox" />
+                Two-tone gradient
+              </label>
+              <div id="lp-tones">
+                <label class="lp-check">
+                  Shadows
+                  <input id="lp-dark" type="color" />
+                </label>
+                <label class="lp-check">
+                  Highlights
+                  <input id="lp-bright" type="color" />
+                </label>
+              </div>
+            </section>
+            <section id="lp-lines" hidden>
+              <h2>Outlines &amp; background</h2>
+              <label class="lp-check">
+                <input id="lp-wire" type="checkbox" />
+                Wireframe only
+              </label>
+              <label>
+                <span class="lp-label">
+                  Line width per 1,000 px
+                  <output id="lp-strokeval" for="lp-stroke"></output>
+                </span>
+                <input id="lp-stroke" type="range" min="0" max="6" step="0.1" />
+              </label>
+              <label class="lp-check">
+                Line color
+                <input id="lp-ink" type="color" />
+              </label>
+              <label class="lp-check">
+                <input id="lp-seal" type="checkbox" />
+                Seal fine gaps between solid fills
+              </label>
+              <label class="lp-check">
+                <input id="lp-clear" type="checkbox" />
+                Transparent canvas
+              </label>
+              <label class="lp-check">
+                Canvas / JPEG background
+                <input id="lp-paper" type="color" />
+              </label>
+              <p>
+                Wireframe needs a visible line width. Use a transparent canvas for overlays. JPEG uses the
+                background color.
+              </p>
+            </section>
+            <section id="lp-output" hidden>
+              <h2>Artwork file</h2>
+              <label>
+                Format
+                <select id="lp-format">
+                  <option value="png">PNG</option>
+                  <option value="svg">SVG · vector paths</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                </select>
+              </label>
+              <label>
+                Long edge
+                <select id="lp-size">
+                  <option value="0">Match source (max 4,096 px)</option>
+                  <option>1024</option>
+                  <option>1920</option>
+                  <option>2560</option>
+                  <option>4096</option>
+                </select>
+              </label>
+              <div id="lp-qualityrow">
+                <label>
+                  <span class="lp-label">
+                    Quality
+                    <output id="lp-qualityval" for="lp-quality"></output>
+                  </span>
+                  <input id="lp-quality" type="range" min="20" max="100" step="1" />
+                </label>
+              </div>
+              <p id="lp-dim"></p>
+              <button class="primary" id="lp-save">Download</button>
+              <p>
+                Only the artwork is exported. Use SVG to edit individual triangles in a vector editor or scale
+                them for print.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I turn a photo into low poly art?</h2>
+          <p>
+            Open, drop or paste a photo. Increase Generated points to make smaller triangles, or lower it for a
+            bolder silhouette. Edge emphasis concentrates points around local changes in color and transparency.
+            Use Shuffle to try a different arrangement.
+          </p>
+        </div>
+        <div>
+          <h2>How do I sharpen a particular detail?</h2>
+          <p>
+            In Result, enable Points. Add points around the outline of an eye, a wing or a ridge. Drag a point or
+            select it and use the arrow keys. Shift moves it farther. Reduce the pick radius to add points closer
+            together. Delete removes the selected point. Use Compare to drag the original across the result.
+          </p>
+        </div>
+        <div>
+          <h2>Can I edit the exported SVG?</h2>
+          <p>
+            Yes. Choose Export and SVG for individual colored triangle paths in a scalable drawing. It contains no
+            embedded photograph. For a transparent line overlay, use Wireframe only and Transparent canvas. Thin
+            seams can differ between vector viewers.
+          </p>
+        </div>
+        <div>
+          <h2>Can I reuse the pattern on another photo?</h2>
+          <p>
+            Under Mesh, save the settings file. Open another photo and load that JSON file. The mesh stretches to
+            the new frame and each triangle samples its new color. Use similar framing for a close match. Presets
+            change colors and outlines while keeping your points.
+          </p>
+        </div>
+        <div>
+          <h2>What are the resolution limits?</h2>
+          <p>
+            Use JPEG, PNG, WebP or browser-supported AVIF up to 40 MiB, 48 megapixels and a 20 to 1 aspect ratio.
+            Colors are sampled at up to 1,152 pixels on the long edge. PNG, JPEG and WebP are drawn from the same
+            geometry at up to 4,096 pixels. Exporting larger keeps edges crisp but cannot recover missing photo
+            detail.
+          </p>
+        </div>
+        <div>
+          <h2>Does my photo leave the browser?</h2>
+          <p>
+            Mesh generation and downloads run on your device. The website edition includes site analytics and an
+            optional Save to Cloud action that sends the selected export. Settings files store the pattern and
+            style. Reloading clears the editing session.
+          </p>
+        </div>
+        <div>
+          <h2>Prepare your image</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/bg-remover">Background Remover</a>
+            for a cutout before triangulation. For other geometric patterns, explore
+            <a href="https://photozonegraphy.com/tools/photo-kaleidoscope">Photo Kaleidoscope</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source triangle art editor</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/low-poly-studio/">standalone editor</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/low-poly-studio">
+              mesh algorithm, tests, licenses and sample credits
+            </a>
+            . The editor uses geometry and color sampling. No model download is needed.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

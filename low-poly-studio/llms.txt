@@ -1,0 +1,5 @@
+# PhotoZone Low Poly Studio
+Free, open-source, browser-based photo triangulation with edge-weighted placement, vertex editing, eight styles, wireframes and settings JSON. Export SVG paths, PNG, WebP or JPEG. Visual approximation for art and illustration. No model download.
+- [Standalone](https://opensource.photozonegraphy.com/low-poly-studio/)
+- [Website editor](https://photozonegraphy.com/tools/low-poly-studio)
+- [Algorithm, limits, examples and tests](https://github.com/photozonegraphy-org/open-source/tree/main/low-poly-studio)
