@@ -1,0 +1,9 @@
+# PhotoZone Contact Converter
+
+- Website https://photozonegraphy.com/tools/contact-converter
+- Standalone https://opensource.photozonegraphy.com/contact-converter/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/contact-converter
+
+Convert UTF-8 CSV or TSV to VCF, or open vCards and export CSV. Edit up to 5,000 contacts, map columns, review and merge duplicate pairs, export matching contacts or share a single contact as a QR PNG. Up to 8 MiB per import.
+Reads common vCard 3.0 and 4.0 fields. Writes vCard 3.0. Photos, custom properties and labels are omitted. Keep original files. Contact QR codes contain readable data.
+Contacts are processed in the browser tab. There is no account sync. The main website uses shared analytics.

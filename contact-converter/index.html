@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free CSV to VCF and vCard to CSV Converter | PhotoZone</title>
+    <meta
+      name="description"
+      content="Convert CSV to VCF or vCards to CSV free in your browser. Map columns, edit up to 5,000 contacts, review duplicates and create contact QR codes."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/contact-converter/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Contact Converter technical reference"
+      href="https://opensource.photozonegraphy.com/contact-converter/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/contact-converter/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free CSV to VCF and vCard to CSV Converter | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Convert CSV to VCF or vCards to CSV free in your browser. Map columns, edit up to 5,000 contacts, review duplicates and create contact QR codes."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/contact-converter/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Contact Converter with a contact list and editable fields" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free CSV to VCF and vCard to CSV Converter | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Convert CSV to VCF or vCards to CSV free in your browser. Map columns, edit up to 5,000 contacts, review duplicates and create contact QR codes."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/contact-converter/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Contact Converter",
+            "url": "https://opensource.photozonegraphy.com/contact-converter/",
+            "description": "Convert CSV to VCF or vCards to CSV free in your browser. Map columns, edit up to 5,000 contacts, review duplicates and create contact QR codes.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/contact-converter/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "CSV and TSV column mapping",
+              "VCF import and vCard 3.0 export",
+              "Edit up to 5,000 contacts",
+              "Review and merge duplicate pairs",
+              "Filter exports",
+              "Contact QR code PNG"
+            ],
+            "applicationSubCategory": "Contact file converter",
+            "softwareRequirements": "Modern browser with JavaScript."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Contact Converter",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/contact-converter",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/contact-converter/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/contact-converter/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I convert CSV to VCF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a spreadsheet saved as CSV or TSV. Check the column matches against the first row, map any remaining fields and import. Choose Download VCF to create one vCard 3.0 file. Keep the original spreadsheet as a backup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I convert an address book to CSV?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open one or more .vcf files. Review the imported contacts and choose Save CSV. Email addresses and phone numbers can occupy multiple columns. Use text formatting when opening phone and postal columns in a spreadsheet to preserve plus signs and leading zeros."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does duplicate review work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The tool compares email addresses without case differences and phone numbers with common separators removed. It keeps country prefixes distinct. A shared number may belong to two people. Review each pair before merging. Other values for a conflicting field go into Notes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I share one person’s contact details?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a contact and open Share. Review the included fields, then save the individual VCF or a QR image. The code contains the contact data directly. Anyone with the image can read it. Test it on your phone before printing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which details transfer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Supported fields include names, company, job title, email addresses, phone numbers, one website, one postal address and notes. Photos, custom fields, phone and email labels, groups and some legacy encodings are omitted. Check the import notice and keep your originals."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use UTF-8 CSV, TSV or common vCard 3.0 and 4.0 contact fields. Some legacy quoted-printable fields can also be decoded. The limit is 5,000 contacts, 100 spreadsheet columns and 8 MiB per import. Export an Excel workbook as CSV first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I export a smaller list?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Search for a person, company or number and set Export to Matches. The duplicate filter also affects this choice. Check the count before saving. Export settings let you omit notes or postal addresses."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where do my contacts go?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The converter processes selected files in this browser tab. It does not connect to an address book or store a contact list between visits. Clear removes the current list. Downloads and QR images remain on your device. The website edition includes shared site analytics."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Contact Converter",
+                "item": "https://opensource.photozonegraphy.com/contact-converter/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../business-card-maker/vendor/papaparse.min.js"></script>
+    <script defer src="../business-card-maker/vendor/qrcode.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Contact Converter" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/contact-converter">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/contact-converter">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Contact Converter</h1>
+          <p>Convert CSV and vCard files, review duplicates and share contact details.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to convert contacts.</noscript>
+      <section id="lm" aria-label="Contact converter">
+        <div class="lm-row vc-bar">
+          <input type="file" multiple hidden id="vc-input" accept=".csv,.tsv,.vcf,.vcard" />
+          <button id="vc-open" class="primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6" />
+            </svg>
+            Open files
+          </button>
+          <button id="vc-new">＋ New contact</button>
+          <button id="vc-undo" disabled>Undo</button>
+          <button id="vc-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <label class="lm-check">
+            Export
+            <select id="vc-scope">
+              <option value="all">All contacts</option>
+              <option value="filtered">Matches</option>
+            </select>
+          </label>
+          <button id="vc-csv">Save CSV</button>
+          <button class="primary" id="vc-vcf">Download VCF</button>
+        </div>
+        <div class="lm-row vc-info">
+          <span id="vc-status" class="lm-gap" role="status">
+            Loading converter… Reload if the editor does not appear.
+          </span>
+          <label class="lm-check">
+            <input type="checkbox" id="vc-address" checked />
+            Include addresses
+          </label>
+          <label class="lm-check">
+            <input type="checkbox" id="vc-notesOpt" checked />
+            Include notes
+          </label>
+        </div>
+        <div hidden id="vc-notice" role="status"></div>
+        <div hidden id="vc-error" role="alert"></div>
+        <div id="vc-mapping" hidden>
+          <h2>Match your columns</h2>
+          <p id="vc-summary"></p>
+          <div id="vc-cols"></div>
+          <div class="lm-row">
+            <button class="primary" id="vc-apply">Import contacts</button>
+            <button id="vc-cancel">Cancel</button>
+          </div>
+        </div>
+        <div class="vc-layout" id="vc-layout">
+          <aside class="vc-sidebar" aria-label="Contacts">
+            <div class="vc-filters">
+              <div class="lm-row">
+                <h2 class="lm-gap">Contacts</h2>
+                <span id="vc-count"></span>
+              </div>
+              <input
+                type="search"
+                maxlength="150"
+                id="vc-search"
+                autocomplete="off"
+                placeholder="Search names, numbers or companies"
+                aria-label="Search contacts"
+              />
+              <div class="lm-row">
+                <select id="vc-order" aria-label="Sort contacts">
+                  <option value="original">Import order</option>
+                  <option value="name">Name A–Z</option>
+                  <option value="company">Company A–Z</option>
+                </select>
+                <label class="lm-check">
+                  <input type="checkbox" id="vc-only" />
+                  Duplicates
+                </label>
+              </div>
+            </div>
+            <div id="vc-list"></div>
+            <div class="lm-row vc-pages">
+              <button aria-label="Previous page" id="vc-prev">←</button>
+              <span id="vc-page"></span>
+              <button aria-label="Next page" id="vc-next">→</button>
+            </div>
+            <button id="vc-drop">
+              Drop CSV, TSV or VCF files here
+              <small>Up to 5,000 contacts · 8 MiB per import</small>
+            </button>
+            <div class="lm-row vc-samples">
+              <button id="vc-template">Sample CSV</button>
+              <button id="vc-example">Load example</button>
+            </div>
+          </aside>
+          <div id="vc-empty" hidden></div>
+          <div id="vc-detail">
+            <div class="vc-head lm-row">
+              <span id="vc-avatar" aria-hidden="true"></span>
+              <div class="lm-gap">
+                <h2 id="vc-heading" dir="auto"></h2>
+                <p id="vc-description" dir="auto"></p>
+              </div>
+              <button id="vc-remove">Remove</button>
+            </div>
+            <div class="vc-tabs lm-row">
+              <button data-tab="edit" aria-pressed="true">Edit contact</button>
+              <button data-tab="review" aria-pressed="false">Review duplicates</button>
+              <button data-tab="share" aria-pressed="false">Share</button>
+            </div>
+            <div id="vc-edit">
+              <div class="vc-grid" id="vc-main"></div>
+              <details>
+                <summary>Additional name fields and postal address</summary>
+                <div class="vc-grid" id="vc-extra"></div>
+              </details>
+              <label>
+                Notes
+                <textarea
+                  id="vc-notes"
+                  rows="3"
+                  maxlength="8000"
+                  placeholder="Private notes or extra contact details"
+                ></textarea>
+              </label>
+              <small>Edits update the list immediately. Download a copy before closing this tab.</small>
+            </div>
+            <div id="vc-review" hidden>
+              <h3>Possible matches</h3>
+              <p>Check both records. A shared phone number does not always mean the same person.</p>
+              <select id="vc-pair" aria-label="Compare with contact"></select>
+              <div id="vc-diff"></div>
+              <p id="vc-policy"></p>
+              <button id="vc-merge" class="primary">Merge into selected contact</button>
+            </div>
+            <div id="vc-share" hidden>
+              <div class="vc-qr">
+                <div>
+                  <canvas id="vc-code" width="400" height="400" aria-label="Contact QR code"></canvas>
+                  <p id="vc-qr-status"></p>
+                </div>
+                <div>
+                  <h3>Share one contact</h3>
+                  <p>Anyone who scans this code can read the included details. Review them before sharing.</p>
+                  <label class="lm-check">
+                    <input type="checkbox" id="vc-shareAddress" />
+                    Include postal address
+                  </label>
+                  <label class="lm-check">
+                    <input type="checkbox" id="vc-shareNotes" />
+                    Include notes
+                  </label>
+                  <div class="lm-row">
+                    <button id="vc-one" class="primary">Save contact</button>
+                    <button id="vc-png">Save QR as PNG</button>
+                  </div>
+                </div>
+              </div>
+              <details>
+                <summary>View shared vCard data</summary>
+                <pre id="vc-source"></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I convert CSV to VCF?</h2>
+          <p>
+            Open a spreadsheet saved as CSV or TSV. Check the column matches against the first row, map any
+            remaining fields and import. Choose Download VCF to create one vCard 3.0 file. Keep the original
+            spreadsheet as a backup.
+          </p>
+        </div>
+        <div>
+          <h2>How do I convert an address book to CSV?</h2>
+          <p>
+            Open one or more .vcf files. Review the imported contacts and choose Save CSV. Email addresses and
+            phone numbers can occupy multiple columns. Use text formatting when opening phone and postal columns
+            in a spreadsheet to preserve plus signs and leading zeros.
+          </p>
+        </div>
+        <div>
+          <h2>How does duplicate review work?</h2>
+          <p>
+            The tool compares email addresses without case differences and phone numbers with common separators
+            removed. It keeps country prefixes distinct. A shared number may belong to two people. Review each
+            pair before merging. Other values for a conflicting field go into Notes.
+          </p>
+        </div>
+        <div>
+          <h2>Can I share one person’s contact details?</h2>
+          <p>
+            Choose a contact and open Share. Review the included fields, then save the individual VCF or a QR
+            image. The code contains the contact data directly. Anyone with the image can read it. Test it on your
+            phone before printing.
+          </p>
+        </div>
+        <div>
+          <h2>Which details transfer?</h2>
+          <p>
+            Supported fields include names, company, job title, email addresses, phone numbers, one website, one
+            postal address and notes. Photos, custom fields, phone and email labels, groups and some legacy
+            encodings are omitted. Check the import notice and keep your originals.
+          </p>
+        </div>
+        <div>
+          <h2>Which files are supported?</h2>
+          <p>
+            Use UTF-8 CSV, TSV or common vCard 3.0 and 4.0 contact fields. Some legacy quoted-printable fields can
+            also be decoded. The limit is 5,000 contacts, 100 spreadsheet columns and 8 MiB per import. Export an
+            Excel workbook as CSV first.
+          </p>
+        </div>
+        <div>
+          <h2>Can I export a smaller list?</h2>
+          <p>
+            Search for a person, company or number and set Export to Matches. The duplicate filter also affects
+            this choice. Check the count before saving. Export settings let you omit notes or postal addresses.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my contacts go?</h2>
+          <p>
+            The converter processes selected files in this browser tab. It does not connect to an address book or
+            store a contact list between visits. Clear removes the current list. Downloads and QR images remain on
+            your device. The website edition includes shared site analytics.
+          </p>
+        </div>
+        <div>
+          <h2>More ways to share your details</h2>
+          <p>
+            Make a printed card in
+            <a href="https://photozonegraphy.com/tools/business-card-maker">Business Card Studio</a>
+            or add your details to a professional sign-off in
+            <a href="https://photozonegraphy.com/tools/email-signature-maker">Email Signature Studio</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source contact tools</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/contact-converter/">standalone converter</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/contact-converter">
+              source, tests and license
+            </a>
+            . The exporter uses the
+            <a href="https://www.rfc-editor.org/rfc/rfc2426.html">vCard 3.0 format</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

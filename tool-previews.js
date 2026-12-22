@@ -108,6 +108,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "email-signature-maker": ["Add details", "Choose layout", "Style logo", "Copy signature"],
     "eml-viewer": ["Open EML", "Read mail", "View headers", "Save files"],
     "calendar-event-maker": ["Choose date", "Compare times", "Repeat", "Save ICS"],
+    "contact-converter": ["Open CSV", "Map fields", "Merge contacts", "Save VCF"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1301,6 +1302,15 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +g(rect(197,99,115,30,"#18564e",4)+text(254,119,"Save .ics",13,"#fff"),()=>at(0,0,t>4?1:0))
        +text(165,158,()=>t<1?"Choose a date":t<3?"Check local times":t<4.5?"Repeat weekly":"Export your schedule",13);
       route=[[0,46,110],[1,104,54,1],[2,258,59],[3,104,74,1],[4,104,118],[5,255,118,1],[6,288,130]];
+    };
+    features["contact-converter"] = () => {
+      scene=rect(18,15,116,118,"#ecf2f6",6)+rect(18,15,116,24,"#194054",5)+text(76,31,"Contacts.csv",11,"#fff")
+       +[0,1,2,3].map(i=>rect(27,48+i*21,35,10,i===0||i===2?"#419b86":"#a0afbc",3)+rect(69,48+i*21,54,10,"#bacbd6",3)).join("")
+       +g(rect(146,73,23,3,"#15806a",1)+path("M163 68l7 7-7 7","#15806a",2),()=>at(0,0,t>1?1:0))
+       +[0,1].map(i=>g(rect(184,33,128,53,"#e1f3ee",6)+rect(194,44,30,30,"#207560",15)+text(209,63,"AK",11,"#fff")+rect(232,47,64,6,"#203a51",3)+rect(232,61,51,4,"#79958c",2),()=>at(0,i*Math.max(0,54-Math.max(0,t-2.6)*50),t>1.3+i*.6?1:0))).join("")
+       +g(rect(194,99,108,27,"#146757",4)+text(248,117,"Save .vcf",12,"#fff"),()=>at(0,0,t>4?1:0))
+       +text(165,158,()=>t<1?"Open your spreadsheet":t<2.7?"Match contact fields":t<4?"Review duplicates":"Save your contacts",13);
+      route=[[0,92,82],[1,49,55,1],[2,204,58],[3,202,111,1],[4,241,61],[5,245,115,1],[6,291,119]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

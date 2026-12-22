@@ -1,0 +1,372 @@
+#lm {
+  overflow-wrap: anywhere;
+}
+#lm .lm-row > button {
+  flex: none;
+}
+.vc-bar,
+.vc-info {
+  padding: 14px 19px;
+  border-bottom: 1px solid var(--line);
+}
+.vc-info {
+  background: #f5f8fa;
+  padding-block: 11px;
+  gap: 16px;
+  color: var(--muted);
+}
+#vc-status {
+  flex-basis: 240px;
+}
+#vc-notice,
+#vc-error {
+  padding: 12px 20px;
+  background: #e6f7f1;
+  color: #155a4c;
+}
+#vc-error {
+  background: #fff0e2;
+  color: #833817;
+}
+#lm [hidden] {
+  display: none !important;
+}
+.vc-layout {
+  display: grid;
+  grid-template-columns: clamp(320px, 30%, 430px) minmax(0, 1fr);
+}
+.vc-sidebar {
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  border-right: 1px solid var(--line);
+}
+.vc-filters {
+  display: grid;
+  gap: 12px;
+  padding: 19px;
+}
+.vc-filters .lm-row {
+  justify-content: space-between;
+}
+#lm h2 {
+  font-size: 20px;
+  letter-spacing: -0.035em;
+}
+#lm h3 {
+  font-size: 17px;
+}
+#lm small,
+#vc-count,
+#vc-page,
+#vc-description,
+#vc-qr-status {
+  display: block;
+  font-weight: 530;
+  color: var(--muted);
+  font-size: 12px;
+}
+#lm :is(#vc-search, #vc-edit input, #vc-edit textarea) {
+  font:
+    540 14px/1.5 ManropeLM,
+    system-ui,
+    sans-serif;
+  display: block;
+  padding: 9px 11px;
+  border: 1px solid #c3d0da;
+  background: white;
+  color: var(--ink);
+  width: 100%;
+  border-radius: 6px;
+  resize: vertical;
+}
+#vc-list {
+  max-height: 500px;
+  overflow: auto;
+  border-bottom: 1px solid var(--line);
+}
+#lm #vc-list button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  padding: 15px 19px;
+  line-height: 1.45;
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: white;
+}
+#lm #vc-list button[aria-pressed="true"] {
+  box-shadow: inset 4px 0 #12876c;
+  background: #e4f5ef;
+  color: #123f34;
+}
+#lm #vc-list button:hover {
+  background: #eef3f7;
+}
+#lm #vc-list button:focus-visible {
+  outline-offset: -4px;
+}
+#vc-list :is(b, small) {
+  grid-column: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#vc-list b {
+  font-size: 14px;
+}
+#vc-list span {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+  padding: 3px 7px;
+  color: #864509;
+  background: #fff0d6;
+  border: 1px solid #ecd9b9;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.vc-pages {
+  padding: 13px 18px;
+  justify-content: space-between;
+}
+#lm #vc-drop {
+  display: grid;
+  gap: 5px;
+  padding: 18px 8px;
+  border: 1px dashed #95adbc;
+  color: var(--accent);
+  margin: 4px 18px 14px;
+}
+.vc-samples {
+  justify-content: center;
+  margin-bottom: 19px;
+}
+#vc-empty {
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  min-height: 225px;
+  color: var(--muted);
+}
+.vc-head {
+  padding: 23px 27px;
+  gap: 15px;
+}
+#vc-avatar {
+  width: 50px;
+  height: 50px;
+  background: #18374d;
+  color: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+#lm #vc-heading {
+  font-size: 23px;
+}
+#lm #vc-description {
+  font-size: 14px;
+  margin-top: 2px;
+}
+#lm .vc-tabs {
+  gap: 2px;
+  padding: 0 17px;
+  background: #f7f9fb;
+  border-block: 1px solid var(--line);
+}
+#lm .vc-tabs button[data-tab] {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 14px 13px 11px;
+  background: transparent;
+  color: var(--muted);
+}
+#lm .vc-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #e5f5ef;
+}
+#lm .vc-tabs button:hover {
+  background: #e9eef1;
+}
+#vc-edit,
+#vc-review,
+#vc-share,
+#vc-mapping {
+  padding: 23px 27px;
+}
+.vc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 19px;
+}
+.vc-wide {
+  grid-column: 1/-1;
+}
+#vc-edit label {
+  display: grid;
+  gap: 6px;
+  font-weight: 730;
+}
+#vc-edit small {
+  margin-top: 12px;
+}
+#lm details {
+  border-block: 1px solid var(--line);
+  margin: 17px 0;
+}
+#lm summary {
+  cursor: pointer;
+  padding: 15px 0;
+  font-weight: 750;
+}
+#vc-extra {
+  padding-bottom: 17px;
+}
+#vc-review p,
+#vc-share p,
+#vc-mapping p {
+  margin: 7px 0 16px;
+  color: var(--muted);
+}
+#vc-pair {
+  width: 100%;
+  margin-bottom: 14px;
+}
+#vc-diff > div {
+  display: grid;
+  grid-template-columns: 20% 1fr 1fr;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 2px;
+  white-space: pre-wrap;
+}
+#vc-diff span:first-child {
+  color: var(--muted);
+}
+#vc-diff > div:first-child {
+  color: var(--accent);
+}
+.vc-qr {
+  display: grid;
+  grid-template-columns: minmax(170px, 43%) 1fr;
+  gap: 20px;
+  align-items: center;
+}
+#vc-code {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  max-width: 380px;
+}
+#vc-share label {
+  margin: 12px 0;
+}
+#vc-source {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#vc-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 28px;
+  max-height: 55vh;
+  overflow: auto;
+  margin-bottom: 18px;
+}
+#vc-cols label {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 840px) {
+  .vc-layout,
+  #vc-cols {
+    grid-template-columns: 100%;
+  }
+  .vc-sidebar {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #vc-list {
+    max-height: 210px;
+  }
+  .vc-filters {
+    padding: 12px;
+    gap: 7px;
+  }
+  #lm #vc-list button {
+    padding: 9px 12px;
+  }
+  .vc-pages {
+    padding: 8px 12px;
+  }
+  #lm #vc-drop {
+    display: none;
+  }
+  .vc-samples {
+    margin: 0 0 10px;
+  }
+  .vc-head,
+  #vc-edit,
+  #vc-review,
+  #vc-share,
+  #vc-mapping,
+  .vc-bar,
+  .vc-info {
+    padding: 14px;
+  }
+  #lm .vc-tabs {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 530px) {
+  .vc-bar .lm-gap {
+    display: none;
+  }
+  #lm .vc-bar > button,
+  #lm .vc-tabs button[data-tab] {
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+  .vc-grid,
+  .vc-qr {
+    grid-template-columns: 100%;
+  }
+  #lm #vc-heading {
+    font-size: 18px;
+  }
+  #vc-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  .vc-head {
+    gap: 9px;
+  }
+  #vc-diff > div {
+    gap: 6px;
+    font-size: 12px;
+  }
+  #lm .vc-info {
+    gap: 8px;
+  }
+  #vc-status {
+    flex-basis: 100%;
+  }
+  #vc-code {
+    margin: auto;
+  }
+}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Contact Converter
+
+Added local CSV and vCard conversion, column mapping, duplicate review and contact QR codes.
+
 ## Unreleased — PhotoZone Calendar Event Maker
 
 Added a local calendar file builder with time zone comparison, reminders, schedule previews and CSV import.
