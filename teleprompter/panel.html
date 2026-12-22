@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Teleprompter controls</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="tp-frame">
+    <main class="lm-wrap">
+      <section id="lm" aria-label="Teleprompter" data-track="Teleprompter">
+        <div class="tp-layout">
+          <section id="tp-deck" aria-label="Reading screen">
+            <div class="lm-row tp-bar">
+              <strong id="tp-count">Script</strong>
+              <span class="lm-gap"></span>
+              <button id="tp-flip" aria-pressed="false">Mirror</button>
+              <button id="tp-full">Fullscreen</button>
+            </div>
+            <div
+              id="tp-screen"
+              tabindex="0"
+              aria-label="Reading area. Press Space to play or pause, left and right to navigate cues."
+            >
+              <div id="tp-paper"><div id="tp-scroll" dir="auto"></div></div>
+              <div id="tp-guide" aria-hidden="true"></div>
+              <div id="tp-countdown" hidden role="status"></div>
+            </div>
+            <div class="tp-transport">
+              <div class="lm-row">
+                <time id="tp-now">00:00</time>
+                <input
+                  type="range"
+                  id="tp-position"
+                  min="0"
+                  max="10000"
+                  value="0"
+                  aria-label="Reading position"
+                />
+                <time id="tp-end">00:00</time>
+              </div>
+              <div class="lm-row tp-controls">
+                <button class="primary" id="tp-play">Play</button>
+                <button id="tp-reset">Restart</button>
+                <button id="tp-prev" aria-label="Previous paragraph">←</button>
+                <select id="tp-cue" aria-label="Jump to paragraph"></select>
+                <button id="tp-next" aria-label="Next paragraph">→</button>
+                <span class="lm-gap"></span>
+                <button id="tp-slower" aria-label="Reduce speed">−</button>
+                <strong id="tp-speed"></strong>
+                <button id="tp-faster" aria-label="Increase speed">+</button>
+              </div>
+              <div id="tp-status" role="status">Loading script…</div>
+            </div>
+          </section>
+          <section class="tp-panel" aria-label="Script settings">
+            <div class="tp-tabs">
+              <button data-tab="script" aria-pressed="true">Script</button>
+              <button data-tab="display" aria-pressed="false">Display</button>
+              <button data-tab="timing" aria-pressed="false">Timing</button>
+            </div>
+            <div id="tp-script">
+              <div class="lm-row">
+                <button id="tp-open">Open file</button>
+                <input hidden id="tp-file" aria-label="Script file" type="file" accept=".txt,.md,.srt,.vtt" />
+                <button id="tp-sample">Example</button>
+                <button id="tp-clear">Clear</button>
+                <button id="tp-save">Save TXT</button>
+              </div>
+              <label for="tp-text">Your script</label>
+              <textarea
+                id="tp-text"
+                dir="auto"
+                spellcheck="false"
+                autocomplete="off"
+                translate="no"
+                rows="11"
+                placeholder="Paste or type your script here"
+              ></textarea>
+              <div id="tp-confirm" hidden>
+                <p>Replace this script?</p>
+                <div class="lm-row">
+                  <button id="tp-yes">Replace</button>
+                  <button id="tp-no">Keep current</button>
+                </div>
+              </div>
+              <small>
+                Separate cues with a blank line. Drop a TXT, MD, SRT or VTT file here. Subtitle files import as
+                text without their timings.
+              </small>
+            </div>
+            <div id="tp-display" hidden>
+              <div class="tp-pair">
+                <label>
+                  Typeface
+                  <select id="tp-font">
+                    <option value="sans">Sans serif</option>
+                    <option value="serif">Serif</option>
+                    <option value="mono">Monospace</option>
+                  </select>
+                </label>
+                <label>
+                  Alignment
+                  <select id="tp-align">
+                    <option value="start">Auto</option>
+                    <option value="center">Center</option>
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Text size
+                <output id="tp-size-value"></output>
+                <input type="range" id="tp-size" min="18" max="100" value="44" step="1" />
+              </label>
+              <label>
+                Line spacing
+                <output id="tp-height-value"></output>
+                <input type="range" id="tp-height" min="1.1" max="2" value="1.45" step="0.05" />
+              </label>
+              <label>
+                Column width
+                <output id="tp-width-value"></output>
+                <input type="range" id="tp-width" min="50" max="96" value="85" step="1" />
+              </label>
+              <label>
+                Guide position
+                <output id="tp-eye-value"></output>
+                <input type="range" id="tp-eye" min="15" max="80" value="36" step="1" />
+              </label>
+              <div class="tp-pair">
+                <label>
+                  Text color
+                  <input type="color" id="tp-fg" value="#f5f8ff" />
+                </label>
+                <label>
+                  Background
+                  <input type="color" id="tp-bg" value="#101c2b" />
+                </label>
+              </div>
+              <div class="lm-row">
+                <button data-theme="night">Night</button>
+                <button data-theme="day">Day</button>
+                <button data-theme="amber">Amber</button>
+              </div>
+              <label class="lm-check">
+                <input id="tp-line" type="checkbox" checked />
+                Show reading guide
+              </label>
+              <label class="lm-check">
+                <input id="tp-mirror" type="checkbox" />
+                Mirror horizontally
+              </label>
+              <label class="lm-check">
+                <input id="tp-vertical" type="checkbox" />
+                Flip vertically
+              </label>
+              <button id="tp-defaults">Reset display</button>
+            </div>
+            <div id="tp-timing" hidden>
+              <label>
+                Speaking speed
+                <output id="tp-pace-value"></output>
+                <input type="range" id="tp-pace" min="30" max="400" step="0.01" value="140" />
+              </label>
+              <div class="lm-row">
+                <button data-pace="100">100</button>
+                <button data-pace="140">140</button>
+                <button data-pace="180">180</button>
+                <button data-pace="220">220</button>
+              </div>
+              <div class="tp-pair">
+                <label>
+                  Countdown
+                  <select id="tp-delay">
+                    <option value="0">Off</option>
+                    <option value="3" selected>3 seconds</option>
+                    <option value="5">5 seconds</option>
+                    <option value="10">10 seconds</option>
+                  </select>
+                </label>
+                <label>
+                  Pause between cues
+                  <select id="tp-gap">
+                    <option value="0">Off</option>
+                    <option value="0.5">0.5 s</option>
+                    <option value="1" selected>1 s</option>
+                    <option value="1.5">1.5 s</option>
+                    <option value="2">2 s</option>
+                    <option value="3">3 s</option>
+                    <option value="5">5 s</option>
+                  </select>
+                </label>
+              </div>
+              <h3>Fit to duration</h3>
+              <div class="tp-pair">
+                <label>
+                  Minutes
+                  <input type="number" id="tp-min" min="0" max="240" value="1" />
+                </label>
+                <label>
+                  Seconds
+                  <input type="number" id="tp-sec" min="0" max="59" value="0" />
+                </label>
+              </div>
+              <button id="tp-fit">Calculate pace</button>
+              <small>Includes pauses between cues. The countdown is separate.</small>
+              <label class="lm-check">
+                <input type="checkbox" id="tp-loop" />
+                Loop playback
+              </label>
+            </div>
+          </section>
+        </div>
+        <div class="tp-shortcuts">
+          <b>While reading</b>
+          <kbd>Space</kbd>
+          Play / pause
+          <kbd>← →</kbd>
+          Cue
+          <kbd>↑ ↓</kbd>
+          Pace
+          <kbd>Home</kbd>
+          Restart
+          <kbd>F</kbd>
+          Fullscreen
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

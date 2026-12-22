@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Teleprompter
+
+Added a browser teleprompter with timed script playback, mirrored presentation, paragraph cues and local text imports.
+
 ## Unreleased — Text Case Converter studio
 
 Added a selection-aware editor, case and naming formats, local US and UK spelling, English grammar rules, wording suggestions, file import and text insights. The four original npm methods remain unchanged.

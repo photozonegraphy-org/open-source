@@ -1,0 +1,9 @@
+# PhotoZone Teleprompter
+
+- [Standalone](https://opensource.photozonegraphy.com/teleprompter/)
+- [Website](https://photozonegraphy.com/tools/teleprompter)
+- [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/teleprompter)
+
+Free browser teleprompter for video scripts, online presentations and speech rehearsal. Set 30–400 words per minute or calculate the pace for a target duration. Adjust the countdown, pauses between paragraphs, text size, reading guide and colors. Use horizontal mirroring, vertical flipping, fullscreen, keyboard controls and looping.
+
+Imports UTF-8 text, Markdown and common SRT or WebVTT cues as plain text without timestamps. Up to 30,000 UTF-16 units, 5,000 words and 500 paragraphs. The tool runs locally with no camera or microphone capture. Save TXT to keep a script. It does not follow speech, record video or provide cloud storage.

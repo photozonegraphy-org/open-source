@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Online Teleprompter with Mirror Mode and Script Timer | PhotoZone</title>
+    <meta
+      name="description"
+      content="Read your script with a free online teleprompter. Set a speaking pace, fit a video duration, mirror text and rehearse in fullscreen without uploading your draft."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/teleprompter/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Teleprompter technical reference"
+      href="https://opensource.photozonegraphy.com/teleprompter/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/teleprompter/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Online Teleprompter with Mirror Mode and Script Timer | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Read your script with a free online teleprompter. Set a speaking pace, fit a video duration, mirror text and rehearse in fullscreen without uploading your draft."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/teleprompter/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Teleprompter with a scrolling script and reading guide" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Online Teleprompter with Mirror Mode and Script Timer | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Read your script with a free online teleprompter. Set a speaking pace, fit a video duration, mirror text and rehearse in fullscreen without uploading your draft."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/teleprompter/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Teleprompter",
+            "url": "https://opensource.photozonegraphy.com/teleprompter/",
+            "description": "Read your script with a free online teleprompter. Set a speaking pace, fit a video duration, mirror text and rehearse in fullscreen without uploading your draft.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/teleprompter/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Smooth auto-scroll from 30 to 400 words per minute",
+              "Target duration calculator",
+              "Mirrored fullscreen display",
+              "Countdown and paragraph pauses",
+              "Live script editor and cue navigation",
+              "Local TXT, Markdown, SRT and WebVTT import",
+              "TXT download"
+            ],
+            "applicationSubCategory": "Teleprompter",
+            "softwareRequirements": "Modern browser with JavaScript."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Teleprompter",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/teleprompter",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/teleprompter/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/teleprompter/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I use an online teleprompter?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paste a script or open a text file. Put a blank line between paragraphs you want to revisit. Choose a pace under Timing, place the screen near the camera and press Play. Click the reading area to pause or resume."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I match a video length?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter the minutes and seconds in Timing and choose Calculate pace. The estimate counts words and the selected pauses between paragraphs. The initial countdown is separate. Rehearse aloud to check the pace."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use a mirror teleprompter?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mirror reverses the script horizontally for reflective glass. Display also offers vertical flipping, text size, column width, line spacing, alignment, colors and a movable guide. The controls keep their normal orientation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What files can I import?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open one UTF-8 TXT, Markdown, SRT or WebVTT file. Common subtitle cues become script paragraphs without their timestamps. Markdown stays plain text. Scripts support up to 30,000 UTF-16 units, 5,000 words and 500 paragraphs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I rehearse just one section?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Jump to a paragraph using the cue menu, skip with the arrow buttons or scrub the timeline. Pause and resume as needed. Changing display settings keeps the playhead in place. Editing the script restarts playback."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my script stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your draft stays in this browser tab. Use Save TXT before closing or refreshing. The prompter does not request microphone or camera access and does not record your performance."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Teleprompter",
+                "item": "https://opensource.photozonegraphy.com/teleprompter/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Teleprompter" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/teleprompter">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/teleprompter">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Teleprompter</h1>
+          <p>Rehearse your script, set a speaking pace and keep your eyes near the camera.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <section id="lm" aria-label="Teleprompter" data-track="Teleprompter">
+        <div class="tp-layout">
+          <section id="tp-deck" aria-label="Reading screen">
+            <div class="lm-row tp-bar">
+              <strong id="tp-count">Script</strong>
+              <span class="lm-gap"></span>
+              <button id="tp-flip" aria-pressed="false">Mirror</button>
+              <button id="tp-full">Fullscreen</button>
+            </div>
+            <div
+              id="tp-screen"
+              tabindex="0"
+              aria-label="Reading area. Press Space to play or pause, left and right to navigate cues."
+            >
+              <div id="tp-paper"><div id="tp-scroll" dir="auto"></div></div>
+              <div id="tp-guide" aria-hidden="true"></div>
+              <div id="tp-countdown" hidden role="status"></div>
+            </div>
+            <div class="tp-transport">
+              <div class="lm-row">
+                <time id="tp-now">00:00</time>
+                <input
+                  type="range"
+                  id="tp-position"
+                  min="0"
+                  max="10000"
+                  value="0"
+                  aria-label="Reading position"
+                />
+                <time id="tp-end">00:00</time>
+              </div>
+              <div class="lm-row tp-controls">
+                <button class="primary" id="tp-play">Play</button>
+                <button id="tp-reset">Restart</button>
+                <button id="tp-prev" aria-label="Previous paragraph">←</button>
+                <select id="tp-cue" aria-label="Jump to paragraph"></select>
+                <button id="tp-next" aria-label="Next paragraph">→</button>
+                <span class="lm-gap"></span>
+                <button id="tp-slower" aria-label="Reduce speed">−</button>
+                <strong id="tp-speed"></strong>
+                <button id="tp-faster" aria-label="Increase speed">+</button>
+              </div>
+              <div id="tp-status" role="status">Loading script…</div>
+            </div>
+          </section>
+          <section class="tp-panel" aria-label="Script settings">
+            <div class="tp-tabs">
+              <button data-tab="script" aria-pressed="true">Script</button>
+              <button data-tab="display" aria-pressed="false">Display</button>
+              <button data-tab="timing" aria-pressed="false">Timing</button>
+            </div>
+            <div id="tp-script">
+              <div class="lm-row">
+                <button id="tp-open">Open file</button>
+                <input hidden id="tp-file" aria-label="Script file" type="file" accept=".txt,.md,.srt,.vtt" />
+                <button id="tp-sample">Example</button>
+                <button id="tp-clear">Clear</button>
+                <button id="tp-save">Save TXT</button>
+              </div>
+              <label for="tp-text">Your script</label>
+              <textarea
+                id="tp-text"
+                dir="auto"
+                spellcheck="false"
+                autocomplete="off"
+                translate="no"
+                rows="11"
+                placeholder="Paste or type your script here"
+              ></textarea>
+              <div id="tp-confirm" hidden>
+                <p>Replace this script?</p>
+                <div class="lm-row">
+                  <button id="tp-yes">Replace</button>
+                  <button id="tp-no">Keep current</button>
+                </div>
+              </div>
+              <small>
+                Separate cues with a blank line. Drop a TXT, MD, SRT or VTT file here. Subtitle files import as
+                text without their timings.
+              </small>
+            </div>
+            <div id="tp-display" hidden>
+              <div class="tp-pair">
+                <label>
+                  Typeface
+                  <select id="tp-font">
+                    <option value="sans">Sans serif</option>
+                    <option value="serif">Serif</option>
+                    <option value="mono">Monospace</option>
+                  </select>
+                </label>
+                <label>
+                  Alignment
+                  <select id="tp-align">
+                    <option value="start">Auto</option>
+                    <option value="center">Center</option>
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                  </select>
+                </label>
+              </div>
+              <label>
+                Text size
+                <output id="tp-size-value"></output>
+                <input type="range" id="tp-size" min="18" max="100" value="44" step="1" />
+              </label>
+              <label>
+                Line spacing
+                <output id="tp-height-value"></output>
+                <input type="range" id="tp-height" min="1.1" max="2" value="1.45" step="0.05" />
+              </label>
+              <label>
+                Column width
+                <output id="tp-width-value"></output>
+                <input type="range" id="tp-width" min="50" max="96" value="85" step="1" />
+              </label>
+              <label>
+                Guide position
+                <output id="tp-eye-value"></output>
+                <input type="range" id="tp-eye" min="15" max="80" value="36" step="1" />
+              </label>
+              <div class="tp-pair">
+                <label>
+                  Text color
+                  <input type="color" id="tp-fg" value="#f5f8ff" />
+                </label>
+                <label>
+                  Background
+                  <input type="color" id="tp-bg" value="#101c2b" />
+                </label>
+              </div>
+              <div class="lm-row">
+                <button data-theme="night">Night</button>
+                <button data-theme="day">Day</button>
+                <button data-theme="amber">Amber</button>
+              </div>
+              <label class="lm-check">
+                <input id="tp-line" type="checkbox" checked />
+                Show reading guide
+              </label>
+              <label class="lm-check">
+                <input id="tp-mirror" type="checkbox" />
+                Mirror horizontally
+              </label>
+              <label class="lm-check">
+                <input id="tp-vertical" type="checkbox" />
+                Flip vertically
+              </label>
+              <button id="tp-defaults">Reset display</button>
+            </div>
+            <div id="tp-timing" hidden>
+              <label>
+                Speaking speed
+                <output id="tp-pace-value"></output>
+                <input type="range" id="tp-pace" min="30" max="400" step="0.01" value="140" />
+              </label>
+              <div class="lm-row">
+                <button data-pace="100">100</button>
+                <button data-pace="140">140</button>
+                <button data-pace="180">180</button>
+                <button data-pace="220">220</button>
+              </div>
+              <div class="tp-pair">
+                <label>
+                  Countdown
+                  <select id="tp-delay">
+                    <option value="0">Off</option>
+                    <option value="3" selected>3 seconds</option>
+                    <option value="5">5 seconds</option>
+                    <option value="10">10 seconds</option>
+                  </select>
+                </label>
+                <label>
+                  Pause between cues
+                  <select id="tp-gap">
+                    <option value="0">Off</option>
+                    <option value="0.5">0.5 s</option>
+                    <option value="1" selected>1 s</option>
+                    <option value="1.5">1.5 s</option>
+                    <option value="2">2 s</option>
+                    <option value="3">3 s</option>
+                    <option value="5">5 s</option>
+                  </select>
+                </label>
+              </div>
+              <h3>Fit to duration</h3>
+              <div class="tp-pair">
+                <label>
+                  Minutes
+                  <input type="number" id="tp-min" min="0" max="240" value="1" />
+                </label>
+                <label>
+                  Seconds
+                  <input type="number" id="tp-sec" min="0" max="59" value="0" />
+                </label>
+              </div>
+              <button id="tp-fit">Calculate pace</button>
+              <small>Includes pauses between cues. The countdown is separate.</small>
+              <label class="lm-check">
+                <input type="checkbox" id="tp-loop" />
+                Loop playback
+              </label>
+            </div>
+          </section>
+        </div>
+        <div class="tp-shortcuts">
+          <b>While reading</b>
+          <kbd>Space</kbd>
+          Play / pause
+          <kbd>← →</kbd>
+          Cue
+          <kbd>↑ ↓</kbd>
+          Pace
+          <kbd>Home</kbd>
+          Restart
+          <kbd>F</kbd>
+          Fullscreen
+        </div>
+      </section>
+      <noscript>Enable JavaScript to use the teleprompter.</noscript>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I use an online teleprompter?</h2>
+          <p>
+            Paste a script or open a text file. Put a blank line between paragraphs you want to revisit. Choose a
+            pace under Timing, place the screen near the camera and press Play. Click the reading area to pause or
+            resume.
+          </p>
+        </div>
+        <div>
+          <h2>How do I match a video length?</h2>
+          <p>
+            Enter the minutes and seconds in Timing and choose Calculate pace. The estimate counts words and the
+            selected pauses between paragraphs. The initial countdown is separate. Rehearse aloud to check the
+            pace.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use a mirror teleprompter?</h2>
+          <p>
+            Mirror reverses the script horizontally for reflective glass. Display also offers vertical flipping,
+            text size, column width, line spacing, alignment, colors and a movable guide. The controls keep their
+            normal orientation.
+          </p>
+        </div>
+        <div>
+          <h2>What files can I import?</h2>
+          <p>
+            Open one UTF-8 TXT, Markdown, SRT or WebVTT file. Common subtitle cues become script paragraphs
+            without their timestamps. Markdown stays plain text. Scripts support up to 30,000 UTF-16 units, 5,000
+            words and 500 paragraphs.
+          </p>
+        </div>
+        <div>
+          <h2>Can I rehearse just one section?</h2>
+          <p>
+            Jump to a paragraph using the cue menu, skip with the arrow buttons or scrub the timeline. Pause and
+            resume as needed. Changing display settings keeps the playhead in place. Editing the script restarts
+            playback.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my script stored?</h2>
+          <p>
+            Your draft stays in this browser tab. Use Save TXT before closing or refreshing. The prompter does not
+            request microphone or camera access and does not record your performance.
+          </p>
+        </div>
+        <div>
+          <h2>Prepare a video</h2>
+          <p>
+            Polish a draft in
+            <a href="https://photozonegraphy.com/tools/text-case-converter">Text Case Converter</a>
+            , organize camera setups with
+            <a href="https://photozonegraphy.com/tools/shot-list-planner">Shot List Planner</a>
+            and edit captions in
+            <a href="https://photozonegraphy.com/tools/subtitle-studio">Subtitle Studio</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source teleprompter</h2>
+          <p>
+            Open the
+            <a href="https://opensource.photozonegraphy.com/teleprompter/">standalone edition</a>
+            or review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/teleprompter">
+              source code, playback tests and MIT license
+            </a>
+            . The reusable timing engine runs without a server API.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
