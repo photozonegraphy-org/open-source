@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Suspicious Link Checker and QR Code Inspector | PhotoZone</title>
+    <meta
+      name="description"
+      content="Check suspicious links and QR screenshots without visiting the site. Compare hostnames, spot disguised URLs and inspect embedded web addresses locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/link-checker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Link & QR Checker technical reference"
+      href="https://opensource.photozonegraphy.com/link-checker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/link-checker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Suspicious Link Checker and QR Code Inspector | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Check suspicious links and QR screenshots without visiting the site. Compare hostnames, spot disguised URLs and inspect embedded web addresses locally."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/link-checker/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Link & QR Checker with a hostname comparison and warnings" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Suspicious Link Checker and QR Code Inspector | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Check suspicious links and QR screenshots without visiting the site. Compare hostnames, spot disguised URLs and inspect embedded web addresses locally."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/link-checker/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Link & QR Checker",
+            "url": "https://opensource.photozonegraphy.com/link-checker/",
+            "description": "Check suspicious links and QR screenshots without visiting the site. Compare hostnames, spot disguised URLs and inspect embedded web addresses locally.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/link-checker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Local web address parsing",
+              "Screenshot QR reader",
+              "Expected hostname and subdomain comparison",
+              "Embedded URL inspection",
+              "Tracking parameter count",
+              "Internationalized hostname warnings"
+            ],
+            "applicationSubCategory": "Link and QR inspection",
+            "softwareRequirements": "Modern browser with JavaScript."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Link & QR Checker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/link-checker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/link-checker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/link-checker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I check a link before opening it?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paste a single HTTP or HTTPS address. The checker displays the browser hostname, protocol and port. It can flag misleading user information before an @ sign, encoded names, IP addresses and possible private parameters."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I check a QR code from a screenshot?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose, drop or paste a PNG, JPEG or WebP image up to 12 MB. Crop to one clear QR code first. The browser reads the image locally and checks supported web links. It does not launch apps or join networks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I compare a link with my account website?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter the exact hostname from an independent source, such as a saved bookmark. For example, mail.example and mail.example.other.test are different hosts. Allow subdomains only when you trust them. Matching a hostname does not verify the page."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does this follow redirects or expand shortened links?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The tool can identify some short-link services and find web addresses inside query values or a fragment. A server may redirect elsewhere. Ask the sender for the original address through a trusted channel."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does a clean result mean the link is safe?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. There is no reputation lookup, malware scan or certificate check. HTTPS and familiar names alone do not establish trust. For unexpected messages, open the official app or use a known bookmark."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to my input?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The checker parses the link and QR image in the browser. It does not store a history or send the address to an online scanner. Clear the panel after use. Avoid sharing links that contain account access codes."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Link & QR Checker",
+                "item": "https://opensource.photozonegraphy.com/link-checker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../qr-generator/vendor/jsQR.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Link & QR Checker" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/link-checker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/link-checker">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Link & QR Checker</h1>
+          <p>Inspect a suspicious link or QR screenshot before you sign in.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <section id="lm" aria-label="Check a web link" data-track="Link checker">
+        <div class="lc-input">
+          <div class="lm-row">
+            <h2>Check a link</h2>
+            <span class="lm-gap"></span>
+            <button id="lc-clear">Clear</button>
+          </div>
+          <label for="lc-address">Web address</label>
+          <textarea
+            id="lc-address"
+            dir="ltr"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            translate="no"
+            rows="3"
+            placeholder="Paste a link from a message, email or QR code"
+          ></textarea>
+          <div id="lc-drop">
+            <svg
+              viewBox="0 0 32 32"
+              aria-hidden="true"
+              width="32"
+              height="32"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            >
+              <path d="M3 3h9v9H3zM20 3h9v9h-9zM3 20h9v9H3zM20 18v5h5v6h5M29 17v4M17 28h3" />
+            </svg>
+            <div>
+              <strong>Drop or paste a QR image</strong>
+              <small>PNG, JPEG or WebP · Up to 12 MB</small>
+            </div>
+            <button id="lc-upload">Choose image</button>
+            <input
+              id="lc-file"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              aria-label="QR image"
+              hidden
+            />
+          </div>
+          <label for="lc-expected">
+            Expected hostname
+            <span>Optional</span>
+          </label>
+          <input
+            type="text"
+            id="lc-expected"
+            placeholder="e.g. accounts.example"
+            spellcheck="false"
+            dir="ltr"
+            autocapitalize="off"
+            autocomplete="off"
+          />
+          <label class="lm-check">
+            <input type="checkbox" id="lc-sub" />
+            Allow subdomains of this hostname
+          </label>
+          <button class="primary" id="lc-check">Inspect link</button>
+          <div id="lc-status" role="status">Loading local checker…</div>
+          <div class="lc-examples">
+            <strong>Try an example</strong>
+            <div class="lm-row">
+              <button data-example="0">Misleading login</button>
+              <button data-example="1">Nested link</button>
+              <button data-example="2">Matching host</button>
+            </div>
+          </div>
+        </div>
+        <div class="lc-report">
+          <div class="lm-row">
+            <h2>Inspection</h2>
+            <span class="lm-gap"></span>
+            <span class="lc-tag">No site visit</span>
+          </div>
+          <div id="lc-hostbox">
+            <div>Browser hostname</div>
+            <strong id="lc-host" dir="ltr" translate="no">Waiting for a link</strong>
+            <div id="lc-match">The address will appear as plain text.</div>
+          </div>
+          <div class="lc-stats">
+            <div>
+              Protocol
+              <strong id="lc-scheme">—</strong>
+            </div>
+            <div>
+              Port
+              <strong id="lc-port">—</strong>
+            </div>
+            <div>
+              Parameters
+              <strong id="lc-params">—</strong>
+            </div>
+            <div>
+              Tracking tags
+              <strong id="lc-tracking">—</strong>
+            </div>
+          </div>
+          <div id="lc-empty">
+            <h3>What to look for</h3>
+            <p>Check the full hostname before you sign in. A familiar name can appear in the wrong place.</p>
+            <div class="lc-demo" dir="ltr">
+              <span>https://</span>
+              mail.example@
+              <strong>other.test</strong>
+              <span>/login</span>
+            </div>
+            <p>
+              Here the browser goes to
+              <b>other.test</b>
+              . The text before the @ can disguise that destination.
+            </p>
+          </div>
+          <div id="lc-results" hidden>
+            <h3 id="lc-verdict"></h3>
+            <div id="lc-reasons"></div>
+            <div id="lc-nested" hidden>
+              <h3>Embedded hosts</h3>
+              <p>These are possible destinations in parameters or a fragment. Actual redirects are unknown.</p>
+              <div id="lc-hosts"></div>
+            </div>
+            <p id="lc-meta"></p>
+          </div>
+          <div class="lc-foot">
+            This check reads the address only. It cannot confirm safety. For unexpected sign-in requests, use the
+            official app or a trusted bookmark.
+          </div>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to inspect links locally.</noscript>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I check a link before opening it?</h2>
+          <p>
+            Paste a single HTTP or HTTPS address. The checker displays the browser hostname, protocol and port. It
+            can flag misleading user information before an @ sign, encoded names, IP addresses and possible
+            private parameters.
+          </p>
+        </div>
+        <div>
+          <h2>Can I check a QR code from a screenshot?</h2>
+          <p>
+            Choose, drop or paste a PNG, JPEG or WebP image up to 12 MB. Crop to one clear QR code first. The
+            browser reads the image locally and checks supported web links. It does not launch apps or join
+            networks.
+          </p>
+        </div>
+        <div>
+          <h2>How do I compare a link with my account website?</h2>
+          <p>
+            Enter the exact hostname from an independent source, such as a saved bookmark. For example,
+            mail.example and mail.example.other.test are different hosts. Allow subdomains only when you trust
+            them. Matching a hostname does not verify the page.
+          </p>
+        </div>
+        <div>
+          <h2>Does this follow redirects or expand shortened links?</h2>
+          <p>
+            No. The tool can identify some short-link services and find web addresses inside query values or a
+            fragment. A server may redirect elsewhere. Ask the sender for the original address through a trusted
+            channel.
+          </p>
+        </div>
+        <div>
+          <h2>Does a clean result mean the link is safe?</h2>
+          <p>
+            No. There is no reputation lookup, malware scan or certificate check. HTTPS and familiar names alone
+            do not establish trust. For unexpected messages, open the official app or use a known bookmark.
+          </p>
+        </div>
+        <div>
+          <h2>What happens to my input?</h2>
+          <p>
+            The checker parses the link and QR image in the browser. It does not store a history or send the
+            address to an online scanner. Clear the panel after use. Avoid sharing links that contain account
+            access codes.
+          </p>
+        </div>
+        <div>
+          <h2>Recognize phishing</h2>
+          <p>
+            Read the US Federal Trade Commission’s guidance on
+            <a href="https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams">phishing messages</a>
+            and
+            <a
+              href="https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information"
+            >
+              unexpected QR codes
+            </a>
+            . Learn how browsers
+            <a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/hostname">normalize hostnames</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source link checker</h2>
+          <p>
+            Review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/link-checker">
+              source, tests and licenses
+            </a>
+            or use the
+            <a href="https://opensource.photozonegraphy.com/link-checker/">standalone edition</a>
+            . Related tools include the
+            <a href="https://photozonegraphy.com/tools/qr-generator">QR Code Generator</a>
+            and
+            <a href="https://photozonegraphy.com/tools/password-generator">Password Generator</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

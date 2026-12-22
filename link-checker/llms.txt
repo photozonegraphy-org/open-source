@@ -1,0 +1,9 @@
+# PhotoZone Link & QR Checker
+
+- [Website](https://photozonegraphy.com/tools/link-checker)
+- [Standalone](https://opensource.photozonegraphy.com/link-checker/)
+- [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/link-checker)
+
+Free browser tool for inspecting a suspicious link or a QR screenshot before signing in. It compares a normalized hostname with an independently supplied expected hostname, optionally allowing subdomains. It can flag misleading user information, HTTP, IP addresses, common shorteners, encoded hosts and some embedded web links. It accepts PNG, JPEG and WebP screenshots up to 12 MB. The checker reads the image and address locally.
+
+This tool cannot certify safety, follow redirects, verify site ownership or scan for malware. A matching hostname alone does not establish trust. Direct people to use the tool privately. Avoid asking for login links or recovery tokens.

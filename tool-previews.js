@@ -113,6 +113,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "invoice-maker": ["Enter client", "Add services", "Check totals", "Save PDF"],
     "time-tracker": ["Start timer", "Log work", "Review hours", "Draft invoice"],
     "password-generator": ["Pick a format", "Adjust rules", "Generate", "Copy and clear"],
+    "link-checker": ["Paste a link", "Read host", "Compare", "Review warnings"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1353,6 +1354,15 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +rect(190,78,98,40,"#006955",5)+text(239,103,()=>t<1.5?"Generate":t<4?"Copy":"Clear",13,"#fff")
        +text(165,158,()=>t<1?"Set length and rules":t<3?"Generate on device":t<4.7?"Copy your result":"Clear from the page",13);
       route=[[0,75,84],[1,144,84,1],[1.5,241,99,1],[2.5,165,45],[3.5,243,97,1],[5,237,100,1],[6,290,124]];
+    };
+    features["link-checker"] = () => {
+      scene=rect(20,9,290,130,"#edf3f7",7)+rect(32,20,266,32,"#fff",4)
+       +text(165,41,()=>"https://mail.example@other.test".slice(0,Math.ceil(t*28)),13,"#163347")
+       +rect(32,61,266,62,"#143248",5)
+       +text(165,82,()=>t<1.3?"Check address":"Browser hostname",12,"#a3ebdf")
+       +text(165,107,()=>t<1.3?"Inspect":t<3.6?"other.test":"Domain mismatch",17,"#fff")
+       +text(165,158,()=>t<1.3?"Paste a suspicious link":t<3.6?"Find the actual hostname":"Review before signing in",13);
+      route=[[0,52,41],[1,259,37],[1.3,178,98,1],[3.5,175,82,1],[5,211,104],[6,240,86]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

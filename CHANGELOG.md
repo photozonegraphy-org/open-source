@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Link & QR Checker
+
+Added a local link and QR checker with hostname comparison, nested URL inspection and warnings about misleading addresses.
+
 ## Unreleased — PhotoZone Password Generator
 
 Added a local password, passphrase and PIN generator with configurable rules, masked results and automatic clearing.
