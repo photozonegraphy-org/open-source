@@ -110,6 +110,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "calendar-event-maker": ["Choose date", "Compare times", "Repeat", "Save ICS"],
     "contact-converter": ["Open CSV", "Map fields", "Merge contacts", "Save VCF"],
     "label-maker": ["Choose data", "Design labels", "Skip used slots", "Save PDF"],
+    "invoice-maker": ["Enter client", "Add services", "Check totals", "Save PDF"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1321,6 +1322,16 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +g(rect(35,87,87,28,"#12624f",4)+text(78,105,"Save PDF",12,"#fff"),()=>at(0,0,t>4?1:0))
        +text(165,158,()=>t<1?"Choose a list":t<3?"Fill a sheet":t<4.3?"Skip used labels":"Print at actual size",13);
       route=[[0,93,94],[.7,80,41,1],[2,233,54],[3,257,116],[3.6,173,27,1],[5,75,101,1],[6,126,113]];
+    };
+    features["invoice-maker"] = () => {
+      scene=rect(41,4,248,138,"#e6edf3",6)+rect(54,10,222,126,"#fff",3)
+       +rect(65,19,22,22,"#176752",4)+text(76,34,"N",12,"#fff")+text(229,35,()=>t<2?"QUOTE":"INVOICE",12,"#183343")
+       +g(rect(94,21,59,6,"#234055",2)+rect(94,32,84,4,"#96abbc",1),()=>at(0,0,t>.5?1:0))
+       +[0,1,2].map(i=>g(rect(67,52+i*14,111-i*16,6,"#d4e0e9",2)+text(238,58+i*14,["450.00","125.00","75.00"][i],10),()=>at(0,0,t>1+i*.7?1:0))).join("")
+       +g(rect(153,97,110,25,"#e1f3ee",3)+text(208,114,"USD 650.00",13,"#116451"),()=>at(0,0,t>3?1:0))
+       +g(rect(67,97,72,25,"#12624f",4)+text(103,114,"PDF",12,"#fff"),()=>at(0,0,t>4?1:0))
+       +text(165,158,()=>t<1?"Enter client details":t<3?"Add line items":t<4?"Check the balance":"Download the invoice",13);
+      route=[[0,54,50],[.6,127,29,1],[1.5,138,52],[2.6,149,84,1],[3.5,219,110],[5,101,107,1],[6,160,120]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Invoice and Quote Maker with PDF Download | PhotoZone</title>
+    <meta
+      name="description"
+      content="Make an invoice or quote with a logo, line items, discounts, tax and payments. Import CSV, preview every page and download a free PDF in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/invoice-maker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Invoice & Quote Maker technical reference"
+      href="https://opensource.photozonegraphy.com/invoice-maker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/invoice-maker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Invoice and Quote Maker with PDF Download | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Make an invoice or quote with a logo, line items, discounts, tax and payments. Import CSV, preview every page and download a free PDF in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/invoice-maker/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Invoice & Quote Maker with a live itemized invoice preview"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Invoice and Quote Maker with PDF Download | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Make an invoice or quote with a logo, line items, discounts, tax and payments. Import CSV, preview every page and download a free PDF in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/invoice-maker/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Invoice & Quote Maker",
+            "url": "https://opensource.photozonegraphy.com/invoice-maker/",
+            "description": "Make an invoice or quote with a logo, line items, discounts, tax and payments. Import CSV, preview every page and download a free PDF in your browser.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/invoice-maker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Invoice and quote PDF export",
+              "Up to 100 line items",
+              "Logo and three layouts",
+              "Fixed or percentage discount",
+              "Tax included or added",
+              "Payments and balance due",
+              "CSV import and editable project files"
+            ],
+            "applicationSubCategory": "Invoice and quotation generator",
+            "softwareRequirements": "Modern browser with JavaScript."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Invoice & Quote Maker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/invoice-maker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/invoice-maker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/invoice-maker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I create an invoice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose New to clear the example. Enter your business, client, document number and dates. Add each service or product in Items, then review the preview and download the PDF. Keep an editable project file if you plan to revise it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I turn a quote into an invoice?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the quote and choose Convert to invoice. The editor keeps the client, work, pricing, notes and design. It starts the invoice with today’s date and a 14-day payment window. Review the new number and payment terms before sharing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are amounts calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor multiplies each quantity by its rate and rounds each line to the selected currency precision. It sums those lines and applies one fixed or percentage discount before calculating tax. Ties round up. You supply the rate and decide whether it is added to the price or already included."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I record a deposit?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "For an invoice, enter the amount already received in Paid to date. The balance updates after discounts and tax. This field records an amount only. PhotoZone does not request, collect or verify payments."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I import services from a spreadsheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "In Items, download the sample CSV. Use Description, Quantity and Rate columns, with decimal points and no currency symbols. Import up to 100 lines at a time. A confirmed import replaces the current items."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I customize the PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Upload a PNG, JPEG or WebP logo. Choose A4 or US Letter, set the accent color and pick a layout. The preview paginates as you edit. Longer lists repeat the column headings. Text that needs a different writing system may be rendered as an image."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my information saved?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor works in browser memory. Save project downloads a JSON file containing the logo, client details, prices and notes. Open it here to continue editing. There is no automatic draft, account sync or email delivery. The website edition uses shared analytics."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What should I check before sending?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Review the dates, currency, item details, totals, tax treatment and payment instructions. The tool applies your settings without determining which taxes or invoice requirements apply to you. Changing the currency changes the display and decimal precision without converting exchange rates."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Invoice & Quote Maker",
+                "item": "https://opensource.photozonegraphy.com/invoice-maker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../business-card-maker/vendor/papaparse.min.js"></script>
+    <script defer src="../exif-photo-border/vendor/pdf-lib.min.js"></script>
+    <script defer src="../invoice-maker/layout.js?v=1"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Invoice & Quote Maker" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/invoice-maker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/invoice-maker">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Invoice & Quote Maker</h1>
+          <p>Price a project, record payments and download a client-ready PDF.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to create invoices and quotes.</noscript>
+      <section id="lm" aria-label="Invoice and quote editor">
+        <div class="lm-row iv-bar">
+          <button id="iv-new">New</button>
+          <button id="iv-example">Example</button>
+          <button id="iv-open">Open project</button>
+          <input hidden id="iv-file" type="file" accept=".json" />
+          <button id="iv-save">Save project</button>
+          <span class="lm-gap" id="iv-status" role="status">Loading editor… Reload if this message remains.</span>
+          <button id="iv-convert" hidden>Convert to invoice</button>
+          <button id="iv-download" class="primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+            </svg>
+            Download PDF
+          </button>
+        </div>
+        <div id="iv-error" hidden role="alert"></div>
+        <div class="iv-layout">
+          <div class="iv-editor">
+            <div class="iv-tabs">
+              <button data-tab="details" aria-pressed="true">Details</button>
+              <button data-tab="items" aria-pressed="false">Items</button>
+              <button data-tab="style" aria-pressed="false">Design</button>
+            </div>
+            <div class="iv-panel" id="iv-details">
+              <div class="iv-grid">
+                <label>
+                  Document
+                  <select id="iv-kind">
+                    <option>Invoice</option>
+                    <option>Quote</option>
+                  </select>
+                </label>
+                <label>
+                  Number
+                  <input id="iv-number" type="text" maxlength="42" />
+                </label>
+                <label>
+                  Issue date
+                  <input type="date" id="iv-issued" />
+                </label>
+                <label>
+                  <span id="iv-dateLabel">Due date</span>
+                  <input id="iv-due" type="date" />
+                </label>
+                <div class="lm-row iv-wide iv-dates">
+                  From issue date
+                  <button data-days="0">Same day</button>
+                  <button data-days="7">7 days</button>
+                  <button data-days="14">14 days</button>
+                  <button data-days="30">30 days</button>
+                  <button data-days="60">60 days</button>
+                </div>
+                <label class="iv-wide">
+                  Project or reference
+                  <input
+                    type="text"
+                    id="iv-subject"
+                    maxlength="140"
+                    placeholder="Optional project title or PO number"
+                  />
+                </label>
+              </div>
+              <h2>From</h2>
+              <label>
+                Business name
+                <input id="iv-seller" type="text" maxlength="90" />
+              </label>
+              <label>
+                Business details
+                <textarea
+                  rows="3"
+                  maxlength="420"
+                  id="iv-sellerInfo"
+                  placeholder="Address, contact details and registration number"
+                ></textarea>
+              </label>
+              <h2>Client</h2>
+              <label>
+                Client name
+                <input id="iv-client" type="text" maxlength="90" />
+              </label>
+              <label>
+                Client details
+                <textarea
+                  rows="3"
+                  maxlength="420"
+                  id="iv-clientInfo"
+                  placeholder="Address, contact person and email"
+                ></textarea>
+              </label>
+              <button id="iv-next" class="primary">Edit line items →</button>
+            </div>
+            <div class="iv-panel" id="iv-items" hidden>
+              <div class="lm-row">
+                <label class="lm-gap">
+                  Currency
+                  <select id="iv-currency"></select>
+                </label>
+                <button id="iv-import">Import CSV</button>
+                <button id="iv-sample">Sample CSV</button>
+                <input id="iv-csv" type="file" hidden accept=".csv,.tsv" />
+              </div>
+              <small>Changing currency keeps the entered amounts. No exchange rates are applied.</small>
+              <div id="iv-list"></div>
+              <button id="iv-add">＋ Add item</button>
+              <h2>Adjustments</h2>
+              <div class="iv-grid">
+                <label>
+                  Discount type
+                  <select id="iv-unit">
+                    <option value="percent">Percent (%)</option>
+                    <option value="fixed">Fixed amount</option>
+                  </select>
+                </label>
+                <label>
+                  Discount
+                  <input id="iv-discount" inputmode="decimal" type="text" maxlength="20" />
+                </label>
+                <label>
+                  Tax label
+                  <input type="text" id="iv-taxName" maxlength="28" />
+                </label>
+                <label>
+                  Tax rate (%)
+                  <input id="iv-tax" type="text" inputmode="decimal" maxlength="12" />
+                </label>
+                <label>
+                  Tax treatment
+                  <select id="iv-mode">
+                    <option value="add">Add to price</option>
+                    <option value="included">Included in price</option>
+                  </select>
+                </label>
+                <label id="iv-paidBox">
+                  Paid to date
+                  <input id="iv-paid" type="text" inputmode="decimal" maxlength="20" />
+                </label>
+              </div>
+            </div>
+            <div class="iv-panel" id="iv-style" hidden>
+              <div class="lm-row">
+                <h2 class="lm-gap">Business logo</h2>
+                <button id="iv-upload">Choose logo</button>
+                <button id="iv-remove">Remove</button>
+              </div>
+              <input id="iv-logo" type="file" hidden accept="image/png,image/jpeg,image/webp" />
+              <small>PNG, JPEG or WebP · Up to 5 MiB. Transparency is preserved.</small>
+              <div class="iv-grid">
+                <label>
+                  Layout
+                  <select id="iv-theme">
+                    <option value="studio">Studio</option>
+                    <option value="classic">Classic</option>
+                    <option value="mono">Monochrome</option>
+                  </select>
+                </label>
+                <label>
+                  Paper
+                  <select id="iv-paper">
+                    <option value="A4">A4</option>
+                    <option value="Letter">US Letter</option>
+                  </select>
+                </label>
+                <label class="iv-wide">
+                  Accent color
+                  <input id="iv-color" type="color" />
+                </label>
+              </div>
+              <div id="iv-colors" class="lm-row"></div>
+              <h2>Notes and terms</h2>
+              <label>
+                Project notes
+                <textarea
+                  id="iv-notes"
+                  rows="5"
+                  maxlength="2000"
+                  placeholder="Deliverables or scope of work"
+                ></textarea>
+              </label>
+              <label>
+                Terms or payment instructions
+                <textarea
+                  id="iv-terms"
+                  rows="6"
+                  maxlength="1800"
+                  placeholder="How to pay or approve a quote"
+                ></textarea>
+              </label>
+              <small>Only include information you want the client to receive.</small>
+            </div>
+          </div>
+          <div class="iv-view">
+            <div class="lm-row iv-tools">
+              <button id="iv-prev" aria-label="Previous page">←</button>
+              <b id="iv-page">Page 1</b>
+              <button id="iv-forward" aria-label="Next page">→</button>
+              <span class="lm-gap"></span>
+              <select aria-label="Preview zoom" id="iv-zoom">
+                <option value="0">Fit page</option>
+                <option value="width">Fit width</option>
+                <option value="1">100%</option>
+                <option value="1.5">150%</option>
+                <option value="2">200%</option>
+              </select>
+              <button id="iv-expand" aria-pressed="false">Expand</button>
+            </div>
+            <div id="iv-stage" tabindex="0">
+              <canvas id="iv-preview" aria-label="Live document preview"></canvas>
+              <p id="iv-empty" hidden>Check the highlighted message above to continue.</p>
+            </div>
+            <div class="lm-row iv-foot">
+              <div class="lm-gap">
+                <b id="iv-label">Balance due</b>
+                <div id="iv-total" aria-live="polite"></div>
+              </div>
+              <small>Edits stay in this tab. Save a project to continue later.</small>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I create an invoice?</h2>
+          <p>
+            Choose New to clear the example. Enter your business, client, document number and dates. Add each
+            service or product in Items, then review the preview and download the PDF. Keep an editable project
+            file if you plan to revise it.
+          </p>
+        </div>
+        <div>
+          <h2>Can I turn a quote into an invoice?</h2>
+          <p>
+            Open the quote and choose Convert to invoice. The editor keeps the client, work, pricing, notes and
+            design. It starts the invoice with today’s date and a 14-day payment window. Review the new number and
+            payment terms before sharing.
+          </p>
+        </div>
+        <div>
+          <h2>How are amounts calculated?</h2>
+          <p>
+            The editor multiplies each quantity by its rate and rounds each line to the selected currency
+            precision. It sums those lines and applies one fixed or percentage discount before calculating tax.
+            Ties round up. You supply the rate and decide whether it is added to the price or already included.
+          </p>
+        </div>
+        <div>
+          <h2>Can I record a deposit?</h2>
+          <p>
+            For an invoice, enter the amount already received in Paid to date. The balance updates after discounts
+            and tax. This field records an amount only. PhotoZone does not request, collect or verify payments.
+          </p>
+        </div>
+        <div>
+          <h2>Can I import services from a spreadsheet?</h2>
+          <p>
+            In Items, download the sample CSV. Use Description, Quantity and Rate columns, with decimal points and
+            no currency symbols. Import up to 100 lines at a time. A confirmed import replaces the current items.
+          </p>
+        </div>
+        <div>
+          <h2>Can I customize the PDF?</h2>
+          <p>
+            Upload a PNG, JPEG or WebP logo. Choose A4 or US Letter, set the accent color and pick a layout. The
+            preview paginates as you edit. Longer lists repeat the column headings. Text that needs a different
+            writing system may be rendered as an image.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my information saved?</h2>
+          <p>
+            The editor works in browser memory. Save project downloads a JSON file containing the logo, client
+            details, prices and notes. Open it here to continue editing. There is no automatic draft, account sync
+            or email delivery. The website edition uses shared analytics.
+          </p>
+        </div>
+        <div>
+          <h2>What should I check before sending?</h2>
+          <p>
+            Review the dates, currency, item details, totals, tax treatment and payment instructions. The tool
+            applies your settings without determining which taxes or invoice requirements apply to you. Changing
+            the currency changes the display and decimal precision without converting exchange rates.
+          </p>
+        </div>
+        <div>
+          <h2>More tools for client work</h2>
+          <p>
+            Plan the shoot with
+            <a href="https://photozonegraphy.com/tools/shot-list-planner">Shot List Planner</a>
+            and share the booking with
+            <a href="https://photozonegraphy.com/tools/calendar-event-maker">Calendar Event Maker</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source invoice maker</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/invoice-maker/">standalone edition</a>
+            or review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/invoice-maker">
+              source, calculation tests and license
+            </a>
+            . Self-host the editor with the shared PhotoZone libraries.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

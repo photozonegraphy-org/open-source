@@ -1,0 +1,9 @@
+# PhotoZone Invoice & Quote Maker
+
+Website https://photozonegraphy.com/tools/invoice-maker
+Standalone https://opensource.photozonegraphy.com/invoice-maker/
+Source https://github.com/photozonegraphy-org/open-source/tree/main/invoice-maker
+
+Free in-browser invoice and quotation editor for photographers, freelancers and small teams. Preview up to 100 line items, upload a logo, choose a layout and export an A4 or Letter PDF. Convert a quote to an invoice, import CSV or TSV services and save editable JSON projects.
+Supports 55 currency codes, one fixed or percentage discount, a user-supplied tax rate with added or inclusive pricing, and an amount paid. It does not convert currencies, determine tax obligations, process payments or send invoices.
+Data stays in tab memory until downloaded. The website edition includes shared analytics.

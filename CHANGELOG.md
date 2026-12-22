@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Invoice & Quote Maker
+
+Added a local invoice and quote editor with itemized calculations, project files, logo support and multi-page PDF export.
+
 ## Unreleased — PhotoZone Label Maker
 
 Added a local label maker with CSV and vCard input, QR stickers, reusable sheet positions and PDF and PNG export.

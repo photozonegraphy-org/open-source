@@ -1,0 +1,288 @@
+#lm {
+  overflow-wrap: anywhere;
+}
+#lm [hidden] {
+  display: none !important;
+}
+#lm .lm-row > button {
+  flex: none;
+}
+.iv-bar {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+#iv-status {
+  color: var(--muted);
+  flex-basis: 130px;
+  text-align: center;
+}
+#iv-error {
+  background: #fff1df;
+  color: #793919;
+  padding: 13px 19px;
+  border-bottom: 1px solid #ebd6bc;
+}
+.iv-layout {
+  display: grid;
+  grid-template-columns: clamp(405px, 39%, 590px) minmax(0, 1fr);
+}
+.iv-editor {
+  border-right: 1px solid var(--line);
+}
+.iv-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#lm .iv-tabs button {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  min-height: 59px;
+  font-size: 14px;
+  background: #f7f9fb;
+}
+#lm .iv-tabs button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--accent);
+  background: #e4f5ef;
+  color: var(--accent);
+}
+#lm .iv-tabs button:hover {
+  background: #ebf2f5;
+}
+.iv-panel {
+  display: grid;
+  align-content: start;
+  gap: 15px;
+  padding: 21px;
+  max-height: clamp(660px, 78vh, 1050px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.iv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 15px;
+}
+.iv-wide {
+  grid-column: 1/-1;
+}
+#lm .iv-panel h2 {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+.iv-panel > h2 {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 3px;
+}
+.iv-panel label,
+.iv-prices > div {
+  display: grid;
+  gap: 6px;
+  font-weight: 720;
+}
+#lm .iv-panel :is(textarea, select, input:not([type="file"])) {
+  border: 1px solid #c3d0da;
+  border-radius: 6px;
+  padding: 9px 10px;
+  width: 100%;
+  background: white;
+  color: var(--ink);
+  font:
+    550 14px/1.45 ManropeLM,
+    system-ui,
+    sans-serif;
+  resize: vertical;
+}
+#lm .iv-panel input[type="color"] {
+  height: 42px;
+  padding: 4px;
+  cursor: pointer;
+}
+#lm #iv-colors button {
+  min-height: 28px;
+  width: 28px;
+  padding: 0;
+  border: 1px solid #0002;
+  border-radius: 50%;
+}
+.iv-dates {
+  color: var(--muted);
+  font-size: 12px;
+  gap: 6px;
+}
+#lm .iv-dates button {
+  min-height: 29px;
+  font-size: 12px;
+  padding: 5px 8px;
+}
+#iv-items > .lm-row {
+  align-items: end;
+}
+#lm .iv-panel small,
+.iv-foot small {
+  color: var(--muted);
+  font-size: 12px;
+}
+#iv-list {
+  display: grid;
+  gap: 15px;
+}
+.iv-item {
+  display: grid;
+  gap: 10px;
+  padding: 13px;
+  background: #f7f9fb;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+#lm .iv-item button {
+  min-height: 29px;
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.iv-prices {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 1fr;
+  gap: 10px;
+}
+.iv-prices > div {
+  text-align: right;
+}
+.iv-prices output {
+  align-self: center;
+  padding: 6px 0;
+  font-variant-numeric: tabular-nums;
+}
+.iv-view {
+  display: flex;
+  flex-direction: column;
+}
+.iv-tools,
+.iv-foot {
+  padding: 11px 17px;
+}
+.iv-tools {
+  border-bottom: 1px solid var(--line);
+}
+#iv-page {
+  text-align: center;
+  min-width: 80px;
+}
+#iv-stage {
+  height: 550px;
+  flex: 1 0 auto;
+  contain: size;
+  overflow: auto;
+  padding: 16px;
+  display: grid;
+  align-items: safe center;
+  justify-items: safe center;
+  grid-template-columns: 100%;
+  background: #dfe6ec;
+}
+#iv-preview {
+  display: block;
+  height: auto;
+  max-width: none;
+  box-shadow: 0 2px 10px #15294122;
+  background: white;
+}
+.iv-foot {
+  border-top: 1px solid var(--line);
+}
+.iv-foot small {
+  max-width: 255px;
+}
+#iv-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+#iv-total {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#lm.iv-expanded .iv-view {
+  position: fixed;
+  inset: 0;
+  background: white;
+  z-index: 2147483600;
+  overflow: auto;
+}
+body:has(#lm.iv-expanded) {
+  overflow: hidden;
+}
+@media (max-width: 930px) {
+  #iv-status {
+    order: 3;
+    flex-basis: 100%;
+    text-align: left;
+  }
+  .iv-panel {
+    padding: 15px;
+  }
+  .iv-tools {
+    padding: 11px;
+  }
+  .iv-foot small {
+    max-width: 180px;
+  }
+}
+@media (max-width: 830px) {
+  .iv-layout {
+    grid-template-columns: 100%;
+  }
+  .iv-editor {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .iv-panel {
+    max-height: 530px;
+  }
+  .iv-bar {
+    padding: 12px;
+  }
+  #lm .iv-tabs button {
+    min-height: 46px;
+  }
+  #iv-stage {
+    height: clamp(420px, 134vw, 840px);
+  }
+  #lm.iv-expanded #iv-stage {
+    height: 200px;
+  }
+}
+@media (max-width: 500px) {
+  #lm .iv-bar button,
+  #lm .iv-tools button,
+  #lm .iv-tools select {
+    padding: 7px 8px;
+    font-size: 12px;
+  }
+  .iv-tools .lm-gap {
+    display: none;
+  }
+  .iv-grid {
+    gap: 12px 9px;
+  }
+  #lm .iv-panel input:not([type="file"]),
+  #lm .iv-panel select {
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+  #iv-items > .lm-row label {
+    flex-basis: 100%;
+  }
+  .iv-foot small {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .iv-item {
+    padding: 9px;
+  }
+  #lm .iv-item button {
+    padding-inline: 6px;
+  }
+}
