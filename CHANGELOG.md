@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Audio Trimmer
+
+Added a local waveform editor with silence detection, pause shortening, fades, peak adjustment and WAV export.
+
 ## Unreleased — PhotoZone Teleprompter
 
 Added a browser teleprompter with timed script playback, mirrored presentation, paragraph cues and local text imports.

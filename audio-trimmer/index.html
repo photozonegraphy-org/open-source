@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Audio Trimmer & Silence Remover Online | WAV Export | PhotoZone</title>
+    <meta
+      name="description"
+      content="Trim audio online for free. Cut WAV or MP3 recordings, shorten silent pauses, fade in and out, adjust volume and export a 16-bit or 24-bit WAV in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/audio-trimmer/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Audio Trimmer technical reference"
+      href="https://opensource.photozonegraphy.com/audio-trimmer/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/audio-trimmer/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Audio Trimmer & Silence Remover Online | WAV Export | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Trim audio online for free. Cut WAV or MP3 recordings, shorten silent pauses, fade in and out, adjust volume and export a 16-bit or 24-bit WAV in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/audio-trimmer/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Audio Trimmer with selected waveform and detected pauses" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Audio Trimmer & Silence Remover Online | WAV Export | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Trim audio online for free. Cut WAV or MP3 recordings, shorten silent pauses, fade in and out, adjust volume and export a 16-bit or 24-bit WAV in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/audio-trimmer/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Audio Trimmer",
+            "url": "https://opensource.photozonegraphy.com/audio-trimmer/",
+            "description": "Trim audio online for free. Cut WAV or MP3 recordings, shorten silent pauses, fade in and out, adjust volume and export a 16-bit or 24-bit WAV in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/audio-trimmer/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Waveform selection",
+              "Adjustable silence detection and pause shortening",
+              "Original and edited playback",
+              "Fades and gain",
+              "Stereo to mono",
+              "Peak normalization",
+              "16-bit and 24-bit WAV export"
+            ],
+            "applicationSubCategory": "Audio Trimmer",
+            "softwareRequirements": "Modern browser with Web Audio and Web Workers."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Audio Trimmer",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/audio-trimmer",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/audio-trimmer/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/audio-trimmer/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I cut audio online?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a recording, then drag across the waveform to select a take. Drag either edge or enter the start and end times in seconds. Choose Trim only to keep every pause inside your selection. Download WAV saves the edited selection."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does silence removal work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor measures the highest sample level across channels in 10 ms blocks. Amber marks quiet gaps long enough to shorten. Internal gaps keep half the chosen time on each side. Trim quiet ends keeps half at each outer edge. Short tapers soften the joins."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will silence removal cut quiet speech?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It can. The detector measures volume and cannot distinguish speech from noise. Lower the threshold or increase the minimum pause if words disappear. Compare Original selection and Edited preview before you save. A selection entirely below the threshold stays intact."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which audio files can I open?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a mono or stereo file up to 50 MB and five minutes. Try WAV or MP3. AAC, M4A, Ogg, WebM and FLAC support depends on your browser and operating system. Large files may exceed available memory."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What quality is the WAV download?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The browser decodes the track at 48 kHz. Export uses 16-bit or 24-bit uncompressed PCM. Higher bit depth cannot restore detail lost to earlier compression. Peak matching targets −1 dBFS with a maximum boost of 24 dB. It does not measure perceived loudness."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my recording saved?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your recording is processed locally in this tab. The editor does not upload your audio, request a microphone or keep a draft. Download your result before reloading. The WAV contains audio samples without the source file tags."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Audio Trimmer",
+                "item": "https://opensource.photozonegraphy.com/audio-trimmer/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Audio Trimmer" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/audio-trimmer">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/audio-trimmer">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Audio Trimmer</h1>
+          <p>Cut a take, shorten pauses and compare the sound before exporting WAV.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <section id="lm" aria-label="Audio editor" data-track="Audio Trimmer">
+        <div class="lm-row au-toolbar">
+          <input hidden id="au-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm" />
+          <button class="primary" id="au-open">Open audio</button>
+          <button id="au-example">Example</button>
+          <strong id="au-name">Loading…</strong>
+          <span class="lm-gap"></span>
+          <button id="au-reset">Reset edits</button>
+          <button disabled class="primary" id="au-save">Download WAV</button>
+        </div>
+        <div class="au-layout">
+          <div class="au-main">
+            <div class="lm-row au-info">
+              <strong id="au-info">Waveform</strong>
+              <span class="lm-gap"></span>
+              <span>Drag to trim or move either edge</span>
+            </div>
+            <div id="au-wave">
+              <canvas
+                id="au-canvas"
+                aria-label="Waveform with selected time range and detected cuts. Use Start and End below for keyboard editing."
+              ></canvas>
+            </div>
+            <div class="lm-row au-times">
+              <label>
+                Start (s)
+                <input id="au-start" type="number" min="0" step="0.001" value="0" />
+              </label>
+              <label>
+                End (s)
+                <input id="au-end" type="number" min="0" step="0.001" value="10" />
+              </label>
+              <button id="au-full">Full track</button>
+              <span class="lm-gap"></span>
+              <span class="au-legend">Removed pauses</span>
+            </div>
+            <div class="au-stats">
+              <div>
+                Selection
+                <strong id="au-duration">—</strong>
+              </div>
+              <div>
+                Removed
+                <strong id="au-removed">—</strong>
+              </div>
+              <div>
+                Edited length
+                <strong id="au-length">—</strong>
+              </div>
+            </div>
+            <div class="lm-row au-compare">
+              <button id="au-dry" aria-pressed="false">Original selection</button>
+              <button id="au-wet" aria-pressed="true">Edited preview</button>
+              <span class="lm-gap"></span>
+              <label>
+                <input id="au-loop" type="checkbox" />
+                Loop
+              </label>
+            </div>
+            <audio controls preload="auto" id="au-player" aria-label="Preview audio"></audio>
+            <p id="au-status" role="status">Preparing waveform…</p>
+            <p id="au-error" role="alert"></p>
+          </div>
+          <aside aria-label="Audio settings">
+            <div class="au-tabs">
+              <button data-tab="pauses" aria-pressed="true" aria-controls="au-pauses">Pauses</button>
+              <button data-tab="sound" aria-pressed="false" aria-controls="au-sound">Sound</button>
+            </div>
+            <section id="au-pauses">
+              <label>
+                <input type="checkbox" checked id="au-shorten" />
+                Shorten quiet gaps
+              </label>
+              <div class="lm-row au-presets">
+                <button id="au-voice">Conversation</button>
+                <button id="au-tight">Tight cuts</button>
+                <button id="au-music">Trim only</button>
+              </div>
+              <label class="au-range">
+                Quiet below
+                <output for="au-threshold">-42 dBFS</output>
+                <input id="au-threshold" type="range" min="-70" max="-15" step="1" value="-42" data-unit="dBFS" />
+              </label>
+              <label class="au-range">
+                Minimum pause
+                <output for="au-minGap">600 ms</output>
+                <input id="au-minGap" type="range" min="100" max="3000" step="50" value="600" data-unit="ms" />
+              </label>
+              <label class="au-range">
+                Keep per pause
+                <output for="au-keep">240 ms</output>
+                <input id="au-keep" type="range" min="0" max="1200" step="10" value="240" data-unit="ms" />
+              </label>
+              <label>
+                <input type="checkbox" checked id="au-edges" />
+                Trim quiet ends
+              </label>
+              <p>
+                Raise the threshold to catch more gaps. Listen for soft syllables and breaths before exporting. A
+                gap shorter than the time to keep stays intact.
+              </p>
+            </section>
+            <section id="au-sound" hidden>
+              <label>
+                <input type="checkbox" id="au-normalize" />
+                Match peak to −1 dBFS
+              </label>
+              <label class="au-range">
+                Gain
+                <output for="au-gain">0 dB</output>
+                <input id="au-gain" type="range" min="-24" max="18" step="0.5" value="0" data-unit="dB" />
+              </label>
+              <label class="au-range">
+                Fade in
+                <output for="au-fadeIn">0 ms</output>
+                <input id="au-fadeIn" type="range" min="0" max="3000" step="10" value="0" data-unit="ms" />
+              </label>
+              <label class="au-range">
+                Fade out
+                <output for="au-fadeOut">0 ms</output>
+                <input id="au-fadeOut" type="range" min="0" max="3000" step="10" value="0" data-unit="ms" />
+              </label>
+              <label>
+                <input type="checkbox" id="au-mono" />
+                Mix stereo to mono
+              </label>
+              <label>
+                WAV resolution
+                <select id="au-bits">
+                  <option value="16">16-bit PCM · 48 kHz</option>
+                  <option value="24">24-bit PCM · 48 kHz</option>
+                </select>
+              </label>
+              <p>Peak matching adds up to 24 dB. Listen in mono to check for cancellations.</p>
+            </section>
+          </aside>
+        </div>
+        <div class="au-foot">
+          Drop or paste one audio file here. Up to 50 MB and 5 minutes, mono or stereo. WAV, MP3 and other formats
+          your browser can decode. Audio stays in this tab.
+        </div>
+      </section>
+      <noscript>Enable JavaScript to use the audio editor.</noscript>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I cut audio online?</h2>
+          <p>
+            Open a recording, then drag across the waveform to select a take. Drag either edge or enter the start
+            and end times in seconds. Choose Trim only to keep every pause inside your selection. Download WAV
+            saves the edited selection.
+          </p>
+        </div>
+        <div>
+          <h2>How does silence removal work?</h2>
+          <p>
+            The editor measures the highest sample level across channels in 10 ms blocks. Amber marks quiet gaps
+            long enough to shorten. Internal gaps keep half the chosen time on each side. Trim quiet ends keeps
+            half at each outer edge. Short tapers soften the joins.
+          </p>
+        </div>
+        <div>
+          <h2>Will silence removal cut quiet speech?</h2>
+          <p>
+            It can. The detector measures volume and cannot distinguish speech from noise. Lower the threshold or
+            increase the minimum pause if words disappear. Compare Original selection and Edited preview before
+            you save. A selection entirely below the threshold stays intact.
+          </p>
+        </div>
+        <div>
+          <h2>Which audio files can I open?</h2>
+          <p>
+            Choose a mono or stereo file up to 50 MB and five minutes. Try WAV or MP3. AAC, M4A, Ogg, WebM and
+            FLAC support depends on your browser and operating system. Large files may exceed available memory.
+          </p>
+        </div>
+        <div>
+          <h2>What quality is the WAV download?</h2>
+          <p>
+            The browser decodes the track at 48 kHz. Export uses 16-bit or 24-bit uncompressed PCM. Higher bit
+            depth cannot restore detail lost to earlier compression. Peak matching targets −1 dBFS with a maximum
+            boost of 24 dB. It does not measure perceived loudness.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my recording saved?</h2>
+          <p>
+            Your recording is processed locally in this tab. The editor does not upload your audio, request a
+            microphone or keep a draft. Download your result before reloading. The WAV contains audio samples
+            without the source file tags.
+          </p>
+        </div>
+        <div>
+          <h2>Plan a voiceover</h2>
+          <p>
+            Rehearse your narration with
+            <a href="https://photozonegraphy.com/tools/teleprompter">Teleprompter</a>
+            . After editing your recording, use
+            <a href="https://photozonegraphy.com/tools/subtitle-studio">Subtitle Studio</a>
+            to adjust caption timing.
+          </p>
+        </div>
+        <div>
+          <h2>Open-source audio editor</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/audio-trimmer/">standalone edition</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/audio-trimmer">
+              source, tests and MIT license
+            </a>
+            . The waveform analysis, edit planning and WAV encoder run in JavaScript without a conversion service.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

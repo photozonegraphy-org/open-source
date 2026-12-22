@@ -1,0 +1,9 @@
+# PhotoZone Audio Trimmer
+
+- [Editor](https://opensource.photozonegraphy.com/audio-trimmer/)
+- [Website](https://photozonegraphy.com/tools/audio-trimmer)
+- [Source, tests and MIT license](https://github.com/photozonegraphy-org/open-source/tree/main/audio-trimmer)
+
+Free browser audio cutter for voiceovers, talks and music. Trim a waveform by dragging or typing times, shorten quiet gaps, compare original and edited audio, loop a selection, set fades and gain, normalize sample peaks or mix stereo to mono. Export 16-bit or 24-bit uncompressed PCM WAV at 48 kHz.
+
+One mono or stereo file up to 50 MB and five minutes. WAV and MP3 are typical inputs. Codec support depends on the browser. Local processing without audio uploads or microphone access. The volume threshold may cut soft speech. Listen before downloading. No transcription, noise isolation or MP3 export.

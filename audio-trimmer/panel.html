@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Audio Trimmer controls</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="au-frame">
+    <main class="lm-wrap">
+      <section id="lm" aria-label="Audio editor" data-track="Audio Trimmer">
+        <div class="lm-row au-toolbar">
+          <input hidden id="au-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm" />
+          <button class="primary" id="au-open">Open audio</button>
+          <button id="au-example">Example</button>
+          <strong id="au-name">Loading…</strong>
+          <span class="lm-gap"></span>
+          <button id="au-reset">Reset edits</button>
+          <button disabled class="primary" id="au-save">Download WAV</button>
+        </div>
+        <div class="au-layout">
+          <div class="au-main">
+            <div class="lm-row au-info">
+              <strong id="au-info">Waveform</strong>
+              <span class="lm-gap"></span>
+              <span>Drag to trim or move either edge</span>
+            </div>
+            <div id="au-wave">
+              <canvas
+                id="au-canvas"
+                aria-label="Waveform with selected time range and detected cuts. Use Start and End below for keyboard editing."
+              ></canvas>
+            </div>
+            <div class="lm-row au-times">
+              <label>
+                Start (s)
+                <input id="au-start" type="number" min="0" step="0.001" value="0" />
+              </label>
+              <label>
+                End (s)
+                <input id="au-end" type="number" min="0" step="0.001" value="10" />
+              </label>
+              <button id="au-full">Full track</button>
+              <span class="lm-gap"></span>
+              <span class="au-legend">Removed pauses</span>
+            </div>
+            <div class="au-stats">
+              <div>
+                Selection
+                <strong id="au-duration">—</strong>
+              </div>
+              <div>
+                Removed
+                <strong id="au-removed">—</strong>
+              </div>
+              <div>
+                Edited length
+                <strong id="au-length">—</strong>
+              </div>
+            </div>
+            <div class="lm-row au-compare">
+              <button id="au-dry" aria-pressed="false">Original selection</button>
+              <button id="au-wet" aria-pressed="true">Edited preview</button>
+              <span class="lm-gap"></span>
+              <label>
+                <input id="au-loop" type="checkbox" />
+                Loop
+              </label>
+            </div>
+            <audio controls preload="auto" id="au-player" aria-label="Preview audio"></audio>
+            <p id="au-status" role="status">Preparing waveform…</p>
+            <p id="au-error" role="alert"></p>
+          </div>
+          <aside aria-label="Audio settings">
+            <div class="au-tabs">
+              <button data-tab="pauses" aria-pressed="true" aria-controls="au-pauses">Pauses</button>
+              <button data-tab="sound" aria-pressed="false" aria-controls="au-sound">Sound</button>
+            </div>
+            <section id="au-pauses">
+              <label>
+                <input type="checkbox" checked id="au-shorten" />
+                Shorten quiet gaps
+              </label>
+              <div class="lm-row au-presets">
+                <button id="au-voice">Conversation</button>
+                <button id="au-tight">Tight cuts</button>
+                <button id="au-music">Trim only</button>
+              </div>
+              <label class="au-range">
+                Quiet below
+                <output for="au-threshold">-42 dBFS</output>
+                <input id="au-threshold" type="range" min="-70" max="-15" step="1" value="-42" data-unit="dBFS" />
+              </label>
+              <label class="au-range">
+                Minimum pause
+                <output for="au-minGap">600 ms</output>
+                <input id="au-minGap" type="range" min="100" max="3000" step="50" value="600" data-unit="ms" />
+              </label>
+              <label class="au-range">
+                Keep per pause
+                <output for="au-keep">240 ms</output>
+                <input id="au-keep" type="range" min="0" max="1200" step="10" value="240" data-unit="ms" />
+              </label>
+              <label>
+                <input type="checkbox" checked id="au-edges" />
+                Trim quiet ends
+              </label>
+              <p>
+                Raise the threshold to catch more gaps. Listen for soft syllables and breaths before exporting. A
+                gap shorter than the time to keep stays intact.
+              </p>
+            </section>
+            <section id="au-sound" hidden>
+              <label>
+                <input type="checkbox" id="au-normalize" />
+                Match peak to −1 dBFS
+              </label>
+              <label class="au-range">
+                Gain
+                <output for="au-gain">0 dB</output>
+                <input id="au-gain" type="range" min="-24" max="18" step="0.5" value="0" data-unit="dB" />
+              </label>
+              <label class="au-range">
+                Fade in
+                <output for="au-fadeIn">0 ms</output>
+                <input id="au-fadeIn" type="range" min="0" max="3000" step="10" value="0" data-unit="ms" />
+              </label>
+              <label class="au-range">
+                Fade out
+                <output for="au-fadeOut">0 ms</output>
+                <input id="au-fadeOut" type="range" min="0" max="3000" step="10" value="0" data-unit="ms" />
+              </label>
+              <label>
+                <input type="checkbox" id="au-mono" />
+                Mix stereo to mono
+              </label>
+              <label>
+                WAV resolution
+                <select id="au-bits">
+                  <option value="16">16-bit PCM · 48 kHz</option>
+                  <option value="24">24-bit PCM · 48 kHz</option>
+                </select>
+              </label>
+              <p>Peak matching adds up to 24 dB. Listen in mono to check for cancellations.</p>
+            </section>
+          </aside>
+        </div>
+        <div class="au-foot">
+          Drop or paste one audio file here. Up to 50 MB and 5 minutes, mono or stereo. WAV, MP3 and other formats
+          your browser can decode. Audio stays in this tab.
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
