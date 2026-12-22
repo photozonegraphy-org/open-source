@@ -1,0 +1,10 @@
+# PhotoZone Static Site Checker
+
+- Website https://photozonegraphy.com/tools/static-site-checker
+- Standalone https://opensource.photozonegraphy.com/static-site-checker/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/static-site-checker
+- Related editor https://photozonegraphy.com/tools/web-playground
+
+Free, local pre-publish checks for a built static website. Select a folder, files or a ZIP up to 64 MB. Inspect internal links, fragment IDs, case mismatches, missing CSS and HTML resources, metadata, basic accessibility and page reachability. Search results, expand a finding for a line reference, and export CSV or JSON. Set the public site URL to generate sitemap.xml or check subfolder deployments.
+
+No sign-in needed. The checker parses source files without executing project scripts or visiting referenced URLs. No live web crawling, external response checks or automatic deployment. Test dynamic behavior separately on the host.

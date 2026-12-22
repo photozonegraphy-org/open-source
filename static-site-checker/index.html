@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Static Site Checker for Website ZIPs and Folders | PhotoZone</title>
+    <meta
+      name="description"
+      content="Find broken links, missing images, filename case errors and SEO issues before hosting. Check local HTML and CSS, export a report and build sitemap.xml for free."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/static-site-checker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Static Site Checker technical reference"
+      href="https://opensource.photozonegraphy.com/static-site-checker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/static-site-checker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Static Site Checker for Website ZIPs and Folders | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Find broken links, missing images, filename case errors and SEO issues before hosting. Check local HTML and CSS, export a report and build sitemap.xml for free."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/static-site-checker/preview.png" />
+    <meta property="og:image:alt" content="Static website report with file paths, issues and hosting settings" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Static Site Checker for Website ZIPs and Folders | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Find broken links, missing images, filename case errors and SEO issues before hosting. Check local HTML and CSS, export a report and build sitemap.xml for free."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/static-site-checker/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Static Site Checker",
+            "url": "https://opensource.photozonegraphy.com/static-site-checker/",
+            "description": "Find broken links, missing images, filename case errors and SEO issues before hosting. Check local HTML and CSS, export a report and build sitemap.xml for free.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/static-site-checker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Local website folder and ZIP import",
+              "Broken links and fragment checks",
+              "HTML and CSS asset references",
+              "Filename case checks",
+              "SEO and accessibility hints",
+              "Sitemap XML generation",
+              "CSV and JSON exports"
+            ],
+            "applicationSubCategory": "Web development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Static Site Checker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/static-site-checker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/static-site-checker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/static-site-checker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I check a website before hosting?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the published folder or ZIP containing index.html. The checker follows local HTML links, examines common CSS and image paths, checks exact filenames and identifies missing section IDs. Expand a row to inspect the reference, then correct your source and reopen the updated files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I import?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use a built static website, including a Web Playground ZIP. Select up to 2,500 files or a ZIP up to 64 MB. Use UTF-8 HTML and CSS up to 1.5 MB each and 16 MB combined. Folder selection preserves subfolders. A ZIP with one enclosing folder containing index.html is opened at that folder."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I check a subfolder deployment?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Enter the full public folder URL, such as https://example.com/studio/, and recheck. A link to /images/photo.jpg leaves that folder. A link to images/photo.jpg on the home page stays inside. Enable extensionless links only if your host maps /work to work.html."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which checks run locally?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The checker reads source files without running their scripts or fetching linked resources. External URLs are listed for manual review. The website edition loads shared services including analytics. Reports can contain private paths, URLs and page titles. Review them before sharing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does the report cover?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Review local links, CSS references, images, filenames, titles, descriptions, language, viewport settings, alt attributes and duplicate IDs. Asset counts reflect direct references. JavaScript routes, server rewrites, availability, rendering, security and full accessibility require separate tests."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I generate a sitemap?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Set your public URL and recheck. Generate sitemap.xml lists HTML pages with index files represented by directory URLs. It skips pages with a robots noindex or none directive and common 404 and 500 pages. Review redirects, canonical URLs and any private pages before publishing the file."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Static Site Checker",
+                "item": "https://opensource.photozonegraphy.com/static-site-checker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../web-playground/vendor/editor.js"></script>
+    <script defer src="../exif-photo-border/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./files.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Static Site Checker" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/static-site-checker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/static-site-checker">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Static Site Checker</h1>
+          <p>Check links, assets and search metadata before you publish.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to check local website files.</noscript>
+      <section id="lm" aria-label="Website checker">
+        <div class="sc-layout">
+          <div class="sc-aside">
+            <div class="sc-block sc-start">
+              <h2>Website files</h2>
+              <div id="sc-drop">
+                <svg
+                  viewBox="0 0 56 44"
+                  width="54"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 35V8q0-4 4-4h14l6 6h18q4 0 4 4v22H4Z" fill="#d8eee8" />
+                  <path d="M10 14h42l-5 25H4Z" fill="white" />
+                  <path d="m24 26 5-5 5 5m-5-5v12" />
+                </svg>
+                <strong>Drop a folder or ZIP</strong>
+                <span>Or choose files from your device</span>
+              </div>
+              <div class="sc-row">
+                <button id="sc-open" class="primary">Open ZIP or files</button>
+                <button id="sc-dir">Open folder</button>
+              </div>
+              <input id="sc-files" type="file" multiple hidden />
+              <input id="sc-folder" type="file" webkitdirectory multiple hidden />
+              <div class="sc-row sc-quiet">
+                <button id="sc-demo">Try example</button>
+                <button id="sc-clear">Clear files</button>
+              </div>
+            </div>
+            <div class="sc-block">
+              <h2>Hosting settings</h2>
+              <label for="sc-base">
+                Public site URL
+                <span>· optional</span>
+              </label>
+              <input
+                type="text"
+                inputmode="url"
+                id="sc-base"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="https://example.com/portfolio/"
+              />
+              <p>Match absolute links and generate a sitemap. No requests are sent to this address.</p>
+              <label class="sc-check">
+                <input id="sc-clean" type="checkbox" />
+                Allow extensionless HTML links
+              </label>
+              <button id="sc-run">Recheck files</button>
+            </div>
+            <div class="sc-block">
+              <h2>Download</h2>
+              <div class="sc-row">
+                <button id="sc-csv">Issues CSV</button>
+                <button id="sc-json">Report JSON</button>
+              </div>
+              <button id="sc-map">Generate sitemap.xml</button>
+              <p id="sc-hint">Add a public URL for sitemap export.</p>
+            </div>
+          </div>
+          <div class="sc-panel">
+            <div class="sc-title">
+              <div>
+                <div id="sc-project">Website report</div>
+                <p id="sc-status" role="status" aria-live="polite">Loading example…</p>
+              </div>
+              <div id="sc-total"></div>
+            </div>
+            <div class="sc-stats" id="sc-stats"></div>
+            <div id="sc-tabs" role="group" aria-label="Report sections">
+              <button data-tab="Issues">Issues</button>
+              <button data-tab="Pages">Pages</button>
+              <button data-tab="Assets">Assets</button>
+              <button data-tab="External">External URLs</button>
+            </div>
+            <div class="sc-tools">
+              <input
+                type="text"
+                id="sc-query"
+                placeholder="Search files and findings"
+                aria-label="Search report"
+              />
+              <select id="sc-level" aria-label="Severity">
+                <option value="">All levels</option>
+                <option>Error</option>
+                <option>Warning</option>
+                <option>Info</option>
+              </select>
+              <select id="sc-type" aria-label="Check type"></select>
+            </div>
+            <div id="sc-results"></div>
+            <div class="sc-pages">
+              <span id="sc-showing"></span>
+              <button id="sc-prev">Previous</button>
+              <button id="sc-next">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I check a website before hosting?</h2>
+          <p>
+            Open the published folder or ZIP containing index.html. The checker follows local HTML links, examines
+            common CSS and image paths, checks exact filenames and identifies missing section IDs. Expand a row to
+            inspect the reference, then correct your source and reopen the updated files.
+          </p>
+        </div>
+        <div>
+          <h2>What can I import?</h2>
+          <p>
+            Use a built static website, including a Web Playground ZIP. Select up to 2,500 files or a ZIP up to 64
+            MB. Use UTF-8 HTML and CSS up to 1.5 MB each and 16 MB combined. Folder selection preserves
+            subfolders. A ZIP with one enclosing folder containing index.html is opened at that folder.
+          </p>
+        </div>
+        <div>
+          <h2>How do I check a subfolder deployment?</h2>
+          <p>
+            Enter the full public folder URL, such as https://example.com/studio/, and recheck. A link to
+            /images/photo.jpg leaves that folder. A link to images/photo.jpg on the home page stays inside. Enable
+            extensionless links only if your host maps /work to work.html.
+          </p>
+        </div>
+        <div>
+          <h2>Which checks run locally?</h2>
+          <p>
+            The checker reads source files without running their scripts or fetching linked resources. External
+            URLs are listed for manual review. The website edition loads shared services including analytics.
+            Reports can contain private paths, URLs and page titles. Review them before sharing.
+          </p>
+        </div>
+        <div>
+          <h2>What does the report cover?</h2>
+          <p>
+            Review local links, CSS references, images, filenames, titles, descriptions, language, viewport
+            settings, alt attributes and duplicate IDs. Asset counts reflect direct references. JavaScript routes,
+            server rewrites, availability, rendering, security and full accessibility require separate tests.
+          </p>
+        </div>
+        <div>
+          <h2>How do I generate a sitemap?</h2>
+          <p>
+            Set your public URL and recheck. Generate sitemap.xml lists HTML pages with index files represented by
+            directory URLs. It skips pages with a robots noindex or none directive and common 404 and 500 pages.
+            Review redirects, canonical URLs and any private pages before publishing the file.
+          </p>
+        </div>
+        <div>
+          <h2>From code to hosting</h2>
+          <p>
+            Build a site in
+            <a href="https://photozonegraphy.com/tools/web-playground">Web Playground</a>
+            , check its ZIP here, and open the extracted folder in your hosting workflow. Use
+            <a href="https://photozonegraphy.com/cloud#/hosting">PhotoZone Hosting</a>
+            to publish separately.
+          </p>
+        </div>
+        <div>
+          <h2>Open-source website checker</h2>
+          <p>
+            The
+            <a href="https://opensource.photozonegraphy.com/static-site-checker/">standalone edition</a>
+            shares this page’s checking engine. Read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/static-site-checker">
+              source, tests and self-hosting guide
+            </a>
+            to inspect the rules or adapt them for your project.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

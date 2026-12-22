@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Static Site Checker
+
+Added local folder and ZIP checks, file and line references, link and asset inventories, CSV and JSON reports and sitemap generation.
+
 ## Unreleased — PhotoZone Web Playground
 
 Added a browser editor for HTML, CSS and JavaScript with live sandboxed previews, multi-page projects, console output, device sizes and static-site ZIP exports.

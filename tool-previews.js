@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "static-site-checker": ["Open ZIP", "Check paths", "Review links", "Export sitemap"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
     "ai-transcriber": ["Open audio", "Run Whisper", "Edit transcript", "Save subtitles"],
     "local-ai-chat": ["Choose model", "Ask locally", "Read a reply", "Save chat"],
@@ -1184,6 +1185,18 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["static-site-checker"] = () => {
+      scene=rect(14,10,301,125,"#ecf2f8",5)+rect(14,10,301,30,ink,5)
+        +text(29,30,"portfolio.zip",13,white,"start")
+        +text(297,30,()=>Math.min(100,Math.round(t*29))+"%",12,"#89f5db","end")
+        +["index.html","images/coast.jpg","about.html"].map((name,i)=>
+          text(29,64+28*i,name,12,ink,"start")+
+          text(298,64+28*i,()=>t<.7+i?"Checking":i===1&&t<4?"Missing":"Found",12,i===1?"#96511a":teal,"end")
+        ).join("")
+        +g(rect(14,135,301,3,teal,1),()=>at(0,0,Math.min(1,t/3)))
+        +text(165,161,()=>t<2?"Check local links":t<4?"Locate missing files":"Export sitemap.xml",13);
+      route=[[0,48,30],[1,181,27],[2,244,85,1],[3,94,89],[4.2,236,89,1],[6,181,157,1]];
     };
     features["web-playground"] = () => {
       const html="<h1>Hello</h1>", style="color: teal", js="showSite()";
