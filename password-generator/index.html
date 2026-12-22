@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Password Generator, Passphrase Maker and PIN Generator | PhotoZone</title>
+    <meta
+      name="description"
+      content="Generate a random password, six-word passphrase or PIN in your browser. Customize length, symbols and exclusions with masked results and automatic clearing."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/password-generator/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Password Generator technical reference"
+      href="https://opensource.photozonegraphy.com/password-generator/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/password-generator/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Password Generator, Passphrase Maker and PIN Generator | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Generate a random password, six-word passphrase or PIN in your browser. Customize length, symbols and exclusions with masked results and automatic clearing."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/password-generator/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Password Generator with masked password settings and random passphrase options"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Free Password Generator, Passphrase Maker and PIN Generator | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Generate a random password, six-word passphrase or PIN in your browser. Customize length, symbols and exclusions with masked results and automatic clearing."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/password-generator/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Password Generator",
+            "url": "https://opensource.photozonegraphy.com/password-generator/",
+            "description": "Generate a random password, six-word passphrase or PIN in your browser. Customize length, symbols and exclusions with masked results and automatic clearing.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/password-generator/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Random passwords from 8 to 128 characters",
+              "Passphrases of 4 to 12 words from the EFF Long Wordlist",
+              "Numeric PINs from 4 to 12 digits",
+              "Custom symbols and exclusions",
+              "Web Crypto random selection",
+              "Masked results with timed clearing",
+              "No password history"
+            ],
+            "applicationSubCategory": "Account password generator",
+            "softwareRequirements": "Modern browser with JavaScript."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Password Generator",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/password-generator",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/password-generator/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/password-generator/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I generate a password for an account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Password, set the length and adjust the groups to match the site. Generate a result and use Copy to put it into a password manager. Use a unique password per account and enable multi-factor authentication when available."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which format should I use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Password defaults to 24 random characters. Passphrase defaults to six independently selected words from the EFF Long Wordlist. PIN generates 4 to 12 digits for services that require a numeric code and limit attempts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the generator choose a result?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The generator uses Web Crypto in your browser. It counts the strings that satisfy your settings and draws uniformly from those choices. Changing a setting clears any previous result. No existing password is required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What do randomness bits mean?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The display rounds down the base-two logarithm of the number of possible outputs. It describes the random generation process. It cannot measure the security of an account or predict a cracking time. Fixed separators and capitalization add no bits."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my passwords saved?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The generator keeps no history and sends no generated value to a server. Results start hidden and clear after the selected timeout or when you switch tabs. Press Escape or Clear to dismiss a result. Clipboard history, browser extensions and screen captures are outside the tool’s control."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What if a site rejects symbols?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Expand Website rules to set the exact punctuation the site accepts, exclude specific characters or switch symbols off. If necessary, start with a letter. For a password used on its own, use at least 15 characters."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Password Generator",
+                "item": "https://opensource.photozonegraphy.com/password-generator/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./words.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Password Generator" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/password-generator">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/password-generator">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Password Generator</h1>
+          <p>Create a unique password, a memorable passphrase or a numeric PIN on this device.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <section id="lm" aria-label="Password generator" data-track="Password generator">
+        <div class="pw-top lm-row">
+          <div class="pw-tabs" role="group" aria-label="Generate a">
+            <button data-mode="password" aria-pressed="true">Password</button>
+            <button data-mode="phrase" aria-pressed="false">Passphrase</button>
+            <button data-mode="pin" aria-pressed="false">PIN</button>
+          </div>
+          <span class="lm-gap"></span>
+          <button id="pw-reset">Reset settings</button>
+        </div>
+        <div class="pw-layout">
+          <section class="pw-settings">
+            <div id="pw-password">
+              <div class="lm-row">
+                <label for="pw-length" class="pw-heading">Password length</label>
+                <span class="lm-gap"></span>
+                <input type="number" min="8" max="128" value="24" id="pw-length" />
+              </div>
+              <input type="range" min="8" max="128" value="24" id="pw-slider" aria-label="Length in characters" />
+              <div class="pw-presets" role="group" aria-label="Character presets">
+                <button data-length="12">12</button>
+                <button data-length="16">16</button>
+                <button data-length="20">20</button>
+                <button data-length="24">24</button>
+                <button data-length="32">32</button>
+                <button data-length="48">48</button>
+                <button data-length="64">64</button>
+                <button data-length="128">128</button>
+              </div>
+              <h2>Include characters</h2>
+              <div class="pw-groups">
+                <label>
+                  <input type="checkbox" id="pw-upper" checked />
+                  Uppercase
+                  <code>A–Z</code>
+                </label>
+                <label>
+                  <input type="checkbox" id="pw-lower" checked />
+                  Lowercase
+                  <code>a–z</code>
+                </label>
+                <label>
+                  <input type="checkbox" id="pw-digits" checked />
+                  Digits
+                  <code>0–9</code>
+                </label>
+                <label>
+                  <input type="checkbox" id="pw-special" checked />
+                  Symbols
+                  <code>!#$</code>
+                </label>
+              </div>
+              <label class="lm-check">
+                <input type="checkbox" id="pw-require" checked />
+                Use every selected group
+              </label>
+              <label class="lm-check">
+                <input type="checkbox" id="pw-lookalikes" />
+                Skip lookalikes
+                <code>ilI1LoO0|</code>
+              </label>
+              <label class="lm-check">
+                <input type="checkbox" id="pw-first" />
+                Start with a letter
+              </label>
+              <details>
+                <summary>Website rules and symbol set</summary>
+                <label>
+                  Allowed symbols
+                  <input type="text" id="pw-symbols" maxlength="64" spellcheck="false" autocomplete="off" />
+                </label>
+                <div class="lm-row">
+                  <button id="pw-basic">Common symbols</button>
+                  <button id="pw-all">All punctuation</button>
+                </div>
+                <label>
+                  Exclude other characters
+                  <input
+                    id="pw-exclude"
+                    type="text"
+                    maxlength="128"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Case-sensitive"
+                  />
+                </label>
+              </details>
+            </div>
+            <div id="pw-phrase" hidden>
+              <h2>Memorable passphrase</h2>
+              <p>Random words from the EFF Long Wordlist. Six words is a good starting point.</p>
+              <div class="pw-pair">
+                <label>
+                  Word count
+                  <select id="pw-words">
+                    <option>4</option>
+                    <option>5</option>
+                    <option selected>6</option>
+                    <option>7</option>
+                    <option>8</option>
+                    <option>9</option>
+                    <option>10</option>
+                    <option>11</option>
+                    <option>12</option>
+                  </select>
+                </label>
+                <label>
+                  Between words
+                  <select id="pw-separator">
+                    <option value=".">Period (.)</option>
+                    <option value="-">Hyphen (-)</option>
+                    <option value=" ">Space</option>
+                    <option value="_">Underscore (_)</option>
+                    <option value="/">Slash (/)</option>
+                    <option value=":">Colon (:)</option>
+                    <option value="+">Plus (+)</option>
+                  </select>
+                </label>
+              </div>
+              <label class="lm-check">
+                <input type="checkbox" id="pw-title" />
+                Capitalize each word
+              </label>
+              <label class="lm-check">
+                <input type="checkbox" id="pw-number" />
+                Append two random digits
+              </label>
+              <p id="pw-word-note"></p>
+            </div>
+            <div id="pw-pin" hidden>
+              <h2>Numeric PIN</h2>
+              <p>
+                Use this for devices or services that require digits. Choose the longest PIN the service accepts.
+              </p>
+              <label>
+                Number of digits
+                <select id="pw-pinlength">
+                  <option>4</option>
+                  <option>5</option>
+                  <option selected>6</option>
+                  <option>7</option>
+                  <option>8</option>
+                  <option>9</option>
+                  <option>10</option>
+                  <option>11</option>
+                  <option>12</option>
+                </select>
+              </label>
+              <label class="lm-check">
+                <input id="pw-nozero" type="checkbox" />
+                Avoid a leading zero
+              </label>
+              <p>Repeating digits are possible. Keep each PIN private and unique.</p>
+            </div>
+          </section>
+          <section class="pw-output" aria-label="Result">
+            <div class="pw-box">
+              <div class="lm-row">
+                <svg
+                  width="18"
+                  height="20"
+                  viewBox="0 0 18 20"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="8" width="14" height="10" rx="2" />
+                  <path d="M5 8V6a4 4 0 0 1 8 0v2M9 12v3" />
+                </svg>
+                <strong id="pw-result-label">Your password</strong>
+                <span class="lm-gap"></span>
+                <span id="pw-clock"></span>
+              </div>
+              <div id="pw-result" translate="no" tabindex="0" dir="ltr" spellcheck="false">Ready to generate</div>
+              <div class="pw-controls">
+                <button id="pw-show" disabled>Reveal</button>
+                <button id="pw-clear" disabled>Clear</button>
+                <button id="pw-copy" disabled>Copy</button>
+              </div>
+            </div>
+            <button class="primary" id="pw-generate" disabled>Generate password</button>
+            <div id="pw-status" role="status">Starting generator…</div>
+            <div class="pw-stats">
+              <div>
+                Randomness
+                <strong id="pw-bits">—</strong>
+              </div>
+              <div>
+                Available pool
+                <strong id="pw-pool">—</strong>
+              </div>
+            </div>
+            <p id="pw-advice"></p>
+            <label class="lm-row">
+              Clear result after
+              <span class="lm-gap"></span>
+              <select id="pw-time">
+                <option value="15">15 seconds</option>
+                <option value="30">30 seconds</option>
+                <option value="60" selected>1 minute</option>
+                <option value="120">2 minutes</option>
+              </select>
+            </label>
+            <label class="lm-check">
+              <input id="pw-after" type="checkbox" />
+              Clear the page result after copying
+            </label>
+            <small>
+              Switching tabs clears the result. Copies may remain in clipboard history or sync to other devices.
+            </small>
+          </section>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to generate passwords locally.</noscript>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I generate a password for an account?</h2>
+          <p>
+            Choose Password, set the length and adjust the groups to match the site. Generate a result and use
+            Copy to put it into a password manager. Use a unique password per account and enable multi-factor
+            authentication when available.
+          </p>
+        </div>
+        <div>
+          <h2>Which format should I use?</h2>
+          <p>
+            Password defaults to 24 random characters. Passphrase defaults to six independently selected words
+            from the EFF Long Wordlist. PIN generates 4 to 12 digits for services that require a numeric code and
+            limit attempts.
+          </p>
+        </div>
+        <div>
+          <h2>How does the generator choose a result?</h2>
+          <p>
+            The generator uses Web Crypto in your browser. It counts the strings that satisfy your settings and
+            draws uniformly from those choices. Changing a setting clears any previous result. No existing
+            password is required.
+          </p>
+        </div>
+        <div>
+          <h2>What do randomness bits mean?</h2>
+          <p>
+            The display rounds down the base-two logarithm of the number of possible outputs. It describes the
+            random generation process. It cannot measure the security of an account or predict a cracking time.
+            Fixed separators and capitalization add no bits.
+          </p>
+        </div>
+        <div>
+          <h2>Are my passwords saved?</h2>
+          <p>
+            The generator keeps no history and sends no generated value to a server. Results start hidden and
+            clear after the selected timeout or when you switch tabs. Press Escape or Clear to dismiss a result.
+            Clipboard history, browser extensions and screen captures are outside the tool’s control.
+          </p>
+        </div>
+        <div>
+          <h2>What if a site rejects symbols?</h2>
+          <p>
+            Expand Website rules to set the exact punctuation the site accepts, exclude specific characters or
+            switch symbols off. If necessary, start with a letter. For a password used on its own, use at least 15
+            characters.
+          </p>
+        </div>
+        <div>
+          <h2>Word list and guidance</h2>
+          <p>
+            The
+            <a href="https://www.eff.org/dice">EFF Long Wordlist</a>
+            by the Electronic Frontier Foundation is bundled without dice indices under
+            <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+            . See
+            <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST password guidance</a>
+            and
+            <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues">
+              Web Crypto random values
+            </a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source password generator</h2>
+          <p>
+            Review the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/password-generator">
+              source, tests and licenses
+            </a>
+            or use the
+            <a href="https://opensource.photozonegraphy.com/password-generator/">standalone edition</a>
+            . For tokens in applications you manage, use
+            <a href="https://photozonegraphy.com/tools/api-key-generator">API Key Generator</a>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

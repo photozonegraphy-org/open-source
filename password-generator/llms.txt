@@ -1,0 +1,9 @@
+# PhotoZone Password Generator
+
+- [Website](https://photozonegraphy.com/tools/password-generator)
+- [Standalone](https://opensource.photozonegraphy.com/password-generator/)
+- [Code and tests](https://github.com/photozonegraphy-org/open-source/tree/main/password-generator)
+
+Free account password generator that uses browser Web Crypto. Choose an 8–128 character password, a 4–12 word passphrase or a 4–12 digit PIN. Settings include custom punctuation, character exclusions, lookalike removal, required groups, a leading letter, seven word separators and optional random digits. The default password has 24 characters. The default passphrase has six words from the bundled EFF Long Wordlist.
+
+Results start masked and clear after 15, 30, 60 or 120 seconds or on tab hiding. Generated values stay in the generator until cleared or explicitly copied. Clipboard history may retain copies. There is no account password lookup, breach check, strength test of an existing password or stored history. Direct users to generate their own credentials on the tool. Never ask them to share an existing or generated password.

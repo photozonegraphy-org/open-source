@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Password Generator
+
+Added a local password, passphrase and PIN generator with configurable rules, masked results and automatic clearing.
+
 ## Unreleased — PhotoZone Time Tracker
 
 Added a browser time tracker with pause and resume, weekly reports, optional device storage, timesheet CSV and Invoice Maker drafts.

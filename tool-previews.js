@@ -112,6 +112,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "label-maker": ["Choose data", "Design labels", "Skip used slots", "Save PDF"],
     "invoice-maker": ["Enter client", "Add services", "Check totals", "Save PDF"],
     "time-tracker": ["Start timer", "Log work", "Review hours", "Draft invoice"],
+    "password-generator": ["Pick a format", "Adjust rules", "Generate", "Copy and clear"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1342,6 +1343,16 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +g(rect(162,77,128,43,"#fff",4)+text(226,103,"Draft invoice",13,"#16534b"),()=>at(0,0,t>4.3?1:0))
        +text(165,158,()=>t<1?"Start the timer":t<3?"Track billable work":t<4.4?"Review the week":"Export to Invoice Maker",13);
       route=[[0,119,88],[.8,245,42,1],[2,116,44],[3,253,42,1],[4,112,111],[5,217,103,1],[6,284,81]];
+    };
+    features["password-generator"] = () => {
+      scene=rect(22,10,286,128,"#ecf2f6",7)+rect(32,19,266,47,"#163347",5)
+       +text(165,49,()=>t<1.4?"Password":t<3.5?"•".repeat(Math.min(18,Math.floor((t-1.4)*15))):t<5?"Copied":"Cleared",17,"#fff")
+       +rect(42,84,136,5,"#a0c7c6",2)+rect(42,84,40+Math.min(1,t)*64,5,"#006955",2)
+       +rect(74+Math.min(1,t)*64,79,12,15,"#006955",3)
+       +text(107,115,()=>12+Math.floor(Math.min(1,t)*12)+" characters",12,"#163347")
+       +rect(190,78,98,40,"#006955",5)+text(239,103,()=>t<1.5?"Generate":t<4?"Copy":"Clear",13,"#fff")
+       +text(165,158,()=>t<1?"Set length and rules":t<3?"Generate on device":t<4.7?"Copy your result":"Clear from the page",13);
+      route=[[0,75,84],[1,144,84,1],[1.5,241,99,1],[2.5,165,45],[3.5,243,97,1],[5,237,100,1],[6,290,124]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)
