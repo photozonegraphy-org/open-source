@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free ICS File Generator and Calendar Event Maker | PhotoZone</title>
+    <meta
+      name="description"
+      content="Create free ICS calendar files for bookings, classes and events. Compare time zones, add reminders, import CSV and export up to 250 dates in one schedule."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/calendar-event-maker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Calendar Event Maker technical reference"
+      href="https://opensource.photozonegraphy.com/calendar-event-maker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/calendar-event-maker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free ICS File Generator and Calendar Event Maker | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Create free ICS calendar files for bookings, classes and events. Compare time zones, add reminders, import CSV and export up to 250 dates in one schedule."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/calendar-event-maker/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Calendar Event Maker with a month grid and time zone comparison"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free ICS File Generator and Calendar Event Maker | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Create free ICS calendar files for bookings, classes and events. Compare time zones, add reminders, import CSV and export up to 250 dates in one schedule."
+    />
+    <meta
+      name="twitter:image"
+      content="https://opensource.photozonegraphy.com/calendar-event-maker/preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Calendar Event Maker",
+            "url": "https://opensource.photozonegraphy.com/calendar-event-maker/",
+            "description": "Create free ICS calendar files for bookings, classes and events. Compare time zones, add reminders, import CSV and export up to 250 dates in one schedule.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/calendar-event-maker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Calendar file export for up to 250 occurrences",
+              "Time zone comparison",
+              "All-day events",
+              "Reminders and conflict checks",
+              "Daily, weekly, fortnightly and monthly dates",
+              "CSV schedule import",
+              "JSON project files"
+            ],
+            "applicationSubCategory": "Calendar event generator",
+            "softwareRequirements": "Modern browser with JavaScript. Copy requires clipboard access."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Calendar Event Maker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/calendar-event-maker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/calendar-event-maker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/calendar-event-maker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make an ICS file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with a preset or a blank event. Enter the date, time and event time zone. Check the preview, then download the ICS file and share it as an attachment. The file contains every event in the schedule."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will the event appear at the right time abroad?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Timed events are converted to UTC. The second clock shows the same booking in a city of your choice. The calendar app displays it using the recipient’s settings. All-day events keep their calendar dates everywhere."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens during a clock change?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A skipped time blocks export. If a local time happens twice, select the earlier or later occurrence under Repeated clock times. The choice applies to both endpoints. The preview uses your browser’s time zone data."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do repeats work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Set a daily, weekly, fortnightly or monthly pattern and a total count including the first date. The file contains separate events at the chosen local time, up to 100 per series and 250 in total. Monthly schedules skip missing dates such as February 30. Calendar apps edit the imported dates individually."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I import a spreadsheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the sample CSV and use its column names. Use YYYY-MM-DD dates, 24-hour HH:MM times and IANA time zones such as Asia/Dhaka. A blank zone uses your device zone. Use true for allDay and enter the last included day in endDate. Import replaces the schedule after validation and confirmation."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is included in reminders and conflict checks?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The clash check compares timed events marked Busy in this schedule. It has no access to your personal calendar. Display reminders are relative to the event start, including midnight for all-day events. Calendar apps may change or ignore them."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does this send invitations or collect replies?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You share the file yourself. This tool does not send email, reserve a room, sync changes or collect RSVPs. Importing a second copy can create duplicates. Keep the project JSON to edit your schedule later."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where do my event details go?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This tool builds files in your browser and keeps edits in memory until you close or reload the page. Your files and clipboard copies may contain private notes and meeting links. Share them carefully. The website edition includes shared site analytics."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Calendar Event Maker",
+                "item": "https://opensource.photozonegraphy.com/calendar-event-maker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../business-card-maker/vendor/papaparse.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Calendar Event Maker" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/calendar-event-maker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/calendar-event-maker">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Calendar Event Maker</h1>
+          <p>Plan a booking or a full schedule and share it as a calendar file.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Built on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to create calendar files.</noscript>
+      <section id="lm" aria-label="Calendar event maker">
+        <div class="lm-row cal-bar">
+          <button id="cal-add" class="primary">＋ Add event</button>
+          <select id="cal-pick" aria-label="Select event"></select>
+          <button id="cal-duplicate">Duplicate</button>
+          <button id="cal-remove">Remove</button>
+          <span class="lm-gap"></span>
+          <button id="cal-import">Open CSV or project</button>
+          <input id="cal-input" type="file" hidden accept=".csv,.json" />
+          <button id="cal-save">Save project</button>
+          <button id="cal-download" class="primary">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6" />
+            </svg>
+            Download ICS
+          </button>
+        </div>
+        <div id="cal-feedback" role="status" hidden></div>
+        <div class="cal-layout">
+          <div class="cal-edit">
+            <div class="lm-row">
+              <h2 class="lm-gap">Event details</h2>
+              <label class="lm-check">
+                Preset
+                <select id="cal-preset">
+                  <option value="">Choose preset</option>
+                  <option value="shoot">Photo shoot</option>
+                  <option value="workshop">Workshop series</option>
+                  <option value="meeting">Client call</option>
+                  <option value="day">All-day event</option>
+                  <option value="blank">Blank event</option>
+                </select>
+              </label>
+            </div>
+            <div id="cal-form" class="cal-grid">
+              <label class="cal-wide">
+                Event title
+                <input
+                  type="text"
+                  id="cal-title"
+                  maxlength="180"
+                  placeholder="Name this event"
+                  autocomplete="off"
+                />
+              </label>
+              <label class="cal-wide">
+                Location
+                <input
+                  type="text"
+                  id="cal-location"
+                  maxlength="300"
+                  placeholder="Venue, address or Online"
+                  autocomplete="off"
+                />
+              </label>
+              <div class="lm-row cal-wide cal-section">
+                <h3 class="lm-gap">Date and time</h3>
+                <label class="lm-check">
+                  <input type="checkbox" id="cal-allDay" />
+                  All day
+                </label>
+              </div>
+              <label>
+                Start date
+                <input type="date" id="cal-date" min="1900-01-01" max="2199-12-31" />
+              </label>
+              <label>
+                <span id="cal-end-label">End date</span>
+                <input type="date" id="cal-endDate" min="1900-01-01" max="2199-12-31" />
+              </label>
+              <label class="cal-timed">
+                Starts at
+                <input type="time" id="cal-start" />
+              </label>
+              <label class="cal-timed">
+                Ends at
+                <input type="time" id="cal-end" />
+              </label>
+              <label class="cal-timed cal-wide">
+                Event time zone
+                <select id="cal-zone"></select>
+              </label>
+              <label>
+                Repeat
+                <select id="cal-repeat">
+                  <option value="none">Does not repeat</option>
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="biweekly">Every two weeks</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </label>
+              <label id="cal-countbox" hidden>
+                Total dates
+                <input id="cal-count" type="number" min="2" max="100" value="2" />
+              </label>
+              <label>
+                Reminder
+                <select id="cal-alarm">
+                  <option value="none">No reminder</option>
+                  <option value="0">At start</option>
+                  <option value="5">5 minutes before</option>
+                  <option value="10">10 minutes before</option>
+                  <option value="15">15 minutes before</option>
+                  <option value="30">30 minutes before</option>
+                  <option value="60">1 hour before</option>
+                  <option value="120">2 hours before</option>
+                  <option value="1440">1 day before</option>
+                  <option value="2880">2 days before</option>
+                  <option value="10080">1 week before</option>
+                </select>
+              </label>
+              <label>
+                Show as
+                <select id="cal-busy">
+                  <option value="busy">Busy</option>
+                  <option value="free">Free</option>
+                </select>
+              </label>
+              <label class="cal-timed">
+                Repeated clock times
+                <select id="cal-fold">
+                  <option value="ask">Ask if ambiguous</option>
+                  <option value="earlier">Earlier</option>
+                  <option value="later">Later</option>
+                </select>
+              </label>
+              <label class="cal-wide">
+                Meeting or event link
+                <input type="text" maxlength="1000" placeholder="https://" id="cal-url" autocomplete="off" />
+              </label>
+              <label class="cal-wide">
+                Notes
+                <textarea
+                  id="cal-notes"
+                  rows="3"
+                  maxlength="4000"
+                  placeholder="Instructions, equipment or meeting details"
+                ></textarea>
+              </label>
+            </div>
+          </div>
+          <div class="cal-review">
+            <div class="lm-row cal-nav">
+              <button data-tab="preview" aria-pressed="true">Preview</button>
+              <button data-tab="agenda" aria-pressed="false">Agenda</button>
+              <span class="lm-gap"></span>
+              <button id="cal-copy">Copy schedule</button>
+            </div>
+            <div id="cal-status" role="status">Loading calendar… Reload if the editor does not appear.</div>
+            <div id="cal-preview">
+              <div id="cal-ticket">
+                <div class="cal-badge">
+                  <b id="cal-month"></b>
+                  <strong id="cal-day"></strong>
+                </div>
+                <div>
+                  <h2 id="cal-heading" dir="auto"></h2>
+                  <div id="cal-when"></div>
+                  <div id="cal-place" dir="auto"></div>
+                </div>
+              </div>
+              <div id="cal-clocks">
+                <label class="lm-row">
+                  Compare with
+                  <select id="cal-compare"></select>
+                </label>
+                <p id="cal-there"></p>
+              </div>
+              <div class="lm-row cal-monthbar">
+                <button id="cal-prev" aria-label="Previous month">←</button>
+                <h3 id="cal-monthname" class="lm-gap"></h3>
+                <button id="cal-next" aria-label="Next month">→</button>
+              </div>
+              <div id="cal-grid" aria-label="Choose start date"></div>
+              <p id="cal-hint">Choose a day to move this event. Dots mark other start dates.</p>
+            </div>
+            <div hidden id="cal-agenda"><div id="cal-rows"></div></div>
+            <div class="cal-tip">
+              <h3>Plan from a spreadsheet</h3>
+              <p>Import a CSV or drop it here. Check up to 250 dates before exporting one calendar file.</p>
+              <button id="cal-sample">Download sample CSV</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I make an ICS file?</h2>
+          <p>
+            Start with a preset or a blank event. Enter the date, time and event time zone. Check the preview,
+            then download the ICS file and share it as an attachment. The file contains every event in the
+            schedule.
+          </p>
+        </div>
+        <div>
+          <h2>Will the event appear at the right time abroad?</h2>
+          <p>
+            Timed events are converted to UTC. The second clock shows the same booking in a city of your choice.
+            The calendar app displays it using the recipient’s settings. All-day events keep their calendar dates
+            everywhere.
+          </p>
+        </div>
+        <div>
+          <h2>What happens during a clock change?</h2>
+          <p>
+            A skipped time blocks export. If a local time happens twice, select the earlier or later occurrence
+            under Repeated clock times. The choice applies to both endpoints. The preview uses your browser’s time
+            zone data.
+          </p>
+        </div>
+        <div>
+          <h2>How do repeats work?</h2>
+          <p>
+            Set a daily, weekly, fortnightly or monthly pattern and a total count including the first date. The
+            file contains separate events at the chosen local time, up to 100 per series and 250 in total. Monthly
+            schedules skip missing dates such as February 30. Calendar apps edit the imported dates individually.
+          </p>
+        </div>
+        <div>
+          <h2>Can I import a spreadsheet?</h2>
+          <p>
+            Download the sample CSV and use its column names. Use YYYY-MM-DD dates, 24-hour HH:MM times and IANA
+            time zones such as Asia/Dhaka. A blank zone uses your device zone. Use true for allDay and enter the
+            last included day in endDate. Import replaces the schedule after validation and confirmation.
+          </p>
+        </div>
+        <div>
+          <h2>What is included in reminders and conflict checks?</h2>
+          <p>
+            The clash check compares timed events marked Busy in this schedule. It has no access to your personal
+            calendar. Display reminders are relative to the event start, including midnight for all-day events.
+            Calendar apps may change or ignore them.
+          </p>
+        </div>
+        <div>
+          <h2>Does this send invitations or collect replies?</h2>
+          <p>
+            You share the file yourself. This tool does not send email, reserve a room, sync changes or collect
+            RSVPs. Importing a second copy can create duplicates. Keep the project JSON to edit your schedule
+            later.
+          </p>
+        </div>
+        <div>
+          <h2>Where do my event details go?</h2>
+          <p>
+            This tool builds files in your browser and keeps edits in memory until you close or reload the page.
+            Your files and clipboard copies may contain private notes and meeting links. Share them carefully. The
+            website edition includes shared site analytics.
+          </p>
+        </div>
+        <div>
+          <h2>Using a calendar file</h2>
+          <p>
+            Open your .ics file in a compatible calendar app or follow the
+            <a href="https://support.google.com/calendar/answer/37118?hl=en">Google Calendar import guide</a>
+            . Check the imported times before sharing. For client correspondence, try
+            <a href="https://photozonegraphy.com/tools/email-signature-maker">Email Signature Studio</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source calendar tools</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/calendar-event-maker/">standalone edition</a>
+            or explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/calendar-event-maker">
+              source, tests and license
+            </a>
+            . The generator uses the
+            <a href="https://www.rfc-editor.org/rfc/rfc5545.html">iCalendar format</a>
+            and Papa Parse for CSV files.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

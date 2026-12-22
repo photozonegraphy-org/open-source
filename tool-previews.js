@@ -107,6 +107,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "dmarc-analyzer": ["Open XML", "Read senders", "Review alignment", "Export results"],
     "email-signature-maker": ["Add details", "Choose layout", "Style logo", "Copy signature"],
     "eml-viewer": ["Open EML", "Read mail", "View headers", "Save files"],
+    "calendar-event-maker": ["Choose date", "Compare times", "Repeat", "Save ICS"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1291,6 +1292,15 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         +g(rect(214,96,74,22,"#125f51",4)+text(251,111,"Saved",11,"#fff"),()=>at(0,0,t>5?1:0))
         +text(165,158,()=>t<1?"Open saved emails":t<2.7?"Read without remote images":t<4?"Inspect headers":"Extract attachments",13);
       route=[[0,60,112],[1,63,74,1],[2,159,61],[2.7,212,42,1],[4,245,79],[5,165,109,1],[6,251,110]];
+    };
+    features["calendar-event-maker"] = () => {
+      scene=rect(24,12,164,125,"#eef3f8",7)+rect(24,12,164,26,"#18564e",5)+text(106,30,"December",13,"#fff")
+       +Array.from({length:28},(_,i)=>{const x=38+(i%7)*22,y=54+22*Math.floor(i/7),on=i%7===3;
+        return rect(x-9,y-12,19,18,"#fff",3)+text(x,y+1,""+(i+1),10,"#284255")+(on?g(rect(x-9,y-12,19,18,"#08705b",3)+text(x,y+1,""+(i+1),10,"#fff"),()=>at(0,0,t>(i===3?1:2.8+i/20)?1:0)):"")}).join("")
+       +g(rect(197,17,115,73,"#e7f3f0",6)+text(254,38,"Studio shoot",13)+text(254,59,"London   09:00",11)+text(254,76,"Dhaka   15:00",11),()=>at(0,0,t>1.25?1:0))
+       +g(rect(197,99,115,30,"#18564e",4)+text(254,119,"Save .ics",13,"#fff"),()=>at(0,0,t>4?1:0))
+       +text(165,158,()=>t<1?"Choose a date":t<3?"Check local times":t<4.5?"Repeat weekly":"Export your schedule",13);
+      route=[[0,46,110],[1,104,54,1],[2,258,59],[3,104,74,1],[4,104,118],[5,255,118,1],[6,288,130]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

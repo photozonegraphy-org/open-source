@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Calendar Event Maker
+
+Added a local calendar file builder with time zone comparison, reminders, schedule previews and CSV import.
+
 ## Unreleased — PhotoZone EML Viewer
 
 Added a local EML reader with inbox search, header inspection, text and JSON exports and attachment downloads.

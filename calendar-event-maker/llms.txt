@@ -1,0 +1,9 @@
+# PhotoZone Calendar Event Maker
+
+- Website https://photozonegraphy.com/tools/calendar-event-maker
+- Standalone https://opensource.photozonegraphy.com/calendar-event-maker/
+- Source https://github.com/photozonegraphy-org/open-source/tree/main/calendar-event-maker
+
+A free browser tool for creating ICS files for bookings, classes and event schedules. Compare times in two zones, preview dates, review busy timed overlaps, add reminders and handle daylight-saving gaps and repeated times.
+Import UTF-8 CSV or saved JSON up to 8 MiB. Export one ICS calendar with up to 250 individual event dates. Repeats expand into separate entries, up to 100 per series. Save JSON to revisit the project.
+The editor builds files locally. The website edition includes shared analytics. It does not email invitations, collect RSVPs or sync a calendar.
