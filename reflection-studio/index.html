@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Water Reflection Photo Editor and GIF Maker | PhotoZone</title>
+    <meta
+      name="description"
+      content="Create water ripples, mirror effects and glass reflections from one photo. Protect foreground details and export PNG, JPEG, WebP, GIF, MP4 or WebM in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/reflection-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Reflection Studio technical reference"
+      href="https://opensource.photozonegraphy.com/reflection-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/reflection-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Water Reflection Photo Editor and GIF Maker | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Create water ripples, mirror effects and glass reflections from one photo. Protect foreground details and export PNG, JPEG, WebP, GIF, MP4 or WebM in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/reflection-studio/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Moraine Lake in PhotoZone Reflection Studio with a rippling mountain reflection"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Water Reflection Photo Editor and GIF Maker | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Create water ripples, mirror effects and glass reflections from one photo. Protect foreground details and export PNG, JPEG, WebP, GIF, MP4 or WebM in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/reflection-studio/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Reflection Studio",
+            "url": "https://opensource.photozonegraphy.com/reflection-studio/",
+            "description": "Create water ripples, mirror effects and glass reflections from one photo. Protect foreground details and export PNG, JPEG, WebP, GIF, MP4 or WebM in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/reflection-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Eight live presets",
+              "Four reflection directions",
+              "Canvas extension",
+              "Foreground protection brush",
+              "Looping procedural water",
+              "PNG, JPEG, WebP, GIF, MP4 and WebM exports",
+              "Settings recipes"
+            ],
+            "applicationSubCategory": "Image editing"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Reflection Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/reflection-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/reflection-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/reflection-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I add a water reflection to a photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a JPEG, PNG, WebP or browser-supported AVIF. Pick a water preset and drag the guide to the waterline. The strip on the opposite side of the line becomes the reflection. Use the arrows for smaller moves or Shift and arrows for larger ones."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I keep foreground details?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "With Reflect inside the photo selected, choose Protect and paint over rocks, people or other details to bring the original pixels back. Erase mask removes the protection. Mask strokes stay aligned to the photo and are ignored in Extend mode."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I make a product reflection?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with a cutout. Use Trim transparent padding to remove empty outer rows and columns. Choose Soft glass or Black glass to add canvas below the photo. Adjust the fade, softness, opacity and surface color. Enable transparency under Color and download PNG or WebP for an overlay."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I create a seamless water loop?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Set ripple strength above zero and press Play. Adjust wind, density, detail, reverse motion and duration. The wave cycles repeat at the loop boundary. Choose GIF, MP4 or WebM in Export. Video files repeat when looping is enabled in the player. Codec availability depends on your browser."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which file sizes are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open photos up to 40 MiB and 48 megapixels. The working image and still export have a 4,096 px long-edge limit. Larger exports cannot restore missing detail. GIF supports up to 640 px at 20 fps. Video supports up to 1,920 px at 30 fps. Loops can run for 2 to 12 seconds."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the editor upload my photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Reflection Studio processes your image on your device. The website edition includes shared analytics and an optional Save to Cloud action that sends the chosen export. A downloaded settings recipe excludes the photo and mask strokes. Reloading the page clears the editing session."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Reflection Studio",
+                "item": "https://opensource.photozonegraphy.com/reflection-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Reflection Studio" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/reflection-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/reflection-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Reflection Studio</h1>
+          <p>Create a rippling lake, polished floor or mirror image from a single photo.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to edit your photo.</noscript>
+      <section id="lm" aria-label="Reflection editor">
+        <div class="lm-bar">
+          <button id="rf-open" class="primary">Open photo</button>
+          <input hidden type="file" id="rf-file" accept="image/png,image/jpeg,image/webp,image/avif" />
+          <select id="rf-example" aria-label="Example photo">
+            <option value="">Examples</option>
+            <option value="1">Moraine Lake</option>
+            <option value="2">Delicate Arch</option>
+            <option value="3">Grand Central</option>
+            <option value="0">Butterfly</option>
+          </select>
+          <span id="rf-name">Drop or paste a photo</span>
+          <span class="lm-gap"></span>
+          <button id="rf-undo" disabled>Undo</button>
+          <button id="rf-redo" disabled>Redo</button>
+          <button id="rf-reset">Reset</button>
+          <button class="primary" id="rf-download" disabled>Download PNG</button>
+        </div>
+        <div class="rf-layout">
+          <div class="rf-main">
+            <div class="rf-tools">
+              <div class="rf-line" role="group" aria-label="Photo interaction">
+                <button id="rf-move" aria-pressed="true">Move line</button>
+                <button id="rf-protect" aria-pressed="false">Protect</button>
+                <button id="rf-erase" aria-pressed="false">Erase mask</button>
+              </div>
+              <span class="lm-gap"></span>
+              <button id="rf-before" aria-pressed="false">Original</button>
+              <button id="rf-guide" aria-pressed="true">Guide</button>
+              <button id="rf-expand" aria-pressed="false">Expand</button>
+            </div>
+            <div id="rf-brushbar" class="rf-tools" hidden>
+              <label>
+                Brush diameter
+                <input id="rf-diameter" type="range" min="1" max="40" value="9" />
+                <output id="rf-px">9%</output>
+              </label>
+              <button id="rf-maskview" aria-pressed="false">Show mask</button>
+              <button id="rf-clearmask">Clear mask</button>
+            </div>
+            <div id="rf-stage">
+              <div id="rf-frame">
+                <canvas
+                  id="rf-view"
+                  width="800"
+                  height="600"
+                  aria-label="Reflection preview. Drag the line or use arrow keys"
+                  tabindex="0"
+                ></canvas>
+                <div id="rf-mark"><i></i></div>
+                <div id="rf-cursor" hidden></div>
+              </div>
+            </div>
+            <div class="rf-tools rf-transport">
+              <button id="rf-play" aria-pressed="false" disabled>Play</button>
+              <input id="rf-time" type="range" aria-label="Loop position" min="0" max="1000" value="0" />
+              <output id="rf-clock">0.0 / 5 s</output>
+              <span id="rf-summary"></span>
+            </div>
+            <div class="rf-strip"><div id="rf-looks" aria-label="Reflection presets"></div></div>
+          </div>
+          <div class="rf-side">
+            <div class="rf-tabs" role="group" aria-label="Settings">
+              <button data-panel="setup" aria-pressed="true">Surface</button>
+              <button data-panel="waves" aria-pressed="false">Water</button>
+              <button data-panel="grade" aria-pressed="false">Color</button>
+              <button data-panel="output" aria-pressed="false">Export</button>
+            </div>
+            <section id="rf-setup">
+              <h2>Composition</h2>
+              <label>
+                Canvas
+                <select id="rf-layout">
+                  <option value="replace">Reflect inside the photo</option>
+                  <option value="extend">Extend beyond the edge</option>
+                </select>
+              </label>
+              <label>
+                Reflect toward
+                <select id="rf-side">
+                  <option value="bottom">Bottom</option>
+                  <option value="top">Top</option>
+                  <option value="right">Right</option>
+                  <option value="left">Left</option>
+                </select>
+              </label>
+              <div data-controls="line extra stretch opacity fade"></div>
+              <button id="rf-trim">Trim transparent padding</button>
+              <p id="rf-hint">
+                Drag on the image to set the reflection line. Use Protect to paint the original foreground back
+                in.
+              </p>
+              <details>
+                <summary>Reusable settings</summary>
+                <p>Save the look and playhead without the photo or brush strokes.</p>
+                <div class="rf-line">
+                  <button id="rf-recipe">Save recipe</button>
+                  <button id="rf-load">Load recipe</button>
+                </div>
+                <input id="rf-settings" hidden type="file" accept=".json" />
+              </details>
+            </section>
+            <section id="rf-waves" hidden>
+              <h2>Ripples &amp; motion</h2>
+              <div data-controls="amount density wind detail shine speed duration"></div>
+              <label class="rf-check">
+                <input id="rf-reverse" type="checkbox" />
+                Reverse motion
+              </label>
+              <p>
+                Set ripple strength to zero for flat glass. Play previews the cycle. Drag the timeline to choose a
+                still.
+              </p>
+            </section>
+            <section id="rf-grade" hidden>
+              <h2>Reflection finish</h2>
+              <div data-controls="light saturation blur shadow tint"></div>
+              <label class="rf-check">
+                Tint color
+                <input id="rf-color" type="color" />
+              </label>
+              <label class="rf-check">
+                Surface color
+                <input id="rf-floor" type="color" />
+              </label>
+              <label class="rf-check">
+                <input id="rf-alpha" type="checkbox" />
+                Transparent background
+              </label>
+              <p>
+                PNG and WebP preserve transparency. Other formats use the surface color for transparent areas.
+              </p>
+            </section>
+            <section id="rf-output" hidden>
+              <h2>File settings</h2>
+              <label>
+                Format
+                <select id="rf-format">
+                  <optgroup label="Current frame">
+                    <option value="png">PNG</option>
+                    <option value="jpeg">JPEG</option>
+                    <option value="webp">WebP</option>
+                  </optgroup>
+                  <optgroup label="Animation">
+                    <option value="gif">GIF</option>
+                    <option value="mp4">MP4</option>
+                    <option value="webm">WebM</option>
+                  </optgroup>
+                </select>
+              </label>
+              <label>
+                Long edge
+                <select id="rf-size"></select>
+              </label>
+              <label id="rf-qualityrow">
+                Image quality
+                <input id="rf-quality" type="range" min="20" max="100" value="96" />
+                <output id="rf-qualityval">96%</output>
+              </label>
+              <label id="rf-fpsrow">
+                Frame rate
+                <select id="rf-fps">
+                  <option value="10">10 fps</option>
+                  <option selected value="15">15 fps</option>
+                  <option value="20">20 fps</option>
+                  <option value="24">24 fps</option>
+                  <option value="30">30 fps</option>
+                </select>
+              </label>
+              <p id="rf-notes"></p>
+              <button class="primary" id="rf-save">Download</button>
+              <p>Downloads always use the edited result. Guides and mask markings stay out of exports.</p>
+            </section>
+          </div>
+        </div>
+        <div class="rf-notice">
+          <span id="rf-message" role="status">Loading example…</span>
+          <progress id="rf-progress" max="1" hidden></progress>
+          <button id="rf-stop" hidden>Cancel</button>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I add a water reflection to a photo?</h2>
+          <p>
+            Open a JPEG, PNG, WebP or browser-supported AVIF. Pick a water preset and drag the guide to the
+            waterline. The strip on the opposite side of the line becomes the reflection. Use the arrows for
+            smaller moves or Shift and arrows for larger ones.
+          </p>
+        </div>
+        <div>
+          <h2>Can I keep foreground details?</h2>
+          <p>
+            With Reflect inside the photo selected, choose Protect and paint over rocks, people or other details
+            to bring the original pixels back. Erase mask removes the protection. Mask strokes stay aligned to the
+            photo and are ignored in Extend mode.
+          </p>
+        </div>
+        <div>
+          <h2>How do I make a product reflection?</h2>
+          <p>
+            Start with a cutout. Use Trim transparent padding to remove empty outer rows and columns. Choose Soft
+            glass or Black glass to add canvas below the photo. Adjust the fade, softness, opacity and surface
+            color. Enable transparency under Color and download PNG or WebP for an overlay.
+          </p>
+        </div>
+        <div>
+          <h2>How do I create a seamless water loop?</h2>
+          <p>
+            Set ripple strength above zero and press Play. Adjust wind, density, detail, reverse motion and
+            duration. The wave cycles repeat at the loop boundary. Choose GIF, MP4 or WebM in Export. Video files
+            repeat when looping is enabled in the player. Codec availability depends on your browser.
+          </p>
+        </div>
+        <div>
+          <h2>Which file sizes are supported?</h2>
+          <p>
+            Open photos up to 40 MiB and 48 megapixels. The working image and still export have a 4,096 px
+            long-edge limit. Larger exports cannot restore missing detail. GIF supports up to 640 px at 20 fps.
+            Video supports up to 1,920 px at 30 fps. Loops can run for 2 to 12 seconds.
+          </p>
+        </div>
+        <div>
+          <h2>Does the editor upload my photo?</h2>
+          <p>
+            Reflection Studio processes your image on your device. The website edition includes shared analytics
+            and an optional Save to Cloud action that sends the chosen export. A downloaded settings recipe
+            excludes the photo and mask strokes. Reloading the page clears the editing session.
+          </p>
+        </div>
+        <div>
+          <h2>Prepare your photograph</h2>
+          <p>
+            Use
+            <a href="https://photozonegraphy.com/tools/bg-remover">Background Remover</a>
+            for a product cutout or
+            <a href="https://photozonegraphy.com/tools/perspective-correction">Perspective Correction</a>
+            to level the horizon. For radial mirror art, try
+            <a href="https://photozonegraphy.com/tools/photo-kaleidoscope">Photo Kaleidoscope</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source reflection editor</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/reflection-studio/">standalone studio</a>
+            or explore the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/reflection-studio">
+              source, tests, sample credits and licenses
+            </a>
+            . The effect uses a simulated surface and the pixels in your image. It requires no AI model.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

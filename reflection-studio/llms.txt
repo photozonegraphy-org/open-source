@@ -1,0 +1,11 @@
+# PhotoZone Reflection Studio
+
+- Website https://photozonegraphy.com/tools/reflection-studio
+- Standalone https://opensource.photozonegraphy.com/reflection-studio/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/reflection-studio
+
+Free browser photo editor for simulated water ripples, glass product reflections and symmetrical mirror effects. Eight presets and four directions. Drag the reflection line, extend the canvas, protect foreground details with a brush and adjust fade, tint, softness, brightness, wave direction and highlights.
+
+Use a JPEG, PNG, WebP or supported AVIF still up to 40 MiB and 48 megapixels. Download PNG, JPEG or WebP up to 4,096 px on the long edge. GIF loops support up to 640 px. MP4 and WebM use available browser codecs up to 1,920 px. Animation duration is 2 to 12 seconds.
+
+Rendering is local and requires no AI model. The website edition offers optional Save to Cloud. Recipes save effect settings without the photo or brush mask.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Reflection Studio
+
+Added water ripples, mirror and glass presets, canvas extension, foreground protection, recipe files, still images and animation export.
+
 ## Unreleased — PhotoZone Prompt Lab
 
 Added two-prompt comparisons, case variables, response checks, CSV and JSON workflows, and private batch tests in the Local AI Server dashboard.

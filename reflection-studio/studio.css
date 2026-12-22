@@ -1,0 +1,348 @@
+#lm {
+  font-size: 14px;
+  color: #172f42;
+}
+#lm [hidden] {
+  display: none !important;
+}
+#lm .lm-bar {
+  gap: 9px;
+  padding: 14px 16px;
+}
+#rf-name {
+  max-width: 30%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: var(--muted);
+}
+#lm .rf-line,
+.rf-tools,
+.rf-notice,
+.rf-tabs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#lm .rf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(310px, 26%, 374px);
+}
+.rf-side {
+  border-left: 1px solid var(--line);
+}
+#lm .rf-tools {
+  padding: 12px 15px;
+  font-size: 13px;
+}
+#lm .rf-main {
+  background: #fff;
+  align-self: start;
+  position: sticky;
+  top: 72px;
+}
+.rf-tools label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+#rf-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: #18232f;
+  height: clamp(340px, 53vh, 755px);
+  overflow: hidden;
+}
+#rf-frame {
+  position: relative;
+  background: repeating-conic-gradient(#e4e9ef 0 25%, #f8fafc 0 50%) 50%/18px 18px;
+  overflow: hidden;
+}
+#rf-view {
+  display: block;
+  height: 100%;
+  width: 100%;
+  touch-action: none;
+  cursor: ns-resize;
+  outline-offset: -4px;
+}
+#rf-frame.rf-horizontal #rf-view {
+  cursor: ew-resize;
+}
+#rf-frame.rf-paint #rf-view {
+  cursor: crosshair;
+}
+#rf-cursor {
+  position: absolute;
+  border: 1px solid white;
+  box-shadow: 0 0 0 1px #233648;
+  border-radius: 100%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+#rf-mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, #fff 0 6px, #122438aa 6px 11px);
+  pointer-events: none;
+  box-shadow: 0 0 2px #0005;
+}
+#rf-mark i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 1px 6px #0005;
+  width: 34px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+}
+#rf-mark i:before {
+  content: "";
+  width: 16px;
+  height: 3px;
+  border-block: 1px solid #314458;
+}
+#rf-frame.rf-horizontal #rf-mark {
+  height: 100%;
+  width: 1px;
+  background: repeating-linear-gradient(0deg, #fff 0 6px, #122438aa 6px 11px);
+}
+#rf-frame.rf-horizontal i {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+#lm .rf-transport {
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+#rf-time {
+  flex: 1;
+  min-width: 60px;
+}
+#rf-summary,
+#rf-clock {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+#lm #rf-play {
+  min-width: 70px;
+}
+#rf-looks {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+  padding: 13px;
+}
+#lm #rf-looks button {
+  display: grid;
+  font-size: 12px;
+  padding: 4px 4px 7px;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+#rf-looks canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-radius: 3px;
+}
+#lm .rf-tabs {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(4, 1fr);
+}
+#lm .rf-tabs button {
+  font-size: 13px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 15px 0;
+}
+#lm .rf-tabs button[aria-pressed="true"] {
+  border-color: #00765e;
+}
+#lm .rf-side section {
+  padding: 19px;
+}
+#lm .rf-side h2 {
+  font-size: 16px;
+  margin: 0 0 17px;
+}
+#lm .rf-side label {
+  display: grid;
+  font-weight: 700;
+  font-size: 13px;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+#lm .rf-side select {
+  width: 100%;
+  font-weight: 600;
+}
+#lm .rf-side p,
+#lm .rf-notice {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+#lm .rf-side p {
+  margin: 12px 0;
+}
+#lm .rf-side label.rf-check,
+#lm .rf-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#lm .rf-side label.rf-check:has(input[type="checkbox"]) {
+  justify-content: flex-start;
+}
+#lm .rf-side output {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#lm input[type="range"] {
+  width: 100%;
+  height: 18px;
+  cursor: pointer;
+  margin: 0;
+}
+#lm #rf-diameter {
+  width: 130px;
+}
+#lm .rf-side details {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 15px;
+}
+#lm .rf-side summary {
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+#rf-save {
+  width: 100%;
+}
+#lm .rf-notice {
+  background: #edf7f4;
+  padding: 11px 16px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+#rf-message.rf-error {
+  color: #a53224;
+}
+#lm:has(#rf-stop:not([hidden])) .rf-notice {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+#lm.rf-big {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483630;
+  border-radius: 0;
+  overflow: auto;
+}
+body:has(#lm.rf-big) {
+  overflow: hidden;
+}
+.rf-big #rf-stage {
+  height: max(360px, calc(100dvh - 360px));
+}
+@media (max-width: 1150px) {
+  #rf-looks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  #lm #rf-looks button {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    font-size: 11px;
+    padding: 5px;
+  }
+  #rf-looks canvas {
+    width: 38%;
+  }
+  #rf-name {
+    max-width: 180px;
+  }
+}
+@media (max-width: 920px) {
+  #lm .rf-layout {
+    display: block;
+  }
+  .rf-side {
+    border: none;
+    border-top: 1px solid var(--line);
+  }
+  #lm .rf-main {
+    position: static;
+  }
+  #rf-stage {
+    height: clamp(260px, 48vh, 520px);
+  }
+  #lm .lm-bar,
+  #lm .rf-tools {
+    padding: 10px;
+  }
+  #rf-name {
+    order: 2;
+    max-width: 100%;
+  }
+}
+@media (max-width: 610px) {
+  #lm .rf-tools button,
+  #lm .lm-bar button,
+  #lm .lm-bar select {
+    padding: 7px 9px;
+    flex: auto;
+    font-size: 12px;
+  }
+  #lm .rf-tools .lm-gap,
+  #lm .lm-bar .lm-gap {
+    display: none;
+  }
+  #rf-looks {
+    gap: 5px;
+    padding: 9px;
+  }
+  #lm #rf-looks button {
+    display: grid;
+    justify-content: stretch;
+  }
+  #rf-looks canvas {
+    width: 100%;
+  }
+  #rf-summary {
+    width: 100%;
+  }
+  #lm #rf-play {
+    flex: none;
+  }
+  #lm .rf-tools .rf-line {
+    width: 100%;
+  }
+  #lm #rf-stage {
+    height: clamp(235px, 40vh, 430px);
+  }
+  #rf-name {
+    font-size: 11px;
+  }
+}

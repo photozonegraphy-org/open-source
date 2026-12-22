@@ -83,6 +83,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "starburst-filter": ["Find highlights", "Choose the rays", "Rotate the filter", "Save the overlay"],
     "stereo-photo-studio": ["Open two views", "Match the subject", "Align the pair", "Save in 3D"],
     "photo-mosaic": ["Open a photo", "Add tile photos", "Match colors", "Save mosaic"],
+    "reflection-studio": ["Open photo", "Place line", "Shape ripples", "Export loop"],
     "double-exposure": ["Open portrait", "Add landscape", "Blend exposures", "Save photo"],
     "depth-of-field": ["Choose lens", "Set aperture", "Check focus", "Save settings"],
     "nd-filter-calculator": ["Meter shot", "Add filter", "Calculate", "Time shot"],
@@ -977,6 +978,16 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=label(46,174,"Tiles")+range(96,170,126,()=>f(.5,6))+text(262,174,()=>Math.round(144*f(.5,6))+"");
       route=[[0,79,83],[1.8,238,75,1],[5.3,177,74,1],[7,222,170],[8.4,258,170]];
+    };
+    features["reflection-studio"] = () => {
+      const sky="#c2e6f5";
+      const mountain=path("M26 82 L88 34 L114 56 L166 17 L211 65 L257 39 L305 82 Z","#325d77",1,"#325d77");
+      scene=rect(25,7,281,135,sky,4)+mountain+rect(25,82,281,60,"#407b96",0)
+        +g(mountain,()=> "translate(0 149) scale(1 -.82)",()=>Math.min(1,t*.9))
+        +Array.from({length:19},(_,i)=>g(rect(42+(i*73)%190,86+i*2.7,20+(i*23)%38,1.6,"#b9e6f2",1),()=>at(9*Math.sin(t*3+i),0,1),()=>Math.min(.86,t*.4))).join("")
+        +g(rect(25,81,281,1.5,white,0)+rect(147,77,36,10,white,3),()=>at(0,0,t<2.2?1:0))
+        +text(165,163,()=>t<2?"Place the waterline":t<4?"Animate ripples":"Save a water loop",13);
+      route=[[0,160,77],[1,163,82,1],[2,118,98],[4,258,117,1],[6,176,152,1]];
     };
     features["double-exposure"] = () => {
       const mix=()=>f(1,4.6)*(1-.4*f(5.5,7.5));
