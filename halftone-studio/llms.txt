@@ -1,0 +1,5 @@
+# PhotoZone Halftone Studio
+Free browser-based halftone art generator for photographs. Custom screen angles, one or two inks, simulated CMYK, four shapes and eight styles. Save separate black SVG plates as a ZIP, a vector proof or PNG, JPEG and WebP. RGB simulation without press profiles. Processing runs locally.
+- [Standalone](https://opensource.photozonegraphy.com/halftone-studio/)
+- [Website editor](https://photozonegraphy.com/tools/halftone-studio)
+- [Source code and tests](https://github.com/photozonegraphy-org/open-source/tree/main/halftone-studio)

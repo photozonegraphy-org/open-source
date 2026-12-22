@@ -85,6 +85,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "photo-mosaic": ["Open a photo", "Add tile photos", "Match colors", "Save mosaic"],
     "reflection-studio": ["Open photo", "Place line", "Shape ripples", "Export loop"],
     "low-poly-studio": ["Open photo", "Build mesh", "Edit points", "Export SVG"],
+    "halftone-studio": ["Open photo", "Set screen", "Separate inks", "Export plates"],
     "double-exposure": ["Open portrait", "Add landscape", "Blend exposures", "Save photo"],
     "depth-of-field": ["Choose lens", "Set aperture", "Check focus", "Save settings"],
     "nd-filter-calculator": ["Meter shot", "Add filter", "Calculate", "Time shot"],
@@ -1003,6 +1004,26 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +[[94,49],[153,83],[196,22],[208,134],[278,70],[153,104]].map(([x,y])=>g(rect(x-3,y-3,6,6,"#ffae38",2),()=>at(0,0,t>2.5&&t<4.5?1:0))).join("")
        +text(165,163,()=>t<2?"Build a triangle mesh":t<4.5?"Refine the points":"Export SVG paths",13);
       route=[[0,47,117],[1,94,49,1],[2,196,22,1],[3,152,83,1],[4,153,104,1],[6,236,151,1]];
+    };
+    features["halftone-studio"] = () => {
+      const inks=["#0194c9","#e80070","#ffbf10","#132337"];
+      scene=rect(25,6,280,131,"#f3f7f9",6)
+       +inks.map((ink,k)=>{
+         let marks="";
+         for(let j=0;j<8;j++)for(let i=0;i<13;i++){
+           const x=i-6,y=j-3.5;
+           const value=Math.max(0,1-Math.abs(Math.hypot(x,y)-2.5)*.38);
+           if(value<.08)continue;
+           const size=2+value*(6+k*.45);
+           marks+=rect(x*14-size/2,y*14-size/2,size,size,ink,size/2);
+         }
+         return g(marks,()=>{
+           const spread=Math.min(1,Math.max(0,(t-2.5)*1.6));
+           return "translate("+(165+(k-1.5)*(3+63*spread))+" "+(70+(k%2)*4)+") scale("+(1-.66*spread)+")";
+         },()=>Math.min(.86,Math.max(0,(t-k*.42)*2)));
+       }).join("")
+       +text(165,163,()=>t<1.9?"Layer four inks":t<4?"Separate the plates":"Export vector screens",13);
+      route=[[0,58,91],[1,122,57,1],[2,201,82,1],[3,68,93],[4,168,61],[5,263,74,1],[6,207,152,1]];
     };
     features["double-exposure"] = () => {
       const mix=()=>f(1,4.6)*(1-.4*f(5.5,7.5));

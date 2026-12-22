@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Halftone Generator and Ink Separations | PhotoZone</title>
+    <meta
+      name="description"
+      content="Turn photos into halftone dots, lines and two-color prints. Adjust screen angles, preview CMYK separations and export PNG, JPEG, WebP or vector SVG in your browser."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/halftone-studio/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Halftone Studio technical reference"
+      href="https://opensource.photozonegraphy.com/halftone-studio/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/halftone-studio/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Halftone Generator and Ink Separations | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Turn photos into halftone dots, lines and two-color prints. Adjust screen angles, preview CMYK separations and export PNG, JPEG, WebP or vector SVG in your browser."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/halftone-studio/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="Butterfly photo rendered as a four-color halftone print in PhotoZone Halftone Studio"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Halftone Generator and Ink Separations | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Turn photos into halftone dots, lines and two-color prints. Adjust screen angles, preview CMYK separations and export PNG, JPEG, WebP or vector SVG in your browser."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/halftone-studio/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Halftone Studio",
+            "url": "https://opensource.photozonegraphy.com/halftone-studio/",
+            "description": "Turn photos into halftone dots, lines and two-color prints. Adjust screen angles, preview CMYK separations and export PNG, JPEG, WebP or vector SVG in your browser.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/halftone-studio/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Eight print presets",
+              "Single and dual ink, CMYK simulation",
+              "Round, line, diamond and square screens",
+              "Custom screen angles and ink colors",
+              "Individual black plates",
+              "SVG, PNG, JPEG, WebP and ZIP exports",
+              "Local style files"
+            ],
+            "applicationSubCategory": "Image editing"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Halftone Studio",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/halftone-studio",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/halftone-studio/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/halftone-studio/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I make a halftone photo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open, drop or paste a photo. Select Comic for color dots or Newsprint for a single ink. Lower the cell count for large graphic marks. Try Etched for a line screen or use Diamonds for a crosshatched texture."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I inspect the print pattern?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose 2×, 4× or 8× and drag in Result to pan. The arrow keys also move the magnified view. Compare reveals the original on the left. Move the divider or use the Split slider. A small preview can show interference patterns that change with zoom."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I separate the inks for screen printing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose single ink, two spot colors or a CMYK simulation. Select a plate below the preview to see it in black. Download the selected plate or export a ZIP with a composite, all plates and a reusable style. Each SVG has the same page dimensions. Set registration offset to zero for aligned screens."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is this a color-managed CMYK file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The composite simulates overlapping inks in RGB. It uses a simple black generation control and offers custom ink colors and screen angles. It has no printer profile. Confirm plate size, dot gain, screen frequency and ink coverage with your printer before production."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I choose the resolution?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cell count sets the pattern across the longer edge. A 100-cell design printed 10 inches wide in landscape has 10 cells per inch. Increasing the export size sharpens edges while keeping that count. Raster exports reach 4,096 pixels. SVG stores vector shapes with no embedded photo."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my photo processed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The browser samples JPEG, PNG, WebP or supported AVIF files up to 40 MiB, 48 megapixels and a 20 to 1 aspect ratio. Sampling uses up to 1,152 pixels on the long edge. The website includes analytics. Save to Cloud sends the chosen output only when requested. Downloaded style files contain settings without pixels."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Halftone Studio",
+                "item": "https://opensource.photozonegraphy.com/halftone-studio/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../shared/photo-input.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+    <script defer src="../business-card-maker/vendor/jszip.min.js"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Halftone Studio" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/halftone-studio">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/halftone-studio">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Halftone Studio</h1>
+          <p>Turn photos into dot and line prints. Adjust each ink and download separate plates.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to create halftone prints in your browser.</noscript>
+      <section id="lm" aria-label="Halftone photo editor">
+        <div class="lm-bar">
+          <input hidden id="ht-file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" />
+          <button id="ht-open" class="primary">Open photo</button>
+          <select id="ht-example" aria-label="Choose sample photo">
+            <option value="">Examples</option>
+            <option value="0">Butterfly</option>
+            <option value="1">Moraine Lake</option>
+            <option value="2">Delicate Arch</option>
+            <option value="3">Grand Central</option>
+          </select>
+          <span id="ht-name">Drop or paste a photo</span>
+          <span class="lm-gap"></span>
+          <button id="ht-undo" disabled>Undo</button>
+          <button id="ht-redo" disabled>Redo</button>
+          <button id="ht-reset">Reset</button>
+          <button id="ht-download" class="primary" disabled>Download PNG</button>
+        </div>
+        <div class="ht-layout">
+          <div class="ht-main">
+            <div class="ht-tools">
+              <button data-view="art">Result</button>
+              <button data-view="split">Compare</button>
+              <button data-view="source">Original</button>
+              <span class="lm-gap"></span>
+              <select id="ht-zoom" aria-label="Preview magnification">
+                <option value="1">Fit</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+                <option value="8">8×</option>
+              </select>
+              <button id="ht-expand">Expand</button>
+            </div>
+            <div id="ht-stage">
+              <div id="ht-frame">
+                <canvas
+                  id="ht-view"
+                  tabindex="0"
+                  aria-label="Preview. Drag or use arrow keys when magnified. In Compare, move the divider to inspect changes."
+                ></canvas>
+              </div>
+            </div>
+            <div class="ht-tools ht-transport">
+              <label id="ht-splitrow" hidden>
+                Split
+                <input id="ht-split" type="range" min="0" max="100" value="50" />
+              </label>
+              <div id="ht-plates" class="ht-line" aria-label="Preview ink plates"></div>
+              <span class="lm-gap"></span>
+              <span id="ht-summary"></span>
+            </div>
+            <div id="ht-looks" aria-label="Print styles"></div>
+            <div class="ht-notice"><span id="ht-message" role="status">Loading example…</span></div>
+          </div>
+          <aside class="ht-side">
+            <div class="ht-tabs">
+              <button data-panel="screen">Screen</button>
+              <button data-panel="inks">Inks</button>
+              <button data-panel="tone">Tone</button>
+              <button data-panel="output">Export</button>
+            </div>
+            <section id="ht-screen">
+              <h2>Print screen</h2>
+              <label>
+                Ink setup
+                <select id="ht-mode">
+                  <option value="mono">Single ink</option>
+                  <option value="duo">Two spot colors</option>
+                  <option value="process">CMYK simulation</option>
+                </select>
+              </label>
+              <label>
+                Mark shape
+                <select id="ht-shape">
+                  <option value="round">Round dots</option>
+                  <option value="line">Parallel lines</option>
+                  <option value="square">Squares</option>
+                  <option value="diamond">Diamonds</option>
+                </select>
+              </label>
+              <label>
+                <span class="ht-label">
+                  Cells on long edge
+                  <output id="ht-densityval" for="ht-density"></output>
+                </span>
+                <input id="ht-density" type="range" min="24" max="180" step="1" />
+              </label>
+              <label>
+                <span class="ht-label">
+                  Sampling width
+                  <output id="ht-blurval" for="ht-blur"></output>
+                </span>
+                <input id="ht-blur" type="range" min="10" max="250" step="1" />
+              </label>
+              <label>
+                <span class="ht-label">
+                  Dot gain
+                  <output id="ht-gainval" for="ht-gain"></output>
+                </span>
+                <input id="ht-gain" type="range" min="-25" max="25" step="1" />
+              </label>
+              <p>
+                Lower the cell count for larger dots. Wider sampling softens small details. Zoom in to inspect the
+                pattern at full contrast.
+              </p>
+              <div class="ht-line">
+                <button id="ht-recipe">Save style</button>
+                <button id="ht-import">Load style</button>
+                <input type="file" accept=".json" id="ht-json" hidden />
+              </div>
+            </section>
+            <section id="ht-inks" hidden>
+              <h2>Ink &amp; paper</h2>
+              <label class="ht-check">
+                Paper / JPEG background
+                <input id="ht-paper" type="color" />
+              </label>
+              <label class="ht-check">
+                <input id="ht-clear" type="checkbox" />
+                Transparent paper
+              </label>
+              <label class="ht-check">
+                <input id="ht-multiply" type="checkbox" />
+                Multiply ink colors
+              </label>
+              <div class="ht-channel" id="ht-channel0">
+                <label class="ht-check">
+                  <span id="ht-label0"></span>
+                  <input id="ht-ink0" type="color" />
+                </label>
+                <label>
+                  <span class="ht-label">
+                    Screen angle
+                    <output id="ht-angle0val" for="ht-angle0"></output>
+                  </span>
+                  <input id="ht-angle0" type="range" min="-90" max="90" step="1" />
+                </label>
+              </div>
+              <div class="ht-channel" id="ht-channel1">
+                <label class="ht-check">
+                  <span id="ht-label1"></span>
+                  <input id="ht-ink1" type="color" />
+                </label>
+                <label>
+                  <span class="ht-label">
+                    Screen angle
+                    <output id="ht-angle1val" for="ht-angle1"></output>
+                  </span>
+                  <input id="ht-angle1" type="range" min="-90" max="90" step="1" />
+                </label>
+              </div>
+              <div class="ht-channel" id="ht-channel2">
+                <label class="ht-check">
+                  <span id="ht-label2"></span>
+                  <input id="ht-ink2" type="color" />
+                </label>
+                <label>
+                  <span class="ht-label">
+                    Screen angle
+                    <output id="ht-angle2val" for="ht-angle2"></output>
+                  </span>
+                  <input id="ht-angle2" type="range" min="-90" max="90" step="1" />
+                </label>
+              </div>
+              <div class="ht-channel" id="ht-channel3">
+                <label class="ht-check">
+                  <span id="ht-label3"></span>
+                  <input id="ht-ink3" type="color" />
+                </label>
+                <label>
+                  <span class="ht-label">
+                    Screen angle
+                    <output id="ht-angle3val" for="ht-angle3"></output>
+                  </span>
+                  <input id="ht-angle3" type="range" min="-90" max="90" step="1" />
+                </label>
+              </div>
+              <div id="ht-offset">
+                <label>
+                  <span class="ht-label">
+                    Registration offset
+                    <output id="ht-shiftval" for="ht-shift"></output>
+                  </span>
+                  <input id="ht-shift" type="range" min="-100" max="100" step="1" />
+                </label>
+              </div>
+              <p>
+                Offset shifts the printed plates by a fraction of a cell. Turn off Multiply for light ink over
+                dark paper.
+              </p>
+            </section>
+            <section id="ht-tone" hidden>
+              <h2>Tone controls</h2>
+              <label>
+                <span class="ht-label">
+                  Brightness
+                  <output id="ht-brightnessval" for="ht-brightness"></output>
+                </span>
+                <input id="ht-brightness" type="range" min="-60" max="60" step="1" />
+              </label>
+              <label>
+                <span class="ht-label">
+                  Contrast
+                  <output id="ht-contrastval" for="ht-contrast"></output>
+                </span>
+                <input id="ht-contrast" type="range" min="0" max="200" step="1" />
+              </label>
+              <label>
+                <span class="ht-label">
+                  Gamma
+                  <output id="ht-gammaval" for="ht-gamma"></output>
+                </span>
+                <input id="ht-gamma" type="range" min="30" max="250" step="1" />
+              </label>
+              <label>
+                <span class="ht-label">
+                  Drop faint marks below
+                  <output id="ht-lowval" for="ht-low"></output>
+                </span>
+                <input id="ht-low" type="range" min="0" max="50" step="1" />
+              </label>
+              <label>
+                <span class="ht-label">
+                  Maximum coverage
+                  <output id="ht-highval" for="ht-high"></output>
+                </span>
+                <input id="ht-high" type="range" min="50" max="100" step="1" />
+              </label>
+              <label class="ht-check">
+                <input id="ht-invert" type="checkbox" />
+                Invert tones
+              </label>
+              <div id="ht-cmyk">
+                <label>
+                  <span class="ht-label">
+                    Black generation
+                    <output id="ht-keyval" for="ht-key"></output>
+                  </span>
+                  <input id="ht-key" type="range" min="0" max="100" step="1" />
+                </label>
+                <label>
+                  <span class="ht-label">
+                    Color saturation
+                    <output id="ht-saturationval" for="ht-saturation"></output>
+                  </span>
+                  <input id="ht-saturation" type="range" min="0" max="200" step="1" />
+                </label>
+              </div>
+              <p>
+                Coverage estimates average the ink values at cell centers. They help compare settings and can
+                differ from a physical print.
+              </p>
+            </section>
+            <section id="ht-output" hidden>
+              <h2>Output settings</h2>
+              <label>
+                Format
+                <select id="ht-format">
+                  <option value="png">PNG</option>
+                  <option value="svg">SVG · vector artwork</option>
+                  <option value="jpeg">JPEG</option>
+                  <option value="webp">WebP</option>
+                  <option value="zip">ZIP · all SVG plates</option>
+                </select>
+              </label>
+              <label>
+                Long edge
+                <select id="ht-size">
+                  <option value="0">Match original (max 4,096 px)</option>
+                  <option>1024</option>
+                  <option>1920</option>
+                  <option>2560</option>
+                  <option>4096</option>
+                </select>
+              </label>
+              <div id="ht-qualityrow">
+                <label>
+                  <span class="ht-label">
+                    Quality
+                    <output id="ht-qualityval" for="ht-quality"></output>
+                  </span>
+                  <input id="ht-quality" type="range" min="20" max="100" step="1" />
+                </label>
+              </div>
+              <p id="ht-dim"></p>
+              <button class="primary" id="ht-save">Download</button>
+              <p>
+                Downloads use the selected plate or the full composite. ZIP includes aligned black plates and the
+                color proof. Zoom and comparison stay out of exports.
+              </p>
+              <p>
+                CMYK is a visual simulation. Some SVG viewers ignore ink blending. Use PNG for a flattened proof.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I make a halftone photo?</h2>
+          <p>
+            Open, drop or paste a photo. Select Comic for color dots or Newsprint for a single ink. Lower the cell
+            count for large graphic marks. Try Etched for a line screen or use Diamonds for a crosshatched
+            texture.
+          </p>
+        </div>
+        <div>
+          <h2>How can I inspect the print pattern?</h2>
+          <p>
+            Choose 2×, 4× or 8× and drag in Result to pan. The arrow keys also move the magnified view. Compare
+            reveals the original on the left. Move the divider or use the Split slider. A small preview can show
+            interference patterns that change with zoom.
+          </p>
+        </div>
+        <div>
+          <h2>Can I separate the inks for screen printing?</h2>
+          <p>
+            Choose single ink, two spot colors or a CMYK simulation. Select a plate below the preview to see it in
+            black. Download the selected plate or export a ZIP with a composite, all plates and a reusable style.
+            Each SVG has the same page dimensions. Set registration offset to zero for aligned screens.
+          </p>
+        </div>
+        <div>
+          <h2>Is this a color-managed CMYK file?</h2>
+          <p>
+            The composite simulates overlapping inks in RGB. It uses a simple black generation control and offers
+            custom ink colors and screen angles. It has no printer profile. Confirm plate size, dot gain, screen
+            frequency and ink coverage with your printer before production.
+          </p>
+        </div>
+        <div>
+          <h2>How do I choose the resolution?</h2>
+          <p>
+            Cell count sets the pattern across the longer edge. A 100-cell design printed 10 inches wide in
+            landscape has 10 cells per inch. Increasing the export size sharpens edges while keeping that count.
+            Raster exports reach 4,096 pixels. SVG stores vector shapes with no embedded photo.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my photo processed?</h2>
+          <p>
+            The browser samples JPEG, PNG, WebP or supported AVIF files up to 40 MiB, 48 megapixels and a 20 to 1
+            aspect ratio. Sampling uses up to 1,152 pixels on the long edge. The website includes analytics. Save
+            to Cloud sends the chosen output only when requested. Downloaded style files contain settings without
+            pixels.
+          </p>
+        </div>
+        <div>
+          <h2>Build a print series</h2>
+          <p>
+            Save a style in Screen, open another photo and load that style to keep your inks and pattern
+            consistent. For a different illustration technique, try
+            <a href="https://photozonegraphy.com/tools/low-poly-studio">Low Poly Studio</a>
+            or
+            <a href="https://photozonegraphy.com/tools/black-and-white">Black and White</a>
+            .
+          </p>
+        </div>
+        <div>
+          <h2>Open-source halftone generator</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/halftone-studio/">standalone editor</a>
+            or read the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/halftone-studio">
+              screening algorithm, tests, credits and licenses
+            </a>
+            . The editor generates the dots from local color samples without downloading an AI model.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Halftone Studio
+
+Added live halftone screening, custom angles and ink colors, separate vector plates and raster exports.
+
 ## Unreleased — PhotoZone Low Poly Studio
 
 Added editable triangle art, eight styles, reusable points and SVG, PNG, JPEG and WebP export.
