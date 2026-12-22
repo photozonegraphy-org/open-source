@@ -1,0 +1,9 @@
+# PhotoZone Label Maker
+
+Website https://photozonegraphy.com/tools/label-maker
+Standalone https://opensource.photozonegraphy.com/label-maker/
+Source https://github.com/photozonegraphy-org/open-source/tree/main/label-maker
+
+Free browser tool for printing mailing addresses, name badges and QR inventory stickers. Import CSV, TSV or VCF up to 2 MiB. Insert data fields, adjust label spacing and printer offsets, repeat copies and skip used slots on the first sheet.
+Eight stock presets for A4, US Letter and 4 × 6 inch paper. Export a PDF with up to 500 labels and 40 sheets, or one PNG page. Labels use 300 ppi raster artwork. Print a plain paper proof at actual size before using label stock.
+Local processing. No upload or retained draft. Shared website analytics are included on the website edition.

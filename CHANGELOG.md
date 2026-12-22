@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Label Maker
+
+Added a local label maker with CSV and vCard input, QR stickers, reusable sheet positions and PDF and PNG export.
+
 ## Unreleased — PhotoZone Contact Converter
 
 Added local CSV and vCard conversion, column mapping, duplicate review and contact QR codes.

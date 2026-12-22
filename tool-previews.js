@@ -109,6 +109,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "eml-viewer": ["Open EML", "Read mail", "View headers", "Save files"],
     "calendar-event-maker": ["Choose date", "Compare times", "Repeat", "Save ICS"],
     "contact-converter": ["Open CSV", "Map fields", "Merge contacts", "Save VCF"],
+    "label-maker": ["Choose data", "Design labels", "Skip used slots", "Save PDF"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1311,6 +1312,15 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +g(rect(194,99,108,27,"#146757",4)+text(248,117,"Save .vcf",12,"#fff"),()=>at(0,0,t>4?1:0))
        +text(165,158,()=>t<1?"Open your spreadsheet":t<2.7?"Match contact fields":t<4?"Review duplicates":"Save your contacts",13);
       route=[[0,92,82],[1,49,55,1],[2,204,58],[3,202,111,1],[4,241,61],[5,245,115,1],[6,291,119]];
+    };
+    features["label-maker"] = () => {
+      scene=rect(28,21,102,105,"#edf2f6",7)+rect(37,30,84,22,"#15594e",4)+text(79,45,"Names.csv",11,"#fff")
+       +[0,1,2,3].map(i=>rect(39,62+15*i,65-i*6,5,"#93aabd",2)).join("")
+       +rect(149,7,147,134,"#e4ebf0",5)+rect(152,10,141,128,"#fff",3)
+       +Array.from({length:12},(_,i)=>g(rect(0,0,40,26,"#e1f3ee",2)+rect(4,5,27,4,"#19544d",1)+rect(4,13,32,2,"#759f99",1)+rect(4,18,24,2,"#759f99",1),()=>at(158+i%3*44,16+Math.floor(i/3)*30,t>.65+i*.2&&(i!==0||t<3.6)?1:0))).join("")
+       +g(rect(35,87,87,28,"#12624f",4)+text(78,105,"Save PDF",12,"#fff"),()=>at(0,0,t>4?1:0))
+       +text(165,158,()=>t<1?"Choose a list":t<3?"Fill a sheet":t<4.3?"Skip used labels":"Print at actual size",13);
+      route=[[0,93,94],[.7,80,41,1],[2,233,54],[3,257,116],[3.6,173,27,1],[5,75,101,1],[6,126,113]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

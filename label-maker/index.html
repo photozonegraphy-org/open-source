@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Label Maker for Address Labels, QR Stickers and Name Tags | PhotoZone</title>
+    <meta
+      name="description"
+      content="Print mailing labels, name badges and QR stickers from CSV, TSV or vCard files. Preview A4 and Letter sheets, skip used labels and download a free PDF."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/label-maker/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Label Maker technical reference"
+      href="https://opensource.photozonegraphy.com/label-maker/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/label-maker/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta
+      property="og:title"
+      content="Free Label Maker for Address Labels, QR Stickers and Name Tags | PhotoZone"
+    />
+    <meta
+      property="og:description"
+      content="Print mailing labels, name badges and QR stickers from CSV, TSV or vCard files. Preview A4 and Letter sheets, skip used labels and download a free PDF."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/label-maker/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Label Maker with printable QR labels and live sheet preview"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Free Label Maker for Address Labels, QR Stickers and Name Tags | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Print mailing labels, name badges and QR stickers from CSV, TSV or vCard files. Preview A4 and Letter sheets, skip used labels and download a free PDF."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/label-maker/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Label Maker",
+            "url": "https://opensource.photozonegraphy.com/label-maker/",
+            "description": "Print mailing labels, name badges and QR stickers from CSV, TSV or vCard files. Preview A4 and Letter sheets, skip used labels and download a free PDF.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/label-maker/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Spreadsheet and vCard import",
+              "Address labels, asset tags and name badges",
+              "Custom sheet dimensions and printer offsets",
+              "Skip used labels on the first sheet",
+              "QR codes from data columns",
+              "PDF and PNG export at 300 ppi"
+            ],
+            "applicationSubCategory": "Printable label designer",
+            "softwareRequirements": "Modern browser with JavaScript."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Label Maker",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/label-maker",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/label-maker/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/label-maker/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I print labels from a spreadsheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a UTF-8 CSV or TSV file, or paste rows from a spreadsheet with column names on the first line. Choose the label layout and insert fields into the template. Check every sheet and download the PDF."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use an address book?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open a VCF file to bring in names, companies, street addresses and selected contact fields. Only the first postal address, email and telephone number per person are imported. Photos and notes are omitted. Check which columns are included before printing."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I use part of a sheet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Skip positions on the first page and click each missing label in the preview. You can also enter position numbers in Sheet. Positions run left to right, then down. Later sheets use the full grid."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What paper sizes work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start with A4, US Letter or a single 4 × 6 inch label. Check the label width, height, rows, columns and gaps against your stock. The grid is centered. Positive offsets move the grid to the right or down."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I get accurate alignment?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use the PDF at actual size or 100% on the matching paper. Turn off Fit to page. Print the alignment proof on plain paper first and hold it over your label sheet. Adjust offsets and repeat. Printer feed and unprintable margins vary."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make QR inventory tags?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose the asset tag example or enable QR in Design. Insert an ID or a URL from your file. The value is encoded directly. A printed QR code can reveal that information to anyone. Scan a test print before producing the full batch."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What can I export?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Save up to 500 labels across 40 sheets in one PDF, or save the current sheet as a PNG. The artwork is rendered at 300 pixels per inch. The PDF sets the page dimensions and contains images of the labels. Text cannot be selected in the file."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is my list stored?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The editor reads files in this browser tab. It does not upload your list or save a draft. Closing or reloading the page clears the editor. Downloaded files contain the fields you printed. The website edition includes shared site analytics."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Label Maker",
+                "item": "https://opensource.photozonegraphy.com/label-maker/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="../business-card-maker/vendor/papaparse.min.js"></script>
+    <script defer src="../business-card-maker/vendor/qrcode.js"></script>
+    <script defer src="../contact-converter/engine.js?v=1"></script>
+    <script defer src="../exif-photo-border/vendor/pdf-lib.min.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Label Maker" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/label-maker">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/label-maker">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Label Maker</h1>
+          <p>Turn a list into address labels, name badges or QR stickers.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to make labels.</noscript>
+      <section id="lm" aria-label="Printable label editor">
+        <div class="lm-row lb-bar">
+          <button id="lb-open" class="primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6" />
+            </svg>
+            Open list
+          </button>
+          <input type="file" id="lb-file" accept=".csv,.tsv,.vcf,.vcard" hidden />
+          <select id="lb-example" aria-label="Load an example">
+            <option value="">Examples</option>
+            <option value="badge">Name badges</option>
+            <option value="address">Mailing addresses</option>
+            <option value="asset">QR equipment tags</option>
+          </select>
+          <button id="lb-clear">Clear</button>
+          <span class="lm-gap" id="lb-status" role="status">Loading editor… Reload if this message remains.</span>
+          <button id="lb-png">Save sheet PNG</button>
+          <button id="lb-pdf" class="primary">Download PDF</button>
+        </div>
+        <div id="lb-error" hidden role="alert"></div>
+        <div id="lb-controls" class="lb-layout">
+          <aside class="lb-editor">
+            <div class="lb-tabs lm-row">
+              <button data-tab="data" aria-pressed="true">Data</button>
+              <button data-tab="design" aria-pressed="false">Design</button>
+              <button data-tab="sheet" aria-pressed="false">Sheet</button>
+            </div>
+            <div class="lb-panel" id="lb-data">
+              <div class="lm-row">
+                <h2 class="lm-gap">Source list</h2>
+                <button id="lb-sample">Sample CSV</button>
+              </div>
+              <p id="lb-info">Drop a CSV, TSV or VCF file, or paste a spreadsheet below. Include a header row.</p>
+              <label>
+                Label data
+                <textarea
+                  rows="7"
+                  id="lb-source"
+                  spellcheck="false"
+                  autocomplete="off"
+                  placeholder="Name,Company&#10;Alex,Studio"
+                ></textarea>
+              </label>
+              <small>Up to 500 labels · 2 MiB per file</small>
+              <div class="lm-row lb-start">
+                <h2 class="lm-gap">Label text</h2>
+                <button id="lb-auto">Match fields</button>
+              </div>
+              <label>
+                One line per field or group
+                <textarea id="lb-template" rows="4" spellcheck="false" maxlength="1500"></textarea>
+              </label>
+              <div id="lb-fields" class="lm-row"></div>
+              <p>Click a column to insert it at the cursor. Empty lines collapse automatically.</p>
+            </div>
+            <div class="lb-panel" id="lb-design" hidden>
+              <h2>Label appearance</h2>
+              <div class="lb-fields">
+                <label class="lb-wide">
+                  Style
+                  <select id="lb-style">
+                    <option value="badge">Name badge</option>
+                    <option value="address">Mailing label</option>
+                    <option value="asset">Asset tag</option>
+                    <option value="plain">Plain text</option>
+                  </select>
+                </label>
+                <label class="lb-wide" id="lb-captionbox">
+                  Heading
+                  <input id="lb-caption" type="text" maxlength="80" />
+                </label>
+                <label>
+                  Typeface
+                  <select id="lb-font">
+                    <option value="Arial">Sans serif</option>
+                    <option value="Georgia">Serif</option>
+                    <option value="monospace">Monospace</option>
+                  </select>
+                </label>
+                <label>
+                  Text size (pt)
+                  <input type="number" id="lb-size" min="6" max="60" step=".5" />
+                </label>
+                <label>
+                  Alignment
+                  <select id="lb-align">
+                    <option value="left">Left</option>
+                    <option value="center">Center</option>
+                    <option value="right">Right</option>
+                  </select>
+                </label>
+                <label>
+                  Padding (mm)
+                  <input id="lb-pad" type="number" min="0" max="25" step=".5" />
+                </label>
+                <label>
+                  Text color
+                  <input id="lb-ink" type="color" value="#142d43" />
+                </label>
+                <label>
+                  Accent
+                  <input id="lb-accent" type="color" value="#006657" />
+                </label>
+                <label>
+                  Background
+                  <input type="color" id="lb-bg" value="#ffffff" />
+                </label>
+                <label class="lm-check">
+                  <input type="checkbox" id="lb-bold" checked />
+                  Bold first line
+                </label>
+                <label class="lm-check lb-wide">
+                  <input type="checkbox" id="lb-border" />
+                  Print outlines
+                </label>
+                <label class="lm-check lb-wide">
+                  <input type="checkbox" id="lb-qr" />
+                  Include a QR code
+                </label>
+                <div class="lb-wide" id="lb-qrbox">
+                  <label>
+                    Value or link
+                    <input type="text" id="lb-value" maxlength="1024" placeholder="{{Code}}" />
+                  </label>
+                  <div class="lm-row" id="lb-qrfields"></div>
+                  <label>
+                    QR size (mm)
+                    <input id="lb-qsize" type="number" min="9" max="90" value="18" />
+                  </label>
+                </div>
+              </div>
+              <p>Long lines shrink to fit. Check names and scan one test print before making a batch.</p>
+            </div>
+            <div class="lb-panel" id="lb-sheet" hidden>
+              <h2>Paper and alignment</h2>
+              <div class="lb-fields">
+                <label class="lb-wide">
+                  Sheet preset
+                  <select id="lb-preset"></select>
+                </label>
+                <label>
+                  Paper
+                  <select id="lb-paper">
+                    <option value="A4">A4</option>
+                    <option value="Letter">US Letter</option>
+                    <option value="4x6">4 × 6 inches</option>
+                  </select>
+                </label>
+                <label>
+                  Copies per row
+                  <input type="number" min="1" max="500" id="lb-copies" value="1" />
+                </label>
+                <label>
+                  Columns
+                  <input id="lb-columns" type="number" step="1" value="0" />
+                </label>
+                <label>
+                  Rows
+                  <input id="lb-rows" type="number" step="1" value="0" />
+                </label>
+                <label>
+                  Width (mm)
+                  <input id="lb-w" type="number" step="any" value="0" />
+                </label>
+                <label>
+                  Height (mm)
+                  <input id="lb-h" type="number" step="any" value="0" />
+                </label>
+                <label>
+                  Column gap (mm)
+                  <input id="lb-gapX" type="number" step="any" value="0" />
+                </label>
+                <label>
+                  Row gap (mm)
+                  <input id="lb-gapY" type="number" step="any" value="0" />
+                </label>
+                <label>
+                  Shift right (mm)
+                  <input id="lb-offsetX" type="number" step="any" value="0" />
+                </label>
+                <label>
+                  Shift down (mm)
+                  <input id="lb-offsetY" type="number" step="any" value="0" />
+                </label>
+                <label class="lb-wide">
+                  Skip positions on sheet 1
+                  <input type="text" id="lb-skip" placeholder="1, 2, 5" maxlength="960" />
+                </label>
+              </div>
+              <p id="lb-margins"></p>
+              <button id="lb-proof">Download alignment proof</button>
+              <p>
+                Print on plain paper at 100% and compare against your sheet. Use negative shifts to move left or
+                up.
+              </p>
+            </div>
+          </aside>
+          <div class="lb-view">
+            <div class="lm-row lb-toolbar">
+              <button id="lb-prev" aria-label="Previous sheet">←</button>
+              <b id="lb-page">Sheet 1</b>
+              <button id="lb-next" aria-label="Next sheet">→</button>
+              <span class="lm-gap"></span>
+              <button id="lb-mark" aria-pressed="false">Skip positions</button>
+              <button id="lb-reset">Restore all</button>
+              <select id="lb-zoom" aria-label="Preview zoom">
+                <option value="0">Fit sheet</option>
+                <option value="1">100%</option>
+                <option value="1.5">150%</option>
+                <option value="2">200%</option>
+              </select>
+            </div>
+            <div id="lb-stage" tabindex="0">
+              <canvas id="lb-canvas" aria-label="Current sheet preview"></canvas>
+              <p hidden id="lb-empty">Preview unavailable. Check the editor settings.</p>
+            </div>
+            <div class="lb-foot">
+              <b id="lb-meta"></b>
+              <p id="lb-hint">Preview guides do not print. Use actual size when printing your PDF.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I print labels from a spreadsheet?</h2>
+          <p>
+            Open a UTF-8 CSV or TSV file, or paste rows from a spreadsheet with column names on the first line.
+            Choose the label layout and insert fields into the template. Check every sheet and download the PDF.
+          </p>
+        </div>
+        <div>
+          <h2>Can I use an address book?</h2>
+          <p>
+            Open a VCF file to bring in names, companies, street addresses and selected contact fields. Only the
+            first postal address, email and telephone number per person are imported. Photos and notes are
+            omitted. Check which columns are included before printing.
+          </p>
+        </div>
+        <div>
+          <h2>How do I use part of a sheet?</h2>
+          <p>
+            Choose Skip positions on the first page and click each missing label in the preview. You can also
+            enter position numbers in Sheet. Positions run left to right, then down. Later sheets use the full
+            grid.
+          </p>
+        </div>
+        <div>
+          <h2>What paper sizes work?</h2>
+          <p>
+            Start with A4, US Letter or a single 4 × 6 inch label. Check the label width, height, rows, columns
+            and gaps against your stock. The grid is centered. Positive offsets move the grid to the right or
+            down.
+          </p>
+        </div>
+        <div>
+          <h2>How do I get accurate alignment?</h2>
+          <p>
+            Use the PDF at actual size or 100% on the matching paper. Turn off Fit to page. Print the alignment
+            proof on plain paper first and hold it over your label sheet. Adjust offsets and repeat. Printer feed
+            and unprintable margins vary.
+          </p>
+        </div>
+        <div>
+          <h2>Can I make QR inventory tags?</h2>
+          <p>
+            Choose the asset tag example or enable QR in Design. Insert an ID or a URL from your file. The value
+            is encoded directly. A printed QR code can reveal that information to anyone. Scan a test print before
+            producing the full batch.
+          </p>
+        </div>
+        <div>
+          <h2>What can I export?</h2>
+          <p>
+            Save up to 500 labels across 40 sheets in one PDF, or save the current sheet as a PNG. The artwork is
+            rendered at 300 pixels per inch. The PDF sets the page dimensions and contains images of the labels.
+            Text cannot be selected in the file.
+          </p>
+        </div>
+        <div>
+          <h2>Where is my list stored?</h2>
+          <p>
+            The editor reads files in this browser tab. It does not upload your list or save a draft. Closing or
+            reloading the page clears the editor. Downloaded files contain the fields you printed. The website
+            edition includes shared site analytics.
+          </p>
+        </div>
+        <div>
+          <h2>Prepare your source list</h2>
+          <p>
+            Review duplicates with
+            <a href="https://photozonegraphy.com/tools/contact-converter">Contact Converter</a>
+            or tidy your spreadsheet in
+            <a href="https://photozonegraphy.com/tools/csv-cleaner">CSV Cleaner</a>
+            . The presets include common
+            <a href="https://townstix.com/shop/a4-white-labels-sheets-21-per-page/">21-up A4</a>
+            and
+            <a href="https://www.packzon.com/products/1-x-2-265">30-up Letter</a>
+            sizes. Verify margins against your packaging.
+          </p>
+        </div>
+        <div>
+          <h2>Open-source Label Maker</h2>
+          <p>
+            Try the
+            <a href="https://opensource.photozonegraphy.com/label-maker/">standalone edition</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/label-maker">
+              source code, layout tests and license
+            </a>
+            . You can run the editor on your own host with the shared PhotoZone assets.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
