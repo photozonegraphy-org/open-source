@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Web Playground
+
+Added a browser editor for HTML, CSS and JavaScript with live sandboxed previews, multi-page projects, console output, device sizes and static-site ZIP exports.
+
 ## Unreleased — PhotoZone AI Transcriber
 
 Added English speech recognition with two on-device Whisper models, microphone recording, waveform navigation, timed transcript editing and subtitle exports.

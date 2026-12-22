@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Online HTML, CSS & JavaScript Editor with Live Preview | PhotoZone</title>
+    <meta
+      name="description"
+      content="Write HTML, CSS and JavaScript with live preview, responsive device sizes and a console. Download a static website ZIP for hosting. Free, no sign-in required."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/web-playground/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Web Playground technical reference"
+      href="https://opensource.photozonegraphy.com/web-playground/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/web-playground/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Online HTML, CSS & JavaScript Editor with Live Preview | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Write HTML, CSS and JavaScript with live preview, responsive device sizes and a console. Download a static website ZIP for hosting. Free, no sign-in required."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/web-playground/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone Web Playground with a live portfolio preview beside its source code"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Free Online HTML, CSS & JavaScript Editor with Live Preview | PhotoZone"
+    />
+    <meta
+      name="twitter:description"
+      content="Write HTML, CSS and JavaScript with live preview, responsive device sizes and a console. Download a static website ZIP for hosting. Free, no sign-in required."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/web-playground/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Web Playground",
+            "url": "https://opensource.photozonegraphy.com/web-playground/",
+            "description": "Write HTML, CSS and JavaScript with live preview, responsive device sizes and a console. Download a static website ZIP for hosting. Free, no sign-in required.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any modern browser",
+            "image": "https://opensource.photozonegraphy.com/web-playground/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "HTML, CSS and JavaScript editor",
+              "Live preview",
+              "Responsive viewport testing",
+              "Console and page checks",
+              "Static site ZIP export",
+              "Local project files"
+            ],
+            "applicationSubCategory": "Web development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Web Playground",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/web-playground",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/web-playground/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/web-playground/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I code a website in my browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose a starter or edit index.html, styles.css and script.js directly. Live refreshes the preview after a short pause. Turn it off to run manually. The editor offers suggestions, line numbers, bracket matching, folding, search, replace and formatting."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I open an existing website?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open files accepts one project JSON or multiple HTML, CSS, JavaScript and supported image files. Start with index.html. For a single HTML file with another name, the editor can use it as index.html. New imports open paused. Review the code before you press Run."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I add images or another page?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Files + to add PNG, JPEG, WebP, AVIF or GIF images and to create HTML, CSS or JavaScript files. Use relative links like about.html. All files share one folder. Select the page in the preview toolbar and test it at phone, tablet and desktop widths."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I publish my website?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download ZIP creates a static site. Extract it and upload the files to PhotoZone Hosting or another static host. Hosting requires a separate setup. PHP, Python, databases, package builds and server-side routes do not run here."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is included in the ZIP?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Your project files and images are included. Automatic linking adds missing references to styles.css and script.js when enabled. Preview controls, console instrumentation and editor settings stay out of the ZIP. Save project keeps an editable JSON copy for reopening."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is preview code handled?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The preview runs in a sandboxed frame. External resources are restricted by default. The sandbox does not protect against every network request, deceptive content or code that freezes the tab. Run only trusted projects. Avoid passwords, tokens and sensitive data."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does PhotoZone save my code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The playground runs in this browser. Saving a project downloads a file. Optional draft storage keeps one local project for 24 hours. The website edition includes standard site services such as analytics. Preview code can communicate externally when network resources are enabled."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the open-source edition?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The standalone playground uses the same editor and site export engine. Inspect the MIT-licensed source, test scripts and third-party licenses, or host the project yourself."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Web Playground",
+                "item": "https://opensource.photozonegraphy.com/web-playground/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="./vendor/editor.js"></script>
+    <script defer src="../exif-photo-border/vendor/jszip/jszip.min.js"></script>
+    <script defer src="./starters.js"></script>
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Playground" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/web-playground">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/web-playground">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Web Playground</h1>
+          <p>Write HTML, CSS and JavaScript. Preview your site and download it for hosting.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to use the code editor.</noscript>
+      <section id="lm" data-track="Web Playground">
+        <div id="wp-top" class="wp-line">
+          <input
+            id="wp-name"
+            aria-label="Project name"
+            maxlength="60"
+            placeholder="Project name"
+            autocomplete="off"
+          />
+          <select id="wp-examples" aria-label="Start from a template">
+            <option value="">New project…</option>
+            <option value="blank">Blank page</option>
+            <option value="portfolio">Landscape portfolio</option>
+            <option value="launch">Studio landing page</option>
+            <option value="list">Interactive checklist</option>
+          </select>
+          <button id="wp-import">Open files</button>
+          <input
+            type="file"
+            id="wp-input"
+            accept=".html,.css,.js,.json,.png,.jpg,.jpeg,.gif,.webp,.avif"
+            multiple
+            hidden
+          />
+          <button id="wp-save">Save project</button>
+          <button id="wp-settings">Settings</button>
+          <span class="wp-space"></span>
+          <button id="wp-host">Hosting guide</button>
+          <button class="wp-green" id="wp-zip">Download ZIP ↓</button>
+        </div>
+        <div id="wp-actions" class="wp-line">
+          <button id="wp-run" class="wp-green" title="Ctrl / Cmd + Enter">▶ Run</button>
+          <button id="wp-stop">Stop</button>
+          <label>
+            <input id="wp-live" type="checkbox" checked />
+            Live
+          </label>
+          <label>
+            <input id="wp-scripts" type="checkbox" checked />
+            JavaScript
+          </label>
+          <span id="wp-state" role="status"></span>
+          <span class="wp-space"></span>
+          <div id="wp-layout" class="wp-line" role="group" aria-label="Layout">
+            <button data-view="code">Code</button>
+            <button data-view="split" aria-pressed="true">Split</button>
+            <button data-view="preview">Preview</button>
+          </div>
+          <button id="wp-expand" aria-pressed="false">Expand</button>
+        </div>
+        <div id="wp-work" data-view="split">
+          <div id="wp-code" data-track="Source editor">
+            <div class="wp-line wp-strip">
+              <div id="wp-tabs" role="group" aria-label="Source files"></div>
+              <button id="wp-files">Files +</button>
+            </div>
+            <div class="wp-line wp-tools">
+              <button id="wp-undo">Undo</button>
+              <button id="wp-redo">Redo</button>
+              <button id="wp-find">Find</button>
+              <button id="wp-format">Format</button>
+              <button id="wp-comment">Comment</button>
+              <button id="wp-copy">Copy</button>
+            </div>
+            <div id="wp-editor" data-track="Source code"></div>
+            <div class="wp-line" id="wp-foot">
+              <span id="wp-lang"></span>
+              <span id="wp-position"></span>
+              <span class="wp-space"></span>
+              <span id="wp-draftState">Tab only</span>
+            </div>
+          </div>
+          <div
+            id="wp-divider"
+            role="separator"
+            aria-label="Resize editor"
+            aria-orientation="vertical"
+            tabindex="0"
+            aria-valuemin="25"
+            aria-valuemax="75"
+            aria-valuenow="50"
+          ></div>
+          <div id="wp-preview">
+            <div class="wp-line wp-strip">
+              <select id="wp-page" aria-label="Preview page"></select>
+              <span class="wp-space"></span>
+              <select id="wp-device" aria-label="Preview viewport">
+                <option value="fit">Fit panel</option>
+                <option value="320x568">Small · 320</option>
+                <option value="390x844">Phone · 390</option>
+                <option value="768x1024">Tablet · 768</option>
+                <option value="1366x768">Laptop · 1366</option>
+                <option value="1920x1080">Desktop · 1920</option>
+              </select>
+              <button id="wp-rotate" title="Swap viewport width and height" aria-label="Rotate viewport">
+                ↻
+              </button>
+            </div>
+            <div class="wp-line wp-tools">
+              <span id="wp-size"></span>
+              <span class="wp-space"></span>
+              <span id="wp-isolation">Local resources</span>
+            </div>
+            <div id="wp-stage"></div>
+            <div class="wp-line" id="wp-drawer">
+              <button id="wp-console" aria-expanded="false">Console</button>
+              <button id="wp-checks" aria-expanded="false">Page checks</button>
+              <span class="wp-space"></span>
+              <button id="wp-wipe">Clear log</button>
+            </div>
+            <div id="wp-log" data-track="Preview output" hidden tabindex="0"></div>
+          </div>
+        </div>
+        <div class="wp-line" id="wp-bottom">
+          <span>Run with Ctrl / ⌘ + Enter. Ctrl / ⌘ + S saves a project file.</span>
+          <span>Only run code you trust. Never paste credentials.</span>
+        </div>
+        <dialog id="wp-modal" aria-labelledby="wp-heading">
+          <div class="wp-line">
+            <h2 id="wp-heading"></h2>
+            <span class="wp-space"></span>
+            <button id="wp-close">Close</button>
+          </div>
+          <div id="wp-manage" hidden>
+            <p>
+              Use one folder for your files. Insert an image at the cursor or reference its file name in your
+              code.
+            </p>
+            <div class="wp-line">
+              <input id="wp-new" maxlength="82" placeholder="about.html" aria-label="New file name" />
+              <button id="wp-create">Create</button>
+              <button id="wp-add">Add files…</button>
+            </div>
+            <div id="wp-list" data-track="Project files"></div>
+          </div>
+          <div id="wp-prefs" hidden>
+            <label>
+              <input type="checkbox" id="wp-auto" />
+              Link styles.css and script.js when missing
+            </label>
+            <label>
+              <input type="checkbox" id="wp-dark" checked />
+              Dark editor
+            </label>
+            <label>
+              <input type="checkbox" id="wp-wrap" checked />
+              Wrap long lines
+            </label>
+            <label>
+              Text size
+              <input type="range" min="12" max="24" value="14" id="wp-font" />
+              <output id="wp-fontSize">14 px</output>
+            </label>
+            <label>
+              <input type="checkbox" id="wp-remote" />
+              Allow HTTPS resources in the preview
+            </label>
+            <p>
+              External scripts can read the preview and make network requests. Leave this off unless you trust the
+              project and its dependencies.
+            </p>
+            <label>
+              <input type="checkbox" id="wp-draft" />
+              Save one draft on this device for 24 hours
+            </label>
+            <p>
+              Enabling replaces any previous draft on this origin. Expired data is removed on the next visit.
+              Large projects may exceed browser storage.
+            </p>
+            <div class="wp-line">
+              <button id="wp-restore">Restore draft</button>
+              <button id="wp-forget">Delete draft</button>
+            </div>
+          </div>
+          <div id="wp-publish" hidden>
+            <ol>
+              <li>
+                Review each page and check its console. The ZIP includes your sources and images. Remove private
+                information and credentials.
+              </li>
+              <li>
+                Download the ZIP and extract it. Keep
+                <code>index.html</code>
+                at the root alongside CSS, JavaScript and images.
+              </li>
+              <li>
+                Upload the extracted files together to your static host. For PhotoZone, open Cloud, upload the
+                folder and choose the folder containing index.html in Hosting.
+              </li>
+              <li>
+                Open the published URL and verify links, images and layouts. HTTPS resources may behave
+                differently on your host.
+              </li>
+            </ol>
+            <p>Hosting and Cloud Codespace are separate services. This editor does not publish automatically.</p>
+            <div class="wp-line">
+              <a href="https://photozonegraphy.com/cloud#/hosting" rel="noopener" target="_blank">
+                PhotoZone Hosting ↗
+              </a>
+              <a href="https://photozonegraphy.com/cloud#/codespace" rel="noopener" target="_blank">
+                Cloud Codespace ↗
+              </a>
+            </div>
+          </div>
+          <p id="wp-notice" role="status"></p>
+        </dialog>
+      </section>
+      <section id="guide" class="lm-guide">
+        <div>
+          <h2>How do I code a website in my browser?</h2>
+          <p>
+            Choose a starter or edit index.html, styles.css and script.js directly. Live refreshes the preview
+            after a short pause. Turn it off to run manually. The editor offers suggestions, line numbers, bracket
+            matching, folding, search, replace and formatting.
+          </p>
+        </div>
+        <div>
+          <h2>Can I open an existing website?</h2>
+          <p>
+            Open files accepts one project JSON or multiple HTML, CSS, JavaScript and supported image files. Start
+            with index.html. For a single HTML file with another name, the editor can use it as index.html. New
+            imports open paused. Review the code before you press Run.
+          </p>
+        </div>
+        <div>
+          <h2>How do I add images or another page?</h2>
+          <p>
+            Use Files + to add PNG, JPEG, WebP, AVIF or GIF images and to create HTML, CSS or JavaScript files.
+            Use relative links like about.html. All files share one folder. Select the page in the preview toolbar
+            and test it at phone, tablet and desktop widths.
+          </p>
+        </div>
+        <div>
+          <h2>How can I publish my website?</h2>
+          <p>
+            Download ZIP creates a static site. Extract it and upload the files to PhotoZone Hosting or another
+            static host. Hosting requires a separate setup. PHP, Python, databases, package builds and server-side
+            routes do not run here.
+          </p>
+        </div>
+        <div>
+          <h2>What is included in the ZIP?</h2>
+          <p>
+            Your project files and images are included. Automatic linking adds missing references to styles.css
+            and script.js when enabled. Preview controls, console instrumentation and editor settings stay out of
+            the ZIP. Save project keeps an editable JSON copy for reopening.
+          </p>
+        </div>
+        <div>
+          <h2>How is preview code handled?</h2>
+          <p>
+            The preview runs in a sandboxed frame. External resources are restricted by default. The sandbox does
+            not protect against every network request, deceptive content or code that freezes the tab. Run only
+            trusted projects. Avoid passwords, tokens and sensitive data.
+          </p>
+        </div>
+        <div>
+          <h2>Does PhotoZone save my code?</h2>
+          <p>
+            The playground runs in this browser. Saving a project downloads a file. Optional draft storage keeps
+            one local project for 24 hours. The website edition includes standard site services such as analytics.
+            Preview code can communicate externally when network resources are enabled.
+          </p>
+        </div>
+        <div>
+          <h2>What is the open-source edition?</h2>
+          <p>
+            The standalone playground uses the same editor and site export engine. Inspect the MIT-licensed
+            source, test scripts and third-party licenses, or host the project yourself.
+          </p>
+          <p>
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/web-playground">
+              Source and tests
+            </a>
+            ·
+            <a href="https://opensource.photozonegraphy.com/web-playground/">Standalone playground</a>
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -99,6 +99,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-shadow-studio": ["Open photo", "AI cutout", "Cast shadow", "Save layers"],
     "ai-pop-out": ["Open photo", "Isolate subject", "Tilt frame", "Save layers"],
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
+    "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
     "ai-transcriber": ["Open audio", "Run Whisper", "Edit transcript", "Save subtitles"],
     "local-ai-chat": ["Choose model", "Ask locally", "Read a reply", "Save chat"],
     "subtitle-studio": ["Open video", "Time captions", "Style text", "Export video"],
@@ -1183,6 +1184,17 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
       }
       scene+=text(172,170,()=>t>4?"Print a sticker sheet":"Local AI cutout",13);
       route=[[0,65,76],[1,120,46,1],[2,222,38,1],[3,270,76,1],[4,268,105,1],[6,172,168,1]];
+    };
+    features["web-playground"] = () => {
+      const html="<h1>Hello</h1>", style="color: teal", js="showSite()";
+      scene=rect(10,14,154,120,ink,4)+rect(169,14,150,120,"#e8eff6",4)
+        +text(21,44,()=>html.slice(0,Math.floor(t*13)),13,"#8ce5d8","start")
+        +text(21,78,()=>style.slice(0,Math.max(0,Math.floor((t-1)*10))),13,"#ffcf70","start")
+        +text(21,109,()=>js.slice(0,Math.max(0,Math.floor((t-2.3)*10))),13,white,"start")
+        +g(text(244,61,"Hello",23,teal),()=>at(0,0,t<1?0:1))
+        +g(rect(202,80,84,30,teal,4)+text(244,100,"Explore",12,white),()=>at(0,0,t<3?0:1))
+        +text(165,161,()=>t<4?"Live web preview":"Download site ZIP",13);
+      route=[[0,33,43],[1,122,44],[2,122,79],[3,117,109],[4,244,94,1],[6,165,162,1]];
     };
     features["ai-transcriber"] = () => {
       const phrase="Bring your camera at nine.";

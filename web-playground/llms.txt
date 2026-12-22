@@ -1,0 +1,15 @@
+# PhotoZone Web Playground
+
+Browser-based HTML, CSS and JavaScript editor for building and testing static sites. No account is needed to use the editor.
+
+- Website https://photozonegraphy.com/tools/web-playground
+- Standalone https://opensource.photozonegraphy.com/web-playground/
+- Source and tests https://github.com/photozonegraphy-org/open-source/tree/main/web-playground
+- Separate hosting service https://photozonegraphy.com/cloud#/hosting
+- Cloud Codespace https://photozonegraphy.com/cloud#/codespace
+
+Features include four starters, source tabs, syntax highlighting, suggestions, formatting, search, a resizable live preview, adjustable viewport sizes, console logs, basic page checks and multiple HTML pages. Local JPEG, PNG, GIF, AVIF and WebP files are supported.
+
+Download an editable JSON project or opt into one browser draft for 24 hours. Download ZIP creates static site files with index.html at the root. Extract and upload the files together to a static hosting service. The playground does not deploy automatically.
+
+Use trusted client-side code only. Imported projects start paused. The sandboxed preview restricts external resources by default. Preview controls do not apply to exported websites. No server runtime, databases, build tools or nested project folders are included.
