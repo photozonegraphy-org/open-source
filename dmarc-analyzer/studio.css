@@ -1,0 +1,346 @@
+#lm {
+  font-size: 14px;
+}
+#lm [hidden] {
+  display: none !important;
+}
+.da-bar,
+.da-tabs,
+.da-notice,
+.da-sub,
+.da-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 20px;
+}
+.da-notice {
+  background: #eef6f5;
+  color: #125946;
+  justify-content: space-between;
+  padding-block: 11px;
+  font-size: 13px;
+}
+.da-bar select,
+.da-sub select {
+  max-width: 100%;
+}
+.da-notice span {
+  font-weight: 600;
+}
+#da-issues,
+#da-pastebox {
+  padding: 14px 20px;
+  background: #f6f8fb;
+  overflow-wrap: anywhere;
+}
+#da-issues {
+  background: #fff5e8;
+  color: #753a11;
+  max-height: 165px;
+  overflow: auto;
+}
+#lm #da-xml {
+  width: 100%;
+  font: 13px/1.5 monospace;
+  padding: 10px;
+  display: block;
+  margin: 8px 0;
+}
+.da-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 14px;
+  padding: 18px 20px;
+}
+.da-filters label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 750;
+}
+#lm .da-filters select {
+  width: 100%;
+}
+.da-metrics,
+.da-panels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--line);
+}
+.da-metrics div,
+.da-panels section {
+  padding: 19px 21px;
+  overflow-wrap: anywhere;
+}
+.da-metrics div + div,
+.da-panels section + section {
+  border-left: 1px solid var(--line);
+}
+.da-metrics span,
+.da-metrics small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.da-metrics strong {
+  display: block;
+  font-size: clamp(21px, 2vw, 31px);
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.da-metrics div:nth-child(2) strong {
+  color: var(--accent);
+}
+.da-panels {
+  border-top: 0;
+  grid-template-columns: 1fr 1fr;
+}
+#lm h2 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+#da-bars > div {
+  margin-top: 13px;
+  display: grid;
+  grid-template-columns: 70px 1fr 62px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+#da-bars b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#da-bars i {
+  height: 9px;
+  background: #e7edf1;
+  overflow: hidden;
+  border-radius: 3px;
+}
+#da-bars em {
+  display: block;
+  height: 100%;
+  background: #087762;
+}
+#da-bars div:nth-child(2) em {
+  background: #3161a2;
+}
+#da-bars div:nth-child(3) em {
+  background: #507394;
+}
+#lm #da-findings p {
+  margin-top: 9px;
+  color: #395368;
+  line-height: 1.55;
+  font-size: 13px;
+}
+#lm .da-tabs {
+  padding-block: 0;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+#lm .da-tabs button {
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  padding: 13px 8px;
+  font-size: 14px;
+}
+#lm .da-tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.da-sub label {
+  font-size: 13px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#lm .da-sub input {
+  padding: 9px;
+  border: 1px solid #bdcbd8;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  background: white;
+}
+#da-query {
+  width: min(300px, 100%);
+}
+#da-table,
+#da-reports {
+  overflow: auto;
+  max-height: 560px;
+}
+#lm table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+#lm th,
+#lm td {
+  border-block: 1px solid var(--line);
+  text-align: left;
+  padding: 11px 20px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#lm th {
+  position: sticky;
+  top: 0;
+  background: #f3f6fa;
+  color: #42596e;
+  font-size: 12px;
+}
+#lm td {
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#lm td button {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+#lm td.pass {
+  color: #006747;
+  font-weight: 780;
+}
+#lm td.fail {
+  color: #9f3f1f;
+  font-weight: 780;
+}
+#lm tbody tr:hover {
+  background: #f5faf9;
+}
+#lm .da-fine,
+#lm .da-blank {
+  padding: 12px 20px;
+  font-size: 13px;
+  color: var(--muted);
+  background: #f6f9fb;
+}
+#da-dialog {
+  border: 0;
+  border-radius: 10px;
+  padding: 0;
+  width: min(590px, 94vw);
+  max-height: 85dvh;
+  color: var(--ink);
+  font: inherit;
+}
+#da-dialog::backdrop {
+  background: #0e273759;
+}
+#da-dialog .da-bar {
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: white;
+}
+#da-detail {
+  padding: 8px 20px 20px;
+}
+#da-detail div {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .da-filters,
+  .da-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .da-panels {
+    grid-template-columns: 1fr;
+  }
+  .da-metrics div:nth-child(n + 3),
+  .da-panels section + section {
+    border-top: 1px solid var(--line);
+  }
+  .da-metrics div:nth-child(3),
+  .da-panels section + section {
+    border-left: none;
+  }
+}
+@media (max-width: 590px) {
+  .da-bar,
+  .da-tabs,
+  .da-notice,
+  .da-sub,
+  .da-foot,
+  .da-filters,
+  .da-metrics div,
+  .da-panels section {
+    padding: 12px;
+    gap: 8px;
+  }
+  #lm .da-tabs {
+    gap: 4px;
+  }
+  #lm .da-tabs button {
+    font-size: 12px;
+    padding: 10px 3px;
+    flex: auto;
+  }
+  #lm .da-bar button,
+  #lm .da-bar select,
+  #lm .da-sub select,
+  #lm .da-foot button {
+    font-size: 12px;
+    padding: 8px;
+    flex: auto;
+  }
+  .da-bar .lm-gap,
+  .da-sub .lm-gap {
+    display: none;
+  }
+  .da-filters label {
+    font-size: 12px;
+  }
+  #lm .da-filters select {
+    padding: 8px 4px;
+  }
+  #lm th,
+  #lm td {
+    padding: 10px 12px;
+  }
+  .da-sub label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #da-query {
+    width: 100%;
+  }
+  .da-metrics small {
+    font-size: 11px;
+  }
+}
+
+#lm #da-reset {
+  max-width: 155px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#da-reports td:last-child {
+  max-width: none;
+}
+#da-reports td:last-child button {
+  margin-right: 5px;
+}
+#lm .da-notice strong {
+  overflow-wrap: anywhere;
+}
+#lm .da-filters select {
+  min-width: 0;
+}
+#lm .da-sub input[type="date"] {
+  max-width: 165px;
+}

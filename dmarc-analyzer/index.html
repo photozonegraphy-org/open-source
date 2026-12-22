@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free DMARC Report Analyzer for XML, GZIP and ZIP | PhotoZone</title>
+    <meta
+      name="description"
+      content="Read DMARC aggregate reports locally. Open XML, GZIP or ZIP files, compare SPF and DKIM alignment by sending IP and export filtered CSV, JSON or text."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/dmarc-analyzer/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="DMARC Report Analyzer technical reference"
+      href="https://opensource.photozonegraphy.com/dmarc-analyzer/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/dmarc-analyzer/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free DMARC Report Analyzer for XML, GZIP and ZIP | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Read DMARC aggregate reports locally. Open XML, GZIP or ZIP files, compare SPF and DKIM alignment by sending IP and export filtered CSV, JSON or text."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/dmarc-analyzer/preview.png" />
+    <meta
+      property="og:image:alt"
+      content="PhotoZone DMARC Report Analyzer alignment dashboard with sample reports"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free DMARC Report Analyzer for XML, GZIP and ZIP | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Read DMARC aggregate reports locally. Open XML, GZIP or ZIP files, compare SPF and DKIM alignment by sending IP and export filtered CSV, JSON or text."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/dmarc-analyzer/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone DMARC Report Analyzer",
+            "url": "https://opensource.photozonegraphy.com/dmarc-analyzer/",
+            "description": "Read DMARC aggregate reports locally. Open XML, GZIP or ZIP files, compare SPF and DKIM alignment by sending IP and export filtered CSV, JSON or text.",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/dmarc-analyzer/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "XML, GZIP and ZIP import",
+              "SPF and DKIM alignment",
+              "Per-source and date breakdowns",
+              "Duplicate ID handling",
+              "Policy override inspection",
+              "CSV, JSON and text downloads"
+            ],
+            "applicationSubCategory": "Email authentication",
+            "softwareRequirements": "Modern browser with JavaScript and DecompressionStream for compressed files"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone DMARC Report Analyzer",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/dmarc-analyzer",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/dmarc-analyzer/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/dmarc-analyzer/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I read a DMARC aggregate report?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the XML, GZIP or ZIP attachment from a reporting mailbox or paste the XML. Use the extracted attachment, rather than the whole email. Your first valid import replaces the example. Later imports add reports to the current session."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What counts as a DMARC pass?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The analyzer reads the receiver’s alignment results from policy_evaluated. One aligned DKIM or SPF pass is enough. Two explicit failures count as failure. If neither passes and an outcome is missing or unrecognized, the record is unknown. Percentages use all matching messages, including unknowns."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why can SPF or DKIM pass while DMARC fails?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Raw authentication can succeed for a different domain from the visible From address. Choose Raw pass, DMARC fail and inspect the record. Review signing domains, selectors and the envelope sender with the sending service. Forwarding can also affect results."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Did the recipient block the message?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Check the reported disposition and policy override reasons. DMARC failure and rejection are separate outcomes. A disposition of none gives no guarantee that the recipient saw the email. These are aggregate counts, not individual delivery receipts."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I compare multiple reports?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Filter by policy domain, reporter, disposition or UTC start date. By day groups whole reports by their start date. The first report for a reporter name, policy domain and report ID is kept. Other overlapping reports are included with a warning. Use Reports to remove unwanted files."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which files are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use UTF-8 DMARC aggregate XML, GZIP containing a single XML, or ordinary unencrypted ZIP files containing XML. Each upload can include 100 files, up to 8 MiB per file and 32 MiB in total. Expanded XML is limited to 4 MiB each and 24 MiB per batch. A session holds 100 reports and 25,000 records."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my email reports uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The analyzer reads attachments in this tab without uploading them, querying DNS or looking up source IPs. The website edition includes site analytics. Clear removes loaded reports from the workspace. Keep downloaded results private because they can include IPs, domains and sender identifiers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does this check my DNS settings?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The tool summarizes what receivers reported. It cannot authenticate an attachment, identify a sender’s owner or verify current DNS records. Confirm unfamiliar traffic with your providers before changing policy."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone DMARC Report Analyzer",
+                "item": "https://opensource.photozonegraphy.com/dmarc-analyzer/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="./engine.js?v=1"></script>
+
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="DMARC Report Analyzer" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/dmarc-analyzer">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/dmarc-analyzer">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone DMARC Report Analyzer</h1>
+          <p>See which senders pass authentication and why others fail.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Reports processed on this device
+        </small>
+      </div>
+      <noscript>Enable JavaScript to read reports in this browser.</noscript>
+      <section id="lm" aria-label="DMARC report analyzer">
+        <div class="da-bar">
+          <input
+            hidden
+            type="file"
+            id="da-file"
+            multiple
+            accept=".xml,.zip,.gz,.gzip,application/gzip,application/xml,application/zip"
+          />
+          <button class="primary" id="da-open">Open reports</button>
+          <button id="da-paste">Paste XML</button>
+          <button id="da-example">Example</button>
+          <button id="da-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <select id="da-format" aria-label="Export format">
+            <option value="csv">CSV · records</option>
+            <option value="json">JSON · details</option>
+            <option value="txt">Text · summary</option>
+          </select>
+          <button id="da-export">Download</button>
+        </div>
+        <div class="da-notice">
+          <strong id="da-status" role="status"></strong>
+          <span>Drop XML, XML.GZ or ZIP here</span>
+        </div>
+        <div id="da-pastebox" hidden>
+          <label>
+            Aggregate report XML
+            <textarea
+              id="da-xml"
+              rows="6"
+              spellcheck="false"
+              autocomplete="off"
+              placeholder="&lt;feedback&gt;…&lt;/feedback&gt;"
+            ></textarea>
+          </label>
+          <button id="da-read" class="primary">Read report</button>
+          <button id="da-cancel">Cancel</button>
+        </div>
+        <div id="da-issues" hidden role="alert"></div>
+        <div class="da-filters">
+          <label>
+            Policy domain
+            <select id="da-domain"></select>
+          </label>
+          <label>
+            Reporter
+            <select id="da-org"></select>
+          </label>
+          <label>
+            Alignment
+            <select id="da-result">
+              <option value="">All results</option>
+              <option value="pass">DMARC pass</option>
+              <option value="fail">DMARC fail</option>
+              <option value="unknown">Unknown</option>
+              <option value="raw">Raw pass, DMARC fail</option>
+              <option value="single">Only one aligned</option>
+            </select>
+          </label>
+          <label>
+            Disposition
+            <select id="da-action"></select>
+          </label>
+          <button id="da-reset">Reset filters</button>
+        </div>
+        <div class="da-metrics" id="da-metrics"></div>
+        <div class="da-panels">
+          <section>
+            <h2>Authentication alignment</h2>
+            <div id="da-bars"></div>
+          </section>
+          <section>
+            <h2>What to check</h2>
+            <div id="da-findings"></div>
+          </section>
+        </div>
+        <div class="da-tabs">
+          <button data-tab="sources">Sending IPs</button>
+          <button data-tab="records">Records</button>
+          <button data-tab="timeline">By day</button>
+          <button data-tab="reports">Reports</button>
+        </div>
+        <div class="da-sub">
+          <input
+            id="da-query"
+            type="search"
+            aria-label="Search records"
+            placeholder="IP, domain, selector or report ID"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <label>
+            From
+            <input type="date" id="da-start" />
+          </label>
+          <label>
+            Through
+            <input type="date" id="da-end" />
+          </label>
+          <span class="lm-gap"></span>
+          <select id="da-sort" aria-label="Sort">
+            <option value="count">Most messages</option>
+            <option value="fail">Most failures</option>
+            <option value="rate">Lowest pass rate</option>
+            <option value="key">Name / date</option>
+          </select>
+        </div>
+        <div id="da-table" role="region" tabindex="0" aria-label="Results table"></div>
+        <div id="da-reports" hidden></div>
+        <div class="da-foot">
+          <span id="da-page"></span>
+          <span class="lm-gap"></span>
+          <button id="da-prev">Previous</button>
+          <button id="da-next">Next</button>
+        </div>
+        <p class="da-fine">
+          Metrics and downloads follow the filters. Dates use report start in UTC. Reports lists all loaded files.
+          Message counts cannot confirm inbox placement.
+        </p>
+        <dialog id="da-dialog" aria-labelledby="da-heading">
+          <div class="da-bar">
+            <h2 id="da-heading">Record details</h2>
+            <span class="lm-gap"></span>
+            <button id="da-close">Close</button>
+          </div>
+          <div id="da-detail"></div>
+        </dialog>
+      </section>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I read a DMARC aggregate report?</h2>
+          <p>
+            Open the XML, GZIP or ZIP attachment from a reporting mailbox or paste the XML. Use the extracted
+            attachment, rather than the whole email. Your first valid import replaces the example. Later imports
+            add reports to the current session.
+          </p>
+        </div>
+        <div>
+          <h2>What counts as a DMARC pass?</h2>
+          <p>
+            The analyzer reads the receiver’s alignment results from policy_evaluated. One aligned DKIM or SPF
+            pass is enough. Two explicit failures count as failure. If neither passes and an outcome is missing or
+            unrecognized, the record is unknown. Percentages use all matching messages, including unknowns.
+          </p>
+        </div>
+        <div>
+          <h2>Why can SPF or DKIM pass while DMARC fails?</h2>
+          <p>
+            Raw authentication can succeed for a different domain from the visible From address. Choose Raw pass,
+            DMARC fail and inspect the record. Review signing domains, selectors and the envelope sender with the
+            sending service. Forwarding can also affect results.
+          </p>
+        </div>
+        <div>
+          <h2>Did the recipient block the message?</h2>
+          <p>
+            Check the reported disposition and policy override reasons. DMARC failure and rejection are separate
+            outcomes. A disposition of none gives no guarantee that the recipient saw the email. These are
+            aggregate counts, not individual delivery receipts.
+          </p>
+        </div>
+        <div>
+          <h2>How do I compare multiple reports?</h2>
+          <p>
+            Filter by policy domain, reporter, disposition or UTC start date. By day groups whole reports by their
+            start date. The first report for a reporter name, policy domain and report ID is kept. Other
+            overlapping reports are included with a warning. Use Reports to remove unwanted files.
+          </p>
+        </div>
+        <div>
+          <h2>Which files are supported?</h2>
+          <p>
+            Use UTF-8 DMARC aggregate XML, GZIP containing a single XML, or ordinary unencrypted ZIP files
+            containing XML. Each upload can include 100 files, up to 8 MiB per file and 32 MiB in total. Expanded
+            XML is limited to 4 MiB each and 24 MiB per batch. A session holds 100 reports and 25,000 records.
+          </p>
+        </div>
+        <div>
+          <h2>Are my email reports uploaded?</h2>
+          <p>
+            The analyzer reads attachments in this tab without uploading them, querying DNS or looking up source
+            IPs. The website edition includes site analytics. Clear removes loaded reports from the workspace.
+            Keep downloaded results private because they can include IPs, domains and sender identifiers.
+          </p>
+        </div>
+        <div>
+          <h2>Does this check my DNS settings?</h2>
+          <p>
+            The tool summarizes what receivers reported. It cannot authenticate an attachment, identify a sender’s
+            owner or verify current DNS records. Confirm unfamiliar traffic with your providers before changing
+            policy.
+          </p>
+        </div>
+        <div>
+          <h2>Start receiving reports</h2>
+          <p>
+            If you manage your own domain, coordinate an aggregate reporting mailbox with your DNS administrator.
+            See the
+            <a href="https://www.rfc-editor.org/rfc/rfc9990.html">DMARC aggregate reporting specification</a>
+            and explore
+            <a href="https://photozonegraphy.com/tools/mail-server">PhotoZone Mail Server</a>
+            for hosting options.
+          </p>
+        </div>
+        <div>
+          <h2>Open-source report reader</h2>
+          <p>
+            Use the
+            <a href="https://opensource.photozonegraphy.com/dmarc-analyzer/">standalone workspace</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/dmarc-analyzer">
+              parser, test cases and license
+            </a>
+            . The tool reads aggregate feedback. It does not process forensic message samples.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

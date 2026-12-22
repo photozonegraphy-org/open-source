@@ -104,6 +104,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "ai-sticker-maker": ["Open photo", "AI cutout", "Add outline", "Print sheet"],
     "static-site-checker": ["Open ZIP", "Check paths", "Review links", "Export sitemap"],
     "mail-server": ["Choose a host", "Check DNS", "Start Mox", "Verify mail"],
+    "dmarc-analyzer": ["Open XML", "Read senders", "Review alignment", "Export results"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
     "web-playground": ["Write HTML", "Style with CSS", "Test live", "Download ZIP"],
@@ -1258,6 +1259,15 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
         +g(envelope,()=>at(59+211*Math.min(1,Math.max(0,(t-1)/3.5)),75-17*Math.sin(Math.PI*Math.min(1,Math.max(0,(t-1)/3.5))),1))
         +text(165,159,()=>t<1.5?"Set up a mailbox":t<3.5?"Test SMTP delivery":"Check the IMAP inbox",13);
       route=[[0,84,118],[1,57,81,1],[2,131,89],[3,181,57],[4,266,82,1],[6,192,154,1]];
+    };
+    features["dmarc-analyzer"] = () => {
+      const bars=[172,140,107];
+      scene=rect(25,9,280,127,"#edf4f7",6)+rect(40,21,250,104,"#ffffff",4)
+        +bars.map((width,i)=>rect(93,37+i*32,180,10,"#dee8ee",3)
+          +text(66,46+i*32,["DMARC","DKIM","SPF"][i],10)
+          +g(rect(0,0,width,10,["#00745c","#2868a2","#477491"][i],3),()=>"translate(93 "+(37+i*32)+") scale("+Math.min(1,Math.max(.01,(t-i*.55)*.9))+" 1)")).join("")
+        +text(165,158,()=>t<2?"Read mail reports":t<4?"Compare alignment":"Review failed sources",13);
+      route=[[0,53,43],[1,101,41,1],[2,219,69],[3,190,105,1],[5,269,42,1],[6,168,151,1]];
     };
     features["local-ai-server"] = () => {
       scene=rect(12,9,306,127,ink,6)

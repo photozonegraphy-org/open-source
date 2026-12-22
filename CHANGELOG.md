@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone DMARC Report Analyzer
+
+Added local DMARC aggregate report analysis, compressed imports, sender and alignment breakdowns and filtered exports.
+
 ## Unreleased — PhotoZone Mail Server
 
 Added a downloadable Mox mail lab and custom-domain setup with preflight checks and a separate public activation step.

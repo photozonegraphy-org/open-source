@@ -1,0 +1,5 @@
+# PhotoZone DMARC Report Analyzer
+Free client-side reader for DMARC aggregate XML, GZIP and ZIP reports. Group by sending IP or UTC report start date, inspect alignment and raw DKIM and SPF outcomes, filter and export CSV, JSON or text. It does not validate current DNS or verify delivery.
+- [Standalone](https://opensource.photozonegraphy.com/dmarc-analyzer/)
+- [Website](https://photozonegraphy.com/tools/dmarc-analyzer)
+- [Source and tests](https://github.com/photozonegraphy-org/open-source/tree/main/dmarc-analyzer)
