@@ -116,6 +116,7 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
     "link-checker": ["Paste a link", "Read host", "Compare", "Review warnings"],
     "email-header-analyzer": ["Open email", "Compare domains", "Read results", "Trace delivery"],
     "teleprompter": ["Load script", "Set the pace", "Start reading", "Jump to a cue"],
+    "audio-joiner": ["Add clips", "Arrange", "Crossfade", "Export WAV"],
     "audio-trimmer": ["Open audio", "Mark a take", "Shorten pauses", "Export WAV"],
     "local-ai-server": ["Choose a model", "Start server", "Issue a key", "Test chat"],
     "prompt-lab": ["Write prompts", "Add cases", "Check replies", "Compare results"],
@@ -1380,6 +1381,17 @@ ${gradient("day", "#4b8db9", "#fae7cc") + gradient("dusk", "#dc6673", "#ffd479")
        +rect(33,116,264,4,"#547086",2)+rect(33,116,()=>Math.min(t/10,1)*264,4,"#80e6ca",2)
        +text(165,158,()=>t<2?"Load your script":t<5?"Set your speaking speed":"Follow the reading guide",13);
       route=[[0,54,120],[1.2,82,118,1],[3,175,103],[5,206,120,1],[8,250,120],[10,296,121]];
+    };
+    features["audio-joiner"] = () => {
+      scene=rect(20,9,290,130,"#142b3e",7)+text(87,32,"Audio timeline",12,"#fff")
+       +repeat(3,j=>repeat(22,i=>{
+         const h=6+Math.abs(Math.sin(i*3.4+j)*Math.cos(i*.58))*46;
+         return rect(()=>39+i*4+j*(89-12*Math.min(1,t/4)),78-h/2,3,h,["#86efd1","#ffc98e","#abbcff"][j],1)
+       }))
+       +rect(()=>37+Math.min(1,t/7)*242,42,2,70,"#fff",1)
+       +text(165,125,()=>t<3?"3 clips":t<6?"Crossfade · 500 ms":"One WAV file",12,"#fff")
+       +text(165,158,()=>t<3?"Arrange clips":t<6?"Blend transitions":"Export the mix",13);
+      route=[[0,30,88],[1,51,72,1],[3,120,80,1],[5,212,75,1],[7,260,118,1],[9,220,110]];
     };
     features["audio-trimmer"] = () => {
       scene=rect(20,9,290,130,"#142b3e",7)+text(76,33,"Voice track",12,"#fff")

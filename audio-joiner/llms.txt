@@ -1,0 +1,9 @@
+# PhotoZone Audio Joiner
+
+- [Standalone editor](https://opensource.photozonegraphy.com/audio-joiner/)
+- [Website](https://photozonegraphy.com/tools/audio-joiner)
+- [Source, tests and MIT license](https://github.com/photozonegraphy-org/open-source/tree/main/audio-joiner)
+
+Free local audio merger. Arrange up to 16 clips with drag or arrow controls. Trim, split, duplicate and rename chapters. Adjust gain and choose direct cuts, silence, linear or equal-power crossfades. Preview transitions, set master fades, protect peaks and export 16-bit or 24-bit mono or stereo PCM WAV at 48 kHz. Chapter timestamps are a separate TXT download.
+
+Browser-decodable mono and stereo audio such as WAV or MP3. Up to 50 MB per file and five minutes each of total source and finished audio. Codec support varies. No server-side audio upload, stored draft or MP3 export.

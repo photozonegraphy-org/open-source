@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Audio Joiner Online | Merge Audio with Crossfades | PhotoZone</title>
+    <meta
+      name="description"
+      content="Join MP3, WAV and other audio files online for free. Trim and arrange up to 16 clips, add crossfades or silence and export a WAV and chapter list locally."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <link rel="canonical" href="https://opensource.photozonegraphy.com/audio-joiner/" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Audio Joiner technical reference"
+      href="https://opensource.photozonegraphy.com/audio-joiner/llms.txt"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://opensource.photozonegraphy.com/audio-joiner/" />
+    <meta property="og:site_name" content="PhotoZone Graphy" />
+    <meta property="og:title" content="Free Audio Joiner Online | Merge Audio with Crossfades | PhotoZone" />
+    <meta
+      property="og:description"
+      content="Join MP3, WAV and other audio files online for free. Trim and arrange up to 16 clips, add crossfades or silence and export a WAV and chapter list locally."
+    />
+    <meta property="og:image" content="https://opensource.photozonegraphy.com/audio-joiner/preview.png" />
+    <meta property="og:image:alt" content="PhotoZone Audio Joiner with multiple clips and a crossfade timeline" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Audio Joiner Online | Merge Audio with Crossfades | PhotoZone" />
+    <meta
+      name="twitter:description"
+      content="Join MP3, WAV and other audio files online for free. Trim and arrange up to 16 clips, add crossfades or silence and export a WAV and chapter list locally."
+    />
+    <meta name="twitter:image" content="https://opensource.photozonegraphy.com/audio-joiner/preview.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "PhotoZone Audio Joiner",
+            "url": "https://opensource.photozonegraphy.com/audio-joiner/",
+            "description": "Join MP3, WAV and other audio files online for free. Trim and arrange up to 16 clips, add crossfades or silence and export a WAV and chapter list locally.",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Any",
+            "image": "https://opensource.photozonegraphy.com/audio-joiner/preview.png",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "featureList": [
+              "Multi-file audio import",
+              "Drag and keyboard reordering",
+              "Clip trim, split and gain",
+              "Linear and equal-power crossfades",
+              "Silence insertion",
+              "Master fades and peak control",
+              "16-bit and 24-bit PCM WAV export",
+              "Chapter time list"
+            ],
+            "applicationSubCategory": "Audio Joiner",
+            "softwareRequirements": "Modern browser with Web Audio and Web Workers."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "PhotoZone Audio Joiner",
+            "codeRepository": "https://github.com/photozonegraphy-org/open-source/tree/main/audio-joiner",
+            "license": "https://github.com/photozonegraphy-org/open-source/blob/main/audio-joiner/LICENSE",
+            "programmingLanguage": "JavaScript",
+            "url": "https://opensource.photozonegraphy.com/audio-joiner/"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I join audio files online?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select multiple files, drop them onto the editor or paste files from your clipboard. Drag a row or use its arrows to change the order. The first successful import replaces the example. Later imports append to your mix."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I merge MP3 and WAV files together?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, if your browser decodes both files. M4A, FLAC, Ogg and WebM support varies. Use mono or stereo recordings up to 50 MB each, with up to 16 clips and five minutes total. The editor resamples to 48 kHz and exports a single PCM WAV."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I add a crossfade between songs?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select the outgoing clip. Choose equal-power for unrelated material or linear for similar sounds. Set the overlap in milliseconds. Each crossfade is capped at half the shorter clip. Hear join starts playback just before that transition."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I insert silence between recordings?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Choose Insert silence and enter up to 5,000 milliseconds. Apply to all copies the transition and duration to every clip. The final clip has no outgoing transition until you append another clip."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I cut and rearrange parts of a recording?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select a clip, then seek inside it on the timeline and choose Split at playhead. Move, trim or remove either section. Chapters TXT lists clip titles and their start times in the finished mix, including overlaps and gaps."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my recordings uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The browser decodes, mixes and exports the audio locally. The editor does not request a microphone or store a draft. Download your mix and chapter list before closing or reloading this tab."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Open Source",
+                "item": "https://opensource.photozonegraphy.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "PhotoZone Audio Joiner",
+                "item": "https://opensource.photozonegraphy.com/audio-joiner/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="lm-page">
+    <main data-track="Audio Joiner" class="lm-wrap">
+      <div class="lm-links">
+        <a href="https://opensource.photozonegraphy.com/">← PhotoZone Graphy Open Source</a>
+        <span class="lm-gap"></span>
+        <a href="#guide">Guide</a>
+        <a href="https://photozonegraphy.com/tools/audio-joiner">Website edition ↗</a>
+        <a href="https://github.com/photozonegraphy-org/open-source/tree/main/audio-joiner">GitHub ↗</a>
+      </div>
+      <div class="lm-head lm-h">
+        <div>
+          <h1>PhotoZone Audio Joiner</h1>
+          <p>Arrange takes, blend transitions and export a single WAV with a separate chapter list.</p>
+        </div>
+        <small>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 5 12 2l9 3v6c0 6-4 9-9 11-5-2-9-5-9-11Zm5 6 3 3 5-6" />
+          </svg>
+          Processed on this device
+        </small>
+      </div>
+      <section id="lm" aria-label="Audio joiner" data-track="Audio Joiner">
+        <div class="lm-row aj-toolbar">
+          <input hidden id="aj-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm" multiple />
+          <button class="primary" id="aj-open">Add audio</button>
+          <button id="aj-example">Example</button>
+          <button id="aj-undo" disabled>Undo</button>
+          <button id="aj-redo" disabled>Redo</button>
+          <button id="aj-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <button id="aj-chapters" disabled>Chapters TXT</button>
+          <button class="primary" id="aj-save" disabled>Download WAV</button>
+        </div>
+        <div class="aj-layout">
+          <section class="aj-main">
+            <div class="lm-row aj-heading">
+              <h2>Mix timeline</h2>
+              <span class="lm-gap"></span>
+              <strong id="aj-summary"></strong>
+            </div>
+            <canvas
+              id="aj-wave"
+              aria-label="Combined waveform. Click to seek or use the playback controls."
+            ></canvas>
+            <div class="lm-row aj-player">
+              <audio controls id="aj-audio" preload="auto" aria-label="Joined audio"></audio>
+              <button id="aj-hear" disabled>Hear join</button>
+              <label>
+                <input id="aj-loop" type="checkbox" />
+                Loop
+              </label>
+            </div>
+            <p id="aj-status" role="status">Loading example…</p>
+            <p id="aj-error" role="alert"></p>
+            <p id="aj-warning" role="alert"></p>
+            <div class="lm-row aj-heading">
+              <h2>Clip order</h2>
+              <span class="lm-gap"></span>
+              <span>Drag rows or use the arrows</span>
+            </div>
+            <ol id="aj-list" aria-label="Audio sequence"></ol>
+            <div id="aj-empty" hidden>Drop audio files here or choose Add audio to start your mix.</div>
+          </section>
+          <aside aria-label="Mix settings">
+            <div class="aj-tabs">
+              <button data-tab="clip" aria-pressed="true" aria-controls="aj-clip">Selected clip</button>
+              <button data-tab="output" aria-pressed="false" aria-controls="aj-output">Output</button>
+            </div>
+            <section id="aj-clip">
+              <label>
+                Chapter title
+                <input id="aj-name" type="text" maxlength="100" autocomplete="off" />
+              </label>
+              <div class="aj-pair">
+                <label>
+                  Start (s)
+                  <input id="aj-from" type="number" step=".001" min="0" />
+                </label>
+                <label>
+                  End (s)
+                  <input id="aj-to" type="number" step=".001" min="0" />
+                </label>
+              </div>
+              <div class="lm-row">
+                <span id="aj-original"></span>
+                <span class="lm-gap"></span>
+                <button id="aj-full">Full clip</button>
+              </div>
+              <label>
+                Clip gain
+                <output for="aj-gain" id="aj-db"></output>
+                <input id="aj-gain" type="range" min="-30" max="12" step="0.5" value="0" />
+              </label>
+              <label>
+                Transition to next clip
+                <select id="aj-mode">
+                  <option value="cut">Direct cut</option>
+                  <option value="power">Equal-power crossfade</option>
+                  <option value="linear">Linear crossfade</option>
+                  <option value="gap">Insert silence</option>
+                </select>
+              </label>
+              <div class="aj-pair">
+                <label>
+                  Duration (ms)
+                  <input id="aj-ms" type="number" min="0" max="5000" step="1" />
+                </label>
+                <button id="aj-all">Apply to all</button>
+              </div>
+              <p id="aj-note"></p>
+              <div class="aj-pair">
+                <button id="aj-duplicate">Duplicate</button>
+                <button id="aj-remove">Remove</button>
+              </div>
+              <button id="aj-split">Split at playhead</button>
+            </section>
+            <section id="aj-output" hidden>
+              <label>
+                File name
+                <input type="text" id="aj-filename" value="joined-audio" maxlength="90" />
+              </label>
+              <label>
+                Peak control
+                <select id="aj-level">
+                  <option value="protect">Reduce only if clipping</option>
+                  <option value="match">Match peak to −1 dBFS</option>
+                  <option value="raw">Leave gain unchanged</option>
+                </select>
+              </label>
+              <div class="aj-pair">
+                <label>
+                  Fade in (ms)
+                  <input type="number" id="aj-in" min="0" max="5000" value="0" />
+                </label>
+                <label>
+                  Fade out (ms)
+                  <input type="number" id="aj-out" min="0" max="5000" value="0" />
+                </label>
+              </div>
+              <label>
+                WAV resolution
+                <select id="aj-bits">
+                  <option value="16">16-bit PCM · 48 kHz</option>
+                  <option value="24">24-bit PCM · 48 kHz</option>
+                </select>
+              </label>
+              <label>
+                <input id="aj-mono" type="checkbox" />
+                Mix down to mono
+              </label>
+              <p>
+                Preview plays the export. Peak matching adjusts the whole track by up to +24 dB. Check your levels
+                before saving.
+              </p>
+              <button id="aj-defaults">Reset output settings</button>
+            </section>
+          </aside>
+        </div>
+        <div class="aj-foot">
+          Drop or paste files here. Up to 16 clips and 5 minutes total, 50 MB per file. The first successful
+          import replaces the example. Audio stays in this tab.
+        </div>
+      </section>
+      <noscript>Enable JavaScript to join audio.</noscript>
+      <section class="lm-guide" id="guide">
+        <div>
+          <h2>How do I join audio files online?</h2>
+          <p>
+            Select multiple files, drop them onto the editor or paste files from your clipboard. Drag a row or use
+            its arrows to change the order. The first successful import replaces the example. Later imports append
+            to your mix.
+          </p>
+        </div>
+        <div>
+          <h2>Can I merge MP3 and WAV files together?</h2>
+          <p>
+            Yes, if your browser decodes both files. M4A, FLAC, Ogg and WebM support varies. Use mono or stereo
+            recordings up to 50 MB each, with up to 16 clips and five minutes total. The editor resamples to 48
+            kHz and exports a single PCM WAV.
+          </p>
+        </div>
+        <div>
+          <h2>How do I add a crossfade between songs?</h2>
+          <p>
+            Select the outgoing clip. Choose equal-power for unrelated material or linear for similar sounds. Set
+            the overlap in milliseconds. Each crossfade is capped at half the shorter clip. Hear join starts
+            playback just before that transition.
+          </p>
+        </div>
+        <div>
+          <h2>How can I insert silence between recordings?</h2>
+          <p>
+            Choose Insert silence and enter up to 5,000 milliseconds. Apply to all copies the transition and
+            duration to every clip. The final clip has no outgoing transition until you append another clip.
+          </p>
+        </div>
+        <div>
+          <h2>Can I cut and rearrange parts of a recording?</h2>
+          <p>
+            Select a clip, then seek inside it on the timeline and choose Split at playhead. Move, trim or remove
+            either section. Chapters TXT lists clip titles and their start times in the finished mix, including
+            overlaps and gaps.
+          </p>
+        </div>
+        <div>
+          <h2>Are my recordings uploaded?</h2>
+          <p>
+            The browser decodes, mixes and exports the audio locally. The editor does not request a microphone or
+            store a draft. Download your mix and chapter list before closing or reloading this tab.
+          </p>
+        </div>
+        <div>
+          <h2>Prepare a podcast or voiceover</h2>
+          <p>
+            Practice with
+            <a href="https://photozonegraphy.com/tools/teleprompter">Teleprompter</a>
+            and shorten pauses with
+            <a href="https://photozonegraphy.com/tools/audio-trimmer">Audio Trimmer</a>
+            before arranging your clips.
+          </p>
+        </div>
+        <div>
+          <h2>Open-source audio joiner</h2>
+          <p>
+            Open the
+            <a href="https://opensource.photozonegraphy.com/audio-joiner/">standalone edition</a>
+            or inspect the
+            <a href="https://github.com/photozonegraphy-org/open-source/tree/main/audio-joiner">
+              source, tests and MIT license
+            </a>
+            . A reusable JavaScript engine calculates clip positions, mixes the channels and encodes the WAV in a
+            browser worker.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

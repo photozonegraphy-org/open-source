@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Audio Joiner controls</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="../luminosity-masks/studio.css?v=2" />
+    <link rel="stylesheet" href="./studio.css?v=1" />
+    <script defer src="./engine.js?v=1"></script>
+    <script defer src="./app.js?v=1"></script>
+  </head>
+  <body class="aj-frame">
+    <main class="lm-wrap">
+      <section id="lm" aria-label="Audio joiner" data-track="Audio Joiner">
+        <div class="lm-row aj-toolbar">
+          <input hidden id="aj-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.webm" multiple />
+          <button class="primary" id="aj-open">Add audio</button>
+          <button id="aj-example">Example</button>
+          <button id="aj-undo" disabled>Undo</button>
+          <button id="aj-redo" disabled>Redo</button>
+          <button id="aj-clear">Clear</button>
+          <span class="lm-gap"></span>
+          <button id="aj-chapters" disabled>Chapters TXT</button>
+          <button class="primary" id="aj-save" disabled>Download WAV</button>
+        </div>
+        <div class="aj-layout">
+          <section class="aj-main">
+            <div class="lm-row aj-heading">
+              <h2>Mix timeline</h2>
+              <span class="lm-gap"></span>
+              <strong id="aj-summary"></strong>
+            </div>
+            <canvas
+              id="aj-wave"
+              aria-label="Combined waveform. Click to seek or use the playback controls."
+            ></canvas>
+            <div class="lm-row aj-player">
+              <audio controls id="aj-audio" preload="auto" aria-label="Joined audio"></audio>
+              <button id="aj-hear" disabled>Hear join</button>
+              <label>
+                <input id="aj-loop" type="checkbox" />
+                Loop
+              </label>
+            </div>
+            <p id="aj-status" role="status">Loading example…</p>
+            <p id="aj-error" role="alert"></p>
+            <p id="aj-warning" role="alert"></p>
+            <div class="lm-row aj-heading">
+              <h2>Clip order</h2>
+              <span class="lm-gap"></span>
+              <span>Drag rows or use the arrows</span>
+            </div>
+            <ol id="aj-list" aria-label="Audio sequence"></ol>
+            <div id="aj-empty" hidden>Drop audio files here or choose Add audio to start your mix.</div>
+          </section>
+          <aside aria-label="Mix settings">
+            <div class="aj-tabs">
+              <button data-tab="clip" aria-pressed="true" aria-controls="aj-clip">Selected clip</button>
+              <button data-tab="output" aria-pressed="false" aria-controls="aj-output">Output</button>
+            </div>
+            <section id="aj-clip">
+              <label>
+                Chapter title
+                <input id="aj-name" type="text" maxlength="100" autocomplete="off" />
+              </label>
+              <div class="aj-pair">
+                <label>
+                  Start (s)
+                  <input id="aj-from" type="number" step=".001" min="0" />
+                </label>
+                <label>
+                  End (s)
+                  <input id="aj-to" type="number" step=".001" min="0" />
+                </label>
+              </div>
+              <div class="lm-row">
+                <span id="aj-original"></span>
+                <span class="lm-gap"></span>
+                <button id="aj-full">Full clip</button>
+              </div>
+              <label>
+                Clip gain
+                <output for="aj-gain" id="aj-db"></output>
+                <input id="aj-gain" type="range" min="-30" max="12" step="0.5" value="0" />
+              </label>
+              <label>
+                Transition to next clip
+                <select id="aj-mode">
+                  <option value="cut">Direct cut</option>
+                  <option value="power">Equal-power crossfade</option>
+                  <option value="linear">Linear crossfade</option>
+                  <option value="gap">Insert silence</option>
+                </select>
+              </label>
+              <div class="aj-pair">
+                <label>
+                  Duration (ms)
+                  <input id="aj-ms" type="number" min="0" max="5000" step="1" />
+                </label>
+                <button id="aj-all">Apply to all</button>
+              </div>
+              <p id="aj-note"></p>
+              <div class="aj-pair">
+                <button id="aj-duplicate">Duplicate</button>
+                <button id="aj-remove">Remove</button>
+              </div>
+              <button id="aj-split">Split at playhead</button>
+            </section>
+            <section id="aj-output" hidden>
+              <label>
+                File name
+                <input type="text" id="aj-filename" value="joined-audio" maxlength="90" />
+              </label>
+              <label>
+                Peak control
+                <select id="aj-level">
+                  <option value="protect">Reduce only if clipping</option>
+                  <option value="match">Match peak to −1 dBFS</option>
+                  <option value="raw">Leave gain unchanged</option>
+                </select>
+              </label>
+              <div class="aj-pair">
+                <label>
+                  Fade in (ms)
+                  <input type="number" id="aj-in" min="0" max="5000" value="0" />
+                </label>
+                <label>
+                  Fade out (ms)
+                  <input type="number" id="aj-out" min="0" max="5000" value="0" />
+                </label>
+              </div>
+              <label>
+                WAV resolution
+                <select id="aj-bits">
+                  <option value="16">16-bit PCM · 48 kHz</option>
+                  <option value="24">24-bit PCM · 48 kHz</option>
+                </select>
+              </label>
+              <label>
+                <input id="aj-mono" type="checkbox" />
+                Mix down to mono
+              </label>
+              <p>
+                Preview plays the export. Peak matching adjusts the whole track by up to +24 dB. Check your levels
+                before saving.
+              </p>
+              <button id="aj-defaults">Reset output settings</button>
+            </section>
+          </aside>
+        </div>
+        <div class="aj-foot">
+          Drop or paste files here. Up to 16 clips and 5 minutes total, 50 MB per file. The first successful
+          import replaces the example. Audio stays in this tab.
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

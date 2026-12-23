@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — PhotoZone Audio Joiner
+
+Added local multi-clip audio assembly, trims, linear and equal-power crossfades, chapter timestamps and PCM WAV export.
+
 ## Unreleased — PhotoZone Audio Trimmer
 
 Added a local waveform editor with silence detection, pause shortening, fades, peak adjustment and WAV export.
