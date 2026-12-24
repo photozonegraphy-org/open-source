@@ -63,7 +63,7 @@
     cursor = null,
     pane = "filter";
   function state() {
-    for (const b of all("button,select,input")) b.disabled = busy || !image;
+    for (const b of all("button,select,input")) b.disabled = !b.dataset.pane && (busy || !image);
     for (const id of ["file", "open", "demo", "skyDemo"]) $(id).disabled = busy;
     $("cancel").hidden = !cancelScan;
     $("cancel").disabled = !cancelScan;

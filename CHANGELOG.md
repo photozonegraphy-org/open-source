@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Fixes across the studios
+
+- Slit-Scan Studio, Timelapse Deflicker, Astro Star Reduction, Star Trails Cleaner and Starburst Filter: the settings tabs stay usable before a photo or video is opened (they were disabled together with the editing controls).
+- Email Signature Maker and Mail Server browser tests find their fixtures from any working directory.
+- Preview images for API Key Generator, Certificate Maker, Color Palette Extractor, PDF Compressor, Content-Aware Fill, CSV to PDF, EXIF Photo Border, Image Converter, Image Forensics, Median Stacking, Mesh Warping, Passport Photo, Seam Carving and Star Trail Stacking.
+- Aerozone Gunnership and Photo Proof Gallery no longer request a missing favicon; the sitemap lists PDF to Image and the PDF and image editor.
+
 ## Unreleased — PhotoZone Audio Joiner
 
 Added local multi-clip audio assembly, trims, linear and equal-power crossfades, chapter timestamps and PCM WAV export.

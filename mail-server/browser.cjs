@@ -47,7 +47,7 @@ async function test() {
       const zip = await JSZip.loadAsync(fs.readFileSync(await download.path()));
       assert.equal(
         await zip.file("setup.py").async("string"),
-        fs.readFileSync("setup.py", "utf8").replace(/\r\n/g, "\n"),
+        fs.readFileSync(path.join(__dirname, "setup.py"), "utf8").replace(/\r\n/g, "\n"),
       );
       return zip;
     }

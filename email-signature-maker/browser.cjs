@@ -93,7 +93,7 @@ async function test() {
       assert.equal(await doc.locator("img").count(), 0);
       const hosted = (await save("download")).toString();
       assert(hosted.includes("https://alicefixture.example.org/avatar.png"));
-      const fixture = path.resolve("../focus-stacking/assets/butterfly.jpg");
+      const fixture = path.resolve(__dirname, "../focus-stacking/assets/butterfly.jpg");
       await q("image").setInputFiles(fixture);
       await q("crop").waitFor();
       const before = await q("canvas").evaluate((c) => c.toDataURL());

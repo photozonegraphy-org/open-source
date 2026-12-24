@@ -76,8 +76,10 @@
     set("play", "▶ Play");
   }
   function state() {
-    for (const el of all("button,select,input"))
-      if (el.disabled !== (busy || !frames.length)) el.disabled = busy || !frames.length;
+    for (const el of all("button,select,input")) {
+      const off = !el.dataset.pane && (busy || !frames.length);
+      if (el.disabled !== off) el.disabled = off;
+    }
     $("cancel").hidden = !busy;
     $("cancel").disabled = false;
     $("progress").hidden = !busy;

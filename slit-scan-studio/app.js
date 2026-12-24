@@ -40,7 +40,7 @@
   const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
   const delay = () => new Promise((r) => setTimeout(r, 0));
   function state() {
-    for (const el of all("button,select,input")) el.disabled = busy || !project;
+    for (const el of all("button,select,input")) el.disabled = !el.dataset.pane && (busy || !project);
     for (const id of ["open", "file", "demo"]) $(id).disabled = busy;
     $("undo").disabled = busy || !undo.length;
     $("redo").disabled = busy || !redo.length;
